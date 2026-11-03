@@ -1,0 +1,91 @@
+# Local development stack. Ports are offset from Architecto's (5433/3000) so both
+# projects can run side by side on one machine.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: trivia-db
+    restart: unless-stopped
+    ports:
+      - '5434:5432'
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-trivia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trivia_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-trivia}
+    volumes:
+      - trivia_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-trivia} -d ${POSTGRES_DB:-trivia}']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: trivia-redis
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
+    ports:
+      - '6380:6379'
+    volumes:
+      - trivia_redis:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Open-source LiveKit server for local audio/video rooms. Dev keys only.
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: trivia-livekit
+    restart: unless-stopped
+    command: --dev --bind 0.0.0.0
+    ports:
+      - '7880:7880'
+      - '7881:7881'
+      - '7882:7882/udp'
+    environment:
+      LIVEKIT_KEYS: 'devkey: secret'
+
+  # Optional S3-compatible store (`docker compose --profile s3 up -d s3mock`).
+  # The API defaults to a local-disk media driver, so this is not required for dev.
+  # To use it: MEDIA_DRIVER=s3 S3_ENDPOINT=http://localhost:9090 S3_BUCKET=trivia-media
+  # S3_ACCESS_KEY_ID=any S3_SECRET_ACCESS_KEY=any S3_FORCE_PATH_STYLE=true
+  s3mock:
+    image: adobe/s3mock:latest
+    container_name: trivia-s3mock
+    restart: unless-stopped
+    profiles: ['s3']
+    ports:
+      - '9090:9090'
+    environment:
+      initialBuckets: trivia-media
+      retainFilesOnExit: 'true'
+    volumes:
+      - trivia_s3mock:/s3mockroot
+
+  api:
+    build: .
+    container_name: trivia-api
+    restart: unless-stopped
+    profiles: ['full']
+    ports:
+      - '3100:3000'
+    env_file:
+      - ${BACKEND_ENV_FILE:-./.env}
+    environment:
+      PORT: 3000
+      NODE_ENV: ${NODE_ENV:-development}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-trivia}:${POSTGRES_PASSWORD:-trivia_secret}@postgres:5432/${POSTGRES_DB:-trivia}?schema=public&connection_limit=10
+      REDIS_URL: redis://redis:6379
+      LIVEKIT_URL: ws://livekit:7880
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  trivia_postgres:
+  trivia_redis:
+  trivia_s3mock:

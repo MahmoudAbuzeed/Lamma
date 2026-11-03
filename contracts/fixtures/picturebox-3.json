@@ -1,0 +1,73 @@
+{
+  "id": "picturebox-3",
+  "title": "سيارات",
+  "description": "سيارات",
+  "lang": "ar-SA",
+  "format": "PICTURE_BOX",
+  "category": "miscellaneous",
+  "subcategory": "cars",
+  "difficulty": "MEDIUM",
+  "status": "CURATOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "PICTURE_BOX",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 120
+    },
+    "media": [
+      {
+        "id": "img46",
+        "assetId": "fx-img-046",
+        "kind": "image"
+      },
+      {
+        "id": "img47",
+        "assetId": "fx-img-047",
+        "kind": "image"
+      }
+    ],
+    "items": [
+      {
+        "id": "pb0",
+        "prompt": {
+          "kind": "text",
+          "text": "الشعار ذو النجمة"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مرسيدس",
+          "aliases": [
+            "مرسيدس بنز"
+          ]
+        },
+        "mediaId": "img46"
+      },
+      {
+        "id": "pb1",
+        "prompt": {
+          "kind": "text",
+          "text": "الحصان الجامح"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "فيراري",
+          "aliases": []
+        },
+        "mediaId": "img47"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:picturebox-3"
+  ]
+}

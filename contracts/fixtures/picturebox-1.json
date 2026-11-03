@@ -1,0 +1,93 @@
+{
+  "id": "picturebox-1",
+  "title": "ممثلون مصريون",
+  "description": "ممثلون مصريون",
+  "lang": "ar-EG",
+  "format": "PICTURE_BOX",
+  "category": "movies",
+  "subcategory": "egyptian-cinema",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "PICTURE_BOX",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 120
+    },
+    "media": [
+      {
+        "id": "img40",
+        "assetId": "fx-img-040",
+        "kind": "image"
+      },
+      {
+        "id": "img41",
+        "assetId": "fx-img-041",
+        "kind": "image"
+      },
+      {
+        "id": "img42",
+        "assetId": "fx-img-042",
+        "kind": "image"
+      }
+    ],
+    "items": [
+      {
+        "id": "pb0",
+        "prompt": {
+          "kind": "text",
+          "text": "بطل \"الزوجة الثانية\""
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "شكري سرحان",
+          "aliases": []
+        },
+        "mediaId": "img40"
+      },
+      {
+        "id": "pb1",
+        "prompt": {
+          "kind": "text",
+          "text": "الزعيم"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عادل إمام",
+          "aliases": [
+            "عادل امام"
+          ]
+        },
+        "mediaId": "img41"
+      },
+      {
+        "id": "pb2",
+        "prompt": {
+          "kind": "text",
+          "text": "بطل \"الأرض\""
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمود المليجي",
+          "aliases": []
+        },
+        "mediaId": "img42"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:picturebox-1"
+  ]
+}

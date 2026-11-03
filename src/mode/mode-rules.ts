@@ -1,0 +1,277 @@
+import type { Difficulty, QuizFormat } from '@prisma/client';
+
+export type TimerKind = 'quiz' | 'perItem' | 'none';
+export type OrderKind = 'free' | 'forced' | 'random';
+export type HintsKind = 'always' | 'afterSeconds' | 'never';
+
+export interface ScoringConfig {
+  basePoints: number;
+  difficultyMult: Record<Difficulty, number>;
+  /** speedMult = minFraction + (1 - minFraction) * (1 - t/T)^exponent */
+  speed: { minFraction: number; exponent: number };
+  /** +perStep per correct answer once streak >= startAt, capped at cap. */
+  streak: { startAt: number; perStep: number; cap: number };
+  wrongPenalty: number;
+}
+
+export interface ModeRules {
+  version: 1;
+  timer: { kind: TimerKind; seconds: number };
+  order: OrderKind;
+  minefield: { enabled: boolean; lives: number };
+  hints: HintsKind;
+  hintDelaySec: number;
+  showWrongInRed: boolean;
+  giveUpAllowed: boolean;
+  revealAtEnd: boolean;
+  scoring: ScoringConfig;
+  wager: { enabled: boolean; min: number; max: number };
+  team: { enabled: boolean; size: number };
+  buzzer: { enabled: boolean; lockoutAfterWrong: boolean };
+  suddenDeath: boolean;
+  bingo: { enabled: boolean; size: number };
+  /** Distance inputs: full points inside tolerance, linear decay to 0 at 3x. */
+  tolerance: { sliderPct: number; mapKm: number };
+}
+
+export const DEFAULT_SCORING: ScoringConfig = {
+  basePoints: 1000,
+  difficultyMult: { EASY: 1, MEDIUM: 1.25, HARD: 1.5, EXPERT: 2 },
+  speed: { minFraction: 0.5, exponent: 1 },
+  streak: { startAt: 3, perStep: 0.1, cap: 0.5 },
+  wrongPenalty: 0,
+};
+
+export const DEFAULT_RULES: ModeRules = {
+  version: 1,
+  timer: { kind: 'quiz', seconds: 300 },
+  order: 'free',
+  minefield: { enabled: false, lives: 1 },
+  hints: 'always',
+  hintDelaySec: 0,
+  showWrongInRed: true,
+  giveUpAllowed: true,
+  revealAtEnd: true,
+  scoring: DEFAULT_SCORING,
+  wager: { enabled: false, min: 0, max: 1000 },
+  team: { enabled: false, size: 2 },
+  buzzer: { enabled: false, lockoutAfterWrong: true },
+  suddenDeath: false,
+  bingo: { enabled: false, size: 5 },
+  tolerance: { sliderPct: 5, mapKm: 100 },
+};
+
+type DeepPartial<T> = {
+  [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K];
+};
+
+export function mergeRules(partial: DeepPartial<ModeRules> = {}): ModeRules {
+  const base = DEFAULT_RULES;
+  return {
+    ...base,
+    ...partial,
+    version: 1,
+    timer: { ...base.timer, ...partial.timer },
+    minefield: { ...base.minefield, ...partial.minefield },
+    scoring: {
+      ...base.scoring,
+      ...partial.scoring,
+      difficultyMult: {
+        ...base.scoring.difficultyMult,
+        ...partial.scoring?.difficultyMult,
+      },
+      speed: { ...base.scoring.speed, ...partial.scoring?.speed },
+      streak: { ...base.scoring.streak, ...partial.scoring?.streak },
+    },
+    wager: { ...base.wager, ...partial.wager },
+    team: { ...base.team, ...partial.team },
+    buzzer: { ...base.buzzer, ...partial.buzzer },
+    bingo: { ...base.bingo, ...partial.bingo },
+    tolerance: { ...base.tolerance, ...partial.tolerance },
+  };
+}
+
+export const ALL_FORMATS: QuizFormat[] = [
+  'CLASSIC',
+  'MULTIPLE_CHOICE',
+  'CLICKABLE',
+  'PICTURE_CLICK',
+  'MAP',
+  'GRID',
+  'ORDER_UP',
+  'SORTABLE',
+  'SLIDESHOW',
+  'PICTURE_BOX',
+];
+
+/** Rule combinations that cannot work together; mirrored in the JSON schema notes. */
+export function validateRuleCombination(
+  rules: ModeRules,
+  formats: QuizFormat[],
+): string[] {
+  const errors: string[] = [];
+  if (rules.wager.enabled && rules.timer.kind !== 'perItem') {
+    errors.push('wager requires a per-item timer');
+  }
+  if (rules.buzzer.enabled && rules.timer.kind !== 'perItem') {
+    errors.push('buzzer requires a per-item timer');
+  }
+  if (rules.bingo.enabled && !formats.every((f) => f === 'CLICKABLE')) {
+    errors.push('bingo applies to CLICKABLE quizzes only');
+  }
+  if (rules.minefield.enabled && rules.minefield.lives < 1) {
+    errors.push('minefield lives must be at least 1');
+  }
+  if (rules.suddenDeath && rules.minefield.enabled) {
+    errors.push('suddenDeath and minefield are mutually exclusive');
+  }
+  if (rules.team.enabled && (rules.team.size < 2 || rules.team.size > 4)) {
+    errors.push('team size must be between 2 and 4');
+  }
+  if (rules.wager.enabled && rules.wager.min > rules.wager.max) {
+    errors.push('wager.min must be <= wager.max');
+  }
+  return errors;
+}
+
+export interface OfficialMode {
+  slug: string;
+  name: string;
+  description: string;
+  rules: DeepPartial<ModeRules>;
+  applicableFormats: QuizFormat[];
+}
+
+export const OFFICIAL_MODES: OfficialMode[] = [
+  {
+    slug: 'classic',
+    name: 'Classic',
+    description: 'Free order, one timer for the whole quiz, hints shown.',
+    rules: {},
+    applicableFormats: ALL_FORMATS,
+  },
+  {
+    slug: 'minefield',
+    name: 'Minefield',
+    description: 'One wrong answer ends the quiz.',
+    rules: { minefield: { enabled: true, lives: 1 }, showWrongInRed: false },
+    applicableFormats: [
+      'CLASSIC',
+      'CLICKABLE',
+      'PICTURE_CLICK',
+      'MAP',
+      'MULTIPLE_CHOICE',
+    ],
+  },
+  {
+    slug: 'forced-order',
+    name: 'Forced Order',
+    description: 'Answers must be given in sequence.',
+    rules: { order: 'forced' },
+    applicableFormats: [
+      'CLASSIC',
+      'CLICKABLE',
+      'PICTURE_CLICK',
+      'MAP',
+      'SLIDESHOW',
+      'PICTURE_BOX',
+    ],
+  },
+  {
+    slug: 'random-order',
+    name: 'Random Order',
+    description: 'Items are shuffled every play.',
+    rules: { order: 'random' },
+    applicableFormats: ALL_FORMATS,
+  },
+  {
+    slug: 'sudden-death',
+    name: 'Sudden Death',
+    description: 'Ten seconds per item; a wrong answer knocks you out.',
+    rules: {
+      timer: { kind: 'perItem', seconds: 10 },
+      suddenDeath: true,
+      hints: 'never',
+    },
+    applicableFormats: ALL_FORMATS,
+  },
+  {
+    slug: 'speed-run',
+    name: 'Speed Run',
+    description: 'Five seconds per item; speed is everything.',
+    rules: {
+      timer: { kind: 'perItem', seconds: 5 },
+      scoring: { speed: { minFraction: 0.2, exponent: 2 } },
+      hints: 'never',
+    },
+    applicableFormats: [
+      'MULTIPLE_CHOICE',
+      'CLICKABLE',
+      'PICTURE_CLICK',
+      'MAP',
+      'SLIDESHOW',
+    ],
+  },
+  {
+    slug: 'wager-party',
+    name: 'Wager Party',
+    description: 'Bet points on how sure you are before each answer.',
+    rules: {
+      timer: { kind: 'perItem', seconds: 20 },
+      wager: { enabled: true, min: 0, max: 1000 },
+    },
+    applicableFormats: [
+      'MULTIPLE_CHOICE',
+      'SLIDESHOW',
+      'PICTURE_BOX',
+      'CLASSIC',
+    ],
+  },
+  {
+    slug: 'buzzer',
+    name: 'Buzzer',
+    description: 'First to buzz answers; a wrong buzz locks you out.',
+    rules: {
+      timer: { kind: 'perItem', seconds: 15 },
+      buzzer: { enabled: true, lockoutAfterWrong: true },
+    },
+    applicableFormats: [
+      'MULTIPLE_CHOICE',
+      'CLASSIC',
+      'SLIDESHOW',
+      'PICTURE_BOX',
+    ],
+  },
+  {
+    slug: 'live-5',
+    name: 'Live 5',
+    description: 'Five quick multiple-choice questions, ten seconds each.',
+    rules: { timer: { kind: 'perItem', seconds: 10 }, hints: 'never' },
+    applicableFormats: ['MULTIPLE_CHOICE'],
+  },
+  {
+    slug: 'showdown',
+    name: 'Showdown',
+    description: 'Head to head: the first correct answer takes the item.',
+    rules: { timer: { kind: 'perItem', seconds: 15 }, hints: 'never' },
+    applicableFormats: [
+      'MULTIPLE_CHOICE',
+      'CLASSIC',
+      'CLICKABLE',
+      'PICTURE_CLICK',
+      'MAP',
+      'SLIDESHOW',
+      'PICTURE_BOX',
+    ],
+  },
+  {
+    slug: 'trivia-bingo',
+    name: 'Trivia Bingo',
+    description: 'Fill a 5x5 card; the first full line wins.',
+    rules: {
+      timer: { kind: 'quiz', seconds: 240 },
+      bingo: { enabled: true, size: 5 },
+    },
+    applicableFormats: ['CLICKABLE'],
+  },
+];

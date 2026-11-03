@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.lamma/mode-rules.schema.json",
+  "title": "ModeRules",
+  "description": "Ruleset applied to any quiz. Official modes are seeded from src/mode/mode-rules.ts; user modes are validated against this schema and validateRuleCombination().",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "timer", "order", "minefield", "hints", "hintDelaySec", "showWrongInRed", "giveUpAllowed", "revealAtEnd", "scoring", "wager", "team", "buzzer", "suddenDeath", "bingo", "tolerance"],
+  "properties": {
+    "version": { "const": 1 },
+    "timer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "seconds"],
+      "properties": {
+        "kind": { "enum": ["quiz", "perItem", "none"] },
+        "seconds": { "type": "integer", "minimum": 3, "maximum": 3600 }
+      }
+    },
+    "order": { "enum": ["free", "forced", "random"] },
+    "minefield": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "lives"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "lives": { "type": "integer", "minimum": 1, "maximum": 10 }
+      }
+    },
+    "hints": { "enum": ["always", "afterSeconds", "never"] },
+    "hintDelaySec": { "type": "integer", "minimum": 0, "maximum": 300 },
+    "showWrongInRed": { "type": "boolean" },
+    "giveUpAllowed": { "type": "boolean" },
+    "revealAtEnd": { "type": "boolean" },
+    "scoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basePoints", "difficultyMult", "speed", "streak", "wrongPenalty"],
+      "properties": {
+        "basePoints": { "type": "integer", "minimum": 1, "maximum": 100000 },
+        "difficultyMult": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["EASY", "MEDIUM", "HARD", "EXPERT"],
+          "properties": {
+            "EASY": { "type": "number", "minimum": 0, "maximum": 10 },
+            "MEDIUM": { "type": "number", "minimum": 0, "maximum": 10 },
+            "HARD": { "type": "number", "minimum": 0, "maximum": 10 },
+            "EXPERT": { "type": "number", "minimum": 0, "maximum": 10 }
+          }
+        },
+        "speed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minFraction", "exponent"],
+          "properties": {
+            "minFraction": { "type": "number", "minimum": 0, "maximum": 1 },
+            "exponent": { "type": "number", "minimum": 0.25, "maximum": 4 }
+          }
+        },
+        "streak": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["startAt", "perStep", "cap"],
+          "properties": {
+            "startAt": { "type": "integer", "minimum": 2, "maximum": 20 },
+            "perStep": { "type": "number", "minimum": 0, "maximum": 1 },
+            "cap": { "type": "number", "minimum": 0, "maximum": 3 }
+          }
+        },
+        "wrongPenalty": { "type": "integer", "minimum": -100000, "maximum": 0 }
+      }
+    },
+    "wager": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "min", "max"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "min": { "type": "integer", "minimum": 0 },
+        "max": { "type": "integer", "minimum": 1, "maximum": 100000 }
+      }
+    },
+    "team": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "size"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "size": { "type": "integer", "minimum": 2, "maximum": 4 }
+      }
+    },
+    "buzzer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "lockoutAfterWrong"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "lockoutAfterWrong": { "type": "boolean" }
+      }
+    },
+    "suddenDeath": { "type": "boolean" },
+    "bingo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "size"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "size": { "type": "integer", "minimum": 3, "maximum": 6 }
+      }
+    },
+    "tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sliderPct", "mapKm"],
+      "properties": {
+        "sliderPct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "mapKm": { "type": "number", "minimum": 0, "maximum": 20000 }
+      }
+    }
+  }
+}

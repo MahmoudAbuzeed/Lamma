@@ -1,0 +1,107 @@
+{
+  "id": "pictureclick-2",
+  "title": "Parts of a football pitch",
+  "description": "Parts of a football pitch",
+  "lang": "en",
+  "format": "PICTURE_CLICK",
+  "category": "sports",
+  "subcategory": "football-world",
+  "difficulty": "MEDIUM",
+  "status": "LAB",
+  "doc": {
+    "version": 1,
+    "format": "PICTURE_CLICK",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 90
+    },
+    "media": [
+      {
+        "id": "img9",
+        "assetId": "fx-img-009",
+        "kind": "image"
+      }
+    ],
+    "image": {
+      "mediaId": "img9",
+      "width": 1200,
+      "height": 800
+    },
+    "regions": [
+      {
+        "id": "r-penalty",
+        "shape": {
+          "type": "rect",
+          "x": 50,
+          "y": 100,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-penalty"
+      },
+      {
+        "id": "r-corner",
+        "shape": {
+          "type": "rect",
+          "x": 250,
+          "y": 400,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-corner"
+      },
+      {
+        "id": "r-centre",
+        "shape": {
+          "type": "rect",
+          "x": 450,
+          "y": 100,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-centre"
+      }
+    ],
+    "items": [
+      {
+        "id": "t0",
+        "prompt": {
+          "kind": "text",
+          "text": "Penalty spot"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-penalty"
+      },
+      {
+        "id": "t1",
+        "prompt": {
+          "kind": "text",
+          "text": "Corner arc"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-corner"
+      },
+      {
+        "id": "t2",
+        "prompt": {
+          "kind": "text",
+          "text": "Centre circle"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-centre"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:pictureclick-2"
+  ]
+}

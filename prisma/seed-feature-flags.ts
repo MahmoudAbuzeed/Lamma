@@ -1,0 +1,202 @@
+/**
+ * Upserted on `key` so a re-seed never overrides a flag toggled from the admin
+ * console. Code reads flags with isEnabled() (missing → ON) unless noted.
+ */
+import { PrismaClient } from '@prisma/client';
+
+interface FeatureFlagSeed {
+  key: string;
+  label: string;
+  category: string;
+  enabled: boolean;
+}
+
+export const FEATURE_FLAGS: FeatureFlagSeed[] = [
+  // Product surfaces
+  { key: 'rooms', label: 'Live rooms', category: 'modules', enabled: true },
+  {
+    key: 'video_rooms',
+    label: 'Video in rooms (audio-only when off)',
+    category: 'modules',
+    enabled: true,
+  },
+  {
+    key: 'public_rooms',
+    label: 'Public room lobby',
+    category: 'modules',
+    enabled: true,
+  },
+  {
+    key: 'showdown',
+    label: 'Showdown 1v1',
+    category: 'modules',
+    enabled: true,
+  },
+  {
+    key: 'studio',
+    label: 'Creator studio',
+    category: 'modules',
+    enabled: true,
+  },
+  {
+    key: 'mode_builder',
+    label: 'User-authored modes',
+    category: 'modules',
+    enabled: true,
+  },
+  { key: 'playlists', label: 'Playlists', category: 'modules', enabled: true },
+  {
+    key: 'daily_dose',
+    label: 'Daily Dose',
+    category: 'modules',
+    enabled: true,
+  },
+  {
+    key: 'leagues',
+    label: 'Weekly leagues',
+    category: 'modules',
+    enabled: true,
+  },
+  { key: 'badges', label: 'Badges', category: 'modules', enabled: true },
+  {
+    key: 'push',
+    label: 'Push notifications',
+    category: 'modules',
+    enabled: true,
+  },
+  {
+    key: 'guest_play',
+    label: 'Guest play before sign-up',
+    category: 'modules',
+    enabled: true,
+  },
+  // AI
+  {
+    key: 'ai_enabled',
+    label: 'AI provider (master kill-switch)',
+    category: 'ai',
+    enabled: true,
+  },
+  {
+    key: 'ai_drafts',
+    label: 'AI quiz drafting in the studio',
+    category: 'ai',
+    enabled: true,
+  },
+  {
+    key: 'ai_host',
+    label: 'AI host lines and voice',
+    category: 'ai',
+    enabled: true,
+  },
+  {
+    key: 'ai_pre_review',
+    label: 'AI pre-review before Quiz Lab',
+    category: 'ai',
+    enabled: true,
+  },
+  {
+    key: 'ai_referee',
+    label: 'AI referee for disputed answers',
+    category: 'ai',
+    enabled: true,
+  },
+  // Inputs and media
+  {
+    key: 'handwriting_input',
+    label: 'Handwriting answers',
+    category: 'inputs',
+    enabled: true,
+  },
+  {
+    key: 'voice_input',
+    label: 'Voice answers',
+    category: 'inputs',
+    enabled: true,
+  },
+  {
+    key: 'audio_prompts',
+    label: 'Audio prompts in quizzes',
+    category: 'inputs',
+    enabled: true,
+  },
+  {
+    key: 'video_prompts',
+    label: 'Video prompts in quizzes (v1.1)',
+    category: 'inputs',
+    enabled: false,
+  },
+  // Monetization: everything off until phase 1 (isExplicitlyEnabled, fail-closed)
+  {
+    key: 'subscription',
+    label: 'Payments and subscriptions',
+    category: 'payments',
+    enabled: false,
+  },
+  {
+    key: 'payment_revenuecat',
+    label: 'Store purchases via RevenueCat',
+    category: 'payments',
+    enabled: false,
+  },
+  {
+    key: 'payment_paymob',
+    label: 'Paymob (EGP)',
+    category: 'payments',
+    enabled: false,
+  },
+  {
+    key: 'coins_store',
+    label: 'Coin store (cosmetics)',
+    category: 'payments',
+    enabled: false,
+  },
+  {
+    key: 'gifting',
+    label: 'Room gifting',
+    category: 'payments',
+    enabled: false,
+  },
+  // Anti-abuse
+  {
+    key: 'signup_block_disposable',
+    label: 'Block disposable emails',
+    category: 'anti_abuse',
+    enabled: true,
+  },
+  {
+    key: 'signup_ip_velocity',
+    label: 'Signup IP velocity limit',
+    category: 'anti_abuse',
+    enabled: true,
+  },
+  {
+    key: 'signup_captcha',
+    label: 'Signup CAPTCHA (Turnstile)',
+    category: 'anti_abuse',
+    enabled: false,
+  },
+  {
+    key: 'signup_pow',
+    label: 'Signup proof-of-work',
+    category: 'anti_abuse',
+    enabled: true,
+  },
+];
+
+export async function seedFeatureFlags(prisma: PrismaClient): Promise<void> {
+  for (const flag of FEATURE_FLAGS) {
+    await prisma.featureFlag.upsert({
+      where: { key: flag.key },
+      update: { label: flag.label, category: flag.category },
+      create: {
+        key: flag.key,
+        label: flag.label,
+        description: `Controls: ${flag.label.toLowerCase()}`,
+        enabled: flag.enabled,
+        category: flag.category,
+      },
+    });
+  }
+  console.log(`Seeded ${FEATURE_FLAGS.length} feature flags`);
+}

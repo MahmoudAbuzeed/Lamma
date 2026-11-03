@@ -1,0 +1,110 @@
+{
+  "id": "mcq-5",
+  "title": "فوازير الإيموجي",
+  "description": "خمن من الإيموجي",
+  "lang": "ar-SA",
+  "format": "MULTIPLE_CHOICE",
+  "category": "just-for-fun",
+  "subcategory": "emoji",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq",
+        "emoji",
+        "slider"
+      ]
+    },
+    "items": [
+      {
+        "id": "e1",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🦁👑"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e1a",
+              "text": "الأسد الملك"
+            },
+            {
+              "id": "e1b",
+              "text": "الكتاب الأدغال"
+            },
+            {
+              "id": "e1c",
+              "text": "مدغشقر"
+            }
+          ],
+          "correctOptionId": "e1a"
+        }
+      },
+      {
+        "id": "e2",
+        "prompt": {
+          "kind": "text",
+          "text": "أي إيموجي يمثل الكويت؟"
+        },
+        "input": {
+          "kind": "emoji",
+          "emojiOptions": [
+            "🇰🇼",
+            "🇶🇦",
+            "🇧🇭",
+            "🇴🇲"
+          ],
+          "correctEmoji": "🇰🇼"
+        }
+      },
+      {
+        "id": "e3",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🚢🧊💔"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e3a",
+              "text": "تايتانيك"
+            },
+            {
+              "id": "e3b",
+              "text": "فروزن"
+            }
+          ],
+          "correctOptionId": "e3a"
+        }
+      },
+      {
+        "id": "e4",
+        "prompt": {
+          "kind": "text",
+          "text": "كم عدد الدول العربية؟"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 10,
+            "max": 30,
+            "step": 1
+          },
+          "correctValue": 22,
+          "tolerance": {
+            "abs": 1
+          }
+        }
+      }
+    ]
+  },
+  "tags": [
+    "fixture:mcq-5"
+  ]
+}

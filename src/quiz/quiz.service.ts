@@ -1,0 +1,1462 @@
+import { randomBytes } from 'crypto';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
+import { Difficulty, Prisma, QuizFormat, QuizStatus } from '@prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+import { RedisService } from '../redis/redis.service';
+import { AuditService } from '../audit/audit.service';
+import { EntitlementService } from '../subscription/entitlement.service';
+import {
+  DEFAULT_MATCH,
+  matchTyped,
+  normalize,
+} from '../answer-match/normalize';
+import { FeatureFlagService } from '../feature-flag/feature-flag.service';
+import { JsonSchemaService } from '../common/schema/json-schema.service';
+import { ModeService } from '../mode/mode.service';
+import { MediaService } from '../media/media.service';
+import { AiService } from '../ai/ai.service';
+import { QueueService } from '../queue/queue.service';
+import { QUEUES } from '../queue/queue.constants';
+import { GamificationService } from '../gamification/gamification.service';
+import { scorePlay, PlayScoreItem } from '../scoring/scoring';
+import type { ModeRules } from '../mode/mode-rules';
+import {
+  bingoSize,
+  buildCard,
+  countLines,
+  lineBonus,
+  type BingoCard,
+} from '../mode/bingo';
+import {
+  FORMAT_INPUTS,
+  QuizDocument,
+  checkAnswer,
+  computeAnswerKeys,
+  itemDifficulty,
+  revealFor,
+  sanitizeDocument,
+  validateDocumentSemantics,
+  AnswerPayload,
+  matchOptionsOf,
+  TEXT_INPUTS,
+} from './quiz-document';
+import {
+  CheckItemDto,
+  CreateQuizDto,
+  LeaderboardQuery,
+  ListQuizzesQuery,
+  SubmitPlayDto,
+  UpdateDraftDto,
+  BingoCardQuery,
+  AddCollaboratorDto,
+  DisputeDto,
+  AnalyticsQuery,
+} from './dto/quiz.dto';
+
+const DISPUTES_PER_DAY = 20;
+
+const REFEREE_SYSTEM = `You are the referee of a trivia game. A player typed an answer that the matcher did not accept. Decide whether it should count as correct for the canonical answer. Accept: transliterations between Arabic and Latin script, alternative official or widely used names and nicknames, dialect spellings, unambiguous misspellings, a missing or extra article or title. Reject: a different entity, an answer that is only partly right, an answer that could mean several things, or a guess that merely shares letters. Reply with JSON only: {"accepted":true|false,"reason":"short reason in the quiz language","alias":"the typed answer cleaned up, when accepted"}.`;
+
+export const PUBLIC_STATUSES: QuizStatus[] = [
+  'LAB',
+  'CURATOR_PICK',
+  'EDITOR_PICK',
+  'FEATURED',
+];
+
+/** First publishes per calendar month by creator trust level. */
+const MONTHLY_PUBLISH_LIMIT: Record<number, number> = {
+  0: 5,
+  1: 11,
+  2: 25,
+  3: Number.POSITIVE_INFINITY,
+};
+
+const QUIZ_CARD_SELECT = {
+  id: true,
+  title: true,
+  description: true,
+  lang: true,
+  format: true,
+  categoryId: true,
+  subcategoryId: true,
+  tags: true,
+  difficulty: true,
+  status: true,
+  defaultModeId: true,
+  publishedVersion: true,
+  itemCount: true,
+  estimatedSeconds: true,
+  coverMediaId: true,
+  isAiGenerated: true,
+  plays: true,
+  finishes: true,
+  avgScorePct: true,
+  ratingSum: true,
+  ratingCount: true,
+  favoritesCount: true,
+  commentsCount: true,
+  publishedAt: true,
+  featuredAt: true,
+  createdAt: true,
+  updatedAt: true,
+  author: { select: { id: true, name: true, username: true, avatarUrl: true } },
+  category: { select: { id: true, slug: true, nameAr: true, nameEn: true } },
+  subcategory: { select: { id: true, slug: true, nameAr: true, nameEn: true } },
+} satisfies Prisma.QuizSelect;
+
+export function emptyDocument(format: QuizFormat): QuizDocument {
+  const inputs = FORMAT_INPUTS[format];
+  return {
+    version: 1,
+    format,
+    settings: { defaultInput: inputs[0], allowedInputs: [inputs[0]] },
+    items: [],
+  };
+}
+
+function estimateSeconds(doc: QuizDocument): number {
+  if (doc.settings.timeLimitSec) return doc.settings.timeLimitSec;
+  const perItem: Partial<Record<QuizFormat, number>> = {
+    GRID: 25,
+    ORDER_UP: 20,
+    SORTABLE: 15,
+    MAP: 12,
+  };
+  return Math.max(30, doc.items.length * (perItem[doc.format] ?? 10));
+}
+
+@Injectable()
+export class QuizService {
+  private readonly logger = new Logger(QuizService.name);
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly flags: FeatureFlagService,
+    private readonly schema: JsonSchemaService,
+    private readonly modes: ModeService,
+    private readonly media: MediaService,
+    private readonly ai: AiService,
+    private readonly queues: QueueService,
+    private readonly gamification: GamificationService,
+    private readonly redis: RedisService,
+    private readonly audit: AuditService,
+    private readonly entitlements: EntitlementService,
+  ) {}
+
+  /** JSON Schema check only (used by the AI drafter before semantic validation). */
+  validateDocumentSchemaOnly(doc: unknown, format: QuizFormat): string[] {
+    const errors = this.schema.validate('quiz-document', doc);
+    if ((doc as { format?: string })?.format !== format)
+      errors.push('format mismatch');
+    return errors;
+  }
+
+  // ─── Validation ───────────────────────────────────────────────────
+
+  /** Schema + semantic validation. Throws 400 with the list of problems. */
+  validateDocument(doc: unknown, format: QuizFormat): QuizDocument {
+    const schemaErrors = this.schema.validate('quiz-document', doc);
+    if (schemaErrors.length) {
+      throw new BadRequestException({
+        message: 'Invalid quiz document',
+        code: 'INVALID_DOCUMENT',
+        errors: schemaErrors,
+      });
+    }
+    const typed = doc as QuizDocument;
+    if (typed.format !== format) {
+      throw new BadRequestException({
+        message: 'Document format does not match the quiz',
+        code: 'INVALID_DOCUMENT',
+      });
+    }
+    const semantic = validateDocumentSemantics(typed);
+    if (semantic.length) {
+      throw new BadRequestException({
+        message: 'Invalid quiz document',
+        code: 'INVALID_DOCUMENT',
+        errors: semantic,
+      });
+    }
+    return typed;
+  }
+
+  // ─── Studio: drafts and publishing ────────────────────────────────
+
+  async createDraft(userId: string, dto: CreateQuizDto) {
+    if (!this.flags.isEnabled('studio'))
+      throw new ForbiddenException('The studio is currently unavailable');
+    const doc = dto.doc
+      ? this.validateDocumentLoose(dto.doc, dto.format)
+      : emptyDocument(dto.format);
+    const quiz = await this.prisma.quiz.create({
+      data: {
+        authorId: userId,
+        title: dto.title,
+        description: dto.description,
+        lang: dto.lang ?? 'ar-EG',
+        format: dto.format,
+        categoryId: dto.categoryId,
+        subcategoryId: dto.subcategoryId,
+        tags: dto.tags ?? [],
+        difficulty: dto.difficulty ?? 'MEDIUM',
+        itemCount: doc.items.length,
+        versions: {
+          create: {
+            version: 1,
+            doc: doc as unknown as Prisma.InputJsonValue,
+            itemCount: doc.items.length,
+          },
+        },
+      },
+      select: QUIZ_CARD_SELECT,
+    });
+    return { ...quiz, draftVersion: 1, doc };
+  }
+
+  /** Drafts are saved even when semantically incomplete; only the schema shape is enforced. */
+  private validateDocumentLoose(
+    doc: unknown,
+    format: QuizFormat,
+  ): QuizDocument {
+    const schemaErrors = this.schema.validate('quiz-document', doc);
+    if (schemaErrors.length) {
+      throw new BadRequestException({
+        message: 'Invalid quiz document',
+        code: 'INVALID_DOCUMENT',
+        errors: schemaErrors,
+      });
+    }
+    const typed = doc as QuizDocument;
+    if (typed.format !== format) {
+      throw new BadRequestException({
+        message: 'Document format does not match the quiz',
+        code: 'INVALID_DOCUMENT',
+      });
+    }
+    return typed;
+  }
+
+  private async editable(userId: string, quizId: string) {
+    const quiz = await this.prisma.quiz.findUnique({
+      where: { id: quizId },
+      select: {
+        id: true,
+        authorId: true,
+        format: true,
+        status: true,
+        draftVersion: true,
+        publishedVersion: true,
+        publishedAt: true,
+        collaborators: { select: { userId: true } },
+      },
+    });
+    if (!quiz || quiz.status === 'REMOVED')
+      throw new NotFoundException('Quiz not found');
+    const allowed =
+      quiz.authorId === userId ||
+      quiz.collaborators.some((c) => c.userId === userId);
+    if (!allowed) throw new ForbiddenException('Not your quiz');
+    return quiz;
+  }
+
+  async getDraft(userId: string, quizId: string) {
+    const quiz = await this.editable(userId, quizId);
+    const [card, version] = await Promise.all([
+      this.prisma.quiz.findUnique({
+        where: { id: quizId },
+        select: QUIZ_CARD_SELECT,
+      }),
+      this.prisma.quizVersion.findUnique({
+        where: { quizId_version: { quizId, version: quiz.draftVersion } },
+      }),
+    ]);
+    const doc = (version?.doc ??
+      emptyDocument(quiz.format)) as unknown as QuizDocument;
+    return {
+      ...card,
+      draftVersion: quiz.draftVersion,
+      doc,
+      problems: validateDocumentSemantics(doc),
+    };
+  }
+
+  async updateDraft(userId: string, quizId: string, dto: UpdateDraftDto) {
+    const quiz = await this.editable(userId, quizId);
+    const doc = dto.doc
+      ? this.validateDocumentLoose(dto.doc, quiz.format)
+      : undefined;
+    await this.prisma.$transaction(async (tx) => {
+      await tx.quiz.update({
+        where: { id: quizId },
+        data: {
+          ...(dto.title && { title: dto.title }),
+          ...(dto.description !== undefined && {
+            description: dto.description,
+          }),
+          ...(dto.categoryId !== undefined && { categoryId: dto.categoryId }),
+          ...(dto.subcategoryId !== undefined && {
+            subcategoryId: dto.subcategoryId,
+          }),
+          ...(dto.tags && { tags: dto.tags }),
+          ...(dto.difficulty && { difficulty: dto.difficulty }),
+          ...(dto.defaultModeId !== undefined && {
+            defaultModeId: dto.defaultModeId,
+          }),
+          ...(doc &&
+            quiz.publishedVersion === 0 && { itemCount: doc.items.length }),
+        },
+      });
+      if (doc) {
+        await tx.quizVersion.upsert({
+          where: { quizId_version: { quizId, version: quiz.draftVersion } },
+          update: {
+            doc: doc as unknown as Prisma.InputJsonValue,
+            itemCount: doc.items.length,
+          },
+          create: {
+            quizId,
+            version: quiz.draftVersion,
+            doc: doc as unknown as Prisma.InputJsonValue,
+            itemCount: doc.items.length,
+          },
+        });
+      }
+    });
+    return this.getDraft(userId, quizId);
+  }
+
+  async publish(userId: string, quizId: string) {
+    const quiz = await this.editable(userId, quizId);
+    const version = await this.prisma.quizVersion.findUnique({
+      where: { quizId_version: { quizId, version: quiz.draftVersion } },
+    });
+    if (!version) throw new BadRequestException('Nothing to publish');
+    const doc = this.validateDocument(version.doc, quiz.format);
+    if (doc.items.length < 1)
+      throw new BadRequestException('Add at least one item before publishing');
+
+    if (!quiz.publishedAt) await this.assertPublishQuota(userId);
+
+    const keys = computeAnswerKeys(doc);
+    const next = quiz.draftVersion + 1;
+    // First publish (or a re-publish of a flagged quiz) goes through AI pre-review when
+    // available; later re-publishes keep their curation status.
+    let status: QuizStatus = quiz.status;
+    if (quiz.status === 'DRAFT' || quiz.status === 'REVIEW') {
+      const review =
+        this.flags.isEnabled('ai_pre_review') && this.ai.isAvailable();
+      status = review ? 'REVIEW' : 'LAB';
+    }
+
+    await this.prisma.$transaction([
+      this.prisma.quizVersion.update({
+        where: { id: version.id },
+        data: {
+          answerKeys: keys as unknown as Prisma.InputJsonValue,
+          publishedAt: new Date(),
+          itemCount: doc.items.length,
+        },
+      }),
+      this.prisma.quizVersion.create({
+        data: {
+          quizId,
+          version: next,
+          doc: doc as unknown as Prisma.InputJsonValue,
+          itemCount: doc.items.length,
+        },
+      }),
+      this.prisma.quiz.update({
+        where: { id: quizId },
+        data: {
+          status,
+          publishedVersion: quiz.draftVersion,
+          draftVersion: next,
+          itemCount: doc.items.length,
+          estimatedSeconds: estimateSeconds(doc),
+          ...(!quiz.publishedAt && { publishedAt: new Date() }),
+        },
+      }),
+    ]);
+    void this.gamification.onPublish(userId).catch(() => undefined);
+    if (status === 'REVIEW') {
+      await this.queues.add(
+        QUEUES.PRE_REVIEW,
+        'review',
+        { quizId, version: quiz.draftVersion },
+        { jobId: `prereview-${quizId}-${quiz.draftVersion}` },
+      );
+    }
+    return this.getPublic(quizId, userId);
+  }
+
+  private async assertPublishQuota(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { trustLevel: true, isAdmin: true, isGuest: true },
+    });
+    if (!user) throw new ForbiddenException();
+    if (user.isGuest)
+      throw new ForbiddenException({
+        message: 'Sign in to publish quizzes',
+        code: 'GUEST_RESTRICTED',
+      });
+    if (user.isAdmin) return;
+    const limit = MONTHLY_PUBLISH_LIMIT[Math.min(user.trustLevel, 3)] ?? 5;
+    const monthStart = new Date();
+    monthStart.setUTCDate(1);
+    monthStart.setUTCHours(0, 0, 0, 0);
+    const used = await this.prisma.quiz.count({
+      where: { authorId: userId, publishedAt: { gte: monthStart } },
+    });
+    if (used >= limit) {
+      throw new ForbiddenException({
+        message: `You can publish ${limit} new quizzes per month at your current level`,
+        code: 'PUBLISH_QUOTA',
+      });
+    }
+  }
+
+  async mine(userId: string) {
+    return this.prisma.quiz.findMany({
+      where: {
+        OR: [{ authorId: userId }, { collaborators: { some: { userId } } }],
+        status: { not: 'REMOVED' },
+      },
+      select: QUIZ_CARD_SELECT,
+      orderBy: { updatedAt: 'desc' },
+      take: 200,
+    });
+  }
+
+  async remove(userId: string, quizId: string) {
+    const quiz = await this.editable(userId, quizId);
+    if (quiz.authorId !== userId)
+      throw new ForbiddenException('Only the author can remove a quiz');
+    await this.prisma.quiz.update({
+      where: { id: quizId },
+      data: { status: 'REMOVED', removedAt: new Date() },
+    });
+    return { removed: true };
+  }
+
+  // ─── Public reads ─────────────────────────────────────────────────
+
+  async list(q: ListQuizzesQuery) {
+    const limit = q.limit ?? 20;
+    const where: Prisma.QuizWhereInput = {
+      status: q.sort === 'featured' ? 'FEATURED' : { in: PUBLIC_STATUSES },
+      ...(q.lang && { lang: q.lang }),
+      ...(q.format && { format: q.format }),
+      ...(q.categoryId && { categoryId: q.categoryId }),
+      ...(q.subcategoryId && { subcategoryId: q.subcategoryId }),
+      ...(q.authorId && { authorId: q.authorId }),
+    };
+    const orderBy: Prisma.QuizOrderByWithRelationInput[] =
+      q.sort === 'popular'
+        ? [{ plays: 'desc' }, { id: 'asc' }]
+        : q.sort === 'rating'
+          ? [{ ratingSum: 'desc' }, { id: 'asc' }]
+          : q.sort === 'featured'
+            ? [{ featuredAt: 'desc' }, { id: 'asc' }]
+            : [{ publishedAt: 'desc' }, { id: 'asc' }];
+    const items = await this.prisma.quiz.findMany({
+      where,
+      select: QUIZ_CARD_SELECT,
+      orderBy,
+      take: limit + 1,
+      ...(q.cursor && { cursor: { id: q.cursor }, skip: 1 }),
+    });
+    const hasMore = items.length > limit;
+    const page = hasMore ? items.slice(0, limit) : items;
+    return {
+      items: page,
+      nextCursor: hasMore ? page[page.length - 1].id : null,
+    };
+  }
+
+  /** Public view: card + sanitized published document + answer keys + compatible modes. */
+  async getPublic(quizId: string, userId?: string) {
+    const quiz = await this.prisma.quiz.findUnique({
+      where: { id: quizId },
+      select: QUIZ_CARD_SELECT,
+    });
+    if (!quiz || quiz.status === 'REMOVED')
+      throw new NotFoundException('Quiz not found');
+    const isOwner = userId !== undefined && quiz.author.id === userId;
+    if (!PUBLIC_STATUSES.includes(quiz.status) && !isOwner)
+      throw new NotFoundException('Quiz not found');
+    if (quiz.publishedVersion === 0) {
+      return {
+        ...quiz,
+        doc: null,
+        answerKeys: null,
+        modes: await this.modes.list(quiz.format),
+        myBest: null,
+      };
+    }
+    const version = await this.prisma.quizVersion.findUnique({
+      where: { quizId_version: { quizId, version: quiz.publishedVersion } },
+      select: { doc: true, answerKeys: true, version: true },
+    });
+    if (!version) throw new NotFoundException('Quiz version missing');
+    const doc = version.doc as unknown as QuizDocument;
+    const [modes, myBest, preload] = await Promise.all([
+      this.modes.list(quiz.format),
+      userId
+        ? this.prisma.leaderboardEntry.findMany({
+            where: { quizId, userId },
+            select: { modeId: true, bestScore: true, bestTimeMs: true },
+          })
+        : Promise.resolve([]),
+      this.media.manifestFor(doc),
+    ]);
+    return {
+      ...quiz,
+      doc: sanitizeDocument(doc),
+      answerKeys: version.answerKeys,
+      modes,
+      myBest,
+      preload,
+    };
+  }
+
+  // ─── Play ─────────────────────────────────────────────────────────
+
+  private async loadForPlay(quizId: string, version: number) {
+    const quiz = await this.prisma.quiz.findUnique({
+      where: { id: quizId },
+      select: {
+        id: true,
+        status: true,
+        format: true,
+        difficulty: true,
+        publishedVersion: true,
+        authorId: true,
+      },
+    });
+    if (!quiz || quiz.status === 'REMOVED')
+      throw new NotFoundException('Quiz not found');
+    const row = await this.prisma.quizVersion.findUnique({
+      where: { quizId_version: { quizId, version } },
+      select: { doc: true, publishedAt: true },
+    });
+    if (!row) throw new NotFoundException('Quiz version not found');
+    return {
+      quiz,
+      doc: row.doc as unknown as QuizDocument,
+      published: !!row.publishedAt,
+    };
+  }
+
+  async checkItem(userId: string, quizId: string, dto: CheckItemDto) {
+    const { quiz, doc, published } = await this.loadForPlay(
+      quizId,
+      dto.version,
+    );
+    if (!published && quiz.authorId !== userId)
+      throw new NotFoundException('Quiz version not found');
+    const item = doc.items.find((i) => i.id === dto.itemId);
+    if (!item) throw new NotFoundException('Item not found');
+    const mode = dto.modeId
+      ? await this.modes.getBySlugOrId(dto.modeId)
+      : await this.modes.getBySlugOrId('classic');
+    const rules = this.modes.rulesOf(mode);
+    const res = checkAnswer(
+      doc,
+      item,
+      dto.payload as AnswerPayload,
+      rules.tolerance,
+    );
+    return {
+      ...res,
+      reveal: revealFor(item),
+      explanation: item.explanation ?? null,
+    };
+  }
+
+  /** Builds (or rejects) the Bingo card for a play of this quiz under these rules. */
+  private bingoCardFor(
+    doc: QuizDocument,
+    rules: ModeRules,
+    cardSeed?: string,
+  ): BingoCard | null {
+    if (!rules.bingo.enabled) return null;
+    const size = bingoSize((doc.pool ?? []).length, rules.bingo.size);
+    if (!size)
+      throw new BadRequestException({
+        message: 'This quiz has too few pool options for a Bingo card',
+        code: 'BINGO_POOL_TOO_SMALL',
+      });
+    if (!cardSeed)
+      throw new BadRequestException({
+        message:
+          'cardSeed is required: deal a card with GET /quizzes/:id/bingo-card',
+        code: 'BINGO_CARD_REQUIRED',
+      });
+    const answers = doc.items
+      .filter((i) => !i.extra)
+      .map((i) => i.poolOptionId)
+      .filter((id): id is string => !!id);
+    return buildCard(
+      cardSeed,
+      size,
+      answers,
+      (doc.pool ?? []).map((o) => o.id),
+    );
+  }
+
+  async bingoCard(userId: string, quizId: string, q: BingoCardQuery) {
+    const version =
+      q.version ??
+      (
+        await this.prisma.quiz.findUnique({
+          where: { id: quizId },
+          select: { publishedVersion: true },
+        })
+      )?.publishedVersion;
+    if (!version) throw new NotFoundException('Quiz not published');
+    const { quiz, doc, published } = await this.loadForPlay(quizId, version);
+    if (!published && quiz.authorId !== userId)
+      throw new NotFoundException('Quiz version not found');
+    const mode = await this.modes.getBySlugOrId(q.modeId);
+    const rules = this.modes.rulesOf(mode);
+    if (!rules.bingo.enabled)
+      throw new BadRequestException({
+        message: 'Mode is not a Bingo mode',
+        code: 'MODE_NOT_BINGO',
+      });
+    const cardSeed = randomBytes(12).toString('hex');
+    const card = this.bingoCardFor(doc, rules, cardSeed);
+    if (!card) throw new BadRequestException('Mode is not a Bingo mode');
+    const pool = new Map((doc.pool ?? []).map((o) => [o.id, o]));
+    return {
+      cardSeed,
+      size: card.size,
+      cells: card.cells.map((id) => pool.get(id) ?? { id }),
+      lineBonus: lineBonus(card.size, rules.scoring.basePoints),
+    };
+  }
+
+  async submitPlay(userId: string, quizId: string, dto: SubmitPlayDto) {
+    const { quiz, doc, published } = await this.loadForPlay(
+      quizId,
+      dto.version,
+    );
+    if (!published && quiz.authorId !== userId)
+      throw new NotFoundException('Quiz version not found');
+    const mode = await this.modes.getBySlugOrId(dto.modeId);
+    if (!mode.applicableFormats.includes(quiz.format)) {
+      throw new BadRequestException({
+        message: 'Mode does not apply to this format',
+        code: 'MODE_NOT_APPLICABLE',
+      });
+    }
+    const rules = this.modes.rulesOf(mode);
+    const card = this.bingoCardFor(doc, rules, dto.cardSeed);
+    const marked = new Set<string>();
+    let bingoLines = 0;
+    let bingoBonus = 0;
+    let bingoAtItem: number | null = null;
+    const byId = new Map(doc.items.map((i) => [i.id, i]));
+    const seen = new Set<string>();
+    const scored: PlayScoreItem[] = [];
+    const perItemTimeMs =
+      rules.timer.kind === 'perItem' ? rules.timer.seconds * 1000 : undefined;
+    let wrongs = 0;
+    let stopped = false;
+    const results: Array<{
+      itemId: string;
+      isCorrect: boolean;
+      closeness: number;
+      reveal: unknown;
+      payload: unknown;
+    }> = [];
+
+    for (const a of dto.answers) {
+      // Items after a minefield / sudden-death stop count as unanswered.
+      if (stopped) break;
+      if (seen.has(a.itemId))
+        throw new BadRequestException(`Duplicate answer for item ${a.itemId}`);
+      const item = byId.get(a.itemId);
+      if (!item) throw new BadRequestException(`Unknown item ${a.itemId}`);
+      seen.add(a.itemId);
+      const check = checkAnswer(
+        doc,
+        item,
+        a.payload as AnswerPayload,
+        rules.tolerance,
+      );
+      if (!check.isCorrect) {
+        wrongs += 1;
+        if (
+          (rules.minefield.enabled && wrongs >= rules.minefield.lives) ||
+          rules.suddenDeath
+        )
+          stopped = true;
+      } else if (
+        card &&
+        item.poolOptionId &&
+        card.cells.includes(item.poolOptionId)
+      ) {
+        marked.add(item.poolOptionId);
+        const lines = countLines(card, marked);
+        if (lines > bingoLines) {
+          bingoBonus +=
+            (lines - bingoLines) *
+            lineBonus(card.size, rules.scoring.basePoints);
+          bingoLines = lines;
+          // The first full line ends the play; later items count as unanswered.
+          if (bingoAtItem === null) {
+            bingoAtItem = scored.length + 1;
+            stopped = true;
+          }
+        }
+      }
+      scored.push({
+        itemId: item.id,
+        isCorrect: check.isCorrect,
+        closeness: check.closeness,
+        latencyMs: a.latencyMs,
+        difficulty: itemDifficulty(item, quiz.difficulty),
+        wager: a.wager,
+        extra: item.extra,
+      });
+      results.push({
+        itemId: item.id,
+        isCorrect: check.isCorrect,
+        closeness: check.closeness,
+        reveal: revealFor(item),
+        payload: a.payload,
+      });
+    }
+    // Unanswered (non-extra) items still count toward the total.
+    for (const item of doc.items) {
+      if (!seen.has(item.id) && !item.extra) {
+        scored.push({
+          itemId: item.id,
+          isCorrect: false,
+          latencyMs: 0,
+          difficulty: itemDifficulty(item, quiz.difficulty),
+          extra: false,
+        });
+      }
+    }
+    const score = scorePlay(scored, rules, perItemTimeMs);
+    if (card) {
+      score.score += bingoBonus;
+      score.maxScore += lineBonus(card.size, rules.scoring.basePoints);
+    }
+    const finished = dto.finished ?? true;
+    const pct = score.total ? (score.correct / score.total) * 100 : 0;
+    const xp = Math.min(200, Math.max(0, Math.round(score.score / 50)));
+
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { isGuest: true, country: true },
+    });
+    const countsForLeaderboard =
+      !!user && !user.isGuest && published && finished && !dto.gaveUp;
+
+    const play = await this.prisma.$transaction(async (tx) => {
+      const created = await tx.quizPlay.create({
+        data: {
+          quizId,
+          quizVersion: dto.version,
+          modeId: mode.id,
+          userId,
+          score: score.score,
+          maxScore: score.maxScore,
+          correct: score.correct,
+          total: score.total,
+          durationMs: dto.durationMs,
+          finished,
+          gaveUp: dto.gaveUp ?? false,
+          answers: results as unknown as Prisma.InputJsonValue,
+          context: dto.context ?? 'SOLO',
+        },
+        select: { id: true },
+      });
+      const q = await tx.quiz.findUnique({
+        where: { id: quizId },
+        select: { plays: true, avgScorePct: true },
+      });
+      const plays = (q?.plays ?? 0) + 1;
+      const avg = ((q?.avgScorePct ?? 0) * (plays - 1) + pct) / plays;
+      await tx.quiz.update({
+        where: { id: quizId },
+        data: {
+          plays: { increment: 1 },
+          finishes: finished ? { increment: 1 } : undefined,
+          avgScorePct: avg,
+        },
+      });
+      await tx.mode.update({
+        where: { id: mode.id },
+        data: { plays: { increment: 1 } },
+      });
+      if (xp > 0)
+        await tx.user.update({
+          where: { id: userId },
+          data: { xp: { increment: xp } },
+        });
+      if (countsForLeaderboard) {
+        const existing = await tx.leaderboardEntry.findUnique({
+          where: { quizId_modeId_userId: { quizId, modeId: mode.id, userId } },
+        });
+        const better =
+          !existing ||
+          score.score > existing.bestScore ||
+          (score.score === existing.bestScore &&
+            (existing.bestTimeMs ?? Infinity) > dto.durationMs);
+        if (better) {
+          await tx.leaderboardEntry.upsert({
+            where: {
+              quizId_modeId_userId: { quizId, modeId: mode.id, userId },
+            },
+            update: {
+              bestScore: score.score,
+              bestTimeMs: dto.durationMs,
+              country: user?.country ?? null,
+            },
+            create: {
+              quizId,
+              modeId: mode.id,
+              userId,
+              bestScore: score.score,
+              bestTimeMs: dto.durationMs,
+              country: user?.country ?? null,
+            },
+          });
+        }
+      }
+      return created;
+    });
+
+    const rank = countsForLeaderboard
+      ? (await this.prisma.leaderboardEntry.count({
+          where: { quizId, modeId: mode.id, bestScore: { gt: score.score } },
+        })) + 1
+      : null;
+
+    const progress = await this.gamification
+      .onPlay(userId, !!user?.isGuest, {
+        quizId,
+        score: score.score,
+        maxScore: score.maxScore,
+        correct: score.correct,
+        total: score.total,
+        finished,
+        xp,
+        context: dto.context ?? 'SOLO',
+      })
+      .catch(() => null);
+
+    return {
+      playId: play.id,
+      bingo: card
+        ? {
+            size: card.size,
+            cells: card.cells,
+            marked: [...marked],
+            lines: bingoLines,
+            bingoAtItem,
+            bonus: bingoBonus,
+          }
+        : null,
+      score: score.score,
+      maxScore: score.maxScore,
+      correct: score.correct,
+      total: score.total,
+      bestStreak: score.bestStreak,
+      xpAwarded: xp,
+      rank,
+      progress,
+      perItem: score.perItem.map((p) => ({
+        ...p,
+        ...results.find((r) => r.itemId === p.itemId),
+      })),
+    };
+  }
+
+  // ─── Collaborators ────────────────────────────────────────────────
+
+  async collaborators(userId: string, quizId: string) {
+    await this.editable(userId, quizId);
+    const rows = await this.prisma.quizCollaborator.findMany({
+      where: { quizId },
+      include: {
+        user: {
+          select: { id: true, name: true, username: true, avatarUrl: true },
+        },
+      },
+      orderBy: { createdAt: 'asc' },
+    });
+    return rows.map((r) => ({ ...r.user, role: r.role, since: r.createdAt }));
+  }
+
+  async addCollaborator(
+    userId: string,
+    quizId: string,
+    dto: AddCollaboratorDto,
+  ) {
+    const quiz = await this.editable(userId, quizId);
+    if (quiz.authorId !== userId)
+      throw new ForbiddenException('Only the author can add collaborators');
+    if (!dto.userId && !dto.username)
+      throw new BadRequestException('userId or username is required');
+    const target = await this.prisma.user.findFirst({
+      where: dto.userId ? { id: dto.userId } : { username: dto.username },
+      select: { id: true, isGuest: true, isBanned: true },
+    });
+    if (!target || target.isGuest || target.isBanned)
+      throw new NotFoundException('User not found');
+    if (target.id === userId)
+      throw new BadRequestException('You are the author');
+    const count = await this.prisma.quizCollaborator.count({
+      where: { quizId },
+    });
+    if (count >= 10)
+      throw new BadRequestException({
+        message: 'At most 10 collaborators',
+        code: 'COLLABORATOR_LIMIT',
+      });
+    await this.prisma.quizCollaborator.upsert({
+      where: { quizId_userId: { quizId, userId: target.id } },
+      update: { role: dto.role ?? 'CO_AUTHOR' },
+      create: { quizId, userId: target.id, role: dto.role ?? 'CO_AUTHOR' },
+    });
+    return this.collaborators(userId, quizId);
+  }
+
+  async removeCollaborator(userId: string, quizId: string, targetId: string) {
+    const quiz = await this.editable(userId, quizId);
+    if (quiz.authorId !== userId && targetId !== userId)
+      throw new ForbiddenException('Only the author can remove collaborators');
+    await this.prisma.quizCollaborator.deleteMany({
+      where: { quizId, userId: targetId },
+    });
+    return { removed: true };
+  }
+
+  // ─── Version history ──────────────────────────────────────────────
+
+  async versions(userId: string, quizId: string) {
+    const quiz = await this.editable(userId, quizId);
+    const rows = await this.prisma.quizVersion.findMany({
+      where: { quizId },
+      select: {
+        version: true,
+        itemCount: true,
+        changelog: true,
+        publishedAt: true,
+        createdAt: true,
+      },
+      orderBy: { version: 'desc' },
+    });
+    return rows.map((r) => ({
+      ...r,
+      isDraft: r.version === quiz.draftVersion,
+      isLive: r.version === quiz.publishedVersion,
+    }));
+  }
+
+  async version(userId: string, quizId: string, version: number) {
+    await this.editable(userId, quizId);
+    const row = await this.prisma.quizVersion.findUnique({
+      where: { quizId_version: { quizId, version } },
+    });
+    if (!row) throw new NotFoundException('Version not found');
+    return row;
+  }
+
+  /** Copies an older version's document into the current draft. */
+  async restoreVersion(userId: string, quizId: string, version: number) {
+    const quiz = await this.editable(userId, quizId);
+    const row = await this.prisma.quizVersion.findUnique({
+      where: { quizId_version: { quizId, version } },
+      select: { doc: true, itemCount: true },
+    });
+    if (!row) throw new NotFoundException('Version not found');
+    if (version === quiz.draftVersion) return this.getDraft(userId, quizId);
+    await this.prisma.quizVersion.upsert({
+      where: { quizId_version: { quizId, version: quiz.draftVersion } },
+      update: {
+        doc: row.doc as Prisma.InputJsonValue,
+        itemCount: row.itemCount,
+        changelog: `Restored from v${version}`,
+      },
+      create: {
+        quizId,
+        version: quiz.draftVersion,
+        doc: row.doc as Prisma.InputJsonValue,
+        itemCount: row.itemCount,
+        changelog: `Restored from v${version}`,
+      },
+    });
+    return this.getDraft(userId, quizId);
+  }
+
+  // ─── Creator analytics ────────────────────────────────────────────
+
+  async analytics(userId: string, quizId: string, q: AnalyticsQuery) {
+    const quiz = await this.editable(userId, quizId);
+    const days = q.days ?? 30;
+    const since = new Date(Date.now() - days * 86_400_000);
+    const detailed =
+      !this.flags.isEnabled('subscription') ||
+      (await this.entitlements.has(userId, 'creatorAnalytics'));
+    const [card, totals, byContext, series, matches] = await Promise.all([
+      this.prisma.quiz.findUnique({
+        where: { id: quizId },
+        select: {
+          plays: true,
+          finishes: true,
+          avgScorePct: true,
+          favoritesCount: true,
+          ratingSum: true,
+          ratingCount: true,
+        },
+      }),
+      this.prisma.quizPlay.aggregate({
+        where: { quizId, createdAt: { gte: since } },
+        _count: { _all: true },
+        _avg: { durationMs: true, score: true },
+      }),
+      this.prisma.quizPlay.groupBy({
+        by: ['context'],
+        where: { quizId, createdAt: { gte: since } },
+        _count: { _all: true },
+      }),
+      this.prisma.$queryRaw<
+        Array<{
+          day: Date;
+          plays: bigint;
+          finishes: bigint;
+          pct: number | null;
+        }>
+      >`
+        SELECT date_trunc('day', "createdAt") AS day,
+               count(*) AS plays,
+               count(*) FILTER (WHERE finished) AS finishes,
+               avg(CASE WHEN "maxScore" > 0 THEN score::float / "maxScore" END) AS pct
+        FROM "QuizPlay"
+        WHERE "quizId" = ${quizId} AND "createdAt" >= ${since}
+        GROUP BY 1 ORDER BY 1`,
+      this.prisma.match.count({
+        where: { quizId, status: 'FINISHED', startedAt: { gte: since } },
+      }),
+    ]);
+    const summary = {
+      quizId,
+      days,
+      lifetime: card && {
+        plays: card.plays,
+        finishes: card.finishes,
+        avgScorePct: card.avgScorePct,
+        favorites: card.favoritesCount,
+        rating: card.ratingCount
+          ? Math.round((card.ratingSum / card.ratingCount) * 10) / 10
+          : null,
+        ratingCount: card.ratingCount,
+      },
+      window: {
+        plays: totals._count._all,
+        avgDurationMs: Math.round(totals._avg.durationMs ?? 0),
+        avgScore: Math.round(totals._avg.score ?? 0),
+        byContext: Object.fromEntries(
+          byContext.map((c) => [c.context, c._count._all]),
+        ),
+        liveMatches: matches,
+      },
+      series: series.map((r) => ({
+        day: r.day.toISOString().slice(0, 10),
+        plays: Number(r.plays),
+        finishes: Number(r.finishes),
+        avgPct: r.pct === null ? null : Math.round(r.pct * 100),
+      })),
+    };
+    if (!detailed)
+      return { ...summary, items: null, locked: 'creatorAnalytics' as const };
+
+    const version = await this.prisma.quizVersion.findUnique({
+      where: {
+        quizId_version: {
+          quizId,
+          version: quiz.publishedVersion || quiz.draftVersion,
+        },
+      },
+      select: { doc: true },
+    });
+    const doc = version?.doc as unknown as QuizDocument | undefined;
+    const plays = await this.prisma.quizPlay.findMany({
+      where: { quizId, createdAt: { gte: since } },
+      select: { answers: true, finished: true, gaveUp: true },
+      orderBy: { createdAt: 'desc' },
+      take: 2000,
+    });
+    const perItem = new Map<
+      string,
+      { shown: number; correct: number; wrong: Map<string, number> }
+    >();
+    for (const p of plays) {
+      const results = (p.answers ?? []) as Array<{
+        itemId: string;
+        isCorrect: boolean;
+        payload?: Record<string, unknown>;
+      }>;
+      for (const r of results) {
+        const row = perItem.get(r.itemId) ?? {
+          shown: 0,
+          correct: 0,
+          wrong: new Map<string, number>(),
+        };
+        row.shown += 1;
+        if (r.isCorrect) row.correct += 1;
+        else {
+          const raw =
+            r.payload?.text ??
+            r.payload?.optionId ??
+            r.payload?.regionId ??
+            r.payload?.value ??
+            r.payload?.emoji;
+          const key =
+            typeof raw === 'string'
+              ? normalize(raw, DEFAULT_MATCH) || raw
+              : typeof raw === 'number' || typeof raw === 'boolean'
+                ? String(raw)
+                : null;
+          if (key) row.wrong.set(key, (row.wrong.get(key) ?? 0) + 1);
+        }
+        perItem.set(r.itemId, row);
+      }
+    }
+    const items = (doc?.items ?? []).map((it) => {
+      const row = perItem.get(it.id);
+      return {
+        itemId: it.id,
+        prompt: it.prompt.text ?? null,
+        answer: it.answer?.canonical ?? it.input.correctOptionId ?? null,
+        shown: row?.shown ?? 0,
+        correctRate:
+          row && row.shown ? Math.round((row.correct / row.shown) * 100) : null,
+        popularWrong: row
+          ? [...row.wrong.entries()]
+              .sort((a, b) => b[1] - a[1])
+              .slice(0, 5)
+              .map(([text, count]) => ({ text, count }))
+          : [],
+      };
+    });
+    const gaveUp = plays.filter((p) => p.gaveUp).length;
+    const unfinished = plays.filter((p) => !p.finished).length;
+    return {
+      ...summary,
+      completion: plays.length
+        ? Math.round(
+            ((plays.length - unfinished - gaveUp) / plays.length) * 100,
+          )
+        : null,
+      gaveUpRate: plays.length
+        ? Math.round((gaveUp / plays.length) * 100)
+        : null,
+      items,
+      locked: null,
+    };
+  }
+
+  // ─── AI referee ───────────────────────────────────────────────────
+
+  /**
+   * "I typed X, it should have counted." Exact and fuzzy matching first; the AI
+   * judges the rest. An accepted alias is added to the live version for everyone.
+   */
+  async dispute(userId: string, quizId: string, dto: DisputeDto) {
+    const dayKey = `dispute:${userId}:${new Date().toISOString().slice(0, 10)}`;
+    const used = await this.redis.client.incr(dayKey);
+    if (used === 1) await this.redis.client.expire(dayKey, 86_400);
+    if (used > DISPUTES_PER_DAY)
+      throw new ForbiddenException({
+        message: 'Daily dispute limit reached',
+        code: 'DISPUTE_LIMIT',
+      });
+
+    const meta = await this.prisma.quiz.findUnique({
+      where: { id: quizId },
+      select: {
+        id: true,
+        authorId: true,
+        lang: true,
+        publishedVersion: true,
+        draftVersion: true,
+        status: true,
+      },
+    });
+    if (!meta || !meta.publishedVersion || meta.status === 'REMOVED')
+      throw new NotFoundException('Quiz not found');
+    const version = dto.version ?? meta.publishedVersion;
+    const row = await this.prisma.quizVersion.findUnique({
+      where: { quizId_version: { quizId, version } },
+    });
+    if (!row?.publishedAt)
+      throw new NotFoundException('Quiz version not found');
+    const doc = row.doc as unknown as QuizDocument;
+    const item = doc.items.find((i) => i.id === dto.itemId);
+    if (!item) throw new NotFoundException('Item not found');
+    if (!TEXT_INPUTS.includes(item.input.kind) || !item.answer)
+      throw new BadRequestException({
+        message: 'Only typed answers can be disputed',
+        code: 'NOT_TYPED',
+      });
+    const typed = dto.typed.trim();
+    const opts = matchOptionsOf(doc);
+    if (matchTyped(typed, item.answer, opts).matched)
+      return {
+        accepted: true,
+        source: 'match' as const,
+        alias: null,
+        reason: 'already accepted',
+      };
+
+    let accepted = false;
+    let source: 'fuzzy' | 'ai' | 'rules' = 'rules';
+    let reason = 'no_match';
+    let alias: string | null = null;
+    if (matchTyped(typed, item.answer, { ...opts, fuzzy: true }).matched) {
+      accepted = true;
+      source = 'fuzzy';
+      reason = 'near miss';
+      alias = typed;
+    } else if (this.ai.isAvailable()) {
+      try {
+        const { data } = await this.ai.generateJson<{
+          accepted: boolean;
+          reason?: string;
+          alias?: string;
+        }>({
+          system: REFEREE_SYSTEM,
+          user: JSON.stringify({
+            lang: meta.lang,
+            prompt: item.prompt.text ?? null,
+            hint: item.hint ?? item.columns?.hint ?? null,
+            explanation: item.explanation ?? null,
+            canonical: item.answer.canonical,
+            aliases: item.answer.aliases ?? [],
+            typed,
+          }),
+          tier: 'light',
+          maxTokens: 300,
+          temperature: 0,
+        });
+        accepted = data.accepted === true;
+        source = 'ai';
+        reason =
+          (data.reason ?? '').slice(0, 200) ||
+          (accepted ? 'accepted' : 'rejected');
+        alias = accepted ? data.alias?.trim() || typed : null;
+      } catch (err) {
+        this.logger.warn(`dispute AI skipped: ${(err as Error).message}`);
+      }
+    }
+    if (!accepted || !alias) {
+      void this.audit.log({
+        userId,
+        action: 'quiz.dispute_rejected',
+        resource: 'quiz',
+        resourceId: quizId,
+        metadata: { itemId: item.id, typed, source, reason },
+      });
+      return { accepted: false, source, alias: null, reason };
+    }
+    await this.addAlias(quizId, version, meta.draftVersion, item.id, alias);
+    void this.audit.log({
+      userId,
+      action: 'quiz.alias_added',
+      resource: 'quiz',
+      resourceId: quizId,
+      metadata: { itemId: item.id, typed, alias, source, reason },
+    });
+    return { accepted: true, source, alias, reason };
+  }
+
+  /** Adds an alias to the live version (recomputing its keys) and to the draft when the item still exists there. */
+  private async addAlias(
+    quizId: string,
+    version: number,
+    draftVersion: number,
+    itemId: string,
+    alias: string,
+  ) {
+    const [live, draft] = await Promise.all([
+      this.prisma.quizVersion.findUnique({
+        where: { quizId_version: { quizId, version } },
+      }),
+      this.prisma.quizVersion.findUnique({
+        where: { quizId_version: { quizId, version: draftVersion } },
+      }),
+    ]);
+    const patch = (row: typeof live) => {
+      if (!row) return null;
+      const d = JSON.parse(JSON.stringify(row.doc)) as QuizDocument;
+      const it = d.items.find((i) => i.id === itemId);
+      if (!it?.answer) return null;
+      const aliases = it.answer.aliases ?? [];
+      if (
+        aliases.some(
+          (a) =>
+            normalize(a, DEFAULT_MATCH) === normalize(alias, DEFAULT_MATCH),
+        )
+      )
+        return null;
+      it.answer.aliases = [...aliases, alias];
+      return d;
+    };
+    const liveDoc = patch(live);
+    const draftDoc = draft && draft.version !== version ? patch(draft) : null;
+    await this.prisma.$transaction([
+      ...(liveDoc && live
+        ? [
+            this.prisma.quizVersion.update({
+              where: { id: live.id },
+              data: {
+                doc: liveDoc as unknown as Prisma.InputJsonValue,
+                answerKeys: computeAnswerKeys(
+                  liveDoc,
+                ) as unknown as Prisma.InputJsonValue,
+              },
+            }),
+          ]
+        : []),
+      ...(draftDoc && draft
+        ? [
+            this.prisma.quizVersion.update({
+              where: { id: draft.id },
+              data: { doc: draftDoc as unknown as Prisma.InputJsonValue },
+            }),
+          ]
+        : []),
+    ]);
+  }
+
+  async leaderboard(quizId: string, q: LeaderboardQuery, userId?: string) {
+    const quiz = await this.prisma.quiz.findUnique({
+      where: { id: quizId },
+      select: { id: true, status: true, defaultModeId: true, format: true },
+    });
+    if (!quiz || !PUBLIC_STATUSES.includes(quiz.status))
+      throw new NotFoundException('Quiz not found');
+    const mode = q.modeId
+      ? await this.modes.getBySlugOrId(q.modeId)
+      : await this.modes.getBySlugOrId(quiz.defaultModeId ?? 'classic');
+    const limit = q.limit ?? 50;
+    const me = userId
+      ? await this.prisma.user.findUnique({
+          where: { id: userId },
+          select: { country: true },
+        })
+      : null;
+    const where: Prisma.LeaderboardEntryWhereInput = {
+      quizId,
+      modeId: mode.id,
+      ...(q.scope === 'country' && me?.country && { country: me.country }),
+    };
+    const entries = await this.prisma.leaderboardEntry.findMany({
+      where,
+      orderBy: [
+        { bestScore: 'desc' },
+        { bestTimeMs: 'asc' },
+        { updatedAt: 'asc' },
+      ],
+      take: limit,
+      select: {
+        userId: true,
+        bestScore: true,
+        bestTimeMs: true,
+        country: true,
+        user: { select: { name: true, username: true, avatarUrl: true } },
+      },
+    });
+    let mine: {
+      rank: number;
+      bestScore: number;
+      bestTimeMs: number | null;
+    } | null = null;
+    if (userId) {
+      const own = await this.prisma.leaderboardEntry.findUnique({
+        where: { quizId_modeId_userId: { quizId, modeId: mode.id, userId } },
+      });
+      if (own) {
+        const above = await this.prisma.leaderboardEntry.count({
+          where: { ...where, bestScore: { gt: own.bestScore } },
+        });
+        mine = {
+          rank: above + 1,
+          bestScore: own.bestScore,
+          bestTimeMs: own.bestTimeMs,
+        };
+      }
+    }
+    return {
+      modeId: mode.id,
+      entries: entries.map((e, i) => ({
+        rank: i + 1,
+        userId: e.userId,
+        name: e.user.name,
+        username: e.user.username,
+        avatarUrl: e.user.avatarUrl,
+        bestScore: e.bestScore,
+        bestTimeMs: e.bestTimeMs,
+        country: e.country,
+      })),
+      me: mine,
+    };
+  }
+
+  async myPlays(userId: string, cursor?: string, limit = 20) {
+    const rows = await this.prisma.quizPlay.findMany({
+      where: { userId },
+      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+      take: limit + 1,
+      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
+      select: {
+        id: true,
+        score: true,
+        maxScore: true,
+        correct: true,
+        total: true,
+        durationMs: true,
+        finished: true,
+        gaveUp: true,
+        context: true,
+        createdAt: true,
+        modeId: true,
+        quiz: {
+          select: {
+            id: true,
+            title: true,
+            format: true,
+            lang: true,
+            coverMediaId: true,
+          },
+        },
+      },
+    });
+    const hasMore = rows.length > limit;
+    const page = hasMore ? rows.slice(0, limit) : rows;
+    return {
+      items: page,
+      nextCursor: hasMore ? page[page.length - 1].id : null,
+    };
+  }
+
+  /** Difficulty fallback for items without one. */
+  static defaultDifficulty(): Difficulty {
+    return 'MEDIUM';
+  }
+}

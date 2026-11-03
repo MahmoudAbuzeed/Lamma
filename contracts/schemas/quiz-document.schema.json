@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.lamma/quiz-document.schema.json",
+  "title": "QuizDocument",
+  "description": "Authoring document for one quiz version. Stored in QuizVersion.doc. Clients receive a SANITIZED copy: every `answer`, `correctOptionId`, `correct`, `correctValue`, `correctPoint`, `orderIndex`, `bucketId`, `regionId` and grid cell answer is stripped and replaced by hashed answer keys (see answer-match.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "format", "settings", "items"],
+  "properties": {
+    "version": { "const": 1 },
+    "format": { "$ref": "#/$defs/format" },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defaultInput", "allowedInputs"],
+      "properties": {
+        "timeLimitSec": { "type": "integer", "minimum": 10, "maximum": 3600 },
+        "defaultInput": { "$ref": "#/$defs/inputKind" },
+        "allowedInputs": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/inputKind" } },
+        "showHints": { "type": "boolean", "default": true },
+        "shuffleItems": { "type": "boolean", "default": false },
+        "shuffleOptions": { "type": "boolean", "default": true },
+        "typedMatching": { "$ref": "#/$defs/typedMatching" }
+      }
+    },
+    "columns": {
+      "description": "Display columns for list formats (CLASSIC, GRID clue tables). `answer` is implicit.",
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "label"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,30}$" },
+          "label": { "type": "string", "maxLength": 60 },
+          "hidden": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "media": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "$ref": "#/$defs/mediaRef" }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": { "$ref": "#/$defs/item" }
+    },
+    "pool": {
+      "description": "CLICKABLE: all tappable answers plus decoys, shuffled on the client.",
+      "type": "array",
+      "maxItems": 600,
+      "items": { "$ref": "#/$defs/option" }
+    },
+    "image": {
+      "description": "PICTURE_CLICK: the base image with tappable regions.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mediaId", "width", "height"],
+      "properties": {
+        "mediaId": { "type": "string" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "regions": {
+      "description": "PICTURE_CLICK hotspots in image pixel coordinates; MAP regions reference svgId.",
+      "type": "array",
+      "maxItems": 500,
+      "items": { "$ref": "#/$defs/region" }
+    },
+    "mapAssetId": { "type": "string", "description": "MAP: MapAsset.id (bundled or uploaded SVG)." },
+    "grid": { "$ref": "#/$defs/grid" },
+    "buckets": {
+      "description": "SORTABLE: drop targets.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "items": { "$ref": "#/$defs/option" }
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "format": { "const": "CLICKABLE" } } }, "then": { "required": ["pool"] } },
+    { "if": { "properties": { "format": { "const": "PICTURE_CLICK" } } }, "then": { "required": ["image", "regions"] } },
+    { "if": { "properties": { "format": { "const": "MAP" } } }, "then": { "required": ["mapAssetId", "regions"] } },
+    { "if": { "properties": { "format": { "const": "GRID" } } }, "then": { "required": ["grid"] } },
+    { "if": { "properties": { "format": { "const": "SORTABLE" } } }, "then": { "required": ["buckets"] } }
+  ],
+  "$defs": {
+    "format": {
+      "enum": ["CLASSIC", "MULTIPLE_CHOICE", "CLICKABLE", "PICTURE_CLICK", "MAP", "GRID", "ORDER_UP", "SORTABLE", "SLIDESHOW", "PICTURE_BOX"]
+    },
+    "inputKind": {
+      "enum": ["typed", "mcq", "true_false", "handwriting", "voice", "tap_region", "drag_order", "drag_bucket", "slider", "point_map", "emoji"]
+    },
+    "promptKind": { "enum": ["text", "image", "audio", "tts", "emoji", "video"] },
+    "difficulty": { "enum": ["EASY", "MEDIUM", "HARD", "EXPERT"] },
+    "typedMatching": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fuzzy": { "type": "boolean", "default": false },
+        "stripArticle": { "type": "boolean", "default": true },
+        "unifyHamza": { "type": "boolean", "default": true },
+        "foldTaaMarbuta": { "type": "boolean", "default": true },
+        "foldAlefMaqsura": { "type": "boolean", "default": true }
+      }
+    },
+    "mediaRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "assetId", "kind"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,40}$" },
+        "assetId": { "type": "string" },
+        "kind": { "enum": ["image", "audio", "video"] },
+        "alt": { "type": "string", "maxLength": 200 },
+        "startMs": { "type": "integer", "minimum": 0 },
+        "endMs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,40}$" },
+        "text": { "type": "string", "maxLength": 200 },
+        "mediaId": { "type": "string" }
+      },
+      "anyOf": [{ "required": ["text"] }, { "required": ["mediaId"] }]
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,60}$" },
+        "svgId": { "type": "string", "description": "MAP: element id inside the SVG asset." },
+        "shape": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "enum": ["rect", "polygon", "circle"] },
+            "x": { "type": "number" }, "y": { "type": "number" },
+            "w": { "type": "number" }, "h": { "type": "number" },
+            "r": { "type": "number" },
+            "points": { "type": "array", "minItems": 3, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } } }
+          }
+        },
+        "label": { "type": "string", "maxLength": 100 }
+      }
+    },
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "$ref": "#/$defs/promptKind" },
+        "text": { "type": "string", "maxLength": 500 },
+        "mediaId": { "type": "string" },
+        "ttsVoice": { "type": "string", "maxLength": 60 },
+        "durationMs": { "type": "integer", "minimum": 0, "maximum": 15000 }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "enum": ["image", "audio", "video"] } } }, "then": { "required": ["mediaId"] } },
+        { "if": { "properties": { "kind": { "enum": ["text", "tts", "emoji"] } } }, "then": { "required": ["text"] } }
+      ]
+    },
+    "answerSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical"],
+      "properties": {
+        "canonical": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "aliases": { "type": "array", "maxItems": 30, "items": { "type": "string", "minLength": 1, "maxLength": 200 } },
+        "display": { "type": "string", "maxLength": 200, "description": "Shown on reveal when different from canonical." }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "$ref": "#/$defs/inputKind" },
+        "options": { "type": "array", "minItems": 2, "maxItems": 8, "items": { "$ref": "#/$defs/option" } },
+        "correctOptionId": { "type": "string" },
+        "correct": { "type": "boolean" },
+        "range": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "number" }, "max": { "type": "number" },
+            "step": { "type": "number", "exclusiveMinimum": 0 },
+            "unit": { "type": "string", "maxLength": 20 }
+          }
+        },
+        "correctValue": { "type": "number" },
+        "correctPoint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lat", "lng"],
+          "properties": { "lat": { "type": "number" }, "lng": { "type": "number" } }
+        },
+        "tolerance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "abs": { "type": "number", "minimum": 0 },
+            "pct": { "type": "number", "minimum": 0, "maximum": 100 },
+            "km": { "type": "number", "minimum": 0 }
+          }
+        },
+        "emojiOptions": { "type": "array", "minItems": 2, "maxItems": 8, "items": { "type": "string", "maxLength": 8 } },
+        "correctEmoji": { "type": "string", "maxLength": 8 }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "mcq" } } }, "then": { "required": ["options", "correctOptionId"] } },
+        { "if": { "properties": { "kind": { "const": "true_false" } } }, "then": { "required": ["correct"] } },
+        { "if": { "properties": { "kind": { "const": "slider" } } }, "then": { "required": ["range", "correctValue"] } },
+        { "if": { "properties": { "kind": { "const": "point_map" } } }, "then": { "required": ["correctPoint"] } },
+        { "if": { "properties": { "kind": { "const": "emoji" } } }, "then": { "required": ["emojiOptions", "correctEmoji"] } }
+      ]
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "prompt", "input"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,40}$" },
+        "prompt": { "$ref": "#/$defs/prompt" },
+        "input": { "$ref": "#/$defs/input" },
+        "answer": { "$ref": "#/$defs/answerSpec", "description": "Required when input.kind is typed, handwriting or voice." },
+        "hint": { "type": "string", "maxLength": 200 },
+        "explanation": { "type": "string", "maxLength": 500 },
+        "difficulty": { "$ref": "#/$defs/difficulty" },
+        "extra": { "type": "boolean", "default": false, "description": "Bonus item not counted in the total." },
+        "group": { "type": "string", "maxLength": 60 },
+        "columns": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 200 } },
+        "poolOptionId": { "type": "string", "description": "CLICKABLE: the pool option that answers this item." },
+        "regionId": { "type": "string", "description": "PICTURE_CLICK / MAP: the correct region." },
+        "orderIndex": { "type": "integer", "minimum": 0, "description": "ORDER_UP: correct position." },
+        "bucketId": { "type": "string", "description": "SORTABLE: correct bucket." },
+        "gridCells": { "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } }, "description": "GRID: cells this answer occupies in order." },
+        "mediaId": { "type": "string", "description": "SLIDESHOW / PICTURE_BOX: the item's picture (revealed on PICTURE_BOX)." }
+      },
+      "allOf": [
+        { "if": { "properties": { "input": { "properties": { "kind": { "enum": ["typed", "handwriting", "voice"] } } } } }, "then": { "required": ["answer"] } }
+      ]
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rows", "cols", "cells"],
+      "properties": {
+        "rows": { "type": "integer", "minimum": 2, "maximum": 30 },
+        "cols": { "type": "integer", "minimum": 2, "maximum": 30 },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["row", "col"],
+            "properties": {
+              "row": { "type": "integer", "minimum": 0 },
+              "col": { "type": "integer", "minimum": 0 },
+              "block": { "type": "boolean" },
+              "number": { "type": "integer", "minimum": 1 },
+              "answer": { "type": "string", "maxLength": 4, "description": "Stripped before delivery." }
+            }
+          }
+        },
+        "clues": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "across": { "type": "array", "items": { "$ref": "#/$defs/clue" } },
+            "down": { "type": "array", "items": { "$ref": "#/$defs/clue" } }
+          }
+        }
+      }
+    },
+    "clue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "text", "itemId"],
+      "properties": {
+        "number": { "type": "integer", "minimum": 1 },
+        "text": { "type": "string", "maxLength": 300 },
+        "itemId": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "id": "clickable-2",
+  "title": "Primes under 30",
+  "description": "Primes under 30",
+  "lang": "en",
+  "format": "CLICKABLE",
+  "category": "science",
+  "subcategory": "physics-chemistry",
+  "difficulty": "MEDIUM",
+  "status": "LAB",
+  "doc": {
+    "version": 1,
+    "format": "CLICKABLE",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 110,
+      "shuffleOptions": true
+    },
+    "pool": [
+      {
+        "id": "p0",
+        "text": "2"
+      },
+      {
+        "id": "p1",
+        "text": "3"
+      },
+      {
+        "id": "p2",
+        "text": "5"
+      },
+      {
+        "id": "p3",
+        "text": "7"
+      },
+      {
+        "id": "p4",
+        "text": "11"
+      },
+      {
+        "id": "p5",
+        "text": "13"
+      },
+      {
+        "id": "p6",
+        "text": "17"
+      },
+      {
+        "id": "p7",
+        "text": "19"
+      },
+      {
+        "id": "p8",
+        "text": "23"
+      },
+      {
+        "id": "p9",
+        "text": "29"
+      },
+      {
+        "id": "d0",
+        "text": "9"
+      },
+      {
+        "id": "d1",
+        "text": "15"
+      },
+      {
+        "id": "d2",
+        "text": "21"
+      },
+      {
+        "id": "d3",
+        "text": "25"
+      },
+      {
+        "id": "d4",
+        "text": "27"
+      }
+    ],
+    "items": [
+      {
+        "id": "c0",
+        "prompt": {
+          "kind": "text",
+          "text": "2"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p0"
+      },
+      {
+        "id": "c1",
+        "prompt": {
+          "kind": "text",
+          "text": "3"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p1"
+      },
+      {
+        "id": "c2",
+        "prompt": {
+          "kind": "text",
+          "text": "5"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p2"
+      },
+      {
+        "id": "c3",
+        "prompt": {
+          "kind": "text",
+          "text": "7"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p3"
+      },
+      {
+        "id": "c4",
+        "prompt": {
+          "kind": "text",
+          "text": "11"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p4"
+      },
+      {
+        "id": "c5",
+        "prompt": {
+          "kind": "text",
+          "text": "13"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p5"
+      },
+      {
+        "id": "c6",
+        "prompt": {
+          "kind": "text",
+          "text": "17"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p6"
+      },
+      {
+        "id": "c7",
+        "prompt": {
+          "kind": "text",
+          "text": "19"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p7"
+      },
+      {
+        "id": "c8",
+        "prompt": {
+          "kind": "text",
+          "text": "23"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p8"
+      },
+      {
+        "id": "c9",
+        "prompt": {
+          "kind": "text",
+          "text": "29"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p9"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:clickable-2"
+  ]
+}

@@ -1,0 +1,75 @@
+import {
+  BadRequestException,
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  Put,
+  Req,
+  Res,
+} from '@nestjs/common';
+import { ApiExcludeController } from '@nestjs/swagger';
+import { SkipThrottle } from '@nestjs/throttler';
+import type { Request, Response } from 'express';
+import { MediaService } from './media.service';
+import { LocalDriver } from './storage';
+
+const MIME_BY_EXT: Record<string, string> = {
+  webp: 'image/webp',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  gif: 'image/gif',
+  m4a: 'audio/mp4',
+  mp3: 'audio/mpeg',
+  ogg: 'audio/ogg',
+  wav: 'audio/wav',
+  mp4: 'video/mp4',
+  svg: 'image/svg+xml',
+};
+
+/** Only active with the local-disk media driver (development and CI). */
+@ApiExcludeController()
+@SkipThrottle()
+@Controller('files')
+export class FilesController {
+  constructor(private readonly media: MediaService) {}
+
+  private local(): LocalDriver {
+    const s = this.media.storage;
+    if (!s || s.kind !== 'local') throw new NotFoundException();
+    return s as LocalDriver;
+  }
+
+  @Put('upload/:token')
+  async upload(@Param('token') token: string, @Req() req: Request) {
+    const local = this.local();
+    const grant = local.verifyUploadToken(token);
+    if (!grant)
+      throw new BadRequestException('Upload token invalid or expired');
+    const body = req.body as Buffer;
+    if (!Buffer.isBuffer(body) || body.length === 0)
+      throw new BadRequestException('Empty body');
+    if (body.length > grant.bytes * 1.05 + 1024)
+      throw new BadRequestException('Body larger than declared');
+    await local.put(grant.key, body, grant.contentType);
+    return { ok: true };
+  }
+
+  @Get('*path')
+  async file(@Param('path') path: string | string[], @Res() res: Response) {
+    const local = this.local();
+    const key = Array.isArray(path) ? path.join('/') : path;
+    if (key.includes('..')) throw new NotFoundException();
+    const head = await local.head(key);
+    if (!head) throw new NotFoundException();
+    const ext = key.split('.').pop() ?? '';
+    const body = await local.get(key);
+    res.setHeader(
+      'content-type',
+      MIME_BY_EXT[ext] ?? 'application/octet-stream',
+    );
+    res.setHeader('cache-control', 'public, max-age=3600');
+    res.send(body);
+  }
+}

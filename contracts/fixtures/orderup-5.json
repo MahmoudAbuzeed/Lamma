@@ -1,0 +1,94 @@
+{
+  "id": "orderup-5",
+  "title": "الدول العربية بعدد السكان (الأكبر أولاً)",
+  "description": "الدول العربية بعدد السكان (الأكبر أولاً)",
+  "lang": "ar-EG",
+  "format": "ORDER_UP",
+  "category": "geography",
+  "subcategory": "arab-world",
+  "difficulty": "MEDIUM",
+  "status": "CURATOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "ORDER_UP",
+    "settings": {
+      "defaultInput": "drag_order",
+      "allowedInputs": [
+        "drag_order"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "o0",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 0
+      },
+      {
+        "id": "o1",
+        "prompt": {
+          "kind": "text",
+          "text": "السودان"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 1
+      },
+      {
+        "id": "o2",
+        "prompt": {
+          "kind": "text",
+          "text": "الجزائر"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 2
+      },
+      {
+        "id": "o3",
+        "prompt": {
+          "kind": "text",
+          "text": "العراق"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 3
+      },
+      {
+        "id": "o4",
+        "prompt": {
+          "kind": "text",
+          "text": "المغرب"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 4
+      },
+      {
+        "id": "o5",
+        "prompt": {
+          "kind": "text",
+          "text": "السعودية"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 5
+      }
+    ]
+  },
+  "tags": [
+    "fixture:orderup-5"
+  ]
+}

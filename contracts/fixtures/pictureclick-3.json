@@ -1,0 +1,151 @@
+{
+  "id": "pictureclick-3",
+  "title": "أعضاء الجسم",
+  "description": "أعضاء الجسم",
+  "lang": "ar-SA",
+  "format": "PICTURE_CLICK",
+  "category": "science",
+  "subcategory": "biology",
+  "difficulty": "MEDIUM",
+  "status": "CURATOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "PICTURE_CLICK",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 90
+    },
+    "media": [
+      {
+        "id": "img10",
+        "assetId": "fx-img-010",
+        "kind": "image"
+      }
+    ],
+    "image": {
+      "mediaId": "img10",
+      "width": 1200,
+      "height": 800
+    },
+    "regions": [
+      {
+        "id": "r-heart",
+        "shape": {
+          "type": "rect",
+          "x": 50,
+          "y": 100,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-heart"
+      },
+      {
+        "id": "r-liver",
+        "shape": {
+          "type": "rect",
+          "x": 250,
+          "y": 400,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-liver"
+      },
+      {
+        "id": "r-lungs",
+        "shape": {
+          "type": "rect",
+          "x": 450,
+          "y": 100,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-lungs"
+      },
+      {
+        "id": "r-stomach",
+        "shape": {
+          "type": "rect",
+          "x": 650,
+          "y": 400,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-stomach"
+      },
+      {
+        "id": "r-kidney",
+        "shape": {
+          "type": "rect",
+          "x": 850,
+          "y": 100,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-kidney"
+      }
+    ],
+    "items": [
+      {
+        "id": "t0",
+        "prompt": {
+          "kind": "text",
+          "text": "القلب"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-heart"
+      },
+      {
+        "id": "t1",
+        "prompt": {
+          "kind": "text",
+          "text": "الكبد"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-liver"
+      },
+      {
+        "id": "t2",
+        "prompt": {
+          "kind": "text",
+          "text": "الرئتان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-lungs"
+      },
+      {
+        "id": "t3",
+        "prompt": {
+          "kind": "text",
+          "text": "المعدة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-stomach"
+      },
+      {
+        "id": "t4",
+        "prompt": {
+          "kind": "text",
+          "text": "الكلية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-kidney"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:pictureclick-3"
+  ]
+}

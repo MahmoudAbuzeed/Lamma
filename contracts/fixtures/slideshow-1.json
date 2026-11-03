@@ -1,0 +1,110 @@
+{
+  "id": "slideshow-1",
+  "title": "اعرف الفيلم من الكادر",
+  "description": "اعرف الفيلم من الكادر",
+  "lang": "ar-EG",
+  "format": "SLIDESHOW",
+  "category": "movies",
+  "subcategory": "egyptian-cinema",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "SLIDESHOW",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "voice",
+        "mcq",
+        "handwriting"
+      ],
+      "timeLimitSec": 120
+    },
+    "media": [
+      {
+        "id": "img20",
+        "assetId": "fx-img-020",
+        "kind": "image"
+      },
+      {
+        "id": "img21",
+        "assetId": "fx-img-021",
+        "kind": "image"
+      },
+      {
+        "id": "img22",
+        "assetId": "fx-img-022",
+        "kind": "image"
+      }
+    ],
+    "items": [
+      {
+        "id": "sl0",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img20",
+          "text": "ما اسم الفيلم؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "img20",
+        "answer": {
+          "canonical": "الكيت كات",
+          "aliases": [
+            "كيت كات"
+          ]
+        }
+      },
+      {
+        "id": "sl1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img21",
+          "text": "ما اسم الفيلم؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "img21",
+        "answer": {
+          "canonical": "إبراهيم الأبيض",
+          "aliases": [
+            "ابراهيم الابيض"
+          ]
+        }
+      },
+      {
+        "id": "sl2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img22",
+          "text": "ما اسم الفيلم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sl2o0",
+              "text": "عسل أسود"
+            },
+            {
+              "id": "sl2o1",
+              "text": "الفيل الأزرق"
+            },
+            {
+              "id": "sl2o2",
+              "text": "الجزيرة"
+            }
+          ],
+          "correctOptionId": "sl2o1"
+        },
+        "mediaId": "img22"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:slideshow-1"
+  ]
+}

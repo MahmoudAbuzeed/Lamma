@@ -1,0 +1,116 @@
+{
+  "id": "orderup-2",
+  "title": "Planets from the Sun",
+  "description": "Planets from the Sun",
+  "lang": "en",
+  "format": "ORDER_UP",
+  "category": "science",
+  "subcategory": "space",
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "ORDER_UP",
+    "settings": {
+      "defaultInput": "drag_order",
+      "allowedInputs": [
+        "drag_order"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "o0",
+        "prompt": {
+          "kind": "text",
+          "text": "Mercury"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 0
+      },
+      {
+        "id": "o1",
+        "prompt": {
+          "kind": "text",
+          "text": "Venus"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 1
+      },
+      {
+        "id": "o2",
+        "prompt": {
+          "kind": "text",
+          "text": "Earth"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 2
+      },
+      {
+        "id": "o3",
+        "prompt": {
+          "kind": "text",
+          "text": "Mars"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 3
+      },
+      {
+        "id": "o4",
+        "prompt": {
+          "kind": "text",
+          "text": "Jupiter"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 4
+      },
+      {
+        "id": "o5",
+        "prompt": {
+          "kind": "text",
+          "text": "Saturn"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 5
+      },
+      {
+        "id": "o6",
+        "prompt": {
+          "kind": "text",
+          "text": "Uranus"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 6
+      },
+      {
+        "id": "o7",
+        "prompt": {
+          "kind": "text",
+          "text": "Neptune"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 7
+      }
+    ]
+  },
+  "tags": [
+    "fixture:orderup-2"
+  ]
+}

@@ -1,0 +1,686 @@
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { MemberRole, Prisma, Room, RoomStatus } from '@prisma/client';
+import { randomBytes, randomInt } from 'crypto';
+import { PrismaService } from '../prisma/prisma.service';
+import { RedisService } from '../redis/redis.service';
+import { FeatureFlagService } from '../feature-flag/feature-flag.service';
+import { JsonSchemaService } from '../common/schema/json-schema.service';
+import { RealtimeService } from '../realtime/realtime.service';
+import { EntitlementService } from '../subscription/entitlement.service';
+import { PushService } from '../push/push.service';
+import { CreateRoomDto, RoomSettingsDto } from './dto/room.dto';
+
+export interface RoomSettings {
+  maxPlayers: number;
+  maxSpectators: number;
+  videoEnabled: boolean;
+  allowLateJoin: boolean;
+  lang: string;
+  hostVoice?: string;
+  autoRematch?: boolean;
+}
+
+export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
+  maxPlayers: 8,
+  maxSpectators: 50,
+  videoEnabled: true,
+  allowLateJoin: true,
+  lang: 'ar-EG',
+  autoRematch: false,
+};
+
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const PLAYER_SELECT = {
+  id: true,
+  name: true,
+  username: true,
+  avatarUrl: true,
+  country: true,
+  xp: true,
+} satisfies Prisma.UserSelect;
+
+export interface RoomPlayer {
+  userId: string;
+  name: string;
+  username: string | null;
+  avatarUrl: string | null;
+  role: MemberRole;
+  connected: boolean;
+  joinedAt: Date;
+}
+
+export interface RoomState {
+  room: {
+    id: string;
+    code: string;
+    title: string | null;
+    lang: string;
+    visibility: string;
+    status: RoomStatus;
+    hostUserId: string;
+    settings: RoomSettings;
+    createdAt: Date;
+    livekitRoom: string | null;
+    currentMatchId: string | null;
+  };
+  players: RoomPlayer[];
+  spectators: RoomPlayer[];
+  me?: { role: MemberRole };
+}
+
+@Injectable()
+export class RoomService {
+  private readonly linkBase: string;
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly redis: RedisService,
+    private readonly flags: FeatureFlagService,
+    private readonly schema: JsonSchemaService,
+    private readonly realtime: RealtimeService,
+    private readonly entitlements: EntitlementService,
+    private readonly push: PushService,
+    config: ConfigService,
+  ) {
+    this.linkBase = (
+      config.get<string>('APP_LINK_BASE') || 'https://app.example.com'
+    ).replace(/\/$/, '');
+  }
+
+  // ─── Helpers ──────────────────────────────────────────────────────
+
+  private code(): string {
+    let s = '';
+    for (let i = 0; i < 6; i++)
+      s += CODE_ALPHABET[randomInt(CODE_ALPHABET.length)];
+    return s;
+  }
+
+  settingsOf(room: { settings: Prisma.JsonValue }): RoomSettings {
+    return {
+      ...DEFAULT_ROOM_SETTINGS,
+      ...((room.settings as Partial<RoomSettings>) ?? {}),
+    };
+  }
+
+  private async validateSettings(
+    partial: RoomSettingsDto,
+    base: RoomSettings,
+    hostId: string,
+    visibility: 'PRIVATE' | 'PUBLIC',
+  ): Promise<RoomSettings> {
+    const merged = { ...base, ...partial };
+    const errors = this.schema.validate('room-settings', merged);
+    if (errors.length)
+      throw new BadRequestException({
+        message: 'Invalid room settings',
+        code: 'INVALID_ROOM_SETTINGS',
+        errors,
+      });
+    const limits = await this.entitlements.limitsFor(hostId);
+    if (merged.maxPlayers > limits.maxPlayers) {
+      throw new BadRequestException({
+        message: `Rooms are limited to ${limits.maxPlayers} players on your plan`,
+        code: 'ROOM_SIZE_PLAN',
+      });
+    }
+    if (!this.flags.isEnabled('video_rooms')) merged.videoEnabled = false;
+    // Public rooms stay audio-only until moderation tooling matures.
+    if (visibility === 'PUBLIC') merged.videoEnabled = false;
+    return merged;
+  }
+
+  async connectedSet(roomId: string): Promise<Set<string>> {
+    return new Set(
+      await this.redis.client.smembers(`room:${roomId}:connected`),
+    );
+  }
+
+  async markConnected(roomId: string, userId: string, connected: boolean) {
+    const key = `room:${roomId}:connected`;
+    if (connected) {
+      await this.redis.client.sadd(key, userId);
+      await this.redis.client.expire(key, 24 * 3600);
+    } else {
+      await this.redis.client.srem(key, userId);
+    }
+  }
+
+  async currentMatchId(roomId: string): Promise<string | null> {
+    return this.redis.client.get(`room:${roomId}:match`);
+  }
+
+  async setCurrentMatch(roomId: string, matchId: string | null) {
+    if (matchId)
+      await this.redis.client.set(
+        `room:${roomId}:match`,
+        matchId,
+        'EX',
+        6 * 3600,
+      );
+    else await this.redis.client.del(`room:${roomId}:match`);
+  }
+
+  // ─── CRUD ─────────────────────────────────────────────────────────
+
+  async create(userId: string, dto: CreateRoomDto): Promise<RoomState> {
+    if (!this.flags.isEnabled('rooms'))
+      throw new ForbiddenException({
+        message: 'Rooms are unavailable',
+        code: 'ROOMS_OFF',
+      });
+    if (dto.visibility === 'PUBLIC' && !this.flags.isEnabled('public_rooms'))
+      throw new ForbiddenException({
+        message: 'Public rooms are unavailable',
+        code: 'PUBLIC_ROOMS_OFF',
+      });
+    const settings = await this.validateSettings(
+      {
+        ...(dto.settings ?? {}),
+        lang: dto.settings?.lang ?? dto.lang ?? 'ar-EG',
+      },
+      DEFAULT_ROOM_SETTINGS,
+      userId,
+      dto.visibility ?? 'PRIVATE',
+    );
+    let room: Room | null = null;
+    for (let attempt = 0; attempt < 5 && !room; attempt++) {
+      try {
+        room = await this.prisma.room.create({
+          data: {
+            code: this.code(),
+            hostUserId: userId,
+            title: dto.title,
+            lang: settings.lang,
+            visibility: dto.visibility ?? 'PRIVATE',
+            settings: settings as unknown as Prisma.InputJsonValue,
+            members: { create: { userId, role: 'HOST' } },
+          },
+        });
+      } catch (err) {
+        if ((err as { code?: string }).code !== 'P2002') throw err;
+      }
+    }
+    if (!room) throw new BadRequestException('Could not allocate a room code');
+    return this.state(room.id, userId);
+  }
+
+  async byCode(code: string) {
+    const room = await this.prisma.room.findUnique({
+      where: { code: code.toUpperCase() },
+      select: { id: true, status: true },
+    });
+    if (!room || room.status === 'CLOSED')
+      throw new NotFoundException('Room not found');
+    return room;
+  }
+
+  async state(roomId: string, userId?: string): Promise<RoomState> {
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      include: {
+        members: {
+          where: { leftAt: null },
+          include: { user: { select: PLAYER_SELECT } },
+          orderBy: { joinedAt: 'asc' },
+        },
+      },
+    });
+    if (!room) throw new NotFoundException('Room not found');
+    const connected = await this.connectedSet(roomId);
+    const toPlayer = (m: (typeof room.members)[number]): RoomPlayer => ({
+      userId: m.userId,
+      name: m.user.name,
+      username: m.user.username,
+      avatarUrl: m.user.avatarUrl,
+      role: m.role,
+      connected: connected.has(m.userId),
+      joinedAt: m.joinedAt,
+    });
+    const players = room.members
+      .filter((m) => m.role !== 'SPECTATOR')
+      .map(toPlayer);
+    const spectators = room.members
+      .filter((m) => m.role === 'SPECTATOR')
+      .map(toPlayer);
+    const me = userId
+      ? room.members.find((m) => m.userId === userId)
+      : undefined;
+    return {
+      room: {
+        id: room.id,
+        code: room.code,
+        title: room.title,
+        lang: room.lang,
+        visibility: room.visibility,
+        status: room.status,
+        hostUserId: room.hostUserId,
+        settings: this.settingsOf(room),
+        createdAt: room.createdAt,
+        livekitRoom: room.livekitRoom,
+        currentMatchId: await this.currentMatchId(roomId),
+      },
+      players,
+      spectators,
+      ...(me && { me: { role: me.role } }),
+    };
+  }
+
+  /** Joining is idempotent. Private rooms need the code or an invite code. */
+  async join(
+    userId: string,
+    roomId: string,
+    inviteCode?: string,
+  ): Promise<RoomState> {
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      include: {
+        members: {
+          where: { leftAt: null },
+          select: { userId: true, role: true },
+        },
+      },
+    });
+    if (!room || room.status === 'CLOSED')
+      throw new NotFoundException('Room not found');
+    const existing = room.members.find((m) => m.userId === userId);
+    if (!existing) {
+      if (room.visibility === 'PRIVATE') {
+        const ok =
+          inviteCode &&
+          (inviteCode.toUpperCase() === room.code ||
+            (await this.consumeInvite(inviteCode, roomId)));
+        if (!ok)
+          throw new ForbiddenException({
+            message: 'This room is private',
+            code: 'ROOM_PRIVATE',
+          });
+      }
+      const settings = this.settingsOf(room);
+      const players = room.members.filter((m) => m.role !== 'SPECTATOR').length;
+      const spectators = room.members.filter(
+        (m) => m.role === 'SPECTATOR',
+      ).length;
+      const matchRunning = room.status === 'IN_MATCH';
+      let role: MemberRole = 'PLAYER';
+      if (
+        players >= settings.maxPlayers ||
+        (matchRunning && !settings.allowLateJoin)
+      )
+        role = 'SPECTATOR';
+      if (role === 'SPECTATOR' && spectators >= settings.maxSpectators)
+        throw new ForbiddenException({
+          message: 'Room is full',
+          code: 'ROOM_FULL',
+        });
+      await this.prisma.roomMember.upsert({
+        where: { roomId_userId: { roomId, userId } },
+        update: { role, leftAt: null, joinedAt: new Date() },
+        create: { roomId, userId, role },
+      });
+      await this.prisma.room.update({
+        where: { id: roomId },
+        data: { lastActivityAt: new Date() },
+      });
+    }
+    await this.markConnected(roomId, userId, true);
+    return this.state(roomId, userId);
+  }
+
+  async leave(
+    userId: string,
+    roomId: string,
+  ): Promise<{ left: boolean; newHostUserId?: string }> {
+    await this.markConnected(roomId, userId, false);
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: { hostUserId: true, status: true },
+    });
+    if (!room) return { left: true };
+    await this.prisma.roomMember.updateMany({
+      where: { roomId, userId, leftAt: null },
+      data: { leftAt: new Date() },
+    });
+    if (room.hostUserId === userId) {
+      const next = await this.migrateHost(roomId);
+      return { left: true, newHostUserId: next ?? undefined };
+    }
+    return { left: true };
+  }
+
+  /** Earliest-joined connected player becomes host; closes the room when nobody is left. */
+  async migrateHost(roomId: string): Promise<string | null> {
+    const connected = await this.connectedSet(roomId);
+    const candidates = await this.prisma.roomMember.findMany({
+      where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
+      orderBy: { joinedAt: 'asc' },
+      select: { userId: true },
+    });
+    const next =
+      candidates.find((c) => connected.has(c.userId)) ?? candidates[0];
+    if (!next) {
+      await this.close(roomId);
+      return null;
+    }
+    await this.prisma.$transaction([
+      this.prisma.room.update({
+        where: { id: roomId },
+        data: { hostUserId: next.userId },
+      }),
+      this.prisma.roomMember.updateMany({
+        where: { roomId, role: 'HOST' },
+        data: { role: 'PLAYER' },
+      }),
+      this.prisma.roomMember.update({
+        where: { roomId_userId: { roomId, userId: next.userId } },
+        data: { role: 'HOST' },
+      }),
+    ]);
+    this.realtime.toRoom(roomId, 'room:host_changed', {
+      hostUserId: next.userId,
+      serverNow: Date.now(),
+    });
+    return next.userId;
+  }
+
+  async assertHost(userId: string, roomId: string) {
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: {
+        hostUserId: true,
+        status: true,
+        settings: true,
+        visibility: true,
+      },
+    });
+    if (!room || room.status === 'CLOSED')
+      throw new NotFoundException('Room not found');
+    if (room.hostUserId !== userId)
+      throw new ForbiddenException({ message: 'Host only', code: 'NOT_HOST' });
+    return room;
+  }
+
+  async updateSettings(
+    userId: string,
+    roomId: string,
+    patch: RoomSettingsDto,
+  ): Promise<RoomSettings> {
+    const room = await this.assertHost(userId, roomId);
+    const settings = await this.validateSettings(
+      patch,
+      this.settingsOf(room),
+      userId,
+      room.visibility,
+    );
+    await this.prisma.room.update({
+      where: { id: roomId },
+      data: {
+        settings: settings as unknown as Prisma.InputJsonValue,
+        lang: settings.lang,
+      },
+    });
+    this.realtime.toRoom(roomId, 'room:settings_changed', {
+      settings,
+      serverNow: Date.now(),
+    });
+    return settings;
+  }
+
+  async kick(hostId: string, roomId: string, userId: string) {
+    await this.assertHost(hostId, roomId);
+    if (userId === hostId)
+      throw new BadRequestException('Use leave to exit your own room');
+    await this.prisma.roomMember.updateMany({
+      where: { roomId, userId, leftAt: null },
+      data: { leftAt: new Date() },
+    });
+    await this.markConnected(roomId, userId, false);
+    this.realtime.toRoom(roomId, 'room:player_left', {
+      userId,
+      kicked: true,
+      serverNow: Date.now(),
+    });
+    this.realtime.toUser(userId, 'room:kicked', { roomId });
+    return { kicked: true };
+  }
+
+  async promote(
+    hostId: string,
+    roomId: string,
+    userId: string,
+    role: 'PLAYER' | 'SPECTATOR',
+  ) {
+    const room = await this.assertHost(hostId, roomId);
+    const settings = this.settingsOf(room);
+    if (role === 'PLAYER') {
+      const players = await this.prisma.roomMember.count({
+        where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
+      });
+      if (players >= settings.maxPlayers)
+        throw new BadRequestException({
+          message: 'Room is at max players',
+          code: 'ROOM_FULL',
+        });
+    }
+    await this.prisma.roomMember.update({
+      where: { roomId_userId: { roomId, userId } },
+      data: { role },
+    });
+    this.realtime.toRoom(roomId, 'room:role_changed', {
+      userId,
+      role,
+      serverNow: Date.now(),
+    });
+    return { role };
+  }
+
+  async close(roomId: string) {
+    await this.prisma.room.update({
+      where: { id: roomId },
+      data: { status: 'CLOSED', closedAt: new Date() },
+    });
+    await this.redis.client.del(
+      `room:${roomId}:connected`,
+      `room:${roomId}:match`,
+    );
+    this.realtime.toRoom(roomId, 'room:closed', {
+      roomId,
+      serverNow: Date.now(),
+    });
+    return { closed: true };
+  }
+
+  async setStatus(roomId: string, status: RoomStatus) {
+    await this.prisma.room.updateMany({
+      where: { id: roomId, status: { not: 'CLOSED' } },
+      data: { status, lastActivityAt: new Date() },
+    });
+  }
+
+  async publicRooms(lang?: string, cursor?: string, limit = 20) {
+    const rows = await this.prisma.room.findMany({
+      where: {
+        visibility: 'PUBLIC',
+        status: { not: 'CLOSED' },
+        ...(lang && { lang }),
+      },
+      orderBy: [{ lastActivityAt: 'desc' }, { id: 'asc' }],
+      take: limit + 1,
+      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
+      select: {
+        id: true,
+        code: true,
+        title: true,
+        lang: true,
+        status: true,
+        settings: true,
+        createdAt: true,
+        lastActivityAt: true,
+        host: { select: PLAYER_SELECT },
+        _count: { select: { members: { where: { leftAt: null } } } },
+      },
+    });
+    const hasMore = rows.length > limit;
+    const page = hasMore ? rows.slice(0, limit) : rows;
+    return {
+      items: page.map((r) => ({
+        ...r,
+        settings: this.settingsOf(r),
+        members: r._count.members,
+      })),
+      nextCursor: hasMore ? page[page.length - 1].id : null,
+    };
+  }
+
+  async myRooms(userId: string) {
+    const rows = await this.prisma.roomMember.findMany({
+      where: { userId, leftAt: null, room: { status: { not: 'CLOSED' } } },
+      orderBy: { room: { lastActivityAt: 'desc' } },
+      take: 20,
+      select: {
+        role: true,
+        room: {
+          select: {
+            id: true,
+            code: true,
+            title: true,
+            lang: true,
+            status: true,
+            visibility: true,
+            hostUserId: true,
+            lastActivityAt: true,
+            _count: { select: { members: { where: { leftAt: null } } } },
+          },
+        },
+      },
+    });
+    return rows.map((r) => ({
+      ...r.room,
+      members: r.room._count.members,
+      myRole: r.role,
+    }));
+  }
+
+  // ─── Invites ──────────────────────────────────────────────────────
+
+  async createInvite(userId: string, roomId: string, toUserId?: string) {
+    const member = await this.prisma.roomMember.findFirst({
+      where: { roomId, userId, leftAt: null },
+      select: { id: true },
+    });
+    if (!member) throw new ForbiddenException('Join the room first');
+    const code = randomBytes(6)
+      .toString('base64url')
+      .replace(/[-_]/g, 'x')
+      .slice(0, 8)
+      .toUpperCase();
+    const invite = await this.prisma.invite.create({
+      data: {
+        kind: 'ROOM',
+        code,
+        roomId,
+        fromUserId: userId,
+        toUserId,
+        expiresAt: new Date(Date.now() + 24 * 3600 * 1000),
+      },
+    });
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: { code: true, title: true, lang: true },
+    });
+    const link = `${this.linkBase}/r/${room?.code}?i=${invite.code}`;
+    let delivery: 'socket' | 'push' | 'skipped' | null = null;
+    if (toUserId) {
+      const from = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { id: true, name: true, username: true, avatarUrl: true },
+      });
+      if (await this.realtime.isOnline(toUserId)) {
+        this.realtime.toUser(toUserId, 'social:invite', {
+          invite: {
+            code: invite.code,
+            roomId,
+            roomCode: room?.code,
+            title: room?.title,
+            fromUser: from,
+          },
+          serverNow: Date.now(),
+        });
+        delivery = 'socket';
+      } else {
+        const name = from?.name ?? 'صاحبك';
+        const title =
+          room?.lang === 'en'
+            ? `${name} invited you to a room`
+            : room?.lang === 'ar-SA'
+              ? `${name} دعاك لغرفة`
+              : `${name} عزمك على أوضة`;
+        delivery = await this.push.send(toUserId, {
+          kind: 'invite',
+          title,
+          body:
+            room?.title ?? (room?.lang === 'en' ? 'Come play' : 'تعال العب'),
+          data: { roomId, roomCode: room?.code ?? '', inviteCode: invite.code },
+        });
+      }
+    }
+    return {
+      code: invite.code,
+      link,
+      whatsapp: `https://wa.me/?text=${encodeURIComponent(`${room?.title ?? 'Lamma'}: ${link}`)}`,
+      expiresAt: invite.expiresAt,
+      delivery,
+    };
+  }
+
+  private async consumeInvite(code: string, roomId: string): Promise<boolean> {
+    const invite = await this.prisma.invite.findUnique({
+      where: { code: code.toUpperCase() },
+    });
+    if (
+      !invite ||
+      invite.roomId !== roomId ||
+      invite.expiresAt < new Date() ||
+      invite.uses >= invite.maxUses
+    )
+      return false;
+    await this.prisma.invite.update({
+      where: { id: invite.id },
+      data: { uses: { increment: 1 }, consumedAt: new Date() },
+    });
+    return true;
+  }
+
+  async resolveInvite(code: string) {
+    const invite = await this.prisma.invite.findUnique({
+      where: { code: code.toUpperCase() },
+      include: {
+        room: {
+          select: {
+            id: true,
+            code: true,
+            title: true,
+            lang: true,
+            status: true,
+            host: { select: PLAYER_SELECT },
+          },
+        },
+        fromUser: { select: PLAYER_SELECT },
+      },
+    });
+    if (!invite || invite.expiresAt < new Date())
+      throw new NotFoundException('Invite expired');
+    return {
+      kind: invite.kind,
+      room: invite.room,
+      fromUser: invite.fromUser,
+      expiresAt: invite.expiresAt,
+    };
+  }
+}

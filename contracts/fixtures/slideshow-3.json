@@ -1,0 +1,100 @@
+{
+  "id": "slideshow-3",
+  "title": "أعلام بالكتابة",
+  "description": "أعلام بالكتابة",
+  "lang": "ar-SA",
+  "format": "SLIDESHOW",
+  "category": "geography",
+  "subcategory": "flags",
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "SLIDESHOW",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "voice",
+        "mcq",
+        "handwriting"
+      ],
+      "timeLimitSec": 120
+    },
+    "media": [
+      {
+        "id": "img26",
+        "assetId": "fx-img-026",
+        "kind": "image"
+      },
+      {
+        "id": "img27",
+        "assetId": "fx-img-027",
+        "kind": "image"
+      },
+      {
+        "id": "img28",
+        "assetId": "fx-img-028",
+        "kind": "image"
+      }
+    ],
+    "items": [
+      {
+        "id": "sl0",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img26",
+          "text": "أي دولة؟"
+        },
+        "input": {
+          "kind": "handwriting"
+        },
+        "mediaId": "img26",
+        "answer": {
+          "canonical": "قطر",
+          "aliases": []
+        }
+      },
+      {
+        "id": "sl1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img27",
+          "text": "أي دولة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "img27",
+        "answer": {
+          "canonical": "عُمان",
+          "aliases": [
+            "عمان",
+            "سلطنة عمان"
+          ]
+        }
+      },
+      {
+        "id": "sl2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img28",
+          "text": "أي دولة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "img28",
+        "answer": {
+          "canonical": "الأردن",
+          "aliases": [
+            "اردن"
+          ]
+        }
+      }
+    ]
+  },
+  "tags": [
+    "fixture:slideshow-3"
+  ]
+}

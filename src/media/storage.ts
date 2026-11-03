@@ -1,0 +1,235 @@
+import {
+  CreateBucketCommand,
+  DeleteObjectCommand,
+  GetObjectCommand,
+  HeadBucketCommand,
+  HeadObjectCommand,
+  PutObjectCommand,
+  S3Client,
+} from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import { createHmac, randomBytes, timingSafeEqual } from 'crypto';
+import { mkdir, readFile, rm, stat, writeFile } from 'fs/promises';
+import { dirname, resolve } from 'path';
+
+export interface UploadTarget {
+  url: string;
+  method: 'PUT';
+  headers: Record<string, string>;
+}
+
+export interface StorageDriver {
+  readonly kind: 'local' | 's3';
+  init(): Promise<void>;
+  put(key: string, body: Buffer, contentType: string): Promise<void>;
+  get(key: string): Promise<Buffer>;
+  head(key: string): Promise<{ size: number } | null>;
+  delete(key: string): Promise<void>;
+  publicUrl(key: string, expiresInSec: number): Promise<string>;
+  uploadUrl(
+    key: string,
+    contentType: string,
+    bytes: number,
+    expiresInSec: number,
+  ): Promise<UploadTarget>;
+}
+
+export interface S3Config {
+  bucket: string;
+  region: string;
+  endpoint?: string;
+  forcePathStyle: boolean;
+  accessKeyId: string;
+  secretAccessKey: string;
+  publicUrl?: string;
+  createBucket: boolean;
+}
+
+export class S3Driver implements StorageDriver {
+  readonly kind = 's3' as const;
+  private readonly client: S3Client;
+
+  constructor(private readonly cfg: S3Config) {
+    this.client = new S3Client({
+      region: cfg.region,
+      endpoint: cfg.endpoint,
+      forcePathStyle: cfg.forcePathStyle,
+      credentials: {
+        accessKeyId: cfg.accessKeyId,
+        secretAccessKey: cfg.secretAccessKey,
+      },
+    });
+  }
+
+  async init() {
+    if (!this.cfg.createBucket) return;
+    try {
+      await this.client.send(
+        new HeadBucketCommand({ Bucket: this.cfg.bucket }),
+      );
+    } catch {
+      await this.client.send(
+        new CreateBucketCommand({ Bucket: this.cfg.bucket }),
+      );
+    }
+  }
+
+  async put(key: string, body: Buffer, contentType: string) {
+    await this.client.send(
+      new PutObjectCommand({
+        Bucket: this.cfg.bucket,
+        Key: key,
+        Body: body,
+        ContentType: contentType,
+        CacheControl: 'public, max-age=31536000, immutable',
+      }),
+    );
+  }
+
+  async get(key: string) {
+    const res = await this.client.send(
+      new GetObjectCommand({ Bucket: this.cfg.bucket, Key: key }),
+    );
+    return Buffer.from(await res.Body!.transformToByteArray());
+  }
+
+  async head(key: string) {
+    try {
+      const res = await this.client.send(
+        new HeadObjectCommand({ Bucket: this.cfg.bucket, Key: key }),
+      );
+      return { size: res.ContentLength ?? 0 };
+    } catch {
+      return null;
+    }
+  }
+
+  async delete(key: string) {
+    await this.client.send(
+      new DeleteObjectCommand({ Bucket: this.cfg.bucket, Key: key }),
+    );
+  }
+
+  async publicUrl(key: string, expiresInSec: number) {
+    if (this.cfg.publicUrl)
+      return `${this.cfg.publicUrl.replace(/\/$/, '')}/${key}`;
+    return getSignedUrl(
+      this.client,
+      new GetObjectCommand({ Bucket: this.cfg.bucket, Key: key }),
+      { expiresIn: expiresInSec },
+    );
+  }
+
+  async uploadUrl(
+    key: string,
+    contentType: string,
+    bytes: number,
+    expiresInSec: number,
+  ): Promise<UploadTarget> {
+    const url = await getSignedUrl(
+      this.client,
+      new PutObjectCommand({
+        Bucket: this.cfg.bucket,
+        Key: key,
+        ContentType: contentType,
+        ContentLength: bytes,
+      }),
+      { expiresIn: expiresInSec },
+    );
+    return { url, method: 'PUT', headers: { 'content-type': contentType } };
+  }
+}
+
+/**
+ * Local-disk storage for development and CI. Files live under `dir`; uploads
+ * are PUT to this API's own `/api/files/upload/:token` endpoint with an
+ * HMAC-signed token, so clients use exactly the same flow as with S3.
+ */
+export class LocalDriver implements StorageDriver {
+  readonly kind = 'local' as const;
+  private readonly secret: string;
+
+  constructor(
+    private readonly dir: string,
+    private readonly apiPublicUrl: string,
+    secret?: string,
+  ) {
+    this.secret = secret || randomBytes(32).toString('hex');
+  }
+
+  async init() {
+    await mkdir(this.dir, { recursive: true });
+  }
+
+  private path(key: string): string {
+    const p = resolve(this.dir, key);
+    if (!p.startsWith(resolve(this.dir))) throw new Error('invalid key');
+    return p;
+  }
+
+  async put(key: string, body: Buffer, _contentType: string) {
+    const p = this.path(key);
+    await mkdir(dirname(p), { recursive: true });
+    await writeFile(p, body);
+  }
+
+  get(key: string) {
+    return readFile(this.path(key));
+  }
+
+  async head(key: string) {
+    try {
+      const s = await stat(this.path(key));
+      return { size: s.size };
+    } catch {
+      return null;
+    }
+  }
+
+  async delete(key: string) {
+    await rm(this.path(key), { force: true });
+  }
+
+  publicUrl(key: string) {
+    return Promise.resolve(`${this.apiPublicUrl}/api/files/${key}`);
+  }
+
+  uploadUrl(
+    key: string,
+    contentType: string,
+    bytes: number,
+    expiresInSec: number,
+  ): Promise<UploadTarget> {
+    const exp = Date.now() + expiresInSec * 1000;
+    const payload = Buffer.from(
+      JSON.stringify({ key, contentType, bytes, exp }),
+    ).toString('base64url');
+    const sig = createHmac('sha256', this.secret)
+      .update(payload)
+      .digest('base64url');
+    return Promise.resolve({
+      url: `${this.apiPublicUrl}/api/files/upload/${payload}.${sig}`,
+      method: 'PUT',
+      headers: { 'content-type': contentType },
+    });
+  }
+
+  /** Verifies an upload token; returns the key and limits or null. */
+  verifyUploadToken(
+    token: string,
+  ): { key: string; contentType: string; bytes: number } | null {
+    const [payload, sig] = token.split('.');
+    if (!payload || !sig) return null;
+    const expected = createHmac('sha256', this.secret)
+      .update(payload)
+      .digest('base64url');
+    const a = Buffer.from(sig);
+    const b = Buffer.from(expected);
+    if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+    const data = JSON.parse(
+      Buffer.from(payload, 'base64url').toString('utf8'),
+    ) as { key: string; contentType: string; bytes: number; exp: number };
+    if (data.exp < Date.now()) return null;
+    return data;
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "pictureclick-4",
+  "title": "Tap the actors in the poster",
+  "description": "Tap the actors in the poster",
+  "lang": "en",
+  "format": "PICTURE_CLICK",
+  "category": "movies",
+  "subcategory": "hollywood",
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "PICTURE_CLICK",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 90
+    },
+    "media": [
+      {
+        "id": "img11",
+        "assetId": "fx-img-011",
+        "kind": "image"
+      }
+    ],
+    "image": {
+      "mediaId": "img11",
+      "width": 1200,
+      "height": 800
+    },
+    "regions": [
+      {
+        "id": "r-a",
+        "shape": {
+          "type": "rect",
+          "x": 50,
+          "y": 100,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-a"
+      },
+      {
+        "id": "r-b",
+        "shape": {
+          "type": "rect",
+          "x": 250,
+          "y": 400,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-b"
+      }
+    ],
+    "items": [
+      {
+        "id": "t0",
+        "prompt": {
+          "kind": "text",
+          "text": "Leonardo DiCaprio"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-a"
+      },
+      {
+        "id": "t1",
+        "prompt": {
+          "kind": "text",
+          "text": "Kate Winslet"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-b"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:pictureclick-4"
+  ]
+}

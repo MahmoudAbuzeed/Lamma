@@ -1,0 +1,200 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Patch,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
+import type { Request } from 'express';
+import { Throttle } from '@nestjs/throttler';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { AuthService } from './auth.service';
+import { GoogleIdTokenVerifier } from './google-id-token.verifier';
+import { AppleIdTokenVerifier } from './apple-id-token.verifier';
+import { GoogleMobileDto } from './dto/google-mobile.dto';
+import { AppleMobileDto } from './dto/apple-mobile.dto';
+import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
+import { DeleteAccountDto } from './dto/delete-account.dto';
+import { GuestDto } from './dto/guest.dto';
+import {
+  EmailOnlyDto,
+  LogoutDto,
+  RefreshDto,
+  ResetPasswordDto,
+  VerifyOtpDto,
+} from './dto/otp.dto';
+import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+
+function ctxOf(req: Request) {
+  return { ip: req.ip, userAgent: req.headers['user-agent'] };
+}
+
+@ApiTags('auth')
+@Controller('auth')
+export class AuthController {
+  constructor(
+    private authService: AuthService,
+    private googleIdTokenVerifier: GoogleIdTokenVerifier,
+    private appleIdTokenVerifier: AppleIdTokenVerifier,
+  ) {}
+
+  @Throttle({
+    short: { limit: 3, ttl: 10_000 },
+    long: { limit: 10, ttl: 3_600_000 },
+  })
+  @Post('register')
+  @ApiOperation({ summary: 'Email registration; sends a 6-digit OTP' })
+  register(@Body() dto: RegisterDto, @Req() req: Request) {
+    return this.authService.register(dto, ctxOf(req));
+  }
+
+  @Throttle({ long: { limit: 60, ttl: 3_600_000 } })
+  @Get('pow/challenge')
+  @ApiOperation({
+    summary: 'Proof-of-work signup challenge (or {enabled:false})',
+  })
+  getPowChallenge() {
+    return this.authService.getPowChallenge();
+  }
+
+  @Throttle({
+    short: { limit: 5, ttl: 60_000 },
+    long: { limit: 40, ttl: 3_600_000 },
+  })
+  @Post('verify-otp')
+  @ApiOperation({ summary: 'Verify the signup OTP; returns tokens' })
+  verifyOtp(@Body() dto: VerifyOtpDto, @Req() req: Request) {
+    return this.authService.verifyOtp(dto.email, dto.otp, ctxOf(req));
+  }
+
+  @Throttle({
+    short: { limit: 2, ttl: 60_000 },
+    long: { limit: 8, ttl: 3_600_000 },
+  })
+  @Post('resend-otp')
+  resendOtp(@Body() dto: EmailOnlyDto) {
+    return this.authService.resendOtp(dto.email);
+  }
+
+  @Throttle({
+    short: { limit: 5, ttl: 10_000 },
+    long: { limit: 60, ttl: 3_600_000 },
+  })
+  @Post('login')
+  login(@Body() dto: LoginDto, @Req() req: Request) {
+    return this.authService.login(dto, ctxOf(req));
+  }
+
+  @Post('refresh')
+  @ApiOperation({ summary: 'Exchange a refresh token for a new token pair' })
+  refresh(@Body() dto: RefreshDto) {
+    return this.authService.refreshToken(dto.refreshToken);
+  }
+
+  @Throttle({
+    short: { limit: 3, ttl: 60_000 },
+    long: { limit: 20, ttl: 3_600_000 },
+  })
+  @Post('guest')
+  @ApiOperation({ summary: 'Create a guest session (play before signing up)' })
+  guest(@Body() dto: GuestDto, @Req() req: Request) {
+    return this.authService.createGuest(dto, ctxOf(req));
+  }
+
+  @Throttle({
+    short: { limit: 5, ttl: 10_000 },
+    long: { limit: 30, ttl: 3_600_000 },
+  })
+  @Post('google/mobile')
+  @ApiOperation({ summary: 'Native Google Sign-In with an ID token' })
+  async googleMobile(@Body() dto: GoogleMobileDto, @Req() req: Request) {
+    const profile = await this.googleIdTokenVerifier.verify(dto.idToken);
+    return this.authService.googleLogin(
+      profile,
+      ctxOf(req),
+      dto.guestUserId,
+      dto.ageConfirmed,
+    );
+  }
+
+  @Throttle({
+    short: { limit: 5, ttl: 10_000 },
+    long: { limit: 30, ttl: 3_600_000 },
+  })
+  @Post('apple/mobile')
+  @ApiOperation({ summary: 'Sign in with Apple identity token' })
+  async appleMobile(@Body() dto: AppleMobileDto, @Req() req: Request) {
+    const profile = await this.appleIdTokenVerifier.verify(
+      dto.identityToken,
+      dto.fullName,
+    );
+    return this.authService.appleLogin(
+      profile,
+      ctxOf(req),
+      dto.guestUserId,
+      dto.ageConfirmed,
+    );
+  }
+
+  @Throttle({
+    short: { limit: 2, ttl: 60_000 },
+    long: { limit: 8, ttl: 3_600_000 },
+  })
+  @Post('forgot-password')
+  forgotPassword(@Body() dto: EmailOnlyDto) {
+    return this.authService.forgotPassword(dto.email);
+  }
+
+  @Throttle({
+    short: { limit: 5, ttl: 60_000 },
+    long: { limit: 20, ttl: 3_600_000 },
+  })
+  @Post('reset-password')
+  resetPassword(@Body() dto: ResetPasswordDto) {
+    return this.authService.resetPassword(dto.email, dto.code, dto.password);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Post('logout')
+  @ApiOperation({
+    summary: 'Revoke this refresh token, or every session with everywhere=true',
+  })
+  logout(@CurrentUser('id') userId: string, @Body() dto: LogoutDto) {
+    return this.authService.logout(userId, dto.refreshToken, !!dto.everywhere);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Get('me')
+  getMe(@CurrentUser('id') userId: string) {
+    return this.authService.getProfile(userId);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Patch('me')
+  updateProfile(
+    @CurrentUser('id') userId: string,
+    @Body() dto: UpdateProfileDto,
+  ) {
+    return this.authService.updateProfile(userId, dto);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Delete('account')
+  deleteAccount(
+    @CurrentUser('id') userId: string,
+    @Body() _dto: DeleteAccountDto,
+    @Req() req: Request,
+  ) {
+    return this.authService.deleteAccount(userId, ctxOf(req));
+  }
+}

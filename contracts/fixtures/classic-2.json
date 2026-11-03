@@ -1,0 +1,118 @@
+{
+  "id": "classic-2",
+  "title": "Egyptian Premier League champions",
+  "description": "Type the champion for each season",
+  "lang": "en",
+  "format": "CLASSIC",
+  "category": "sports",
+  "subcategory": "egyptian-league",
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 90,
+      "typedMatching": {
+        "fuzzy": true
+      }
+    },
+    "items": [
+      {
+        "id": "s1",
+        "prompt": {
+          "kind": "text",
+          "text": "2022-23"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Al Ahly",
+          "aliases": [
+            "Ahly",
+            "El Ahly",
+            "Al-Ahly"
+          ]
+        }
+      },
+      {
+        "id": "s2",
+        "prompt": {
+          "kind": "text",
+          "text": "2020-21"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Zamalek",
+          "aliases": [
+            "El Zamalek",
+            "Al Zamalek"
+          ]
+        }
+      },
+      {
+        "id": "s3",
+        "prompt": {
+          "kind": "text",
+          "text": "2015-16"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Al Ahly",
+          "aliases": [
+            "Ahly",
+            "El Ahly"
+          ]
+        }
+      },
+      {
+        "id": "s4",
+        "prompt": {
+          "kind": "text",
+          "text": "2002-03"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Zamalek",
+          "aliases": [
+            "El Zamalek"
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "prompt": {
+          "kind": "text",
+          "text": "2017-18 top scorer (bonus)"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Ahmed Ali",
+          "aliases": [
+            "Ahmed Aly"
+          ]
+        },
+        "extra": true,
+        "difficulty": "HARD"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:classic-2"
+  ]
+}

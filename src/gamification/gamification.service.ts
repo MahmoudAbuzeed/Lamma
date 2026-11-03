@@ -1,0 +1,126 @@
+import { Injectable, Logger } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
+import { RealtimeService } from '../realtime/realtime.service';
+import { StreakService } from './streak.service';
+import { LeagueService } from './league.service';
+import { BadgeService } from './badge.service';
+import { DailyService } from './daily.service';
+import { MatchEngine } from '../match/match.engine';
+
+export interface PlayEvent {
+  quizId: string;
+  score: number;
+  maxScore: number;
+  correct: number;
+  total: number;
+  finished: boolean;
+  xp: number;
+  context: 'SOLO' | 'DAILY';
+}
+
+/** Fan-out of play and match outcomes to streaks, leagues, missions and badges. */
+@Injectable()
+export class GamificationService {
+  private readonly logger = new Logger(GamificationService.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly realtime: RealtimeService,
+    private readonly streaks: StreakService,
+    private readonly leagues: LeagueService,
+    private readonly badges: BadgeService,
+    private readonly daily: DailyService,
+    engine: MatchEngine,
+  ) {
+    engine.onFinish(async (matchId, results) => {
+      const match = await this.prisma.match.findUnique({
+        where: { id: matchId },
+        select: { kind: true, quiz: { select: { lang: true } } },
+      });
+      for (const r of results) {
+        await this.safe(async () => {
+          const streak = await this.streaks.tick(r.userId);
+          await this.leagues.incrementWeeklyXp(r.userId, r.xp);
+          const missions = await this.daily.record(
+            r.userId,
+            match?.quiz.lang ?? 'ar-EG',
+            {
+              kind:
+                match?.kind === 'SHOWDOWN' && r.rank === 1
+                  ? 'showdown_win'
+                  : 'live_match',
+            },
+          );
+          if (match?.kind === 'SHOWDOWN' && r.rank === 1)
+            await this.daily.record(r.userId, match.quiz.lang, {
+              kind: 'live_match',
+            });
+          await this.badges.enqueue(r.userId, 'match');
+          this.realtime.toUser(r.userId, 'progress', {
+            streak,
+            missions,
+            xp: r.xp,
+            serverNow: Date.now(),
+          });
+        });
+      }
+    });
+  }
+
+  private async safe(fn: () => Promise<void>) {
+    try {
+      await fn();
+    } catch (err) {
+      this.logger.warn(`gamification hook failed: ${(err as Error).message}`);
+    }
+  }
+
+  async onPlay(userId: string, isGuest: boolean, ev: PlayEvent) {
+    if (!ev.finished) return null;
+    const quiz = await this.prisma.quiz.findUnique({
+      where: { id: ev.quizId },
+      select: { lang: true, category: { select: { slug: true } } },
+    });
+    const streak = await this.streaks.tick(userId);
+    if (!isGuest) await this.leagues.incrementWeeklyXp(userId, ev.xp);
+    const missions = await this.daily.record(userId, quiz?.lang ?? 'ar-EG', {
+      kind: 'play',
+      perfect: ev.total > 0 && ev.correct >= ev.total,
+      categorySlug: quiz?.category?.slug ?? null,
+    });
+    if (!isGuest) await this.badges.enqueue(userId, 'play');
+    return { streak, missions };
+  }
+
+  async onPublish(userId: string) {
+    await this.badges.enqueue(userId, 'publish');
+  }
+
+  async onComment(userId: string, lang: string) {
+    await this.safe(async () => {
+      await this.daily.record(userId, lang, { kind: 'comment' });
+      await this.badges.enqueue(userId, 'comment');
+    });
+  }
+
+  async summary(userId: string) {
+    const [streak, league, badges, user] = await Promise.all([
+      this.streaks.get(userId),
+      this.leagues.getMyLeague(userId),
+      this.badges.list(userId),
+      this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { xp: true, coins: true },
+      }),
+    ]);
+    return {
+      xp: user?.xp ?? 0,
+      coins: user?.coins ?? 0,
+      streak,
+      league,
+      badges: badges.filter((b) => b.level > 0),
+      badgeCount: badges.filter((b) => b.level > 0).length,
+      badgeTotal: badges.length,
+    };
+  }
+}

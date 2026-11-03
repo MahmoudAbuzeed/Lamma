@@ -1,0 +1,110 @@
+# CLAUDE.md — Lamma backend (`trivia-backend`)
+
+Backend-only repo for **Lamma** (لمّة), an ad-free, Arabic-first social trivia platform (Sporcle
+parity: ten quiz formats, user-created quizzes and modes, Showdown 1v1, live audio/video rooms
+with an AI host, gamification, flag-off monetization). The Flutter app lives in a separate repo
+owned by a teammate and is built only from `docs/MOBILE_HANDOFF.md` + the versioned `contracts/`
+package.
+
+Read in this order when starting a session: `docs/TODO.md` (what is done and what is open),
+`docs/ARCHITECTURE.md` (how it fits together), `docs/MOBILE_HANDOFF.md` (what the app relies on).
+
+## Stack
+
+| Layer | Choice |
+|---|---|
+| Runtime | Node 20 (`nvm use 20.20.2` — the shell default is older and breaks jest/eslint), NestJS 11, TypeScript 5 |
+| Data | PostgreSQL 16 via Prisma 5.22 (`prisma/schema.prisma`, migrations, idempotent seeds); raw SQL for leaderboards, analytics, badge metrics |
+| Live state | Redis 7: ioredis, BullMQ queues, `@socket.io/redis-adapter`, throttler counters, refresh-token denylist |
+| Realtime | Socket.IO 4, namespace `/game`, websocket transport only, JWT in handshake `auth.token` or `Authorization` header |
+| Audio/video | LiveKit (tokens, RoomServiceClient, webhooks); dev server in docker compose |
+| AI / speech | Anthropic SDK (Sonnet 5.5 standard, Haiku 5.5 light, vision), Azure Speech TTS/STT; everything degrades to 503 / "skipped" without keys |
+| Media | `sharp` + ffmpeg in a BullMQ worker; `MEDIA_DRIVER=local` (default locally) or S3 |
+| Payments | RevenueCat + Paymob providers behind a registry, fail-closed flags |
+
+## Run and verify
+
+```bash
+nvm use 20.20.2
+docker compose up -d postgres redis livekit      # ports 5434, 6380, 7880; s3mock only under `--profile s3`
+cp .env.example .env && npm run gen:jwt-keys >> .env && echo SEED_DEV_USERS=true >> .env
+set -a && . ./.env && set +a
+npx prisma migrate dev && npm run db:seed        # seeds taxonomy, modes, 140 badges, 50 golden fixtures, dev users
+npx nest start                                   # http://localhost:3100/api, Swagger at /api/docs
+```
+
+Dev users (password `Passw0rd!`): `admin@dev.local`, `tester1@dev.local`, `tester2@dev.local`,
+`tester3@dev.local`. OTP and reset codes are logged (`[MAIL-DRY]`) when SMTP is unset.
+
+Checks before handing anything over (all green as of 2026-11-03):
+
+```bash
+npx tsc -p tsconfig.build.json --noEmit && npm run lint && npx jest && npm run contracts:check
+```
+
+Smokes (headless clients against a running API; each prints `… SMOKE PASSED`; all run in CI):
+`tools/smoke-auth.sh`, `npm run ref:play -- --studio`, `tools/smoke-media.ts`,
+`tools/smoke-platform.ts`, `tools/smoke-gamification.ts`, `tools/smoke-live.ts`,
+`tools/smoke-payments.ts`, `tools/smoke-auth-hardening.ts`, `tools/smoke-modes.ts`,
+`tools/smoke-studio-helpers.ts`. Run a TypeScript smoke with
+`npx ts-node -P tsconfig.seed.json tools/<name>.ts`. `tools/smoke-real-services.ts` needs real
+keys in the API's environment and is run by the user. Load: `k6 run tools/load/k6-live.js`.
+Admin console: `cd admin && npm install && npm run dev` (port 5180, proxies `/api`).
+
+Restart pattern used in this repo (foreground `sleep` and `timeout` are not available here):
+`pkill -f "nest start"; lsof -ti tcp:3100 | xargs kill -9` → `until ! lsof -ti tcp:3100; do sleep 1; done`
+→ start in the background → `until curl -sf localhost:3100/api/health; do sleep 1; done`.
+
+## Layout
+
+```
+src/            NestJS modules (see docs/ARCHITECTURE.md §2): auth, subscription, quiz, answer-match,
+                mode, scoring, studio, media, recognition, curation, community, discovery, playlist,
+                room, match, realtime, livekit, showdown, social, push, gamification, badge, daily,
+                analytics, admin, feature-flag, queue, redis, prisma, common
+prisma/         schema, migrations, seed*.ts (CommonJS via tsconfig.seed.json)
+contracts/      VERSION, CHANGELOG, openapi.json, schemas/, events.md, answer-match.md, vectors.json, fixtures/
+docs/           TODO.md, ARCHITECTURE.md, MOBILE_HANDOFF.md
+tools/          smokes, reference client, contracts export, load/k6-live.js
+admin/          React/Vite admin console (own package.json; excluded from the root tsconfig)
+.github/        ci.yml (lint, tsc, jest, migrations, contracts, build, every smoke, admin build), deploy-backend.yml
+```
+
+## Rules that bite
+
+- **Contracts discipline.** Any change to `contracts/openapi.json`, `schemas/*`, `events.md`,
+  `answer-match.md`, `vectors.json` or `fixtures/` needs a `contracts/VERSION` bump and a
+  `CHANGELOG.md` entry; `npm run contracts:export` regenerates OpenAPI and CI runs
+  `contracts:check`. New endpoints also go into `docs/MOBILE_HANDOFF.md`.
+- **Feature flags.** `isEnabled(key)` treats a missing flag as on; anything that charges money or
+  calls a paid provider uses `isExplicitlyEnabled` (fail-closed). Flags cache for 30 s per task.
+- **Pure logic stays pure.** Document validation, the normalizer, scoring, mode rules, Bingo cards,
+  grid numbering and alias rules have no I/O and Jest tests; the Dart port mirrors them, so keep
+  the shared vectors and fixtures authoritative.
+- **Live engine.** Match state lives in Redis; Postgres is written at REVEAL and PODIUM only.
+  Phase transitions are Lua compare-and-set on `phaseSeq`; timers are BullMQ delayed jobs.
+  **BullMQ job ids must not contain `:`** (use `-`). Socket clients must wait for the `hello`
+  event before `room:join` (the connect ack arrives before auth finishes).
+- **Anti-abuse in dev.** Guests and sign-ups count toward 5 per IP per 24 h; local smokes burn it
+  (`DELETE FROM "SignupAttempt"` locally, or send `X-Forwarded-For` per client as k6 does).
+  Rate limits: 10/s, 60/10 s, 300/60 s per user or IP, plus per-route `@Throttle`.
+- **Prettier reflows code**, so after any scripted/exact-string edit re-verify with grep; CI runs
+  eslint with the prettier rule.
+- **Migrations** follow the Architecto rules: enum changes `DROP DEFAULT` → `ALTER TYPE … USING` →
+  `SET DEFAULT`; array columns backfilled + `NOT NULL` + `DEFAULT ARRAY[]`; FKs cascade unless a row
+  must survive; seeds are idempotent upserts and never overwrite admin-toggled flags.
+- **Node 20 resolves `localhost` to IPv6 first**: point proxies and tools at `127.0.0.1`.
+- **No secrets in the repo or in this file.** Real provider keys are never read by the assistant;
+  the user exports them into the API process when running real-service checks.
+- **Commit only when asked.** Nothing has been committed yet (branch `master`, no commits); the
+  user commits. Never add AI attribution anywhere (see the global rules).
+
+## Production (planned, not applied)
+
+Target topology mirrors Architecto: ECS Fargate (ARM64) behind an ALB with no stickiness and a
+long idle timeout, RDS Postgres, ElastiCache Redis, S3 media bucket, Secrets Manager `trivia/prod`,
+GitHub OIDC deploy role `trivia-backend-deploy`, LiveKit Cloud. The stack is written in
+`~/workspace/personal/architecto-infra/live/trivia-prod` (nine new modules, `tofu validate` clean)
+with placeholders for the domain, certificate and LiveKit URL; applying it needs the user's
+go-ahead. `.github/workflows/deploy-backend.yml` already expects those names. Secrets are injected
+by name from the JSON secret; adding a key means adding it to the task definition too.

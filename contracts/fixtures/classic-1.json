@@ -1,0 +1,147 @@
+{
+  "id": "classic-1",
+  "title": "عواصم الدول العربية",
+  "description": "اكتب عاصمة كل دولة",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "geography",
+  "subcategory": "arab-world",
+  "difficulty": "EASY",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 120
+    },
+    "columns": [
+      {
+        "key": "hint",
+        "label": "تلميح"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "القاهرة",
+          "aliases": [
+            "كايرو"
+          ]
+        },
+        "columns": {
+          "hint": "أم الدنيا"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "i2",
+        "prompt": {
+          "kind": "text",
+          "text": "السعودية"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الرياض",
+          "aliases": []
+        },
+        "columns": {
+          "hint": "نجد"
+        }
+      },
+      {
+        "id": "i3",
+        "prompt": {
+          "kind": "text",
+          "text": "الإمارات"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أبوظبي",
+          "aliases": [
+            "ابو ظبي",
+            "أبو ظبي"
+          ]
+        },
+        "columns": {
+          "hint": "ليست دبي"
+        }
+      },
+      {
+        "id": "i4",
+        "prompt": {
+          "kind": "text",
+          "text": "المغرب"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الرباط",
+          "aliases": []
+        },
+        "columns": {
+          "hint": "ليست الدار البيضاء"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "i5",
+        "prompt": {
+          "kind": "text",
+          "text": "لبنان"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بيروت",
+          "aliases": []
+        },
+        "columns": {
+          "hint": "باريس الشرق"
+        }
+      },
+      {
+        "id": "i6",
+        "prompt": {
+          "kind": "text",
+          "text": "موريتانيا"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "نواكشوط",
+          "aliases": [
+            "نواكشط"
+          ]
+        },
+        "columns": {
+          "hint": "غرب أفريقيا"
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:classic-1"
+  ]
+}

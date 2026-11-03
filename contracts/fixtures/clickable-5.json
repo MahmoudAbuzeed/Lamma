@@ -1,0 +1,405 @@
+{
+  "id": "clickable-5",
+  "title": "بينجو المدن العربية",
+  "description": "بينجو المدن العربية",
+  "lang": "ar-SA",
+  "format": "CLICKABLE",
+  "category": "geography",
+  "subcategory": "arab-world",
+  "difficulty": "EASY",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "CLICKABLE",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 185,
+      "shuffleOptions": true
+    },
+    "pool": [
+      {
+        "id": "p0",
+        "text": "الرياض"
+      },
+      {
+        "id": "p1",
+        "text": "جدة"
+      },
+      {
+        "id": "p2",
+        "text": "القاهرة"
+      },
+      {
+        "id": "p3",
+        "text": "الإسكندرية"
+      },
+      {
+        "id": "p4",
+        "text": "دبي"
+      },
+      {
+        "id": "p5",
+        "text": "أبوظبي"
+      },
+      {
+        "id": "p6",
+        "text": "الدوحة"
+      },
+      {
+        "id": "p7",
+        "text": "المنامة"
+      },
+      {
+        "id": "p8",
+        "text": "مسقط"
+      },
+      {
+        "id": "p9",
+        "text": "الكويت"
+      },
+      {
+        "id": "p10",
+        "text": "عمان"
+      },
+      {
+        "id": "p11",
+        "text": "بيروت"
+      },
+      {
+        "id": "p12",
+        "text": "دمشق"
+      },
+      {
+        "id": "p13",
+        "text": "بغداد"
+      },
+      {
+        "id": "p14",
+        "text": "الخرطوم"
+      },
+      {
+        "id": "p15",
+        "text": "طرابلس"
+      },
+      {
+        "id": "p16",
+        "text": "تونس"
+      },
+      {
+        "id": "p17",
+        "text": "الجزائر"
+      },
+      {
+        "id": "p18",
+        "text": "الرباط"
+      },
+      {
+        "id": "p19",
+        "text": "نواكشوط"
+      },
+      {
+        "id": "p20",
+        "text": "صنعاء"
+      },
+      {
+        "id": "p21",
+        "text": "الدار البيضاء"
+      },
+      {
+        "id": "p22",
+        "text": "أسوان"
+      },
+      {
+        "id": "p23",
+        "text": "الطائف"
+      },
+      {
+        "id": "p24",
+        "text": "مكة"
+      }
+    ],
+    "items": [
+      {
+        "id": "c0",
+        "prompt": {
+          "kind": "text",
+          "text": "الرياض"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p0"
+      },
+      {
+        "id": "c1",
+        "prompt": {
+          "kind": "text",
+          "text": "جدة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p1"
+      },
+      {
+        "id": "c2",
+        "prompt": {
+          "kind": "text",
+          "text": "القاهرة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p2"
+      },
+      {
+        "id": "c3",
+        "prompt": {
+          "kind": "text",
+          "text": "الإسكندرية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p3"
+      },
+      {
+        "id": "c4",
+        "prompt": {
+          "kind": "text",
+          "text": "دبي"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p4"
+      },
+      {
+        "id": "c5",
+        "prompt": {
+          "kind": "text",
+          "text": "أبوظبي"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p5"
+      },
+      {
+        "id": "c6",
+        "prompt": {
+          "kind": "text",
+          "text": "الدوحة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p6"
+      },
+      {
+        "id": "c7",
+        "prompt": {
+          "kind": "text",
+          "text": "المنامة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p7"
+      },
+      {
+        "id": "c8",
+        "prompt": {
+          "kind": "text",
+          "text": "مسقط"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p8"
+      },
+      {
+        "id": "c9",
+        "prompt": {
+          "kind": "text",
+          "text": "الكويت"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p9"
+      },
+      {
+        "id": "c10",
+        "prompt": {
+          "kind": "text",
+          "text": "عمان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p10"
+      },
+      {
+        "id": "c11",
+        "prompt": {
+          "kind": "text",
+          "text": "بيروت"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p11"
+      },
+      {
+        "id": "c12",
+        "prompt": {
+          "kind": "text",
+          "text": "دمشق"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p12"
+      },
+      {
+        "id": "c13",
+        "prompt": {
+          "kind": "text",
+          "text": "بغداد"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p13"
+      },
+      {
+        "id": "c14",
+        "prompt": {
+          "kind": "text",
+          "text": "الخرطوم"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p14"
+      },
+      {
+        "id": "c15",
+        "prompt": {
+          "kind": "text",
+          "text": "طرابلس"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p15"
+      },
+      {
+        "id": "c16",
+        "prompt": {
+          "kind": "text",
+          "text": "تونس"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p16"
+      },
+      {
+        "id": "c17",
+        "prompt": {
+          "kind": "text",
+          "text": "الجزائر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p17"
+      },
+      {
+        "id": "c18",
+        "prompt": {
+          "kind": "text",
+          "text": "الرباط"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p18"
+      },
+      {
+        "id": "c19",
+        "prompt": {
+          "kind": "text",
+          "text": "نواكشوط"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p19"
+      },
+      {
+        "id": "c20",
+        "prompt": {
+          "kind": "text",
+          "text": "صنعاء"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p20"
+      },
+      {
+        "id": "c21",
+        "prompt": {
+          "kind": "text",
+          "text": "الدار البيضاء"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p21"
+      },
+      {
+        "id": "c22",
+        "prompt": {
+          "kind": "text",
+          "text": "أسوان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p22"
+      },
+      {
+        "id": "c23",
+        "prompt": {
+          "kind": "text",
+          "text": "الطائف"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p23"
+      },
+      {
+        "id": "c24",
+        "prompt": {
+          "kind": "text",
+          "text": "مكة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p24"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:clickable-5"
+  ]
+}

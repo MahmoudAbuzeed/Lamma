@@ -1,0 +1,99 @@
+import { NestFactory } from '@nestjs/core';
+import { ValidationPipe } from '@nestjs/common';
+import { NestExpressApplication } from '@nestjs/platform-express';
+import { ConfigService } from '@nestjs/config';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { json, raw, urlencoded } from 'express';
+import type { Request, Response } from 'express';
+import helmet from 'helmet';
+import { Logger } from 'nestjs-pino';
+import { AppModule } from './app.module';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import { RedisIoAdapter } from './realtime/redis-io.adapter';
+import { RedisService } from './redis/redis.service';
+import { initSentry } from './sentry';
+
+initSentry();
+
+export function buildOpenApi(app: NestExpressApplication, issuer: string) {
+  const config = new DocumentBuilder()
+    .setTitle('Lamma API')
+    .setDescription(
+      'Quizzes, modes, live rooms, Showdown, creator studio and gamification. ' +
+        'Socket.IO events are documented in contracts/events.md.',
+    )
+    .setVersion('0.1')
+    .addServer(`${issuer}/api`, 'Local')
+    .addBearerAuth(
+      { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
+      'bearer',
+    )
+    .build();
+  return SwaggerModule.createDocument(app, config);
+}
+
+async function bootstrap() {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    bufferLogs: true,
+  });
+  app.useLogger(app.get(Logger));
+
+  // One proxy hop (the ALB) so req.ip is the client, not the load balancer.
+  app.set('trust proxy', 1);
+  app.use(helmet({ contentSecurityPolicy: false }));
+
+  // rawBody is needed for webhook signature checks (LiveKit, Paymob, RevenueCat).
+  app.use(
+    json({
+      limit: '2mb',
+      verify: (req: Request, _res: Response, buf: Buffer) => {
+        (req as Request & { rawBody: Buffer }).rawBody = buf;
+      },
+    }),
+  );
+  app.use(urlencoded({ extended: true, limit: '2mb' }));
+  // Local-disk media driver: binary uploads land on our own endpoint.
+  app.use('/api/files/upload', raw({ type: '*/*', limit: '60mb' }));
+  // LiveKit signs the exact body (application/webhook+json).
+  app.use('/api/livekit/webhook', raw({ type: '*/*', limit: '1mb' }));
+
+  const configService = app.get(ConfigService);
+  app.setGlobalPrefix('api');
+
+  const issuer = configService.get<string>(
+    'API_PUBLIC_URL',
+    'http://localhost:3100',
+  );
+  const document = buildOpenApi(app, issuer);
+  SwaggerModule.setup('api/docs', app, document, {
+    jsonDocumentUrl: 'api/docs-json',
+    swaggerOptions: { persistAuthorization: true },
+  });
+
+  app.useGlobalFilters(new AllExceptionsFilter());
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      forbidNonWhitelisted: true,
+    }),
+  );
+
+  const corsOrigins = configService.get<string>('CORS_ORIGINS', '');
+  app.enableCors({
+    origin: corsOrigins ? corsOrigins.split(',').map((s) => s.trim()) : true,
+    credentials: true,
+  });
+
+  const ioAdapter = new RedisIoAdapter(app, app.get(RedisService));
+  ioAdapter.connectToRedis();
+  app.useWebSocketAdapter(ioAdapter);
+
+  app.enableShutdownHooks();
+
+  const port = configService.get<number>('PORT', 3000);
+  await app.listen(port, '0.0.0.0');
+  app.get(Logger).log(`API listening on http://0.0.0.0:${port}/api`);
+}
+// Only start the server when run directly; tools/export-contracts.ts imports buildOpenApi.
+if (require.main === module) void bootstrap();

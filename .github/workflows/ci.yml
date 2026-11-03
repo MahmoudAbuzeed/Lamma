@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: trivia
+          POSTGRES_PASSWORD: trivia_secret
+          POSTGRES_DB: trivia
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U trivia -d trivia"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://trivia:trivia_secret@localhost:5432/trivia
+      REDIS_URL: redis://localhost:6379
+      SEED_DEV_USERS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: JWT keys for the test run
+        run: node scripts/gen-jwt-keys.mjs >> "$GITHUB_ENV"
+      - run: npx prisma generate
+      - name: Migrations against a fresh database
+        run: npx prisma migrate deploy
+      - name: Schema matches migrations
+        run: |
+          set +e
+          npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel ./prisma/schema.prisma --exit-code
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then echo "schema.prisma has changes not captured in a migration"; exit 1; fi
+      - run: npx prisma db seed
+      - run: npm run lint -- --max-warnings=1000
+      - run: npx tsc -p tsconfig.build.json --noEmit
+      - run: npx jest --ci
+      - name: Contracts are current and versioned
+        run: npm run contracts:check
+      - name: Admin console builds
+        run: cd admin && npm ci --no-audit --no-fund && npm run build
+      - name: Install ffmpeg (audio pipeline)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Build
+        run: npm run build
+      - name: Reference client against a running API
+        run: |
+          node dist/src/main.js > api.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:3000/api/health >/dev/null && break; sleep 2; done
+          curl -sf http://localhost:3000/api/health
+          npx ts-node -P tsconfig.seed.json tools/reference-client/src/index.ts --base http://localhost:3000/api --studio
+          npx ts-node -P tsconfig.seed.json tools/smoke-media.ts --base http://localhost:3000/api
+          npx ts-node -P tsconfig.seed.json tools/smoke-platform.ts --base http://localhost:3000/api
+          npx ts-node -P tsconfig.seed.json tools/smoke-gamification.ts --base http://localhost:3000/api
+          npx ts-node -P tsconfig.seed.json tools/smoke-live.ts --base http://localhost:3000/api
+          npx ts-node -P tsconfig.seed.json tools/smoke-payments.ts --base http://localhost:3000/api
+          npx ts-node -P tsconfig.seed.json tools/smoke-auth-hardening.ts --base http://localhost:3000/api
+          npx ts-node -P tsconfig.seed.json tools/smoke-modes.ts --base http://localhost:3000/api
+          npx ts-node -P tsconfig.seed.json tools/smoke-studio-helpers.ts --base http://localhost:3000/api
+        env:
+          PORT: 3000
+          API_PUBLIC_URL: http://localhost:3000
+          OAUTH_ISSUER: http://localhost:3000
+          MEDIA_DRIVER: local
+          LIVEKIT_URL: ws://localhost:7880
+          LIVEKIT_API_KEY: devkey
+          LIVEKIT_API_SECRET: secret

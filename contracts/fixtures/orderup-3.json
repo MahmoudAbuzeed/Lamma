@@ -1,0 +1,83 @@
+{
+  "id": "orderup-3",
+  "title": "Star Wars films by release",
+  "description": "Star Wars films by release",
+  "lang": "en",
+  "format": "ORDER_UP",
+  "category": "movies",
+  "subcategory": "hollywood",
+  "difficulty": "MEDIUM",
+  "status": "LAB",
+  "doc": {
+    "version": 1,
+    "format": "ORDER_UP",
+    "settings": {
+      "defaultInput": "drag_order",
+      "allowedInputs": [
+        "drag_order"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "o0",
+        "prompt": {
+          "kind": "text",
+          "text": "A New Hope"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 0
+      },
+      {
+        "id": "o1",
+        "prompt": {
+          "kind": "text",
+          "text": "The Empire Strikes Back"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 1
+      },
+      {
+        "id": "o2",
+        "prompt": {
+          "kind": "text",
+          "text": "Return of the Jedi"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 2
+      },
+      {
+        "id": "o3",
+        "prompt": {
+          "kind": "text",
+          "text": "The Phantom Menace"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 3
+      },
+      {
+        "id": "o4",
+        "prompt": {
+          "kind": "text",
+          "text": "The Force Awakens"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 4
+      }
+    ]
+  },
+  "tags": [
+    "fixture:orderup-3"
+  ]
+}

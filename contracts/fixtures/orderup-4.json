@@ -1,0 +1,83 @@
+{
+  "id": "orderup-4",
+  "title": "رتب الصلوات",
+  "description": "رتب الصلوات",
+  "lang": "ar-SA",
+  "format": "ORDER_UP",
+  "category": "religion",
+  "subcategory": "general-religion",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "ORDER_UP",
+    "settings": {
+      "defaultInput": "drag_order",
+      "allowedInputs": [
+        "drag_order"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "o0",
+        "prompt": {
+          "kind": "text",
+          "text": "الفجر"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 0
+      },
+      {
+        "id": "o1",
+        "prompt": {
+          "kind": "text",
+          "text": "الظهر"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 1
+      },
+      {
+        "id": "o2",
+        "prompt": {
+          "kind": "text",
+          "text": "العصر"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 2
+      },
+      {
+        "id": "o3",
+        "prompt": {
+          "kind": "text",
+          "text": "المغرب"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 3
+      },
+      {
+        "id": "o4",
+        "prompt": {
+          "kind": "text",
+          "text": "العشاء"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 4
+      }
+    ]
+  },
+  "tags": [
+    "fixture:orderup-4"
+  ]
+}

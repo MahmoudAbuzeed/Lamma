@@ -1,0 +1,537 @@
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { PickType, Prisma, QuizStatus } from '@prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+import { AuditService } from '../audit/audit.service';
+import { AiService } from '../ai/ai.service';
+import { runInBackground } from '../common/utils/run-in-background';
+import {
+  ApplyCuratorDto,
+  AssignCuratorDto,
+  AssignEditorDto,
+  CreateReportDto,
+  ModerateStatusDto,
+  PickDto,
+  ResolveReportDto,
+} from './dto/curation.dto';
+
+const STATUS_RANK: Record<QuizStatus, number> = {
+  DRAFT: 0,
+  REVIEW: 1,
+  LAB: 2,
+  CURATOR_PICK: 3,
+  EDITOR_PICK: 4,
+  FEATURED: 5,
+  UNLISTED: -1,
+  REMOVED: -2,
+};
+const PICK_STATUS: Record<PickType, QuizStatus> = {
+  CURATOR: 'CURATOR_PICK',
+  EDITOR: 'EDITOR_PICK',
+  FEATURED: 'FEATURED',
+};
+
+const REPORT_SYSTEM = `You triage abuse reports on a trivia app. Output JSON only: {"likely":"valid"|"invalid"|"unsure","severity":"low"|"medium"|"high","note":"one line"}.`;
+
+@Injectable()
+export class CurationService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly audit: AuditService,
+    private readonly ai: AiService,
+  ) {}
+
+  // ─── Roles ────────────────────────────────────────────────────────
+
+  async rolesOf(userId: string) {
+    const [user, curator, editor] = await Promise.all([
+      this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { isAdmin: true, trustLevel: true },
+      }),
+      this.prisma.curatorAssignment.findMany({
+        where: { userId },
+        select: {
+          subcategoryId: true,
+          since: true,
+          subcategory: {
+            select: {
+              slug: true,
+              nameAr: true,
+              nameEn: true,
+              categoryId: true,
+            },
+          },
+        },
+      }),
+      this.prisma.editorAssignment.findMany({
+        where: { userId },
+        select: {
+          categoryId: true,
+          since: true,
+          category: { select: { slug: true, nameAr: true, nameEn: true } },
+        },
+      }),
+    ]);
+    return {
+      isAdmin: user?.isAdmin ?? false,
+      trustLevel: user?.trustLevel ?? 0,
+      curatorOf: curator,
+      editorOf: editor,
+    };
+  }
+
+  private async quizForCuration(quizId: string) {
+    const quiz = await this.prisma.quiz.findUnique({
+      where: { id: quizId },
+      select: {
+        id: true,
+        status: true,
+        categoryId: true,
+        subcategoryId: true,
+        authorId: true,
+      },
+    });
+    if (!quiz || quiz.status === 'REMOVED')
+      throw new NotFoundException('Quiz not found');
+    return quiz;
+  }
+
+  private async assertMayPick(
+    userId: string,
+    type: PickType,
+    quiz: { categoryId: string | null; subcategoryId: string | null },
+  ) {
+    const roles = await this.rolesOf(userId);
+    if (roles.isAdmin) return roles;
+    if (
+      type === 'CURATOR' &&
+      quiz.subcategoryId &&
+      roles.curatorOf.some((c) => c.subcategoryId === quiz.subcategoryId)
+    )
+      return roles;
+    if (
+      type === 'EDITOR' &&
+      quiz.categoryId &&
+      roles.editorOf.some((e) => e.categoryId === quiz.categoryId)
+    )
+      return roles;
+    if (
+      type === 'FEATURED' &&
+      quiz.categoryId &&
+      roles.editorOf.some((e) => e.categoryId === quiz.categoryId)
+    )
+      return roles;
+    throw new ForbiddenException({
+      message: 'You do not curate this category',
+      code: 'NOT_CURATOR',
+    });
+  }
+
+  // ─── Picks ────────────────────────────────────────────────────────
+
+  async pick(userId: string, quizId: string, dto: PickDto) {
+    const quiz = await this.quizForCuration(quizId);
+    await this.assertMayPick(userId, dto.type, quiz);
+    if (STATUS_RANK[quiz.status] < STATUS_RANK.LAB)
+      throw new BadRequestException('Only published quizzes can be picked');
+    const target = PICK_STATUS[dto.type];
+    const nextStatus =
+      STATUS_RANK[target] > STATUS_RANK[quiz.status] ? target : quiz.status;
+    const [pick] = await this.prisma.$transaction([
+      this.prisma.pick.create({
+        data: { quizId, type: dto.type, byUserId: userId, note: dto.note },
+      }),
+      this.prisma.quiz.update({
+        where: { id: quizId },
+        data: {
+          status: nextStatus,
+          ...(dto.type === 'FEATURED' && { featuredAt: new Date() }),
+        },
+      }),
+    ]);
+    runInBackground(
+      this.audit.log({
+        userId,
+        action: `curation.pick.${dto.type.toLowerCase()}`,
+        resource: 'quiz',
+        resourceId: quizId,
+      }),
+      'audit.pick',
+    );
+    return { pick, status: nextStatus };
+  }
+
+  async unpick(userId: string, quizId: string, type: PickType) {
+    const quiz = await this.quizForCuration(quizId);
+    await this.assertMayPick(userId, type, quiz);
+    await this.prisma.pick.deleteMany({ where: { quizId, type } });
+    const remaining = await this.prisma.pick.findMany({
+      where: { quizId },
+      select: { type: true },
+    });
+    const best = remaining.reduce<QuizStatus>(
+      (acc, p) =>
+        STATUS_RANK[PICK_STATUS[p.type]] > STATUS_RANK[acc]
+          ? PICK_STATUS[p.type]
+          : acc,
+      'LAB',
+    );
+    await this.prisma.quiz.update({
+      where: { id: quizId },
+      data: { status: best, ...(type === 'FEATURED' && { featuredAt: null }) },
+    });
+    return { status: best };
+  }
+
+  /** Published quizzes awaiting a curator in my subcategories (or everything for admins). */
+  async queue(
+    userId: string,
+    subcategoryId?: string,
+    cursor?: string,
+    limit = 20,
+  ) {
+    const roles = await this.rolesOf(userId);
+    const subIds = roles.isAdmin
+      ? undefined
+      : roles.curatorOf.map((c) => c.subcategoryId);
+    const catIds = roles.isAdmin
+      ? undefined
+      : roles.editorOf.map((e) => e.categoryId);
+    if (!roles.isAdmin && !subIds?.length && !catIds?.length)
+      throw new ForbiddenException({
+        message: 'No curation role',
+        code: 'NOT_CURATOR',
+      });
+    const where: Prisma.QuizWhereInput = {
+      status: { in: ['LAB', 'CURATOR_PICK'] },
+      ...(subcategoryId
+        ? { subcategoryId }
+        : roles.isAdmin
+          ? {}
+          : {
+              OR: [
+                { subcategoryId: { in: subIds } },
+                { categoryId: { in: catIds } },
+              ],
+            }),
+    };
+    const rows = await this.prisma.quiz.findMany({
+      where,
+      orderBy: [{ publishedAt: 'desc' }, { id: 'asc' }],
+      take: limit + 1,
+      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
+      select: {
+        id: true,
+        title: true,
+        format: true,
+        lang: true,
+        status: true,
+        plays: true,
+        avgScorePct: true,
+        ratingSum: true,
+        ratingCount: true,
+        publishedAt: true,
+        reviewNotes: true,
+        author: { select: { id: true, name: true, username: true } },
+        subcategory: { select: { slug: true, nameAr: true, nameEn: true } },
+      },
+    });
+    const hasMore = rows.length > limit;
+    const page = hasMore ? rows.slice(0, limit) : rows;
+    return {
+      items: page,
+      nextCursor: hasMore ? page[page.length - 1].id : null,
+    };
+  }
+
+  // ─── Moderation and assignments (admin) ───────────────────────────
+
+  async moderate(adminId: string, quizId: string, dto: ModerateStatusDto) {
+    await this.quizForCuration(quizId);
+    await this.prisma.quiz.update({
+      where: { id: quizId },
+      data: {
+        status: dto.status,
+        ...(dto.status === 'REMOVED' && { removedAt: new Date() }),
+      },
+    });
+    runInBackground(
+      this.audit.log({
+        userId: adminId,
+        action: 'curation.moderate',
+        resource: 'quiz',
+        resourceId: quizId,
+        metadata: { status: dto.status, reason: dto.reason },
+      }),
+      'audit.moderate',
+    );
+    return { status: dto.status };
+  }
+
+  async assignCurator(adminId: string, dto: AssignCuratorDto) {
+    const row = await this.prisma.curatorAssignment.upsert({
+      where: { subcategoryId: dto.subcategoryId },
+      update: { userId: dto.userId, since: new Date() },
+      create: { userId: dto.userId, subcategoryId: dto.subcategoryId },
+    });
+    await this.prisma.user.updateMany({
+      where: { id: dto.userId, trustLevel: { lt: 2 } },
+      data: { trustLevel: 2 },
+    });
+    runInBackground(
+      this.audit.log({
+        userId: adminId,
+        action: 'curation.assign_curator',
+        resource: 'subcategory',
+        resourceId: dto.subcategoryId,
+        metadata: { curator: dto.userId },
+      }),
+      'audit.assign',
+    );
+    return row;
+  }
+
+  async removeCurator(subcategoryId: string) {
+    await this.prisma.curatorAssignment.deleteMany({
+      where: { subcategoryId },
+    });
+    return { removed: true };
+  }
+
+  async assignEditor(adminId: string, dto: AssignEditorDto) {
+    const row = await this.prisma.editorAssignment.upsert({
+      where: {
+        userId_categoryId: { userId: dto.userId, categoryId: dto.categoryId },
+      },
+      update: {},
+      create: { userId: dto.userId, categoryId: dto.categoryId },
+    });
+    await this.prisma.user.updateMany({
+      where: { id: dto.userId, trustLevel: { lt: 3 } },
+      data: { trustLevel: 3 },
+    });
+    runInBackground(
+      this.audit.log({
+        userId: adminId,
+        action: 'curation.assign_editor',
+        resource: 'category',
+        resourceId: dto.categoryId,
+        metadata: { editor: dto.userId },
+      }),
+      'audit.assign',
+    );
+    return row;
+  }
+
+  async removeEditor(userId: string, categoryId: string) {
+    await this.prisma.editorAssignment.deleteMany({
+      where: { userId, categoryId },
+    });
+    return { removed: true };
+  }
+
+  async apply(userId: string, dto: ApplyCuratorDto) {
+    const sub = await this.prisma.subcategory.findUnique({
+      where: { id: dto.subcategoryId },
+      select: { id: true, curators: { select: { userId: true } } },
+    });
+    if (!sub) throw new NotFoundException('Subcategory not found');
+    await this.audit.log({
+      userId,
+      action: 'curation.apply',
+      resource: 'subcategory',
+      resourceId: dto.subcategoryId,
+      metadata: { note: dto.note, open: sub.curators.length === 0 },
+    });
+    return { received: true, open: sub.curators.length === 0 };
+  }
+
+  async applications(cursor?: string, limit = 50) {
+    const rows = await this.prisma.auditLog.findMany({
+      where: { action: 'curation.apply' },
+      orderBy: { createdAt: 'desc' },
+      take: limit + 1,
+      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
+      select: {
+        id: true,
+        userId: true,
+        resourceId: true,
+        metadata: true,
+        createdAt: true,
+        user: { select: { name: true, username: true, email: true } },
+      },
+    });
+    const hasMore = rows.length > limit;
+    const page = hasMore ? rows.slice(0, limit) : rows;
+    return {
+      items: page,
+      nextCursor: hasMore ? page[page.length - 1].id : null,
+    };
+  }
+
+  // ─── Reports ──────────────────────────────────────────────────────
+
+  async report(userId: string, dto: CreateReportDto) {
+    const existing = await this.prisma.report.findFirst({
+      where: {
+        reporterId: userId,
+        targetType: dto.targetType,
+        targetId: dto.targetId,
+        status: 'OPEN',
+      },
+      select: { id: true },
+    });
+    if (existing) return { id: existing.id, duplicate: true };
+    const report = await this.prisma.report.create({
+      data: {
+        reporterId: userId,
+        targetType: dto.targetType,
+        targetId: dto.targetId,
+        reason: dto.reason,
+        details: dto.details,
+      },
+    });
+    if (dto.targetType === 'QUIZ' && this.ai.isAvailable()) {
+      runInBackground(this.triageReport(report.id), 'report.triage');
+    }
+    return { id: report.id, duplicate: false };
+  }
+
+  private async triageReport(reportId: string) {
+    const report = await this.prisma.report.findUnique({
+      where: { id: reportId },
+    });
+    if (!report) return;
+    const quiz = await this.prisma.quiz.findUnique({
+      where: { id: report.targetId },
+      select: {
+        title: true,
+        description: true,
+        versions: {
+          where: { publishedAt: { not: null } },
+          orderBy: { version: 'desc' },
+          take: 1,
+          select: { doc: true },
+        },
+      },
+    });
+    if (!quiz) return;
+    const { data } = await this.ai.generateJson<Record<string, unknown>>({
+      system: REPORT_SYSTEM,
+      user: `Reason: ${report.reason}\nDetails: ${report.details ?? ''}\nQuiz: ${quiz.title}\n${JSON.stringify(quiz.versions[0]?.doc ?? {}).slice(0, 20_000)}`,
+      tier: 'light',
+      maxTokens: 300,
+      temperature: 0,
+    });
+    await this.prisma.report.update({
+      where: { id: reportId },
+      data: { aiVerdict: data as Prisma.InputJsonValue },
+    });
+  }
+
+  async reports(
+    status: 'OPEN' | 'ACTIONED' | 'DISMISSED' = 'OPEN',
+    cursor?: string,
+    limit = 50,
+  ) {
+    const rows = await this.prisma.report.findMany({
+      where: { status },
+      orderBy: { createdAt: 'desc' },
+      take: limit + 1,
+      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
+      include: {
+        reporter: { select: { id: true, name: true, username: true } },
+      },
+    });
+    const hasMore = rows.length > limit;
+    const page = hasMore ? rows.slice(0, limit) : rows;
+    return {
+      items: page,
+      nextCursor: hasMore ? page[page.length - 1].id : null,
+    };
+  }
+
+  async resolve(adminId: string, reportId: string, dto: ResolveReportDto) {
+    const report = await this.prisma.report.findUnique({
+      where: { id: reportId },
+    });
+    if (!report) throw new NotFoundException('Report not found');
+    switch (dto.action) {
+      case 'unlist':
+      case 'remove':
+        if (report.targetType === 'QUIZ') {
+          await this.prisma.quiz.updateMany({
+            where: { id: report.targetId },
+            data: {
+              status: dto.action === 'remove' ? 'REMOVED' : 'UNLISTED',
+              ...(dto.action === 'remove' && { removedAt: new Date() }),
+            },
+          });
+        }
+        break;
+      case 'delete_comment':
+        if (report.targetType === 'COMMENT')
+          await this.prisma.comment.updateMany({
+            where: { id: report.targetId },
+            data: { deletedAt: new Date() },
+          });
+        break;
+      case 'ban_user': {
+        const targetUser =
+          report.targetType === 'USER'
+            ? report.targetId
+            : report.targetType === 'QUIZ'
+              ? (
+                  await this.prisma.quiz.findUnique({
+                    where: { id: report.targetId },
+                    select: { authorId: true },
+                  })
+                )?.authorId
+              : report.targetType === 'COMMENT'
+                ? (
+                    await this.prisma.comment.findUnique({
+                      where: { id: report.targetId },
+                      select: { userId: true },
+                    })
+                  )?.userId
+                : undefined;
+        if (targetUser)
+          await this.prisma.user.update({
+            where: { id: targetUser },
+            data: {
+              isBanned: true,
+              banReason: dto.note ?? report.reason,
+              bannedAt: new Date(),
+            },
+          });
+        break;
+      }
+      default:
+        break;
+    }
+    const updated = await this.prisma.report.update({
+      where: { id: reportId },
+      data: {
+        status: dto.action === 'dismiss' ? 'DISMISSED' : 'ACTIONED',
+        resolvedById: adminId,
+        resolvedAt: new Date(),
+      },
+    });
+    runInBackground(
+      this.audit.log({
+        userId: adminId,
+        action: `report.${dto.action}`,
+        resource: report.targetType.toLowerCase(),
+        resourceId: report.targetId,
+        metadata: { reportId, note: dto.note },
+      }),
+      'audit.report',
+    );
+    return updated;
+  }
+}

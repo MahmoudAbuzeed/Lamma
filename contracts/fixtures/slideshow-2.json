@@ -1,0 +1,97 @@
+{
+  "id": "slideshow-2",
+  "title": "Logos",
+  "description": "Logos",
+  "lang": "en",
+  "format": "SLIDESHOW",
+  "category": "miscellaneous",
+  "subcategory": "business",
+  "difficulty": "MEDIUM",
+  "status": "LAB",
+  "doc": {
+    "version": 1,
+    "format": "SLIDESHOW",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "voice",
+        "mcq",
+        "handwriting"
+      ],
+      "timeLimitSec": 120
+    },
+    "media": [
+      {
+        "id": "img23",
+        "assetId": "fx-img-023",
+        "kind": "image"
+      },
+      {
+        "id": "img24",
+        "assetId": "fx-img-024",
+        "kind": "image"
+      },
+      {
+        "id": "img25",
+        "assetId": "fx-img-025",
+        "kind": "image"
+      }
+    ],
+    "items": [
+      {
+        "id": "sl0",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img23",
+          "text": "Which brand?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "img23",
+        "answer": {
+          "canonical": "Apple",
+          "aliases": [
+            "Apple Inc"
+          ]
+        }
+      },
+      {
+        "id": "sl1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img24",
+          "text": "Which brand?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "img24",
+        "answer": {
+          "canonical": "Nike",
+          "aliases": []
+        }
+      },
+      {
+        "id": "sl2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img25",
+          "text": "Which brand?"
+        },
+        "input": {
+          "kind": "voice"
+        },
+        "mediaId": "img25",
+        "answer": {
+          "canonical": "Toyota",
+          "aliases": []
+        }
+      }
+    ]
+  },
+  "tags": [
+    "fixture:slideshow-2"
+  ]
+}

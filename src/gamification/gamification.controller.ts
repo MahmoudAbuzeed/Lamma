@@ -1,0 +1,78 @@
+import { Body, Controller, Get, Post, Query, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { GamificationService } from './gamification.service';
+import { StreakService } from './streak.service';
+import { LeagueService } from './league.service';
+import { BadgeService } from './badge.service';
+import { DailyService } from './daily.service';
+import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
+import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+
+@ApiTags('gamification')
+@Controller()
+export class GamificationController {
+  constructor(
+    private readonly gamification: GamificationService,
+    private readonly streaks: StreakService,
+    private readonly leagues: LeagueService,
+    private readonly badges: BadgeService,
+    private readonly daily: DailyService,
+  ) {}
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Get('me/progress')
+  @ApiOperation({
+    summary: 'XP, coins, streak, league standing, unlocked badges',
+  })
+  summary(@CurrentUser('id') userId: string) {
+    return this.gamification.summary(userId);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Get('me/streak')
+  streak(@CurrentUser('id') userId: string) {
+    return this.streaks.get(userId);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Get('me/badges')
+  myBadges(@CurrentUser('id') userId: string) {
+    return this.badges.list(userId);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Get('leagues/me')
+  league(@CurrentUser('id') userId: string) {
+    return this.leagues.getMyLeague(userId);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Post('leagues/preference')
+  async leaguePreference(
+    @CurrentUser('id') userId: string,
+    @Body() body: { enabled: boolean },
+  ) {
+    await this.leagues['prisma'].user.update({
+      where: { id: userId },
+      data: { leaguesEnabled: body?.enabled !== false },
+    });
+    return { enabled: body?.enabled !== false };
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(OptionalJwtAuthGuard)
+  @Get('daily')
+  @ApiOperation({
+    summary:
+      "Today's Daily Dose quiz and missions (with my progress when signed in)",
+  })
+  today(@Query('lang') lang = 'ar-EG', @CurrentUser('id') userId?: string) {
+    return this.daily.today(lang, userId);
+  }
+}

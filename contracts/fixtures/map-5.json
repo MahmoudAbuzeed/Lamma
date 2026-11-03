@@ -1,0 +1,99 @@
+{
+  "id": "map-5",
+  "title": "Where in the world?",
+  "description": "Where in the world?",
+  "lang": "en",
+  "format": "MAP",
+  "category": "geography",
+  "subcategory": "world",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "MAP",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region",
+        "point_map"
+      ],
+      "timeLimitSec": 120
+    },
+    "mapAssetId": "map-world",
+    "regions": [
+      {
+        "id": "FR",
+        "svgId": "FR",
+        "label": "France"
+      },
+      {
+        "id": "BR",
+        "svgId": "BR",
+        "label": "Brazil"
+      }
+    ],
+    "items": [
+      {
+        "id": "m0",
+        "prompt": {
+          "kind": "text",
+          "text": "France"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "FR"
+      },
+      {
+        "id": "m1",
+        "prompt": {
+          "kind": "text",
+          "text": "Brazil"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "BR"
+      },
+      {
+        "id": "p-cairo",
+        "prompt": {
+          "kind": "text",
+          "text": "Drop a pin on Cairo"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.0444,
+            "lng": 31.2357
+          },
+          "tolerance": {
+            "km": 150
+          }
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "p-tokyo",
+        "prompt": {
+          "kind": "text",
+          "text": "Drop a pin on Tokyo"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 35.6762,
+            "lng": 139.6503
+          },
+          "tolerance": {
+            "km": 150
+          }
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:map-5"
+  ]
+}

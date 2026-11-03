@@ -1,0 +1,94 @@
+{
+  "id": "map-3",
+  "title": "مناطق السعودية",
+  "description": "مناطق السعودية",
+  "lang": "ar-SA",
+  "format": "MAP",
+  "category": "geography",
+  "subcategory": "gulf",
+  "difficulty": "MEDIUM",
+  "status": "LAB",
+  "doc": {
+    "version": 1,
+    "format": "MAP",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 120
+    },
+    "mapAssetId": "map-saudi-regions",
+    "regions": [
+      {
+        "id": "SA-01",
+        "svgId": "SA-01",
+        "label": "الرياض"
+      },
+      {
+        "id": "SA-02",
+        "svgId": "SA-02",
+        "label": "مكة المكرمة"
+      },
+      {
+        "id": "SA-04",
+        "svgId": "SA-04",
+        "label": "الشرقية"
+      },
+      {
+        "id": "SA-03",
+        "svgId": "SA-03",
+        "label": "المدينة المنورة"
+      }
+    ],
+    "items": [
+      {
+        "id": "m0",
+        "prompt": {
+          "kind": "text",
+          "text": "الرياض"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SA-01"
+      },
+      {
+        "id": "m1",
+        "prompt": {
+          "kind": "text",
+          "text": "مكة المكرمة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SA-02"
+      },
+      {
+        "id": "m2",
+        "prompt": {
+          "kind": "text",
+          "text": "الشرقية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SA-04"
+      },
+      {
+        "id": "m3",
+        "prompt": {
+          "kind": "text",
+          "text": "المدينة المنورة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SA-03"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:map-3"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "picturebox-4",
+  "title": "أكلات مصرية",
+  "description": "أكلات مصرية",
+  "lang": "ar-EG",
+  "format": "PICTURE_BOX",
+  "category": "food",
+  "subcategory": "egyptian-food",
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "PICTURE_BOX",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 120
+    },
+    "media": [
+      {
+        "id": "img48",
+        "assetId": "fx-img-048",
+        "kind": "image"
+      },
+      {
+        "id": "img49",
+        "assetId": "fx-img-049",
+        "kind": "image"
+      },
+      {
+        "id": "img50",
+        "assetId": "fx-img-050",
+        "kind": "image"
+      }
+    ],
+    "items": [
+      {
+        "id": "pb0",
+        "prompt": {
+          "kind": "text",
+          "text": "عدس ورز ومكرونة"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "كشري",
+          "aliases": [
+            "الكشري"
+          ]
+        },
+        "mediaId": "img48"
+      },
+      {
+        "id": "pb1",
+        "prompt": {
+          "kind": "text",
+          "text": "فول مقلي بالخضار"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "طعمية",
+          "aliases": [
+            "فلافل"
+          ]
+        },
+        "mediaId": "img49"
+      },
+      {
+        "id": "pb2",
+        "prompt": {
+          "kind": "text",
+          "text": "ورق خضرة بالثوم"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ملوخية",
+          "aliases": [
+            "الملوخية"
+          ]
+        },
+        "mediaId": "img50"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:picturebox-4"
+  ]
+}

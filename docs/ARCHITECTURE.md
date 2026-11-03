@@ -1,0 +1,173 @@
+# Architecture
+
+Backend for Lamma (لمّة), an ad-free, Arabic-first trivia platform: user-created quizzes in
+ten formats, user-created modes, solo play, Showdown 1v1, live rooms with audio/video, an AI
+host and creator assistant, gamification and flag-off monetization. The Flutter app lives in
+another repository and is built from `docs/MOBILE_HANDOFF.md` plus the versioned `contracts/`
+package. This document is the map of the backend itself.
+
+## 1. Runtime shape
+
+| Piece | Choice | Notes |
+|---|---|---|
+| API | NestJS 11, TypeScript 5, Node 20 | One image; `ROLE` is not split yet, every task serves HTTP, sockets and queue workers |
+| Database | PostgreSQL 16 via Prisma 5.22 | Schema in `prisma/schema.prisma`, migrations in `prisma/migrations`, idempotent seeds in `prisma/seed*.ts` |
+| Cache / live state / queues | Redis 7 via ioredis, BullMQ, `@socket.io/redis-adapter` | Match state, presence, matchmaking, throttling, refresh-token denylist, delayed phase timers |
+| Realtime | Socket.IO 4, namespace `/game`, websocket transport only | JWT in the handshake `auth.token`; rooms `room:{roomId}` and `user:{userId}` |
+| Audio/video | LiveKit (server SDK: tokens, RoomServiceClient, webhooks) | Media never passes through the API; the backend mints tokens and mirrors participant state |
+| AI | Anthropic SDK, Sonnet for drafting and review, Haiku for host lines, recaps, referee, moderation | 1 h cached system prompts; circuit breaker; `ai_enabled` kill switch; every call degrades to 503 or "skipped" when no key |
+| Speech | Azure Speech REST (TTS mp3, STT) | Host voice, host-voiced prompts, voice-answer fallback |
+| Media | `sharp` + ffmpeg in a BullMQ worker; local-disk or S3 driver (`MEDIA_DRIVER`) | WebP tiers, thumbnails, average hash, loudness-normalized AAC/Opus, AI moderation |
+| Push | Firebase Admin (FCM) | Socket first: a user with a presence key gets the `notify` event instead of a push |
+| Payments (flag-off) | RevenueCat (store IAP) and Paymob (EGP) providers behind a registry | Webhooks always accepted; checkout refused until the `subscription` + `payment_*` flags are on |
+
+Local development: `docker compose up -d postgres redis livekit` (ports 5434, 6380, 7880), API on
+3100, `s3mock` under the optional `s3` profile. Dev users are seeded with `SEED_DEV_USERS=true`.
+
+## 2. Module map (`src/`)
+
+| Area | Modules | What they own |
+|---|---|---|
+| Platform | `config`, `prisma`, `redis`, `queue`, `common`, `audit`, `feature-flag`, `mail`, `sentry.ts` | Env validation (Joi), Prisma client + advisory locks for crons, Redis clients, BullMQ queues/workers, guards, pipes, exceptions, throttler storage, audit log, flags + `@RequireFeature` guard |
+| Identity | `auth`, `subscription` | Email + OTP, Google/Apple token exchange, guest sessions and upgrade, RS256 JWT with refresh rotation and a Redis `jti` denylist, logout (single/everywhere), 13+ gate, anti-abuse (velocity, tombstones, Turnstile, proof of work); plans, capabilities, entitlements, providers, webhooks, reconcile cron |
+| Content | `quiz`, `answer-match`, `mode`, `scoring`, `taxonomy`, `media`, `recognition`, `studio`, `curation`, `community`, `discovery`, `playlist` | Quiz document model and validation, answer normalization/matching, mode rules and official modes, pure scoring, categories and maps, upload pipeline, handwriting/voice fallbacks, creator helpers and imports, publishing pipeline and moderation, comments/ratings/favorites, search and feeds, playlists |
+| Live | `room`, `match`, `realtime`, `livekit`, `showdown`, `social`, `push` | Rooms and invites, the match engine, the socket gateway, LiveKit tokens/controls/webhooks, matchmaking and the bot, friends/presence/invite links, device tokens and fan-out |
+| Engagement | `gamification`, `badge`, `daily`, `analytics`, `admin` | Streaks, leagues, XP, 140 badge definitions with a metric engine, Daily Dose and missions, first-party events, admin console API |
+
+Everything that is pure (document validation, normalizer, scoring, mode rules, Bingo cards, grid
+numbering, alias rules) lives in plain modules with Jest tests and no I/O, so the same logic can be
+ported to Dart from the contracts.
+
+## 3. Request path and cross-cutting rules
+
+- Global prefix `/api`, `ValidationPipe` with whitelist + forbidNonWhitelisted, a uniform error
+  envelope `{ statusCode, timestamp, path, method, message, code?, error? }` from
+  `AllExceptionsFilter`. `code` is the stable discriminator the app switches on.
+- Rate limits: `short` 10/s, `medium` 60/10 s, `long` 300/60 s, keyed per user when
+  authenticated and per IP otherwise, counters in Redis (`RedisThrottlerStorage`) so they hold
+  across tasks. Sensitive routes add their own `@Throttle` (AI helpers, disputes, checks).
+- Feature flags are rows in `FeatureFlag` seeded from `prisma/seed-feature-flags.ts`, cached in
+  memory and refreshed; `FeatureFlagGuard` + `@RequireFeature('rooms')` on controllers. Money and AI
+  flags are fail-closed (`isExplicitlyEnabled`).
+- Logging is pino JSON; every request carries an id; audit writes are best effort and never fail
+  a request.
+- Swagger builds `contracts/openapi.json` (`npm run contracts:export`); CI fails when the export
+  drifts or when a contract file changes without a `contracts/VERSION` bump and changelog entry.
+
+## 4. Content model
+
+- A quiz is a `Quiz` row plus `QuizVersion` rows holding a JSON document validated by
+  `contracts/schemas/quiz-document.schema.json` and `validateDocumentSemantics`. Items carry three
+  axes: the quiz `format`, the item `prompt` (text, image, audio, host-voiced, emoji, video) and the
+  item `input` (typed, mcq, true/false, handwriting, voice, tap region, drag order, drag bucket,
+  slider, point on map, emoji). `FORMAT_INPUTS` says which inputs each format may use.
+- Publishing freezes the document, precomputes salted SHA-256 answer keys (`computeAnswerKeys`) so
+  solo play can match offline, and routes a first publish through AI pre-review (`pre-review`
+  queue) into the Lab. Curators and editors promote (`Pick`), reports open a `Report` with an AI
+  verdict suggestion, admins moderate. Collaborators share drafts; every version is kept and can be
+  restored into the draft.
+- Typed, handwritten and spoken answers all pass through `answer-match/normalize.ts` (NFKC,
+  tashkeel, tatweel, hamza, taa marbuta, alef maqsura, digits, articles, Latin diacritics, optional
+  fuzzy). The TypeScript implementation and the Dart port share `contracts/vectors.json`.
+- Modes are JSON rule sets (`contracts/schemas/mode-rules.schema.json`): timer, order, minefield,
+  hints, scoring, wager, team, buzzer, sudden death, bingo, tolerance. Official modes are seeded,
+  users author their own in the Mode Builder, and every leaderboard is keyed by (quiz, mode).
+- Scoring is `scoring/scoring.ts`: base points × difficulty × speed × streak, with wager and
+  closeness variants; `scorePlay` scores a solo play in item order, the engine scores live answers
+  item by item with the same function.
+
+## 5. Live engine
+
+```
+LOBBY → STARTING → ROUND_INTRO → QUESTION → LOCKED → REVEAL → (LEADERBOARD every 5) → … → PODIUM → ENDED
+side states: PAUSED (everyone gone ≤ 60 s), ABORTED
+```
+
+- State lives in Redis under `match:{id}` (hash: phase, `phaseSeq`, timestamps, item index),
+  `match:{id}:players` (hash of `PlayerState` JSON), per-item answer hashes, buzz winners, ready
+  sets, and a 6 h TTL. Postgres gets `Match`, `MatchPlayer` and `Answer` rows at each REVEAL and
+  the final standings at PODIUM.
+- Phase transitions are a Lua compare-and-set on `phaseSeq`; timers are BullMQ delayed jobs in the
+  `match-phase` queue with job id `${matchId}-${seq}`, so any task can fire them and a stale job is
+  a no-op. Early advance fires when every active player has answered. Host migration promotes the
+  earliest connected player after 15 s; a match with nobody connected aborts after 60 s.
+- Answers are idempotent on the client `answerId`, judged server-side with `checkAnswer`, and
+  latency is server receive time minus question start (an RTT credit of up to 150 ms comes from
+  `room:ping`). Showdown is first-correct-wins (`beaten`), buzzer modes lock after a wrong answer,
+  minefield and sudden death eliminate, team mode sums member scores, Trivia Bingo deals a
+  seeded card per player and ends the match at the first full line.
+- The AI host speaks through `host-lines.ts` (templated lines per locale and moment) rendered by
+  Azure TTS and cached per text; a Haiku recap job runs after the podium when the AI is on.
+- Rooms: `Room` and `RoomMember` in Postgres, connected sets and the current match pointer in
+  Redis, invite codes with deep links, public lobby (audio-only), spectators, promote/demote
+  mid-match, `autoRematch`, offline invite push. LiveKit room name = `room:{roomId}` so the call
+  survives rematches; spectators can only subscribe; video height follows the plan.
+- Matchmaking (`showdown`): Redis sorted sets per quiz/category/lang, pair within 10 s or play the
+  scripted bot (`bot@system.invalid`).
+
+## 6. Queues, crons and locks
+
+| Queue | Producer → consumer |
+|---|---|
+| `match-phase` | engine timers, bot answers, host checks, abort checks, auto-rematch |
+| `match-recap` | podium → Haiku recap → `match:recap` event |
+| `showdown` | matchmaking ticks |
+| `media-process` | upload complete → image/audio processing + moderation |
+| `pre-review` | publish → AI pre-review → LAB or stays REVIEW |
+| `ai-draft` | studio AI drafts |
+| `badge-eval` | plays, matches, publishes → metrics → `badge:unlocked` |
+| `push` | fan-out to device tokens |
+
+Crons use Postgres advisory locks (`CRON_LOCK`) so only one task runs them: subscription
+reconcile hourly at :07, streak freeze regeneration and league finalization early Monday,
+signup-attempt cleanup daily at 04:00.
+
+## 7. Redis key families
+
+`match:*` (engine), `room:{id}:connected` / `room:{id}:match`, `presence:{userId}` (60 s TTL),
+`showdown:*` (queues), `throttle:*` (rate limits), `auth:deny:{jti}` / `auth:revoked:{userId}`
+(refresh rotation and logout-everywhere), `dispute:{userId}:{day}`, `quota:*` (AI drafts),
+`tts:*` (host line audio cache), `push:room-open:*` (once per friend per room). All keys carry a
+TTL; nothing in Redis is a system of record except the running match.
+
+## 8. Contracts and verification
+
+- `contracts/`: `VERSION`, `CHANGELOG.md`, `openapi.json`, `schemas/` (quiz document, mode rules,
+  room settings), `events.md` (every socket event with payloads), `answer-match.md` +
+  `vectors.json`, `fixtures/` (50 golden quizzes, five per format).
+- Headless clients in `tools/` are the executable spec and run in CI against a fresh API:
+  `smoke-auth.sh`, `reference-client` (plays every fixture under three modes with score parity),
+  `smoke-media.ts`, `smoke-platform.ts`, `smoke-gamification.ts`, `smoke-live.ts`,
+  `smoke-payments.ts`, `smoke-auth-hardening.ts`, `smoke-modes.ts`, `smoke-studio-helpers.ts`.
+  `smoke-real-services.ts` hits the real Claude and Azure endpoints and is run by hand with keys.
+- Unit tests (Jest) cover the pure modules; `tools/load/k6-live.js` drives N rooms × M guests
+  through a full match over raw Engine.IO frames and asserts p95 fan-out under 300 ms.
+
+## 9. Deployment
+
+`.github/workflows/ci.yml` runs lint, type-check, Jest, migrations on a fresh Postgres, the
+contracts check, the build and every smoke against the built image. `deploy-backend.yml` mirrors
+the Architecto pattern (ECR image tagged with the git SHA, cloned ECS task definition, rolling
+update with circuit breaker). Production infrastructure (ECS Fargate behind an ALB with no
+stickiness and a long idle timeout, RDS, ElastiCache, LiveKit Cloud, S3 + CloudFront, Secrets
+Manager) is still to be codified in the `architecto-infra` Terragrunt repo; see `docs/TODO.md`.
+
+Environment variables are validated at boot (`src/config/env.validation.ts`); everything external
+is optional so a local or CI run works without keys: AI, speech, LiveKit, S3, SMTP, Firebase and
+payments all degrade to a 503 or a logged no-op.
+
+## 10. Dependency notes
+
+- **Prisma.** The repo pins 5.22 (same line as Architecto, which is where the copied modules
+  came from). Upstream now ships 6.19 (stable), 7.10 (stable, requires Node ^20.19 or ^22.12,
+  moves to a Rust-free query compiler and ESM-first client generation with `prisma-client`
+  generator, and drops `url` from the schema datasource in favour of `prisma.config.ts`) and an
+  8.0 release candidate. The upgrade is worth doing before production, in two steps: 5 → 6
+  (mostly mechanical: implicit `m-n` join table rename, `fullTextSearch` preview changes,
+  `@prisma/client` import path unchanged) and then 6 → 7 once the seed scripts are moved off
+  CommonJS (`tsconfig.seed.json`) and `prisma.config.ts` holds the datasource and seed command.
+  Raw SQL used for leaderboards, analytics and badge metrics is unaffected. Do it on a branch with
+  `npm run db:migrate` against a fresh database plus the full smoke set; nothing in the live
+  engine touches the ORM.
+- **NestJS 11 / throttler 6** are current. **Socket.IO 4** and **BullMQ** are current. LiveKit
+  server SDK tracks the LiveKit Cloud API; pin to the version the Flutter SDK is tested against.

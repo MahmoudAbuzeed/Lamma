@@ -1,0 +1,189 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { Prisma, QuizFormat } from '@prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+import { PUBLIC_STATUSES } from '../quiz/quiz.service';
+
+const CARD = Prisma.sql`q."id", q."title", q."description", q."lang", q."format", q."categoryId", q."subcategoryId", q."tags", q."difficulty", q."status", q."itemCount", q."estimatedSeconds", q."coverMediaId", q."plays", q."avgScorePct", q."ratingSum", q."ratingCount", q."favoritesCount", q."publishedAt", u."id" AS "authorId", u."name" AS "authorName", u."username" AS "authorUsername", u."avatarUrl" AS "authorAvatarUrl"`;
+
+export interface QuizCardRow {
+  id: string;
+  title: string;
+  description: string | null;
+  lang: string;
+  format: QuizFormat;
+  categoryId: string | null;
+  subcategoryId: string | null;
+  tags: string[];
+  difficulty: string;
+  status: string;
+  itemCount: number;
+  estimatedSeconds: number | null;
+  coverMediaId: string | null;
+  plays: number;
+  avgScorePct: number | null;
+  ratingSum: number;
+  ratingCount: number;
+  favoritesCount: number;
+  publishedAt: Date | null;
+  authorId: string;
+  authorName: string;
+  authorUsername: string | null;
+  authorAvatarUrl: string | null;
+  score?: number;
+}
+
+function shape(rows: QuizCardRow[]) {
+  return rows.map(
+    ({ authorId, authorName, authorUsername, authorAvatarUrl, ...q }) => ({
+      ...q,
+      author: {
+        id: authorId,
+        name: authorName,
+        username: authorUsername,
+        avatarUrl: authorAvatarUrl,
+      },
+    }),
+  );
+}
+
+@Injectable()
+export class DiscoveryService {
+  constructor(private readonly prisma: PrismaService) {}
+
+  /** Trigram similarity on title + description, exact tag hits boosted. */
+  async search(
+    q: string,
+    opts: {
+      lang?: string;
+      format?: QuizFormat;
+      categoryId?: string;
+      limit?: number;
+    },
+  ) {
+    const term = q.trim().slice(0, 100);
+    if (term.length < 2) return { items: [], query: term };
+    const limit = Math.min(opts.limit ?? 20, 50);
+    const rows = await this.prisma.$queryRaw<QuizCardRow[]>`
+      SELECT ${CARD},
+             GREATEST(similarity(q."title", ${term}), similarity(COALESCE(q."description", ''), ${term}) * 0.7)
+               + CASE WHEN ${term} = ANY(q."tags") THEN 0.5 ELSE 0 END
+               + CASE WHEN q."title" ILIKE ${'%' + term + '%'} THEN 0.3 ELSE 0 END AS "score"
+      FROM "Quiz" q JOIN "User" u ON u."id" = q."authorId"
+      WHERE q."status"::text = ANY(${PUBLIC_STATUSES})
+        AND (${opts.lang ?? null}::text IS NULL OR q."lang" = ${opts.lang ?? null})
+        AND (${opts.format ?? null}::text IS NULL OR q."format"::text = ${opts.format ?? null})
+        AND (${opts.categoryId ?? null}::text IS NULL OR q."categoryId" = ${opts.categoryId ?? null})
+        AND (q."title" % ${term} OR q."title" ILIKE ${'%' + term + '%'} OR COALESCE(q."description", '') ILIKE ${'%' + term + '%'} OR ${term} = ANY(q."tags"))
+      ORDER BY "score" DESC, q."plays" DESC
+      LIMIT ${limit}`;
+    return { items: shape(rows), query: term };
+  }
+
+  /** Home feed sections. `country` personalizes "near you", `userId` powers "for you". */
+  async discover(lang: string, country?: string | null, userId?: string) {
+    const [featured, popular, fresh, nearYou, forYou] = await Promise.all([
+      this.section(
+        Prisma.sql`q."status" = 'FEATURED' AND q."lang" = ${lang}`,
+        Prisma.sql`q."featuredAt" DESC`,
+        10,
+      ),
+      this.section(
+        Prisma.sql`q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang}`,
+        Prisma.sql`q."plays" DESC, q."publishedAt" DESC`,
+        10,
+      ),
+      this.section(
+        Prisma.sql`q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang}`,
+        Prisma.sql`q."publishedAt" DESC`,
+        10,
+      ),
+      country ? this.nearYou(lang, country) : Promise.resolve([]),
+      userId ? this.forYou(lang, userId) : Promise.resolve([]),
+    ]);
+    return { featured, popular, new: fresh, nearYou, forYou };
+  }
+
+  private async section(where: Prisma.Sql, orderBy: Prisma.Sql, limit: number) {
+    const rows = await this.prisma.$queryRaw<QuizCardRow[]>`
+      SELECT ${CARD} FROM "Quiz" q JOIN "User" u ON u."id" = q."authorId"
+      WHERE ${where} ORDER BY ${orderBy} LIMIT ${limit}`;
+    return shape(rows);
+  }
+
+  /** Most played in the last 30 days by players from the same country. */
+  private async nearYou(lang: string, country: string) {
+    const rows = await this.prisma.$queryRaw<QuizCardRow[]>`
+      SELECT ${CARD}, COUNT(p."id")::int AS "score"
+      FROM "QuizPlay" p
+      JOIN "User" pu ON pu."id" = p."userId" AND pu."country" = ${country}
+      JOIN "Quiz" q ON q."id" = p."quizId"
+      JOIN "User" u ON u."id" = q."authorId"
+      WHERE p."createdAt" > NOW() - INTERVAL '30 days' AND q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang}
+      GROUP BY q."id", u."id" ORDER BY "score" DESC LIMIT 10`;
+    return shape(rows);
+  }
+
+  /** Quizzes in the categories the user plays most that they have not played yet. */
+  private async forYou(lang: string, userId: string) {
+    const rows = await this.prisma.$queryRaw<QuizCardRow[]>`
+      WITH affinity AS (
+        SELECT q."categoryId", COUNT(*) AS n FROM "QuizPlay" p JOIN "Quiz" q ON q."id" = p."quizId"
+        WHERE p."userId" = ${userId} AND q."categoryId" IS NOT NULL GROUP BY q."categoryId" ORDER BY n DESC LIMIT 3
+      )
+      SELECT ${CARD} FROM "Quiz" q JOIN "User" u ON u."id" = q."authorId"
+      WHERE q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang}
+        AND q."categoryId" IN (SELECT "categoryId" FROM affinity)
+        AND NOT EXISTS (SELECT 1 FROM "QuizPlay" p2 WHERE p2."quizId" = q."id" AND p2."userId" = ${userId})
+      ORDER BY q."plays" DESC LIMIT 10`;
+    return shape(rows);
+  }
+
+  async random(lang?: string, format?: QuizFormat) {
+    const rows = await this.prisma.$queryRaw<QuizCardRow[]>`
+      SELECT ${CARD} FROM "Quiz" q JOIN "User" u ON u."id" = q."authorId"
+      WHERE q."status"::text = ANY(${PUBLIC_STATUSES})
+        AND (${lang ?? null}::text IS NULL OR q."lang" = ${lang ?? null})
+        AND (${format ?? null}::text IS NULL OR q."format"::text = ${format ?? null})
+      ORDER BY random() LIMIT 1`;
+    if (!rows.length) throw new NotFoundException('No quizzes yet');
+    return shape(rows)[0];
+  }
+
+  async creator(username: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { username },
+      select: {
+        id: true,
+        name: true,
+        username: true,
+        avatarUrl: true,
+        bio: true,
+        country: true,
+        createdAt: true,
+        trustLevel: true,
+      },
+    });
+    if (!user) throw new NotFoundException('Creator not found');
+    const [quizzes, totals] = await Promise.all([
+      this.section(
+        Prisma.sql`q."authorId" = ${user.id} AND q."status"::text = ANY(${PUBLIC_STATUSES})`,
+        Prisma.sql`q."publishedAt" DESC`,
+        50,
+      ),
+      this.prisma.quiz.aggregate({
+        where: { authorId: user.id, status: { in: PUBLIC_STATUSES } },
+        _sum: { plays: true, favoritesCount: true },
+        _count: true,
+      }),
+    ]);
+    return {
+      ...user,
+      quizzes,
+      totals: {
+        quizzes: totals._count,
+        plays: totals._sum.plays ?? 0,
+        favorites: totals._sum.favoritesCount ?? 0,
+      },
+    };
+  }
+}

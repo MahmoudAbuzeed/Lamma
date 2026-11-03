@@ -1,0 +1,108 @@
+{
+  "id": "sortable-4",
+  "title": "Decade of the hit",
+  "description": "Decade of the hit",
+  "lang": "en",
+  "format": "SORTABLE",
+  "category": "music",
+  "subcategory": "western",
+  "difficulty": "MEDIUM",
+  "status": "CURATOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "SORTABLE",
+    "settings": {
+      "defaultInput": "drag_bucket",
+      "allowedInputs": [
+        "drag_bucket"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "buckets": [
+      {
+        "id": "b0",
+        "text": "1980s"
+      },
+      {
+        "id": "b1",
+        "text": "1990s"
+      },
+      {
+        "id": "b2",
+        "text": "2000s"
+      }
+    ],
+    "items": [
+      {
+        "id": "s0_0",
+        "prompt": {
+          "kind": "text",
+          "text": "Billie Jean"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b0"
+      },
+      {
+        "id": "s0_1",
+        "prompt": {
+          "kind": "text",
+          "text": "Like a Virgin"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b0"
+      },
+      {
+        "id": "s1_0",
+        "prompt": {
+          "kind": "text",
+          "text": "Wonderwall"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b1"
+      },
+      {
+        "id": "s1_1",
+        "prompt": {
+          "kind": "text",
+          "text": "Smells Like Teen Spirit"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b1"
+      },
+      {
+        "id": "s2_0",
+        "prompt": {
+          "kind": "text",
+          "text": "Hey Ya"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b2"
+      },
+      {
+        "id": "s2_1",
+        "prompt": {
+          "kind": "text",
+          "text": "Crazy in Love"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b2"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:sortable-4"
+  ]
+}

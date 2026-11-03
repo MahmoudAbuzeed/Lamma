@@ -1,0 +1,249 @@
+/**
+ * Plans, day passes and the capability matrix. Prices in minor units. Everything
+ * paid stays behind the `subscription` flag until monetization phase 1; the
+ * free plan is the full product (ad-free, stats, creation).
+ */
+export type PaymentProviderId = 'REVENUECAT' | 'PAYMOB' | 'MANUAL';
+export const PAYMENT_PROVIDER_IDS: PaymentProviderId[] = [
+  'REVENUECAT',
+  'PAYMOB',
+];
+
+export type CapabilityKey =
+  | 'videoHd'
+  | 'biggerRooms'
+  | 'unlimitedAiDrafts'
+  | 'creatorAnalytics'
+  | 'customHostVoice'
+  | 'earlyEvents';
+
+export interface CapabilityDef {
+  key: CapabilityKey;
+  label: string;
+  description: string;
+  featureFlagKey?: string;
+}
+
+export const CAPABILITY_CATALOG: CapabilityDef[] = [
+  {
+    key: 'videoHd',
+    label: 'HD video in rooms',
+    description: '720p instead of 360p for players.',
+    featureFlagKey: 'video_rooms',
+  },
+  {
+    key: 'biggerRooms',
+    label: 'Bigger rooms',
+    description: 'Up to 12 players instead of 8.',
+  },
+  {
+    key: 'unlimitedAiDrafts',
+    label: 'Unlimited AI drafts',
+    description: 'No daily cap on AI quiz drafting.',
+    featureFlagKey: 'ai_drafts',
+  },
+  {
+    key: 'creatorAnalytics',
+    label: 'Creator analytics',
+    description: 'Per-item stats and popular wrong answers.',
+  },
+  {
+    key: 'customHostVoice',
+    label: 'Custom host voice',
+    description: 'Pick the AI host voice per room.',
+    featureFlagKey: 'ai_host',
+  },
+  {
+    key: 'earlyEvents',
+    label: 'Early event access',
+    description: 'Join seasonal events before everyone else.',
+  },
+];
+export const CAPABILITY_KEYS: CapabilityKey[] = CAPABILITY_CATALOG.map(
+  (c) => c.key,
+);
+
+export interface ProviderPriceKeys {
+  monthlyEnvKey?: string;
+  annualEnvKey?: string;
+  currency?: string;
+  monthlyAmount?: number;
+  annualAmount?: number;
+}
+
+export interface PlanConfig {
+  slug: string;
+  name: string;
+  nameAr: string;
+  description: string;
+  price: number;
+  annualPrice?: number;
+  features: string[];
+  limits: {
+    maxPlayers: number;
+    aiDraftsPerDay: number;
+    maxVideoHeight: number;
+  } & Record<CapabilityKey, boolean>;
+  providerKeys?: Partial<Record<PaymentProviderId, ProviderPriceKeys>>;
+}
+
+export interface DayPassConfig {
+  slug: string;
+  name: string;
+  nameAr: string;
+  price: number;
+  days: number;
+  providerKeys?: Partial<
+    Record<
+      PaymentProviderId,
+      { oneTimeEnvKey?: string; currency?: string; amount?: number }
+    >
+  >;
+}
+
+export const PLANS: PlanConfig[] = [
+  {
+    slug: 'free',
+    name: 'Free',
+    nameAr: 'مجاني',
+    description: 'Everything, ad-free.',
+    price: 0,
+    features: [
+      'All quiz formats and modes',
+      'Live rooms with audio and video',
+      'Create and publish quizzes',
+      'Stats and leaderboards',
+      'No ads, ever',
+    ],
+    limits: {
+      maxPlayers: 8,
+      aiDraftsPerDay: 3,
+      maxVideoHeight: 360,
+      videoHd: false,
+      biggerRooms: false,
+      unlimitedAiDrafts: false,
+      creatorAnalytics: false,
+      customHostVoice: false,
+      earlyEvents: false,
+    },
+  },
+  {
+    slug: 'pro',
+    name: 'Pro',
+    nameAr: 'برو',
+    description:
+      'Bigger rooms, HD video, unlimited AI drafts, creator analytics.',
+    price: 160,
+    annualPrice: 1600,
+    features: [
+      'Rooms up to 12 players',
+      'HD video',
+      'Unlimited AI drafts',
+      'Creator analytics',
+      'Custom host voice',
+      'Early event access',
+    ],
+    limits: {
+      maxPlayers: 12,
+      aiDraftsPerDay: 1000,
+      maxVideoHeight: 720,
+      videoHd: true,
+      biggerRooms: true,
+      unlimitedAiDrafts: true,
+      creatorAnalytics: true,
+      customHostVoice: true,
+      earlyEvents: true,
+    },
+    providerKeys: {
+      PAYMOB: {
+        monthlyEnvKey: 'PAYMOB_PRO_INTEGRATION_ID',
+        currency: 'EGP',
+        monthlyAmount: 7900,
+        annualAmount: 79000,
+      },
+      REVENUECAT: {
+        monthlyEnvKey: 'RC_PRO_MONTHLY_PRODUCT_ID',
+        annualEnvKey: 'RC_PRO_ANNUAL_PRODUCT_ID',
+      },
+    },
+  },
+];
+
+export const DAY_PASSES: DayPassConfig[] = [
+  {
+    slug: 'pass-3d',
+    name: '3-day pass',
+    nameAr: 'باس ٣ أيام',
+    price: 99,
+    days: 3,
+    providerKeys: {
+      PAYMOB: {
+        oneTimeEnvKey: 'PAYMOB_PASS_3D_INTEGRATION_ID',
+        currency: 'EGP',
+        amount: 2500,
+      },
+      REVENUECAT: { oneTimeEnvKey: 'RC_PASS_3D_PRODUCT_ID' },
+    },
+  },
+  {
+    slug: 'pass-7d',
+    name: '7-day pass',
+    nameAr: 'باس أسبوع',
+    price: 199,
+    days: 7,
+    providerKeys: {
+      PAYMOB: {
+        oneTimeEnvKey: 'PAYMOB_PASS_7D_INTEGRATION_ID',
+        currency: 'EGP',
+        amount: 4500,
+      },
+      REVENUECAT: { oneTimeEnvKey: 'RC_PASS_7D_PRODUCT_ID' },
+    },
+  },
+  {
+    slug: 'pass-14d',
+    name: '14-day pass',
+    nameAr: 'باس أسبوعين',
+    price: 349,
+    days: 14,
+    providerKeys: {
+      PAYMOB: {
+        oneTimeEnvKey: 'PAYMOB_PASS_14D_INTEGRATION_ID',
+        currency: 'EGP',
+        amount: 7900,
+      },
+      REVENUECAT: { oneTimeEnvKey: 'RC_PASS_14D_PRODUCT_ID' },
+    },
+  },
+];
+
+export function getPlanBySlug(slug: string): PlanConfig | undefined {
+  return PLANS.find((p) => p.slug === slug);
+}
+
+export function getDayPassBySlug(slug: string): DayPassConfig | undefined {
+  return DAY_PASSES.find((p) => p.slug === slug);
+}
+
+/** Resolve a provider product id (from env) back to a plan or pass. */
+export function getByProviderProductId(
+  provider: PaymentProviderId,
+  productId: string,
+  env: (k: string) => string | undefined,
+):
+  | { plan?: PlanConfig; pass?: DayPassConfig; billing?: 'monthly' | 'annual' }
+  | undefined {
+  for (const plan of PLANS) {
+    const keys = plan.providerKeys?.[provider];
+    if (keys?.monthlyEnvKey && env(keys.monthlyEnvKey) === productId)
+      return { plan, billing: 'monthly' };
+    if (keys?.annualEnvKey && env(keys.annualEnvKey) === productId)
+      return { plan, billing: 'annual' };
+  }
+  for (const pass of DAY_PASSES) {
+    const keys = pass.providerKeys?.[provider];
+    if (keys?.oneTimeEnvKey && env(keys.oneTimeEnvKey) === productId)
+      return { pass };
+  }
+  return undefined;
+}

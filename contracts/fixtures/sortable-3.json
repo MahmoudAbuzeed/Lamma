@@ -1,0 +1,108 @@
+{
+  "id": "sortable-3",
+  "title": "ثدييات وطيور وزواحف",
+  "description": "ثدييات وطيور وزواحف",
+  "lang": "ar-SA",
+  "format": "SORTABLE",
+  "category": "science",
+  "subcategory": "biology",
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "SORTABLE",
+    "settings": {
+      "defaultInput": "drag_bucket",
+      "allowedInputs": [
+        "drag_bucket"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "buckets": [
+      {
+        "id": "b0",
+        "text": "ثدييات"
+      },
+      {
+        "id": "b1",
+        "text": "طيور"
+      },
+      {
+        "id": "b2",
+        "text": "زواحف"
+      }
+    ],
+    "items": [
+      {
+        "id": "s0_0",
+        "prompt": {
+          "kind": "text",
+          "text": "الجمل"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b0"
+      },
+      {
+        "id": "s0_1",
+        "prompt": {
+          "kind": "text",
+          "text": "الحوت"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b0"
+      },
+      {
+        "id": "s1_0",
+        "prompt": {
+          "kind": "text",
+          "text": "الصقر"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b1"
+      },
+      {
+        "id": "s1_1",
+        "prompt": {
+          "kind": "text",
+          "text": "النعامة"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b1"
+      },
+      {
+        "id": "s2_0",
+        "prompt": {
+          "kind": "text",
+          "text": "الضب"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b2"
+      },
+      {
+        "id": "s2_1",
+        "prompt": {
+          "kind": "text",
+          "text": "التمساح"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b2"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:sortable-3"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "picturebox-2",
+  "title": "Monuments",
+  "description": "Monuments",
+  "lang": "en",
+  "format": "PICTURE_BOX",
+  "category": "history",
+  "subcategory": "world-history",
+  "difficulty": "MEDIUM",
+  "status": "LAB",
+  "doc": {
+    "version": 1,
+    "format": "PICTURE_BOX",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 120
+    },
+    "media": [
+      {
+        "id": "img43",
+        "assetId": "fx-img-043",
+        "kind": "image"
+      },
+      {
+        "id": "img44",
+        "assetId": "fx-img-044",
+        "kind": "image"
+      },
+      {
+        "id": "img45",
+        "assetId": "fx-img-045",
+        "kind": "image"
+      }
+    ],
+    "items": [
+      {
+        "id": "pb0",
+        "prompt": {
+          "kind": "text",
+          "text": "Roman amphitheatre"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Colosseum",
+          "aliases": [
+            "The Colosseum"
+          ]
+        },
+        "mediaId": "img43"
+      },
+      {
+        "id": "pb1",
+        "prompt": {
+          "kind": "text",
+          "text": "Inca city in the clouds"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Machu Picchu",
+          "aliases": []
+        },
+        "mediaId": "img44"
+      },
+      {
+        "id": "pb2",
+        "prompt": {
+          "kind": "text",
+          "text": "Giza wonder"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Great Pyramid",
+          "aliases": [
+            "Pyramid of Khufu",
+            "Pyramids of Giza"
+          ]
+        },
+        "mediaId": "img45"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:picturebox-2"
+  ]
+}

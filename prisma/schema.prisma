@@ -1,0 +1,972 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Identity ───────────────────────────────────────────────────────
+
+model User {
+  id                      String    @id @default(uuid())
+  email                   String    @unique
+  // Canonical form of `email` (lowercased, +tags stripped, gmail dots folded).
+  normalizedEmail         String?   @unique
+  googleId                String?   @unique
+  appleId                 String?   @unique
+  password                String
+  name                    String
+  // Public creator handle. Optional until the user picks one.
+  username                String?   @unique
+  avatarUrl               String?
+  bio                     String?
+  country                 String? // ISO 3166-1 alpha-2
+  locale                  String    @default("ar-EG") // ar-EG | ar-SA | en
+  timezone                String    @default("Africa/Cairo")
+  isAdmin                 Boolean   @default(false)
+  isGuest                 Boolean   @default(false)
+  isEmailVerified         Boolean   @default(false)
+  emailVerificationToken  String?
+  emailVerificationExpiry DateTime?
+  passwordResetToken      String?
+  passwordResetExpiry     DateTime?
+  failedLoginAttempts     Int       @default(0)
+  lockedUntil             DateTime?
+  failedOtpAttempts       Int       @default(0)
+  otpLockedUntil          DateTime?
+  isBanned                Boolean   @default(false)
+  banReason               String?
+  bannedAt                DateTime?
+  // Creator trust: 0 new, 1 verified, 2 curator, 3 editor. Drives monthly limits.
+  trustLevel              Int       @default(0)
+  xp                      Int       @default(0)
+  coins                   Int       @default(0)
+  pushEnabled             Boolean   @default(true)
+  leaguesEnabled          Boolean   @default(true)
+  signupSource            String?
+  // 13+ attestation shown by the app at sign-up (store policy); null for guests.
+  ageConfirmedAt          DateTime?
+  lastLoginAt             DateTime?
+  lastSeenAt              DateTime?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  subscription         Subscription?
+  auditLogs            AuditLog[]
+  userStreak           UserStreak?
+  leagueMemberships    LeagueMembership[]
+  badges               BadgeProgress[]
+  quizzes              Quiz[]              @relation("QuizAuthor")
+  collaborations       QuizCollaborator[]
+  modes                Mode[]
+  plays                QuizPlay[]
+  leaderboardEntries   LeaderboardEntry[]
+  comments             Comment[]
+  ratings              Rating[]
+  favorites            Favorite[]
+  reports              Report[]            @relation("Reporter")
+  mediaAssets          MediaAsset[]
+  playlists            Playlist[]
+  missionProgress      MissionProgress[]
+  friendshipsRequested Friendship[]        @relation("FriendRequester")
+  friendshipsReceived  Friendship[]        @relation("FriendAddressee")
+  invitesSent          Invite[]
+  deviceTokens         DeviceToken[]
+  hostedRooms          Room[]              @relation("RoomHost")
+  roomMemberships      RoomMember[]
+  matchPlayers         MatchPlayer[]
+  answers              Answer[]
+  picks                Pick[]
+  curatorAssignments   CuratorAssignment[]
+  editorAssignments    EditorAssignment[]
+}
+
+// ─── Billing (flag-off until monetization phase 1) ──────────────────
+
+model Subscription {
+  id                     String             @id @default(uuid())
+  userId                 String             @unique
+  user                   User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planSlug               String
+  status                 SubscriptionStatus @default(ACTIVE)
+  provider               PaymentProvider    @default(MANUAL)
+  providerSubscriptionId String
+  providerCustomerId     String?
+  providerOrderId        String?
+  billingCycle           BillingCycle       @default(MONTHLY)
+  currentPeriodStart     DateTime
+  currentPeriodEnd       DateTime
+  cancelledAt            DateTime?
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+
+  @@unique([provider, providerSubscriptionId])
+}
+
+enum PaymentProvider {
+  REVENUECAT
+  PAYMOB
+  LEMON_SQUEEZY
+  STRIPE
+  MANUAL
+}
+
+enum BillingCycle {
+  MONTHLY
+  ANNUAL
+  DAYS
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELLED
+  PAST_DUE
+  PAUSED
+  EXPIRED
+}
+
+model FeatureFlag {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  label       String
+  description String?
+  enabled     Boolean  @default(true)
+  category    String   @default("general")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+}
+
+model PlanCapability {
+  id            String   @id @default(uuid())
+  planSlug      String
+  capabilityKey String
+  enabled       Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([planSlug, capabilityKey])
+  @@index([planSlug])
+}
+
+// ─── Audit and anti-abuse ────────────────────────────────────────────
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String
+  resource   String?
+  resourceId String?
+  metadata   Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@index([resource, resourceId])
+}
+
+// No FK on purpose: rows must survive user deletion.
+model SignupAttempt {
+  id              String   @id @default(uuid())
+  ipHash          String
+  normalizedEmail String
+  succeeded       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  @@index([ipHash, createdAt])
+  @@index([normalizedEmail, createdAt])
+}
+
+// Identity tombstone keyed by a peppered email hash; outlives the User row so
+// delete-and-re-register cannot reset anything granted once per person.
+model IdentityTombstone {
+  id            String    @id @default(uuid())
+  emailHash     String    @unique
+  deleteCount   Int       @default(0)
+  firstSeenAt   DateTime  @default(now())
+  lastDeletedAt DateTime  @default(now())
+  lastIpHash    String?
+  clearedAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([lastIpHash])
+}
+
+// ─── Gamification ───────────────────────────────────────────────────
+
+model UserStreak {
+  id                  String    @id @default(uuid())
+  userId              String    @unique
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentStreak       Int       @default(0)
+  longestStreak       Int       @default(0)
+  lastActiveDay       DateTime? @db.Date
+  freezesAvailable    Int       @default(1)
+  freezesUsedThisWeek Int       @default(0)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([lastActiveDay])
+}
+
+enum LeagueTier {
+  BRONZE
+  SILVER
+  GOLD
+  PLATINUM
+  DIAMOND
+}
+
+model League {
+  id          String             @id @default(uuid())
+  tier        LeagueTier         @default(BRONZE)
+  weekStart   DateTime           @db.Date
+  cohortIndex Int                @default(0)
+  status      String             @default("ACTIVE") // ACTIVE | FINALIZED
+  members     LeagueMembership[]
+  createdAt   DateTime           @default(now())
+
+  @@unique([tier, weekStart, cohortIndex])
+  @@index([weekStart, status])
+}
+
+model LeagueMembership {
+  id       String   @id @default(uuid())
+  leagueId String
+  league   League   @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weeklyXp Int      @default(0)
+  rank     Int?
+  result   String? // PROMOTED | DEMOTED | HELD
+  joinedAt DateTime @default(now())
+
+  @@unique([leagueId, userId])
+  @@index([leagueId, weeklyXp(sort: Desc)])
+  @@index([userId])
+}
+
+model BadgeDefinition {
+  id            String          @id @default(uuid())
+  slug          String          @unique
+  nameAr        String
+  nameEn        String
+  descriptionAr String
+  descriptionEn String
+  icon          String
+  category      String          @default("PLAY") // PLAY | CREATE | STREAK | SOCIAL | SHOWDOWN | DATE | SPECIAL
+  rule          Json
+  maxLevel      Int             @default(1)
+  xpReward      Int             @default(0)
+  isActive      Boolean         @default(true)
+  progress      BadgeProgress[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+model BadgeProgress {
+  id         String          @id @default(uuid())
+  userId     String
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badgeId    String
+  badge      BadgeDefinition @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  level      Int             @default(0)
+  progress   Json?
+  unlockedAt DateTime?
+  updatedAt  DateTime        @updatedAt
+
+  @@unique([userId, badgeId])
+  @@index([userId, unlockedAt])
+}
+
+model DailyDose {
+  id        String   @id @default(uuid())
+  date      DateTime @db.Date
+  lang      String
+  quizId    String
+  quiz      Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  modeId    String
+  mode      Mode     @relation(fields: [modeId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([date, lang])
+}
+
+model Mission {
+  id          String            @id @default(uuid())
+  date        DateTime          @db.Date
+  lang        String
+  slug        String
+  titleAr     String
+  titleEn     String
+  rule        Json
+  rewardXp    Int               @default(0)
+  rewardCoins Int               @default(0)
+  progress    MissionProgress[]
+  createdAt   DateTime          @default(now())
+
+  @@unique([date, lang, slug])
+}
+
+model MissionProgress {
+  id          String    @id @default(uuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  missionId   String
+  mission     Mission   @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  progress    Int       @default(0)
+  completedAt DateTime?
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([userId, missionId])
+}
+
+// ─── Content: taxonomy, quizzes, modes ──────────────────────────────
+
+model Category {
+  id            String        @id @default(uuid())
+  slug          String        @unique
+  nameAr        String
+  nameEn        String
+  icon          String?
+  order         Int           @default(0)
+  subcategories Subcategory[]
+  quizzes       Quiz[]
+  editors       EditorAssignment[]
+  createdAt     DateTime      @default(now())
+}
+
+model Subcategory {
+  id         String              @id @default(uuid())
+  categoryId String
+  category   Category            @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  slug       String
+  nameAr     String
+  nameEn     String
+  order      Int                 @default(0)
+  quizzes    Quiz[]
+  curators   CuratorAssignment[]
+  createdAt  DateTime            @default(now())
+
+  @@unique([categoryId, slug])
+}
+
+enum QuizFormat {
+  CLASSIC
+  MULTIPLE_CHOICE
+  CLICKABLE
+  PICTURE_CLICK
+  MAP
+  GRID
+  ORDER_UP
+  SORTABLE
+  SLIDESHOW
+  PICTURE_BOX
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+  EXPERT
+}
+
+enum QuizStatus {
+  DRAFT
+  REVIEW
+  LAB
+  CURATOR_PICK
+  EDITOR_PICK
+  FEATURED
+  UNLISTED
+  REMOVED
+}
+
+model Quiz {
+  id               String             @id @default(uuid())
+  authorId         String
+  author           User               @relation("QuizAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  title            String
+  description      String?
+  lang             String             @default("ar-EG")
+  format           QuizFormat
+  categoryId       String?
+  category         Category?          @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  subcategoryId    String?
+  subcategory      Subcategory?       @relation(fields: [subcategoryId], references: [id], onDelete: SetNull)
+  tags             String[]           @default([])
+  difficulty       Difficulty         @default(MEDIUM)
+  status           QuizStatus         @default(DRAFT)
+  defaultModeId    String?
+  defaultMode      Mode?              @relation("QuizDefaultMode", fields: [defaultModeId], references: [id], onDelete: SetNull)
+  // Latest published version number; 0 while only drafts exist.
+  publishedVersion Int                @default(0)
+  draftVersion     Int                @default(1)
+  itemCount        Int                @default(0)
+  estimatedSeconds Int?
+  coverMediaId     String?
+  isAiGenerated    Boolean            @default(false)
+  plays            Int                @default(0)
+  finishes         Int                @default(0)
+  avgScorePct      Float?
+  ratingSum        Int                @default(0)
+  ratingCount      Int                @default(0)
+  favoritesCount   Int                @default(0)
+  commentsCount    Int                @default(0)
+  reviewNotes      Json?
+  // Fingerprint of the published content for duplicate detection (studio pre-review).
+  contentHash      String?
+  publishedAt      DateTime?
+  featuredAt       DateTime?
+  removedAt        DateTime?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  versions      QuizVersion[]
+  collaborators QuizCollaborator[]
+  plays_        QuizPlay[]
+  leaderboard   LeaderboardEntry[]
+  comments      Comment[]
+  ratings       Rating[]
+  favorites     Favorite[]
+  picks         Pick[]
+  playlistItems PlaylistItem[]
+  dailyDoses    DailyDose[]
+  matches       Match[]
+
+  @@index([status, lang, categoryId])
+  @@index([authorId, status])
+  @@index([status, plays(sort: Desc)])
+  @@index([status, publishedAt(sort: Desc)])
+  @@index([contentHash])
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "Quiz_title_trgm_idx")
+  @@index([description(ops: raw("gin_trgm_ops"))], type: Gin, map: "Quiz_description_trgm_idx")
+  @@index([tags], type: Gin, map: "Quiz_tags_idx")
+}
+
+model QuizVersion {
+  id          String    @id @default(uuid())
+  quizId      String
+  quiz        Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  version     Int
+  // Format-specific quiz document (contracts/schemas/quiz-document.schema.json).
+  doc         Json
+  // Precomputed answer keys per item (normalized + hashed), built at publish.
+  answerKeys  Json?
+  itemCount   Int       @default(0)
+  changelog   String?
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@unique([quizId, version])
+}
+
+enum CollaboratorRole {
+  CO_AUTHOR
+  EDITOR
+}
+
+model QuizCollaborator {
+  id        String           @id @default(uuid())
+  quizId    String
+  quiz      Quiz             @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      CollaboratorRole @default(CO_AUTHOR)
+  createdAt DateTime         @default(now())
+
+  @@unique([quizId, userId])
+}
+
+enum ModeStatus {
+  DRAFT
+  PUBLISHED
+  REMOVED
+}
+
+model Mode {
+  id                String       @id @default(uuid())
+  authorId          String?
+  author            User?        @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  // Stable slug for official modes (classic, minefield, ...). Null for user modes.
+  slug              String?      @unique
+  name              String
+  description       String?
+  isOfficial        Boolean      @default(false)
+  // contracts/schemas/mode-rules.schema.json
+  rules             Json
+  applicableFormats QuizFormat[] @default([])
+  status            ModeStatus   @default(PUBLISHED)
+  plays             Int          @default(0)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  defaultForQuizzes Quiz[]             @relation("QuizDefaultMode")
+  quizPlays         QuizPlay[]
+  leaderboard       LeaderboardEntry[]
+  dailyDoses        DailyDose[]
+  matches           Match[]
+
+  @@index([isOfficial, status])
+  @@index([authorId, status])
+}
+
+enum PlayContext {
+  SOLO
+  SHOWDOWN
+  LIVE
+  DAILY
+}
+
+model QuizPlay {
+  id          String      @id @default(uuid())
+  quizId      String
+  quiz        Quiz        @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  quizVersion Int
+  modeId      String
+  mode        Mode        @relation(fields: [modeId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  score       Int
+  maxScore    Int
+  correct     Int
+  total       Int
+  durationMs  Int
+  finished    Boolean     @default(true)
+  gaveUp      Boolean     @default(false)
+  answers     Json?
+  context     PlayContext @default(SOLO)
+  matchId     String?
+  createdAt   DateTime    @default(now())
+
+  @@index([quizId, modeId, score(sort: Desc)])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([quizId, createdAt])
+}
+
+model LeaderboardEntry {
+  id         String   @id @default(uuid())
+  quizId     String
+  quiz       Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  modeId     String
+  mode       Mode     @relation(fields: [modeId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bestScore  Int
+  bestTimeMs Int?
+  country    String?
+  updatedAt  DateTime @updatedAt
+
+  @@unique([quizId, modeId, userId])
+  @@index([quizId, modeId, bestScore(sort: Desc)])
+}
+
+// ─── Curation and community ─────────────────────────────────────────
+
+enum PickType {
+  CURATOR
+  EDITOR
+  FEATURED
+}
+
+model Pick {
+  id        String   @id @default(uuid())
+  quizId    String
+  quiz      Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  type      PickType
+  byUserId  String
+  byUser    User     @relation(fields: [byUserId], references: [id], onDelete: Cascade)
+  note      String?
+  createdAt DateTime @default(now())
+
+  @@index([type, createdAt(sort: Desc)])
+  @@index([quizId])
+}
+
+model CuratorAssignment {
+  id            String      @id @default(uuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subcategoryId String      @unique
+  subcategory   Subcategory @relation(fields: [subcategoryId], references: [id], onDelete: Cascade)
+  since         DateTime    @default(now())
+}
+
+model EditorAssignment {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  since      DateTime @default(now())
+
+  @@unique([userId, categoryId])
+}
+
+model Comment {
+  id        String    @id @default(uuid())
+  quizId    String
+  quiz      Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  body      String
+  parentId  String?
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+
+  @@index([quizId, createdAt])
+}
+
+model Rating {
+  id        String   @id @default(uuid())
+  quizId    String
+  quiz      Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stars     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([quizId, userId])
+}
+
+model Favorite {
+  id        String   @id @default(uuid())
+  quizId    String
+  quiz      Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([quizId, userId])
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+enum ReportTarget {
+  QUIZ
+  COMMENT
+  USER
+  ROOM
+  MODE
+}
+
+enum ReportStatus {
+  OPEN
+  ACTIONED
+  DISMISSED
+}
+
+model Report {
+  id           String       @id @default(uuid())
+  targetType   ReportTarget
+  targetId     String
+  reporterId   String
+  reporter     User         @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  reason       String
+  details      String?
+  status       ReportStatus @default(OPEN)
+  aiVerdict    Json?
+  resolvedById String?
+  resolvedAt   DateTime?
+  createdAt    DateTime     @default(now())
+
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+}
+
+model Playlist {
+  id          String         @id @default(uuid())
+  authorId    String
+  author      User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  isPublic    Boolean        @default(true)
+  itemsCount  Int            @default(0)
+  items       PlaylistItem[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([authorId])
+}
+
+model PlaylistItem {
+  id         String   @id @default(uuid())
+  playlistId String
+  playlist   Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  quizId     String
+  quiz       Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  order      Int      @default(0)
+
+  @@unique([playlistId, quizId])
+}
+
+// ─── Media ──────────────────────────────────────────────────────────
+
+enum MediaKind {
+  IMAGE
+  AUDIO
+  VIDEO
+  SVG_MAP
+}
+
+enum MediaStatus {
+  PENDING
+  PROCESSING
+  READY
+  REJECTED
+  FAILED
+}
+
+model MediaAsset {
+  id          String      @id @default(uuid())
+  ownerId     String
+  owner       User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  kind        MediaKind
+  s3Key       String
+  mime        String
+  bytes       Int
+  width       Int?
+  height      Int?
+  durationMs  Int?
+  status      MediaStatus @default(PENDING)
+  moderation  Json?
+  phash       String?
+  transcript  String?
+  attribution String?
+  // Processed renditions keyed by name (e.g. {"800": "...", "thumb": "..."}).
+  variants    Json?
+  error       String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([ownerId, createdAt])
+  @@index([phash])
+}
+
+model MapAsset {
+  id        String   @id @default(uuid())
+  slug      String   @unique
+  nameAr    String
+  nameEn    String
+  svgKey    String
+  // svgId → { nameAr, nameEn, centroid: [x, y] }
+  regions   Json
+  isBundled Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+// ─── Social ─────────────────────────────────────────────────────────
+
+enum FriendStatus {
+  PENDING
+  ACCEPTED
+  BLOCKED
+}
+
+model Friendship {
+  id          String       @id @default(uuid())
+  requesterId String
+  requester   User         @relation("FriendRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  addresseeId String
+  addressee   User         @relation("FriendAddressee", fields: [addresseeId], references: [id], onDelete: Cascade)
+  status      FriendStatus @default(PENDING)
+  createdAt   DateTime     @default(now())
+  acceptedAt  DateTime?
+
+  @@unique([requesterId, addresseeId])
+  @@index([addresseeId, status])
+  @@index([requesterId, status])
+}
+
+enum InviteKind {
+  ROOM
+  FRIEND
+}
+
+model Invite {
+  id         String     @id @default(uuid())
+  kind       InviteKind
+  code       String     @unique
+  roomId     String?
+  room       Room?      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  fromUserId String
+  fromUser   User       @relation(fields: [fromUserId], references: [id], onDelete: Cascade)
+  toUserId   String?
+  expiresAt  DateTime
+  consumedAt DateTime?
+  uses       Int        @default(0)
+  maxUses    Int        @default(50)
+  createdAt  DateTime   @default(now())
+
+  @@index([fromUserId, createdAt])
+}
+
+enum DevicePlatform {
+  IOS
+  ANDROID
+  WEB
+}
+
+model DeviceToken {
+  id        String         @id @default(uuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String         @unique
+  platform  DevicePlatform
+  lang      String         @default("ar-EG")
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([userId])
+}
+
+// ─── Live rooms and matches ─────────────────────────────────────────
+
+enum RoomVisibility {
+  PRIVATE
+  PUBLIC
+}
+
+enum RoomStatus {
+  OPEN
+  IN_MATCH
+  CLOSED
+}
+
+model Room {
+  id             String         @id @default(uuid())
+  code           String         @unique
+  hostUserId     String
+  host           User           @relation("RoomHost", fields: [hostUserId], references: [id], onDelete: Cascade)
+  title          String?
+  lang           String         @default("ar-EG")
+  visibility     RoomVisibility @default(PRIVATE)
+  // contracts/schemas/room-settings.schema.json
+  settings       Json
+  status         RoomStatus     @default(OPEN)
+  livekitRoom    String?
+  members        RoomMember[]
+  matches        Match[]
+  invites        Invite[]
+  createdAt      DateTime       @default(now())
+  lastActivityAt DateTime       @default(now())
+  closedAt       DateTime?
+
+  @@index([visibility, status, lastActivityAt(sort: Desc)])
+  @@index([hostUserId, status])
+}
+
+enum MemberRole {
+  HOST
+  PLAYER
+  SPECTATOR
+}
+
+model RoomMember {
+  id       String     @id @default(uuid())
+  roomId   String
+  room     Room       @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  userId   String
+  user     User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role     MemberRole @default(PLAYER)
+  joinedAt DateTime   @default(now())
+  leftAt   DateTime?
+
+  @@unique([roomId, userId])
+}
+
+enum MatchKind {
+  ROOM
+  SHOWDOWN
+  LIVE5
+}
+
+enum MatchStatus {
+  RUNNING
+  FINISHED
+  ABORTED
+}
+
+model Match {
+  id          String        @id @default(uuid())
+  roomId      String?
+  room        Room?         @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  quizId      String
+  quiz        Quiz          @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  quizVersion Int
+  modeId      String
+  mode        Mode          @relation(fields: [modeId], references: [id], onDelete: Cascade)
+  kind        MatchKind     @default(ROOM)
+  // Frozen copy of the mode rules at start so rule edits never change a running match.
+  rules       Json
+  // Item ids in play order (after random order / sampling).
+  itemOrder   Json
+  status      MatchStatus   @default(RUNNING)
+  startedAt   DateTime?
+  endedAt     DateTime?
+  recap       Json?
+  players     MatchPlayer[]
+  answers     Answer[]
+  createdAt   DateTime      @default(now())
+
+  @@index([roomId, createdAt])
+  @@index([status, createdAt])
+}
+
+model MatchPlayer {
+  id           String  @id @default(uuid())
+  matchId      String
+  match        Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  team         Int?
+  finalScore   Int     @default(0)
+  finalRank    Int?
+  bestStreak   Int     @default(0)
+  joinedAtItem Int     @default(0)
+  xpAwarded    Int     @default(0)
+  isBot        Boolean @default(false)
+
+  @@unique([matchId, userId])
+}
+
+model Answer {
+  // Client-generated answerId doubles as the idempotency key.
+  id           String   @id
+  matchId      String
+  match        Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  itemIdx      Int
+  payload      Json
+  isCorrect    Boolean
+  latencyMs    Int
+  points       Int
+  streakAtTime Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  @@unique([matchId, itemIdx, userId])
+  @@index([matchId])
+}
+
+// ─── Product analytics ──────────────────────────────────────────────
+
+model ClientEvent {
+  id        String   @id @default(uuid())
+  userId    String?
+  name      String
+  props     Json
+  sessionId String?
+  ts        DateTime
+  createdAt DateTime @default(now())
+
+  @@index([name, ts])
+  @@index([userId, ts])
+}

@@ -1,0 +1,106 @@
+{
+  "id": "clickable-4",
+  "title": "Marvel heroes only",
+  "description": "Marvel heroes only",
+  "lang": "en",
+  "format": "CLICKABLE",
+  "category": "movies",
+  "subcategory": "hollywood",
+  "difficulty": "MEDIUM",
+  "status": "CURATOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "CLICKABLE",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 80,
+      "shuffleOptions": true
+    },
+    "pool": [
+      {
+        "id": "p0",
+        "text": "Iron Man"
+      },
+      {
+        "id": "p1",
+        "text": "Thor"
+      },
+      {
+        "id": "p2",
+        "text": "Hulk"
+      },
+      {
+        "id": "p3",
+        "text": "Black Widow"
+      },
+      {
+        "id": "d0",
+        "text": "Batman"
+      },
+      {
+        "id": "d1",
+        "text": "Superman"
+      },
+      {
+        "id": "d2",
+        "text": "Wonder Woman"
+      },
+      {
+        "id": "d3",
+        "text": "Aquaman"
+      }
+    ],
+    "items": [
+      {
+        "id": "c0",
+        "prompt": {
+          "kind": "text",
+          "text": "Iron Man"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p0"
+      },
+      {
+        "id": "c1",
+        "prompt": {
+          "kind": "text",
+          "text": "Thor"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p1"
+      },
+      {
+        "id": "c2",
+        "prompt": {
+          "kind": "text",
+          "text": "Hulk"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p2"
+      },
+      {
+        "id": "c3",
+        "prompt": {
+          "kind": "text",
+          "text": "Black Widow"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p3"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:clickable-4"
+  ]
+}

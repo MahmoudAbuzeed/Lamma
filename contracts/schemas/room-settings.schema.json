@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.lamma/room-settings.schema.json",
+  "title": "RoomSettings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["maxPlayers", "maxSpectators", "videoEnabled", "allowLateJoin", "lang"],
+  "properties": {
+    "maxPlayers": { "type": "integer", "minimum": 2, "maximum": 12 },
+    "maxSpectators": { "type": "integer", "minimum": 0, "maximum": 50 },
+    "videoEnabled": { "type": "boolean" },
+    "allowLateJoin": { "type": "boolean" },
+    "lang": { "enum": ["ar-EG", "ar-SA", "en"] },
+    "hostVoice": { "type": "string", "maxLength": 60, "description": "AI host voice id; omitted = default for lang." },
+    "autoRematch": { "type": "boolean", "default": false }
+  }
+}

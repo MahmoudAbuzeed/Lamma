@@ -1,0 +1,251 @@
+{
+  "id": "grid-1",
+  "title": "Mini crossword: capitals",
+  "description": "Mini crossword: capitals",
+  "lang": "en",
+  "format": "GRID",
+  "category": "geography",
+  "subcategory": "capitals",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "GRID",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting"
+      ],
+      "timeLimitSec": 240
+    },
+    "grid": {
+      "rows": 4,
+      "cols": 5,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "answer": "R",
+          "number": 1
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "answer": "O",
+          "number": 2
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "answer": "M"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "answer": "E"
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "answer": "S"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "block": true
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "block": true
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "answer": "L",
+          "number": 3
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "answer": "I"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "answer": "M"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "answer": "A"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "block": true
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "answer": "O"
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "block": true
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "block": true
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "block": true
+        }
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "text": "Capital of Italy",
+            "itemId": "w1"
+          },
+          {
+            "number": 3,
+            "text": "Capital of Peru",
+            "itemId": "w3"
+          }
+        ],
+        "down": [
+          {
+            "number": 2,
+            "text": "Capital of Norway",
+            "itemId": "w2"
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "id": "w1",
+        "prompt": {
+          "kind": "text",
+          "text": "Capital of Italy"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ROME"
+        },
+        "gridCells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "w2",
+        "prompt": {
+          "kind": "text",
+          "text": "Capital of Norway"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "OSLO"
+        },
+        "gridCells": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "w3",
+        "prompt": {
+          "kind": "text",
+          "text": "Capital of Peru"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "LIMA"
+        },
+        "gridCells": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  "tags": [
+    "fixture:grid-1"
+  ]
+}

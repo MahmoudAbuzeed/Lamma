@@ -1,0 +1,104 @@
+{
+  "id": "sortable-1",
+  "title": "مصري ولا سعودي؟ الأندية",
+  "description": "مصري ولا سعودي؟ الأندية",
+  "lang": "ar-EG",
+  "format": "SORTABLE",
+  "category": "sports",
+  "subcategory": "saudi-league",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "SORTABLE",
+    "settings": {
+      "defaultInput": "drag_bucket",
+      "allowedInputs": [
+        "drag_bucket"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "buckets": [
+      {
+        "id": "b0",
+        "text": "أندية مصرية"
+      },
+      {
+        "id": "b1",
+        "text": "أندية سعودية"
+      }
+    ],
+    "items": [
+      {
+        "id": "s0_0",
+        "prompt": {
+          "kind": "text",
+          "text": "الأهلي"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b0"
+      },
+      {
+        "id": "s0_1",
+        "prompt": {
+          "kind": "text",
+          "text": "الزمالك"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b0"
+      },
+      {
+        "id": "s0_2",
+        "prompt": {
+          "kind": "text",
+          "text": "المصري"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b0"
+      },
+      {
+        "id": "s1_0",
+        "prompt": {
+          "kind": "text",
+          "text": "الهلال"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b1"
+      },
+      {
+        "id": "s1_1",
+        "prompt": {
+          "kind": "text",
+          "text": "النصر"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b1"
+      },
+      {
+        "id": "s1_2",
+        "prompt": {
+          "kind": "text",
+          "text": "الاتحاد"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b1"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:sortable-1"
+  ]
+}

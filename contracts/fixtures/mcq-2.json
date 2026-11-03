@@ -1,0 +1,124 @@
+{
+  "id": "mcq-2",
+  "title": "Flags of the world",
+  "description": "Pick the country for each flag",
+  "lang": "en",
+  "format": "MULTIPLE_CHOICE",
+  "category": "geography",
+  "subcategory": "flags",
+  "difficulty": "EASY",
+  "status": "EDITOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ]
+    },
+    "media": [
+      {
+        "id": "img1",
+        "assetId": "fx-img-001",
+        "kind": "image"
+      },
+      {
+        "id": "img2",
+        "assetId": "fx-img-002",
+        "kind": "image"
+      },
+      {
+        "id": "img3",
+        "assetId": "fx-img-003",
+        "kind": "image"
+      },
+      {
+        "id": "img4",
+        "assetId": "fx-img-004",
+        "kind": "image"
+      },
+      {
+        "id": "img5",
+        "assetId": "fx-img-005",
+        "kind": "image"
+      }
+    ],
+    "items": [
+      {
+        "id": "f1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img1"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f1a",
+              "text": "Egypt"
+            },
+            {
+              "id": "f1b",
+              "text": "Iraq"
+            },
+            {
+              "id": "f1c",
+              "text": "Syria"
+            }
+          ],
+          "correctOptionId": "f1a"
+        }
+      },
+      {
+        "id": "f2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img2"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f2a",
+              "text": "Qatar"
+            },
+            {
+              "id": "f2b",
+              "text": "Bahrain"
+            }
+          ],
+          "correctOptionId": "f2b"
+        }
+      },
+      {
+        "id": "f3",
+        "prompt": {
+          "kind": "text",
+          "text": "Which flag is Jordan?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f3a",
+              "mediaId": "img3"
+            },
+            {
+              "id": "f3b",
+              "mediaId": "img4"
+            },
+            {
+              "id": "f3c",
+              "mediaId": "img5"
+            }
+          ],
+          "correctOptionId": "f3b"
+        }
+      }
+    ]
+  },
+  "tags": [
+    "fixture:mcq-2"
+  ]
+}

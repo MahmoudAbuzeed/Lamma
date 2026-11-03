@@ -1,0 +1,108 @@
+{
+  "id": "sortable-5",
+  "title": "عواصم حسب القارة",
+  "description": "عواصم حسب القارة",
+  "lang": "ar-EG",
+  "format": "SORTABLE",
+  "category": "geography",
+  "subcategory": "capitals",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "SORTABLE",
+    "settings": {
+      "defaultInput": "drag_bucket",
+      "allowedInputs": [
+        "drag_bucket"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "buckets": [
+      {
+        "id": "b0",
+        "text": "أفريقيا"
+      },
+      {
+        "id": "b1",
+        "text": "آسيا"
+      },
+      {
+        "id": "b2",
+        "text": "أوروبا"
+      }
+    ],
+    "items": [
+      {
+        "id": "s0_0",
+        "prompt": {
+          "kind": "text",
+          "text": "نيروبي"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b0"
+      },
+      {
+        "id": "s0_1",
+        "prompt": {
+          "kind": "text",
+          "text": "أكرا"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b0"
+      },
+      {
+        "id": "s1_0",
+        "prompt": {
+          "kind": "text",
+          "text": "بانكوك"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b1"
+      },
+      {
+        "id": "s1_1",
+        "prompt": {
+          "kind": "text",
+          "text": "سيول"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b1"
+      },
+      {
+        "id": "s2_0",
+        "prompt": {
+          "kind": "text",
+          "text": "لشبونة"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b2"
+      },
+      {
+        "id": "s2_1",
+        "prompt": {
+          "kind": "text",
+          "text": "وارسو"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b2"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:sortable-5"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "clickable-3",
+  "title": "أندية الدوري المصري",
+  "description": "أندية الدوري المصري",
+  "lang": "ar-EG",
+  "format": "CLICKABLE",
+  "category": "sports",
+  "subcategory": "egyptian-league",
+  "difficulty": "EASY",
+  "status": "EDITOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "CLICKABLE",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 85,
+      "shuffleOptions": true
+    },
+    "pool": [
+      {
+        "id": "p0",
+        "text": "الأهلي"
+      },
+      {
+        "id": "p1",
+        "text": "الزمالك"
+      },
+      {
+        "id": "p2",
+        "text": "بيراميدز"
+      },
+      {
+        "id": "p3",
+        "text": "المصري"
+      },
+      {
+        "id": "p4",
+        "text": "الإسماعيلي"
+      },
+      {
+        "id": "d0",
+        "text": "الهلال"
+      },
+      {
+        "id": "d1",
+        "text": "النصر"
+      },
+      {
+        "id": "d2",
+        "text": "الوداد"
+      }
+    ],
+    "items": [
+      {
+        "id": "c0",
+        "prompt": {
+          "kind": "text",
+          "text": "الأهلي"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p0"
+      },
+      {
+        "id": "c1",
+        "prompt": {
+          "kind": "text",
+          "text": "الزمالك"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p1"
+      },
+      {
+        "id": "c2",
+        "prompt": {
+          "kind": "text",
+          "text": "بيراميدز"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p2"
+      },
+      {
+        "id": "c3",
+        "prompt": {
+          "kind": "text",
+          "text": "المصري"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p3"
+      },
+      {
+        "id": "c4",
+        "prompt": {
+          "kind": "text",
+          "text": "الإسماعيلي"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p4"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:clickable-3"
+  ]
+}

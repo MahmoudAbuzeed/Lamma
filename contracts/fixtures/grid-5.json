@@ -1,0 +1,222 @@
+{
+  "id": "grid-5",
+  "title": "كلمات متقاطعة: مصر",
+  "description": "كلمات متقاطعة: مصر",
+  "lang": "ar-EG",
+  "format": "GRID",
+  "category": "geography",
+  "subcategory": "egypt",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "GRID",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting"
+      ],
+      "timeLimitSec": 240
+    },
+    "grid": {
+      "rows": 4,
+      "cols": 4,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "answer": "ن",
+          "number": 2
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "answer": "ي"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "answer": "ل"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "answer": "و"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "block": true
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "answer": "ب"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "answer": "ه",
+          "number": 3
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "answer": "ر"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "answer": "م"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "answer": "ة"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "block": true
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "block": true
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "block": true
+        }
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "text": "النهر الخالد",
+            "itemId": "e1"
+          },
+          {
+            "number": 3,
+            "text": "عجيبة الدنيا",
+            "itemId": "e3"
+          }
+        ],
+        "down": [
+          {
+            "number": 2,
+            "text": "أهل الجنوب",
+            "itemId": "e2"
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "id": "e1",
+        "prompt": {
+          "kind": "text",
+          "text": "النهر الخالد"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "نيل"
+        },
+        "gridCells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "e2",
+        "prompt": {
+          "kind": "text",
+          "text": "أهل الجنوب"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "نوبة"
+        },
+        "gridCells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "e3",
+        "prompt": {
+          "kind": "text",
+          "text": "عجيبة الدنيا"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "هرم"
+        },
+        "gridCells": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    ]
+  },
+  "tags": [
+    "fixture:grid-5"
+  ]
+}

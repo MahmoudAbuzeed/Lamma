@@ -1,0 +1,96 @@
+{
+  "id": "slideshow-4",
+  "title": "Landmarks",
+  "description": "Landmarks",
+  "lang": "en",
+  "format": "SLIDESHOW",
+  "category": "geography",
+  "subcategory": "world",
+  "difficulty": "MEDIUM",
+  "status": "CURATOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "SLIDESHOW",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "voice",
+        "mcq",
+        "handwriting"
+      ],
+      "timeLimitSec": 120
+    },
+    "media": [
+      {
+        "id": "img29",
+        "assetId": "fx-img-029",
+        "kind": "image"
+      },
+      {
+        "id": "img30",
+        "assetId": "fx-img-030",
+        "kind": "image"
+      }
+    ],
+    "items": [
+      {
+        "id": "sl0",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img29",
+          "text": "Where is this?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sl0o0",
+              "text": "Paris"
+            },
+            {
+              "id": "sl0o1",
+              "text": "Rome"
+            },
+            {
+              "id": "sl0o2",
+              "text": "Madrid"
+            }
+          ],
+          "correctOptionId": "sl0o0"
+        },
+        "mediaId": "img29"
+      },
+      {
+        "id": "sl1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img30",
+          "text": "Where is this?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sl1o0",
+              "text": "Agra"
+            },
+            {
+              "id": "sl1o1",
+              "text": "Delhi"
+            },
+            {
+              "id": "sl1o2",
+              "text": "Mumbai"
+            }
+          ],
+          "correctOptionId": "sl1o0"
+        },
+        "mediaId": "img30"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:slideshow-4"
+  ]
+}

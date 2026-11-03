@@ -1,0 +1,110 @@
+{
+  "id": "map-2",
+  "title": "محافظات مصر",
+  "description": "محافظات مصر",
+  "lang": "ar-EG",
+  "format": "MAP",
+  "category": "geography",
+  "subcategory": "egypt",
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "MAP",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 120
+    },
+    "mapAssetId": "map-egypt-governorates",
+    "regions": [
+      {
+        "id": "EG-C",
+        "svgId": "EG-C",
+        "label": "القاهرة"
+      },
+      {
+        "id": "EG-ALX",
+        "svgId": "EG-ALX",
+        "label": "الإسكندرية"
+      },
+      {
+        "id": "EG-ASN",
+        "svgId": "EG-ASN",
+        "label": "أسوان"
+      },
+      {
+        "id": "EG-MN",
+        "svgId": "EG-MN",
+        "label": "المنيا"
+      },
+      {
+        "id": "EG-SIN",
+        "svgId": "EG-SIN",
+        "label": "شمال سيناء"
+      }
+    ],
+    "items": [
+      {
+        "id": "m0",
+        "prompt": {
+          "kind": "text",
+          "text": "القاهرة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-C"
+      },
+      {
+        "id": "m1",
+        "prompt": {
+          "kind": "text",
+          "text": "الإسكندرية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-ALX"
+      },
+      {
+        "id": "m2",
+        "prompt": {
+          "kind": "text",
+          "text": "أسوان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-ASN"
+      },
+      {
+        "id": "m3",
+        "prompt": {
+          "kind": "text",
+          "text": "المنيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-MN"
+      },
+      {
+        "id": "m4",
+        "prompt": {
+          "kind": "text",
+          "text": "شمال سيناء"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-SIN"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:map-2"
+  ]
+}

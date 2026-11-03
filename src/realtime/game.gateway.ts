@@ -1,0 +1,532 @@
+import { BeforeApplicationShutdown, Logger } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
+import {
+  ConnectedSocket,
+  MessageBody,
+  OnGatewayConnection,
+  OnGatewayDisconnect,
+  OnGatewayInit,
+  SubscribeMessage,
+  WebSocketGateway,
+  WebSocketServer,
+} from '@nestjs/websockets';
+import { HttpException } from '@nestjs/common';
+import { Server, Socket } from 'socket.io';
+import { PrismaService } from '../prisma/prisma.service';
+import { RealtimeService } from './realtime.service';
+import { RoomService } from '../room/room.service';
+import { MatchEngine } from '../match/match.engine';
+import { ShowdownService } from '../showdown/showdown.service';
+import type { AnswerPayload } from '../quiz/quiz-document';
+
+interface SocketData {
+  userId: string;
+  name: string;
+  roomId?: string;
+  rtt: number;
+  heartbeat?: NodeJS.Timeout;
+  bucket: { tokens: number; at: number };
+  answerBucket: { tokens: number; at: number };
+}
+
+type GameSocket = Socket<any, any, any, SocketData>;
+type Ack =
+  | { ok: true; [k: string]: unknown }
+  | { ok: false; error: { code: string; message: string } };
+
+function refill(
+  b: { tokens: number; at: number },
+  rate: number,
+  cap: number,
+): boolean {
+  const now = Date.now();
+  b.tokens = Math.min(cap, b.tokens + ((now - b.at) / 1000) * rate);
+  b.at = now;
+  if (b.tokens < 1) return false;
+  b.tokens -= 1;
+  return true;
+}
+
+function fail(code: string, message: string): Ack {
+  return { ok: false, error: { code, message } };
+}
+
+function fromError(err: unknown): Ack {
+  if (err instanceof HttpException) {
+    const res = err.getResponse() as {
+      code?: string;
+      message?: string | string[];
+    };
+    const message =
+      typeof res === 'object' && res.message
+        ? Array.isArray(res.message)
+          ? res.message.join('; ')
+          : res.message
+        : err.message;
+    return fail(
+      typeof res === 'object' && res.code
+        ? res.code
+        : `HTTP_${err.getStatus()}`,
+      message,
+    );
+  }
+  return fail('ERROR', (err as Error).message ?? 'error');
+}
+
+/**
+ * The single realtime namespace. Auth on handshake, per-socket rate limits,
+ * every handler returns an ack `{ ok, ... }`. Broadcasts go through the Redis
+ * adapter so any task can reach any socket.
+ */
+@WebSocketGateway({ namespace: '/game' })
+export class GameGateway
+  implements
+    OnGatewayInit,
+    OnGatewayConnection,
+    OnGatewayDisconnect,
+    BeforeApplicationShutdown
+{
+  @WebSocketServer()
+  server: Server;
+
+  private readonly logger = new Logger(GameGateway.name);
+
+  constructor(
+    private readonly jwt: JwtService,
+    private readonly prisma: PrismaService,
+    private readonly realtime: RealtimeService,
+    private readonly rooms: RoomService,
+    private readonly engine: MatchEngine,
+    private readonly showdown: ShowdownService,
+  ) {}
+
+  afterInit(server: Server) {
+    this.realtime.attach(server);
+    // Socket count per task: the autoscaling signal (published to CloudWatch by the metrics service).
+    setInterval(() => {
+      const sockets = (server as unknown as { sockets?: Map<string, unknown> })
+        .sockets;
+      const n = sockets && typeof sockets.size === 'number' ? sockets.size : 0;
+      this.realtime.lastSocketCount = n;
+    }, 10_000).unref();
+  }
+
+  /** SIGTERM: tell clients to reconnect elsewhere, then let the ALB drain. */
+  async beforeApplicationShutdown() {
+    this.server?.emit('server:restart', {
+      inSeconds: 5,
+      serverNow: Date.now(),
+    });
+    await new Promise((r) => setTimeout(r, 2_000));
+    this.server?.disconnectSockets(true);
+  }
+
+  async handleConnection(client: GameSocket) {
+    try {
+      const auth = client.handshake.auth as { token?: string } | undefined;
+      const header = client.handshake.headers?.authorization;
+      const token = auth?.token ?? header?.replace(/^Bearer /i, '');
+      if (!token) throw new Error('missing token');
+      const payload = this.jwt.verify<{ sub: string; typ?: string }>(token);
+      if (payload.typ === 'refresh') throw new Error('refresh token');
+      const user = await this.prisma.user.findUnique({
+        where: { id: payload.sub },
+        select: { id: true, name: true, isBanned: true },
+      });
+      if (!user || user.isBanned) throw new Error('user unavailable');
+      client.data.userId = user.id;
+      client.data.name = user.name;
+      client.data.rtt = 0;
+      client.data.bucket = { tokens: 20, at: Date.now() };
+      client.data.answerBucket = { tokens: 5, at: Date.now() };
+      await client.join(`user:${user.id}`);
+      await this.realtime.setPresence(user.id, { status: 'online' });
+      client.data.heartbeat = setInterval(
+        () => void this.realtime.touchPresence(user.id),
+        25_000,
+      );
+      client.emit('hello', {
+        userId: user.id,
+        serverNow: Date.now(),
+        recovered: client.recovered,
+      });
+      if (client.recovered && client.data.roomId) {
+        await this.rooms.markConnected(client.data.roomId, user.id, true);
+        const matchId = await this.rooms.currentMatchId(client.data.roomId);
+        if (matchId) await this.engine.onReconnect(matchId, user.id);
+      }
+    } catch (err) {
+      client.emit('error', {
+        code: 'UNAUTHORIZED',
+        message: (err as Error).message,
+      });
+      client.disconnect(true);
+    }
+  }
+
+  async handleDisconnect(client: GameSocket) {
+    if (client.data.heartbeat) clearInterval(client.data.heartbeat);
+    const { userId, roomId } = client.data;
+    if (!userId) return;
+    if (roomId) {
+      await this.rooms.markConnected(roomId, userId, false);
+      this.server.to(`room:${roomId}`).emit('room:presence', {
+        userId,
+        connected: false,
+        serverNow: Date.now(),
+      });
+      const matchId = await this.rooms.currentMatchId(roomId);
+      if (matchId) await this.engine.onDisconnect(matchId, userId);
+    }
+    await this.showdown.cancel(userId);
+    await this.realtime.clearPresence(userId);
+  }
+
+  private guard(client: GameSocket, answer = false): Ack | null {
+    if (!client.data.userId) return fail('UNAUTHORIZED', 'not authenticated');
+    if (!refill(client.data.bucket, 20, 20))
+      return fail('RATE_LIMITED', 'slow down');
+    if (answer && !refill(client.data.answerBucket, 5, 5))
+      return fail('RATE_LIMITED', 'too many answers');
+    return null;
+  }
+
+  // ─── Rooms ────────────────────────────────────────────────────────
+
+  @SubscribeMessage('room:join')
+  async join(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody()
+    body: { roomId?: string; code?: string; inviteCode?: string },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    try {
+      const roomId =
+        body?.roomId ??
+        (body?.code ? (await this.rooms.byCode(body.code)).id : undefined);
+      if (!roomId) return fail('BAD_REQUEST', 'roomId or code required');
+      if (client.data.roomId && client.data.roomId !== roomId)
+        await this.leave(client, { roomId: client.data.roomId });
+      const state = await this.rooms.join(
+        client.data.userId,
+        roomId,
+        body?.inviteCode ?? body?.code,
+      );
+      await client.join(`room:${roomId}`);
+      client.data.roomId = roomId;
+      await this.realtime.setPresence(client.data.userId, {
+        status: 'in_room',
+        roomId,
+      });
+      const me =
+        state.players.find((p) => p.userId === client.data.userId) ??
+        state.spectators.find((p) => p.userId === client.data.userId);
+      client
+        .to(`room:${roomId}`)
+        .emit('room:player_joined', { player: me, serverNow: Date.now() });
+      let match: unknown = null;
+      if (state.room.currentMatchId) {
+        await this.engine.addParticipant(
+          state.room.currentMatchId,
+          client.data.userId,
+          me?.role !== 'SPECTATOR',
+        );
+        match = await this.engine.snapshot(
+          state.room.currentMatchId,
+          client.data.userId,
+        );
+      }
+      return { ok: true, snapshot: state, match };
+    } catch (err) {
+      return fromError(err);
+    }
+  }
+
+  @SubscribeMessage('room:leave')
+  async leave(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { roomId: string },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    const roomId = body?.roomId ?? client.data.roomId;
+    if (!roomId) return { ok: true };
+    try {
+      const matchId = await this.rooms.currentMatchId(roomId);
+      if (matchId) await this.engine.onDisconnect(matchId, client.data.userId);
+      await this.rooms.leave(client.data.userId, roomId);
+      await client.leave(`room:${roomId}`);
+      if (client.data.roomId === roomId) client.data.roomId = undefined;
+      this.server.to(`room:${roomId}`).emit('room:player_left', {
+        userId: client.data.userId,
+        serverNow: Date.now(),
+      });
+      await this.realtime.setPresence(client.data.userId, { status: 'online' });
+      return { ok: true };
+    } catch (err) {
+      return fromError(err);
+    }
+  }
+
+  @SubscribeMessage('room:settings')
+  async settings(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { roomId: string; patch: Record<string, unknown> },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    try {
+      const settings = await this.rooms.updateSettings(
+        client.data.userId,
+        body.roomId,
+        body.patch ?? {},
+      );
+      return { ok: true, settings };
+    } catch (err) {
+      return fromError(err);
+    }
+  }
+
+  @SubscribeMessage('room:kick')
+  async kick(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { roomId: string; userId: string },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    try {
+      await this.rooms.kick(client.data.userId, body.roomId, body.userId);
+      const sockets = await this.server
+        .in(`user:${body.userId}`)
+        .fetchSockets();
+      for (const s of sockets) void s.leave(`room:${body.roomId}`);
+      return { ok: true };
+    } catch (err) {
+      return fromError(err);
+    }
+  }
+
+  @SubscribeMessage('room:promote')
+  async promote(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody()
+    body: { roomId: string; userId: string; role: 'PLAYER' | 'SPECTATOR' },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    try {
+      const res = await this.rooms.promote(
+        client.data.userId,
+        body.roomId,
+        body.userId,
+        body.role,
+      );
+      const matchId = await this.rooms.currentMatchId(body.roomId);
+      if (matchId) await this.engine.setRole(matchId, body.userId, body.role);
+      return { ok: true, ...res };
+    } catch (err) {
+      return fromError(err);
+    }
+  }
+
+  @SubscribeMessage('room:start')
+  async start(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody()
+    body: {
+      roomId: string;
+      quizId: string;
+      modeId: string;
+      kind?: 'ROOM' | 'LIVE5';
+    },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    try {
+      const res = await this.engine.start(client.data.userId, body.roomId, {
+        quizId: body.quizId,
+        modeId: body.modeId,
+        kind: body.kind,
+      });
+      return { ok: true, ...res };
+    } catch (err) {
+      return fromError(err);
+    }
+  }
+
+  @SubscribeMessage('room:ping')
+  ping(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { t?: number; rtt?: number },
+  ): Ack {
+    if (typeof body?.rtt === 'number')
+      client.data.rtt = Math.max(0, Math.min(400, body.rtt));
+    return { ok: true, t: body?.t ?? null, serverNow: Date.now() };
+  }
+
+  @SubscribeMessage('media:state')
+  mediaState(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { roomId: string; mic: boolean; cam: boolean },
+  ): Ack {
+    const g = this.guard(client);
+    if (g) return g;
+    if (body?.roomId && client.data.roomId === body.roomId) {
+      client.to(`room:${body.roomId}`).emit('media:state', {
+        userId: client.data.userId,
+        mic: !!body.mic,
+        cam: !!body.cam,
+        serverNow: Date.now(),
+      });
+    }
+    return { ok: true };
+  }
+
+  // ─── Match ────────────────────────────────────────────────────────
+
+  @SubscribeMessage('match:answer')
+  async answer(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody()
+    body: {
+      matchId: string;
+      itemIdx: number;
+      seq: number;
+      answerId: string;
+      payload: AnswerPayload;
+    },
+  ): Promise<Ack> {
+    const g = this.guard(client, true);
+    if (g) return g;
+    if (
+      !body?.matchId ||
+      typeof body.itemIdx !== 'number' ||
+      typeof body.seq !== 'number' ||
+      typeof body.answerId !== 'string' ||
+      !body.payload
+    )
+      return fail(
+        'BAD_REQUEST',
+        'matchId, itemIdx, seq, answerId, payload required',
+      );
+    try {
+      const res = await this.engine.answer(
+        body.matchId,
+        client.data.userId,
+        {
+          itemIdx: body.itemIdx,
+          seq: body.seq,
+          answerId: body.answerId.slice(0, 64),
+          payload: body.payload,
+        },
+        client.data.rtt,
+      );
+      return { ok: true, ...res };
+    } catch (err) {
+      return fromError(err);
+    }
+  }
+
+  @SubscribeMessage('match:buzz')
+  async buzz(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; itemIdx: number },
+  ): Promise<Ack> {
+    const g = this.guard(client, true);
+    if (g) return g;
+    try {
+      return {
+        ok: true,
+        ...(await this.engine.buzz(
+          body.matchId,
+          client.data.userId,
+          body.itemIdx,
+        )),
+      };
+    } catch (err) {
+      return fromError(err);
+    }
+  }
+
+  @SubscribeMessage('match:wager')
+  async wager(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; itemIdx: number; points: number },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    try {
+      const res = await this.engine.wager(
+        body.matchId,
+        client.data.userId,
+        body.itemIdx,
+        Number(body.points),
+      );
+      return { ok: true, accepted: res.ok, wager: res.wager ?? null };
+    } catch (err) {
+      return fromError(err);
+    }
+  }
+
+  @SubscribeMessage('match:resync')
+  async resync(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; lastSeq?: number },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    try {
+      return {
+        ok: true,
+        snapshot: await this.engine.snapshot(body.matchId, client.data.userId),
+      };
+    } catch (err) {
+      return fromError(err);
+    }
+  }
+
+  @SubscribeMessage('match:media_ready')
+  async mediaReady(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; itemIdx: number },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    await this.engine.mediaReady(
+      body.matchId,
+      client.data.userId,
+      body.itemIdx,
+    );
+    return { ok: true };
+  }
+
+  // ─── Showdown ─────────────────────────────────────────────────────
+
+  @SubscribeMessage('showdown:queue')
+  async showdownQueue(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { quizId?: string; lang?: string },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    try {
+      return {
+        ok: true,
+        ...(await this.showdown.enqueue(client.data.userId, {
+          quizId: body?.quizId,
+          lang: body?.lang,
+        })),
+      };
+    } catch (err) {
+      return fromError(err);
+    }
+  }
+
+  @SubscribeMessage('showdown:cancel')
+  async showdownCancel(@ConnectedSocket() client: GameSocket): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    return { ok: true, ...(await this.showdown.cancel(client.data.userId)) };
+  }
+}

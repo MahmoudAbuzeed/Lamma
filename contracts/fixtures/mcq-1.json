@@ -1,0 +1,151 @@
+{
+  "id": "mcq-1",
+  "title": "ثقافة عامة سريعة",
+  "description": "خمس أسئلة اختيار من متعدد",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "miscellaneous",
+  "subcategory": "general-knowledge",
+  "difficulty": "EASY",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq",
+        "true_false"
+      ]
+    },
+    "items": [
+      {
+        "id": "m1",
+        "prompt": {
+          "kind": "text",
+          "text": "أطول نهر في العالم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "m1o0",
+              "text": "الأمازون"
+            },
+            {
+              "id": "m1o1",
+              "text": "النيل"
+            },
+            {
+              "id": "m1o2",
+              "text": "الدانوب"
+            },
+            {
+              "id": "m1o3",
+              "text": "المسيسيبي"
+            }
+          ],
+          "correctOptionId": "m1o1"
+        }
+      },
+      {
+        "id": "m2",
+        "prompt": {
+          "kind": "text",
+          "text": "كم عدد لاعبي فريق كرة القدم داخل الملعب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "m2o0",
+              "text": "9"
+            },
+            {
+              "id": "m2o1",
+              "text": "10"
+            },
+            {
+              "id": "m2o2",
+              "text": "11"
+            },
+            {
+              "id": "m2o3",
+              "text": "12"
+            }
+          ],
+          "correctOptionId": "m2o2"
+        }
+      },
+      {
+        "id": "m3",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة اليابان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "m3o0",
+              "text": "كيوتو"
+            },
+            {
+              "id": "m3o1",
+              "text": "أوساكا"
+            },
+            {
+              "id": "m3o2",
+              "text": "طوكيو"
+            }
+          ],
+          "correctOptionId": "m3o2"
+        }
+      },
+      {
+        "id": "m4",
+        "prompt": {
+          "kind": "text",
+          "text": "الشمس كوكب."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        }
+      },
+      {
+        "id": "m5",
+        "prompt": {
+          "kind": "text",
+          "text": "من ألّف \"الأيام\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "m5o0",
+              "text": "نجيب محفوظ"
+            },
+            {
+              "id": "m5o1",
+              "text": "طه حسين"
+            },
+            {
+              "id": "m5o2",
+              "text": "توفيق الحكيم"
+            },
+            {
+              "id": "m5o3",
+              "text": "العقاد"
+            }
+          ],
+          "correctOptionId": "m5o1"
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:mcq-1"
+  ]
+}

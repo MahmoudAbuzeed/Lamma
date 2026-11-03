@@ -1,0 +1,192 @@
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Logger,
+  Param,
+  Post,
+  Put,
+  Query,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiExcludeEndpoint,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
+import { SkipThrottle } from '@nestjs/throttler';
+import type { Request } from 'express';
+import { IsIn, IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
+import { SubscriptionService } from './subscription.service';
+import { PaymentProviderRegistry } from './providers/payment-provider.registry';
+import { EntitlementService } from './entitlement.service';
+import { CAPABILITY_KEYS, PAYMENT_PROVIDER_IDS } from './plans.config';
+import type { CapabilityKey, PaymentProviderId } from './plans.config';
+import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
+import { AdminGuard } from '../common/guards/admin.guard';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+
+class CheckoutDto {
+  @IsIn(['REVENUECAT', 'PAYMOB']) provider: PaymentProviderId;
+  @IsOptional() @IsString() planSlug?: string;
+  @IsOptional() @IsIn(['monthly', 'annual']) billing?: 'monthly' | 'annual';
+  @IsOptional() @IsString() passSlug?: string;
+}
+
+class GrantDaysDto {
+  @IsInt() @Min(1) @Max(365) days: number;
+  @IsOptional() @IsString() reason?: string;
+}
+
+@ApiTags('subscription')
+@Controller('subscription')
+export class SubscriptionController {
+  private readonly logger = new Logger(SubscriptionController.name);
+
+  constructor(
+    private readonly subscriptions: SubscriptionService,
+    private readonly registry: PaymentProviderRegistry,
+  ) {}
+
+  @Get('plans')
+  plans() {
+    return this.subscriptions.plans();
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Get('me')
+  @ApiOperation({
+    summary:
+      'My plan, capabilities and subscription (free for everyone while payments are off)',
+  })
+  me(@CurrentUser('id') userId: string) {
+    return this.subscriptions.me(userId);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Post('checkout')
+  @ApiOperation({
+    summary:
+      'Create a checkout (Paymob) or explain the in-app purchase path; 403 while payments are off',
+  })
+  checkout(@CurrentUser('id') userId: string, @Body() dto: CheckoutDto) {
+    if (dto.passSlug)
+      return this.subscriptions.checkoutDayPass(
+        userId,
+        dto.provider,
+        dto.passSlug,
+      );
+    if (!dto.planSlug)
+      throw new BadRequestException('planSlug or passSlug required');
+    return this.subscriptions.checkout(
+      userId,
+      dto.provider,
+      dto.planSlug,
+      dto.billing ?? 'monthly',
+    );
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Post('cancel')
+  cancel(@CurrentUser('id') userId: string) {
+    return this.subscriptions.cancel(userId);
+  }
+
+  // Webhooks are never flag-gated: in-flight payments must settle even if a
+  // provider was just turned off in the admin console.
+  @ApiExcludeEndpoint()
+  @SkipThrottle()
+  @Post('webhook/:provider')
+  @HttpCode(HttpStatus.OK)
+  async webhook(
+    @Param('provider') providerParam: string,
+    @Req() req: Request & { rawBody?: Buffer },
+    @Body() body: Record<string, unknown>,
+    @Query('hmac') hmac?: string,
+  ) {
+    const map: Record<string, PaymentProviderId> = {
+      revenuecat: 'REVENUECAT',
+      apple: 'REVENUECAT',
+      google: 'REVENUECAT',
+      paymob: 'PAYMOB',
+    };
+    const id = map[providerParam.toLowerCase()];
+    if (!id || !PAYMENT_PROVIDER_IDS.includes(id))
+      throw new BadRequestException(
+        `Unknown webhook provider: ${providerParam}`,
+      );
+    if (!body || Object.keys(body).length === 0)
+      throw new BadRequestException('Empty webhook body');
+    const provider = this.registry.get(id);
+    const headers = { ...(req.headers as Record<string, string | undefined>) };
+    if (id === 'PAYMOB' && hmac) headers['x-paymob-hmac'] = hmac;
+    if (
+      !provider.verifyWebhookSignature(
+        req.rawBody ?? JSON.stringify(body),
+        headers,
+        body,
+      )
+    ) {
+      this.logger.error(`${id} webhook rejected: invalid signature`);
+      throw new BadRequestException('Invalid webhook signature');
+    }
+    const event = provider.parseWebhookEvent(body, headers);
+    await this.subscriptions.handleProviderWebhook(event);
+    return { received: true, type: event.type };
+  }
+}
+
+@ApiTags('admin')
+@ApiBearerAuth('bearer')
+@UseGuards(AdminGuard)
+@Controller('admin/billing')
+export class AdminBillingController {
+  constructor(
+    private readonly subscriptions: SubscriptionService,
+    private readonly entitlements: EntitlementService,
+  ) {}
+
+  @Post('users/:id/grant-days')
+  @ApiOperation({
+    summary: 'Grant Pro days (manual, referral rewards, support)',
+  })
+  grant(
+    @CurrentUser('id') adminId: string,
+    @Param('id') userId: string,
+    @Body() dto: GrantDaysDto,
+  ) {
+    return this.subscriptions.grantProDays(
+      userId,
+      dto.days,
+      `admin-${adminId}-${Date.now()}`,
+    );
+  }
+
+  @Get('capabilities')
+  matrix() {
+    return this.entitlements.matrix();
+  }
+
+  @Put('capabilities/:planSlug/:key')
+  setCapability(
+    @Param('planSlug') planSlug: string,
+    @Param('key') key: string,
+    @Body() body: { enabled: boolean },
+  ) {
+    if (!CAPABILITY_KEYS.includes(key as CapabilityKey))
+      throw new BadRequestException('Unknown capability');
+    return this.entitlements.setCapability(
+      planSlug,
+      key as CapabilityKey,
+      !!body?.enabled,
+    );
+  }
+}

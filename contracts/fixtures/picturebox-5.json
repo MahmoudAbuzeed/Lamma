@@ -1,0 +1,99 @@
+{
+  "id": "picturebox-5",
+  "title": "Footballers",
+  "description": "Footballers",
+  "lang": "en",
+  "format": "PICTURE_BOX",
+  "category": "sports",
+  "subcategory": "football-world",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "PICTURE_BOX",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 120
+    },
+    "media": [
+      {
+        "id": "img51",
+        "assetId": "fx-img-051",
+        "kind": "image"
+      },
+      {
+        "id": "img52",
+        "assetId": "fx-img-052",
+        "kind": "image"
+      },
+      {
+        "id": "img53",
+        "assetId": "fx-img-053",
+        "kind": "image"
+      }
+    ],
+    "items": [
+      {
+        "id": "pb0",
+        "prompt": {
+          "kind": "text",
+          "text": "Egyptian king at Liverpool"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Mohamed Salah",
+          "aliases": [
+            "Salah",
+            "Mo Salah"
+          ]
+        },
+        "mediaId": "img51"
+      },
+      {
+        "id": "pb1",
+        "prompt": {
+          "kind": "text",
+          "text": "Portuguese at Al Nassr"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Cristiano Ronaldo",
+          "aliases": [
+            "Ronaldo",
+            "CR7"
+          ]
+        },
+        "mediaId": "img52"
+      },
+      {
+        "id": "pb2",
+        "prompt": {
+          "kind": "text",
+          "text": "Argentinian GOAT"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Lionel Messi",
+          "aliases": [
+            "Messi"
+          ]
+        },
+        "mediaId": "img53"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:picturebox-5"
+  ]
+}

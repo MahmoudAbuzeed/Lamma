@@ -1,0 +1,113 @@
+{
+  "id": "mcq-4",
+  "title": "Whose voice is this?",
+  "description": "Listen and pick the actor",
+  "lang": "en",
+  "format": "MULTIPLE_CHOICE",
+  "category": "movies",
+  "subcategory": "hollywood",
+  "difficulty": "MEDIUM",
+  "status": "CURATOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq",
+        "voice"
+      ]
+    },
+    "media": [
+      {
+        "id": "aud4",
+        "assetId": "fx-aud-004",
+        "kind": "audio"
+      },
+      {
+        "id": "aud5",
+        "assetId": "fx-aud-005",
+        "kind": "audio"
+      },
+      {
+        "id": "img6",
+        "assetId": "fx-img-006",
+        "kind": "image"
+      },
+      {
+        "id": "img7",
+        "assetId": "fx-img-007",
+        "kind": "image"
+      }
+    ],
+    "items": [
+      {
+        "id": "v1",
+        "prompt": {
+          "kind": "audio",
+          "mediaId": "aud4",
+          "durationMs": 7000
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "v1a",
+              "mediaId": "img6"
+            },
+            {
+              "id": "v1b",
+              "mediaId": "img7"
+            }
+          ],
+          "correctOptionId": "v1a"
+        }
+      },
+      {
+        "id": "v2",
+        "prompt": {
+          "kind": "audio",
+          "mediaId": "aud5",
+          "durationMs": 7000
+        },
+        "input": {
+          "kind": "voice"
+        },
+        "answer": {
+          "canonical": "Morgan Freeman",
+          "aliases": [
+            "Freeman"
+          ]
+        }
+      },
+      {
+        "id": "v3",
+        "prompt": {
+          "kind": "text",
+          "text": "Who voiced Darth Vader?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "v3o0",
+              "text": "James Earl Jones"
+            },
+            {
+              "id": "v3o1",
+              "text": "David Prowse"
+            },
+            {
+              "id": "v3o2",
+              "text": "Hayden Christensen"
+            }
+          ],
+          "correctOptionId": "v3o0"
+        }
+      }
+    ]
+  },
+  "tags": [
+    "fixture:mcq-4"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "map-4",
+  "title": "Countries of Africa",
+  "description": "Countries of Africa",
+  "lang": "en",
+  "format": "MAP",
+  "category": "geography",
+  "subcategory": "world",
+  "difficulty": "MEDIUM",
+  "status": "CURATOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "MAP",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 120
+    },
+    "mapAssetId": "map-africa",
+    "regions": [
+      {
+        "id": "NG",
+        "svgId": "NG",
+        "label": "Nigeria"
+      },
+      {
+        "id": "ZA",
+        "svgId": "ZA",
+        "label": "South Africa"
+      },
+      {
+        "id": "KE",
+        "svgId": "KE",
+        "label": "Kenya"
+      },
+      {
+        "id": "ET",
+        "svgId": "ET",
+        "label": "Ethiopia"
+      },
+      {
+        "id": "DZ",
+        "svgId": "DZ",
+        "label": "Algeria"
+      }
+    ],
+    "items": [
+      {
+        "id": "m0",
+        "prompt": {
+          "kind": "text",
+          "text": "Nigeria"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "NG"
+      },
+      {
+        "id": "m1",
+        "prompt": {
+          "kind": "text",
+          "text": "South Africa"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "ZA"
+      },
+      {
+        "id": "m2",
+        "prompt": {
+          "kind": "text",
+          "text": "Kenya"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "KE"
+      },
+      {
+        "id": "m3",
+        "prompt": {
+          "kind": "text",
+          "text": "Ethiopia"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "ET"
+      },
+      {
+        "id": "m4",
+        "prompt": {
+          "kind": "text",
+          "text": "Algeria"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "DZ"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:map-4"
+  ]
+}

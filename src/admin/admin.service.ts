@@ -1,0 +1,276 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+import { FeatureFlagService } from '../feature-flag/feature-flag.service';
+import { AiService } from '../ai/ai.service';
+import { AuditService } from '../audit/audit.service';
+import { RedisService } from '../redis/redis.service';
+import { UpdateUserDto } from './dto/admin.dto';
+
+@Injectable()
+export class AdminService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly flags: FeatureFlagService,
+    private readonly ai: AiService,
+    private readonly audit: AuditService,
+    private readonly redis: RedisService,
+  ) {}
+
+  async stats() {
+    const since24h = new Date(Date.now() - 24 * 3600 * 1000);
+    const since7d = new Date(Date.now() - 7 * 24 * 3600 * 1000);
+    const [
+      users,
+      guests,
+      newUsers24h,
+      activeUsers7d,
+      quizzes,
+      byStatus,
+      plays24h,
+      rooms24h,
+      matches24h,
+      openReports,
+      reviewQueue,
+    ] = await Promise.all([
+      this.prisma.user.count({ where: { isGuest: false } }),
+      this.prisma.user.count({ where: { isGuest: true } }),
+      this.prisma.user.count({
+        where: { createdAt: { gte: since24h }, isGuest: false },
+      }),
+      this.prisma.user.count({ where: { lastSeenAt: { gte: since7d } } }),
+      this.prisma.quiz.count({ where: { status: { not: 'REMOVED' } } }),
+      this.prisma.quiz.groupBy({ by: ['status'], _count: true }),
+      this.prisma.quizPlay.count({ where: { createdAt: { gte: since24h } } }),
+      this.prisma.room.count({ where: { createdAt: { gte: since24h } } }),
+      this.prisma.match.count({ where: { createdAt: { gte: since24h } } }),
+      this.prisma.report.count({ where: { status: 'OPEN' } }),
+      this.prisma.quiz.count({ where: { status: 'REVIEW' } }),
+    ]);
+    return {
+      users: {
+        total: users,
+        guests,
+        new24h: newUsers24h,
+        active7d: activeUsers7d,
+      },
+      quizzes: {
+        total: quizzes,
+        byStatus: Object.fromEntries(byStatus.map((s) => [s.status, s._count])),
+      },
+      activity: { plays24h, rooms24h, matches24h },
+      moderation: { openReports, reviewQueue },
+      ai: {
+        available: this.ai.isAvailable(),
+        recentCalls: this.ai.recentUsage().length,
+      },
+      redis: await this.redis.ping(),
+    };
+  }
+
+  async users(search?: string, cursor?: string, limit = 30) {
+    const where: Prisma.UserWhereInput = search
+      ? {
+          OR: [
+            { email: { contains: search, mode: 'insensitive' } },
+            { name: { contains: search, mode: 'insensitive' } },
+            { username: { contains: search, mode: 'insensitive' } },
+          ],
+        }
+      : {};
+    const rows = await this.prisma.user.findMany({
+      where,
+      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+      take: limit + 1,
+      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        username: true,
+        country: true,
+        locale: true,
+        isAdmin: true,
+        isGuest: true,
+        isBanned: true,
+        banReason: true,
+        trustLevel: true,
+        xp: true,
+        coins: true,
+        lastLoginAt: true,
+        createdAt: true,
+        subscription: {
+          select: { planSlug: true, status: true, currentPeriodEnd: true },
+        },
+      },
+    });
+    const hasMore = rows.length > limit;
+    const page = hasMore ? rows.slice(0, limit) : rows;
+    return {
+      items: page,
+      nextCursor: hasMore ? page[page.length - 1].id : null,
+    };
+  }
+
+  async user(id: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        username: true,
+        bio: true,
+        country: true,
+        locale: true,
+        isAdmin: true,
+        isGuest: true,
+        isBanned: true,
+        banReason: true,
+        bannedAt: true,
+        trustLevel: true,
+        xp: true,
+        coins: true,
+        lastLoginAt: true,
+        lastSeenAt: true,
+        createdAt: true,
+        subscription: true,
+        _count: {
+          select: {
+            quizzes: true,
+            plays: true,
+            comments: true,
+            reports: true,
+            hostedRooms: true,
+          },
+        },
+        auditLogs: {
+          orderBy: { createdAt: 'desc' },
+          take: 20,
+          select: {
+            action: true,
+            resource: true,
+            resourceId: true,
+            createdAt: true,
+            ipAddress: true,
+          },
+        },
+      },
+    });
+    if (!user) throw new NotFoundException('User not found');
+    return user;
+  }
+
+  async updateUser(adminId: string, id: string, dto: UpdateUserDto) {
+    const user = await this.prisma.user.update({
+      where: { id },
+      data: {
+        ...(dto.isAdmin !== undefined && { isAdmin: dto.isAdmin }),
+        ...(dto.trustLevel !== undefined && { trustLevel: dto.trustLevel }),
+        ...(dto.isBanned !== undefined && {
+          isBanned: dto.isBanned,
+          bannedAt: dto.isBanned ? new Date() : null,
+          banReason: dto.isBanned ? (dto.banReason ?? 'Banned by admin') : null,
+        }),
+      },
+      select: {
+        id: true,
+        isAdmin: true,
+        trustLevel: true,
+        isBanned: true,
+        banReason: true,
+      },
+    });
+    await this.audit.log({
+      userId: adminId,
+      action: 'admin.update_user',
+      resource: 'user',
+      resourceId: id,
+      metadata: dto as Record<string, unknown>,
+    });
+    return user;
+  }
+
+  listFlags() {
+    return this.flags.getAll();
+  }
+
+  async setFlag(adminId: string, key: string, enabled: boolean) {
+    const flag = await this.flags.update(key, enabled);
+    await this.audit.log({
+      userId: adminId,
+      action: 'admin.set_flag',
+      resource: 'feature_flag',
+      resourceId: key,
+      metadata: { enabled },
+    });
+    return flag;
+  }
+
+  aiUsage() {
+    const calls = this.ai.recentUsage();
+    const totals = calls.reduce(
+      (acc, u) => ({
+        input: acc.input + u.inputTokens,
+        output: acc.output + u.outputTokens,
+        cacheRead: acc.cacheRead + u.cacheRead,
+        cacheWrite: acc.cacheWrite + u.cacheWrite,
+      }),
+      { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+    );
+    return {
+      available: this.ai.isAvailable(),
+      calls: calls.length,
+      totals,
+      byModel: calls.reduce<Record<string, number>>(
+        (acc, u) => ({ ...acc, [u.model]: (acc[u.model] ?? 0) + 1 }),
+        {},
+      ),
+    };
+  }
+
+  async reviewQueue(cursor?: string, limit = 30) {
+    const rows = await this.prisma.quiz.findMany({
+      where: { status: 'REVIEW' },
+      orderBy: [{ updatedAt: 'asc' }, { id: 'asc' }],
+      take: limit + 1,
+      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
+      select: {
+        id: true,
+        title: true,
+        format: true,
+        lang: true,
+        reviewNotes: true,
+        publishedVersion: true,
+        updatedAt: true,
+        author: {
+          select: { id: true, name: true, username: true, trustLevel: true },
+        },
+      },
+    });
+    const hasMore = rows.length > limit;
+    const page = hasMore ? rows.slice(0, limit) : rows;
+    return {
+      items: page,
+      nextCursor: hasMore ? page[page.length - 1].id : null,
+    };
+  }
+
+  async audits(action?: string, userId?: string, cursor?: string, limit = 50) {
+    const rows = await this.prisma.auditLog.findMany({
+      where: {
+        ...(action && { action: { startsWith: action } }),
+        ...(userId && { userId }),
+      },
+      orderBy: { createdAt: 'desc' },
+      take: limit + 1,
+      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
+    });
+    const hasMore = rows.length > limit;
+    const page = hasMore ? rows.slice(0, limit) : rows;
+    return {
+      items: page,
+      nextCursor: hasMore ? page[page.length - 1].id : null,
+    };
+  }
+}

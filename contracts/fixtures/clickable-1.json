@@ -1,0 +1,117 @@
+{
+  "id": "clickable-1",
+  "title": "اختر الدول الأفريقية",
+  "description": "اختر الدول الأفريقية",
+  "lang": "ar-EG",
+  "format": "CLICKABLE",
+  "category": "geography",
+  "subcategory": "world",
+  "difficulty": "EASY",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "CLICKABLE",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 85,
+      "shuffleOptions": true
+    },
+    "pool": [
+      {
+        "id": "p0",
+        "text": "مصر"
+      },
+      {
+        "id": "p1",
+        "text": "نيجيريا"
+      },
+      {
+        "id": "p2",
+        "text": "كينيا"
+      },
+      {
+        "id": "p3",
+        "text": "المغرب"
+      },
+      {
+        "id": "p4",
+        "text": "غانا"
+      },
+      {
+        "id": "d0",
+        "text": "البرازيل"
+      },
+      {
+        "id": "d1",
+        "text": "الهند"
+      },
+      {
+        "id": "d2",
+        "text": "إسبانيا"
+      }
+    ],
+    "items": [
+      {
+        "id": "c0",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p0"
+      },
+      {
+        "id": "c1",
+        "prompt": {
+          "kind": "text",
+          "text": "نيجيريا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p1"
+      },
+      {
+        "id": "c2",
+        "prompt": {
+          "kind": "text",
+          "text": "كينيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p2"
+      },
+      {
+        "id": "c3",
+        "prompt": {
+          "kind": "text",
+          "text": "المغرب"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p3"
+      },
+      {
+        "id": "c4",
+        "prompt": {
+          "kind": "text",
+          "text": "غانا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p4"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:clickable-1"
+  ]
+}

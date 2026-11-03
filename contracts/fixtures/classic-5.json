@@ -1,0 +1,96 @@
+{
+  "id": "classic-5",
+  "title": "اسمع واعرف",
+  "description": "مقاطع صوتية قصيرة: اعرف الفيلم أو الأغنية",
+  "lang": "ar-SA",
+  "format": "CLASSIC",
+  "category": "music",
+  "subcategory": "khaleeji",
+  "difficulty": "HARD",
+  "status": "CURATOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "emoji"
+      ],
+      "timeLimitSec": 120
+    },
+    "media": [
+      {
+        "id": "aud1",
+        "assetId": "fx-aud-001",
+        "kind": "audio"
+      },
+      {
+        "id": "aud2",
+        "assetId": "fx-aud-002",
+        "kind": "audio"
+      },
+      {
+        "id": "aud3",
+        "assetId": "fx-aud-003",
+        "kind": "audio"
+      }
+    ],
+    "items": [
+      {
+        "id": "a1",
+        "prompt": {
+          "kind": "audio",
+          "mediaId": "aud1",
+          "durationMs": 8000
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمد عبده",
+          "aliases": [
+            "فنان العرب"
+          ]
+        }
+      },
+      {
+        "id": "a2",
+        "prompt": {
+          "kind": "audio",
+          "mediaId": "aud2",
+          "durationMs": 8000
+        },
+        "input": {
+          "kind": "handwriting"
+        },
+        "answer": {
+          "canonical": "طلال مداح",
+          "aliases": []
+        }
+      },
+      {
+        "id": "a3",
+        "prompt": {
+          "kind": "audio",
+          "mediaId": "aud3",
+          "durationMs": 6000
+        },
+        "input": {
+          "kind": "emoji",
+          "emojiOptions": [
+            "🎸",
+            "🥁",
+            "🎻",
+            "🎹"
+          ],
+          "correctEmoji": "🎹"
+        }
+      }
+    ]
+  },
+  "tags": [
+    "fixture:classic-5"
+  ]
+}

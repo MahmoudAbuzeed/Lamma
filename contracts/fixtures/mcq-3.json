@@ -1,0 +1,70 @@
+{
+  "id": "mcq-3",
+  "title": "صح ولا غلط؟",
+  "description": "اسحب يمين لصح وشمال لغلط",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "science",
+  "subcategory": "space",
+  "difficulty": "EASY",
+  "status": "LAB",
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "true_false",
+      "allowedInputs": [
+        "true_false"
+      ]
+    },
+    "items": [
+      {
+        "id": "t1",
+        "prompt": {
+          "kind": "text",
+          "text": "المريخ أقرب للشمس من الأرض."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        }
+      },
+      {
+        "id": "t2",
+        "prompt": {
+          "kind": "text",
+          "text": "القمر يدور حول الأرض."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        }
+      },
+      {
+        "id": "t3",
+        "prompt": {
+          "kind": "text",
+          "text": "المشتري أكبر كواكب المجموعة الشمسية."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        }
+      },
+      {
+        "id": "t4",
+        "prompt": {
+          "kind": "text",
+          "text": "الزهرة لها حلقات."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        }
+      }
+    ]
+  },
+  "tags": [
+    "fixture:mcq-3"
+  ]
+}

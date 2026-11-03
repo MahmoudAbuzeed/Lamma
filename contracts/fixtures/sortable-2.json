@@ -1,0 +1,104 @@
+{
+  "id": "sortable-2",
+  "title": "Fruit or vegetable?",
+  "description": "Fruit or vegetable?",
+  "lang": "en",
+  "format": "SORTABLE",
+  "category": "food",
+  "subcategory": "world-cuisine",
+  "difficulty": "MEDIUM",
+  "status": "LAB",
+  "doc": {
+    "version": 1,
+    "format": "SORTABLE",
+    "settings": {
+      "defaultInput": "drag_bucket",
+      "allowedInputs": [
+        "drag_bucket"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "buckets": [
+      {
+        "id": "b0",
+        "text": "Fruit"
+      },
+      {
+        "id": "b1",
+        "text": "Vegetable"
+      }
+    ],
+    "items": [
+      {
+        "id": "s0_0",
+        "prompt": {
+          "kind": "text",
+          "text": "Tomato"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b0"
+      },
+      {
+        "id": "s0_1",
+        "prompt": {
+          "kind": "text",
+          "text": "Avocado"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b0"
+      },
+      {
+        "id": "s0_2",
+        "prompt": {
+          "kind": "text",
+          "text": "Mango"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b0"
+      },
+      {
+        "id": "s1_0",
+        "prompt": {
+          "kind": "text",
+          "text": "Carrot"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b1"
+      },
+      {
+        "id": "s1_1",
+        "prompt": {
+          "kind": "text",
+          "text": "Spinach"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b1"
+      },
+      {
+        "id": "s1_2",
+        "prompt": {
+          "kind": "text",
+          "text": "Onion"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "b1"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:sortable-2"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "map-1",
+  "title": "الدول العربية على الخريطة",
+  "description": "الدول العربية على الخريطة",
+  "lang": "ar-EG",
+  "format": "MAP",
+  "category": "geography",
+  "subcategory": "arab-world",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "MAP",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 120
+    },
+    "mapAssetId": "map-arab-world",
+    "regions": [
+      {
+        "id": "EG",
+        "svgId": "EG",
+        "label": "مصر"
+      },
+      {
+        "id": "SA",
+        "svgId": "SA",
+        "label": "السعودية"
+      },
+      {
+        "id": "MA",
+        "svgId": "MA",
+        "label": "المغرب"
+      },
+      {
+        "id": "IQ",
+        "svgId": "IQ",
+        "label": "العراق"
+      },
+      {
+        "id": "YE",
+        "svgId": "YE",
+        "label": "اليمن"
+      },
+      {
+        "id": "TN",
+        "svgId": "TN",
+        "label": "تونس"
+      }
+    ],
+    "items": [
+      {
+        "id": "m0",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG"
+      },
+      {
+        "id": "m1",
+        "prompt": {
+          "kind": "text",
+          "text": "السعودية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SA"
+      },
+      {
+        "id": "m2",
+        "prompt": {
+          "kind": "text",
+          "text": "المغرب"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "MA"
+      },
+      {
+        "id": "m3",
+        "prompt": {
+          "kind": "text",
+          "text": "العراق"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "IQ"
+      },
+      {
+        "id": "m4",
+        "prompt": {
+          "kind": "text",
+          "text": "اليمن"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "YE"
+      },
+      {
+        "id": "m5",
+        "prompt": {
+          "kind": "text",
+          "text": "تونس"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "TN"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:map-1"
+  ]
+}

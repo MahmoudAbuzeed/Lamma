@@ -1,0 +1,222 @@
+{
+  "id": "grid-2",
+  "title": "كلمات متقاطعة: حيوانات",
+  "description": "كلمات متقاطعة: حيوانات",
+  "lang": "ar-EG",
+  "format": "GRID",
+  "category": "science",
+  "subcategory": "biology",
+  "difficulty": "MEDIUM",
+  "status": "LAB",
+  "doc": {
+    "version": 1,
+    "format": "GRID",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting"
+      ],
+      "timeLimitSec": 240
+    },
+    "grid": {
+      "rows": 4,
+      "cols": 4,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "answer": "ا",
+          "number": 2
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "answer": "س"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "answer": "د"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "answer": "ر"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "block": true
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "answer": "ن"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "block": true
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "block": true
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "block": true
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "answer": "ب",
+          "number": 3
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "answer": "ط"
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "answer": "ة"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "block": true
+        }
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "text": "ملك الغابة",
+            "itemId": "a1"
+          },
+          {
+            "number": 3,
+            "text": "تسبح وتطير",
+            "itemId": "a3"
+          }
+        ],
+        "down": [
+          {
+            "number": 2,
+            "text": "يحب الجزر",
+            "itemId": "a2"
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "id": "a1",
+        "prompt": {
+          "kind": "text",
+          "text": "ملك الغابة"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "اسد"
+        },
+        "gridCells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "a2",
+        "prompt": {
+          "kind": "text",
+          "text": "يحب الجزر"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ارنب"
+        },
+        "gridCells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "a3",
+        "prompt": {
+          "kind": "text",
+          "text": "تسبح وتطير"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بطة"
+        },
+        "gridCells": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  "tags": [
+    "fixture:grid-2"
+  ]
+}

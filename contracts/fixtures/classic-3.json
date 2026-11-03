@@ -1,0 +1,106 @@
+{
+  "id": "classic-3",
+  "title": "إفيهات السينما المصرية",
+  "description": "المضيف يقرأ الإفيه، اكتب اسم الفيلم",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "movies",
+  "subcategory": "quotes",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "voice",
+        "mcq"
+      ],
+      "timeLimitSec": 150
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "tts",
+          "text": "يا باشا احنا بنحب نقعد في الظل",
+          "ttsVoice": "ar-EG-ShakirNeural"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الناظر",
+          "aliases": [
+            "فيلم الناظر"
+          ]
+        }
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "tts",
+          "text": "أنا مش عارف أنا داخل ليه"
+        },
+        "input": {
+          "kind": "voice"
+        },
+        "answer": {
+          "canonical": "اللمبي",
+          "aliases": [
+            "فيلم اللمبي"
+          ]
+        }
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "من أي فيلم: \"عايز أعيش الحياة\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3o0",
+              "text": "عسل أسود"
+            },
+            {
+              "id": "q3o1",
+              "text": "الحريف"
+            },
+            {
+              "id": "q3o2",
+              "text": "الكيت كات"
+            },
+            {
+              "id": "q3o3",
+              "text": "إرهاب وكباب"
+            }
+          ],
+          "correctOptionId": "q3o1"
+        }
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "tts",
+          "text": "ما تحسبهاش يا عم الحاج"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الكيف",
+          "aliases": []
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:classic-3"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "classic-4",
+  "title": "Guess the release year",
+  "description": "Slide to the year; close answers earn partial credit",
+  "lang": "en",
+  "format": "CLASSIC",
+  "category": "movies",
+  "subcategory": "hollywood",
+  "difficulty": "MEDIUM",
+  "status": "LAB",
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "slider",
+        "typed"
+      ],
+      "timeLimitSec": 90
+    },
+    "items": [
+      {
+        "id": "y1",
+        "prompt": {
+          "kind": "text",
+          "text": "Titanic"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1980,
+            "max": 2020,
+            "step": 1
+          },
+          "correctValue": 1997,
+          "tolerance": {
+            "abs": 2
+          }
+        }
+      },
+      {
+        "id": "y2",
+        "prompt": {
+          "kind": "text",
+          "text": "The Matrix"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1980,
+            "max": 2020,
+            "step": 1
+          },
+          "correctValue": 1999,
+          "tolerance": {
+            "abs": 2
+          }
+        }
+      },
+      {
+        "id": "y3",
+        "prompt": {
+          "kind": "text",
+          "text": "Inception"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1980,
+            "max": 2020,
+            "step": 1
+          },
+          "correctValue": 2010,
+          "tolerance": {
+            "abs": 1
+          }
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "y4",
+        "prompt": {
+          "kind": "text",
+          "text": "Which studio released Toy Story?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Pixar",
+          "aliases": [
+            "Pixar Animation Studios",
+            "Disney Pixar"
+          ]
+        }
+      },
+      {
+        "id": "y5",
+        "prompt": {
+          "kind": "text",
+          "text": "Parasite (Korean)"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1980,
+            "max": 2025,
+            "step": 1
+          },
+          "correctValue": 2019,
+          "tolerance": {
+            "abs": 1
+          }
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:classic-4"
+  ]
+}

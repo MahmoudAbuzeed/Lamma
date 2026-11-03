@@ -1,0 +1,104 @@
+{
+  "id": "slideshow-5",
+  "title": "مطربين من الصورة",
+  "description": "مطربين من الصورة",
+  "lang": "ar-EG",
+  "format": "SLIDESHOW",
+  "category": "music",
+  "subcategory": "arabic-classics",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "SLIDESHOW",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "voice",
+        "mcq",
+        "handwriting"
+      ],
+      "timeLimitSec": 120
+    },
+    "media": [
+      {
+        "id": "img31",
+        "assetId": "fx-img-031",
+        "kind": "image"
+      },
+      {
+        "id": "img32",
+        "assetId": "fx-img-032",
+        "kind": "image"
+      },
+      {
+        "id": "img33",
+        "assetId": "fx-img-033",
+        "kind": "image"
+      }
+    ],
+    "items": [
+      {
+        "id": "sl0",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img31",
+          "text": "من هذا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "img31",
+        "answer": {
+          "canonical": "عبد الحليم حافظ",
+          "aliases": [
+            "عبد الحليم",
+            "العندليب"
+          ]
+        }
+      },
+      {
+        "id": "sl1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img32",
+          "text": "من هذه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "img32",
+        "answer": {
+          "canonical": "أم كلثوم",
+          "aliases": [
+            "ام كلثوم",
+            "كوكب الشرق"
+          ]
+        }
+      },
+      {
+        "id": "sl2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "img33",
+          "text": "من هذا؟"
+        },
+        "input": {
+          "kind": "voice"
+        },
+        "mediaId": "img33",
+        "answer": {
+          "canonical": "محمد منير",
+          "aliases": [
+            "منير",
+            "الكينج"
+          ]
+        }
+      }
+    ]
+  },
+  "tags": [
+    "fixture:slideshow-5"
+  ]
+}

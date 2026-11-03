@@ -1,0 +1,33 @@
+import * as crypto from 'crypto';
+import { normalizeEmail } from './normalize-email';
+
+/**
+ * One-way hashing for abuse-prevention identifiers (emails, IPs).
+ *
+ * We store hashes — never raw PII — for durable identity (the free-tier
+ * entitlement tombstone survives account deletion) and for IP velocity. A
+ * server-side pepper is mixed in so that even if the DB leaks, the hashes can't
+ * be reversed by a dictionary/rainbow attack over the (small, guessable) email
+ * space. This keeps the stored values true one-way pseudonyms, which is what
+ * makes retaining them GDPR-defensible after a "right to be forgotten" delete.
+ *
+ * The pepper is read from IDENTITY_HASH_PEPPER (empty in dev → still
+ * deterministic, just not leak-resistant; prod sets it via Secrets Manager).
+ */
+function pepper(): string {
+  return process.env.IDENTITY_HASH_PEPPER ?? '';
+}
+
+export function sha256Hex(input: string): string {
+  return crypto.createHash('sha256').update(input).digest('hex');
+}
+
+/** Stable hash of the person behind an email (normalized + peppered). */
+export function emailHash(email: string): string {
+  return sha256Hex(`email:${normalizeEmail(email)}|${pepper()}`);
+}
+
+/** Peppered hash of a client IP (coarse abuse signal, not PII at rest). */
+export function hashIp(ip: string): string {
+  return sha256Hex(`ip:${(ip ?? '').trim()}|${pepper()}`);
+}

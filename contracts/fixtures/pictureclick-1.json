@@ -1,0 +1,129 @@
+{
+  "id": "pictureclick-1",
+  "title": "فين الأهرامات؟ معالم القاهرة",
+  "description": "فين الأهرامات؟ معالم القاهرة",
+  "lang": "ar-EG",
+  "format": "PICTURE_CLICK",
+  "category": "geography",
+  "subcategory": "egypt",
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "PICTURE_CLICK",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 90
+    },
+    "media": [
+      {
+        "id": "img8",
+        "assetId": "fx-img-008",
+        "kind": "image"
+      }
+    ],
+    "image": {
+      "mediaId": "img8",
+      "width": 1200,
+      "height": 800
+    },
+    "regions": [
+      {
+        "id": "r-pyramids",
+        "shape": {
+          "type": "rect",
+          "x": 50,
+          "y": 100,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-pyramids"
+      },
+      {
+        "id": "r-tower",
+        "shape": {
+          "type": "rect",
+          "x": 250,
+          "y": 400,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-tower"
+      },
+      {
+        "id": "r-citadel",
+        "shape": {
+          "type": "rect",
+          "x": 450,
+          "y": 100,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-citadel"
+      },
+      {
+        "id": "r-nile",
+        "shape": {
+          "type": "rect",
+          "x": 650,
+          "y": 400,
+          "w": 160,
+          "h": 160
+        },
+        "label": "r-nile"
+      }
+    ],
+    "items": [
+      {
+        "id": "t0",
+        "prompt": {
+          "kind": "text",
+          "text": "الأهرامات"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-pyramids"
+      },
+      {
+        "id": "t1",
+        "prompt": {
+          "kind": "text",
+          "text": "برج القاهرة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-tower"
+      },
+      {
+        "id": "t2",
+        "prompt": {
+          "kind": "text",
+          "text": "القلعة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-citadel"
+      },
+      {
+        "id": "t3",
+        "prompt": {
+          "kind": "text",
+          "text": "النيل"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "r-nile"
+      }
+    ]
+  },
+  "tags": [
+    "fixture:pictureclick-1"
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "id": "grid-3",
+  "title": "Number grid: 3x3 magic",
+  "description": "Number grid: 3x3 magic",
+  "lang": "en",
+  "format": "GRID",
+  "category": "science",
+  "subcategory": "physics-chemistry",
+  "difficulty": "MEDIUM",
+  "status": "CURATOR_PICK",
+  "doc": {
+    "version": 1,
+    "format": "GRID",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting"
+      ],
+      "timeLimitSec": 240
+    },
+    "grid": {
+      "rows": 3,
+      "cols": 3,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "answer": "2",
+          "number": 1
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "answer": "7"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "answer": "6"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "answer": "9",
+          "number": 2
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "answer": "5"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "answer": "1"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "answer": "4",
+          "number": 3
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "answer": "3"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "answer": "8"
+        }
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "text": "Top row of the Lo Shu square",
+            "itemId": "n1"
+          },
+          {
+            "number": 2,
+            "text": "Middle row",
+            "itemId": "n2"
+          },
+          {
+            "number": 3,
+            "text": "Bottom row",
+            "itemId": "n3"
+          }
+        ],
+        "down": []
+      }
+    },
+    "items": [
+      {
+        "id": "n1",
+        "prompt": {
+          "kind": "text",
+          "text": "Top row of the Lo Shu square"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "276"
+        },
+        "gridCells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "n2",
+        "prompt": {
+          "kind": "text",
+          "text": "Middle row"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "951"
+        },
+        "gridCells": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "n3",
+        "prompt": {
+          "kind": "text",
+          "text": "Bottom row"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "438"
+        },
+        "gridCells": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  "tags": [
+    "fixture:grid-3"
+  ]
+}
