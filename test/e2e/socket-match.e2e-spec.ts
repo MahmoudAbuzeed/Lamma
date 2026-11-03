@@ -901,10 +901,17 @@ describe('socket match (e2e)', () => {
         p1.close();
         await waitPhase(watcher, matchId, 'PAUSED');
         await waitPhase(watcher, matchId, 'ABORTED', undefined, 8000);
-        const row = await t.prisma.match.findUniqueOrThrow({
-          where: { id: matchId },
-        });
-        expect(row.status).toBe('ABORTED');
+        // The phase event goes out before the row is written.
+        let status = '';
+        for (let i = 0; i < 50 && status !== 'ABORTED'; i++) {
+          const row = await t.prisma.match.findUniqueOrThrow({
+            where: { id: matchId },
+          });
+          status = row.status;
+          if (status !== 'ABORTED')
+            await new Promise((r) => setTimeout(r, 100));
+        }
+        expect(status).toBe('ABORTED');
         const state = await client(t, s2).get(`/rooms/${room.roomId}`);
         expect(state.body.room.status).toBe('OPEN');
         expect(state.body.room.currentMatchId).toBeNull();
