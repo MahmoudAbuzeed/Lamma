@@ -165,6 +165,14 @@ export class CurationService {
   }
 
   async unpick(userId: string, quizId: string, type: PickType) {
+    if (!Object.hasOwn(PICK_STATUS, type))
+      throw new BadRequestException(
+        coded('VALIDATION', undefined, {
+          details: [
+            `type must be one of ${Object.keys(PICK_STATUS).join(', ')}`,
+          ],
+        }),
+      );
     const quiz = await this.quizForCuration(quizId);
     await this.assertMayPick(userId, type, quiz);
     await this.prisma.pick.deleteMany({ where: { quizId, type } });
@@ -268,7 +276,21 @@ export class CurationService {
     return { status: dto.status };
   }
 
+  private async assertUser(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true },
+    });
+    if (!user) throw new NotFoundException(coded('USER_NOT_FOUND'));
+  }
+
   async assignCurator(adminId: string, dto: AssignCuratorDto) {
+    await this.assertUser(dto.userId);
+    const sub = await this.prisma.subcategory.findUnique({
+      where: { id: dto.subcategoryId },
+      select: { id: true },
+    });
+    if (!sub) throw new NotFoundException(coded('SUBCATEGORY_NOT_FOUND'));
     const row = await this.prisma.curatorAssignment.upsert({
       where: { subcategoryId: dto.subcategoryId },
       update: { userId: dto.userId, since: new Date() },
@@ -299,6 +321,12 @@ export class CurationService {
   }
 
   async assignEditor(adminId: string, dto: AssignEditorDto) {
+    await this.assertUser(dto.userId);
+    const category = await this.prisma.category.findUnique({
+      where: { id: dto.categoryId },
+      select: { id: true },
+    });
+    if (!category) throw new NotFoundException(coded('CATEGORY_NOT_FOUND'));
     const row = await this.prisma.editorAssignment.upsert({
       where: {
         userId_categoryId: { userId: dto.userId, categoryId: dto.categoryId },

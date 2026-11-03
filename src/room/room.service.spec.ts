@@ -1,0 +1,775 @@
+import {
+  BadRequestException,
+  ForbiddenException,
+  NotFoundException,
+} from '@nestjs/common';
+import { RoomService, DEFAULT_ROOM_SETTINGS } from './room.service';
+import { JsonSchemaService } from '../common/schema/json-schema.service';
+import {
+  makeConfig,
+  makeFlags,
+  makePrisma,
+  makeRealtime,
+  makeRedis,
+  PrismaMock,
+} from '../../test/kit/mocks';
+
+const HOST = 'host-1';
+const ROOM = 'room-1';
+
+function member(
+  userId: string,
+  role: 'HOST' | 'PLAYER' | 'SPECTATOR',
+  joinedAt = new Date('2026-01-01T00:00:00Z'),
+) {
+  return {
+    userId,
+    role,
+    joinedAt,
+    user: {
+      id: userId,
+      name: `name-${userId}`,
+      username: null,
+      avatarUrl: null,
+      country: null,
+      xp: 0,
+    },
+  };
+}
+
+function roomRow(over: Record<string, unknown> = {}) {
+  return {
+    id: ROOM,
+    code: 'ABC234',
+    title: 'Room',
+    lang: 'ar-EG',
+    visibility: 'PRIVATE',
+    status: 'LOBBY',
+    hostUserId: HOST,
+    settings: {},
+    createdAt: new Date('2026-01-01T00:00:00Z'),
+    livekitRoom: null,
+    members: [member(HOST, 'HOST')],
+    ...over,
+  };
+}
+
+function invite(over: Record<string, unknown> = {}) {
+  return {
+    id: 'inv-1',
+    kind: 'ROOM',
+    code: 'INVCODE1',
+    roomId: ROOM,
+    fromUserId: HOST,
+    toUserId: null,
+    expiresAt: new Date(Date.now() + 3600_000),
+    consumedAt: null,
+    uses: 0,
+    maxUses: 50,
+    ...over,
+  };
+}
+
+describe('RoomService', () => {
+  let prisma: PrismaMock;
+  let redis: ReturnType<typeof makeRedis>;
+  let flags: ReturnType<typeof makeFlags>;
+  let realtime: ReturnType<typeof makeRealtime>;
+  let entitlements: { limitsFor: jest.Mock };
+  let push: { send: jest.Mock };
+  let svc: RoomService;
+
+  beforeEach(() => {
+    prisma = makePrisma();
+    redis = makeRedis();
+    flags = makeFlags();
+    realtime = makeRealtime();
+    entitlements = {
+      limitsFor: jest.fn().mockResolvedValue({ maxPlayers: 8 }),
+    };
+    push = { send: jest.fn().mockResolvedValue('push') };
+    svc = new RoomService(
+      prisma as never,
+      redis as never,
+      flags as never,
+      new JsonSchemaService(),
+      realtime as never,
+      entitlements as never,
+      push as never,
+      makeConfig({ APP_LINK_BASE: 'https://lamma.test/' }) as never,
+    );
+  });
+
+  describe('settingsOf', () => {
+    it('fills defaults and normalises the language', () => {
+      expect(svc.settingsOf({ settings: null })).toEqual(DEFAULT_ROOM_SETTINGS);
+      expect(
+        svc.settingsOf({ settings: { maxPlayers: 4, lang: 'xx' } }),
+      ).toEqual({ ...DEFAULT_ROOM_SETTINGS, maxPlayers: 4, lang: 'ar-EG' });
+      expect(svc.settingsOf({ settings: { lang: 'en' } }).lang).toBe('en');
+    });
+  });
+
+  describe('create', () => {
+    beforeEach(() => {
+      prisma.room.create.mockImplementation(({ data }: any) =>
+        Promise.resolve({ id: ROOM, ...data }),
+      );
+      prisma.room.findUnique.mockResolvedValue(roomRow());
+    });
+
+    it('is refused when rooms are off', async () => {
+      flags.set('rooms', false);
+      await expect(svc.create(HOST, {})).rejects.toMatchObject({
+        response: { code: 'ROOMS_OFF' },
+      });
+    });
+
+    it('refuses public rooms when public_rooms is off', async () => {
+      flags.set('public_rooms', false);
+      await expect(
+        svc.create(HOST, { visibility: 'PUBLIC' } as never),
+      ).rejects.toMatchObject({ response: { code: 'PUBLIC_ROOMS_OFF' } });
+    });
+
+    it('rejects settings the schema refuses', async () => {
+      const err = await svc
+        .create(HOST, { settings: { maxPlayers: 99 } })
+        .catch((e) => e);
+      expect(err).toBeInstanceOf(BadRequestException);
+      expect(err.response.code).toBe('INVALID_ROOM_SETTINGS');
+      expect(err.response.errors.join(' ')).toContain('/maxPlayers');
+    });
+
+    it('rejects a host voice from another language', async () => {
+      const err = await svc
+        .create(HOST, {
+          settings: { hostVoice: 'en-US-GuyNeural', lang: 'ar-EG' },
+        })
+        .catch((e) => e);
+      expect(err.response.code).toBe('INVALID_ROOM_SETTINGS');
+      expect(err.response.errors.join(' ')).toContain('/hostVoice');
+    });
+
+    it('accepts a host voice in the room language', async () => {
+      await svc.create(HOST, {
+        settings: { hostVoice: 'en-US-GuyNeural', lang: 'en' },
+      });
+      const data = prisma.room.create.mock.calls[0][0].data;
+      expect(data.settings.hostVoice).toBe('en-US-GuyNeural');
+      expect(data.lang).toBe('en');
+    });
+
+    it('caps the room size at the plan limit', async () => {
+      entitlements.limitsFor.mockResolvedValue({ maxPlayers: 4 });
+      await expect(
+        svc.create(HOST, { settings: { maxPlayers: 6 } }),
+      ).rejects.toMatchObject({
+        response: { code: 'ROOM_SIZE_PLAN', params: { max: 4 } },
+      });
+    });
+
+    it('makes the creator host of a private room with default settings', async () => {
+      const state = await svc.create(HOST, { title: 'T' });
+      const data = prisma.room.create.mock.calls[0][0].data;
+      expect(data).toMatchObject({
+        hostUserId: HOST,
+        title: 'T',
+        visibility: 'PRIVATE',
+        members: { create: { userId: HOST, role: 'HOST' } },
+      });
+      expect(data.code).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);
+      expect(data.settings).toEqual(DEFAULT_ROOM_SETTINGS);
+      expect(state.room.id).toBe(ROOM);
+    });
+
+    it('takes the language from dto.lang when settings omit it', async () => {
+      await svc.create(HOST, { lang: 'en' });
+      expect(prisma.room.create.mock.calls[0][0].data.lang).toBe('en');
+    });
+
+    it('forces video off for public rooms and when video_rooms is off', async () => {
+      await svc.create(HOST, {
+        visibility: 'PUBLIC',
+        settings: { videoEnabled: true },
+      } as never);
+      expect(
+        prisma.room.create.mock.calls[0][0].data.settings.videoEnabled,
+      ).toBe(false);
+      flags.set('video_rooms', false);
+      await svc.create(HOST, { settings: { videoEnabled: true } });
+      expect(
+        prisma.room.create.mock.calls[1][0].data.settings.videoEnabled,
+      ).toBe(false);
+    });
+
+    it('retries on a code collision', async () => {
+      prisma.room.create
+        .mockRejectedValueOnce({ code: 'P2002' })
+        .mockImplementationOnce(({ data }: any) =>
+          Promise.resolve({ id: ROOM, ...data }),
+        );
+      await svc.create(HOST, {});
+      expect(prisma.room.create).toHaveBeenCalledTimes(2);
+    });
+
+    it('gives up after five collisions', async () => {
+      prisma.room.create.mockRejectedValue({ code: 'P2002' });
+      await expect(svc.create(HOST, {})).rejects.toMatchObject({
+        response: { code: 'ROOM_CODE_UNAVAILABLE' },
+      });
+      expect(prisma.room.create).toHaveBeenCalledTimes(5);
+    });
+
+    it('rethrows other database errors', async () => {
+      prisma.room.create.mockRejectedValue(new Error('db down'));
+      await expect(svc.create(HOST, {})).rejects.toThrow('db down');
+    });
+  });
+
+  describe('byCode', () => {
+    it('looks the code up in upper case', async () => {
+      prisma.room.findUnique.mockResolvedValue({ id: ROOM, status: 'LOBBY' });
+      await expect(svc.byCode('abc234')).resolves.toEqual({
+        id: ROOM,
+        status: 'LOBBY',
+      });
+      expect(prisma.room.findUnique.mock.calls[0][0].where).toEqual({
+        code: 'ABC234',
+      });
+    });
+
+    it.each([null, { id: ROOM, status: 'CLOSED' }])(
+      'is 404 for %j',
+      async (row) => {
+        prisma.room.findUnique.mockResolvedValue(row);
+        await expect(svc.byCode('x')).rejects.toBeInstanceOf(NotFoundException);
+      },
+    );
+  });
+
+  describe('state', () => {
+    it('splits players and spectators and marks connected members', async () => {
+      prisma.room.findUnique.mockResolvedValue(
+        roomRow({
+          members: [
+            member(HOST, 'HOST'),
+            member('p2', 'PLAYER'),
+            member('s1', 'SPECTATOR'),
+          ],
+        }),
+      );
+      await redis.client.sadd(`room:${ROOM}:connected`, 'p2');
+      await redis.client.set(`room:${ROOM}:match`, 'm-1');
+      const s = await svc.state(ROOM, 'p2');
+      expect(s.players.map((p) => [p.userId, p.connected])).toEqual([
+        [HOST, false],
+        ['p2', true],
+      ]);
+      expect(s.spectators.map((p) => p.userId)).toEqual(['s1']);
+      expect(s.me).toEqual({ role: 'PLAYER' });
+      expect(s.room.currentMatchId).toBe('m-1');
+      expect(s.room.settings).toEqual(DEFAULT_ROOM_SETTINGS);
+    });
+
+    it('omits me for a non-member', async () => {
+      prisma.room.findUnique.mockResolvedValue(roomRow());
+      expect((await svc.state(ROOM, 'stranger')).me).toBeUndefined();
+      expect((await svc.state(ROOM)).me).toBeUndefined();
+    });
+
+    it('is 404 for an unknown room', async () => {
+      prisma.room.findUnique.mockResolvedValue(null);
+      await expect(svc.state(ROOM)).rejects.toMatchObject({
+        response: { code: 'ROOM_NOT_FOUND' },
+      });
+    });
+  });
+
+  describe('join', () => {
+    const joinRoom = (over: Record<string, unknown> = {}) => {
+      const row = roomRow(over);
+      prisma.room.findUnique.mockResolvedValue(row);
+      return row;
+    };
+
+    it.each([null, 'CLOSED'])('is 404 when the room is %s', async (s) => {
+      prisma.room.findUnique.mockResolvedValue(
+        s ? roomRow({ status: s }) : null,
+      );
+      await expect(svc.join('u1', ROOM)).rejects.toBeInstanceOf(
+        NotFoundException,
+      );
+    });
+
+    it('is idempotent for an existing member', async () => {
+      joinRoom({ members: [member(HOST, 'HOST'), member('u1', 'PLAYER')] });
+      await svc.join('u1', ROOM);
+      expect(prisma.roomMember.upsert).not.toHaveBeenCalled();
+      expect(await redis.client.sismember(`room:${ROOM}:connected`, 'u1')).toBe(
+        1,
+      );
+    });
+
+    it('refuses a private room without a code', async () => {
+      joinRoom();
+      await expect(svc.join('u1', ROOM)).rejects.toMatchObject({
+        response: { code: 'ROOM_PRIVATE' },
+      });
+    });
+
+    it('admits with the room code in any case', async () => {
+      joinRoom();
+      await svc.join('u1', ROOM, 'abc234');
+      expect(prisma.roomMember.upsert.mock.calls[0][0].create).toEqual({
+        roomId: ROOM,
+        userId: 'u1',
+        role: 'PLAYER',
+      });
+      expect(prisma.invite.findUnique).not.toHaveBeenCalled();
+    });
+
+    it('admits anyone to a public room', async () => {
+      joinRoom({ visibility: 'PUBLIC' });
+      await svc.join('u1', ROOM);
+      expect(prisma.roomMember.upsert).toHaveBeenCalled();
+      expect(prisma.room.update).toHaveBeenCalled();
+    });
+
+    describe('with an invite code', () => {
+      // Evaluates the UPDATE's WHERE against the stored row, as Postgres would.
+      const stored = (row: ReturnType<typeof invite> | null) => {
+        prisma.invite.findUnique.mockResolvedValue(row);
+        prisma.invite.updateMany.mockImplementation(({ where }: any) =>
+          Promise.resolve({
+            count:
+              row &&
+              row.id === where.id &&
+              row.expiresAt > where.expiresAt.gt &&
+              row.uses < where.uses.lt
+                ? 1
+                : 0,
+          }),
+        );
+      };
+
+      beforeEach(() => joinRoom());
+
+      it('consumes a valid invite with one conditional update', async () => {
+        stored(invite());
+        await svc.join('u1', ROOM, 'invcode1');
+        expect(prisma.invite.findUnique.mock.calls[0][0].where).toEqual({
+          code: 'INVCODE1',
+        });
+        const call = prisma.invite.updateMany.mock.calls[0][0];
+        expect(call.where).toMatchObject({
+          id: 'inv-1',
+          uses: { lt: 50 },
+          expiresAt: { gt: expect.any(Date) },
+        });
+        expect(call.data).toMatchObject({ uses: { increment: 1 } });
+        expect(prisma.invite.update).not.toHaveBeenCalled();
+        expect(prisma.roomMember.upsert).toHaveBeenCalled();
+      });
+
+      it('admits the addressee of a personal invite', async () => {
+        stored(invite({ toUserId: 'u1' }));
+        await svc.join('u1', ROOM, 'INVCODE1');
+        expect(prisma.roomMember.upsert).toHaveBeenCalled();
+      });
+
+      it('refuses a personal invite to anyone but its addressee', async () => {
+        stored(invite({ toUserId: 'someone-else' }));
+        await expect(svc.join('u1', ROOM, 'INVCODE1')).rejects.toMatchObject({
+          response: { code: 'ROOM_PRIVATE' },
+        });
+        expect(prisma.invite.updateMany).not.toHaveBeenCalled();
+        expect(prisma.invite.update).not.toHaveBeenCalled();
+        expect(prisma.roomMember.upsert).not.toHaveBeenCalled();
+      });
+
+      it('refuses when a concurrent join used the last slot', async () => {
+        prisma.invite.findUnique.mockResolvedValue(
+          invite({ uses: 0, maxUses: 1 }),
+        );
+        prisma.invite.updateMany.mockResolvedValue({ count: 0 });
+        await expect(svc.join('u1', ROOM, 'INVCODE1')).rejects.toMatchObject({
+          response: { code: 'ROOM_PRIVATE' },
+        });
+        expect(prisma.roomMember.upsert).not.toHaveBeenCalled();
+      });
+
+      it.each([
+        ['unknown', null],
+        ['for another room', invite({ roomId: 'room-2' })],
+        ['expired', invite({ expiresAt: new Date(Date.now() - 1000) })],
+        ['used up', invite({ uses: 50, maxUses: 50 })],
+      ])('refuses an %s invite', async (_label, row) => {
+        stored(row);
+        await expect(svc.join('u1', ROOM, 'INVCODE1')).rejects.toBeInstanceOf(
+          ForbiddenException,
+        );
+        expect(prisma.invite.update).not.toHaveBeenCalled();
+        expect(prisma.roomMember.upsert).not.toHaveBeenCalled();
+      });
+    });
+
+    it('seats a late joiner as spectator when the room is full', async () => {
+      joinRoom({
+        visibility: 'PUBLIC',
+        settings: { maxPlayers: 2 },
+        members: [member(HOST, 'HOST'), member('p2', 'PLAYER')],
+      });
+      await svc.join('u1', ROOM);
+      expect(prisma.roomMember.upsert.mock.calls[0][0].create.role).toBe(
+        'SPECTATOR',
+      );
+    });
+
+    it('seats a joiner as spectator during a match without late join', async () => {
+      joinRoom({
+        visibility: 'PUBLIC',
+        status: 'IN_MATCH',
+        settings: { allowLateJoin: false },
+      });
+      await svc.join('u1', ROOM);
+      expect(prisma.roomMember.upsert.mock.calls[0][0].create.role).toBe(
+        'SPECTATOR',
+      );
+    });
+
+    it('admits a late joiner as player when late join is allowed', async () => {
+      joinRoom({ visibility: 'PUBLIC', status: 'IN_MATCH' });
+      await svc.join('u1', ROOM);
+      expect(prisma.roomMember.upsert.mock.calls[0][0].create.role).toBe(
+        'PLAYER',
+      );
+    });
+
+    it('is ROOM_FULL when the spectator seats are taken too', async () => {
+      joinRoom({
+        visibility: 'PUBLIC',
+        settings: { maxPlayers: 2, maxSpectators: 1 },
+        members: [
+          member(HOST, 'HOST'),
+          member('p2', 'PLAYER'),
+          member('s1', 'SPECTATOR'),
+        ],
+      });
+      await expect(svc.join('u1', ROOM)).rejects.toMatchObject({
+        response: { code: 'ROOM_FULL' },
+      });
+    });
+  });
+
+  describe('leave and host migration', () => {
+    it('marks a non-host member as left', async () => {
+      prisma.room.findUnique.mockResolvedValue({
+        hostUserId: HOST,
+        status: 'LOBBY',
+      });
+      await redis.client.sadd(`room:${ROOM}:connected`, 'u1');
+      await expect(svc.leave('u1', ROOM)).resolves.toEqual({ left: true });
+      expect(prisma.roomMember.updateMany.mock.calls[0][0].where).toEqual({
+        roomId: ROOM,
+        userId: 'u1',
+        leftAt: null,
+      });
+      expect(await redis.client.sismember(`room:${ROOM}:connected`, 'u1')).toBe(
+        0,
+      );
+    });
+
+    it('is a no-op for an unknown room', async () => {
+      prisma.room.findUnique.mockResolvedValue(null);
+      await expect(svc.leave('u1', ROOM)).resolves.toEqual({ left: true });
+      expect(prisma.roomMember.updateMany).not.toHaveBeenCalled();
+    });
+
+    it('hands the host role to the earliest connected player', async () => {
+      prisma.room.findUnique.mockResolvedValue({
+        hostUserId: HOST,
+        status: 'LOBBY',
+      });
+      prisma.roomMember.findMany.mockResolvedValue([
+        { userId: 'offline-early' },
+        { userId: 'online-late' },
+      ]);
+      await redis.client.sadd(`room:${ROOM}:connected`, 'online-late');
+      await expect(svc.leave(HOST, ROOM)).resolves.toEqual({
+        left: true,
+        newHostUserId: 'online-late',
+      });
+      expect(prisma.$transaction).toHaveBeenCalled();
+      expect(prisma.room.update.mock.calls[0][0]).toEqual({
+        where: { id: ROOM },
+        data: { hostUserId: 'online-late' },
+      });
+      expect(realtime.events('room:host_changed')[0].payload).toMatchObject({
+        hostUserId: 'online-late',
+      });
+    });
+
+    it('falls back to the earliest player when nobody is connected', async () => {
+      prisma.roomMember.findMany.mockResolvedValue([
+        { userId: 'a' },
+        { userId: 'b' },
+      ]);
+      await expect(svc.migrateHost(ROOM)).resolves.toBe('a');
+    });
+
+    it('closes the room when nobody is left', async () => {
+      prisma.roomMember.findMany.mockResolvedValue([]);
+      await expect(svc.migrateHost(ROOM)).resolves.toBeNull();
+      expect(prisma.room.update.mock.calls[0][0].data.status).toBe('CLOSED');
+      expect(realtime.events('room:closed')).toHaveLength(1);
+    });
+  });
+
+  describe('host actions', () => {
+    const hostRoom = (over: Record<string, unknown> = {}) =>
+      prisma.room.findUnique.mockResolvedValue({
+        hostUserId: HOST,
+        status: 'LOBBY',
+        settings: {},
+        visibility: 'PRIVATE',
+        ...over,
+      });
+
+    it('assertHost is 404 for a closed room and 403 for a non-host', async () => {
+      hostRoom({ status: 'CLOSED' });
+      await expect(svc.assertHost(HOST, ROOM)).rejects.toBeInstanceOf(
+        NotFoundException,
+      );
+      hostRoom();
+      await expect(svc.assertHost('u1', ROOM)).rejects.toMatchObject({
+        response: { code: 'NOT_HOST' },
+      });
+    });
+
+    it('updateSettings merges, saves and broadcasts', async () => {
+      hostRoom({ settings: { maxPlayers: 4 } });
+      const s = await svc.updateSettings(HOST, ROOM, {
+        allowLateJoin: false,
+      });
+      expect(s).toMatchObject({ maxPlayers: 4, allowLateJoin: false });
+      expect(prisma.room.update.mock.calls[0][0].data.lang).toBe('ar-EG');
+      expect(realtime.events('room:settings_changed')[0].payload).toMatchObject(
+        { settings: s },
+      );
+    });
+
+    it('updateSettings keeps public rooms audio-only', async () => {
+      hostRoom({ visibility: 'PUBLIC' });
+      const s = await svc.updateSettings(HOST, ROOM, {
+        videoEnabled: true,
+      });
+      expect(s.videoEnabled).toBe(false);
+    });
+
+    it('kick refuses the host and notifies the room and the user', async () => {
+      hostRoom();
+      await expect(svc.kick(HOST, ROOM, HOST)).rejects.toMatchObject({
+        response: { code: 'CANNOT_KICK_SELF' },
+      });
+      await expect(svc.kick(HOST, ROOM, 'u1')).resolves.toEqual({
+        kicked: true,
+      });
+      expect(realtime.events('room:player_left')[0].payload).toMatchObject({
+        userId: 'u1',
+        kicked: true,
+      });
+      expect(realtime.events('room:kicked')[0]).toMatchObject({
+        to: 'user:u1',
+        payload: { roomId: ROOM },
+      });
+    });
+
+    it('promote to player is refused when the room is full', async () => {
+      hostRoom({ settings: { maxPlayers: 2 } });
+      prisma.roomMember.count.mockResolvedValue(2);
+      await expect(
+        svc.promote(HOST, ROOM, 'u1', 'PLAYER'),
+      ).rejects.toMatchObject({ response: { code: 'ROOM_FULL' } });
+    });
+
+    it('promote changes the role and broadcasts it', async () => {
+      hostRoom();
+      prisma.roomMember.count.mockResolvedValue(1);
+      await expect(svc.promote(HOST, ROOM, 'u1', 'PLAYER')).resolves.toEqual({
+        role: 'PLAYER',
+      });
+      await svc.promote(HOST, ROOM, 'u1', 'SPECTATOR');
+      expect(prisma.roomMember.count).toHaveBeenCalledTimes(1);
+      expect(
+        realtime.events('room:role_changed').map((e: any) => e.payload.role),
+      ).toEqual(['PLAYER', 'SPECTATOR']);
+    });
+
+    it('close marks the room closed and clears its live keys', async () => {
+      await redis.client.set(`room:${ROOM}:match`, 'm');
+      await expect(svc.close(ROOM)).resolves.toEqual({ closed: true });
+      expect(prisma.room.update.mock.calls[0][0].data).toMatchObject({
+        status: 'CLOSED',
+        closedAt: expect.any(Date),
+      });
+      expect(await svc.currentMatchId(ROOM)).toBeNull();
+    });
+
+    it('setStatus never reopens a closed room', async () => {
+      await svc.setStatus(ROOM, 'IN_MATCH');
+      expect(prisma.room.updateMany.mock.calls[0][0].where).toEqual({
+        id: ROOM,
+        status: { not: 'CLOSED' },
+      });
+    });
+  });
+
+  describe('live keys', () => {
+    it('setCurrentMatch stores with a TTL and clears with null', async () => {
+      await svc.setCurrentMatch(ROOM, 'm-1');
+      expect(redis.client.set).toHaveBeenCalledWith(
+        `room:${ROOM}:match`,
+        'm-1',
+        'EX',
+        6 * 3600,
+      );
+      expect(await svc.currentMatchId(ROOM)).toBe('m-1');
+      await svc.setCurrentMatch(ROOM, null);
+      expect(await svc.currentMatchId(ROOM)).toBeNull();
+    });
+
+    it('markConnected adds with a TTL and removes', async () => {
+      await svc.markConnected(ROOM, 'u1', true);
+      expect(redis.client.expire).toHaveBeenCalledWith(
+        `room:${ROOM}:connected`,
+        24 * 3600,
+      );
+      expect([...(await svc.connectedSet(ROOM))]).toEqual(['u1']);
+      await svc.markConnected(ROOM, 'u1', false);
+      expect((await svc.connectedSet(ROOM)).size).toBe(0);
+    });
+  });
+
+  describe('listings', () => {
+    it('publicRooms pages with a cursor', async () => {
+      const rows = [1, 2, 3].map((n) => ({
+        id: `r${n}`,
+        settings: {},
+        _count: { members: n },
+      }));
+      prisma.room.findMany.mockResolvedValue(rows);
+      const page = await svc.publicRooms('en', undefined, 2);
+      expect(page.items.map((r) => [r.id, r.members])).toEqual([
+        ['r1', 1],
+        ['r2', 2],
+      ]);
+      expect(page.nextCursor).toBe('r2');
+      const args = prisma.room.findMany.mock.calls[0][0];
+      expect(args.where).toMatchObject({ visibility: 'PUBLIC', lang: 'en' });
+      expect(args.take).toBe(3);
+
+      prisma.room.findMany.mockResolvedValue(rows.slice(0, 1));
+      const last = await svc.publicRooms(undefined, 'r2', 2);
+      expect(last.nextCursor).toBeNull();
+      expect(prisma.room.findMany.mock.calls[1][0]).toMatchObject({
+        cursor: { id: 'r2' },
+        skip: 1,
+      });
+    });
+
+    it('myRooms flattens membership rows', async () => {
+      prisma.roomMember.findMany.mockResolvedValue([
+        { role: 'HOST', room: { id: ROOM, _count: { members: 3 } } },
+      ]);
+      expect(await svc.myRooms('u1')).toEqual([
+        { id: ROOM, _count: { members: 3 }, members: 3, myRole: 'HOST' },
+      ]);
+    });
+  });
+
+  describe('createInvite', () => {
+    beforeEach(() => {
+      prisma.roomMember.findFirst.mockResolvedValue({ id: 'm1' });
+      prisma.invite.create.mockImplementation(({ data }: any) =>
+        Promise.resolve({ ...data, id: 'inv-1' }),
+      );
+      prisma.room.findUnique.mockResolvedValue({
+        code: 'ABC234',
+        title: 'Quiz night',
+        lang: 'ar-EG',
+      });
+      prisma.user.findUnique.mockResolvedValue({ id: HOST, name: 'Host' });
+    });
+
+    it('requires membership', async () => {
+      prisma.roomMember.findFirst.mockResolvedValue(null);
+      await expect(svc.createInvite('u1', ROOM)).rejects.toMatchObject({
+        response: { code: 'JOIN_ROOM_FIRST' },
+      });
+    });
+
+    it('returns a deep link and a WhatsApp share link', async () => {
+      const inv = await svc.createInvite(HOST, ROOM);
+      expect(inv.code).toMatch(/^[A-Z0-9]{8}$/);
+      expect(inv.link).toBe(`https://lamma.test/r/ABC234?i=${inv.code}`);
+      expect(inv.whatsapp).toBe(
+        `https://wa.me/?text=${encodeURIComponent(`Quiz night: ${inv.link}`)}`,
+      );
+      expect(inv.delivery).toBeNull();
+      const data = prisma.invite.create.mock.calls[0][0].data;
+      expect(data).toMatchObject({ kind: 'ROOM', roomId: ROOM });
+      expect(data.expiresAt.getTime() - Date.now()).toBeGreaterThan(
+        23 * 3600_000,
+      );
+    });
+
+    it('delivers over the socket to an online addressee', async () => {
+      realtime.isOnline.mockResolvedValue(true);
+      const inv = await svc.createInvite(HOST, ROOM, 'u2');
+      expect(inv.delivery).toBe('socket');
+      expect(realtime.events('social:invite')[0]).toMatchObject({
+        to: 'user:u2',
+        payload: { invite: { code: inv.code, roomId: ROOM } },
+      });
+      expect(push.send).not.toHaveBeenCalled();
+    });
+
+    it('falls back to push for an offline addressee', async () => {
+      const inv = await svc.createInvite(HOST, ROOM, 'u2');
+      expect(inv.delivery).toBe('push');
+      expect(push.send).toHaveBeenCalledWith(
+        'u2',
+        expect.objectContaining({
+          kind: 'invite',
+          data: { roomId: ROOM, roomCode: 'ABC234', inviteCode: inv.code },
+        }),
+      );
+    });
+  });
+
+  describe('resolveInvite', () => {
+    it('describes a live invite', async () => {
+      prisma.invite.findUnique.mockResolvedValue({
+        ...invite(),
+        room: { id: ROOM },
+        fromUser: { id: HOST },
+      });
+      await expect(svc.resolveInvite('invcode1')).resolves.toMatchObject({
+        kind: 'ROOM',
+        room: { id: ROOM },
+        fromUser: { id: HOST },
+      });
+    });
+
+    it.each([null, invite({ expiresAt: new Date(0) })])(
+      'is INVITE_EXPIRED for %j',
+      async (row) => {
+        prisma.invite.findUnique.mockResolvedValue(row);
+        await expect(svc.resolveInvite('x')).rejects.toMatchObject({
+          response: { code: 'INVITE_EXPIRED' },
+        });
+      },
+    );
+  });
+});

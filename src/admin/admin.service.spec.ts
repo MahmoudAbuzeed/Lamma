@@ -1,0 +1,275 @@
+import { AdminService } from './admin.service';
+import {
+  makeAudit,
+  makeFlags,
+  makePrisma,
+  PrismaMock,
+} from '../../test/kit/mocks';
+
+describe('AdminService', () => {
+  let prisma: PrismaMock;
+  let flags: ReturnType<typeof makeFlags>;
+  let ai: { isAvailable: jest.Mock; recentUsage: jest.Mock };
+  let audit: ReturnType<typeof makeAudit>;
+  let redis: { ping: jest.Mock };
+  let svc: AdminService;
+
+  beforeEach(() => {
+    prisma = makePrisma();
+    prisma.user.findUnique.mockImplementation(({ where }: any) =>
+      Promise.resolve(where.id === 'missing' ? null : { id: where.id }),
+    );
+    prisma.featureFlag.findUnique.mockImplementation(({ where }: any) =>
+      Promise.resolve(where.key === 'missing' ? null : { key: where.key }),
+    );
+    flags = makeFlags({ gifting: false });
+    ai = { isAvailable: jest.fn(() => false), recentUsage: jest.fn(() => []) };
+    audit = makeAudit();
+    redis = { ping: jest.fn().mockResolvedValue(true) };
+    svc = new AdminService(
+      prisma as never,
+      flags as never,
+      ai as never,
+      audit as never,
+      redis as never,
+    );
+  });
+
+  it('stats aggregates counts, status buckets, AI and Redis health', async () => {
+    let n = 0;
+    for (const m of ['user', 'quiz', 'quizPlay', 'room', 'match', 'report'])
+      prisma[m].count.mockImplementation(() => Promise.resolve(++n));
+    prisma.quiz.groupBy.mockResolvedValue([
+      { status: 'PUBLISHED', _count: 40 },
+      { status: 'LAB', _count: 3 },
+    ]);
+    ai.recentUsage.mockReturnValue([{}, {}]);
+    const s = await svc.stats();
+    expect(Object.keys(s)).toEqual([
+      'users',
+      'quizzes',
+      'activity',
+      'moderation',
+      'ai',
+      'redis',
+    ]);
+    expect(Object.keys(s.users)).toEqual([
+      'total',
+      'guests',
+      'new24h',
+      'active7d',
+    ]);
+    expect(s.quizzes.byStatus).toEqual({ PUBLISHED: 40, LAB: 3 });
+    expect(s.ai).toEqual({ available: false, recentCalls: 2 });
+    expect(s.redis).toBe(true);
+    expect(prisma.user.count.mock.calls[0][0]).toEqual({
+      where: { isGuest: false },
+    });
+    expect(prisma.quiz.count.mock.calls[0][0]).toEqual({
+      where: { status: { not: 'REMOVED' } },
+    });
+    expect(prisma.report.count.mock.calls[0][0]).toEqual({
+      where: { status: 'OPEN' },
+    });
+  });
+
+  describe('users', () => {
+    it('searches email, name and username case-insensitively and pages', async () => {
+      prisma.user.findMany.mockResolvedValue([
+        { id: 'a' },
+        { id: 'b' },
+        { id: 'c' },
+      ]);
+      const page = await svc.users('Tester', undefined, 2);
+      expect(page).toEqual({
+        items: [{ id: 'a' }, { id: 'b' }],
+        nextCursor: 'b',
+      });
+      const args = prisma.user.findMany.mock.calls[0][0];
+      expect(args.where.OR).toEqual([
+        { email: { contains: 'Tester', mode: 'insensitive' } },
+        { name: { contains: 'Tester', mode: 'insensitive' } },
+        { username: { contains: 'Tester', mode: 'insensitive' } },
+      ]);
+      expect(args.take).toBe(3);
+      expect(args.select.passwordHash).toBeUndefined();
+    });
+
+    it('lists everyone without a search and continues from a cursor', async () => {
+      prisma.user.findMany.mockResolvedValue([{ id: 'z' }]);
+      const page = await svc.users(undefined, 'b');
+      expect(page.nextCursor).toBeNull();
+      expect(prisma.user.findMany.mock.calls[0][0]).toMatchObject({
+        where: {},
+        cursor: { id: 'b' },
+        skip: 1,
+      });
+    });
+
+    it('user is 404 for an unknown id', async () => {
+      prisma.user.findUnique.mockResolvedValue(null);
+      await expect(svc.user('x')).rejects.toMatchObject({
+        response: { code: 'USER_NOT_FOUND' },
+      });
+    });
+
+    it('user never selects secrets', async () => {
+      prisma.user.findUnique.mockResolvedValue({ id: 'x' });
+      await svc.user('x');
+      const select = prisma.user.findUnique.mock.calls[0][0].select;
+      expect(select.passwordHash).toBeUndefined();
+      expect(select._count.select).toMatchObject({
+        quizzes: true,
+        plays: true,
+      });
+    });
+  });
+
+  describe('updateUser', () => {
+    it('404s for an unknown user without writing', async () => {
+      await expect(
+        svc.updateUser('admin', 'missing', { trustLevel: 1 }),
+      ).rejects.toMatchObject({ status: 404 });
+      expect(prisma.user.update).not.toHaveBeenCalled();
+    });
+
+    it('bans with a default reason and audits the change', async () => {
+      prisma.user.update.mockResolvedValue({ id: 'u', isBanned: true });
+      await svc.updateUser('admin', 'u', { isBanned: true });
+      const data = prisma.user.update.mock.calls[0][0].data;
+      expect(data).toEqual({
+        isBanned: true,
+        bannedAt: expect.any(Date),
+        banReason: 'Banned by admin',
+      });
+      expect(audit.log).toHaveBeenCalledWith({
+        userId: 'admin',
+        action: 'admin.update_user',
+        resource: 'user',
+        resourceId: 'u',
+        metadata: { isBanned: true },
+      });
+    });
+
+    it('unban clears the ban fields; other fields pass through', async () => {
+      await svc.updateUser('admin', 'u', {
+        isBanned: false,
+        banReason: 'ignored',
+        trustLevel: 2,
+        isAdmin: false,
+      });
+      expect(prisma.user.update.mock.calls[0][0].data).toEqual({
+        isAdmin: false,
+        trustLevel: 2,
+        isBanned: false,
+        bannedAt: null,
+        banReason: null,
+      });
+    });
+
+    it('only touches the given fields', async () => {
+      await svc.updateUser('admin', 'u', { trustLevel: 1 });
+      expect(prisma.user.update.mock.calls[0][0].data).toEqual({
+        trustLevel: 1,
+      });
+    });
+  });
+
+  describe('flags', () => {
+    it('setFlag 404s for an unknown key without auditing', async () => {
+      await expect(svc.setFlag('admin', 'missing', true)).rejects.toMatchObject(
+        { status: 404 },
+      );
+      expect(flags.update).not.toHaveBeenCalled();
+      expect(audit.log).not.toHaveBeenCalled();
+    });
+
+    it('setFlag updates and audits', async () => {
+      await expect(svc.setFlag('admin', 'gifting', true)).resolves.toEqual({
+        key: 'gifting',
+        enabled: true,
+      });
+      expect(flags.update).toHaveBeenCalledWith('gifting', true);
+      expect(audit.log).toHaveBeenCalledWith(
+        expect.objectContaining({
+          action: 'admin.set_flag',
+          resource: 'feature_flag',
+          resourceId: 'gifting',
+          metadata: { enabled: true },
+        }),
+      );
+    });
+
+    it('setFlag does not audit a failed update', async () => {
+      flags.update.mockRejectedValueOnce(new Error('no such flag'));
+      await expect(svc.setFlag('admin', 'nope', true)).rejects.toThrow();
+      expect(audit.log).not.toHaveBeenCalled();
+    });
+
+    it('listFlags returns every flag', async () => {
+      await expect(svc.listFlags()).resolves.toEqual([
+        { key: 'gifting', enabled: false },
+      ]);
+    });
+  });
+
+  it('aiUsage totals tokens and counts calls per model', () => {
+    ai.isAvailable.mockReturnValue(true);
+    ai.recentUsage.mockReturnValue([
+      {
+        model: 'a',
+        inputTokens: 1,
+        outputTokens: 2,
+        cacheRead: 3,
+        cacheWrite: 4,
+      },
+      {
+        model: 'a',
+        inputTokens: 1,
+        outputTokens: 1,
+        cacheRead: 0,
+        cacheWrite: 0,
+      },
+      {
+        model: 'b',
+        inputTokens: 5,
+        outputTokens: 0,
+        cacheRead: 0,
+        cacheWrite: 1,
+      },
+    ]);
+    expect(svc.aiUsage()).toEqual({
+      available: true,
+      calls: 3,
+      totals: { input: 7, output: 3, cacheRead: 3, cacheWrite: 5 },
+      byModel: { a: 2, b: 1 },
+    });
+  });
+
+  it('reviewQueue lists REVIEW quizzes oldest first', async () => {
+    prisma.quiz.findMany.mockResolvedValue([{ id: 'q' }]);
+    await expect(svc.reviewQueue()).resolves.toEqual({
+      items: [{ id: 'q' }],
+      nextCursor: null,
+    });
+    expect(prisma.quiz.findMany.mock.calls[0][0]).toMatchObject({
+      where: { status: 'REVIEW' },
+      orderBy: [{ updatedAt: 'asc' }, { id: 'asc' }],
+      take: 31,
+    });
+  });
+
+  it('audits filters by action prefix and user', async () => {
+    prisma.auditLog.findMany.mockResolvedValue([]);
+    await svc.audits('admin.', 'u1', 'c1', 10);
+    expect(prisma.auditLog.findMany.mock.calls[0][0]).toEqual({
+      where: { action: { startsWith: 'admin.' }, userId: 'u1' },
+      orderBy: { createdAt: 'desc' },
+      take: 11,
+      cursor: { id: 'c1' },
+      skip: 1,
+    });
+    await svc.audits();
+    expect(prisma.auditLog.findMany.mock.calls[1][0].where).toEqual({});
+  });
+});

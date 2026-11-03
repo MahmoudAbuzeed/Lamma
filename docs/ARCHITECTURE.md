@@ -155,19 +155,30 @@ TTL; nothing in Redis is a system of record except the running match.
 - `contracts/`: `VERSION`, `CHANGELOG.md`, `openapi.json`, `schemas/` (quiz document, mode rules,
   room settings), `events.md` (every socket event with payloads), `answer-match.md` +
   `vectors.json`, `fixtures/` (50 golden quizzes, five per format).
-- Headless clients in `tools/` are the executable spec and run in CI against a fresh API:
-  `smoke-auth.sh`, `reference-client` (plays every fixture under three modes with score parity),
-  `smoke-media.ts`, `smoke-platform.ts`, `smoke-gamification.ts`, `smoke-live.ts`,
-  `smoke-payments.ts`, `smoke-auth-hardening.ts`, `smoke-modes.ts`, `smoke-studio-helpers.ts`,
-  `smoke-packs.ts`, `smoke-i18n.ts` (locale resolution, localized errors, catalogue fields, push).
-  `smoke-real-services.ts` hits the real Claude and Azure endpoints and is run by hand with keys.
-- Unit tests (Jest) cover the pure modules; `tools/load/k6-live.js` drives N rooms × M guests
-  through a full match over raw Engine.IO frames and asserts p95 fan-out under 300 ms.
+- Three Jest layers, all in CI:
+  - **Unit** (`src/**/*.spec.ts`): every service and pure module against hand mocks
+    (`test/kit/mocks.ts`); pure modules use the shared fixtures and `vectors.json`. Coverage gate:
+    80% lines overall, 90% on the pure modules.
+  - **Integration** (`test/integration/`): the parts whose correctness lives in Redis or SQL —
+    the `matchTransition` Lua compare-and-set under concurrency, `putAnswer`/`claimBuzz`,
+    throttler storage, advisory locks, leaderboards, badge metrics, league finalize, BullMQ
+    delayed jobs, and once-only XP awards.
+  - **E2E** (`test/e2e/`): the full AppModule in-process with the production pipeline
+    (`configureApp`), real Postgres/Redis and fakes for mail, AI and Google/Apple sign-in. One
+    file per controller plus socket suites for rooms, matches (every format) and Showdown; all
+    50 fixtures are played end to end. `route-coverage.e2e-spec.ts` reads the OpenAPI document
+    and the Express router and fails for any route without a test.
+  - Integration and e2e use a separate `lamma_test` database and Redis DB 1. The Socket.IO
+    adapter channel is scoped per Redis DB, because pub/sub is global across databases.
+- `tools/reference-client` plays every fixture under three modes with score parity and is the
+  mobile developer's reference; `smoke-real-services.ts` hits the real Claude and Azure endpoints
+  and is run by hand with keys; `tools/load/k6-live.js` drives N rooms × M guests through a full
+  match over raw Engine.IO frames and asserts p95 fan-out under 300 ms.
 
 ## 9. Deployment
 
-`.github/workflows/ci.yml` runs lint, type-check, Jest, migrations on a fresh Postgres, the
-contracts check, the build and every smoke against the built image. `deploy-backend.yml` mirrors
+`.github/workflows/ci.yml` runs lint, type-check, migrations on a fresh Postgres, unit tests
+with the coverage gate, the contracts check, the build, and the integration and e2e suites. `deploy-backend.yml` mirrors
 the Architecto pattern (ECR image tagged with the git SHA, cloned ECS task definition, rolling
 update with circuit breaker). Production infrastructure (ECS Fargate behind an ALB with no
 stickiness and a long idle timeout, RDS, ElastiCache, LiveKit Cloud, S3 + CloudFront, Secrets
@@ -188,7 +199,7 @@ payments all degrade to a 503 or a logged no-op.
   `@prisma/client` import path unchanged) and then 6 → 7 once the seed scripts are moved off
   CommonJS (`tsconfig.seed.json`) and `prisma.config.ts` holds the datasource and seed command.
   Raw SQL used for leaderboards, analytics and badge metrics is unaffected. Do it on a branch with
-  `npm run db:migrate` against a fresh database plus the full smoke set; nothing in the live
+  `npm run db:migrate` against a fresh database plus `npm run test:all`; nothing in the live
   engine touches the ORM.
 - **Azure Speech** has no fusha-specific voice; the `ar` locale maps to the `ar-SA` neural voices
   (`src/tts/voices.ts`), which read Modern Standard Arabic cleanly.

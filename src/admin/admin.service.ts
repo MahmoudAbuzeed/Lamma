@@ -163,6 +163,11 @@ export class AdminService {
   }
 
   async updateUser(adminId: string, id: string, dto: UpdateUserDto) {
+    const exists = await this.prisma.user.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!exists) throw new NotFoundException(coded('USER_NOT_FOUND'));
     const user = await this.prisma.user.update({
       where: { id },
       data: {
@@ -197,6 +202,11 @@ export class AdminService {
   }
 
   async setFlag(adminId: string, key: string, enabled: boolean) {
+    const known = await this.prisma.featureFlag.findUnique({
+      where: { key },
+      select: { key: true },
+    });
+    if (!known) throw new NotFoundException(coded('NOT_FOUND'));
     const flag = await this.flags.update(key, enabled);
     await this.audit.log({
       userId: adminId,

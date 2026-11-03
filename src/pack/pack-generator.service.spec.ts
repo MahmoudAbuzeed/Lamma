@@ -317,6 +317,22 @@ describe('PackGeneratorService.run', () => {
     );
   });
 
+  it('builds the theme chosen at request time instead of treating its own pack as a recent theme', async () => {
+    const h = await harness({
+      aiAvailable: false,
+      pack: { subcategoryId: 's1', categoryId: 'c1' },
+    });
+    h.prisma.aiPack.findMany.mockImplementation(({ where }: any) =>
+      Promise.resolve(
+        where.id?.not === 'pack-1' ? [] : [{ subcategoryId: 's1' }],
+      ),
+    );
+    await h.service.run(job);
+    const data = readyUpdate(h);
+    expect(data.subcategoryId).toBe('s1');
+    expect(data.title).toBe('الدوري');
+  });
+
   it('skips packs that are no longer pending', async () => {
     const h = await harness({ pack: { status: 'READY' } });
     await h.service.run(job);

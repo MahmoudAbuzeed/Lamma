@@ -642,6 +642,8 @@ export class MatchEngine {
         return this.enterRoundIntro(ctx, expectedSeq, m.itemIdx + 1);
       case 'PODIUM':
         return this.enterEnded(ctx, expectedSeq);
+      case 'PAUSED':
+        return this.advancePaused(matchId);
       default:
         return;
     }

@@ -61,8 +61,9 @@ export class PushService {
     });
   }
 
-  async unregister(token: string) {
-    await this.prisma.deviceToken.deleteMany({ where: { token } });
+  /** Only the owner's row is removed, so a leaked token can't silence someone else's device. */
+  async unregister(userId: string, token: string) {
+    await this.prisma.deviceToken.deleteMany({ where: { token, userId } });
     return { removed: true };
   }
 

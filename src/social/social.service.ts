@@ -276,16 +276,11 @@ export class SocialService {
     if (
       !invite ||
       invite.kind !== 'FRIEND' ||
-      invite.expiresAt < new Date() ||
-      invite.uses >= invite.maxUses
+      (invite.toUserId && invite.toUserId !== userId)
     )
       throw new NotFoundException(coded('INVITE_EXPIRED'));
     if (invite.fromUserId === userId)
       throw new ConflictException(coded('OWN_INVITE_LINK'));
-    await this.prisma.invite.update({
-      where: { id: invite.id },
-      data: { uses: { increment: 1 }, consumedAt: new Date() },
-    });
     const existing = await this.prisma.friendship.findFirst({
       where: {
         OR: [
@@ -296,18 +291,37 @@ export class SocialService {
     });
     if (existing?.status === 'BLOCKED')
       throw new ForbiddenException(coded('USER_BLOCKED'));
+    // The limits are re-checked inside the UPDATE so concurrent accepts cannot
+    // both take the last use.
+    const now = new Date();
+    const { count } = await this.prisma.invite.updateMany({
+      where: {
+        id: invite.id,
+        expiresAt: { gt: now },
+        uses: { lt: invite.maxUses },
+      },
+      data: { uses: { increment: 1 }, consumedAt: now },
+    });
+    if (count !== 1) throw new NotFoundException(coded('INVITE_EXPIRED'));
     if (existing)
       await this.prisma.friendship.update({
         where: { id: existing.id },
-        data: { status: 'ACCEPTED', acceptedAt: new Date() },
+        data: { status: 'ACCEPTED', acceptedAt: now },
       });
     else
-      await this.prisma.friendship.create({
-        data: {
+      await this.prisma.friendship.upsert({
+        where: {
+          requesterId_addresseeId: {
+            requesterId: invite.fromUserId,
+            addresseeId: userId,
+          },
+        },
+        update: { status: 'ACCEPTED', acceptedAt: now },
+        create: {
           requesterId: invite.fromUserId,
           addresseeId: userId,
           status: 'ACCEPTED',
-          acceptedAt: new Date(),
+          acceptedAt: now,
         },
       });
     const friend = await this.prisma.user.findUnique({

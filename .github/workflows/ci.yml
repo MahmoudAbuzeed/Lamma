@@ -12,7 +12,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:16-alpine
@@ -58,7 +58,8 @@ jobs:
       - run: npx prisma db seed
       - run: npm run lint -- --max-warnings=1000
       - run: npx tsc -p tsconfig.build.json --noEmit
-      - run: npx jest --ci
+      - name: Unit tests with coverage thresholds
+        run: npx jest --ci --coverage --coverageReporters=text-summary
       - name: Contracts are current and versioned
         run: npm run contracts:check
       - name: Admin console builds
@@ -67,27 +68,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Build
         run: npm run build
-      - name: Reference client against a running API
-        run: |
-          node dist/src/main.js > api.log 2>&1 &
-          for i in $(seq 1 60); do curl -sf http://localhost:3000/api/health >/dev/null && break; sleep 2; done
-          curl -sf http://localhost:3000/api/health
-          npx ts-node -P tsconfig.seed.json tools/reference-client/src/index.ts --base http://localhost:3000/api --studio
-          npx ts-node -P tsconfig.seed.json tools/smoke-media.ts --base http://localhost:3000/api
-          npx ts-node -P tsconfig.seed.json tools/smoke-platform.ts --base http://localhost:3000/api
-          npx ts-node -P tsconfig.seed.json tools/smoke-gamification.ts --base http://localhost:3000/api
-          npx ts-node -P tsconfig.seed.json tools/smoke-live.ts --base http://localhost:3000/api
-          npx ts-node -P tsconfig.seed.json tools/smoke-payments.ts --base http://localhost:3000/api
-          npx ts-node -P tsconfig.seed.json tools/smoke-auth-hardening.ts --base http://localhost:3000/api
-          npx ts-node -P tsconfig.seed.json tools/smoke-modes.ts --base http://localhost:3000/api
-          npx ts-node -P tsconfig.seed.json tools/smoke-studio-helpers.ts --base http://localhost:3000/api
-          npx ts-node -P tsconfig.seed.json tools/smoke-packs.ts --base http://localhost:3000/api
-          npx ts-node -P tsconfig.seed.json tools/smoke-i18n.ts --base http://localhost:3000/api
-        env:
-          PORT: 3000
-          API_PUBLIC_URL: http://localhost:3000
-          OAUTH_ISSUER: http://localhost:3000
-          MEDIA_DRIVER: local
-          LIVEKIT_URL: ws://localhost:7880
-          LIVEKIT_API_KEY: devkey
-          LIVEKIT_API_SECRET: secret
+      # Both layers create and seed their own lamma_test database and use Redis DB 1.
+      - name: Integration tests (real Postgres and Redis)
+        run: npm run test:int -- --ci
+      - name: E2E tests (every route and socket suite, in-process API)
+        run: npm run test:e2e -- --ci

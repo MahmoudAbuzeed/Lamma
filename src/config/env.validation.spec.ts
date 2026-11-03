@@ -1,0 +1,96 @@
+import { envValidationSchema } from './env.validation';
+
+const REQUIRED = {
+  DATABASE_URL: 'postgresql://u:p@127.0.0.1:5434/lamma',
+  JWT_PRIVATE_KEY: 'priv',
+  JWT_PUBLIC_KEY: 'pub',
+};
+
+const validate = (env: Record<string, unknown>) =>
+  envValidationSchema.validate({ ...REQUIRED, ...env });
+
+describe('envValidationSchema', () => {
+  it('accepts the minimum and fills the defaults', () => {
+    const { error, value } = validate({});
+    expect(error).toBeUndefined();
+    expect(value).toMatchObject({
+      NODE_ENV: 'development',
+      PORT: 3000,
+      API_PUBLIC_URL: 'http://localhost:3100',
+      REDIS_URL: 'redis://localhost:6379',
+      JWT_KEY_ID: 'lamma-default',
+      JWT_EXPIRATION: '6h',
+      JWT_REFRESH_EXPIRATION: '30d',
+      AI_PACK_DAILY_GLOBAL_LIMIT: 200,
+      AI_PACK_TTL_DAYS: 7,
+      MEDIA_DRIVER: 'auto',
+      LOCAL_MEDIA_DIR: '.data/media',
+      S3_REGION: 'us-east-1',
+    });
+  });
+
+  it.each(Object.keys(REQUIRED))('requires %s', (key) => {
+    const env: Record<string, unknown> = { ...REQUIRED };
+    delete env[key];
+    const { error } = envValidationSchema.validate(env);
+    expect(error?.message).toContain(key);
+  });
+
+  it('coerces numbers and booleans from strings', () => {
+    const { error, value } = validate({
+      PORT: '3100',
+      SMTP_PORT: '587',
+      SMTP_SECURE: 'true',
+      S3_FORCE_PATH_STYLE: 'false',
+    });
+    expect(error).toBeUndefined();
+    expect(value.PORT).toBe(3100);
+    expect(value.SMTP_PORT).toBe(587);
+    expect(value.SMTP_SECURE).toBe(true);
+    expect(value.S3_FORCE_PATH_STYLE).toBe(false);
+  });
+
+  it('allows empty optional strings and unknown keys', () => {
+    const { error, value } = validate({
+      ANTHROPIC_API_KEY: '',
+      LIVEKIT_URL: '',
+      SOMETHING_ELSE: 'x',
+    });
+    expect(error).toBeUndefined();
+    expect(value.SOMETHING_ELSE).toBe('x');
+  });
+
+  it.each<[string, Record<string, unknown>]>([
+    ['an unknown NODE_ENV', { NODE_ENV: 'staging' }],
+    ['a non-uri DATABASE_URL', { DATABASE_URL: 'not a url' }],
+    ['a non-uri API_PUBLIC_URL', { API_PUBLIC_URL: 'nope' }],
+    ['an unknown MEDIA_DRIVER', { MEDIA_DRIVER: 'ftp' }],
+    ['a non-numeric PORT', { PORT: 'eighty' }],
+    [
+      'a negative AI_PACK_DAILY_GLOBAL_LIMIT',
+      { AI_PACK_DAILY_GLOBAL_LIMIT: -1 },
+    ],
+    [
+      'a fractional AI_PACK_DAILY_GLOBAL_LIMIT',
+      { AI_PACK_DAILY_GLOBAL_LIMIT: 1.5 },
+    ],
+    ['AI_PACK_TTL_DAYS of 0', { AI_PACK_TTL_DAYS: 0 }],
+    ['AI_PACK_TTL_DAYS above 90', { AI_PACK_TTL_DAYS: 91 }],
+    ['a non-boolean SMTP_SECURE', { SMTP_SECURE: 'maybe' }],
+  ])('rejects %s', (_label, env) => {
+    expect(validate(env).error).toBeDefined();
+  });
+
+  it.each(['development', 'production', 'test'])('accepts NODE_ENV=%s', (n) => {
+    expect(validate({ NODE_ENV: n }).error).toBeUndefined();
+  });
+
+  it.each(['auto', 'local', 's3'])('accepts MEDIA_DRIVER=%s', (d) => {
+    expect(validate({ MEDIA_DRIVER: d }).error).toBeUndefined();
+  });
+
+  it('accepts AI_PACK_TTL_DAYS at its bounds', () => {
+    expect(validate({ AI_PACK_TTL_DAYS: 1 }).error).toBeUndefined();
+    expect(validate({ AI_PACK_TTL_DAYS: 90 }).error).toBeUndefined();
+  });
+});

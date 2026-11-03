@@ -2,7 +2,7 @@
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.8.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.8.1**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -15,7 +15,7 @@ What you receive:
 | `contracts/events.md` | The Socket.IO event catalog with payloads, acks, error codes, phases and timing. |
 | `contracts/answer-match.md` + `contracts/vectors.json` | The typed-answer normalizer you port to Dart and the test vectors both sides must pass. |
 | `contracts/fixtures/*.json` | 50 golden quizzes, five per format, covering every prompt medium and answer input. They are seeded locally so you can render and play each one. |
-| `tools/smoke-*.ts`, `tools/reference-client` | Headless TypeScript clients that do everything the app does; run them to watch the exact request and event order. |
+| `tools/reference-client`, `test/e2e/*.e2e-spec.ts` | Headless TypeScript clients that do everything the app does: the reference client plays every fixture, and the e2e suites (one per area, plus `socket-room`, `socket-match`, `socket-showdown`) show the exact request and event order for every route. |
 
 Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth · 4 REST conventions and
 route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes · 8 Realtime · 9
@@ -92,9 +92,9 @@ All routes are under `/api/auth`. Tokens are RS256 JWTs; public keys at `GET /ap
 | Apple | Sign in with Apple → `POST apple/mobile { identityToken, fullName?, guestUserId?, ageConfirmed? }` → session + `isNewUser`. |
 | Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in so progress carries over. Guests cannot publish, enter leaderboards or add collaborators (`GUEST_RESTRICTED`). |
 | Refresh | `POST refresh { refreshToken }` → new `{ accessToken, refreshToken }`. Access lasts 6 h, refresh 30 d. **Each refresh token is single-use**: store the new one immediately. Reusing an old one, or one revoked by logout, returns 401 → go to sign-in. A refresh token used as a bearer is rejected. |
-| Logout | `POST logout { refreshToken?, everywhere? }` (bearer required). With `refreshToken` that token is revoked; with `everywhere: true` every refresh token issued before now is revoked. Clear local tokens afterwards; the access token stays valid until it expires. |
+| Logout | `POST logout { refreshToken?, everywhere? }` (bearer required). With `refreshToken` that token is revoked; with `everywhere: true` every refresh and access token issued before now is revoked (401 `SESSION_SIGNED_OUT` on REST, `reason: session signed out` at the socket handshake). Clear local tokens afterwards. |
 | Profile | `GET me`, `PATCH me { name?, username?, avatarUrl?, bio?, locale?, country?, timezone?, pushEnabled?, leaguesEnabled? }`. |
-| Password | `POST forgot-password { email }` → code by email → `POST reset-password { email, code, password }`. |
+| Password | `POST forgot-password { email }` → code by email → `POST reset-password { email, code, password }`. Five wrong codes lock it for 15 minutes (403 `OTP_LOCKED`, `params.mins`). |
 | Delete | `DELETE account { confirmation: "DELETE MY ACCOUNT" }`. |
 | Anti-bot | `GET pow/challenge` → `{ enabled: false }` or `{ enabled: true, challenge }`; when enabled solve it and send `powSolution` on register. Send a Turnstile token only when the `signup_captcha` flag is on. |
 
@@ -116,7 +116,8 @@ locale and safe to show, `params` holds the values used in it (for your own word
 lists validation problems (`code: "VALIDATION"`) and `errors` structured ones (quiz documents,
 room settings). Rate limits: per IP for
 unauthenticated routes, per user otherwise; responses carry `X-RateLimit-*` headers; 429 on a
-breach. Register is 3 per 10 s and 10 per hour; guest sessions 3 per minute and 20 per hour.
+breach. Register is 3 per 10 s and 10 per hour; guest sessions 3 per minute and 20 per hour;
+play submissions (`POST quizzes/:id/plays`) 10 per 10 s and 300 per hour.
 
 Locales: `ar-EG` (default), `ar`, `en`; see §4.1 Localization. Send `Accept-Language` on every
 request; after sign-in `user.locale` is the saved preference and wins.
@@ -273,6 +274,9 @@ Response: `{ playId, score, maxScore, correct, total, bestStreak, xpAwarded, ran
 Rules the server applies: duplicate `itemId` → 400; unanswered items count as wrong; after a
 minefield (`lives`) or sudden-death stop the remaining answers are ignored; guests and
 unfinished plays never enter the leaderboard; `gaveUp: true` records the play without ranking.
+Timing is clamped server-side: each `latencyMs` counts as at least 250 ms and at most the item
+timer, and the stored `durationMs` is at least the sum of the answer latencies and at most items ×
+the per-item limit. Send the real measurements; the clamps only stop impossible values.
 
 Trivia Bingo (a `bingo.enabled` mode on a CLICKABLE quiz): first
 `GET /api/quizzes/:id/bingo-card?modeId=` → `{ cardSeed, size, cells: [{ id, text, mediaId }], lineBonus }`.
@@ -322,13 +326,16 @@ Every leaderboard is keyed by (quiz, mode), so a user-made mode has its own rank
 ## 8. Realtime
 
 Full catalog with payloads, phases, timing rules and error codes: `contracts/events.md`. The
-headless client `tools/smoke-live.ts` is the executable example (connect, join, start, answer,
-reconnect, promote, rematch, Showdown); `tools/smoke-modes.ts` covers Bingo and team matches.
+executable examples are the socket suites in `test/e2e/`: `socket-room.e2e-spec.ts` (join, leave,
+settings, promote, kick, media state, host migration), `socket-match.e2e-spec.ts` (a full match per
+format, buzz, wager, resync, disconnect and pause, Bingo and team matches) and
+`socket-showdown.e2e-spec.ts` (queue, pairing, bot).
 
 Connection:
 - Connect to `<API_URL>/game` with `transports: ['websocket']` and `auth: { token: <access JWT> }`
-  (`socket_io_client`). Refresh tokens are rejected; banned users are disconnected with an
-  `error` event.
+  (`socket_io_client`). Refresh tokens are rejected; banned users, email accounts that
+  have not verified their address, and tokens issued before logout-everywhere are disconnected
+  with an `error` event (`reason` says which).
 - **Wait for the `hello { userId, serverNow, recovered }` event before sending anything.** The
   connect ack arrives before authentication finishes; a `room:join` sent earlier fails with
   `UNAUTHORIZED`.
@@ -537,13 +544,14 @@ Friends: `GET /api/social/friends` (each with `presence.status`: `online`, `in_r
 Room links are `<APP_LINK_BASE>/r/<roomCode>?i=<inviteCode>`; `POST /api/rooms/:id/invites { toUserId? }`
 returns `{ code, link, whatsapp, expiresAt, delivery }` (`whatsapp` is a ready `wa.me` share
 URL). Resolve a link with `GET /api/invites/:code` or `GET /api/rooms/code/:code`, then
-`room:join { code, inviteCode }`. Direct invites reach the invitee as `social:invite` while
+`room:join { code, inviteCode }`. An invite created with `toUserId` admits only that user, and a
+single-use invite admits exactly one, even when two people join at the same moment. Direct invites reach the invitee as `social:invite` while
 online and as a push (`data.kind = invite`, `data.roomCode`, `data.inviteCode`) otherwise;
 `delivery` (`socket`, `push`, `skipped`) says which.
 
 Push: register the FCM token with `POST /api/push/devices { token, platform: IOS|ANDROID, lang }`
 (`lang` is informational; notification text follows `user.locale`),
-remove it with `DELETE /api/push/devices/:token`. While the socket is connected notifications
+remove it with `DELETE /api/push/devices/:token` (only removes your own device). While the socket is connected notifications
 arrive as the `notify` socket event instead of a push. `data.kind` is one of `invite`,
 `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`,
 `friend_joined_app`, `pack_ready`, `pack_failed`, `generic`; deep-link on `data.roomCode` / `data.inviteCode`
@@ -603,14 +611,15 @@ check in an isolate-free hot path; they run on every keystroke.
 |---|---|
 | v0.1 | Sign up with email + OTP, Google, Apple, guest; refresh; profile edit; flags; error envelope. |
 | v0.2 | Render all ten formats from the golden fixtures; local hashed-key checks; solo play submission with score parity against `npm run ref:play`; Mode Builder; studio draft → publish. |
-| v0.3 | Create a quiz per format in the studio; upload image and audio (`tools/smoke-media.ts`); publish to the Lab; comments, ratings, favorites, search, discover (`tools/smoke-platform.ts`). |
-| v0.4–0.5 | Join a room, play a synchronized match to the podium; reconnect mid-item; LiveKit call; Showdown and bot; friends and presence; push devices (`tools/smoke-live.ts`). |
-| v0.6 | Progress, streak, badges, leagues, Daily Dose and missions, playlists, analytics (`tools/smoke-gamification.ts`). |
-| v0.8 (current) | AI packs: request, poll or `pack_ready`, play with `context: "PACK"`, feedback (`tools/smoke-packs.ts`). |
-| v0.7 | Refresh rotation, logout, age gate (`tools/smoke-auth-hardening.ts`); entitlements and flag-off checkout (`tools/smoke-payments.ts`); promote mid-match, auto-rematch, offline invite push (`tools/smoke-live.ts`); Trivia Bingo solo and live, team mode (`tools/smoke-modes.ts`); creator helpers, collaborators, versions, analytics, AI referee (`tools/smoke-studio-helpers.ts`); 140 badges. |
+| v0.3 | Create a quiz per format in the studio; upload image and audio (`test/e2e/media-files.e2e-spec.ts`); publish to the Lab; comments, ratings, favorites, search, discover (`test/e2e/community.e2e-spec.ts`, `discovery-taxonomy.e2e-spec.ts`). |
+| v0.4–0.5 | Join a room, play a synchronized match to the podium; reconnect mid-item; LiveKit call; Showdown and bot; friends and presence; push devices (`test/e2e/socket-*.e2e-spec.ts`, `livekit.e2e-spec.ts`, `social.e2e-spec.ts`). |
+| v0.6 | Progress, streak, badges, leagues, Daily Dose and missions, playlists, analytics (`test/e2e/gamification.e2e-spec.ts`, `playlists.e2e-spec.ts`). |
+| v0.8 (current) | AI packs: request, poll or `pack_ready`, play with `context: "PACK"`, feedback (`test/e2e/packs.e2e-spec.ts`). |
+| v0.7 | Refresh rotation, logout, age gate (`test/e2e/auth.e2e-spec.ts`); entitlements and flag-off checkout (`subscription.e2e-spec.ts`); promote mid-match, auto-rematch, offline invite push (`socket-room`, `socket-match`); Trivia Bingo solo and live, team mode (`quiz`, `socket-match`); creator helpers, collaborators, versions, analytics, AI referee (`studio-helpers`, `studio-quizzes`); 140 badges. |
 
-Running a smoke: `npx ts-node -P tsconfig.seed.json tools/smoke-live.ts --base http://localhost:3100/api`.
-Each prints every check and ends with `… SMOKE PASSED`. Load reference: `k6 run tools/load/k6-live.js`
+Running the suites: `npm run test:e2e` (or one file: `npx jest --config test/jest-e2e.json
+--runInBand test/e2e/socket-match`) with Postgres and Redis from `docker compose`; no API process
+is needed. Load reference: `k6 run tools/load/k6-live.js`
 drove 80 phones through 10 full matches with p95 join ack 15 ms, answer ack 18 ms, fan-out 1 ms.
 
 ## Appendix A. Error codes

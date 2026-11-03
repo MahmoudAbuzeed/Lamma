@@ -1,0 +1,1021 @@
+import { HttpException } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
+import { AuthService } from './auth.service';
+import { emailHash, hashIp } from '../common/utils/hash';
+import {
+  makeAudit,
+  makeConfig,
+  makeFlags,
+  makePrisma,
+  makeRedis,
+} from '../../test/kit/mocks';
+
+jest.mock('bcrypt', () => ({
+  hash: jest.fn((pw: string) => Promise.resolve(`hashed:${pw}`)),
+  compare: jest.fn((pw: string, hash: string) =>
+    Promise.resolve(hash === `hashed:${pw}`),
+  ),
+}));
+
+type Row = Record<string, any>;
+
+/** A tiny user table: findUnique/findFirst/create/update/delete over plain rows. */
+function userTable(prisma: ReturnType<typeof makePrisma>) {
+  const rows: Row[] = [];
+  const matches = (row: Row, where: Row): boolean =>
+    Object.entries(where).every(([k, v]) => {
+      if (k === 'OR') return (v as Row[]).some((w) => matches(row, w));
+      if (k === 'NOT') return !matches(row, v as Row);
+      return row[k] === v;
+    });
+  const insert = (data: Row): Row => {
+    const row: Row = {
+      id: data.id ?? `u-${rows.length + 1}`,
+      name: 'User',
+      password: 'hashed:Passw0rd!',
+      locale: 'ar-EG',
+      isGuest: false,
+      isAdmin: false,
+      isBanned: false,
+      banReason: null,
+      isEmailVerified: true,
+      failedLoginAttempts: 0,
+      lockedUntil: null,
+      failedOtpAttempts: 0,
+      otpLockedUntil: null,
+      emailVerificationToken: null,
+      emailVerificationExpiry: null,
+      passwordResetToken: null,
+      passwordResetExpiry: null,
+      googleId: null,
+      appleId: null,
+      trustLevel: 0,
+      xp: 0,
+      coins: 0,
+      ...data,
+    };
+    row.normalizedEmail ??= row.email;
+    rows.push(row);
+    return row;
+  };
+  const find = (where: Row) => rows.find((r) => matches(r, where)) ?? null;
+  prisma.user.findUnique.mockImplementation(({ where }: Row) =>
+    Promise.resolve(find(where)),
+  );
+  prisma.user.findFirst.mockImplementation(({ where }: Row) =>
+    Promise.resolve(find(where)),
+  );
+  prisma.user.create.mockImplementation(({ data }: Row) =>
+    Promise.resolve(insert(data)),
+  );
+  prisma.user.update.mockImplementation(({ where, data }: Row) => {
+    const row = find(where);
+    if (!row) return Promise.reject(new Error('not found'));
+    for (const [k, v] of Object.entries(data as Row))
+      row[k] =
+        v && typeof v === 'object' && 'increment' in v
+          ? row[k] + v.increment
+          : v;
+    return Promise.resolve(row);
+  });
+  prisma.user.delete.mockImplementation(({ where }: Row) => {
+    const i = rows.findIndex((r) => matches(r, where));
+    return Promise.resolve(rows.splice(i, 1)[0]);
+  });
+  return { rows, insert, find };
+}
+
+function makeMail() {
+  return {
+    sendOtpEmail: jest.fn().mockResolvedValue(undefined),
+    sendWelcomeEmail: jest.fn().mockResolvedValue(undefined),
+    sendNewUserNotificationEmail: jest.fn().mockResolvedValue(undefined),
+    sendAccountLockedEmail: jest.fn().mockResolvedValue(undefined),
+    sendPasswordResetCodeEmail: jest.fn().mockResolvedValue(undefined),
+    sendPasswordChangedEmail: jest.fn().mockResolvedValue(undefined),
+    sendAccountDeletedEmail: jest.fn().mockResolvedValue(undefined),
+  };
+}
+
+function setup(flagMap: Record<string, boolean> = {}) {
+  const prisma = makePrisma();
+  const users = userTable(prisma);
+  prisma.signupAttempt.count.mockResolvedValue(0);
+  const redis = makeRedis();
+  const jwt = new JwtService({ secret: 'unit-secret' });
+  const config = makeConfig({});
+  const mail = makeMail();
+  const audit = makeAudit();
+  const flags = makeFlags(flagMap);
+  const turnstile = { verify: jest.fn().mockResolvedValue(true) };
+  const pow = {
+    verify: jest.fn().mockReturnValue(true),
+    createChallenge: jest.fn().mockReturnValue(null),
+  };
+  const service = new AuthService(
+    prisma as any,
+    redis as any,
+    jwt,
+    config as any,
+    mail as any,
+    audit as any,
+    flags as any,
+    turnstile as any,
+    pow as any,
+  );
+  return {
+    service,
+    prisma,
+    users,
+    redis,
+    jwt,
+    mail,
+    audit,
+    flags,
+    turnstile,
+    pow,
+  };
+}
+
+/** The coded body of a thrown HttpException, plus its status. */
+async function failure(p: Promise<unknown>): Promise<Row> {
+  try {
+    await p;
+  } catch (e) {
+    if (e instanceof HttpException)
+      return { status: e.getStatus(), ...(e.getResponse() as Row) };
+    throw e;
+  }
+  throw new Error('expected a rejection');
+}
+
+const REG = {
+  name: 'Omar',
+  email: 'Omar.Test@Example.com',
+  password: 'Passw0rd!',
+  ageConfirmed: true,
+};
+
+const minutesFromNow = (d: Date) => (d.getTime() - Date.now()) / 60_000;
+
+describe('AuthService', () => {
+  describe('getPowChallenge', () => {
+    it('reports disabled when no challenge is issued', () => {
+      const { service } = setup();
+      expect(service.getPowChallenge()).toEqual({ enabled: false });
+    });
+
+    it('wraps an issued challenge', () => {
+      const { service, pow } = setup();
+      pow.createChallenge.mockReturnValue({ challenge: 'c' });
+      expect(service.getPowChallenge()).toEqual({
+        enabled: true,
+        challenge: { challenge: 'c' },
+      });
+    });
+  });
+
+  describe('register', () => {
+    const ctx = { ip: '1.2.3.4', locale: 'en' as const };
+
+    it('checks proof-of-work first, before captcha', async () => {
+      const { service, pow, turnstile } = setup();
+      pow.verify.mockReturnValue(false);
+      turnstile.verify.mockResolvedValue(false);
+      const err = await failure(service.register(REG, ctx));
+      expect(err).toMatchObject({ status: 400, code: 'POW_FAILED' });
+      expect(turnstile.verify).not.toHaveBeenCalled();
+    });
+
+    it('checks captcha before the disposable-email rule', async () => {
+      const { service, turnstile } = setup();
+      turnstile.verify.mockResolvedValue(false);
+      const err = await failure(
+        service.register(
+          { ...REG, email: 'x@mailinator.com', turnstileToken: 't' },
+          ctx,
+        ),
+      );
+      expect(err).toMatchObject({ status: 400, code: 'CAPTCHA_FAILED' });
+      expect(turnstile.verify).toHaveBeenCalledWith('t', '1.2.3.4');
+    });
+
+    it('rejects a disposable email before counting the IP', async () => {
+      const { service, prisma } = setup();
+      prisma.signupAttempt.count.mockResolvedValue(99);
+      const err = await failure(
+        service.register({ ...REG, email: 'x@mailinator.com' }, ctx),
+      );
+      expect(err).toMatchObject({ status: 400, code: 'DISPOSABLE_EMAIL' });
+      expect(prisma.signupAttempt.count).not.toHaveBeenCalled();
+    });
+
+    it('allows a disposable email when signup_block_disposable is off', async () => {
+      const { service } = setup({ signup_block_disposable: false });
+      const res = await service.register(
+        { ...REG, email: 'x@mailinator.com' },
+        ctx,
+      );
+      expect(res.requiresVerification).toBe(true);
+    });
+
+    it('enforces IP velocity before the duplicate check', async () => {
+      const { service, prisma, users } = setup();
+      users.insert({ email: REG.email });
+      prisma.signupAttempt.count.mockResolvedValue(5);
+      const err = await failure(service.register(REG, ctx));
+      expect(err).toMatchObject({ status: 403, code: 'SIGNUP_VELOCITY' });
+      expect(prisma.signupAttempt.count).toHaveBeenCalledWith({
+        where: expect.objectContaining({
+          ipHash: hashIp('1.2.3.4'),
+          succeeded: true,
+        }),
+      });
+      expect(prisma.user.findFirst).not.toHaveBeenCalled();
+    });
+
+    it('reads MAX_SIGNUPS_PER_IP_24H at call time', async () => {
+      const { service, prisma } = setup();
+      prisma.signupAttempt.count.mockResolvedValue(5);
+      const prev = process.env.MAX_SIGNUPS_PER_IP_24H;
+      process.env.MAX_SIGNUPS_PER_IP_24H = '6';
+      try {
+        await expect(service.register(REG as any, ctx)).resolves.toBeTruthy();
+      } finally {
+        if (prev === undefined) delete process.env.MAX_SIGNUPS_PER_IP_24H;
+        else process.env.MAX_SIGNUPS_PER_IP_24H = prev;
+      }
+    });
+
+    it('skips velocity when the flag is off or there is no IP', async () => {
+      const off = setup({ signup_ip_velocity: false });
+      off.prisma.signupAttempt.count.mockResolvedValue(50);
+      await expect(off.service.register(REG as any, ctx)).resolves.toBeTruthy();
+      const noIp = setup();
+      noIp.prisma.signupAttempt.count.mockResolvedValue(50);
+      await expect(noIp.service.register(REG as any, {})).resolves.toBeTruthy();
+      expect(noIp.prisma.signupAttempt.create).not.toHaveBeenCalled();
+    });
+
+    it('rejects an email that is already registered (normalized match)', async () => {
+      const { service, users } = setup();
+      users.insert({
+        email: 'OmarTest@gmail.com',
+        normalizedEmail: 'omartest@gmail.com',
+      });
+      const err = await failure(
+        service.register(
+          { ...REG, email: 'omar.test+promo@googlemail.com' },
+          ctx,
+        ),
+      );
+      expect(err).toMatchObject({
+        status: 409,
+        code: 'EMAIL_ALREADY_REGISTERED',
+      });
+      expect(users.rows).toHaveLength(1);
+    });
+
+    it('creates an unverified user, mails a 6-digit OTP, records the attempt', async () => {
+      const { service, users, mail, prisma } = setup();
+      const res = await service.register(
+        { ...REG, country: 'eg', signupSource: 'ad' },
+        ctx,
+      );
+      expect(res).toEqual({
+        message: expect.any(String),
+        email: REG.email,
+        requiresVerification: true,
+      });
+      const row = users.rows[0];
+      expect(row).toMatchObject({
+        email: REG.email,
+        password: 'hashed:Passw0rd!',
+        country: 'EG',
+        locale: 'en',
+        signupSource: 'ad',
+      });
+      expect(row.ageConfirmedAt).toBeInstanceOf(Date);
+      expect(row.emailVerificationToken).toMatch(/^\d{6}$/);
+      expect(minutesFromNow(row.emailVerificationExpiry)).toBeCloseTo(10, 0);
+      expect(mail.sendOtpEmail).toHaveBeenCalledWith(
+        REG.email,
+        'Omar',
+        row.emailVerificationToken,
+        'en',
+      );
+      expect(prisma.signupAttempt.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({
+          ipHash: hashIp('1.2.3.4'),
+          succeeded: true,
+        }),
+      });
+    });
+
+    it('prefers the body locale, then the request locale, then the default', async () => {
+      const a = setup();
+      await a.service.register({ ...REG, locale: 'ar' }, ctx);
+      expect(a.users.rows[0].locale).toBe('ar');
+      const b = setup();
+      await b.service.register(REG, {});
+      expect(b.users.rows[0].locale).toBe('ar-EG');
+    });
+  });
+
+  describe('verifyOtp', () => {
+    function pending(over: Row = {}) {
+      const s = setup();
+      s.users.insert({
+        id: 'u1',
+        email: 'a@test.local',
+        isEmailVerified: false,
+        emailVerificationToken: '123456',
+        emailVerificationExpiry: new Date(Date.now() + 60_000),
+        ...over,
+      });
+      return s;
+    }
+
+    it('rejects an unknown email', async () => {
+      const { service } = setup();
+      const err = await failure(service.verifyOtp('x@test.local', '123456'));
+      expect(err).toMatchObject({ status: 400, code: 'OTP_INVALID' });
+    });
+
+    it('counts a wrong code and locks on the fifth', async () => {
+      const { service, users } = pending();
+      for (let i = 1; i <= 4; i++) {
+        await failure(service.verifyOtp('a@test.local', '000000'));
+        expect(users.rows[0].failedOtpAttempts).toBe(i);
+        expect(users.rows[0].otpLockedUntil).toBeNull();
+      }
+      await failure(service.verifyOtp('a@test.local', '000000'));
+      expect(minutesFromNow(users.rows[0].otpLockedUntil)).toBeCloseTo(15, 0);
+      const locked = await failure(service.verifyOtp('a@test.local', '123456'));
+      expect(locked).toMatchObject({
+        status: 403,
+        code: 'OTP_LOCKED',
+        params: { mins: 15 },
+      });
+    });
+
+    it('rejects an expired code and counts it', async () => {
+      const { service, users } = pending({
+        emailVerificationExpiry: new Date(Date.now() - 1000),
+      });
+      const err = await failure(service.verifyOtp('a@test.local', '123456'));
+      expect(err.code).toBe('OTP_INVALID');
+      expect(users.rows[0].failedOtpAttempts).toBe(1);
+    });
+
+    it('rejects when no code was issued', async () => {
+      const { service } = pending({ emailVerificationToken: null });
+      const err = await failure(service.verifyOtp('a@test.local', '123456'));
+      expect(err.code).toBe('OTP_INVALID');
+    });
+
+    it('verifies, clears the counters and returns a session', async () => {
+      const { service, users, mail, jwt } = pending({
+        failedOtpAttempts: 3,
+        otpLockedUntil: new Date(Date.now() - 1000),
+      });
+      const res = await service.verifyOtp('a@test.local', '123456');
+      expect(users.rows[0]).toMatchObject({
+        isEmailVerified: true,
+        emailVerificationToken: null,
+        emailVerificationExpiry: null,
+        failedOtpAttempts: 0,
+        otpLockedUntil: null,
+      });
+      expect(res.user).toMatchObject({ id: 'u1', email: 'a@test.local' });
+      expect(jwt.decode(res.accessToken)).toMatchObject({
+        sub: 'u1',
+        typ: 'access',
+      });
+      expect(jwt.decode(res.refreshToken)).toMatchObject({
+        sub: 'u1',
+        typ: 'refresh',
+        jti: expect.any(String),
+      });
+      expect(mail.sendWelcomeEmail).toHaveBeenCalled();
+      expect(mail.sendNewUserNotificationEmail).toHaveBeenCalled();
+    });
+  });
+
+  describe('resendOtp', () => {
+    it('answers generically for an unknown email without mailing', async () => {
+      const { service, mail } = setup();
+      const res = await service.resendOtp('x@test.local', 'en');
+      expect(res.message).toBeTruthy();
+      expect(mail.sendOtpEmail).not.toHaveBeenCalled();
+    });
+
+    it('says already verified for a verified user', async () => {
+      const { service, users, mail } = setup();
+      users.insert({ email: 'a@test.local' });
+      const generic = await service.resendOtp('x@test.local', 'en');
+      const res = await service.resendOtp('a@test.local', 'en');
+      expect(res.message).not.toBe(generic.message);
+      expect(mail.sendOtpEmail).not.toHaveBeenCalled();
+    });
+
+    it('issues a fresh code to an unverified user', async () => {
+      const { service, users, mail } = setup();
+      users.insert({
+        email: 'a@test.local',
+        isEmailVerified: false,
+        emailVerificationToken: '111111',
+      });
+      await service.resendOtp('a@test.local');
+      const code = users.rows[0].emailVerificationToken;
+      expect(code).toMatch(/^\d{6}$/);
+      expect(mail.sendOtpEmail).toHaveBeenCalledWith(
+        'a@test.local',
+        'User',
+        code,
+        'ar-EG',
+      );
+    });
+  });
+
+  describe('login', () => {
+    const creds = { email: 'a@test.local', password: 'Passw0rd!' };
+
+    it('rejects an unknown email and a guest the same way', async () => {
+      const { service, users } = setup();
+      users.insert({ email: 'g@test.local', isGuest: true });
+      for (const email of ['x@test.local', 'g@test.local']) {
+        const err = await failure(service.login({ ...creds, email }));
+        expect(err).toMatchObject({ status: 401, code: 'INVALID_CREDENTIALS' });
+      }
+    });
+
+    it('counts wrong passwords and locks on the fifth with a mail', async () => {
+      const { service, users, mail, audit } = setup();
+      users.insert({ email: 'a@test.local' });
+      for (let i = 1; i <= 5; i++) {
+        const err = await failure(
+          service.login({ ...creds, password: 'wrong' }),
+        );
+        expect(err.code).toBe('INVALID_CREDENTIALS');
+        expect(users.rows[0].failedLoginAttempts).toBe(i);
+      }
+      expect(minutesFromNow(users.rows[0].lockedUntil)).toBeCloseTo(15, 0);
+      expect(mail.sendAccountLockedEmail).toHaveBeenCalledTimes(1);
+      expect(audit.log).toHaveBeenLastCalledWith(
+        expect.objectContaining({ action: 'user.account_locked' }),
+      );
+      const locked = await failure(service.login(creds));
+      expect(locked).toMatchObject({ status: 403, code: 'ACCOUNT_LOCKED' });
+      expect(locked.params.mins).toBe(15);
+    });
+
+    it('clears the counters on success', async () => {
+      const { service, users } = setup();
+      users.insert({
+        email: 'a@test.local',
+        failedLoginAttempts: 3,
+        lockedUntil: new Date(Date.now() - 1000),
+      });
+      const res: any = await service.login(creds);
+      expect(res.accessToken).toBeTruthy();
+      expect(users.rows[0]).toMatchObject({
+        failedLoginAttempts: 0,
+        lockedUntil: null,
+      });
+    });
+
+    it('asks an unverified user to verify and mails a new code', async () => {
+      const { service, users, mail } = setup();
+      users.insert({ email: 'a@test.local', isEmailVerified: false });
+      const res: any = await service.login(creds, { locale: 'en' });
+      expect(res).toEqual({
+        requiresVerification: true,
+        email: 'a@test.local',
+        message: expect.any(String),
+      });
+      expect(res.accessToken).toBeUndefined();
+      expect(mail.sendOtpEmail).toHaveBeenCalledWith(
+        'a@test.local',
+        'User',
+        users.rows[0].emailVerificationToken,
+        'ar-EG',
+      );
+    });
+
+    it('refuses a banned user with the suspension error', async () => {
+      const { service, users } = setup();
+      users.insert({
+        email: 'a@test.local',
+        isBanned: true,
+        banReason: 'cheating',
+      });
+      const err = await failure(service.login(creds));
+      expect(err).toMatchObject({
+        status: 403,
+        code: 'ACCOUNT_SUSPENDED_REASON',
+        params: { reason: 'cheating' },
+      });
+      users.rows[0].banReason = null;
+      expect(await failure(service.login(creds))).toMatchObject({
+        status: 403,
+        code: 'ACCOUNT_SUSPENDED',
+      });
+    });
+
+    it('does not reveal a ban to a wrong password', async () => {
+      const { service, users } = setup();
+      users.insert({ email: 'a@test.local', isBanned: true });
+      const err = await failure(service.login({ ...creds, password: 'x' }));
+      expect(err.code).toBe('INVALID_CREDENTIALS');
+    });
+  });
+
+  describe('refreshToken', () => {
+    async function withSession() {
+      const s = setup();
+      s.users.insert({ id: 'u1', email: 'a@test.local' });
+      const session: any = await s.service.login({
+        email: 'a@test.local',
+        password: 'Passw0rd!',
+      });
+      return { ...s, session };
+    }
+
+    it('rejects a token that does not verify', async () => {
+      const { service } = setup();
+      const err = await failure(service.refreshToken('garbage'));
+      expect(err).toMatchObject({ status: 401, code: 'REFRESH_INVALID' });
+    });
+
+    it('rejects an access token', async () => {
+      const { service, session } = await withSession();
+      const err = await failure(service.refreshToken(session.accessToken));
+      expect(err.code).toBe('REFRESH_NOT_REFRESH');
+    });
+
+    it('rotates: returns a new pair and denylists the used jti until it expires', async () => {
+      const { service, session, redis, jwt } = await withSession();
+      const res = await service.refreshToken(session.refreshToken);
+      expect(res.refreshToken).not.toBe(session.refreshToken);
+      const { jti, exp } = jwt.decode(session.refreshToken);
+      const call = redis.client.set.mock.calls.find(
+        (c: unknown[]) => c[0] === `auth:deny:${jti}`,
+      );
+      expect(call?.[2]).toBe('EX');
+      expect(call?.[3]).toBeGreaterThan(exp - Date.now() / 1000 - 5);
+      const reuse = await failure(service.refreshToken(session.refreshToken));
+      expect(reuse.code).toBe('REFRESH_REVOKED');
+    });
+
+    it('rejects a token issued before logout-everywhere', async () => {
+      const { service, session, redis } = await withSession();
+      await redis.client.set('auth:revoked:u1', String(Date.now() + 5000));
+      const err = await failure(service.refreshToken(session.refreshToken));
+      expect(err.code).toBe('SESSION_SIGNED_OUT');
+    });
+
+    it('accepts a token issued after logout-everywhere', async () => {
+      const { service, session, redis } = await withSession();
+      await redis.client.set('auth:revoked:u1', String(Date.now() - 5000));
+      await expect(
+        service.refreshToken(session.refreshToken),
+      ).resolves.toHaveProperty('accessToken');
+    });
+
+    it('rejects a deleted or banned user', async () => {
+      const { service, session, users, jwt } = await withSession();
+      users.rows[0].isBanned = true;
+      expect(
+        (await failure(service.refreshToken(session.refreshToken))).code,
+      ).toBe('UNAUTHORIZED');
+      users.rows.length = 0;
+      const other = await jwt.signAsync({
+        sub: 'u1',
+        typ: 'refresh',
+        jti: 'j2',
+      });
+      expect((await failure(service.refreshToken(other))).code).toBe(
+        'UNAUTHORIZED',
+      );
+    });
+  });
+
+  describe('logout', () => {
+    it('denylists the caller’s own refresh token only', async () => {
+      const { service, redis, jwt } = setup();
+      const mine = await jwt.signAsync({ sub: 'u1', jti: 'mine' });
+      const theirs = await jwt.signAsync({ sub: 'u2', jti: 'theirs' });
+      await service.logout('u1', mine);
+      await service.logout('u1', theirs);
+      await service.logout('u1', 'not-a-jwt');
+      expect(redis.store.kv.has('auth:deny:mine')).toBe(true);
+      expect(redis.store.kv.has('auth:deny:theirs')).toBe(false);
+      expect(redis.store.kv.has('auth:revoked:u1')).toBe(false);
+    });
+
+    it('stamps the revocation time for logout everywhere', async () => {
+      const { service, redis, audit } = setup();
+      const before = Date.now();
+      const res = await service.logout('u1', undefined, true);
+      expect(res).toEqual({ loggedOut: true, everywhere: true });
+      expect(
+        Number(redis.store.kv.get('auth:revoked:u1')),
+      ).toBeGreaterThanOrEqual(before);
+      expect(audit.log).toHaveBeenCalledWith(
+        expect.objectContaining({ action: 'user.logout_all' }),
+      );
+    });
+  });
+
+  describe('createGuest', () => {
+    it('is refused when guest_play is off', async () => {
+      const { service } = setup({ guest_play: false });
+      const err = await failure(service.createGuest({}));
+      expect(err).toMatchObject({ status: 403, code: 'GUEST_PLAY_OFF' });
+    });
+
+    it('counts toward the IP velocity limit', async () => {
+      const { service, prisma } = setup();
+      prisma.signupAttempt.count.mockResolvedValue(5);
+      const err = await failure(service.createGuest({}, { ip: '9.9.9.9' }));
+      expect(err.code).toBe('SIGNUP_VELOCITY');
+    });
+
+    it('creates a verified guest with a placeholder email and hides it', async () => {
+      const { service, users, prisma } = setup();
+      const res = await service.createGuest(
+        { name: '  ضيف  ', locale: 'ar', country: 'sa' },
+        { ip: '9.9.9.9' },
+      );
+      const row = users.rows[0];
+      expect(row).toMatchObject({
+        name: 'ضيف',
+        locale: 'ar',
+        country: 'SA',
+        isGuest: true,
+        isEmailVerified: true,
+      });
+      expect(row.email).toBe(`guest+${row.id}@guest.invalid`);
+      expect(res.user.email).toBeNull();
+      expect(res.user.isGuest).toBe(true);
+      expect(prisma.signupAttempt.create).toHaveBeenCalled();
+    });
+
+    it('names an unnamed guest Guest', async () => {
+      const { service, users } = setup();
+      await service.createGuest({ name: '   ' });
+      expect(users.rows[0].name).toBe('Guest');
+    });
+  });
+
+  describe('social login', () => {
+    const google = { email: 'g@test.local', name: 'G', googleId: 'gid-1' };
+
+    it('requires an email', async () => {
+      const { service } = setup();
+      const err = await failure(service.googleLogin({ ...google, email: '' }));
+      expect(err).toMatchObject({ status: 400, code: 'SOCIAL_NO_EMAIL' });
+    });
+
+    it('creates a verified user on first sign-in', async () => {
+      const { service, users, mail, prisma } = setup();
+      const res = await service.googleLogin(
+        google,
+        { ip: '1.1.1.1', locale: 'en' },
+        undefined,
+        true,
+      );
+      expect(res.isNewUser).toBe(true);
+      expect(users.rows[0]).toMatchObject({
+        email: 'g@test.local',
+        googleId: 'gid-1',
+        isEmailVerified: true,
+        locale: 'en',
+      });
+      expect(users.rows[0].ageConfirmedAt).toBeInstanceOf(Date);
+      expect(mail.sendWelcomeEmail).toHaveBeenCalled();
+      expect(prisma.signupAttempt.create).toHaveBeenCalled();
+    });
+
+    it('names the user from the email when the provider gives no name', async () => {
+      const { service, users } = setup();
+      await service.appleLogin({
+        email: 'x.y@test.local',
+        name: '',
+        appleId: 'a1',
+      });
+      expect(users.rows[0]).toMatchObject({ name: 'x.y', appleId: 'a1' });
+    });
+
+    it('refuses a disposable email and velocity on a new account', async () => {
+      const a = setup();
+      expect(
+        (
+          await failure(
+            a.service.googleLogin({ ...google, email: 'z@mailinator.com' }),
+          )
+        ).code,
+      ).toBe('DISPOSABLE_EMAIL');
+      const b = setup();
+      b.prisma.signupAttempt.count.mockResolvedValue(5);
+      expect(
+        (await failure(b.service.googleLogin(google, { ip: '1.1.1.1' }))).code,
+      ).toBe('SIGNUP_VELOCITY');
+    });
+
+    it('signs an existing email user in and links the provider id', async () => {
+      const { service, users, mail } = setup();
+      users.insert({ id: 'u1', email: 'g@test.local', isEmailVerified: false });
+      const res = await service.googleLogin(google);
+      expect(res.isNewUser).toBe(false);
+      expect(res.user.id).toBe('u1');
+      expect(users.rows[0]).toMatchObject({
+        googleId: 'gid-1',
+        isEmailVerified: true,
+      });
+      expect(mail.sendWelcomeEmail).not.toHaveBeenCalled();
+    });
+
+    it('finds a user by provider id even after an email change', async () => {
+      const { service, users } = setup();
+      users.insert({ id: 'u1', email: 'old@test.local', appleId: 'a1' });
+      const res = await service.appleLogin({
+        email: 'new@test.local',
+        name: '',
+        appleId: 'a1',
+      });
+      expect(res.user.id).toBe('u1');
+      expect(users.rows).toHaveLength(1);
+    });
+
+    it('upgrades a guest in place so the id is kept', async () => {
+      const { service, users, prisma } = setup();
+      users.insert({
+        id: '11111111-1111-4111-8111-111111111111',
+        email: 'guest+x@guest.invalid',
+        isGuest: true,
+      });
+      prisma.signupAttempt.count.mockResolvedValue(99);
+      const res = await service.googleLogin(
+        google,
+        { ip: '1.1.1.1' },
+        '11111111-1111-4111-8111-111111111111',
+        true,
+      );
+      expect(res.isNewUser).toBe(true);
+      expect(res.user.id).toBe('11111111-1111-4111-8111-111111111111');
+      expect(users.rows).toHaveLength(1);
+      expect(users.rows[0]).toMatchObject({
+        email: 'g@test.local',
+        googleId: 'gid-1',
+        isGuest: false,
+      });
+      expect(users.rows[0].ageConfirmedAt).toBeInstanceOf(Date);
+    });
+
+    it('ignores a guestUserId that is not a guest', async () => {
+      const { service, users } = setup();
+      users.insert({ id: 'real', email: 'r@test.local' });
+      const res = await service.googleLogin(google, {}, 'real');
+      expect(res.user.id).not.toBe('real');
+      expect(users.rows).toHaveLength(2);
+    });
+
+    it('refuses a banned user with the suspension error', async () => {
+      const { service, users } = setup();
+      users.insert({
+        email: 'g@test.local',
+        googleId: 'gid-1',
+        isBanned: true,
+        banReason: 'spam',
+      });
+      const err = await failure(service.googleLogin(google));
+      expect(err).toMatchObject({
+        status: 403,
+        code: 'ACCOUNT_SUSPENDED_REASON',
+        params: { reason: 'spam' },
+      });
+      users.rows[0].banReason = null;
+      const apple = await failure(
+        service.appleLogin({ email: 'g@test.local', name: '', appleId: 'a9' }),
+      );
+      expect(apple).toMatchObject({ status: 403, code: 'ACCOUNT_SUSPENDED' });
+    });
+
+    it('refuses to upgrade a banned guest', async () => {
+      const { service, users } = setup();
+      users.insert({
+        id: 'g1',
+        email: 'guest+g1@guest.invalid',
+        isGuest: true,
+        isBanned: true,
+      });
+      const err = await failure(service.googleLogin(google, {}, 'g1'));
+      expect(err.code).toBe('ACCOUNT_SUSPENDED');
+      expect(users.rows[0].isGuest).toBe(true);
+    });
+  });
+
+  describe('password reset', () => {
+    function withCode(over: Row = {}) {
+      const s = setup();
+      s.users.insert({
+        id: 'u1',
+        email: 'a@test.local',
+        passwordResetToken: '654321',
+        passwordResetExpiry: new Date(Date.now() + 60_000),
+        failedLoginAttempts: 4,
+        lockedUntil: new Date(Date.now() + 60_000),
+        ...over,
+      });
+      return s;
+    }
+
+    it('forgotPassword answers generically and mails only real users', async () => {
+      const { service, users, mail } = setup();
+      users.insert({ email: 'g@test.local', isGuest: true });
+      users.insert({ email: 'a@test.local' });
+      const a = await service.forgotPassword('x@test.local');
+      const b = await service.forgotPassword('g@test.local');
+      const c = await service.forgotPassword('a@test.local');
+      expect(a).toEqual(b);
+      expect(c).toEqual(a);
+      expect(mail.sendPasswordResetCodeEmail).toHaveBeenCalledTimes(1);
+      const row = users.rows[1];
+      expect(row.passwordResetToken).toMatch(/^\d{6}$/);
+      expect(minutesFromNow(row.passwordResetExpiry)).toBeCloseTo(10, 0);
+    });
+
+    it('resets the password, clears the code and the login lock', async () => {
+      const { service, users, mail } = withCode();
+      const res = await service.resetPassword(
+        'a@test.local',
+        '654321',
+        'NewPassw0rd',
+        'en',
+      );
+      expect(res.message).toBeTruthy();
+      expect(users.rows[0]).toMatchObject({
+        password: 'hashed:NewPassw0rd',
+        passwordResetToken: null,
+        passwordResetExpiry: null,
+        failedLoginAttempts: 0,
+        lockedUntil: null,
+        isEmailVerified: true,
+      });
+      expect(mail.sendPasswordChangedEmail).toHaveBeenCalled();
+    });
+
+    it.each([
+      ['a wrong code', {}, '000000'],
+      [
+        'an expired code',
+        { passwordResetExpiry: new Date(Date.now() - 1) },
+        '654321',
+      ],
+      ['no code issued', { passwordResetToken: null }, '654321'],
+      ['a guest', { isGuest: true }, '654321'],
+    ])('rejects %s', async (_label, over, code) => {
+      const { service } = withCode(over);
+      const err = await failure(
+        service.resetPassword('a@test.local', code, 'NewPassw0rd'),
+      );
+      expect(err).toMatchObject({ status: 400, code: 'OTP_INVALID' });
+    });
+
+    it('rejects an unknown email', async () => {
+      const { service } = setup();
+      const err = await failure(
+        service.resetPassword('x@test.local', '123456', 'NewPassw0rd'),
+      );
+      expect(err.code).toBe('OTP_INVALID');
+    });
+
+    it('locks after five wrong codes so the code cannot be brute-forced', async () => {
+      const { service, users } = withCode();
+      for (let i = 1; i <= 5; i++) {
+        const err = await failure(
+          service.resetPassword('a@test.local', '000000', 'NewPassw0rd'),
+        );
+        expect(err.code).toBe('OTP_INVALID');
+        expect(users.rows[0].failedOtpAttempts).toBe(i);
+      }
+      expect(minutesFromNow(users.rows[0].otpLockedUntil)).toBeCloseTo(15, 0);
+      const locked = await failure(
+        service.resetPassword('a@test.local', '654321', 'NewPassw0rd'),
+      );
+      expect(locked).toMatchObject({
+        status: 403,
+        code: 'OTP_LOCKED',
+        params: { mins: 15 },
+      });
+      expect(users.rows[0].password).toBe('hashed:Passw0rd!');
+    });
+
+    it('clears the attempt counter on a successful reset', async () => {
+      const { service, users } = withCode({ failedOtpAttempts: 3 });
+      await service.resetPassword('a@test.local', '654321', 'NewPassw0rd');
+      expect(users.rows[0]).toMatchObject({
+        failedOtpAttempts: 0,
+        otpLockedUntil: null,
+      });
+    });
+  });
+
+  describe('profile', () => {
+    it('getProfile hides a guest email and normalizes the subscription', async () => {
+      const { service, users } = setup();
+      users.insert({ id: 'g', email: 'guest+g@guest.invalid', isGuest: true });
+      users.insert({
+        id: 'u',
+        email: 'u@test.local',
+        subscription: {
+          planSlug: 'pro',
+          status: 'ACTIVE',
+          currentPeriodEnd: null,
+          extra: 1,
+        },
+      });
+      expect((await service.getProfile('g')).email).toBeNull();
+      const u = await service.getProfile('u');
+      expect(u.email).toBe('u@test.local');
+      expect(u.subscription).toEqual({
+        planSlug: 'pro',
+        status: 'ACTIVE',
+        currentPeriodEnd: null,
+      });
+      expect((await failure(service.getProfile('missing'))).code).toBe(
+        'UNAUTHORIZED',
+      );
+    });
+
+    it('updateProfile refuses a taken username', async () => {
+      const { service, users } = setup();
+      users.insert({ id: 'a', email: 'a@test.local', username: 'taken' });
+      users.insert({ id: 'b', email: 'b@test.local' });
+      const err = await failure(
+        service.updateProfile('b', { username: 'taken' }),
+      );
+      expect(err).toMatchObject({ status: 409, code: 'USERNAME_TAKEN' });
+      await expect(
+        service.updateProfile('a', { username: 'taken' }),
+      ).resolves.toBeTruthy();
+    });
+
+    it('updateProfile writes only the given fields and uppercases country', async () => {
+      const { service, users } = setup();
+      users.insert({ id: 'a', email: 'a@test.local', bio: 'keep' });
+      const res = await service.updateProfile('a', {
+        country: 'eg',
+        pushEnabled: false,
+      });
+      expect(res).toMatchObject({
+        country: 'EG',
+        pushEnabled: false,
+        bio: 'keep',
+      });
+      await service.updateProfile('a', { country: '' });
+      expect(users.rows[0].country).toBeNull();
+    });
+  });
+
+  describe('deleteAccount', () => {
+    it('writes a tombstone for a real user and mails them', async () => {
+      const { service, users, prisma, mail } = setup();
+      users.insert({ id: 'u', email: 'U@Test.local' });
+      const res = await service.deleteAccount('u', { ip: '5.5.5.5' });
+      expect(res).toEqual({ deleted: true });
+      expect(prisma.identityTombstone.upsert).toHaveBeenCalledWith({
+        where: { emailHash: emailHash('U@Test.local') },
+        update: expect.objectContaining({
+          deleteCount: { increment: 1 },
+          lastIpHash: hashIp('5.5.5.5'),
+        }),
+        create: {
+          emailHash: emailHash('U@Test.local'),
+          deleteCount: 1,
+          lastIpHash: hashIp('5.5.5.5'),
+        },
+      });
+      expect(users.rows).toHaveLength(0);
+      expect(mail.sendAccountDeletedEmail).toHaveBeenCalled();
+    });
+
+    it('deletes a guest without a tombstone or mail', async () => {
+      const { service, users, prisma, mail } = setup();
+      users.insert({ id: 'g', email: 'guest+g@guest.invalid', isGuest: true });
+      await service.deleteAccount('g');
+      expect(prisma.identityTombstone.upsert).not.toHaveBeenCalled();
+      expect(mail.sendAccountDeletedEmail).not.toHaveBeenCalled();
+      expect(users.rows).toHaveLength(0);
+    });
+
+    it('rejects a missing user', async () => {
+      const { service } = setup();
+      expect((await failure(service.deleteAccount('x'))).code).toBe(
+        'UNAUTHORIZED',
+      );
+    });
+  });
+});

@@ -320,6 +320,45 @@ export class BadgeService {
     return m;
   }
 
+  /**
+   * Raises a badge to `level` and pays its XP in one transaction. The update is
+   * a compare-and-set on the level read, so when evaluations of the same user
+   * overlap each level is paid exactly once. Returns the levels this call won.
+   */
+  private async raiseLevel(
+    userId: string,
+    def: { id: string; xpReward: number },
+    level: number,
+    value: number,
+  ): Promise<number> {
+    await this.prisma.badgeProgress.createMany({
+      data: [{ userId, badgeId: def.id, level: 0, progress: { value } }],
+      skipDuplicates: true,
+    });
+    for (;;) {
+      const row = await this.prisma.badgeProgress.findUniqueOrThrow({
+        where: { userId_badgeId: { userId, badgeId: def.id } },
+        select: { id: true, level: true },
+      });
+      if (row.level >= level) return 0;
+      const gained = level - row.level;
+      const won = await this.prisma.$transaction(async (tx) => {
+        const { count } = await tx.badgeProgress.updateMany({
+          where: { id: row.id, level: row.level },
+          data: { level, progress: { value }, unlockedAt: new Date() },
+        });
+        if (count !== 1) return false;
+        if (def.xpReward > 0)
+          await tx.user.update({
+            where: { id: userId },
+            data: { xp: { increment: def.xpReward * gained } },
+          });
+        return true;
+      });
+      if (won) return gained;
+    }
+  }
+
   async evaluate(job: Job<EvalJob>): Promise<void> {
     const { userId } = job.data;
     const [defs, metrics, progress, user] = await Promise.all([
@@ -353,18 +392,9 @@ export class BadgeService {
       );
       const prev = current.get(def.id)?.level ?? 0;
       if (level > prev) {
-        await this.prisma.badgeProgress.upsert({
-          where: { userId_badgeId: { userId, badgeId: def.id } },
-          update: { level, progress: { value }, unlockedAt: new Date() },
-          create: {
-            userId,
-            badgeId: def.id,
-            level,
-            progress: { value },
-            unlockedAt: new Date(),
-          },
-        });
-        xpGain += def.xpReward * (level - prev);
+        const gained = await this.raiseLevel(userId, def, level, value);
+        if (!gained) continue;
+        xpGain += def.xpReward * gained;
         unlocked.push({
           slug: def.slug,
           level,
@@ -390,11 +420,6 @@ export class BadgeService {
         });
       }
     }
-    if (xpGain)
-      await this.prisma.user.update({
-        where: { id: userId },
-        data: { xp: { increment: xpGain } },
-      });
     if (unlocked.length) {
       this.realtime.toUser(userId, 'badge:unlocked', {
         badges: unlocked,

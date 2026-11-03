@@ -34,12 +34,16 @@ export interface RequestContext {
   locale?: Locale;
 }
 
-const MAX_SIGNUPS_PER_IP_24H = Number(process.env.MAX_SIGNUPS_PER_IP_24H || 5);
+const maxSignupsPerIp24h = () =>
+  Number(process.env.MAX_SIGNUPS_PER_IP_24H || 5);
 const OTP_MAX_ATTEMPTS = 5;
 const OTP_LOCK_MINUTES = 15;
 const OTP_TTL_MS = 10 * 60 * 1000;
 const LOGIN_MAX_ATTEMPTS = 5;
 const LOGIN_LOCK_MINUTES = 15;
+
+/** Holds the time of the last logout-everywhere; tokens issued before it are dead. */
+export const sessionsRevokedKey = (userId: string) => `auth:revoked:${userId}`;
 
 const PUBLIC_USER_SELECT = {
   id: true,
@@ -76,6 +80,8 @@ const SOCIAL_SELECT = {
   googleId: true,
   appleId: true,
   isGuest: true,
+  isBanned: true,
+  banReason: true,
 } satisfies Prisma.UserSelect;
 
 function sixDigits(): string {
@@ -110,7 +116,7 @@ export class AuthService {
     const count = await this.prisma.signupAttempt.count({
       where: { ipHash: hashIp(ip), succeeded: true, createdAt: { gte: since } },
     });
-    if (count >= MAX_SIGNUPS_PER_IP_24H) {
+    if (count >= maxSignupsPerIp24h()) {
       throw new ForbiddenException(coded('SIGNUP_VELOCITY'));
     }
   }
@@ -134,6 +140,45 @@ export class AuthService {
     if (!this.featureFlags.isEnabled('signup_block_disposable')) return;
     if (isDisposableEmail(email)) {
       throw new BadRequestException(coded('DISPOSABLE_EMAIL'));
+    }
+  }
+
+  private assertNotBanned(user: {
+    isBanned: boolean;
+    banReason: string | null;
+  }): void {
+    if (!user.isBanned) return;
+    throw new ForbiddenException(
+      user.banReason
+        ? coded('ACCOUNT_SUSPENDED_REASON', { reason: user.banReason })
+        : coded('ACCOUNT_SUSPENDED'),
+    );
+  }
+
+  // The signup OTP and the password-reset code share one attempt counter, so
+  // a guesser cannot get twice the attempts by alternating between them.
+  private assertCodeNotLocked(user: { otpLockedUntil: Date | null }): void {
+    if (user.otpLockedUntil && user.otpLockedUntil > new Date()) {
+      const mins = Math.ceil(
+        (user.otpLockedUntil.getTime() - Date.now()) / 60000,
+      );
+      throw new ForbiddenException(coded('OTP_LOCKED', { mins }));
+    }
+  }
+
+  private async countFailedCode(userId: string): Promise<void> {
+    const { failedOtpAttempts } = await this.prisma.user.update({
+      where: { id: userId },
+      data: { failedOtpAttempts: { increment: 1 } },
+      select: { failedOtpAttempts: true },
+    });
+    if (failedOtpAttempts >= OTP_MAX_ATTEMPTS) {
+      await this.prisma.user.update({
+        where: { id: userId },
+        data: {
+          otpLockedUntil: new Date(Date.now() + OTP_LOCK_MINUTES * 60_000),
+        },
+      });
     }
   }
 
@@ -206,12 +251,7 @@ export class AuthService {
     const user = await this.prisma.user.findUnique({ where: { email } });
     if (!user) throw new BadRequestException(coded('OTP_INVALID'));
 
-    if (user.otpLockedUntil && user.otpLockedUntil > new Date()) {
-      const mins = Math.ceil(
-        (user.otpLockedUntil.getTime() - Date.now()) / 60000,
-      );
-      throw new ForbiddenException(coded('OTP_LOCKED', { mins }));
-    }
+    this.assertCodeNotLocked(user);
 
     const valid =
       !!user.emailVerificationToken &&
@@ -220,16 +260,7 @@ export class AuthService {
       user.emailVerificationExpiry >= new Date();
 
     if (!valid) {
-      const attempts = user.failedOtpAttempts + 1;
-      await this.prisma.user.update({
-        where: { id: user.id },
-        data: {
-          failedOtpAttempts: attempts,
-          ...(attempts >= OTP_MAX_ATTEMPTS && {
-            otpLockedUntil: new Date(Date.now() + OTP_LOCK_MINUTES * 60_000),
-          }),
-        },
-      });
+      await this.countFailedCode(user.id);
       throw new BadRequestException(coded('OTP_INVALID'));
     }
 
@@ -352,6 +383,7 @@ export class AuthService {
       }
       throw new UnauthorizedException(coded('INVALID_CREDENTIALS'));
     }
+    this.assertNotBanned(user);
 
     if (user.failedLoginAttempts > 0 || user.lockedUntil) {
       await this.prisma.user.update({
@@ -418,7 +450,7 @@ export class AuthService {
       throw new UnauthorizedException(coded('REFRESH_REVOKED'));
     }
     const revokedAt = Number(
-      (await this.redis.client.get(`auth:revoked:${payload.sub}`)) ?? 0,
+      (await this.redis.client.get(sessionsRevokedKey(payload.sub))) ?? 0,
     );
     if (revokedAt && (payload.iat ?? 0) * 1000 < revokedAt) {
       throw new UnauthorizedException(coded('SESSION_SIGNED_OUT'));
@@ -439,7 +471,7 @@ export class AuthService {
     await this.redis.client.set(`auth:deny:${jti}`, '1', 'EX', ttl);
   }
 
-  /** Revoke one refresh token, or every refresh token issued so far. */
+  /** Revoke one refresh token, or every token (access and refresh) issued so far. */
   async logout(userId: string, refreshToken?: string, everywhere = false) {
     if (refreshToken) {
       try {
@@ -458,7 +490,7 @@ export class AuthService {
     if (everywhere) {
       const refreshDays = 45 * 24 * 3600;
       await this.redis.client.set(
-        `auth:revoked:${userId}`,
+        sessionsRevokedKey(userId),
         String(Date.now()),
         'EX',
         refreshDays,
@@ -580,11 +612,12 @@ export class AuthService {
       const guest = guestUserId
         ? await this.prisma.user.findFirst({
             where: { id: guestUserId, isGuest: true },
-            select: { id: true },
+            select: { id: true, isBanned: true, banReason: true },
           })
         : null;
 
       if (guest) {
+        this.assertNotBanned(guest);
         user = await this.prisma.user.update({
           where: { id: guest.id },
           data: {
@@ -638,6 +671,7 @@ export class AuthService {
         'mail.sendNewUserNotificationEmail',
       );
     } else {
+      this.assertNotBanned(user);
       const patch: {
         isEmailVerified?: boolean;
         googleId?: string;
@@ -716,13 +750,19 @@ export class AuthService {
     locale?: unknown,
   ) {
     const user = await this.prisma.user.findUnique({ where: { email } });
+    if (!user || user.isGuest)
+      throw new BadRequestException(coded('OTP_INVALID'));
+    this.assertCodeNotLocked(user);
+
     const valid =
-      user &&
-      !user.isGuest &&
+      !!user.passwordResetToken &&
       user.passwordResetToken === code &&
-      user.passwordResetExpiry &&
+      !!user.passwordResetExpiry &&
       user.passwordResetExpiry >= new Date();
-    if (!valid) throw new BadRequestException(coded('OTP_INVALID'));
+    if (!valid) {
+      await this.countFailedCode(user.id);
+      throw new BadRequestException(coded('OTP_INVALID'));
+    }
 
     await this.prisma.user.update({
       where: { id: user.id },
@@ -730,6 +770,8 @@ export class AuthService {
         password: await bcrypt.hash(newPassword, 12),
         passwordResetToken: null,
         passwordResetExpiry: null,
+        failedOtpAttempts: 0,
+        otpLockedUntil: null,
         failedLoginAttempts: 0,
         lockedUntil: null,
         isEmailVerified: true,

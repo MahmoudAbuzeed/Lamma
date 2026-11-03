@@ -2,10 +2,11 @@ import { Controller, Get, Header } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ConfigService } from '@nestjs/config';
 import { SkipThrottle } from '@nestjs/throttler';
+import { SKIP_ALL_THROTTLERS } from '../common/throttlers';
 import { decodePem, getPublicJwk } from './jwt-keys.util';
 
 @ApiTags('discovery')
-@SkipThrottle()
+@SkipThrottle(SKIP_ALL_THROTTLERS)
 @Controller('auth')
 export class JwksController {
   constructor(private readonly config: ConfigService) {}

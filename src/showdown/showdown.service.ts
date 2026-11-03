@@ -32,6 +32,18 @@ interface BotJob {
   key: string;
 }
 
+/**
+ * Removes both players only if both are still queued, so a player who lost a
+ * race for the same opponent stays queued. 1 = paired, 0 = the caller was
+ * already taken by someone else, -1 = the opponent was taken.
+ */
+const PAIR_LUA = `
+  if not redis.call('ZSCORE', KEYS[1], ARGV[1]) then return 0 end
+  if not redis.call('ZSCORE', KEYS[1], ARGV[2]) then return -1 end
+  redis.call('ZREM', KEYS[1], ARGV[1], ARGV[2])
+  return 1
+`;
+
 /** Real-time 1v1 matchmaking: a Redis queue per (lang, quiz), bot opponent after 10 s. */
 @Injectable()
 export class ShowdownService {
@@ -84,8 +96,15 @@ export class ShowdownService {
     const waiting = await this.redis.client.zrange(key, 0, 1);
     const opponent = waiting.find((u) => u !== userId);
     if (opponent) {
-      const removed = await this.redis.client.zrem(key, opponent, userId);
-      if (removed === 2) {
+      const paired = (await this.redis.client.eval(
+        PAIR_LUA,
+        1,
+        key,
+        userId,
+        opponent,
+      )) as number;
+      if (paired === 0) return { queued: true };
+      if (paired === 1) {
         await this.redis.client.del(
           `showdown:waiting:${userId}`,
           `showdown:waiting:${opponent}`,

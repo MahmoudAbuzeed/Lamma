@@ -95,6 +95,10 @@ export class QuizController {
 
   @ApiBearerAuth('bearer')
   @UseGuards(JwtAuthGuard)
+  @Throttle({
+    medium: { limit: 10, ttl: 10_000 },
+    long: { limit: 300, ttl: 3_600_000 },
+  })
   @Post(':id/plays')
   @ApiOperation({ summary: 'Submit a solo play; the server scores it' })
   play(

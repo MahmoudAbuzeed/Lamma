@@ -164,7 +164,9 @@ export class PaymobProvider implements PaymentProvider {
       .createHmac('sha512', secret)
       .update(this.hmacString(obj))
       .digest('hex');
-    return digest === provided;
+    const a = Buffer.from(digest);
+    const b = Buffer.from(provided);
+    return a.length === b.length && crypto.timingSafeEqual(a, b);
   }
 
   hmacString(obj: Record<string, unknown>): string {

@@ -63,7 +63,11 @@ export class DiscoveryService {
   ) {
     const term = q.trim().slice(0, 100);
     if (term.length < 2) return { items: [], query: term };
-    const limit = Math.min(opts.limit ?? 20, 50);
+    const requested = Math.trunc(opts.limit ?? 20);
+    const limit =
+      Number.isFinite(requested) && requested >= 1
+        ? Math.min(requested, 50)
+        : 20;
     const rows = await this.prisma.$queryRaw<QuizCardRow[]>`
       SELECT ${CARD},
              GREATEST(similarity(q."title", ${term}), similarity(COALESCE(q."description", ''), ${term}) * 0.7)

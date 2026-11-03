@@ -10,6 +10,7 @@ import { Cron } from '@nestjs/schedule';
 import {
   BillingCycle,
   PaymentProvider as PaymentProviderEnum,
+  Prisma,
   SubscriptionStatus,
 } from '@prisma/client';
 import { PrismaService, CRON_LOCK } from '../prisma/prisma.service';
@@ -190,6 +191,48 @@ export class SubscriptionService {
     event: NormalizedSubscriptionEvent,
   ): Promise<void> {
     this.logger.log(`webhook ${event.provider} → ${event.type}`);
+    // One-time purchases grant time counted from now, so a replay would grant
+    // it again; renewing events carry the provider's own period end instead.
+    const oneTime =
+      event.type === 'daypass_paid' || event.type === 'subscription_activated';
+    if (oneTime && event.providerOrderId)
+      return this.once(event.provider, `order-${event.providerOrderId}`, () =>
+        this.dispatch(event),
+      );
+    return this.dispatch(event);
+  }
+
+  /** Runs `fn` for the first delivery of an event key; the claim is released if `fn` fails so a retry can apply it. */
+  private async once(
+    provider: PaymentProviderId,
+    eventKey: string,
+    fn: () => Promise<void>,
+  ): Promise<void> {
+    try {
+      await this.prisma.processedPaymentEvent.create({
+        data: { provider, eventKey },
+      });
+    } catch (err) {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
+        this.logger.warn(`webhook ${provider} ${eventKey} already applied`);
+        return;
+      }
+      throw err;
+    }
+    try {
+      await fn();
+    } catch (err) {
+      await this.prisma.processedPaymentEvent
+        .delete({ where: { provider_eventKey: { provider, eventKey } } })
+        .catch(() => undefined);
+      throw err;
+    }
+  }
+
+  private dispatch(event: NormalizedSubscriptionEvent): Promise<void> {
     switch (event.type) {
       case 'subscription_activated':
         return this.onActivated(event);
@@ -206,7 +249,7 @@ export class SubscriptionService {
       case 'daypass_paid':
         return this.onDayPass(event);
       default:
-        return;
+        return Promise.resolve();
     }
   }
 
@@ -341,6 +384,15 @@ export class SubscriptionService {
       `daypass-${event.providerOrderId ?? Date.now()}`,
       event.provider,
     );
+  }
+
+  async adminGrantDays(adminId: string, userId: string, days: number) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true },
+    });
+    if (!user) throw new NotFoundException(coded('USER_NOT_FOUND'));
+    return this.grantProDays(userId, days, `admin-${adminId}-${Date.now()}`);
   }
 
   /** Also used by admins and referrals: extends an existing non-renewing grant, never shortens a paid plan. */

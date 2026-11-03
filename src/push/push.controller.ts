@@ -38,7 +38,7 @@ export class PushController {
   }
 
   @Delete('devices/:token')
-  unregister(@Param('token') token: string) {
-    return this.push.unregister(token);
+  unregister(@CurrentUser('id') userId: string, @Param('token') token: string) {
+    return this.push.unregister(userId, token);
   }
 }

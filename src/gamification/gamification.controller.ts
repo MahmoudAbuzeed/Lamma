@@ -1,4 +1,5 @@
 import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { IsBoolean, IsOptional } from 'class-validator';
 import {
   ApiBearerAuth,
   ApiOperation,
@@ -15,6 +16,11 @@ import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { Lang, ReqLocale, SUPPORTED_LOCALES } from '../i18n';
 import type { Locale } from '../i18n';
+
+class LeaguePreferenceDto {
+  /** Omitted means opted in. */
+  @IsOptional() @IsBoolean() enabled?: boolean;
+}
 
 @ApiTags('gamification')
 @Controller()
@@ -63,13 +69,14 @@ export class GamificationController {
   @Post('leagues/preference')
   async leaguePreference(
     @CurrentUser('id') userId: string,
-    @Body() body: { enabled: boolean },
+    @Body() body: LeaguePreferenceDto,
   ) {
+    const enabled = body.enabled !== false;
     await this.leagues['prisma'].user.update({
       where: { id: userId },
-      data: { leaguesEnabled: body?.enabled !== false },
+      data: { leaguesEnabled: enabled },
     });
-    return { enabled: body?.enabled !== false };
+    return { enabled };
   }
 
   @ApiBearerAuth('bearer')

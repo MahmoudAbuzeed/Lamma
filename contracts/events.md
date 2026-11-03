@@ -86,7 +86,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `badge:unlocked` | `{ badges: [{ slug, level, name, description, nameAr, nameEn, icon, xpReward }], xpGain, serverNow }` (`name`/`description` in the user's locale) |
 | `progress` | `{ streak, missions, xp, serverNow }` after a live match |
 | `server:restart` | `{ inSeconds, serverNow }` — reconnect with backoff |
-| `error` | `{ code, message, reason? }` (`message` localized from the handshake `Accept-Language`; `reason` is the English cause) |
+| `error` | `{ code, message, reason? }` (`message` localized from the handshake `Accept-Language`; `reason` is the English cause: `missing token`, `refresh token`, `user unavailable`, `email not verified`, `session signed out`, or a JWT error) |
 
 ## Phases and timing
 

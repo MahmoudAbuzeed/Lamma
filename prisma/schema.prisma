@@ -106,6 +106,16 @@ model Subscription {
   @@unique([provider, providerSubscriptionId])
 }
 
+/// One-time purchases a webhook has already applied, so a provider retry or a
+/// replayed webhook never grants the same order twice.
+model ProcessedPaymentEvent {
+  provider  PaymentProvider
+  eventKey  String
+  createdAt DateTime        @default(now())
+
+  @@id([provider, eventKey])
+}
+
 enum PaymentProvider {
   REVENUECAT
   PAYMOB

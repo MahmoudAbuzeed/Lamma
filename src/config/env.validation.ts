@@ -32,6 +32,10 @@ export const envValidationSchema = Joi.object({
   SIGNUP_POW_HMAC_SECRET: optionalString,
   SIGNUP_POW_DIFFICULTY: Joi.number().optional(),
   MAX_SIGNUPS_PER_IP_24H: Joi.number().optional(),
+  SHUTDOWN_GRACE_MS: Joi.number().min(0).optional(),
+  LOG_LEVEL: Joi.string()
+    .valid('fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent')
+    .optional(),
 
   SMTP_HOST: optionalString,
   SMTP_PORT: Joi.number().optional(),

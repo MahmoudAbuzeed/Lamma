@@ -158,4 +158,93 @@ describe('FeatureFlagService', () => {
       expect(service.isEnabled('any-flag')).toBe(true);
     });
   });
+
+  describe('isExplicitlyEnabled', () => {
+    it('is true only for a flag that exists and is on', async () => {
+      prisma.featureFlag.findMany.mockResolvedValue([
+        { key: 'payments', enabled: true },
+        { key: 'gifting', enabled: false },
+      ]);
+      await service.refreshCache();
+
+      expect(service.isExplicitlyEnabled('payments')).toBe(true);
+      expect(service.isExplicitlyEnabled('gifting')).toBe(false);
+      expect(service.isExplicitlyEnabled('missing')).toBe(false);
+      expect(service.isEnabled('missing')).toBe(true);
+    });
+
+    it('follows update() immediately', async () => {
+      prisma.featureFlag.update.mockResolvedValue({});
+      await service.update('payments', true);
+      expect(service.isExplicitlyEnabled('payments')).toBe(true);
+      await service.update('payments', false);
+      expect(service.isExplicitlyEnabled('payments')).toBe(false);
+    });
+  });
+
+  describe('TTL refresh', () => {
+    let now: number;
+    let nowSpy: jest.SpyInstance<number, []>;
+    const flush = () => new Promise((r) => setImmediate(r));
+
+    beforeEach(async () => {
+      now = 1_800_000_000_000;
+      nowSpy = jest.spyOn(Date, 'now').mockImplementation(() => now);
+      prisma.featureFlag.findMany.mockResolvedValue([
+        { key: 'rooms', enabled: true },
+      ]);
+      await service.refreshCache();
+      prisma.featureFlag.findMany.mockClear();
+    });
+    afterEach(() => nowSpy.mockRestore());
+
+    it('does not re-read within 30 s', () => {
+      now += 29_999;
+      service.isEnabled('rooms');
+      service.isExplicitlyEnabled('rooms');
+      expect(prisma.featureFlag.findMany).not.toHaveBeenCalled();
+    });
+
+    it('re-reads once after 30 s without blocking the read', async () => {
+      now += 30_000;
+      prisma.featureFlag.findMany.mockResolvedValue([
+        { key: 'rooms', enabled: false },
+      ]);
+      expect(service.isEnabled('rooms')).toBe(true);
+      expect(service.isExplicitlyEnabled('rooms')).toBe(true);
+      expect(prisma.featureFlag.findMany).toHaveBeenCalledTimes(1);
+      await flush();
+      expect(service.isEnabled('rooms')).toBe(false);
+      expect(prisma.featureFlag.findMany).toHaveBeenCalledTimes(1);
+    });
+
+    it('converges on a change made by another instance', async () => {
+      now += 31_000;
+      prisma.featureFlag.findMany.mockResolvedValue([
+        { key: 'rooms', enabled: false },
+        { key: 'payments', enabled: true },
+      ]);
+      service.isExplicitlyEnabled('payments');
+      await flush();
+      expect(service.isExplicitlyEnabled('payments')).toBe(true);
+      expect(service.isEnabled('rooms')).toBe(false);
+    });
+
+    it('lets a later read retry after a failed refresh', async () => {
+      const finallySpy = jest.spyOn(Promise.prototype, 'finally');
+      try {
+        now += 30_000;
+        prisma.featureFlag.findMany.mockRejectedValueOnce(new Error('db blip'));
+        expect(service.isEnabled('rooms')).toBe(true);
+        const background = finallySpy.mock.results[0].value as Promise<void>;
+        await background.catch(() => undefined);
+      } finally {
+        finallySpy.mockRestore();
+      }
+      prisma.featureFlag.findMany.mockResolvedValue([]);
+      service.isEnabled('rooms');
+      expect(prisma.featureFlag.findMany).toHaveBeenCalledTimes(2);
+      expect(service.isEnabled('rooms')).toBe(true);
+    });
+  });
 });

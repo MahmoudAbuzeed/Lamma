@@ -3,6 +3,43 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.8.1 (2026-11-03)
+Hardening found by the new test suite. No new routes and no response-shape changes.
+- `POST /leagues/preference` validates its body (`{ enabled?: boolean }`); an unknown field or a
+  non-boolean `enabled` is 400 `VALIDATION` (previously `"no"` switched leagues on).
+- Auth: `POST /auth/reset-password` locks after 5 wrong codes for 15 min (403 `OTP_LOCKED`,
+  shared with the sign-up code counter). `login`, `google/mobile` and `apple/mobile` refuse a
+  banned account with 403 `ACCOUNT_SUSPENDED` / `ACCOUNT_SUSPENDED_REASON`. After `logout
+  { everywhere: true }`, access tokens issued before it are rejected with 401
+  `SESSION_SIGNED_OUT` on every route and at the socket handshake (they used to live until
+  expiry). `GET /auth/jwks` and the provider webhooks are no longer rate-limited.
+- Socket handshake: an email account that has not verified its address is refused like on
+  REST; the `error` event `reason` can now be `email not verified` or `session signed out`.
+- `POST /quizzes/:id/plays` is limited to 10 per 10 s and 300 per hour per client (429
+  `RATE_LIMITED`). Each answer's `latencyMs` counts as at least 250 ms and at most the item
+  timer; the stored `durationMs` (and leaderboard `bestTimeMs`) is clamped server-side.
+- Answer checking: an mcq / true_false / drag_bucket item answered without the expected field
+  (`optionId`, boolean `value`, bucket) is wrong, and `drag_order` requires an array. ORDER_UP
+  documents must use contiguous `orderIndex` values `0..n-1`; anything else is an
+  `INVALID_DOCUMENT` problem.
+- Invites: an invite addressed to one user (`toUserId`) only admits that user; a single-use
+  invite or invite link can be consumed once even under concurrent accepts. Accepting your own
+  link is 409 `OWN_INVITE_LINK` and a blocked user gets 403 `USER_BLOCKED` before the
+  expiry check.
+- `DELETE /push/devices/:token` only removes the caller's own device.
+- Payments: a replayed one-time purchase webhook (day pass or one-time plan) is acknowledged
+  with 200 and grants nothing more.
+- Live: a match that stays PAUSED for 60 s now aborts, as documented. A Showdown player who
+  loses a race for the same opponent stays queued and gets a bot after 10 s.
+- LiveKit tokens for audio-only participants (spectators, public rooms, video off) no longer
+  fail with 500.
+- Admin and curation 404s instead of 500: `PATCH /admin/users/:id` (`USER_NOT_FOUND`),
+  `PUT /admin/feature-flags/:key` (`NOT_FOUND`), `POST /admin/billing/users/:id/grant-days`
+  (`USER_NOT_FOUND`), `PUT /admin/billing/capabilities/:planSlug/:key` (`PLAN_NOT_FOUND`),
+  `POST /admin/curation/curators` and `/editors` (`USER_NOT_FOUND`, `SUBCATEGORY_NOT_FOUND`,
+  `CATEGORY_NOT_FOUND`). `DELETE /curation/quizzes/:id/pick/:type` with an unknown type is 400
+  `VALIDATION`. `GET /search` treats a bad `limit` as 20 (max 50).
+
 ## 0.8.0 (2026-11-03)
 - AI packs ("surprise me"): `POST /packs/ai { lang?, categoryId? }` builds a themed bundle of
   3–5 quizzes for the caller (`status` READY right away for the rules fallback, PENDING while

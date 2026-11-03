@@ -18,7 +18,9 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
-    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "test:e2e": "jest --config ./test/jest-e2e.json --runInBand",
+    "test:int": "jest --config ./test/jest-int.json --runInBand",
+    "test:all": "jest && npm run test:int && npm run test:e2e",
     "db:migrate": "prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
     "db:seed": "prisma db seed",
@@ -130,9 +132,52 @@
       "^(\\.\\.?/.*)\\.js$": "$1"
     },
     "collectCoverageFrom": [
-      "**/*.(t|j)s"
+      "**/*.ts",
+      "!**/*.spec.ts",
+      "!**/*.module.ts",
+      "!**/dto/**",
+      "!main.ts",
+      "!**/*.d.ts"
     ],
     "coverageDirectory": "../coverage",
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "coverageThreshold": {
+      "global": {
+        "lines": 80
+      },
+      "./src/quiz/quiz-document.ts": {
+        "lines": 90
+      },
+      "./src/mode/mode-rules.ts": {
+        "lines": 90
+      },
+      "./src/mode/bingo.ts": {
+        "lines": 90
+      },
+      "./src/scoring/scoring.ts": {
+        "lines": 90
+      },
+      "./src/answer-match/normalize.ts": {
+        "lines": 90
+      },
+      "./src/studio/grid.ts": {
+        "lines": 90
+      },
+      "./src/studio/aliases.ts": {
+        "lines": 90
+      },
+      "./src/studio/draft-coerce.ts": {
+        "lines": 90
+      },
+      "./src/studio/import-parser.ts": {
+        "lines": 90
+      },
+      "./src/common/parsers/extract-json-object.ts": {
+        "lines": 90
+      },
+      "./src/subscription/plans.config.ts": {
+        "lines": 90
+      }
+    }
   }
 }

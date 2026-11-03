@@ -39,16 +39,29 @@ Dev users (password `Passw0rd!`): `admin@dev.local`, `tester1@dev.local`, `teste
 Checks before handing anything over (all green as of 2026-11-03):
 
 ```bash
-npx tsc -p tsconfig.build.json --noEmit && npm run lint && npx jest && npm run contracts:check
+npx tsc -p tsconfig.build.json --noEmit && npm run lint && npx jest --coverage && npm run contracts:check
+npm run test:int && npm run test:e2e        # need postgres + redis from docker compose; no API process
 ```
 
-Smokes (headless clients against a running API; each prints `… SMOKE PASSED`; all run in CI):
-`tools/smoke-auth.sh`, `npm run ref:play -- --studio`, `tools/smoke-media.ts`,
-`tools/smoke-platform.ts`, `tools/smoke-gamification.ts`, `tools/smoke-live.ts`,
-`tools/smoke-payments.ts`, `tools/smoke-auth-hardening.ts`, `tools/smoke-modes.ts`,
-`tools/smoke-studio-helpers.ts`, `tools/smoke-packs.ts`, `tools/smoke-i18n.ts`. Run a TypeScript smoke with
-`npx ts-node -P tsconfig.seed.json tools/<name>.ts`. `tools/smoke-real-services.ts` needs real
-keys in the API's environment and is run by the user. Load: `k6 run tools/load/k6-live.js`.
+Tests, three layers, all in CI:
+- **Unit** `src/**/*.spec.ts` next to the source; hand mocks from `test/kit/mocks.ts`
+  (`makePrisma`, `makeRedis`, `makeFlags`, `makeConfig`, `makeQueue`, `makeRealtime`).
+  `--coverage` enforces 80% lines overall and 90% on the pure modules (package.json `jest`).
+- **Integration** `test/integration/*.int-spec.ts`: Lua compare-and-set, throttler storage,
+  advisory locks, raw-SQL leaderboards, badge metrics, league finalize, BullMQ.
+- **E2E** `test/e2e/*.e2e-spec.ts`: the full AppModule in-process (`createTestApp` in
+  `test/kit/app.ts`, same `configureApp` pipeline as `main.ts`) with supertest and socket.io-client;
+  mail, AI and Google/Apple verifiers are fakes (`test/kit/fakes/`). Every file exports `COVERS`
+  (`'METHOD /path'`), and `route-coverage.e2e-spec.ts` fails when a served route has no test, so
+  a new endpoint needs an e2e test in the same change.
+- Integration and e2e run against a separate database `lamma_test` and Redis DB 1, created,
+  migrated and seeded by `test/kit/global-setup.ts`; `LAMMA_TEST_DB` / `LAMMA_TEST_REDIS_DB`
+  pick others for parallel runs. Actors get a unique `X-Forwarded-For`, so throttles and the
+  signup limit behave as in production without sleeps.
+
+`tools/smoke-real-services.ts` needs real keys in the API's environment and is run by the user.
+`npm run ref:play` is the mobile developer's reference client (not run in CI; the e2e suite
+covers its checks). Load: `k6 run tools/load/k6-live.js`.
 Admin console: `cd admin && npm install && npm run dev` (port 5180, proxies `/api`).
 
 Restart pattern used in this repo (foreground `sleep` and `timeout` are not available here):
@@ -65,9 +78,10 @@ src/            NestJS modules (see docs/ARCHITECTURE.md §2): auth, subscriptio
 prisma/         schema, migrations, seed*.ts (CommonJS via tsconfig.seed.json)
 contracts/      VERSION, CHANGELOG, openapi.json, schemas/, events.md, answer-match.md, vectors.json, fixtures/
 docs/           TODO.md, ARCHITECTURE.md, MOBILE_HANDOFF.md
-tools/          smokes, reference client, contracts export, load/k6-live.js
+test/           kit/ (harness, actors, sockets, mocks, fakes), integration/, e2e/
+tools/          smoke-real-services.ts, reference client, contracts export, load/k6-live.js
 admin/          React/Vite admin console (own package.json; excluded from the root tsconfig)
-.github/        ci.yml (lint, tsc, jest, migrations, contracts, build, every smoke, admin build), deploy-backend.yml
+.github/        ci.yml (lint, tsc, unit+coverage, migrations, contracts, admin build, build, integration, e2e), deploy-backend.yml
 ```
 
 ## Rules that bite
@@ -85,9 +99,13 @@ admin/          React/Vite admin console (own package.json; excluded from the ro
   Phase transitions are Lua compare-and-set on `phaseSeq`; timers are BullMQ delayed jobs.
   **BullMQ job ids must not contain `:`** (use `-`). Socket clients must wait for the `hello`
   event before `room:join` (the connect ack arrives before auth finishes).
-- **Anti-abuse in dev.** Guests and sign-ups count toward 5 per IP per 24 h; local smokes burn it
-  (`DELETE FROM "SignupAttempt"` locally, or send `X-Forwarded-For` per client as k6 does).
-  Rate limits: 10/s, 60/10 s, 300/60 s per user or IP, plus per-route `@Throttle`.
+- **Anti-abuse in dev.** Guests and sign-ups count toward 5 per IP per 24 h; manual local runs
+  burn it (`DELETE FROM "SignupAttempt"` locally, or send `X-Forwarded-For` per client as k6 and
+  the e2e kit do). Rate limits: 10/s, 60/10 s, 300/60 s per IP (the global guard runs before
+  JWT auth, so `req.user` is not set yet), plus per-route `@Throttle`. A bare `@SkipThrottle()`
+  skips nothing because the throttlers are named: use `@SkipThrottle(SKIP_ALL_THROTTLERS)`.
+- **Socket.IO adapter channels are scoped per Redis DB** (`redis-io.adapter.ts`); pub/sub is
+  global across DBs, so without it a test app shutting down disconnects a dev server's sockets.
 - **Prettier reflows code**, so after any scripted/exact-string edit re-verify with grep; CI runs
   eslint with the prettier rule.
 - **Migrations** follow the Architecto rules: enum changes `DROP DEFAULT` → `ALTER TYPE … USING` →

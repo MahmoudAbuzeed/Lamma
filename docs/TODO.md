@@ -20,7 +20,7 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 
 ## 4. Modes not yet live
 - [x] Trivia Bingo scoring (solo `GET /quizzes/:id/bingo-card` + `cardSeed`; live `match:bingo_card`/`match:bingo`, first line ends the match)
-- [x] Team mode verified in a live smoke (`tools/smoke-modes.ts`)
+- [x] Team mode verified live (`test/e2e/socket-match.e2e-spec.ts`)
 
 ## 5. Studio and AI helpers from the plan
 - [x] Auto-aliases for typed answers (rule-based + AI) — `POST /studio/aliases`
@@ -36,7 +36,7 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 
 ## 7. Real-service verification
 - [ ] AI paths (draft, pre-review, referee, aliases, clues, image suggestion, moderation, handwriting) against real Claude — **needs you**: the assistant is not allowed to read key values. Run:
-  `export ANTHROPIC_API_KEY=… AZURE_SPEECH_KEY=… AZURE_SPEECH_REGION=…` (from Architecto `backend/.env`), start the API (`npx nest start`), then `npx ts-node -P tsconfig.seed.json tools/smoke-real-services.ts` (≈ $0.10 of Claude + a few seconds of Azure). For live recaps and host voice, also run `tools/smoke-live.ts` with the keys and grep the log for `match:recap` / `tts`.
+  `export ANTHROPIC_API_KEY=… AZURE_SPEECH_KEY=… AZURE_SPEECH_REGION=…` (from Architecto `backend/.env`), start the API (`npx nest start`), then `npx ts-node -P tsconfig.seed.json tools/smoke-real-services.ts` (≈ $0.10 of Claude + a few seconds of Azure). For live recaps and host voice, also drive a room match with the keys set (`k6 run tools/load/k6-live.js -e ROOMS=1 -e PLAYERS=2`) and grep the log for `match:recap` / `tts`.
 - [ ] Azure TTS/STT paths — covered by the same script (TTS → ffmpeg → STT loop)
 - [ ] Firebase push — needs a Firebase project + `FIREBASE_SERVICE_ACCOUNT_B64`; none exists yet
 
@@ -45,7 +45,7 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [x] `docs/ARCHITECTURE.md`; handoff v0.7; contracts 0.7.1 (CHANGELOG + openapi 134 paths)
 - [x] Product named Lamma (لمّة): Swagger title, mail sender and templates, admin console, package names, docs; contracts 0.7.1
 - [x] Identifiers renamed trivia → lamma (2026-11-03): repo folder `lamma-backend`, compose containers/volumes/Postgres credentials, CI and `deploy-backend.yml` names, infra stack `live/lamma-prod`, JWT kid defaults, temp-dir prefix. The `trivia-bingo` mode slug and the generic noun stay
-- [x] Localization (2026-11-03): locales `ar-EG` (default) / `ar` (fusha, replaces `ar-SA`) / `en`; `src/i18n` catalogues; errors localized by `code`; mail (RTL), push, host lines, AI prompts, catalogue fields, plans; `ar-SA` data migration; contracts 0.8.0; `tools/smoke-i18n.ts`
+- [x] Localization (2026-11-03): locales `ar-EG` (default) / `ar` (fusha, replaces `ar-SA`) / `en`; `src/i18n` catalogues; errors localized by `code`; mail (RTL), push, host lines, AI prompts, catalogue fields, plans; `ar-SA` data migration; contracts 0.8.0; `test/e2e/i18n.e2e-spec.ts`
 - [x] Prisma upgrade evaluation (5.22 → latest) — see `docs/ARCHITECTURE.md` §10: go 5→6→7 before production; 8 is still an RC; seeds must leave CommonJS first
 
 ## 9. Infrastructure as code
@@ -55,10 +55,24 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [x] Minimal admin web console (React/Vite) in `admin/` — login (admin only), overview + AI usage, users (trust, ban, grant Pro days), feature flags, review queue, reports, audit log. `cd admin && npm install && npm run dev` (port 5180, proxies `/api` to 127.0.0.1:3100); `npm run build` in CI. Build verified; the browser pass against the API was blocked by the local Docker hang below.
 
 ## 11. AI packs ("surprise me", 2026-11-03)
-- [x] `pack` module: `POST /packs/ai`, `GET /packs/ai/:id`, `GET /packs/ai/mine`, feedback, admin list + retract, console page; `ai_packs` flag (fail-closed, seeded off); `lamma_ai` system author; two migrations (`PlayContext.PACK`, `AiPack`/`AiPackItem`); worker on `ai-pack`; hourly sweep; `tools/smoke-packs.ts` in CI; contracts 0.8.0; handoff v0.8
+- [x] `pack` module: `POST /packs/ai`, `GET /packs/ai/:id`, `GET /packs/ai/mine`, feedback, admin list + retract, console page; `ai_packs` flag (fail-closed, seeded off); `lamma_ai` system author; two migrations (`PlayContext.PACK`, `AiPack`/`AiPackItem`); worker on `ai-pack`; hourly sweep; `test/e2e/packs.e2e-spec.ts` in CI; contracts 0.8.0; handoff v0.8
 - [ ] Real-service check of an AI pack (theme pick, generation, verifier) — **needs you**: with `ANTHROPIC_API_KEY` exported, turn `ai_packs` on in the admin console, request a pack as a signed-in dev user, confirm a `GENERATED` item appears, is readable only by that user and absent from discover/search/daily; `tools/smoke-real-services.ts` covers it when run with keys
 - [ ] Roadmap candidates (see the plan): live host that reacts, group packs for rooms, explanations on every item, shareable recap cards, smarter Showdown bot
 
+## 12. Test suite (2026-11-04)
+- [x] Unit (`src/**/*.spec.ts`), integration (`test/integration/`), e2e (`test/e2e/`) layers with a shared kit in `test/kit/`; `npm run test:int`, `test:e2e`, `test:all`; coverage gate 80% lines overall, 90% on the pure modules; all in CI
+- [x] Every served route has an e2e test (`route-coverage.e2e-spec.ts` reads OpenAPI and the Express router); socket suites for rooms, every format live, Bingo, teams and Showdown; all 50 fixtures scored end to end
+- [x] The 11 CI smokes were ported assertion by assertion into the e2e suite and deleted; `smoke-real-services.ts`, the reference client and k6 stay
+- [x] Bugs fixed with failing tests first (contracts 0.8.1): PAUSED matches never aborted; Showdown race loser stuck; mcq/true_false/drag answers without the field scored correct, ORDER_UP gaps accepted; webhook replays re-granted day passes, non-constant-time Paymob HMAC; mission and badge XP paid twice under concurrency; reset code had no lockout, social login ignored bans, access tokens outlived logout-everywhere (REST and socket), unverified accounts could open a socket; `LocalDriver` sibling-directory escape, invites not bound to their addressee and not atomic; client-sent play timing trusted, no throttle on plays; LiveKit audio-only tokens 500; bare `@SkipThrottle()` skipped nothing; AI packs built from the wrong theme; several admin/curation 500s now 404/400; `POST /leagues/preference` unvalidated; push device delete not owner-scoped; Socket.IO adapter channels shared across Redis DBs
+- [ ] Per-route throttles key by IP, never by user (global guard runs before JWT auth; see the note below)
+- [ ] Official `wager-party` mode can never score: `wager.min` is 0, so the clamp keeps every bet at 0 while the score is 0
+- [ ] Sanitized documents may leak answers: MAP `regions[].label` equals the prompt in the fixtures; `explanation` and PICTURE_BOX `doc.media` order are kept (contract decision)
+- [ ] Leaderboard `me.rank` / play `rank` count only strictly higher scores while `entries` break ties by time, so they can disagree
+- [ ] Inline (non-DTO) bodies skip `forbidNonWhitelisted`: `POST /studio/imports/document`, `POST /rooms/:id/invites`, LiveKit mute/kick, admin capability PUT (adding DTOs changes OpenAPI)
+- [ ] AI-draft quota is spent before the AI call (a 503 still uses a unit); `QUIZ_HAS_NO_ITEMS` is unreachable behind schema `minItems`
+- [ ] `coerceDraft` keeps a `defaultInput` that is not in `allowedInputs`; whitespace-only comments are stored empty; concurrent favorites can hit the unique constraint (500)
+- [ ] `mode_builder` only gates `POST /modes`; `leagues`/`badges`/`daily_dose`/`playlists` flags are client-only by design (decide if the server should enforce them)
+
 ## Local environment note (2026-11-03, later)
-- Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke incl. `tools/smoke-packs.ts` passes against it. Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
+- Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke passed against it before the smokes were replaced by the e2e suite (section 12). Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
 - Per-route `@Throttle` limits currently key by IP for signed-in users too: the global `UserThrottlerGuard` runs before `JwtAuthGuard`, so `req.user` is unset in `getTracker()`. Worth fixing before launch (decode the bearer in the tracker).

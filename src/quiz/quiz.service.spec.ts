@@ -1,0 +1,1202 @@
+import { readFileSync } from 'fs';
+import { resolve } from 'path';
+import {
+  BadRequestException,
+  ForbiddenException,
+  HttpException,
+  NotFoundException,
+} from '@nestjs/common';
+import type { QuizFormat } from '@prisma/client';
+import {
+  makeAudit,
+  makeFlags,
+  makePrisma,
+  makeQueue,
+  makeRedis,
+} from '../../test/kit/mocks';
+import { JsonSchemaService } from '../common/schema/json-schema.service';
+import { mergeRules, OFFICIAL_MODES } from '../mode/mode-rules';
+import { PlayScoreItem, scorePlay } from '../scoring/scoring';
+import { LAMMA_AI_USERNAME } from '../pack/pack.constants';
+import { QUEUES } from '../queue/queue.constants';
+import {
+  computeAnswerKeys,
+  type Item,
+  type QuizDocument,
+} from './quiz-document';
+import { emptyDocument, estimateSeconds, QuizService } from './quiz.service';
+
+const FIXTURES = resolve(__dirname, '../../contracts/fixtures');
+const fixture = (id: string): QuizDocument =>
+  (
+    JSON.parse(readFileSync(resolve(FIXTURES, `${id}.json`), 'utf8')) as {
+      doc: QuizDocument;
+    }
+  ).doc;
+
+async function expectCode(
+  p: Promise<unknown>,
+  type: new (...args: any[]) => HttpException,
+  code: string,
+): Promise<Record<string, any>> {
+  const err = await p.then(
+    () => null,
+    (e: unknown) => e,
+  );
+  expect(err).toBeInstanceOf(type);
+  const body = (err as HttpException).getResponse() as Record<string, any>;
+  expect(body.code).toBe(code);
+  return body;
+}
+
+const modeBySlug = (slug: string) => {
+  const m = OFFICIAL_MODES.find((x) => x.slug === slug);
+  if (!m) throw new Error(`no mode ${slug}`);
+  return {
+    id: `mode-${slug}`,
+    slug,
+    applicableFormats: m.applicableFormats,
+    rules: m.rules,
+  };
+};
+
+interface QuizMeta {
+  id: string;
+  authorId: string;
+  status: string;
+  format: QuizFormat;
+  difficulty: string;
+  publishedVersion: number;
+  draftVersion: number;
+  publishedAt: Date | null;
+  collaborators: Array<{ userId: string }>;
+}
+
+function harness(
+  opts: {
+    doc?: QuizDocument;
+    quiz?: Partial<QuizMeta>;
+    published?: boolean;
+    user?: Record<string, unknown> | null;
+    flags?: Record<string, boolean>;
+    aiAvailable?: boolean;
+    packGrant?: boolean;
+    leaderboard?: { bestScore: number; bestTimeMs: number | null } | null;
+  } = {},
+) {
+  const doc = opts.doc ?? fixture('classic-1');
+  const meta: QuizMeta = {
+    id: 'q1',
+    authorId: 'author',
+    status: 'LAB',
+    format: doc.format,
+    difficulty: 'MEDIUM',
+    publishedVersion: 1,
+    draftVersion: 2,
+    publishedAt: new Date('2026-11-01T00:00:00Z'),
+    collaborators: [],
+    ...opts.quiz,
+  };
+  const card = {
+    ...meta,
+    author: { id: meta.authorId, name: 'A', username: 'author_u' },
+  };
+  const prisma = makePrisma({
+    quiz: {
+      findUnique: jest.fn(({ select }: { select?: Record<string, unknown> }) =>
+        Promise.resolve(
+          select && 'plays' in select && !('title' in select)
+            ? { plays: 0, avgScorePct: 0 }
+            : select && 'author' in select
+              ? card
+              : meta,
+        ),
+      ),
+      count: jest.fn().mockResolvedValue(0),
+      update: jest.fn().mockResolvedValue({}),
+      create: jest.fn((args: { data: Record<string, unknown> }) =>
+        Promise.resolve({ id: 'new-quiz', ...args.data }),
+      ),
+      findMany: jest.fn().mockResolvedValue([]),
+    },
+    quizVersion: {
+      findUnique: jest.fn(() =>
+        Promise.resolve({
+          id: 'ver-1',
+          version: 1,
+          doc,
+          answerKeys: { salt: 's', items: {} },
+          publishedAt: (opts.published ?? true) ? new Date() : null,
+        }),
+      ),
+      update: jest.fn().mockResolvedValue({}),
+      create: jest.fn().mockResolvedValue({}),
+      upsert: jest.fn().mockResolvedValue({}),
+    },
+    user: {
+      findUnique: jest
+        .fn()
+        .mockResolvedValue(
+          opts.user === undefined
+            ? { isGuest: false, country: 'EG', trustLevel: 0, isAdmin: false }
+            : opts.user,
+        ),
+      update: jest.fn().mockResolvedValue({}),
+    },
+    quizPlay: { create: jest.fn().mockResolvedValue({ id: 'play-1' }) },
+    mode: { update: jest.fn().mockResolvedValue({}) },
+    leaderboardEntry: {
+      findUnique: jest.fn().mockResolvedValue(opts.leaderboard ?? null),
+      upsert: jest.fn().mockResolvedValue({}),
+      count: jest.fn().mockResolvedValue(0),
+      findMany: jest.fn().mockResolvedValue([]),
+    },
+    aiPackItem: {
+      findFirst: jest
+        .fn()
+        .mockResolvedValue(opts.packGrant ? { id: 'grant' } : null),
+      updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+    },
+    quizCollaborator: {
+      findMany: jest.fn().mockResolvedValue([]),
+      count: jest.fn().mockResolvedValue(0),
+      upsert: jest.fn().mockResolvedValue({}),
+      deleteMany: jest.fn().mockResolvedValue({ count: 1 }),
+    },
+  });
+  const flags = makeFlags(opts.flags);
+  const modes = {
+    getBySlugOrId: jest.fn((ref: string) => {
+      const slug = ref.replace(/^mode-/, '');
+      const m = OFFICIAL_MODES.find((x) => x.slug === slug);
+      if (!m) return Promise.reject(new NotFoundException());
+      return Promise.resolve(modeBySlug(slug));
+    }),
+    rulesOf: (m: { rules: unknown }) =>
+      mergeRules(m.rules as Parameters<typeof mergeRules>[0]),
+    list: jest.fn().mockResolvedValue([]),
+  };
+  const media = { manifestFor: jest.fn().mockResolvedValue([]) };
+  const ai = {
+    isAvailable: jest.fn().mockReturnValue(opts.aiAvailable ?? false),
+    generateJson: jest.fn(),
+  };
+  const queues = makeQueue();
+  const gamification = {
+    onPlay: jest.fn().mockResolvedValue({ level: 1 }),
+    onPublish: jest.fn().mockResolvedValue(undefined),
+  };
+  const redis = makeRedis();
+  const audit = makeAudit();
+  const entitlements = { has: jest.fn().mockResolvedValue(false) };
+  const service = new QuizService(
+    prisma as any,
+    flags as any,
+    new JsonSchemaService(),
+    modes as any,
+    media as any,
+    ai as any,
+    queues as any,
+    gamification as any,
+    redis as any,
+    audit as any,
+    entitlements as any,
+  );
+  return {
+    service,
+    prisma,
+    flags,
+    modes,
+    ai,
+    queues,
+    gamification,
+    redis,
+    audit,
+    doc,
+    meta,
+  };
+}
+
+function correctPayload(item: Item, doc: QuizDocument): Record<string, any> {
+  const inp = item.input;
+  switch (inp.kind) {
+    case 'typed':
+    case 'handwriting':
+    case 'voice':
+      return { text: item.answer!.canonical };
+    case 'mcq':
+      return { optionId: inp.correctOptionId };
+    case 'true_false':
+      return { value: inp.correct };
+    case 'tap_region':
+      return { regionId: item.regionId ?? item.poolOptionId };
+    case 'emoji':
+      return { emoji: inp.correctEmoji };
+    case 'slider':
+      return { value: inp.correctValue };
+    case 'point_map':
+      return { ...inp.correctPoint };
+    case 'drag_bucket':
+      return {
+        assignments: Object.fromEntries(
+          doc.items.map((i) => [i.id, i.bucketId]),
+        ),
+      };
+    case 'drag_order':
+      return {
+        order: [...doc.items]
+          .sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0))
+          .map((i) => i.id),
+      };
+    default:
+      return {};
+  }
+}
+
+const allCorrect = (doc: QuizDocument, latencyMs = 1000) =>
+  doc.items.map((i) => ({
+    itemId: i.id,
+    payload: correctPayload(i, doc),
+    latencyMs,
+  }));
+
+describe('QuizService', () => {
+  describe('helpers', () => {
+    it('emptyDocument uses the first input of the format', () => {
+      expect(emptyDocument('ORDER_UP')).toEqual({
+        version: 1,
+        format: 'ORDER_UP',
+        settings: { defaultInput: 'drag_order', allowedInputs: ['drag_order'] },
+        items: [],
+      });
+    });
+
+    it('estimateSeconds prefers the document time limit, else per-item with a 30 s floor', () => {
+      const doc = fixture('classic-1');
+      expect(estimateSeconds(doc)).toBe(120);
+      const noLimit = {
+        ...doc,
+        settings: { ...doc.settings, timeLimitSec: undefined },
+      };
+      expect(estimateSeconds(noLimit)).toBe(60);
+      expect(
+        estimateSeconds({ ...noLimit, items: noLimit.items.slice(0, 1) }),
+      ).toBe(30);
+      const grid = { ...fixture('grid-1') };
+      grid.settings = { ...grid.settings, timeLimitSec: undefined };
+      expect(estimateSeconds(grid)).toBe(Math.max(30, grid.items.length * 25));
+    });
+  });
+
+  describe('validateDocument', () => {
+    const { service } = harness();
+
+    it('returns the typed document when schema and semantics pass', () => {
+      const doc = fixture('mcq-1');
+      expect(service.validateDocument(doc, 'MULTIPLE_CHOICE')).toBe(doc);
+    });
+
+    it('rejects a schema violation with the list of schema errors', () => {
+      let body: any;
+      try {
+        service.validateDocument({ version: 1, format: 'CLASSIC' }, 'CLASSIC');
+      } catch (e) {
+        expect(e).toBeInstanceOf(BadRequestException);
+        body = (e as HttpException).getResponse();
+      }
+      expect(body.code).toBe('INVALID_DOCUMENT');
+      expect(body.errors.length).toBeGreaterThan(0);
+    });
+
+    it('rejects a document whose format differs from the quiz', () => {
+      let body: any;
+      try {
+        service.validateDocument(fixture('classic-1'), 'MULTIPLE_CHOICE');
+      } catch (e) {
+        body = (e as HttpException).getResponse();
+      }
+      expect(body).toMatchObject({
+        code: 'INVALID_DOCUMENT',
+        details: ['Document format does not match the quiz'],
+      });
+    });
+
+    it('rejects semantic problems the schema cannot see', () => {
+      const doc = fixture('classic-1');
+      doc.items[1].id = doc.items[0].id;
+      let body: any;
+      try {
+        service.validateDocument(doc, 'CLASSIC');
+      } catch (e) {
+        body = (e as HttpException).getResponse();
+      }
+      expect(body.code).toBe('INVALID_DOCUMENT');
+      expect(body.errors.join(' ')).toMatch(/duplicate|i1/i);
+    });
+
+    it('validateDocumentSchemaOnly reports a format mismatch without semantics', () => {
+      const doc = fixture('classic-1');
+      doc.items[1].id = doc.items[0].id;
+      expect(service.validateDocumentSchemaOnly(doc, 'CLASSIC')).toEqual([]);
+      expect(service.validateDocumentSchemaOnly(doc, 'GRID')).toEqual([
+        'format mismatch',
+      ]);
+    });
+  });
+
+  describe('drafts and access', () => {
+    it('createDraft is refused when the studio flag is off', async () => {
+      const h = harness({ flags: { studio: false } });
+      await expectCode(
+        h.service.createDraft('u1', { title: 'abc', format: 'CLASSIC' }),
+        ForbiddenException,
+        'STUDIO_OFF',
+      );
+    });
+
+    it('createDraft stores an empty document when none is given', async () => {
+      const h = harness();
+      const out = await h.service.createDraft('u1', {
+        title: 'abc',
+        format: 'SORTABLE',
+      });
+      expect(out.draftVersion).toBe(1);
+      expect(out.doc).toEqual(emptyDocument('SORTABLE'));
+      const data = h.prisma.quiz.create.mock.calls[0][0].data;
+      expect(data).toMatchObject({
+        authorId: 'u1',
+        lang: 'ar-EG',
+        difficulty: 'MEDIUM',
+        tags: [],
+        itemCount: 0,
+      });
+    });
+
+    it('createDraft keeps a semantically incomplete document but enforces the schema', async () => {
+      const h = harness();
+      const doc = fixture('classic-1');
+      doc.items[1].id = doc.items[0].id;
+      await expect(
+        h.service.createDraft('u1', {
+          title: 'abc',
+          format: 'CLASSIC',
+          doc: doc as any,
+        }),
+      ).resolves.toMatchObject({ doc });
+      await expectCode(
+        h.service.createDraft('u1', {
+          title: 'abc',
+          format: 'CLASSIC',
+          doc: { nope: true },
+        }),
+        BadRequestException,
+        'INVALID_DOCUMENT',
+      );
+    });
+
+    it('editing needs authorship or collaboration, and removed quizzes are gone', async () => {
+      await expectCode(
+        harness().service.getDraft('stranger', 'q1'),
+        ForbiddenException,
+        'QUIZ_ACCESS_DENIED',
+      );
+      await expectCode(
+        harness({ quiz: { status: 'REMOVED' } }).service.getDraft(
+          'author',
+          'q1',
+        ),
+        NotFoundException,
+        'QUIZ_NOT_FOUND',
+      );
+      const collab = harness({ quiz: { collaborators: [{ userId: 'c1' }] } });
+      const draft = await collab.service.getDraft('c1', 'q1');
+      expect(draft.draftVersion).toBe(2);
+      expect(draft.problems).toEqual([]);
+    });
+
+    it('only the author deletes; a collaborator gets NOT_QUIZ_AUTHOR', async () => {
+      const h = harness({ quiz: { collaborators: [{ userId: 'c1' }] } });
+      await expectCode(
+        h.service.remove('c1', 'q1'),
+        ForbiddenException,
+        'NOT_QUIZ_AUTHOR',
+      );
+      await expect(h.service.remove('author', 'q1')).resolves.toEqual({
+        removed: true,
+      });
+      expect(h.prisma.quiz.update.mock.calls[0][0].data.status).toBe('REMOVED');
+    });
+
+    it('getPublic hides non-public quizzes from everyone but the owner', async () => {
+      const review = harness({ quiz: { status: 'REVIEW' } });
+      await expectCode(
+        review.service.getPublic('q1', 'stranger'),
+        NotFoundException,
+        'QUIZ_NOT_FOUND',
+      );
+      await expectCode(
+        review.service.getPublic('q1'),
+        NotFoundException,
+        'QUIZ_NOT_FOUND',
+      );
+      const own = await review.service.getPublic('q1', 'author');
+      expect(own.doc).toBeTruthy();
+    });
+
+    it('getPublic sanitizes the document', async () => {
+      const h = harness({ doc: fixture('mcq-1') });
+      const out = await h.service.getPublic('q1');
+      for (const item of out.doc!.items) {
+        expect(item.input.correctOptionId).toBeUndefined();
+        expect(item.input.correct).toBeUndefined();
+      }
+      expect(out.answerKeys).toEqual({ salt: 's', items: {} });
+    });
+
+    it('an UNLISTED quiz opens through a pack grant only for the AI author', async () => {
+      const ai = harness({
+        quiz: { status: 'UNLISTED', authorId: 'lamma-ai' },
+        packGrant: true,
+      });
+      (ai.prisma.quiz.findUnique as jest.Mock).mockImplementation(() =>
+        Promise.resolve({
+          ...ai.meta,
+          author: { id: 'lamma-ai', username: LAMMA_AI_USERNAME },
+        }),
+      );
+      await expect(ai.service.getPublic('q1', 'u1')).resolves.toBeTruthy();
+
+      const creator = harness({
+        quiz: { status: 'UNLISTED' },
+        packGrant: true,
+      });
+      await expectCode(
+        creator.service.getPublic('q1', 'u1'),
+        NotFoundException,
+        'QUIZ_NOT_FOUND',
+      );
+    });
+
+    it('an unpublished quiz returns a null document', async () => {
+      const h = harness({ quiz: { publishedVersion: 0, status: 'LAB' } });
+      const out = await h.service.getPublic('q1');
+      expect(out).toMatchObject({ doc: null, answerKeys: null, myBest: null });
+    });
+
+    it('checkItem refuses an unpublished version to anyone but the author', async () => {
+      const h = harness({ published: false });
+      await expectCode(
+        h.service.checkItem('stranger', 'q1', {
+          version: 2,
+          itemId: 'i1',
+          payload: { text: 'x' },
+        }),
+        NotFoundException,
+        'QUIZ_VERSION_NOT_FOUND',
+      );
+      const own = await h.service.checkItem('author', 'q1', {
+        version: 2,
+        itemId: 'i1',
+        payload: { text: 'القاهرة' },
+      });
+      expect(own).toMatchObject({
+        isCorrect: true,
+        reveal: { text: 'القاهرة' },
+      });
+      await expectCode(
+        h.service.checkItem('author', 'q1', {
+          version: 2,
+          itemId: 'nope',
+          payload: {},
+        }),
+        NotFoundException,
+        'ITEM_NOT_FOUND',
+      );
+    });
+
+    it('leaderboard is only served for public statuses', async () => {
+      await expectCode(
+        harness({ quiz: { status: 'REVIEW' } }).service.leaderboard('q1', {}),
+        NotFoundException,
+        'QUIZ_NOT_FOUND',
+      );
+    });
+  });
+
+  describe('publish', () => {
+    it('refuses when the draft version row is missing', async () => {
+      const h = harness();
+      (h.prisma.quizVersion.findUnique as jest.Mock).mockResolvedValue(null);
+      await expectCode(
+        h.service.publish('author', 'q1'),
+        BadRequestException,
+        'NOTHING_TO_PUBLISH',
+      );
+    });
+
+    it('validates the draft fully before publishing', async () => {
+      const doc = fixture('classic-1');
+      doc.items[1].id = doc.items[0].id;
+      const h = harness({ doc, quiz: { status: 'DRAFT', publishedAt: null } });
+      await expectCode(
+        h.service.publish('author', 'q1'),
+        BadRequestException,
+        'INVALID_DOCUMENT',
+      );
+    });
+
+    it.each([
+      [0, 5],
+      [1, 11],
+      [2, 25],
+    ])(
+      'trust level %i: the first publish fails once %i quizzes went out this month',
+      async (trustLevel, limit) => {
+        const h = harness({
+          quiz: { status: 'DRAFT', publishedAt: null },
+          user: { trustLevel, isAdmin: false, isGuest: false },
+        });
+        (h.prisma.quiz.count as jest.Mock).mockResolvedValue(limit);
+        const body = await expectCode(
+          h.service.publish('author', 'q1'),
+          ForbiddenException,
+          'PUBLISH_QUOTA',
+        );
+        expect(body.params).toEqual({ limit });
+        const where = (h.prisma.quiz.count as jest.Mock).mock.calls[0][0].where;
+        expect(where.authorId).toBe('author');
+        expect(where.publishedAt.gte.getUTCDate()).toBe(1);
+
+        (h.prisma.quiz.count as jest.Mock).mockResolvedValue(limit - 1);
+        await expect(h.service.publish('author', 'q1')).resolves.toBeTruthy();
+      },
+    );
+
+    it('trust level 3 and admins are not counted; guests cannot publish', async () => {
+      const trusted = harness({
+        quiz: { status: 'DRAFT', publishedAt: null },
+        user: { trustLevel: 3, isAdmin: false, isGuest: false },
+      });
+      (trusted.prisma.quiz.count as jest.Mock).mockResolvedValue(10_000);
+      await expect(
+        trusted.service.publish('author', 'q1'),
+      ).resolves.toBeTruthy();
+
+      const admin = harness({
+        quiz: { status: 'DRAFT', publishedAt: null },
+        user: { trustLevel: 0, isAdmin: true, isGuest: false },
+      });
+      await admin.service.publish('author', 'q1');
+      expect(admin.prisma.quiz.count).not.toHaveBeenCalled();
+
+      const guest = harness({
+        quiz: { status: 'DRAFT', publishedAt: null },
+        user: { trustLevel: 0, isAdmin: false, isGuest: true },
+      });
+      await expectCode(
+        guest.service.publish('author', 'q1'),
+        ForbiddenException,
+        'GUEST_RESTRICTED',
+      );
+    });
+
+    it('a re-publish skips the quota and keeps the curation status', async () => {
+      const h = harness({ quiz: { status: 'FEATURED' }, aiAvailable: true });
+      (h.prisma.quiz.count as jest.Mock).mockResolvedValue(10_000);
+      await h.service.publish('author', 'q1');
+      expect(h.prisma.quiz.count).not.toHaveBeenCalled();
+      const update = (h.prisma.quiz.update as jest.Mock).mock.calls[0][0];
+      expect(update.data).toMatchObject({
+        status: 'FEATURED',
+        publishedVersion: 2,
+        draftVersion: 3,
+      });
+      expect(update.data.publishedAt).toBeUndefined();
+      expect(h.queues.add).not.toHaveBeenCalled();
+    });
+
+    it('a first publish goes to LAB without AI and to REVIEW with a pre-review job when AI is on', async () => {
+      const lab = harness({ quiz: { status: 'DRAFT', publishedAt: null } });
+      await lab.service.publish('author', 'q1');
+      const labData = (lab.prisma.quiz.update as jest.Mock).mock.calls[0][0]
+        .data;
+      expect(labData.status).toBe('LAB');
+      expect(labData.publishedAt).toBeInstanceOf(Date);
+      expect(labData.estimatedSeconds).toBe(120);
+      expect(lab.gamification.onPublish).toHaveBeenCalledWith('author');
+      const created = (lab.prisma.quizVersion.create as jest.Mock).mock
+        .calls[0][0].data;
+      expect(created).toMatchObject({ quizId: 'q1', version: 3 });
+      const sealed = (lab.prisma.quizVersion.update as jest.Mock).mock
+        .calls[0][0].data;
+      expect(sealed.answerKeys.items.i1).toHaveLength(
+        computeAnswerKeys(lab.doc).items.i1.length,
+      );
+
+      const review = harness({
+        quiz: { status: 'DRAFT', publishedAt: null },
+        aiAvailable: true,
+      });
+      await review.service.publish('author', 'q1');
+      expect(
+        (review.prisma.quiz.update as jest.Mock).mock.calls[0][0].data.status,
+      ).toBe('REVIEW');
+      const [queue, name, data, jobOpts] = review.queues.add.mock.calls[0];
+      expect([queue, name, data]).toEqual([
+        QUEUES.PRE_REVIEW,
+        'review',
+        { quizId: 'q1', version: 2 },
+      ]);
+      expect(jobOpts?.jobId).toBe('prereview-q1-2');
+      expect(jobOpts?.jobId).not.toContain(':');
+
+      const flagOff = harness({
+        quiz: { status: 'DRAFT', publishedAt: null },
+        aiAvailable: true,
+        flags: { ai_pre_review: false },
+      });
+      await flagOff.service.publish('author', 'q1');
+      expect(
+        (flagOff.prisma.quiz.update as jest.Mock).mock.calls[0][0].data.status,
+      ).toBe('LAB');
+    });
+  });
+
+  describe('collaborators and versions', () => {
+    it('addCollaborator enforces author-only, a reference, a real user, no self-add and a cap', async () => {
+      const h = harness({ quiz: { collaborators: [{ userId: 'c1' }] } });
+      await expectCode(
+        h.service.addCollaborator('c1', 'q1', { userId: 'x' }),
+        ForbiddenException,
+        'NOT_QUIZ_AUTHOR',
+      );
+      await expectCode(
+        h.service.addCollaborator('author', 'q1', {}),
+        BadRequestException,
+        'COLLABORATOR_REF_REQUIRED',
+      );
+      h.prisma.user.findFirst = jest.fn().mockResolvedValue({
+        id: 'g',
+        isGuest: true,
+        isBanned: false,
+      });
+      await expectCode(
+        h.service.addCollaborator('author', 'q1', { username: 'guesty' }),
+        NotFoundException,
+        'USER_NOT_FOUND',
+      );
+      h.prisma.user.findFirst = jest.fn().mockResolvedValue({
+        id: 'author',
+        isGuest: false,
+        isBanned: false,
+      });
+      await expectCode(
+        h.service.addCollaborator('author', 'q1', { userId: 'author' }),
+        BadRequestException,
+        'COLLABORATOR_IS_AUTHOR',
+      );
+      h.prisma.user.findFirst = jest.fn().mockResolvedValue({
+        id: 'c2',
+        isGuest: false,
+        isBanned: false,
+      });
+      (h.prisma.quizCollaborator.count as jest.Mock).mockResolvedValue(10);
+      await expectCode(
+        h.service.addCollaborator('author', 'q1', { userId: 'c2' }),
+        BadRequestException,
+        'COLLABORATOR_LIMIT',
+      );
+      (h.prisma.quizCollaborator.count as jest.Mock).mockResolvedValue(1);
+      await h.service.addCollaborator('author', 'q1', { userId: 'c2' });
+      expect(h.prisma.quizCollaborator.upsert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          create: { quizId: 'q1', userId: 'c2', role: 'CO_AUTHOR' },
+        }),
+      );
+    });
+
+    it('a collaborator may remove only themselves', async () => {
+      const h = harness({
+        quiz: { collaborators: [{ userId: 'c1' }, { userId: 'c2' }] },
+      });
+      await expectCode(
+        h.service.removeCollaborator('c1', 'q1', 'c2'),
+        ForbiddenException,
+        'NOT_QUIZ_AUTHOR',
+      );
+      await expect(
+        h.service.removeCollaborator('c1', 'q1', 'c1'),
+      ).resolves.toEqual({ removed: true });
+    });
+
+    it('versions flag the draft and the live one; a missing version is 404', async () => {
+      const h = harness();
+      h.prisma.quizVersion.findMany = jest.fn().mockResolvedValue([
+        { version: 2, itemCount: 6 },
+        { version: 1, itemCount: 6 },
+      ]);
+      await expect(h.service.versions('author', 'q1')).resolves.toEqual([
+        { version: 2, itemCount: 6, isDraft: true, isLive: false },
+        { version: 1, itemCount: 6, isDraft: false, isLive: true },
+      ]);
+      (h.prisma.quizVersion.findUnique as jest.Mock).mockResolvedValue(null);
+      await expectCode(
+        h.service.version('author', 'q1', 9),
+        NotFoundException,
+        'QUIZ_VERSION_NOT_FOUND',
+      );
+      await expectCode(
+        h.service.restoreVersion('author', 'q1', 9),
+        NotFoundException,
+        'QUIZ_VERSION_NOT_FOUND',
+      );
+    });
+
+    it('restore copies the older document into the draft with a changelog', async () => {
+      const h = harness();
+      await h.service.restoreVersion('author', 'q1', 1);
+      const call = (h.prisma.quizVersion.upsert as jest.Mock).mock.calls[0][0];
+      expect(call.where.quizId_version.version).toBe(2);
+      expect(call.update.changelog).toBe('Restored from v1');
+    });
+  });
+
+  describe('submitPlay', () => {
+    it('scores an all-correct play, pays XP and records the leaderboard', async () => {
+      const h = harness();
+      const res = await h.service.submitPlay('player', 'q1', {
+        version: 1,
+        modeId: 'classic',
+        answers: allCorrect(h.doc),
+        durationMs: 30_000,
+      });
+      expect(res.correct).toBe(h.doc.items.length);
+      expect(res.total).toBe(h.doc.items.length);
+      expect(res.perItem.every((p: any) => p.isCorrect)).toBe(true);
+      expect(res.xpAwarded).toBe(Math.min(200, Math.round(res.score / 50)));
+      expect(res.rank).toBe(1);
+      expect(res.bingo).toBeNull();
+      expect(h.prisma.user.update).toHaveBeenCalledWith({
+        where: { id: 'player' },
+        data: { xp: { increment: res.xpAwarded } },
+      });
+      expect(h.prisma.leaderboardEntry.upsert).toHaveBeenCalled();
+      expect(h.gamification.onPlay).toHaveBeenCalledWith(
+        'player',
+        false,
+        expect.objectContaining({ quizId: 'q1', context: 'SOLO' }),
+      );
+    });
+
+    it('rejects duplicate and unknown items', async () => {
+      const h = harness();
+      const a = allCorrect(h.doc);
+      await expectCode(
+        h.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: [a[0], a[0]],
+          durationMs: 5000,
+        }),
+        BadRequestException,
+        'DUPLICATE_ANSWER',
+      );
+      await expectCode(
+        h.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: [{ ...a[0], itemId: 'zz' }],
+          durationMs: 5000,
+        }),
+        BadRequestException,
+        'UNKNOWN_ITEM',
+      );
+    });
+
+    it('rejects a mode that does not apply to the format', async () => {
+      const h = harness();
+      await expectCode(
+        h.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'live-5',
+          answers: [],
+          durationMs: 0,
+        }),
+        BadRequestException,
+        'MODE_NOT_APPLICABLE',
+      );
+    });
+
+    it('an unpublished version is the author’s only, and never ranks', async () => {
+      const h = harness({ published: false });
+      await expectCode(
+        h.service.submitPlay('p', 'q1', {
+          version: 2,
+          modeId: 'classic',
+          answers: [],
+          durationMs: 0,
+        }),
+        NotFoundException,
+        'QUIZ_VERSION_NOT_FOUND',
+      );
+      const own = await h.service.submitPlay('author', 'q1', {
+        version: 2,
+        modeId: 'classic',
+        answers: allCorrect(h.doc),
+        durationMs: 9000,
+      });
+      expect(own.rank).toBeNull();
+      expect(h.prisma.leaderboardEntry.upsert).not.toHaveBeenCalled();
+    });
+
+    it('an UNLISTED quiz is playable by the author or through a pack grant', async () => {
+      const denied = harness({ quiz: { status: 'UNLISTED' } });
+      await expectCode(
+        denied.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: [],
+          durationMs: 0,
+        }),
+        NotFoundException,
+        'QUIZ_NOT_FOUND',
+      );
+      const granted = harness({
+        quiz: { status: 'UNLISTED' },
+        packGrant: true,
+      });
+      await expect(
+        granted.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: [],
+          durationMs: 0,
+          packId: '00000000-0000-4000-8000-000000000001',
+          context: 'PACK',
+        }),
+      ).resolves.toMatchObject({ correct: 0 });
+      expect(granted.prisma.aiPackItem.updateMany).toHaveBeenCalled();
+    });
+
+    it('unanswered items count toward the total; extra items do not', async () => {
+      const doc = fixture('classic-2');
+      const h = harness({ doc });
+      const regular = doc.items.filter((i) => !i.extra);
+      const res = await h.service.submitPlay('p', 'q1', {
+        version: 1,
+        modeId: 'classic',
+        answers: allCorrect(doc).slice(0, 1),
+        durationMs: 3000,
+      });
+      expect(res.total).toBe(regular.length);
+      expect(res.correct).toBe(1);
+    });
+
+    it('minefield and sudden death stop at the first wrong answer', async () => {
+      for (const slug of ['minefield', 'sudden-death']) {
+        const h = harness();
+        const answers = allCorrect(h.doc);
+        answers[1] = { ...answers[1], payload: { text: 'wrong' } };
+        const res = await h.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: slug,
+          answers,
+          durationMs: 10_000,
+        });
+        expect(res.correct).toBe(1);
+        const play = (h.prisma.quizPlay.create as jest.Mock).mock.calls[0][0]
+          .data;
+        expect(play.answers).toHaveLength(2);
+      }
+    });
+
+    it('guests, gave-up and unfinished plays never reach the leaderboard', async () => {
+      const cases: Array<[Record<string, unknown>, Record<string, unknown>]> = [
+        [{ isGuest: true, country: null }, {}],
+        [{ isGuest: false, country: 'EG' }, { gaveUp: true }],
+        [{ isGuest: false, country: 'EG' }, { finished: false }],
+      ];
+      for (const [user, extra] of cases) {
+        const h = harness({ user });
+        const res = await h.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: allCorrect(h.doc),
+          durationMs: 9000,
+          ...extra,
+        });
+        expect(res.rank).toBeNull();
+        expect(h.prisma.leaderboardEntry.upsert).not.toHaveBeenCalled();
+      }
+    });
+
+    it('a leaderboard entry only improves on a higher score or the same score faster', async () => {
+      const h = harness();
+      const first = await h.service.submitPlay('p', 'q1', {
+        version: 1,
+        modeId: 'classic',
+        answers: allCorrect(h.doc),
+        durationMs: 20_000,
+      });
+      const same = harness({
+        leaderboard: { bestScore: first.score, bestTimeMs: 10_000 },
+      });
+      await same.service.submitPlay('p', 'q1', {
+        version: 1,
+        modeId: 'classic',
+        answers: allCorrect(h.doc),
+        durationMs: 20_000,
+      });
+      expect(same.prisma.leaderboardEntry.upsert).not.toHaveBeenCalled();
+      const faster = harness({
+        leaderboard: { bestScore: first.score, bestTimeMs: 30_000 },
+      });
+      await faster.service.submitPlay('p', 'q1', {
+        version: 1,
+        modeId: 'classic',
+        answers: allCorrect(h.doc),
+        durationMs: 20_000,
+      });
+      expect(faster.prisma.leaderboardEntry.upsert).toHaveBeenCalled();
+    });
+
+    it('a bingo mode needs a dealt card seed', async () => {
+      const h = harness({ doc: fixture('clickable-5') });
+      await expectCode(
+        h.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'trivia-bingo',
+          answers: [],
+          durationMs: 0,
+        }),
+        BadRequestException,
+        'BINGO_CARD_REQUIRED',
+      );
+      const tiny = fixture('clickable-4');
+      tiny.pool = tiny.pool!.slice(0, 3);
+      const small = harness({ doc: tiny });
+      await expectCode(
+        small.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'trivia-bingo',
+          answers: [],
+          durationMs: 0,
+          cardSeed: 'abcdefgh',
+        }),
+        BadRequestException,
+        'BINGO_POOL_TOO_SMALL',
+      );
+    });
+
+    describe('client timing is not trusted', () => {
+      const perItem = mergeRules(modeBySlug('sudden-death').rules);
+      const localScore = (doc: QuizDocument, latencyMs: number) =>
+        scorePlay(
+          doc.items.map((i): PlayScoreItem => ({
+            itemId: i.id,
+            isCorrect: true,
+            latencyMs,
+            difficulty: i.difficulty ?? 'MEDIUM',
+          })),
+          perItem,
+          perItem.timer.seconds * 1000,
+        ).score;
+
+      it('a claimed zero latency scores as the fastest plausible answer, not instant', async () => {
+        const h = harness();
+        const res = await h.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'sudden-death',
+          answers: allCorrect(h.doc, 0),
+          durationMs: 10_000,
+        });
+        expect(res.score).toBeLessThan(localScore(h.doc, 0));
+        expect(res.score).toBe(localScore(h.doc, 250));
+      });
+
+      it('an honest latency is scored as sent', async () => {
+        const h = harness();
+        const res = await h.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'sudden-death',
+          answers: allCorrect(h.doc, 1800),
+          durationMs: 60_000,
+        });
+        expect(res.score).toBe(localScore(h.doc, 1800));
+      });
+
+      it('the stored duration is at least the time the answers took', async () => {
+        const h = harness();
+        await h.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: allCorrect(h.doc, 2000),
+          durationMs: 0,
+        });
+        const play = (h.prisma.quizPlay.create as jest.Mock).mock.calls[0][0]
+          .data;
+        expect(play.durationMs).toBe(h.doc.items.length * 2000);
+        const lb = (h.prisma.leaderboardEntry.upsert as jest.Mock).mock
+          .calls[0][0];
+        expect(lb.create.bestTimeMs).toBe(h.doc.items.length * 2000);
+      });
+
+      it('zero latencies and zero duration still cost the per-answer floor', async () => {
+        const h = harness();
+        await h.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: allCorrect(h.doc, 0),
+          durationMs: 0,
+        });
+        const play = (h.prisma.quizPlay.create as jest.Mock).mock.calls[0][0]
+          .data;
+        expect(play.durationMs).toBe(h.doc.items.length * 250);
+      });
+
+      it('under a per-item timer the duration cannot exceed every item timing out', async () => {
+        const h = harness();
+        await h.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'sudden-death',
+          answers: allCorrect(h.doc, 60_000),
+          durationMs: 7_000_000,
+        });
+        const play = (h.prisma.quizPlay.create as jest.Mock).mock.calls[0][0]
+          .data;
+        expect(play.durationMs).toBe(h.doc.items.length * 10_000);
+      });
+    });
+  });
+
+  describe('dispute', () => {
+    const typedDoc = () => {
+      const doc = fixture('classic-1');
+      doc.items[0].answer = { canonical: 'القاهرة', aliases: ['Cairo'] };
+      return doc;
+    };
+
+    it('is capped per user per day', async () => {
+      const h = harness({ doc: typedDoc() });
+      const day = new Date().toISOString().slice(0, 10);
+      h.redis.store.kv.set(`dispute:p:${day}`, '20');
+      await expectCode(
+        h.service.dispute('p', 'q1', { itemId: 'i1', typed: 'x' }),
+        ForbiddenException,
+        'DISPUTE_LIMIT',
+      );
+    });
+
+    it('needs a published quiz, a known item and a typed input', async () => {
+      await expectCode(
+        harness({ quiz: { publishedVersion: 0 } }).service.dispute('p', 'q1', {
+          itemId: 'i1',
+          typed: 'x',
+        }),
+        NotFoundException,
+        'QUIZ_NOT_FOUND',
+      );
+      await expectCode(
+        harness({ published: false }).service.dispute('p', 'q1', {
+          itemId: 'i1',
+          typed: 'x',
+        }),
+        NotFoundException,
+        'QUIZ_VERSION_NOT_FOUND',
+      );
+      await expectCode(
+        harness().service.dispute('p', 'q1', { itemId: 'zz', typed: 'x' }),
+        NotFoundException,
+        'ITEM_NOT_FOUND',
+      );
+      await expectCode(
+        harness({ doc: fixture('mcq-2') }).service.dispute('p', 'q1', {
+          itemId: 'f1',
+          typed: 'x',
+        }),
+        BadRequestException,
+        'NOT_TYPED',
+      );
+    });
+
+    it('an answer the matcher accepts is reported as a match without a write', async () => {
+      const h = harness({ doc: typedDoc() });
+      await expect(
+        h.service.dispute('p', 'q1', { itemId: 'i1', typed: 'القاهره' }),
+      ).resolves.toMatchObject({ accepted: true, source: 'match' });
+      expect(h.prisma.$transaction).not.toHaveBeenCalled();
+    });
+
+    it('a near miss becomes an alias on the live version with fresh answer keys', async () => {
+      const h = harness({ doc: typedDoc() });
+      const out = await h.service.dispute('p', 'q1', {
+        itemId: 'i1',
+        typed: 'Cairoo',
+      });
+      expect(out).toMatchObject({
+        accepted: true,
+        source: 'fuzzy',
+        alias: 'Cairoo',
+      });
+      const live = (h.prisma.quizVersion.update as jest.Mock).mock.calls[0][0];
+      const item = live.data.doc.items.find((i: Item) => i.id === 'i1');
+      expect(item.answer.aliases).toEqual(['Cairo', 'Cairoo']);
+      expect(live.data.answerKeys.items.i1).toHaveLength(
+        computeAnswerKeys(live.data.doc).items.i1.length,
+      );
+      expect(live.data.answerKeys.items.i1.length).toBeGreaterThan(
+        computeAnswerKeys(typedDoc()).items.i1.length,
+      );
+      expect(h.audit.log).toHaveBeenCalledWith(
+        expect.objectContaining({ action: 'quiz.alias_added' }),
+      );
+    });
+
+    it('without the AI a different answer is rejected by the rules', async () => {
+      const h = harness({ doc: typedDoc() });
+      await expect(
+        h.service.dispute('p', 'q1', { itemId: 'i1', typed: 'Paris' }),
+      ).resolves.toMatchObject({ accepted: false, source: 'rules' });
+      expect(h.audit.log).toHaveBeenCalledWith(
+        expect.objectContaining({ action: 'quiz.dispute_rejected' }),
+      );
+    });
+
+    it('the AI referee can accept, and a failing AI falls back to the rules verdict', async () => {
+      const h = harness({ doc: typedDoc(), aiAvailable: true });
+      h.ai.generateJson.mockResolvedValueOnce({
+        data: { accepted: true, reason: 'same city', alias: ' Al Qahira ' },
+      });
+      await expect(
+        h.service.dispute('p', 'q1', { itemId: 'i1', typed: 'al qahira' }),
+      ).resolves.toEqual({
+        accepted: true,
+        source: 'ai',
+        alias: 'Al Qahira',
+        reason: 'same city',
+      });
+      h.ai.generateJson.mockRejectedValueOnce(new Error('down'));
+      await expect(
+        h.service.dispute('p', 'q1', { itemId: 'i1', typed: 'Paris' }),
+      ).resolves.toMatchObject({ accepted: false, source: 'rules' });
+    });
+  });
+
+  describe('analytics', () => {
+    it('locks per-item detail behind creatorAnalytics when subscriptions are on', async () => {
+      const h = harness({ flags: { subscription: true } });
+      h.prisma.quizPlay.aggregate = jest.fn().mockResolvedValue({
+        _count: { _all: 0 },
+        _avg: { durationMs: null, score: null },
+      });
+      h.prisma.quizPlay.groupBy = jest.fn().mockResolvedValue([]);
+      h.prisma.match.count = jest.fn().mockResolvedValue(0);
+      const out = await h.service.analytics('author', 'q1', {});
+      expect(out).toMatchObject({
+        items: null,
+        locked: 'creatorAnalytics',
+        days: 30,
+      });
+    });
+  });
+});

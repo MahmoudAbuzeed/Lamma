@@ -266,19 +266,24 @@ export class DailyService {
         create: { userId, missionId: m.id, progress: 1 },
       });
       if (row.progress >= rule.target && !row.completedAt) {
-        await this.prisma.$transaction([
-          this.prisma.missionProgress.update({
-            where: { id: row.id },
+        // Concurrent events can all see the target crossed; only the one that
+        // stamps completedAt pays.
+        const won = await this.prisma.$transaction(async (tx) => {
+          const { count } = await tx.missionProgress.updateMany({
+            where: { id: row.id, completedAt: null },
             data: { completedAt: new Date() },
-          }),
-          this.prisma.user.update({
+          });
+          if (count !== 1) return false;
+          await tx.user.update({
             where: { id: userId },
             data: {
               xp: { increment: m.rewardXp },
               coins: { increment: m.rewardCoins },
             },
-          }),
-        ]);
+          });
+          return true;
+        });
+        if (!won) continue;
         completed.push({
           slug: m.slug,
           rewardXp: m.rewardXp,

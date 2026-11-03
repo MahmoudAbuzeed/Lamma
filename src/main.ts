@@ -42,12 +42,12 @@ export function buildOpenApi(app: NestExpressApplication, issuer: string) {
   return SwaggerModule.createDocument(app, config);
 }
 
-async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
-    bufferLogs: true,
-  });
-  app.useLogger(app.get(Logger));
-
+/**
+ * The HTTP and socket pipeline shared by the server and the e2e harness, so
+ * tests exercise exactly what production runs. Returns the socket adapter so
+ * callers that own the app's lifetime can close its Redis connections.
+ */
+export function configureApp(app: NestExpressApplication): RedisIoAdapter {
   // One proxy hop (the ALB) so req.ip is the client, not the load balancer.
   app.set('trust proxy', 1);
   app.use(helmet({ contentSecurityPolicy: false }));
@@ -105,9 +105,20 @@ async function bootstrap() {
   ioAdapter.connectToRedis();
   app.useWebSocketAdapter(ioAdapter);
 
+  return ioAdapter;
+}
+
+async function bootstrap() {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    bufferLogs: true,
+  });
+  app.useLogger(app.get(Logger));
+
+  configureApp(app);
+
   app.enableShutdownHooks();
 
-  const port = configService.get<number>('PORT', 3000);
+  const port = app.get(ConfigService).get<number>('PORT', 3000);
   await app.listen(port, '0.0.0.0');
   app.get(Logger).log(`API listening on http://0.0.0.0:${port}/api`);
 }

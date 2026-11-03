@@ -117,11 +117,13 @@ export class PackGeneratorService {
     return Prisma.sql`(q."status"::text = ANY(${PUBLIC_STATUSES}) OR (q."status" = 'UNLISTED' AND q."authorId" = ${aiAuthorId} AND q."reviewNotes"->>'verdict' = 'pass' AND NOT EXISTS (SELECT 1 FROM "Report" r WHERE r."targetType" = 'QUIZ' AND r."targetId" = q."id" AND r."status" = 'OPEN')))`;
   }
 
+  /** `packId` is the pack being built, which must not count as one of its own recent themes. */
   async candidates(
     userId: string,
     lang: string,
     categoryId: string | undefined,
     seed: string,
+    packId?: string,
   ): Promise<ThemeCandidate[]> {
     const aiAuthorId = await this.limits.systemAuthorId();
     const prefix = this.langPrefix(lang);
@@ -159,6 +161,7 @@ export class PackGeneratorService {
           createdAt: { gte: since },
           subcategoryId: { not: null },
           status: { not: 'FAILED' },
+          ...(packId && { id: { not: packId } }),
         },
         select: { subcategoryId: true },
       }),
@@ -242,8 +245,15 @@ export class PackGeneratorService {
     categoryId: string | undefined,
     seed: string,
     limit = PACK_TARGET_ITEMS,
+    packId?: string,
   ): Promise<PackPrep | null> {
-    const candidates = await this.candidates(userId, lang, categoryId, seed);
+    const candidates = await this.candidates(
+      userId,
+      lang,
+      categoryId,
+      seed,
+      packId,
+    );
     const theme = pickTheme(candidates);
     if (!theme) return null;
     const picks = await this.picks(userId, lang, theme, seed, limit);
@@ -294,6 +304,8 @@ export class PackGeneratorService {
       pack.lang,
       pack.categoryId ?? undefined,
       pack.seed,
+      PACK_TARGET_ITEMS,
+      pack.id,
     );
     if (!prep) {
       await this.fail(pack, 'no_content', usage);

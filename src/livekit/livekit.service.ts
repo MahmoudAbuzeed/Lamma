@@ -9,6 +9,7 @@ import { ConfigService } from '@nestjs/config';
 import {
   AccessToken,
   RoomServiceClient,
+  TrackSource,
   TrackType,
   WebhookReceiver,
   WebhookEvent,
@@ -104,7 +105,7 @@ export class LivekitService {
       canSubscribe: true,
       canPublishData: false,
       canUpdateOwnMetadata: false,
-      canPublishSources: video ? undefined : (['microphone'] as never),
+      canPublishSources: video ? undefined : [TrackSource.MICROPHONE],
     });
     const token = await at.toJwt();
     const limits = await this.entitlements.limitsFor(userId);

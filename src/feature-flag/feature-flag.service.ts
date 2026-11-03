@@ -25,9 +25,13 @@ export class FeatureFlagService implements OnModuleInit {
     if (this.refreshing) return;
     if (Date.now() - this.lastLoadedAt < FeatureFlagService.TTL_MS) return;
     this.refreshing = true;
-    void this.refreshCache().finally(() => {
-      this.refreshing = false;
-    });
+    void this.refreshCache()
+      .catch((err: Error) =>
+        this.logger.warn(`Feature flag refresh failed: ${err.message}`),
+      )
+      .finally(() => {
+        this.refreshing = false;
+      });
   }
 
   async getAll() {

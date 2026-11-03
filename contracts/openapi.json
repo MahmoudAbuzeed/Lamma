@@ -5665,6 +5665,16 @@
             "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeaguePreferenceDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -6822,6 +6832,10 @@
         "properties": {}
       },
       "FriendRequestDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "LeaguePreferenceDto": {
         "type": "object",
         "properties": {}
       },

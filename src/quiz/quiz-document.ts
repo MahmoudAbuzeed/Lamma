@@ -284,6 +284,17 @@ export function validateDocumentSemantics(doc: QuizDocument): string[] {
     }
   });
 
+  // checkAnswer reads order[orderIndex], so the indices must be exactly 0..n-1.
+  if (
+    doc.format === 'ORDER_UP' &&
+    [...orderIdx].some(
+      (n) => !Number.isInteger(n) || n < 0 || n >= doc.items.length,
+    )
+  ) {
+    errors.push(
+      `orderIndex values must be 0..${doc.items.length - 1} with no gaps`,
+    );
+  }
   if (doc.format === 'MAP') {
     for (const r of doc.regions ?? [])
       if (!r.svgId) errors.push(`region ${r.id}: svgId required for MAP`);
@@ -436,16 +447,15 @@ export function checkAnswer(
         matchedKey: r.key,
       };
     }
-    case 'mcq':
-      return {
-        isCorrect: p.optionId === inp.correctOptionId,
-        closeness: p.optionId === inp.correctOptionId ? 1 : 0,
-      };
-    case 'true_false':
-      return {
-        isCorrect: p.value === inp.correct,
-        closeness: p.value === inp.correct ? 1 : 0,
-      };
+    case 'mcq': {
+      const ok =
+        typeof p.optionId === 'string' && p.optionId === inp.correctOptionId;
+      return { isCorrect: ok, closeness: ok ? 1 : 0 };
+    }
+    case 'true_false': {
+      const ok = typeof p.value === 'boolean' && p.value === inp.correct;
+      return { isCorrect: ok, closeness: ok ? 1 : 0 };
+    }
     case 'tap_region': {
       const expected = item.regionId ?? item.poolOptionId;
       const ok = typeof p.regionId === 'string' && p.regionId === expected;
@@ -457,11 +467,13 @@ export function checkAnswer(
     }
     case 'drag_bucket': {
       const assignments = (p.assignments ?? {}) as Record<string, string>;
-      const ok = assignments[item.id] === item.bucketId;
+      const ok =
+        typeof item.bucketId === 'string' &&
+        assignments[item.id] === item.bucketId;
       return { isCorrect: ok, closeness: ok ? 1 : 0 };
     }
     case 'drag_order': {
-      const order = (p.order ?? []) as string[];
+      const order = Array.isArray(p.order) ? (p.order as string[]) : [];
       const ok = order[item.orderIndex ?? -1] === item.id;
       return { isCorrect: ok, closeness: ok ? 1 : 0 };
     }

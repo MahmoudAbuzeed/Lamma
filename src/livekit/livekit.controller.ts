@@ -14,6 +14,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
+import { SKIP_ALL_THROTTLERS } from '../common/throttlers';
 import type { Request } from 'express';
 import { LivekitService } from './livekit.service';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
@@ -59,7 +60,7 @@ export class LivekitController {
   }
 
   @ApiExcludeEndpoint()
-  @SkipThrottle()
+  @SkipThrottle(SKIP_ALL_THROTTLERS)
   @Post('livekit/webhook')
   webhook(
     @Req() req: Request,

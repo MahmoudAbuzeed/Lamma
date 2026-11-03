@@ -10,7 +10,7 @@ import {
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { createHmac, randomBytes, timingSafeEqual } from 'crypto';
 import { mkdir, readFile, rm, stat, writeFile } from 'fs/promises';
-import { dirname, resolve } from 'path';
+import { dirname, resolve, sep } from 'path';
 
 export interface UploadTarget {
   url: string;
@@ -162,8 +162,9 @@ export class LocalDriver implements StorageDriver {
   }
 
   private path(key: string): string {
-    const p = resolve(this.dir, key);
-    if (!p.startsWith(resolve(this.dir))) throw new Error('invalid key');
+    const root = resolve(this.dir);
+    const p = resolve(root, key);
+    if (!p.startsWith(root + sep)) throw new Error('invalid key');
     return p;
   }
 

@@ -63,6 +63,12 @@ import { coded, DEFAULT_LOCALE, Locale, localeLabel, t } from '../i18n';
 
 const DISPUTES_PER_DAY = 20;
 
+/**
+ * Solo plays report their own timing, so a latency below a human reaction
+ * time is raised to this floor before it earns a speed bonus.
+ */
+export const MIN_ANSWER_MS = 250;
+
 const REFEREE_SYSTEM = `You are the referee of a trivia game. A player typed an answer that the matcher did not accept. Decide whether it should count as correct for the canonical answer. Accept: transliterations between Arabic and Latin script, alternative official or widely used names and nicknames, dialect spellings, unambiguous misspellings, a missing or extra article or title. Reject: a different entity, an answer that is only partly right, an answer that could mean several things, or a guess that merely shares letters. The input gives quizLang (the language of the quiz) and replyLang (the language of the player). Reply with JSON only: {"accepted":true|false,"reason":"short reason written in replyLang","alias":"the typed answer cleaned up, when accepted"}.`;
 
 export const PUBLIC_STATUSES: QuizStatus[] = [
@@ -670,6 +676,7 @@ export class QuizService {
       rules.timer.kind === 'perItem' ? rules.timer.seconds * 1000 : undefined;
     let wrongs = 0;
     let stopped = false;
+    let answeredMs = 0;
     const results: Array<{
       itemId: string;
       isCorrect: boolean;
@@ -723,11 +730,16 @@ export class QuizService {
           }
         }
       }
+      const latencyMs = Math.min(
+        Math.max(a.latencyMs, MIN_ANSWER_MS),
+        perItemTimeMs ?? Number.POSITIVE_INFINITY,
+      );
+      answeredMs += latencyMs;
       scored.push({
         itemId: item.id,
         isCorrect: check.isCorrect,
         closeness: check.closeness,
-        latencyMs: a.latencyMs,
+        latencyMs,
         difficulty: itemDifficulty(item, quiz.difficulty),
         wager: a.wager,
         extra: item.extra,
@@ -757,6 +769,14 @@ export class QuizService {
       score.score += bingoBonus;
       score.maxScore += lineBonus(card.size, rules.scoring.basePoints);
     }
+    // The play lasted at least as long as its answers took and, under a
+    // per-item timer, no longer than every item timing out.
+    const durationMs = Math.min(
+      Math.max(dto.durationMs, answeredMs),
+      perItemTimeMs
+        ? perItemTimeMs * doc.items.length
+        : Number.POSITIVE_INFINITY,
+    );
     const finished = dto.finished ?? true;
     const pct = score.total ? (score.correct / score.total) * 100 : 0;
     const xp = Math.min(200, Math.max(0, Math.round(score.score / 50)));
@@ -779,7 +799,7 @@ export class QuizService {
           maxScore: score.maxScore,
           correct: score.correct,
           total: score.total,
-          durationMs: dto.durationMs,
+          durationMs,
           finished,
           gaveUp: dto.gaveUp ?? false,
           answers: results as unknown as Prisma.InputJsonValue,
@@ -818,7 +838,7 @@ export class QuizService {
           !existing ||
           score.score > existing.bestScore ||
           (score.score === existing.bestScore &&
-            (existing.bestTimeMs ?? Infinity) > dto.durationMs);
+            (existing.bestTimeMs ?? Infinity) > durationMs);
         if (better) {
           await tx.leaderboardEntry.upsert({
             where: {
@@ -826,7 +846,7 @@ export class QuizService {
             },
             update: {
               bestScore: score.score,
-              bestTimeMs: dto.durationMs,
+              bestTimeMs: durationMs,
               country: user?.country ?? null,
             },
             create: {
@@ -834,7 +854,7 @@ export class QuizService {
               modeId: mode.id,
               userId,
               bestScore: score.score,
-              bestTimeMs: dto.durationMs,
+              bestTimeMs: durationMs,
               country: user?.country ?? null,
             },
           });

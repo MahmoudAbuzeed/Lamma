@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
+import { SKIP_ALL_THROTTLERS } from '../common/throttlers';
 import type { Request, Response } from 'express';
 import { MediaService } from './media.service';
 import { LocalDriver } from './storage';
@@ -31,7 +32,7 @@ const MIME_BY_EXT: Record<string, string> = {
 
 /** Only active with the local-disk media driver (development and CI). */
 @ApiExcludeController()
-@SkipThrottle()
+@SkipThrottle(SKIP_ALL_THROTTLERS)
 @Controller('files')
 export class FilesController {
   constructor(private readonly media: MediaService) {}

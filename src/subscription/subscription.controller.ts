@@ -6,6 +6,7 @@ import {
   HttpCode,
   HttpStatus,
   Logger,
+  NotFoundException,
   Param,
   Post,
   Put,
@@ -20,12 +21,17 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
+import { SKIP_ALL_THROTTLERS } from '../common/throttlers';
 import type { Request } from 'express';
 import { IsIn, IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
 import { SubscriptionService } from './subscription.service';
 import { PaymentProviderRegistry } from './providers/payment-provider.registry';
 import { EntitlementService } from './entitlement.service';
-import { CAPABILITY_KEYS, PAYMENT_PROVIDER_IDS } from './plans.config';
+import {
+  CAPABILITY_KEYS,
+  PAYMENT_PROVIDER_IDS,
+  getPlanBySlug,
+} from './plans.config';
 import type { CapabilityKey, PaymentProviderId } from './plans.config';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
@@ -108,7 +114,7 @@ export class SubscriptionController {
   // Webhooks are never flag-gated: in-flight payments must settle even if a
   // provider was just turned off in the admin console.
   @ApiExcludeEndpoint()
-  @SkipThrottle()
+  @SkipThrottle(SKIP_ALL_THROTTLERS)
   @Post('webhook/:provider')
   @HttpCode(HttpStatus.OK)
   async webhook(
@@ -168,11 +174,7 @@ export class AdminBillingController {
     @Param('id') userId: string,
     @Body() dto: GrantDaysDto,
   ) {
-    return this.subscriptions.grantProDays(
-      userId,
-      dto.days,
-      `admin-${adminId}-${Date.now()}`,
-    );
+    return this.subscriptions.adminGrantDays(adminId, userId, dto.days);
   }
 
   @Get('capabilities')
@@ -188,6 +190,8 @@ export class AdminBillingController {
   ) {
     if (!CAPABILITY_KEYS.includes(key as CapabilityKey))
       throw new BadRequestException(coded('CAPABILITY_UNKNOWN'));
+    if (!getPlanBySlug(planSlug))
+      throw new NotFoundException(coded('PLAN_NOT_FOUND'));
     return this.entitlements.setCapability(
       planSlug,
       key as CapabilityKey,

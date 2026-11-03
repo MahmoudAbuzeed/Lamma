@@ -16,6 +16,8 @@ import { RealtimeService } from './realtime.service';
 import { RoomService } from '../room/room.service';
 import { MatchEngine } from '../match/match.engine';
 import { ShowdownService } from '../showdown/showdown.service';
+import { RedisService } from '../redis/redis.service';
+import { sessionsRevokedKey } from '../auth/auth.service';
 import type { AnswerPayload } from '../quiz/quiz-document';
 import { Locale, resolveLocale, t } from '../i18n';
 import { fail, fromError } from './ack';
@@ -72,6 +74,7 @@ export class GameGateway
     private readonly rooms: RoomService,
     private readonly engine: MatchEngine,
     private readonly showdown: ShowdownService,
+    private readonly redis: RedisService,
   ) {}
 
   afterInit(server: Server) {
@@ -91,7 +94,8 @@ export class GameGateway
       inSeconds: 5,
       serverNow: Date.now(),
     });
-    await new Promise((r) => setTimeout(r, 2_000));
+    const graceMs = Number(process.env.SHUTDOWN_GRACE_MS ?? 2_000);
+    if (graceMs > 0) await new Promise((r) => setTimeout(r, graceMs));
     this.server?.disconnectSockets(true);
   }
 
@@ -101,13 +105,30 @@ export class GameGateway
       const header = client.handshake.headers?.authorization;
       const token = auth?.token ?? header?.replace(/^Bearer /i, '');
       if (!token) throw new Error('missing token');
-      const payload = this.jwt.verify<{ sub: string; typ?: string }>(token);
+      const payload = this.jwt.verify<{
+        sub: string;
+        typ?: string;
+        iat?: number;
+      }>(token);
       if (payload.typ === 'refresh') throw new Error('refresh token');
-      const user = await this.prisma.user.findUnique({
-        where: { id: payload.sub },
-        select: { id: true, name: true, isBanned: true, locale: true },
-      });
-      if (!user || user.isBanned) throw new Error('user unavailable');
+      const [user, revokedAt] = await Promise.all([
+        this.prisma.user.findUnique({
+          where: { id: payload.sub },
+          select: {
+            id: true,
+            name: true,
+            isBanned: true,
+            isEmailVerified: true,
+            locale: true,
+          },
+        }),
+        this.redis.client.get(sessionsRevokedKey(payload.sub)),
+      ]);
+      if (!user) throw new Error('user unavailable');
+      if (revokedAt && (payload.iat ?? 0) * 1000 < Number(revokedAt))
+        throw new Error('session signed out');
+      if (!user.isEmailVerified) throw new Error('email not verified');
+      if (user.isBanned) throw new Error('user unavailable');
       client.data.userId = user.id;
       client.data.name = user.name;
       client.data.locale = resolveLocale({

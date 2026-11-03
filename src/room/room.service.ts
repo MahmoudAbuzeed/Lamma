@@ -301,7 +301,7 @@ export class RoomService {
         const ok =
           inviteCode &&
           (inviteCode.toUpperCase() === room.code ||
-            (await this.consumeInvite(inviteCode, roomId)));
+            (await this.consumeInvite(inviteCode, roomId, userId)));
         if (!ok) throw new ForbiddenException(coded('ROOM_PRIVATE'));
       }
       const settings = this.settingsOf(room);
@@ -627,22 +627,32 @@ export class RoomService {
     };
   }
 
-  private async consumeInvite(code: string, roomId: string): Promise<boolean> {
+  private async consumeInvite(
+    code: string,
+    roomId: string,
+    userId: string,
+  ): Promise<boolean> {
     const invite = await this.prisma.invite.findUnique({
       where: { code: code.toUpperCase() },
     });
     if (
       !invite ||
       invite.roomId !== roomId ||
-      invite.expiresAt < new Date() ||
-      invite.uses >= invite.maxUses
+      (invite.toUserId && invite.toUserId !== userId)
     )
       return false;
-    await this.prisma.invite.update({
-      where: { id: invite.id },
-      data: { uses: { increment: 1 }, consumedAt: new Date() },
+    // The limits are re-checked inside the UPDATE so concurrent joins cannot
+    // both take the last use.
+    const now = new Date();
+    const { count } = await this.prisma.invite.updateMany({
+      where: {
+        id: invite.id,
+        expiresAt: { gt: now },
+        uses: { lt: invite.maxUses },
+      },
+      data: { uses: { increment: 1 }, consumedAt: now },
     });
-    return true;
+    return count === 1;
   }
 
   async resolveInvite(code: string) {

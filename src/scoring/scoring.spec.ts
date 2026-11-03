@@ -1,6 +1,7 @@
 import { mergeRules } from '../mode/mode-rules';
 import {
   closenessFromDistance,
+  maxItemPoints,
   scoreItem,
   scorePlay,
   speedMultiplier,
@@ -112,5 +113,179 @@ describe('scoring', () => {
     // below startAt (3), so no bonus yet. 1000 + 1000 + 1000 + 0 + 1000 (extra).
     expect(play.score).toBe(4000);
     expect(play.maxScore).toBe(4 * 1500);
+  });
+});
+
+describe('scoring edge cases', () => {
+  const base = {
+    isCorrect: true,
+    latencyMs: 0,
+    difficulty: 'EASY' as const,
+    streak: 0,
+  };
+
+  it('speed multiplier honours the exponent and clamps bad inputs', () => {
+    const fast = mergeRules({
+      scoring: { speed: { minFraction: 0.2, exponent: 2 } },
+    });
+    expect(speedMultiplier(5_000, 10_000, fast.scoring)).toBeCloseTo(0.4);
+    expect(speedMultiplier(-500, 10_000, rules.scoring)).toBeCloseTo(1);
+    expect(speedMultiplier(1_000, 0, rules.scoring)).toBe(1);
+    expect(speedMultiplier(1_000, -5, rules.scoring)).toBe(1);
+  });
+
+  it('streak multiplier follows a custom start and step', () => {
+    const cfg = mergeRules({
+      scoring: { streak: { startAt: 1, perStep: 0.25, cap: 0.6 } },
+    }).scoring;
+    expect(streakMultiplier(0, cfg)).toBe(0);
+    expect(streakMultiplier(1, cfg)).toBeCloseTo(0.25);
+    expect(streakMultiplier(2, cfg)).toBeCloseTo(0.5);
+    expect(streakMultiplier(3, cfg)).toBeCloseTo(0.6);
+  });
+
+  it('closeness is exact-only for a zero or negative tolerance', () => {
+    expect(closenessFromDistance(0, 0)).toBe(1);
+    expect(closenessFromDistance(0, -1)).toBe(1);
+    expect(closenessFromDistance(0.001, -1)).toBe(0);
+    expect(closenessFromDistance(100, 5)).toBe(0);
+  });
+
+  it('applies difficulty, speed, streak and closeness together', () => {
+    const r = scoreItem(
+      {
+        ...base,
+        difficulty: 'EXPERT',
+        latencyMs: 5_000,
+        timeLimitMs: 10_000,
+        streak: 4,
+        closeness: 0.5,
+      },
+      rules,
+    );
+    // 1000 * 2 * 0.75 * (1 + 0.2) * 0.5
+    expect(r.points).toBe(900);
+    expect(r.speedMult).toBeCloseTo(0.75);
+    expect(r.streakMult).toBeCloseTo(0.2);
+    expect(r.streakAfter).toBe(5);
+  });
+
+  it('falls back to a 1x multiplier for an unknown difficulty', () => {
+    const r = scoreItem(
+      { ...base, difficulty: 'LEGENDARY' as unknown as 'EASY' },
+      rules,
+    );
+    expect(r.points).toBe(1000);
+  });
+
+  it('wrong answers score the default zero penalty with no multipliers', () => {
+    expect(scoreItem({ ...base, isCorrect: false, streak: 9 }, rules)).toEqual({
+      points: 0,
+      speedMult: 0,
+      streakMult: 0,
+      streakAfter: 0,
+    });
+  });
+
+  describe('wager mode', () => {
+    const w = mergeRules({
+      timer: { kind: 'perItem', seconds: 20 },
+      wager: { enabled: true, min: 100, max: 500 },
+    });
+    it('clamps the wager up to the minimum and treats a missing one as 0', () => {
+      expect(scoreItem({ ...base, wager: 10 }, w).points).toBe(100);
+      expect(scoreItem({ ...base }, w).points).toBe(100);
+      expect(scoreItem({ ...base, isCorrect: false }, w).points).toBe(-100);
+    });
+    it('ignores speed, streak and closeness and carries the streak', () => {
+      const r = scoreItem(
+        { ...base, wager: 300, streak: 7, latencyMs: 19_000, closeness: 0.1 },
+        w,
+      );
+      expect(r).toEqual({
+        points: 300,
+        speedMult: 1,
+        streakMult: 0,
+        streakAfter: 8,
+      });
+    });
+    it('maxItemPoints is the wager max', () => {
+      expect(maxItemPoints('EXPERT', w)).toBe(500);
+    });
+    it('scorePlay lets a wager total go negative', () => {
+      const play = scorePlay(
+        [
+          {
+            itemId: 'a',
+            isCorrect: false,
+            latencyMs: 0,
+            difficulty: 'EASY',
+            wager: 400,
+          },
+          {
+            itemId: 'b',
+            isCorrect: true,
+            latencyMs: 0,
+            difficulty: 'EASY',
+            wager: 100,
+          },
+        ],
+        w,
+      );
+      expect(play.score).toBe(-300);
+      expect(play.maxScore).toBe(1000);
+    });
+  });
+
+  it('maxItemPoints includes the full streak bonus', () => {
+    expect(maxItemPoints('EASY', rules)).toBe(1500);
+    expect(maxItemPoints('HARD', rules)).toBe(2250);
+    expect(maxItemPoints('EXPERT', rules)).toBe(3000);
+  });
+
+  it('scorePlay floors a non-wager total at zero', () => {
+    const harsh = mergeRules({ scoring: { wrongPenalty: -500 } });
+    const play = scorePlay(
+      [
+        { itemId: 'a', isCorrect: true, latencyMs: 0, difficulty: 'EASY' },
+        { itemId: 'b', isCorrect: false, latencyMs: 0, difficulty: 'EASY' },
+        { itemId: 'c', isCorrect: false, latencyMs: 0, difficulty: 'EASY' },
+      ],
+      harsh,
+    );
+    expect(play.perItem.map((p) => p.points)).toEqual([1000, -500, -500]);
+    expect(play.score).toBe(0);
+  });
+
+  it('scorePlay applies the per-item time and reports the running streak', () => {
+    const play = scorePlay(
+      [
+        { itemId: 'a', isCorrect: true, latencyMs: 5_000, difficulty: 'EASY' },
+        { itemId: 'b', isCorrect: true, latencyMs: 10_000, difficulty: 'EASY' },
+        { itemId: 'c', isCorrect: false, latencyMs: 0, difficulty: 'EASY' },
+        { itemId: 'd', isCorrect: true, latencyMs: 0, difficulty: 'EASY' },
+      ],
+      rules,
+      10_000,
+    );
+    expect(play.perItem).toEqual([
+      { itemId: 'a', points: 750, isCorrect: true, streak: 1 },
+      { itemId: 'b', points: 500, isCorrect: true, streak: 2 },
+      { itemId: 'c', points: 0, isCorrect: false, streak: 0 },
+      { itemId: 'd', points: 1000, isCorrect: true, streak: 1 },
+    ]);
+    expect(play.score).toBe(2250);
+    expect(play.bestStreak).toBe(2);
+  });
+
+  it('scorePlay of nothing is all zeros', () => {
+    expect(scorePlay([], rules)).toEqual({
+      score: 0,
+      maxScore: 0,
+      correct: 0,
+      total: 0,
+      bestStreak: 0,
+      perItem: [],
+    });
   });
 });

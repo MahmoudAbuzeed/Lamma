@@ -7,6 +7,7 @@ import { LoggerModule } from 'nestjs-pino';
 import { envValidationSchema } from './config/env.validation';
 import { UserThrottlerGuard } from './common/guards/user-throttler.guard';
 import { RedisThrottlerStorage } from './common/throttler-redis.storage';
+import { THROTTLERS } from './common/throttlers';
 import { RedisService } from './redis/redis.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { RedisModule } from './redis/redis.module';
@@ -54,13 +55,15 @@ import { AppController } from './app.controller';
     LoggerModule.forRoot({
       pinoHttp: {
         transport:
-          process.env.NODE_ENV !== 'production'
+          process.env.NODE_ENV === 'development' || !process.env.NODE_ENV
             ? {
                 target: 'pino-pretty',
                 options: { colorize: true, singleLine: true },
               }
             : undefined,
-        level: process.env.NODE_ENV !== 'production' ? 'debug' : 'info',
+        level:
+          process.env.LOG_LEVEL ||
+          (process.env.NODE_ENV !== 'production' ? 'debug' : 'info'),
         autoLogging: {
           ignore: (req) => req.url === '/api/health',
         },
@@ -72,11 +75,7 @@ import { AppController } from './app.controller';
     ThrottlerModule.forRootAsync({
       inject: [RedisService],
       useFactory: (redis: RedisService) => ({
-        throttlers: [
-          { name: 'short', ttl: 1000, limit: 10 },
-          { name: 'medium', ttl: 10_000, limit: 60 },
-          { name: 'long', ttl: 60_000, limit: 300 },
-        ],
+        throttlers: [...THROTTLERS],
         storage: new RedisThrottlerStorage(redis.client),
       }),
     }),
