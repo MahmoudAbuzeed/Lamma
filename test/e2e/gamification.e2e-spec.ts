@@ -351,16 +351,35 @@ describe('gamification (e2e)', () => {
       expect(flags.get('daily_dose')).toBe(false);
     });
 
-    // These flags only switch client UI (docs/MOBILE_HANDOFF.md §2); the API keeps serving.
-    it.each([
-      '/leagues/me',
-      '/me/badges',
-      '/me/progress',
-      '/me/streak',
-      '/daily',
-    ])('GET %s still answers 200', async (path) => {
-      const res = await client(t, me).get(path);
-      expect(res.status).toBe(200);
+    it.each(['/leagues/me', '/me/badges', '/daily'])(
+      'GET %s is 403 FEATURE_UNAVAILABLE',
+      async (path) => {
+        const res = await client(t, me).get(path);
+        expect(res.status).toBe(403);
+        expect(res.body.code).toBe('FEATURE_UNAVAILABLE');
+      },
+    );
+
+    it('POST /leagues/preference is 403 FEATURE_UNAVAILABLE', async () => {
+      const res = await client(t, me).post('/leagues/preference', {
+        enabled: false,
+      });
+      expect(res.status).toBe(403);
+      expect(res.body.code).toBe('FEATURE_UNAVAILABLE');
+    });
+
+    it.each(['/me/progress', '/me/streak'])(
+      'GET %s still answers 200',
+      async (path) => {
+        const res = await client(t, me).get(path);
+        expect(res.status).toBe(200);
+      },
+    );
+
+    it('admins keep access for preview', async () => {
+      const admin = await asAdmin(t);
+      for (const path of ['/leagues/me', '/me/badges', '/daily'])
+        expect((await client(t, admin).get(path)).status).toBe(200);
     });
   });
 });

@@ -3,6 +3,48 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.8.2 (2026-11-04)
+Hardening, second pass. No new routes. Changes the app must act on come first.
+- **The player document no longer carries `item.explanation`.** `GET /quizzes/:id` (and the live
+  `match:item`) drop it because it usually states the answer. It arrives with the answer
+  instead: `POST /quizzes/:id/check` → `explanation`, each `perItem[]` entry of the play
+  response → `explanation` (string or `null`, new), and `match:reveal.explanation` as before.
+- **PICTURE_BOX:** `reveal` (check, play `perItem[]`, `match:reveal.correct`, snapshot `reveal`)
+  now includes the item's `mediaId`, the picture to uncover. The sanitized document's `media[]`
+  is no longer in item order; look pictures up by id, never by position. In live PICTURE_BOX
+  matches every `match:item.preload` carries the quiz's whole picture set (it used to carry only
+  the current item's picture, which gave the answer away).
+- **Flag-gated routes:** with the flag off, `GET /me/badges` (`badges`), `GET /leagues/me` and
+  `POST /leagues/preference` (`leagues`), `GET /daily` (`daily_dose`) and every `/playlists`
+  route (`playlists`) answer 403 `FEATURE_UNAVAILABLE` (admins keep access for preview).
+  `PATCH /modes/:id`, `POST /modes/:id/publish` and `DELETE /modes/:id` now also answer 403
+  `MODE_BUILDER_OFF` when `mode_builder` is off (create already did).
+- **Wager:** a bet counts as `min ≤ bet ≤ min(max, max(score, min))`, where `score` is the
+  player's score before the item, in solo plays as well as live matches (solo used to ignore the
+  score). With wager on, `wager.min` must be at least 1 (`INVALID_MODE` "wager.min must be at
+  least 1"). The official
+  `wager-party` mode now has `min: 100`, so a player at zero can still bet and climb back;
+  existing user-made wager modes with `min: 0` were raised to `min(100, max)`.
+- Play response `rank` is the caller's place on the (quiz, mode) leaderboard from their best
+  entry, with the leaderboard's tie-breaks (score desc, time asc, earlier first); it used to
+  count only strictly higher scores. Still `null` for guests, unfinished plays and give-ups.
+- Rate limits now really are per user for requests with a valid access token (they were
+  falling back to the IP); a refresh, expired or invalid token counts as anonymous (per IP).
+- Validation: request bodies that were untyped now have DTOs and reject unknown fields with 400
+  `VALIDATION`: `POST /rooms/:id/invites { toUserId? }`, `POST /rooms/:id/livekit/mute
+  { userId? }`, `POST /rooms/:id/livekit/kick { userId }` (required),
+  `POST /studio/imports/document { items?, format? }` (items as returned by the parse, photo
+  and voice imports; `format` a `QuizFormat`), `PUT /admin/billing/capabilities/:planSlug/:key
+  { enabled: boolean }`. An unknown enum in `GET /modes?format=`, `GET /admin/curation/reports?status=`
+  or `GET /admin/ai-packs?status=` is 400 `VALIDATION` (it was a 500). Comment bodies
+  are trimmed, so a whitespace-only comment is 400 `VALIDATION`.
+- Studio: publishing a quiz whose items are all `extra` is 400 `QUIZ_HAS_NO_ITEMS`. An AI draft
+  whose `defaultInput` falls outside `allowedInputs` gets the first allowed kind. A failed AI
+  draft call (503) no longer uses up a unit of the daily `ai-draft` quota.
+- Ratings and favorites keep correct counts under concurrent taps (no 500 on a double tap).
+- `GET /discover` sections and `GET /creators/:username` list quizzes without a `publishedAt`
+  last.
+
 ## 0.8.1 (2026-11-03)
 Hardening found by the new test suite. No new routes and no response-shape changes.
 - `POST /leagues/preference` validates its body (`{ enabled?: boolean }`); an unknown field or a

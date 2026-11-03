@@ -101,9 +101,11 @@ admin/          React/Vite admin console (own package.json; excluded from the ro
   event before `room:join` (the connect ack arrives before auth finishes).
 - **Anti-abuse in dev.** Guests and sign-ups count toward 5 per IP per 24 h; manual local runs
   burn it (`DELETE FROM "SignupAttempt"` locally, or send `X-Forwarded-For` per client as k6 and
-  the e2e kit do). Rate limits: 10/s, 60/10 s, 300/60 s per IP (the global guard runs before
-  JWT auth, so `req.user` is not set yet), plus per-route `@Throttle`. A bare `@SkipThrottle()`
-  skips nothing because the throttlers are named: use `@SkipThrottle(SKIP_ALL_THROTTLERS)`.
+  the e2e kit do). Rate limits: 10/s, 60/10 s, 300/60 s per user when the request carries a
+  valid access token (the global guard verifies it itself, since it runs before JWT auth; a
+  refresh, expired or bad token counts as anonymous), per IP otherwise, plus per-route
+  `@Throttle`. A bare `@SkipThrottle()` skips nothing because the throttlers are named: use
+  `@SkipThrottle(SKIP_ALL_THROTTLERS)`.
 - **Socket.IO adapter channels are scoped per Redis DB** (`redis-io.adapter.ts`); pub/sub is
   global across DBs, so without it a test app shutting down disconnects a dev server's sockets.
 - **Prettier reflows code**, so after any scripted/exact-string edit re-verify with grep; CI runs

@@ -6,7 +6,13 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { Difficulty, Prisma, QuizFormat, QuizStatus } from '@prisma/client';
+import {
+  Difficulty,
+  LeaderboardEntry,
+  Prisma,
+  QuizFormat,
+  QuizStatus,
+} from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { AuditService } from '../audit/audit.service';
@@ -68,6 +74,14 @@ const DISPUTES_PER_DAY = 20;
  * time is raised to this floor before it earns a speed bonus.
  */
 export const MIN_ANSWER_MS = 250;
+
+/** Score desc, then time asc, then whoever set it first; the id keeps equal rows stable. */
+const LEADERBOARD_ORDER: Prisma.LeaderboardEntryOrderByWithRelationInput[] = [
+  { bestScore: 'desc' },
+  { bestTimeMs: 'asc' },
+  { updatedAt: 'asc' },
+  { id: 'asc' },
+];
 
 const REFEREE_SYSTEM = `You are the referee of a trivia game. A player typed an answer that the matcher did not accept. Decide whether it should count as correct for the canonical answer. Accept: transliterations between Arabic and Latin script, alternative official or widely used names and nicknames, dialect spellings, unambiguous misspellings, a missing or extra article or title. Reject: a different entity, an answer that is only partly right, an answer that could mean several things, or a guess that merely shares letters. The input gives quizLang (the language of the quiz) and replyLang (the language of the player). Reply with JSON only: {"accepted":true|false,"reason":"short reason written in replyLang","alias":"the typed answer cleaned up, when accepted"}.`;
 
@@ -343,7 +357,9 @@ export class QuizService {
     });
     if (!version) throw new BadRequestException(coded('NOTHING_TO_PUBLISH'));
     const doc = this.validateDocument(version.doc, quiz.format);
-    if (doc.items.length < 1)
+    // The schema already demands one item; extras alone leave nothing to
+    // score and a live match refuses them with the same code.
+    if (!doc.items.some((i) => !i.extra))
       throw new BadRequestException(coded('QUIZ_HAS_NO_ITEMS'));
 
     if (!quiz.publishedAt) await this.assertPublishQuota(userId);
@@ -511,7 +527,7 @@ export class QuizService {
       select: { doc: true, answerKeys: true, version: true },
     });
     if (!version) throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
-    const doc = version.doc as unknown as QuizDocument;
+    const doc = sanitizeDocument(version.doc as unknown as QuizDocument);
     const [modes, myBest, preload] = await Promise.all([
       this.modes.list(quiz.format),
       userId
@@ -524,7 +540,7 @@ export class QuizService {
     ]);
     return {
       ...quiz,
-      doc: sanitizeDocument(doc),
+      doc,
       answerKeys: version.answerKeys,
       modes,
       myBest,
@@ -863,11 +879,13 @@ export class QuizService {
       return created;
     });
 
-    const rank = countsForLeaderboard
-      ? (await this.prisma.leaderboardEntry.count({
-          where: { quizId, modeId: mode.id, bestScore: { gt: score.score } },
-        })) + 1
-      : null;
+    let rank: number | null = null;
+    if (countsForLeaderboard) {
+      const own = await this.prisma.leaderboardEntry.findUnique({
+        where: { quizId_modeId_userId: { quizId, modeId: mode.id, userId } },
+      });
+      if (own) rank = await this.rankOf({ quizId, modeId: mode.id }, own);
+    }
 
     if (dto.packId)
       await this.prisma.aiPackItem
@@ -913,6 +931,7 @@ export class QuizService {
       perItem: score.perItem.map((p) => ({
         ...p,
         ...results.find((r) => r.itemId === p.itemId),
+        explanation: byId.get(p.itemId)?.explanation ?? null,
       })),
     };
   }
@@ -1396,11 +1415,7 @@ export class QuizService {
     };
     const entries = await this.prisma.leaderboardEntry.findMany({
       where,
-      orderBy: [
-        { bestScore: 'desc' },
-        { bestTimeMs: 'asc' },
-        { updatedAt: 'asc' },
-      ],
+      orderBy: LEADERBOARD_ORDER,
       take: limit,
       select: {
         userId: true,
@@ -1420,11 +1435,8 @@ export class QuizService {
         where: { quizId_modeId_userId: { quizId, modeId: mode.id, userId } },
       });
       if (own) {
-        const above = await this.prisma.leaderboardEntry.count({
-          where: { ...where, bestScore: { gt: own.bestScore } },
-        });
         mine = {
-          rank: above + 1,
+          rank: await this.rankOf(where, own),
           bestScore: own.bestScore,
           bestTimeMs: own.bestTimeMs,
         };
@@ -1444,6 +1456,44 @@ export class QuizService {
       })),
       me: mine,
     };
+  }
+
+  /** 1-based place of `own` among the entries matching `where`, in LEADERBOARD_ORDER. */
+  private async rankOf(
+    where: Prisma.LeaderboardEntryWhereInput,
+    own: Pick<
+      LeaderboardEntry,
+      'id' | 'bestScore' | 'bestTimeMs' | 'updatedAt'
+    >,
+  ) {
+    const sameScore = { bestScore: own.bestScore };
+    // Ascending order puts a missing time last, as Postgres does by default.
+    const faster: Prisma.LeaderboardEntryWhereInput =
+      own.bestTimeMs === null
+        ? { bestTimeMs: { not: null } }
+        : { bestTimeMs: { lt: own.bestTimeMs } };
+    const sameTime = { bestTimeMs: own.bestTimeMs };
+    const ahead = await this.prisma.leaderboardEntry.count({
+      where: {
+        AND: [
+          where,
+          {
+            OR: [
+              { bestScore: { gt: own.bestScore } },
+              { ...sameScore, ...faster },
+              { ...sameScore, ...sameTime, updatedAt: { lt: own.updatedAt } },
+              {
+                ...sameScore,
+                ...sameTime,
+                updatedAt: own.updatedAt,
+                id: { lt: own.id },
+              },
+            ],
+          },
+        ],
+      },
+    });
+    return ahead + 1;
   }
 
   async myPlays(userId: string, cursor?: string, limit = 20) {

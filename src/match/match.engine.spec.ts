@@ -22,6 +22,8 @@ import {
   seedMatch,
   wrong,
 } from '../../test/kit/engine';
+import { OFFICIAL_MODES, mergeRules } from '../mode/mode-rules';
+import { clampWager } from '../scoring/scoring';
 
 const QUIZ = {
   id: 'quiz-1',
@@ -937,6 +939,22 @@ describe('MatchEngine.wager', () => {
       wager: expected,
     });
     expect((await ctxPlayers(k)).u1.wager).toBe(expected);
+  });
+
+  it('the official wager-party mode accepts a positive bet from a zero score', async () => {
+    const official = OFFICIAL_MODES.find((m) => m.slug === 'wager-party')!;
+    const k = makeEngine();
+    await seedMatch(k, {
+      phase: 'ROUND_INTRO',
+      rules: official.rules,
+      players: [player('u1', { score: 0 })],
+    });
+    const res = await k.engine.wager('m1', 'u1', 0, 300);
+    expect(res.ok).toBe(true);
+    expect(res.wager).toBeGreaterThan(0);
+    expect(res.wager).toBe(
+      clampWager(300, mergeRules(official.rules).wager, 0),
+    );
   });
 
   it('accepts during QUESTION too', async () => {

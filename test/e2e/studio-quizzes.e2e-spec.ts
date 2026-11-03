@@ -349,6 +349,7 @@ describe('studio quizzes (e2e)', () => {
   describe('POST /studio/quizzes/{id}/publish', () => {
     it('studio round trip: draft → save → publish → public read → play → remove', async () => {
       const src = fixtureDoc('classic-1');
+      src.items[0].explanation = `The answer is ${src.items[0].answer!.canonical}`;
       const draft = await newDraft(author, {
         title: 'Studio round-trip',
         difficulty: 'EASY',
@@ -381,6 +382,21 @@ describe('studio quizzes (e2e)', () => {
         durationMs: 9000,
       });
       expect(playRes.body.correct).toBe(src.items.length);
+      // The explanation stays out of the readable document and comes with the result.
+      expect(read.body.doc.items[0]).not.toHaveProperty('explanation');
+      const perItem = playRes.body.perItem as Json[];
+      expect(perItem.find((p) => p.itemId === src.items[0].id)).toMatchObject({
+        explanation: src.items[0].explanation,
+      });
+      expect(
+        perItem.find((p) => p.itemId === src.items[1].id)!.explanation,
+      ).toBeNull();
+      const check = await as(other).post(`/quizzes/${draft.id}/check`, {
+        version: pub.body.publishedVersion,
+        itemId: src.items[0].id,
+        payload: { text: 'nope' },
+      });
+      expect(check.body.explanation).toBe(src.items[0].explanation);
       const mine = await as(author).get('/studio/quizzes');
       expect(mine.body.some((q: Json) => q.id === draft.id)).toBe(true);
       const del = await as(author).delete(`/studio/quizzes/${draft.id}`);
@@ -424,6 +440,17 @@ describe('studio quizzes (e2e)', () => {
       const res = await as(author).post(`/studio/quizzes/${broken.id}/publish`);
       expectCoded(res, 400, 'INVALID_DOCUMENT');
       expect(res.body.errors.length).toBeGreaterThan(0);
+    });
+
+    it('refuses a draft with only extra items: nothing would be scored', async () => {
+      const doc = classicDoc();
+      for (const item of doc.items) item.extra = true;
+      const d = await newDraft(author, { doc });
+      expectCoded(
+        await as(author).post(`/studio/quizzes/${d.id}/publish`),
+        400,
+        'QUIZ_HAS_NO_ITEMS',
+      );
     });
 
     let reviewedDoc: QuizDocument;
@@ -969,15 +996,32 @@ describe('studio quizzes (e2e)', () => {
       items: classicDoc(n).items.map(({ id: _id, ...rest }) => rest),
     });
 
-    it('answers 503 without the AI', async () => {
-      const d = await newDraft(author);
-      expectCoded(
-        await as(author).post(`/studio/quizzes/${d.id}/ai-draft`, {
-          topic: 'أفلام عادل إمام',
-        }),
-        503,
-        'AI_UNAVAILABLE',
-      );
+    it('answers 503 without the AI and does not spend the daily quota', async () => {
+      const creator = await signUp(t);
+      const d = await newDraft(creator);
+      for (let i = 0; i < 4; i++) {
+        await resetThrottles(t);
+        expectCoded(
+          await as(creator).post(`/studio/quizzes/${d.id}/ai-draft`, {
+            topic: 'أفلام عادل إمام',
+          }),
+          503,
+          'AI_UNAVAILABLE',
+        );
+      }
+      const day = new Date().toISOString().slice(0, 10);
+      expect(
+        Number(
+          (await t.redis.client.get(`quota:ai-draft:${creator.id}:${day}`)) ??
+            0,
+        ),
+      ).toBe(0);
+      t.ai.respondWith(() => reply());
+      await resetThrottles(t);
+      const ok = await as(creator).post(`/studio/quizzes/${d.id}/ai-draft`, {
+        topic: 'x',
+      });
+      expect(ok.status).toBe(201);
     });
 
     it('writes a coerced draft and names an untitled quiz after the topic', async () => {
@@ -1010,6 +1054,27 @@ describe('studio quizzes (e2e)', () => {
         isAiGenerated: true,
       });
       expect(draft.body.doc.items).toHaveLength(4);
+    });
+
+    it('a default input outside the allowed inputs is coerced into them', async () => {
+      const creator = await signUp(t);
+      const d = await newDraft(creator);
+      t.ai.respondWith(() => ({
+        ...reply(3),
+        settings: { defaultInput: 'mcq', allowedInputs: ['typed'] },
+      }));
+      const res = await as(creator).post(`/studio/quizzes/${d.id}/ai-draft`, {
+        topic: 'Capitals',
+        count: 3,
+      });
+      expect(res.status).toBe(201);
+      expect(res.body.doc.settings).toMatchObject({
+        defaultInput: 'typed',
+        allowedInputs: ['typed'],
+      });
+      expect(res.body.problems).toEqual([]);
+      const draft = await as(creator).get(`/studio/quizzes/${d.id}`);
+      expect(draft.body.doc.settings.defaultInput).toBe('typed');
     });
 
     it('a reply that is not a document is refused', async () => {

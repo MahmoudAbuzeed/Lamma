@@ -4,7 +4,7 @@
  * answer-key computation and server-side checking of a submitted payload.
  * Shared by QuizService, the match engine and the seed scripts.
  */
-import { randomBytes } from 'crypto';
+import { createHash, randomBytes } from 'crypto';
 import type { Difficulty, QuizFormat } from '@prisma/client';
 import {
   DEFAULT_MATCH,
@@ -327,6 +327,8 @@ const SECRET_ITEM_FIELDS: Array<keyof Item> = [
   'bucketId',
   'gridCells',
   'poolOptionId',
+  // Usually states the answer; it travels with the reveal instead.
+  'explanation',
 ];
 const SECRET_INPUT_FIELDS: Array<keyof ItemInput> = [
   'correctOptionId',
@@ -345,6 +347,13 @@ export function sanitizeDocument(doc: QuizDocument): QuizDocument {
     // PICTURE_BOX: the picture is the reward for a correct answer.
     if (clone.format === 'PICTURE_BOX') delete item.mediaId;
   }
+  // Authors list the pictures in item order, which would pair each box with
+  // its picture; an order derived from the ids alone carries no such link.
+  if (clone.format === 'PICTURE_BOX' && clone.media)
+    clone.media = clone.media
+      .map((m) => ({ m, k: createHash('sha256').update(m.id).digest('hex') }))
+      .sort((a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : 0))
+      .map(({ m }) => m);
   if (clone.grid) for (const c of clone.grid.cells) delete c.answer;
   return clone;
 }
@@ -511,8 +520,13 @@ export function checkAnswer(
   }
 }
 
-/** What to show on reveal for an item. */
+/** What to show on reveal for an item, plus its picture (the PICTURE_BOX reward). */
 export function revealFor(item: Item): unknown {
+  const answer = answerReveal(item);
+  return item.mediaId ? { ...answer, mediaId: item.mediaId } : answer;
+}
+
+function answerReveal(item: Item): Record<string, unknown> {
   const inp = item.input;
   switch (inp.kind) {
     case 'typed':

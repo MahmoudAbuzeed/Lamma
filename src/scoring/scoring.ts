@@ -56,6 +56,19 @@ export function closenessFromDistance(
   return 1 - (distance - tolerance) / (limit - tolerance);
 }
 
+/**
+ * Jeopardy-style bet: never above the current score, but always at least
+ * `min`, so a player at (or below) zero can still climb back.
+ */
+export function clampWager(
+  points: number,
+  cfg: ModeRules['wager'],
+  score: number,
+): number {
+  const hi = Math.min(cfg.max, Math.max(score, cfg.min));
+  return Math.min(Math.max(Math.round(points), cfg.min), hi);
+}
+
 export function scoreItem(
   input: ItemScoreInput,
   rules: ModeRules,
@@ -151,7 +164,9 @@ export function scorePlay(
         timeLimitMs: perItemTimeMs,
         difficulty: it.difficulty,
         streak,
-        wager: it.wager,
+        wager: rules.wager.enabled
+          ? clampWager(it.wager ?? 0, rules.wager, score)
+          : it.wager,
       },
       rules,
     );

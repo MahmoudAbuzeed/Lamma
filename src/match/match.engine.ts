@@ -20,7 +20,7 @@ import { TtsService } from '../tts/tts.service';
 import { AiService } from '../ai/ai.service';
 import { RoomService } from '../room/room.service';
 import { ModeRules } from '../mode/mode-rules';
-import { scoreItem } from '../scoring/scoring';
+import { clampWager, scoreItem } from '../scoring/scoring';
 import { bingoSize, buildCard, countLines, lineBonus } from '../mode/bingo';
 import {
   AnswerPayload,
@@ -665,15 +665,21 @@ export class MatchEngine {
     );
     if (!seq) return;
     const sanitized = sanitizeDocument({ ...ctx.doc, items: [item] }).items[0];
-    const preload = await this.media.manifestFor({
-      ...ctx.doc,
-      media: (ctx.doc.media ?? []).filter(
-        (m) =>
-          m.id === item.prompt.mediaId ||
-          m.id === item.mediaId ||
-          (item.input.options ?? []).some((o) => o.mediaId === m.id),
-      ),
-    });
+    // A PICTURE_BOX item's picture is its reward: preloading only that one
+    // would give the answer away, so the whole (order-scrambled) set is sent.
+    const preload = await this.media.manifestFor(
+      ctx.doc.format === 'PICTURE_BOX'
+        ? sanitizeDocument(ctx.doc)
+        : {
+            ...ctx.doc,
+            media: (ctx.doc.media ?? []).filter(
+              (m) =>
+                m.id === item.prompt.mediaId ||
+                m.id === item.mediaId ||
+                (item.input.options ?? []).some((o) => o.mediaId === m.id),
+            ),
+          },
+    );
     const players = await this.state.players(ctx.meta.id);
     for (const p of players)
       if (p.lockedOut || p.wager)
@@ -1258,14 +1264,7 @@ export class MatchEngine {
     if (!player || player.role !== 'PLAYER') return { ok: false };
     const answers = await this.state.answers(matchId, itemIdx);
     if (answers[userId]) return { ok: false };
-    const wager = clamp(
-      Math.round(points),
-      ctx.rules.wager.min,
-      Math.min(
-        ctx.rules.wager.max,
-        Math.max(player.score, ctx.rules.wager.min),
-      ),
-    );
+    const wager = clampWager(points, ctx.rules.wager, player.score);
     await this.state.updatePlayer(matchId, userId, { wager });
     return { ok: true, wager };
   }

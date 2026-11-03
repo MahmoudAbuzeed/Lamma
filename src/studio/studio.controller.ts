@@ -1,7 +1,6 @@
 import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
-import { QuizFormat } from '@prisma/client';
 import { StudioService } from './studio.service';
 import {
   AiDraftDto,
@@ -13,6 +12,7 @@ import {
   GridCluesDto,
   GridSlotsDto,
   ImageSuggestDto,
+  ImportDocumentDto,
   MediaIdParam,
 } from './dto/studio.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
@@ -75,16 +75,10 @@ export class StudioController {
   @ApiOperation({
     summary: 'Candidate items → a quiz document (CLASSIC or MULTIPLE_CHOICE)',
   })
-  toDocument(
-    @Body()
-    body: {
-      items: Parameters<StudioService['itemsToDocument']>[0];
-      format?: QuizFormat;
-    },
-  ) {
+  toDocument(@Body() dto: ImportDocumentDto) {
     return this.studio.itemsToDocument(
-      body.items ?? [],
-      body.format ?? 'CLASSIC',
+      dto.items ?? [],
+      dto.format ?? 'CLASSIC',
     );
   }
 

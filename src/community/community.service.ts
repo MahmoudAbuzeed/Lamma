@@ -127,28 +127,29 @@ export class CommunityService {
     const quiz = await this.publicQuiz(quizId);
     if (quiz.authorId === userId)
       throw new ForbiddenException(coded('CANNOT_RATE_OWN_QUIZ'));
-    const existing = await this.prisma.rating.findUnique({
-      where: { quizId_userId: { quizId, userId } },
-    });
-    await this.prisma.$transaction([
-      this.prisma.rating.upsert({
+    // The quiz row lock serializes ratings of one quiz, so the totals are
+    // recomputed from the ratings themselves and concurrent first ratings
+    // neither hit the unique key nor double-count.
+    const q = await this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Quiz" WHERE id = ${quizId} FOR UPDATE`;
+      await tx.rating.upsert({
         where: { quizId_userId: { quizId, userId } },
         update: { stars: dto.stars },
         create: { quizId, userId, stars: dto.stars },
-      }),
-      this.prisma.quiz.update({
+      });
+      const agg = await tx.rating.aggregate({
+        where: { quizId },
+        _sum: { stars: true },
+        _count: { _all: true },
+      });
+      return tx.quiz.update({
         where: { id: quizId },
-        data: existing
-          ? { ratingSum: { increment: dto.stars - existing.stars } }
-          : {
-              ratingSum: { increment: dto.stars },
-              ratingCount: { increment: 1 },
-            },
-      }),
-    ]);
-    const q = await this.prisma.quiz.findUnique({
-      where: { id: quizId },
-      select: { ratingSum: true, ratingCount: true },
+        data: {
+          ratingSum: agg._sum.stars ?? 0,
+          ratingCount: agg._count._all,
+        },
+        select: { ratingSum: true, ratingCount: true },
+      });
     });
     return {
       stars: dto.stars,
@@ -159,36 +160,35 @@ export class CommunityService {
 
   // ─── Favorites ────────────────────────────────────────────────────
 
+  // Insert/delete and the counter move together, and only when a row really
+  // changed, so concurrent taps neither hit the unique key nor double-count.
   async favorite(userId: string, quizId: string) {
     await this.publicQuiz(quizId);
-    const existing = await this.prisma.favorite.findUnique({
-      where: { quizId_userId: { quizId, userId } },
+    await this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.favorite.createMany({
+        data: [{ quizId, userId }],
+        skipDuplicates: true,
+      });
+      if (count)
+        await tx.quiz.update({
+          where: { id: quizId },
+          data: { favoritesCount: { increment: 1 } },
+        });
     });
-    if (existing) return { favorited: true };
-    await this.prisma.$transaction([
-      this.prisma.favorite.create({ data: { quizId, userId } }),
-      this.prisma.quiz.update({
-        where: { id: quizId },
-        data: { favoritesCount: { increment: 1 } },
-      }),
-    ]);
     return { favorited: true };
   }
 
   async unfavorite(userId: string, quizId: string) {
-    const existing = await this.prisma.favorite.findUnique({
-      where: { quizId_userId: { quizId, userId } },
+    await this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.favorite.deleteMany({
+        where: { quizId, userId },
+      });
+      if (count)
+        await tx.quiz.update({
+          where: { id: quizId },
+          data: { favoritesCount: { decrement: 1 } },
+        });
     });
-    if (!existing) return { favorited: false };
-    await this.prisma.$transaction([
-      this.prisma.favorite.delete({
-        where: { quizId_userId: { quizId, userId } },
-      }),
-      this.prisma.quiz.update({
-        where: { id: quizId },
-        data: { favoritesCount: { decrement: 1 } },
-      }),
-    ]);
     return { favorited: false };
   }
 

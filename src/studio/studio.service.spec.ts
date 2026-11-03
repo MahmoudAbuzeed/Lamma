@@ -506,6 +506,41 @@ describe('StudioService', () => {
       expect(admin.redis.client.incr).not.toHaveBeenCalled();
     });
 
+    it('a failed AI call gives its quota unit back; concurrent calls still share the limit', async () => {
+      const h = harness();
+      const used = () => {
+        const key = [...h.redis.store.kv.keys()].find((k) =>
+          k.startsWith('quota:ai-draft:u1:'),
+        );
+        return key ? Number(h.redis.store.kv.get(key)) : 0;
+      };
+      h.ai.generateJson.mockRejectedValue(new AiUnavailableException());
+      for (let i = 0; i < 5; i++)
+        await expect(h.service.aiDraft('u1', 'q1', dto)).rejects.toBeInstanceOf(
+          AiUnavailableException,
+        );
+      expect(used()).toBe(0);
+
+      h.ai.generateJson.mockResolvedValue({ data: classicDoc(), usage });
+      const results = await Promise.allSettled(
+        [1, 2, 3, 4, 5].map(() => h.service.aiDraft('u1', 'q1', dto)),
+      );
+      expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(3);
+      expect(used()).toBe(3);
+
+      // A reply that arrives but is unusable still spent the provider call.
+      const bad = harness();
+      bad.ai.generateJson.mockResolvedValueOnce({
+        data: { items: [{ prompt: 'no input' }] },
+        usage,
+      });
+      await expect(bad.service.aiDraft('u1', 'q1', dto)).rejects.toThrow();
+      const badKey = [...bad.redis.store.kv.keys()].find((k) =>
+        k.startsWith('quota:ai-draft:u1:'),
+      )!;
+      expect(bad.redis.store.kv.get(badKey)).toBe('1');
+    });
+
     it('coerces the reply, saves the draft and renames an Untitled quiz', async () => {
       const h = harness();
       const reply = classicDoc(3) as any;

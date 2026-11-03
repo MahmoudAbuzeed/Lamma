@@ -655,8 +655,11 @@ test/           kit/ (harness, actors, sockets, mocks, fakes), integration/, e2e
 - **Prettier reflows code.** After a scripted edit, re-check with grep; CI fails on lint.
 - **Migrations:** for enum changes, `DROP DEFAULT` → `ALTER TYPE … USING` → `SET DEFAULT`. New array
   columns are backfilled, `NOT NULL`, `DEFAULT ARRAY[]`. Seeds are idempotent upserts.
-- **Per-route `@Throttle` limits key by IP even for signed-in users** (the throttler guard runs
-  before the JWT guard). Known; to fix before launch.
+- **Rate limits key by user for signed-in requests, by IP otherwise.** The throttler guard runs
+  before the JWT guard, so it verifies the bearer access token itself (signature, issuer, expiry;
+  no DB or Redis lookup) and keys by `user:<sub>`; a missing, refresh, expired or invalid token
+  keys by `ip:<address>` (IPv6 grouped by /64). A user rotating IPs shares one bucket; users
+  behind one NAT do not.
 
 ## 20. Further reading
 

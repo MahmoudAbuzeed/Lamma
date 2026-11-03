@@ -749,6 +749,25 @@ describe('subscription and billing', () => {
       expect(plan.status).toBe(404);
       expect(plan.body.code).toBe('PLAN_NOT_FOUND');
     });
+
+    it('400 VALIDATION for a missing or non-boolean enabled, or an unknown field; nothing changes', async () => {
+      const c = client(t, admin);
+      for (const bad of [
+        {},
+        { enabled: 'false' },
+        { enabled: 1 },
+        { enabled: false, nope: 1 },
+      ]) {
+        const res = await c.put(
+          '/admin/billing/capabilities/free/creatorAnalytics',
+          bad,
+        );
+        expect(res.status).toBe(400);
+        expect(res.body.code).toBe('VALIDATION');
+      }
+      const after = await c.get('/admin/billing/capabilities');
+      expect(after.body.matrix.free.creatorAnalytics).toBe(false);
+    });
   });
 
   describe('capability enforcement', () => {

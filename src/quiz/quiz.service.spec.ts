@@ -101,6 +101,9 @@ function harness(
     ...meta,
     author: { id: meta.authorId, name: 'A', username: 'author_u' },
   };
+  let lbEntry: Record<string, unknown> | null = opts.leaderboard
+    ? { id: 'lb-1', updatedAt: new Date(), ...opts.leaderboard }
+    : null;
   const prisma = makePrisma({
     quiz: {
       findUnique: jest.fn(({ select }: { select?: Record<string, unknown> }) =>
@@ -146,8 +149,16 @@ function harness(
     quizPlay: { create: jest.fn().mockResolvedValue({ id: 'play-1' }) },
     mode: { update: jest.fn().mockResolvedValue({}) },
     leaderboardEntry: {
-      findUnique: jest.fn().mockResolvedValue(opts.leaderboard ?? null),
-      upsert: jest.fn().mockResolvedValue({}),
+      findUnique: jest.fn(() => Promise.resolve(lbEntry)),
+      upsert: jest.fn((args: { create: Record<string, unknown> }) => {
+        lbEntry = {
+          id: 'lb-1',
+          updatedAt: new Date(),
+          ...lbEntry,
+          ...args.create,
+        };
+        return Promise.resolve(lbEntry);
+      }),
       count: jest.fn().mockResolvedValue(0),
       findMany: jest.fn().mockResolvedValue([]),
     },
@@ -212,6 +223,7 @@ function harness(
     gamification,
     redis,
     audit,
+    media,
     doc,
     meta,
   };
@@ -453,6 +465,18 @@ describe('QuizService', () => {
       expect(out.answerKeys).toEqual({ salt: 's', items: {} });
     });
 
+    it('getPublic keeps explanations back and builds preload from the client copy', async () => {
+      const doc = fixture('picturebox-1');
+      doc.items[0].explanation = `It is ${doc.items[0].answer!.canonical}`;
+      const h = harness({ doc });
+      const out = await h.service.getPublic('q1');
+      expect(out.doc!.items.some((i) => 'explanation' in i)).toBe(false);
+      expect(out.doc!.items.some((i) => 'mediaId' in i)).toBe(false);
+      const manifest = h.media.manifestFor.mock.calls[0][0] as QuizDocument;
+      expect(manifest.media).toEqual(out.doc!.media);
+      expect(manifest.items.some((i) => 'mediaId' in i)).toBe(false);
+    });
+
     it('an UNLISTED quiz opens through a pack grant only for the AI author', async () => {
       const ai = harness({
         quiz: { status: 'UNLISTED', authorId: 'lamma-ai' },
@@ -543,6 +567,19 @@ describe('QuizService', () => {
         BadRequestException,
         'INVALID_DOCUMENT',
       );
+    });
+
+    it('refuses a draft whose items are all extras, as a live match would', async () => {
+      const doc = fixture('classic-1');
+      for (const item of doc.items) item.extra = true;
+      const h = harness({ doc, quiz: { status: 'DRAFT', publishedAt: null } });
+      await expectCode(
+        h.service.publish('author', 'q1'),
+        BadRequestException,
+        'QUIZ_HAS_NO_ITEMS',
+      );
+      doc.items[0].extra = false;
+      await expect(h.service.publish('author', 'q1')).resolves.toBeTruthy();
     });
 
     it.each([
@@ -762,6 +799,29 @@ describe('QuizService', () => {
   });
 
   describe('submitPlay', () => {
+    it('hands each item its explanation and picture with the reveal', async () => {
+      const doc = fixture('picturebox-1');
+      doc.items[0].explanation = 'why';
+      const h = harness({ doc });
+      const res = await h.service.submitPlay('player', 'q1', {
+        version: 1,
+        modeId: 'classic',
+        answers: allCorrect(doc),
+        durationMs: 30_000,
+      });
+      const first = res.perItem.find((p: any) => p.itemId === doc.items[0].id);
+      expect(first).toMatchObject({
+        explanation: 'why',
+        reveal: {
+          text: doc.items[0].answer!.canonical,
+          mediaId: doc.items[0].mediaId,
+        },
+      });
+      const second = res.perItem.find((p: any) => p.itemId === doc.items[1].id);
+      expect(second.explanation).toBeNull();
+      expect(second.reveal.mediaId).toBe(doc.items[1].mediaId);
+    });
+
     it('scores an all-correct play, pays XP and records the leaderboard', async () => {
       const h = harness();
       const res = await h.service.submitPlay('player', 'q1', {

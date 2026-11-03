@@ -1,5 +1,6 @@
-import { mergeRules } from '../mode/mode-rules';
+import { OFFICIAL_MODES, mergeRules } from '../mode/mode-rules';
 import {
+  clampWager,
   closenessFromDistance,
   maxItemPoints,
   scoreItem,
@@ -187,6 +188,14 @@ describe('scoring edge cases', () => {
     });
   });
 
+  const item = (id: string, isCorrect: boolean, wager?: number) => ({
+    itemId: id,
+    isCorrect,
+    latencyMs: 0,
+    difficulty: 'EASY' as const,
+    ...(wager !== undefined && { wager }),
+  });
+
   describe('wager mode', () => {
     const w = mergeRules({
       timer: { kind: 'perItem', seconds: 20 },
@@ -224,7 +233,7 @@ describe('scoring edge cases', () => {
           },
           {
             itemId: 'b',
-            isCorrect: true,
+            isCorrect: false,
             latencyMs: 0,
             difficulty: 'EASY',
             wager: 100,
@@ -232,8 +241,63 @@ describe('scoring edge cases', () => {
         ],
         w,
       );
-      expect(play.score).toBe(-300);
+      expect(play.perItem.map((p) => p.points)).toEqual([-100, -100]);
+      expect(play.score).toBe(-200);
       expect(play.maxScore).toBe(1000);
+    });
+
+    it('scorePlay caps each wager at the running score, floored at the minimum', () => {
+      const play = scorePlay(
+        [
+          item('a', true, 900),
+          item('b', true, 900),
+          item('c', true, 900),
+          item('d', false, 900),
+          item('e', true, 50),
+        ],
+        w,
+      );
+      expect(play.perItem.map((p) => p.points)).toEqual([
+        100, 100, 200, -400, 100,
+      ]);
+      expect(play.score).toBe(100);
+    });
+  });
+
+  describe('clampWager', () => {
+    const cfg = { enabled: true, min: 10, max: 500 };
+    it.each([
+      [1000, 300, 300],
+      [5, 300, 10],
+      [123.6, 300, 124],
+      [400, 900, 400],
+      [9999, 900, 500],
+      [100, 0, 10],
+      [100, -250, 10],
+      [0, 0, 10],
+    ])('wager %d with score %d clamps to %d', (points, score, expected) => {
+      expect(clampWager(points, cfg, score)).toBe(expected);
+    });
+  });
+
+  describe('the official wager-party mode', () => {
+    const official = OFFICIAL_MODES.find((m) => m.slug === 'wager-party')!;
+    const party = mergeRules(official.rules);
+
+    it('can always bet a positive floor, even from zero', () => {
+      expect(party.wager.min).toBeGreaterThan(0);
+      expect(clampWager(500, party.wager, 0)).toBe(party.wager.min);
+    });
+
+    it('scores above zero from a zero start, with or without a stated wager', () => {
+      for (const wager of [300, undefined]) {
+        const play = scorePlay(
+          [item('a', true, wager), item('b', true, wager)],
+          party,
+          20_000,
+        );
+        expect(play.score).toBeGreaterThan(0);
+      }
     });
   });
 

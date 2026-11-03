@@ -128,6 +128,9 @@ export function validateRuleCombination(
   if (rules.team.enabled && (rules.team.size < 2 || rules.team.size > 4)) {
     errors.push('team size must be between 2 and 4');
   }
+  if (rules.wager.enabled && rules.wager.min < 1) {
+    errors.push('wager.min must be at least 1');
+  }
   if (rules.wager.enabled && rules.wager.min > rules.wager.max) {
     errors.push('wager.min must be <= wager.max');
   }
@@ -218,7 +221,7 @@ export const OFFICIAL_MODES: OfficialMode[] = [
     description: 'Bet points on how sure you are before each answer.',
     rules: {
       timer: { kind: 'perItem', seconds: 20 },
-      wager: { enabled: true, min: 0, max: 1000 },
+      wager: { enabled: true, min: 100, max: 1000 },
     },
     applicableFormats: [
       'MULTIPLE_CHOICE',

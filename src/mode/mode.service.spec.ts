@@ -227,6 +227,17 @@ describe('ModeService', () => {
     });
   });
 
+  it('update/publish/remove refuse while the mode builder is off', async () => {
+    const { service, prisma } = setup({ mode_builder: false });
+    prisma.mode.findUnique.mockResolvedValue(mode());
+    expect(await code(service.update('u1', 'm1', { name: 'New' }))).toBe(
+      'MODE_BUILDER_OFF',
+    );
+    expect(await code(service.publish('u1', 'm1'))).toBe('MODE_BUILDER_OFF');
+    expect(await code(service.remove('u1', 'm1'))).toBe('MODE_BUILDER_OFF');
+    expect(prisma.mode.update).not.toHaveBeenCalled();
+  });
+
   describe('update', () => {
     it('revalidates the stored rules against new formats', async () => {
       const { service, prisma } = setup();

@@ -1,6 +1,6 @@
 import { createTestApp, resetThrottles, TestApp } from '../kit/app';
 import { Actor, asAdmin, client, setFlags, signUp } from '../kit/actors';
-import { expectCode } from '../kit/content';
+import { expectCode, publishQuiz } from '../kit/content';
 import { JsonSchemaService } from '../../src/common/schema/json-schema.service';
 import { OFFICIAL_MODES } from '../../src/mode/mode-rules';
 
@@ -90,6 +90,15 @@ describe('modes (e2e)', () => {
       expect(classic.body.some((m: any) => m.slug === 'trivia-bingo')).toBe(
         false,
       );
+    });
+
+    it('400 VALIDATION for an unknown format; an empty one is ignored', async () => {
+      const bad = await client(t).get('/modes?format=BOGUS');
+      expect(bad.status).toBe(400);
+      expect(bad.body.code).toBe('VALIDATION');
+      const empty = await client(t).get('/modes?format=');
+      expect(empty.status).toBe(200);
+      expect(empty.body.some((m: any) => m.slug === 'trivia-bingo')).toBe(true);
     });
 
     it('localizes official names from Accept-Language', async () => {
@@ -185,7 +194,7 @@ describe('modes (e2e)', () => {
       expectCode(await create(author, body), 400, 'VALIDATION');
     });
 
-    it('is refused while mode_builder is off, except for admins', async () => {
+    it('is refused while mode_builder is off', async () => {
       const restore = await setFlags(t, admin, { mode_builder: false });
       try {
         expectCode(await create(author, {}), 403, 'MODE_BUILDER_OFF');
@@ -193,6 +202,89 @@ describe('modes (e2e)', () => {
         await restore();
       }
       expect((await create(author, {})).status).toBe(201);
+    });
+  });
+
+  describe('wager modes', () => {
+    it('the official wager-party mode bets from a positive floor', async () => {
+      const res = await client(t).get('/modes/wager-party');
+      expect(res.status).toBe(200);
+      expect(res.body.rules.wager).toEqual({
+        enabled: true,
+        min: 100,
+        max: 1000,
+      });
+    });
+
+    it('a solo wager-party play scores from zero, each bet capped at the running score', async () => {
+      const quiz = await publishQuiz(t, author);
+      const player = await signUp(t);
+      const answers = ['القاهرة', 'الرياض', 'بيروت'].map((text, i) => ({
+        itemId: `i${i + 1}`,
+        payload: { text },
+        latencyMs: 1500,
+        wager: 1000,
+      }));
+      const res = await client(t, player).post(`/quizzes/${quiz.id}/plays`, {
+        version: 1,
+        modeId: 'wager-party',
+        answers,
+        durationMs: 6000,
+      });
+      expect(res.status).toBe(201);
+      expect(res.body.perItem.map((p: any) => p.points)).toEqual([
+        100, 100, 200,
+      ]);
+      expect(res.body.score).toBe(400);
+      expect(res.body.maxScore).toBe(3000);
+    });
+
+    it('an enabled wager needs a positive minimum', async () => {
+      const res = await create(author, {
+        rules: {
+          timer: { kind: 'perItem', seconds: 10 },
+          wager: { enabled: true, min: 0, max: 500 },
+        },
+      });
+      expectCode(res, 400, 'INVALID_MODE');
+      expect(res.body.errors).toEqual(['wager.min must be at least 1']);
+    });
+  });
+
+  describe('mode_builder off', () => {
+    it('refuses editing, publishing and removing my own mode, then allows them again', async () => {
+      const me = await signUp(t);
+      const draft = (await create(me, {})).body;
+      const c = client(t, me);
+      const restore = await setFlags(t, admin, { mode_builder: false });
+      try {
+        expectCode(
+          await c.patch(`/modes/${draft.id}`, { name: 'Renamed' }),
+          403,
+          'MODE_BUILDER_OFF',
+        );
+        expectCode(
+          await c.post(`/modes/${draft.id}/publish`),
+          403,
+          'MODE_BUILDER_OFF',
+        );
+        expectCode(
+          await c.delete(`/modes/${draft.id}`),
+          403,
+          'MODE_BUILDER_OFF',
+        );
+        const stored = await t.prisma.mode.findUniqueOrThrow({
+          where: { id: draft.id },
+        });
+        expect(stored).toMatchObject({ name: draft.name, status: 'DRAFT' });
+      } finally {
+        await restore();
+      }
+      expect(
+        (await c.patch(`/modes/${draft.id}`, { name: 'Renamed' })).status,
+      ).toBe(200);
+      expect((await c.post(`/modes/${draft.id}/publish`)).status).toBe(201);
+      expect((await c.delete(`/modes/${draft.id}`)).status).toBe(200);
     });
   });
 

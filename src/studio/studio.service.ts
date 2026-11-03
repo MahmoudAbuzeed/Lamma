@@ -343,27 +343,34 @@ export class StudioService {
     if (!quiz) throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     if (quiz.authorId !== userId)
       throw new ForbiddenException(coded('QUIZ_ACCESS_DENIED'));
-    await this.consumeDraftQuota(userId);
+    const quotaKey = await this.reserveDraftQuota(userId);
 
     const allowed = FORMAT_INPUTS[quiz.format];
     const inputKinds = (dto.inputKinds ?? [allowed[0]]).filter((k) =>
       allowed.includes(k as never),
     );
-    const { data, usage } = await this.ai.generateJson<QuizDocument>({
-      system: DRAFT_SYSTEM,
-      user: draftUserPrompt({
-        format: quiz.format,
-        topic: dto.topic,
-        count: dto.count ?? 10,
-        lang: dto.lang ?? quiz.lang,
-        difficulty: dto.difficulty ?? quiz.difficulty,
-        inputKinds: inputKinds.length ? inputKinds : [allowed[0]],
-        instructions: dto.instructions,
-      }),
-      tier: 'standard',
-      maxTokens: 8000,
-      temperature: 0.7,
-    });
+    const { data, usage } = await this.ai
+      .generateJson<QuizDocument>({
+        system: DRAFT_SYSTEM,
+        user: draftUserPrompt({
+          format: quiz.format,
+          topic: dto.topic,
+          count: dto.count ?? 10,
+          lang: dto.lang ?? quiz.lang,
+          difficulty: dto.difficulty ?? quiz.difficulty,
+          inputKinds: inputKinds.length ? inputKinds : [allowed[0]],
+          instructions: dto.instructions,
+        }),
+        tier: 'standard',
+        maxTokens: 8000,
+        temperature: 0.7,
+      })
+      .catch(async (err: unknown) => {
+        // The caller gets a 503 and no draft, so the unit reserved up front
+        // goes back; a parsed reply that fails the schema still counts.
+        if (quotaKey) await this.redis.client.decr(quotaKey);
+        throw err;
+      });
     const doc = this.coerceDraft(data, quiz.format);
     const problems = validateDocumentSemantics(doc);
     await this.prisma.$transaction([
@@ -406,14 +413,15 @@ export class StudioService {
     return doc;
   }
 
-  private async consumeDraftQuota(userId: string) {
+  /** Takes one unit of today's quota atomically; returns its key, or null when unmetered. */
+  private async reserveDraftQuota(userId: string): Promise<string | null> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: { trustLevel: true, isAdmin: true, isGuest: true },
     });
     if (!user || user.isGuest)
       throw new ForbiddenException(coded('GUEST_RESTRICTED'));
-    if (user.isAdmin) return;
+    if (user.isAdmin) return null;
     const plan = await this.entitlements.limitsFor(userId);
     const limit = plan.capabilities.unlimitedAiDrafts
       ? 1_000_000
@@ -429,6 +437,7 @@ export class StudioService {
       await this.redis.client.decr(key);
       throw new ForbiddenException(coded('AI_DRAFT_QUOTA', { limit }));
     }
+    return key;
   }
 
   // ─── Host-voiced prompts ──────────────────────────────────────────

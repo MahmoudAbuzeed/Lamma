@@ -177,49 +177,52 @@ describe('CommunityService', () => {
       );
     });
 
-    it('a first rating adds to the sum and the count', async () => {
+    const rated = (sum: number | null, count: number) => {
       const { service, prisma } = setup();
-      prisma.rating.findUnique.mockResolvedValue(null);
-      prisma.quiz.findUnique
-        .mockResolvedValueOnce({ id: 'q1', status: 'LAB', authorId: 'a' })
-        .mockResolvedValueOnce({ ratingSum: 4, ratingCount: 1 });
-      expect(await service.rate('u', 'q1', { stars: 4 })).toEqual({
-        stars: 4,
-        average: 4,
-        count: 1,
+      prisma.quiz.findUnique.mockResolvedValueOnce({
+        id: 'q1',
+        status: 'LAB',
+        authorId: 'a',
       });
-      expect(prisma.quiz.update.mock.calls[0][0].data).toEqual({
-        ratingSum: { increment: 4 },
-        ratingCount: { increment: 1 },
+      prisma.rating.aggregate.mockResolvedValue({
+        _sum: { stars: sum },
+        _count: { _all: count },
       });
-      expect(prisma.rating.upsert.mock.calls[0][0]).toMatchObject({
-        where: { quizId_userId: { quizId: 'q1', userId: 'u' } },
-        update: { stars: 4 },
-        create: { quizId: 'q1', userId: 'u', stars: 4 },
-      });
-    });
+      prisma.quiz.update.mockImplementation(({ data }: any) =>
+        Promise.resolve(data),
+      );
+      return { service, prisma };
+    };
 
-    it('a re-rating only moves the sum by the difference', async () => {
-      const { service, prisma } = setup();
-      prisma.rating.findUnique.mockResolvedValue({ stars: 2 });
-      prisma.quiz.findUnique
-        .mockResolvedValueOnce({ id: 'q1', status: 'LAB', authorId: 'a' })
-        .mockResolvedValueOnce({ ratingSum: 9, ratingCount: 2 });
+    it('locks the quiz row, upserts, and stores totals recomputed from the ratings', async () => {
+      const { service, prisma } = rated(9, 2);
       expect(await service.rate('u', 'q1', { stars: 5 })).toEqual({
         stars: 5,
         average: 4.5,
         count: 2,
       });
+      expect(prisma.$queryRaw).toHaveBeenCalledTimes(1);
+      expect(prisma.$queryRaw.mock.calls[0][0].join('?')).toContain(
+        'FOR UPDATE',
+      );
+      expect(prisma.rating.upsert.mock.calls[0][0]).toMatchObject({
+        where: { quizId_userId: { quizId: 'q1', userId: 'u' } },
+        update: { stars: 5 },
+        create: { quizId: 'q1', userId: 'u', stars: 5 },
+      });
+      expect(prisma.rating.aggregate).toHaveBeenCalledWith({
+        where: { quizId: 'q1' },
+        _sum: { stars: true },
+        _count: { _all: true },
+      });
       expect(prisma.quiz.update.mock.calls[0][0].data).toEqual({
-        ratingSum: { increment: 3 },
+        ratingSum: 9,
+        ratingCount: 2,
       });
     });
 
     it('a zero count averages to null', async () => {
-      const { service, prisma } = setup();
-      prisma.quiz.findUnique
-        .mockResolvedValueOnce({ id: 'q1', status: 'LAB', authorId: 'a' })
-        .mockResolvedValueOnce({ ratingSum: 0, ratingCount: 0 });
+      const { service } = rated(null, 0);
       const r = await service.rate('u', 'q1', { stars: 1 });
       expect(r.average).toBeNull();
       expect(r.count).toBe(0);
@@ -227,29 +230,34 @@ describe('CommunityService', () => {
   });
 
   describe('favorites', () => {
-    it('favorite is idempotent', async () => {
+    it('favorite inserts at most once and counts only a real insert', async () => {
       const { service, prisma } = setup();
-      prisma.favorite.findUnique.mockResolvedValueOnce({ id: 'f' });
+      prisma.favorite.createMany.mockResolvedValueOnce({ count: 1 });
       expect(await service.favorite('u', 'q1')).toEqual({ favorited: true });
-      expect(prisma.favorite.create).not.toHaveBeenCalled();
-      prisma.favorite.findUnique.mockResolvedValueOnce(null);
+      expect(prisma.favorite.createMany).toHaveBeenCalledWith({
+        data: [{ quizId: 'q1', userId: 'u' }],
+        skipDuplicates: true,
+      });
+      expect(prisma.quiz.update).toHaveBeenCalledTimes(1);
+      expect(prisma.quiz.update.mock.calls[0][0]).toEqual({
+        where: { id: 'q1' },
+        data: { favoritesCount: { increment: 1 } },
+      });
+      prisma.favorite.createMany.mockResolvedValueOnce({ count: 0 });
       expect(await service.favorite('u', 'q1')).toEqual({ favorited: true });
-      expect(prisma.favorite.create).toHaveBeenCalledWith({
-        data: { quizId: 'q1', userId: 'u' },
-      });
-      expect(prisma.quiz.update.mock.calls[0][0].data).toEqual({
-        favoritesCount: { increment: 1 },
-      });
+      expect(prisma.quiz.update).toHaveBeenCalledTimes(1);
     });
 
-    it('unfavorite is idempotent and does not need a public quiz', async () => {
+    it('unfavorite deletes at most once, counts only a real delete and does not need a public quiz', async () => {
       const { service, prisma } = setup();
-      prisma.favorite.findUnique.mockResolvedValueOnce(null);
+      prisma.favorite.deleteMany.mockResolvedValueOnce({ count: 0 });
       expect(await service.unfavorite('u', 'q1')).toEqual({ favorited: false });
-      expect(prisma.favorite.delete).not.toHaveBeenCalled();
-      prisma.favorite.findUnique.mockResolvedValueOnce({ id: 'f' });
+      expect(prisma.quiz.update).not.toHaveBeenCalled();
+      prisma.favorite.deleteMany.mockResolvedValueOnce({ count: 1 });
       expect(await service.unfavorite('u', 'q1')).toEqual({ favorited: false });
-      expect(prisma.favorite.delete).toHaveBeenCalled();
+      expect(prisma.favorite.deleteMany).toHaveBeenCalledWith({
+        where: { quizId: 'q1', userId: 'u' },
+      });
       expect(prisma.quiz.update.mock.calls[0][0].data).toEqual({
         favoritesCount: { decrement: 1 },
       });

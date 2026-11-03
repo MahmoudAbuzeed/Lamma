@@ -19,6 +19,7 @@ import {
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { AdminGuard } from '../common/guards/admin.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { OptionalEnumPipe } from '../common/pipes/optional-enum.pipe';
 
 @ApiTags('packs')
 @ApiBearerAuth('bearer')
@@ -67,7 +68,7 @@ export class AdminPackController {
 
   @Get()
   list(
-    @Query('status') status?: AiPackStatus,
+    @Query('status', new OptionalEnumPipe(AiPackStatus)) status?: AiPackStatus,
     @Query('cursor') cursor?: string,
   ) {
     return this.packs.adminList(status, cursor);

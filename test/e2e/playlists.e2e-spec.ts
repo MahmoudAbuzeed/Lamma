@@ -1,6 +1,6 @@
 import { randomUUID } from 'crypto';
 import { createTestApp, resetThrottles, TestApp } from '../kit/app';
-import { Actor, client, signUp } from '../kit/actors';
+import { Actor, asAdmin, client, setFlags, signUp } from '../kit/actors';
 import { fixtureQuiz, loadFixture, perfectAnswers } from '../kit/gamification';
 
 export const COVERS = [
@@ -353,6 +353,28 @@ describe('playlists (e2e)', () => {
       expect(
         await t.prisma.playlistItem.count({ where: { playlistId: id } }),
       ).toBe(0);
+    });
+  });
+  describe('flag playlists off', () => {
+    let restore: () => Promise<void>;
+    beforeAll(async () => {
+      restore = await setFlags(t, await asAdmin(t), { playlists: false });
+    });
+    afterAll(() => restore());
+
+    it.each([
+      ['get', '/playlists'],
+      ['get', '/playlists/mine'],
+      ['post', '/playlists'],
+    ] as const)('%s %s is 403 FEATURE_UNAVAILABLE', async (method, path) => {
+      const res = await client(t, owner)[method](path);
+      expect(res.status).toBe(403);
+      expect(res.body.code).toBe('FEATURE_UNAVAILABLE');
+    });
+
+    it('admins keep access for preview', async () => {
+      const res = await client(t, await asAdmin(t)).get('/playlists');
+      expect(res.status).toBe(200);
     });
   });
 });

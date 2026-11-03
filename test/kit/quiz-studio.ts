@@ -142,6 +142,7 @@ const SECRET_FIELDS = [
   'bucketId',
   'gridCells',
   'poolOptionId',
+  'explanation',
 ];
 const SECRET_INPUT = [
   'correctOptionId',
@@ -156,6 +157,8 @@ export function leaksOf(doc: QuizDocument): string[] {
   const leaks: string[] = [];
   for (const it of doc.items) {
     for (const f of SECRET_FIELDS) if (f in it) leaks.push(`${it.id}.${f}`);
+    if (doc.format === 'PICTURE_BOX' && 'mediaId' in it)
+      leaks.push(`${it.id}.mediaId`);
     for (const f of SECRET_INPUT)
       if (f in it.input) leaks.push(`${it.id}.input.${f}`);
   }

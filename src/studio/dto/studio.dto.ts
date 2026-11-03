@@ -1,4 +1,4 @@
-import { Difficulty } from '@prisma/client';
+import { Difficulty, QuizFormat } from '@prisma/client';
 import { Type } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -17,6 +17,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { IsLocale } from '../../i18n';
+import type { ParsedItem } from '../import-parser';
 
 export class ParseTextDto {
   @IsString()
@@ -231,4 +232,44 @@ export class ImageSuggestDto {
 export class MediaIdParam {
   @IsUUID()
   mediaId: string;
+}
+
+/** One candidate item as returned by the parse, photo and voice imports. */
+export class ImportItemDto implements ParsedItem {
+  @IsString()
+  prompt: string;
+
+  @IsString()
+  answer: string;
+
+  @IsArray()
+  @IsString({ each: true })
+  aliases: string[];
+
+  @IsOptional()
+  @IsString()
+  hint?: string;
+
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  options?: string[];
+
+  // The CSV parser can emit -1 (or NaN, serialized as null) for an unmatched
+  // "correct" column, and clients send parse output back unchanged.
+  @IsOptional()
+  @IsInt()
+  correctIndex?: number;
+}
+
+export class ImportDocumentDto {
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => ImportItemDto)
+  items?: ImportItemDto[];
+
+  @IsOptional()
+  @IsEnum(QuizFormat)
+  format?: QuizFormat;
 }

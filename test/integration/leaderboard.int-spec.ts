@@ -1,4 +1,7 @@
 import { randomBytes } from 'crypto';
+import { readFileSync } from 'fs';
+import { resolve } from 'path';
+import type { Prisma } from '@prisma/client';
 import { createTestApp, TestApp } from '../kit/app';
 import { makeUser } from '../kit/gamification';
 import { QuizService } from '../../src/quiz/quiz.service';
@@ -38,6 +41,8 @@ describe('leaderboards and ranked summaries on real Postgres (integration)', () 
         format: 'MULTIPLE_CHOICE',
         status,
         publishedVersion: 1,
+        // Public quizzes always carry it; a null would sort first in "new".
+        publishedAt: new Date(Date.now() - 86_400_000),
         defaultModeId: classicId,
       },
     });
@@ -127,9 +132,20 @@ describe('leaderboards and ranked summaries on real Postgres (integration)', () 
       expect(lb.entries.every((e) => e.country === 'EG')).toBe(true);
     });
 
-    it('my rank counts strictly better scores, so ties share a rank', async () => {
+    it('my rank is my position in entries, ties broken the same way', async () => {
+      const lb = await quizzes.leaderboard(quizId, {});
+      for (const e of lb.entries) {
+        const mine = await quizzes.leaderboard(quizId, {}, e.userId);
+        expect(mine.me).toEqual({
+          rank: e.rank,
+          bestScore: e.bestScore,
+          bestTimeMs: e.bestTimeMs,
+        });
+      }
       const a = await quizzes.leaderboard(quizId, {}, users.a.id);
-      expect(a.me).toEqual({ rank: 2, bestScore: 900, bestTimeMs: 30_000 });
+      expect(a.me).toEqual({ rank: 4, bestScore: 900, bestTimeMs: 30_000 });
+      const e = await quizzes.leaderboard(quizId, {}, users.e.id);
+      expect(e.me?.rank).toBe(3);
       const d = await quizzes.leaderboard(quizId, {}, users.d.id);
       expect(d.me).toEqual({ rank: 5, bestScore: 500, bestTimeMs: null });
       const dCountry = await quizzes.leaderboard(
@@ -138,6 +154,12 @@ describe('leaderboards and ranked summaries on real Postgres (integration)', () 
         users.d.id,
       );
       expect(dCountry.me?.rank).toBe(4);
+      const aCountry = await quizzes.leaderboard(
+        quizId,
+        { scope: 'country' },
+        users.a.id,
+      );
+      expect(aCountry.me?.rank).toBe(3);
       const b = await quizzes.leaderboard(
         quizId,
         { scope: 'country' },
@@ -151,6 +173,82 @@ describe('leaderboards and ranked summaries on real Postgres (integration)', () 
       const stranger = await makeUser(t.prisma);
       const lb = await quizzes.leaderboard(quizId, {}, stranger.id);
       expect(lb.me).toBeNull();
+    });
+
+    it('ties on score and time fall back to who set it first, then a stable id order', async () => {
+      const tied = (await ownQuiz()).id;
+      const at = new Date(base);
+      const ids: string[] = [];
+      for (const name of ['t1', 't2', 't3']) {
+        const u = await makeUser(t.prisma, { name });
+        ids.push(u.id);
+        await t.prisma.leaderboardEntry.create({
+          data: {
+            quizId: tied,
+            modeId: classicId,
+            userId: u.id,
+            bestScore: 100,
+            bestTimeMs: null,
+          },
+        });
+        await t.prisma
+          .$executeRaw`UPDATE "LeaderboardEntry" SET "updatedAt" = ${at} WHERE "userId" = ${u.id}`;
+      }
+      const lb = await quizzes.leaderboard(tied, {});
+      expect(lb.entries.map((e) => e.rank)).toEqual([1, 2, 3]);
+      for (const e of lb.entries) {
+        const mine = await quizzes.leaderboard(tied, {}, e.userId);
+        expect(mine.me?.rank).toBe(e.rank);
+      }
+      const again = await quizzes.leaderboard(tied, {});
+      expect(again.entries.map((e) => e.userId)).toEqual(
+        lb.entries.map((e) => e.userId),
+      );
+    });
+
+    it('the rank a play returns is the player’s place in entries', async () => {
+      const quiz = await ownQuiz();
+      const doc = (
+        JSON.parse(
+          readFileSync(
+            resolve(__dirname, '../../contracts/fixtures/classic-1.json'),
+            'utf8',
+          ),
+        ) as { doc: Prisma.InputJsonValue }
+      ).doc;
+      await t.prisma.quizVersion.create({
+        data: { quizId: quiz.id, version: 1, doc, publishedAt: new Date() },
+      });
+      for (const ms of [10_000, 20_000]) {
+        const u = await makeUser(t.prisma);
+        await t.prisma.leaderboardEntry.create({
+          data: {
+            quizId: quiz.id,
+            modeId: classicId,
+            userId: u.id,
+            bestScore: 0,
+            bestTimeMs: ms,
+          },
+        });
+      }
+      const me = await makeUser(t.prisma);
+      const submit = (durationMs: number) =>
+        quizzes.submitPlay(me.id, quiz.id, {
+          version: 1,
+          modeId: 'classic',
+          answers: [],
+          durationMs,
+        });
+      const slow = await submit(30_000);
+      expect(slow.score).toBe(0);
+      expect(slow.rank).toBe(3);
+      expect((await quizzes.leaderboard(quiz.id, {}, me.id)).me?.rank).toBe(3);
+      expect((await submit(15_000)).rank).toBe(2);
+      // A worse play keeps the better entry, so the place does not move.
+      expect((await submit(40_000)).rank).toBe(2);
+      const lb = await quizzes.leaderboard(quiz.id, {}, me.id);
+      expect(lb.entries.find((e) => e.userId === me.id)?.rank).toBe(2);
+      expect(lb.me).toEqual({ rank: 2, bestScore: 0, bestTimeMs: 15_000 });
     });
 
     it('404s a quiz that is not public', async () => {

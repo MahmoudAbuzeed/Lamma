@@ -559,6 +559,12 @@ describe('packs (e2e)', () => {
       expect(next.body.items.some((x: any) => x.id === p.id)).toBe(false);
     });
 
+    it('400 VALIDATION for an unknown status filter', async () => {
+      const res = await client(t, admin).get('/admin/ai-packs?status=BOGUS');
+      expect(res.status).toBe(400);
+      expect(res.body.code).toBe('VALIDATION');
+    });
+
     it('retracting a rules pack expires it; an unknown pack is a 404', async () => {
       const u = await signUp(t);
       const p = (await request(u)).body;

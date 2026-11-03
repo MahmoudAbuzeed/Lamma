@@ -103,10 +103,14 @@ export class ModeService {
     return mergeRules(mode.rules as Parameters<typeof mergeRules>[0]);
   }
 
-  async create(userId: string, dto: CreateModeDto) {
+  private assertBuilderOn() {
     if (!this.flags.isEnabled('mode_builder')) {
       throw new ForbiddenException(coded('MODE_BUILDER_OFF'));
     }
+  }
+
+  async create(userId: string, dto: CreateModeDto) {
+    this.assertBuilderOn();
     const rules = this.buildRules(dto.rules, dto.applicableFormats);
     return this.prisma.mode.create({
       data: {
@@ -135,6 +139,7 @@ export class ModeService {
   }
 
   async update(userId: string, id: string, dto: UpdateModeDto) {
+    this.assertBuilderOn();
     const mode = await this.ownedBy(userId, id);
     const formats = dto.applicableFormats ?? mode.applicableFormats;
     const rules = dto.rules
@@ -153,6 +158,7 @@ export class ModeService {
   }
 
   async publish(userId: string, id: string) {
+    this.assertBuilderOn();
     await this.ownedBy(userId, id);
     return this.prisma.mode.update({
       where: { id },
@@ -162,6 +168,7 @@ export class ModeService {
   }
 
   async remove(userId: string, id: string) {
+    this.assertBuilderOn();
     await this.ownedBy(userId, id);
     await this.prisma.mode.update({
       where: { id },

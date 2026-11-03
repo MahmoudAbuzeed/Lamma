@@ -21,6 +21,7 @@ import { CreateModeDto, UpdateModeDto } from './dto/mode.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { OptionalEnumPipe } from '../common/pipes/optional-enum.pipe';
 import { ReqLocale } from '../i18n';
 import type { Locale } from '../i18n';
 
@@ -36,7 +37,10 @@ export class ModeController {
     summary: 'Published modes (official first), optionally for one format',
   })
   @ApiQuery({ name: 'format', required: false, enum: QuizFormat })
-  list(@ReqLocale() locale: Locale, @Query('format') format?: QuizFormat) {
+  list(
+    @ReqLocale() locale: Locale,
+    @Query('format', new OptionalEnumPipe(QuizFormat)) format?: QuizFormat,
+  ) {
     return this.modes.list(format, locale);
   }
 

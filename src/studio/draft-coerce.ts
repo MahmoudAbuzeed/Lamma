@@ -50,5 +50,9 @@ export function coerceDraft(
   doc.settings.allowedInputs = doc.settings.allowedInputs.filter((k) =>
     allowed.includes(k),
   );
+  // allowedInputs carries the creator's chosen kinds, so a default outside
+  // them yields to the first chosen kind rather than widening the choice.
+  if (!doc.settings.allowedInputs.includes(doc.settings.defaultInput))
+    doc.settings.defaultInput = doc.settings.allowedInputs[0];
   return { doc, errors: schemaCheck(doc, format) };
 }

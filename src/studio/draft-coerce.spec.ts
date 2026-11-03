@@ -1,5 +1,10 @@
 import type { QuizFormat } from '@prisma/client';
-import { FORMAT_INPUTS, Item, QuizDocument } from '../quiz/quiz-document';
+import {
+  FORMAT_INPUTS,
+  Item,
+  QuizDocument,
+  validateDocumentSemantics,
+} from '../quiz/quiz-document';
 import { coerceDraft, contentHash } from './draft-coerce';
 
 const typed = (id: string, text: string, canonical: string): Item => ({
@@ -117,6 +122,48 @@ describe('coerceDraft', () => {
     );
     expect(doc.settings.defaultInput).toBe('voice');
     expect(doc.settings.allowedInputs).toEqual(['voice', 'typed']);
+  });
+
+  it('moves a format-allowed defaultInput into the allowed list it was not in', () => {
+    const { doc } = coerceDraft(
+      docOf([typed('a', 'q', 'a')], 'CLASSIC', {
+        defaultInput: 'mcq',
+        allowedInputs: ['typed'],
+      }),
+      'CLASSIC',
+      () => [],
+    );
+    expect(doc.settings.defaultInput).toBe('typed');
+    expect(doc.settings.allowedInputs).toEqual(['typed']);
+    expect(validateDocumentSemantics(doc)).toEqual([]);
+  });
+
+  it('keeps a defaultInput that an item brings into the allowed list', () => {
+    const { doc } = coerceDraft(
+      docOf(
+        [
+          {
+            id: 'b',
+            prompt: { kind: 'text', text: 'q' },
+            input: {
+              kind: 'mcq',
+              options: [
+                { id: 'o1', text: 'x' },
+                { id: 'o2', text: 'y' },
+              ],
+              correctOptionId: 'o1',
+            },
+          },
+        ],
+        'CLASSIC',
+        { defaultInput: 'mcq', allowedInputs: ['typed'] },
+      ),
+      'CLASSIC',
+      () => [],
+    );
+    expect(doc.settings.defaultInput).toBe('mcq');
+    expect(doc.settings.allowedInputs).toEqual(['typed', 'mcq']);
+    expect(validateDocumentSemantics(doc)).toEqual([]);
   });
 
   it('adds item kinds the format allows and never a disallowed one', () => {

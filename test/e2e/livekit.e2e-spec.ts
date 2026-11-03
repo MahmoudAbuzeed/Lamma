@@ -213,6 +213,17 @@ describe('livekit (e2e)', () => {
         (await client(t).post(`/rooms/${r.roomId}/livekit/mute`)).status,
       ).toBe(401);
     });
+
+    it('mute: 400 VALIDATION for an unknown field or a non-string userId', async () => {
+      for (const bad of [{ nope: 1 }, { userId: 7 }, { userId: { id: 'x' } }]) {
+        const res = await client(t, host).post(
+          `/rooms/${r.roomId}/livekit/mute`,
+          bad,
+        );
+        expect(res.status).toBe(400);
+        expect(res.body.code).toBe('VALIDATION');
+      }
+    });
   });
 
   describe('POST /rooms/{id}/livekit/kick', () => {
@@ -246,6 +257,17 @@ describe('livekit (e2e)', () => {
           })
         ).status,
       ).toBe(401);
+    });
+
+    it('400 VALIDATION without a userId, with a non-string one or an unknown field', async () => {
+      for (const bad of [{}, { userId: 7 }, { userId: player.id, nope: 1 }]) {
+        const res = await client(t, host).post(
+          `/rooms/${r.roomId}/livekit/kick`,
+          bad,
+        );
+        expect(res.status).toBe(400);
+        expect(res.body.code).toBe('VALIDATION');
+      }
     });
   });
 

@@ -326,6 +326,18 @@ describe('socket match (e2e)', () => {
           expect(them.isCorrect).toBe(false);
           expect(r.correct).toBeDefined();
         }
+        if (format === 'PICTURE_BOX') {
+          // Each item preloads the same full picture set, so the preload
+          // never singles out the box being asked about.
+          const ids = (p: any) =>
+            (p.preload as Array<{ id: string }>).map((m) => m.id).sort();
+          const items = eventsOf(hc, 'match:item', matchId);
+          expect(items.length).toBe(itemCount);
+          const all = ids(items[0]);
+          expect(all.length).toBe((quiz.doc.media ?? []).length);
+          for (const it of items) expect(ids(it)).toEqual(all);
+          for (const r of reveals) expect(all).toContain(r.correct.mediaId);
+        }
         const [first, second] = rh.podium.standings;
         expect(first).toMatchObject({ userId: host.id, rank: 1 });
         expect(first.score).toBeGreaterThan(0);

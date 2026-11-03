@@ -63,6 +63,8 @@ const SECRET_ITEM_FIELDS = [
   'bucketId',
   'gridCells',
   'poolOptionId',
+  // Often states the answer; delivered with the reveal instead.
+  'explanation',
 ];
 const SECRET_INPUT_FIELDS = [
   'correctOptionId',
@@ -235,7 +237,10 @@ describe('golden fixtures', () => {
       expect(clean.pool).toEqual(fx.doc.pool);
       expect(clean.regions).toEqual(fx.doc.regions);
       expect(clean.buckets).toEqual(fx.doc.buckets);
-      expect(clean.media).toEqual(fx.doc.media);
+      if (fx.doc.format === 'PICTURE_BOX')
+        expect(clean.media).toEqual(expect.arrayContaining(fx.doc.media ?? []));
+      else expect(clean.media).toEqual(fx.doc.media);
+      expect(clean.media?.length).toBe(fx.doc.media?.length);
       if (fx.doc.grid) {
         expect(clean.grid!.rows).toBe(fx.doc.grid.rows);
         expect(clean.grid!.cols).toBe(fx.doc.grid.cols);
@@ -861,6 +866,7 @@ describe('sanitizeDocument', () => {
       poolOptionId: 'p',
       mediaId: 'm',
       hint: 'h',
+      explanation: 'because a',
     };
     for (const format of ALL_FORMATS) {
       const d = doc(format, [full], {
@@ -878,6 +884,42 @@ describe('sanitizeDocument', () => {
       else expect(q.mediaId).toBe('m');
       expect(d.items[0].answer).toEqual({ canonical: 'a' });
     }
+  });
+});
+
+describe('sanitizeDocument: PICTURE_BOX media', () => {
+  const pictureBox = (order: number[]) => {
+    const items = Array.from({ length: 12 }, (_, i): Item => ({
+      id: `b${i}`,
+      prompt: { kind: 'text', text: `who ${i}` },
+      input: { kind: 'typed' },
+      answer: { canonical: `name ${i}` },
+      mediaId: `img${i}`,
+    }));
+    return doc('PICTURE_BOX', items, {
+      media: order.map((i) => ({
+        id: `img${i}`,
+        assetId: `asset-${i}`,
+        kind: 'image' as const,
+      })),
+    });
+  };
+  const inOrder = [...Array(12).keys()];
+
+  it('lists the pictures in an order that does not follow the items', () => {
+    const clean = sanitizeDocument(pictureBox(inOrder));
+    const ids = clean.media!.map((m) => m.id);
+    expect([...ids].sort()).toEqual(inOrder.map((i) => `img${i}`).sort());
+    expect(ids).not.toEqual(inOrder.map((i) => `img${i}`));
+    // The order depends on the set of pictures only, so the author's order
+    // cannot shine through and repeated reads agree.
+    const reversed = sanitizeDocument(pictureBox([...inOrder].reverse()));
+    expect(reversed.media!.map((m) => m.id)).toEqual(ids);
+  });
+
+  it('leaves media order alone for other formats', () => {
+    const d = { ...pictureBox(inOrder), format: 'SLIDESHOW' as const };
+    expect(sanitizeDocument(d).media).toEqual(d.media);
   });
 });
 
@@ -1000,6 +1042,11 @@ describe('revealFor', () => {
       { point: { lat: 1, lng: 2 } },
     ],
     ['unknown', item('hologram' as InputKind), {}],
+    [
+      'picture of the item',
+      item('typed', { answer: { canonical: 'a' }, mediaId: 'img1' }),
+      { text: 'a', mediaId: 'img1' },
+    ],
   ])('%s', (_label, q, expected) => {
     expect(revealFor(q)).toEqual(expected);
   });

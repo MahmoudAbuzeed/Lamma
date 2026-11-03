@@ -5,6 +5,7 @@ import {
   nextIp,
   PASSWORD,
   setFlags,
+  signUp,
   uniqueEmail,
 } from '../kit/actors';
 import { fakeIdToken } from '../kit/fakes/identity.fake';
@@ -161,6 +162,61 @@ describe('throttling (e2e)', () => {
       });
       expectRateLimited(res);
       expect(res.body.accessToken).toBeUndefined();
+    });
+  });
+
+  describe('tracking: per user when signed in, per IP otherwise', () => {
+    // 5 per 10 s; an invalid body still counts, so no pack is needed.
+    const FEEDBACK = '/packs/ai/00000000-0000-0000-0000-000000000000/feedback';
+
+    it('one user rotating IPs shares a single per-route limit', async () => {
+      const user = await signUp(t);
+      for (let i = 0; i < 5; i++) {
+        const c = client(t, { accessToken: user.accessToken });
+        const res = await c.post(FEEDBACK, { bogus: 1 });
+        expect(res.status).toBe(400);
+        expect(res.headers['x-ratelimit-remaining-short']).toBe(String(4 - i));
+      }
+      const fresh = client(t, { accessToken: user.accessToken });
+      expectRateLimited(await fresh.post(FEEDBACK, { bogus: 1 }));
+      // The IP itself is not blocked: an anonymous call from it reaches auth.
+      expect((await client(t, { ip: fresh.ip }).post(FEEDBACK)).status).toBe(
+        401,
+      );
+    });
+
+    it('two users behind one IP do not share a limit', async () => {
+      const ip = nextIp();
+      const [a, b] = [await signUp(t), await signUp(t)];
+      const ca = client(t, { accessToken: a.accessToken, ip });
+      for (let i = 0; i < 5; i++)
+        expect((await ca.post(FEEDBACK, { bogus: 1 })).status).toBe(400);
+      expectRateLimited(await ca.post(FEEDBACK, { bogus: 1 }));
+
+      const cb = client(t, { accessToken: b.accessToken, ip });
+      const res = await cb.post(FEEDBACK, { bogus: 1 });
+      expect(res.status).toBe(400);
+      expect(res.headers['x-ratelimit-remaining-short']).toBe('4');
+    });
+
+    it('a refresh or forged bearer token is tracked by IP, not by its subject', async () => {
+      const user = await signUp(t);
+      const ca = client(t, { accessToken: user.accessToken });
+      for (let i = 0; i < 5; i++) await ca.post(FEEDBACK, { bogus: 1 });
+      expectRateLimited(await ca.post(FEEDBACK, { bogus: 1 }));
+
+      const refresh = await client(t, {
+        accessToken: user.refreshToken,
+      }).post(FEEDBACK, { bogus: 1 });
+      expect(refresh.status).toBe(401);
+      expect(refresh.headers['x-ratelimit-remaining-short']).toBe('4');
+
+      const [h, p] = user.accessToken.split('.');
+      const forged = await client(t, {
+        accessToken: `${h}.${p}.${'A'.repeat(43)}`,
+      }).post(FEEDBACK, { bogus: 1 });
+      expect(forged.status).toBe(401);
+      expect(forged.headers['x-ratelimit-remaining-short']).toBe('4');
     });
   });
 

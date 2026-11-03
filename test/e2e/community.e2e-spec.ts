@@ -166,6 +166,8 @@ describe('community (e2e)', () => {
     it.each([
       [{}],
       [{ body: '' }],
+      [{ body: '   ' }],
+      [{ body: ' \n\t ' }],
       [{ body: 'x'.repeat(1001) }],
       [{ body: 'ok', parentId: 'not-a-uuid' }],
       [{ body: 'ok', extra: true }],
@@ -291,6 +293,28 @@ describe('community (e2e)', () => {
       );
     });
 
+    it('concurrent first ratings all succeed and the totals match the rows', async () => {
+      const [owner, u, v] = await Promise.all([
+        signUp(t),
+        signUp(t),
+        signUp(t),
+      ]);
+      const q = (await publishQuiz(t, owner)).id;
+      const res = await Promise.all([
+        ...Array.from({ length: 4 }, () =>
+          client(t, u).put(`/quizzes/${q}/rating`, { stars: 4 }),
+        ),
+        ...Array.from({ length: 4 }, () =>
+          client(t, v).put(`/quizzes/${q}/rating`, { stars: 2 }),
+        ),
+      ]);
+      expect(res.map((r) => r.status)).toEqual(Array(8).fill(200));
+      expect(await t.prisma.rating.count({ where: { quizId: q } })).toBe(2);
+      const row = await t.prisma.quiz.findUniqueOrThrow({ where: { id: q } });
+      expect(row.ratingCount).toBe(2);
+      expect(row.ratingSum).toBe(6);
+    });
+
     it('404 for an unknown or unpublished quiz', async () => {
       expectCode(
         await client(t, stranger).put(`/quizzes/${UNKNOWN}/rating`, {
@@ -352,6 +376,29 @@ describe('community (e2e)', () => {
         favorited: false,
       });
       expect((await c.get(`/quizzes/${q}`)).body.favoritesCount).toBe(0);
+    });
+
+    it('concurrent favorites succeed and count once; concurrent unfavorites count down once', async () => {
+      const [owner, u] = await Promise.all([signUp(t), signUp(t)]);
+      const q = (await publishQuiz(t, owner)).id;
+      const c = client(t, u);
+      const favs = await Promise.all(
+        Array.from({ length: 5 }, () => c.post(`/quizzes/${q}/favorite`)),
+      );
+      expect(favs.map((r) => r.status)).toEqual(Array(5).fill(201));
+      favs.forEach((r) => expect(r.body).toEqual({ favorited: true }));
+      expect(await t.prisma.favorite.count({ where: { quizId: q } })).toBe(1);
+      const row = await t.prisma.quiz.findUniqueOrThrow({ where: { id: q } });
+      expect(row.favoritesCount).toBe(1);
+
+      await resetThrottles(t);
+      const unfavs = await Promise.all(
+        Array.from({ length: 5 }, () => c.delete(`/quizzes/${q}/favorite`)),
+      );
+      expect(unfavs.map((r) => r.status)).toEqual(Array(5).fill(200));
+      unfavs.forEach((r) => expect(r.body).toEqual({ favorited: false }));
+      const after = await t.prisma.quiz.findUniqueOrThrow({ where: { id: q } });
+      expect(after.favoritesCount).toBe(0);
     });
 
     it('404 for an unknown or unpublished quiz', async () => {

@@ -19,6 +19,7 @@ import type { Request } from 'express';
 import { LivekitService } from './livekit.service';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { KickDto, MuteDto } from './dto/livekit.dto';
 
 @ApiTags('livekit')
 @Controller()
@@ -43,9 +44,9 @@ export class LivekitController {
   mute(
     @CurrentUser('id') userId: string,
     @Param('id') roomId: string,
-    @Body() body: { userId?: string },
+    @Body() dto: MuteDto,
   ) {
-    return this.livekit.mute(userId, roomId, body?.userId);
+    return this.livekit.mute(userId, roomId, dto.userId);
   }
 
   @ApiBearerAuth('bearer')
@@ -54,9 +55,9 @@ export class LivekitController {
   kick(
     @CurrentUser('id') userId: string,
     @Param('id') roomId: string,
-    @Body() body: { userId: string },
+    @Body() dto: KickDto,
   ) {
-    return this.livekit.kick(userId, roomId, body.userId);
+    return this.livekit.kick(userId, roomId, dto.userId);
   }
 
   @ApiExcludeEndpoint()

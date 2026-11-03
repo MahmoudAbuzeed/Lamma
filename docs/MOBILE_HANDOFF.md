@@ -2,7 +2,7 @@
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.8.1**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.8.2**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -77,6 +77,11 @@ npm run start:dev                                         # http://localhost:310
   on: `rooms`, `video_rooms`, `public_rooms`, `showdown`, `studio`, `mode_builder`, `playlists`,
   `daily_dose`, `leagues`, `badges`, `push`, `guest_play`, `ai_drafts`, `ai_host`,
   `ai_referee`, `handwriting_input`, `voice_input`, `audio_prompts`, `video_prompts`.
+  The server enforces them too: with the flag off, `playlists/*` (`playlists`), `me/badges`
+  (`badges`), `leagues/me` and `leagues/preference` (`leagues`), `daily` (`daily_dose`) and the
+  recognition fallbacks (`handwriting_input`, `voice_input`) answer 403 `FEATURE_UNAVAILABLE`;
+  creating, editing, publishing or deleting a mode answers 403 `MODE_BUILDER_OFF`. Hide the entry point instead of
+  showing the error.
 - Local anti-abuse: at most 5 sign-ups or guest sessions per IP per 24 h. If you hit the 403,
   the backend developer can reset it; it is per client IP in production.
 
@@ -114,9 +119,11 @@ Error envelope for every non-2xx response:
 `code` is the stable discriminator to switch on (Appendix A); `message` is already in the caller's
 locale and safe to show, `params` holds the values used in it (for your own wording), `details`
 lists validation problems (`code: "VALIDATION"`) and `errors` structured ones (quiz documents,
-room settings). Rate limits: per IP for
-unauthenticated routes, per user otherwise; responses carry `X-RateLimit-*` headers; 429 on a
-breach. Register is 3 per 10 s and 10 per hour; guest sessions 3 per minute and 20 per hour;
+room settings). Rate limits: 10 per second, 60 per 10 s and 300 per minute, counted per user
+when the request carries a valid access token and per IP otherwise (a refresh, expired or bad
+token counts as anonymous); responses carry `X-RateLimit-*` headers; 429 `RATE_LIMITED` on a
+breach. Request bodies reject unknown fields (400 `VALIDATION`); `GET modes?format=` rejects an
+unknown format the same way. Register is 3 per 10 s and 10 per hour; guest sessions 3 per minute and 20 per hour;
 play submissions (`POST quizzes/:id/plays`) 10 per 10 s and 300 per hour.
 
 Locales: `ar-EG` (default), `ar`, `en`; see §4.1 Localization. Send `Accept-Language` on every
@@ -199,7 +206,11 @@ format, prompt medium and input: `contracts/fixtures/*.json` (seeded locally; fi
 `modes` (compatible modes, official first), `preload[]` (resolved media URLs) and `myBest`
 (per-mode best when signed in). The sanitized document never contains `answer`,
 `correctOptionId`, `correct`, `correctValue`, `correctPoint`, `correctEmoji`, `regionId`,
-`orderIndex`, `bucketId`, `gridCells`, `poolOptionId` or grid-cell answers.
+`orderIndex`, `bucketId`, `gridCells`, `poolOptionId`, `explanation` or grid-cell answers.
+`explanation` usually gives the answer away, so it arrives with the answer instead (the check
+call, the play result's `perItem[]` and `match:reveal`). In PICTURE_BOX quizzes item `mediaId`s
+are removed and `doc.media[]` is in an order unrelated to the items: never pair a box with a
+picture by position.
 
 `GET /api/quizzes?lang=&format=&categoryId=&subcategoryId=&sort=new|popular|rating|featured&cursor=&limit=`
 lists cards with cursor pagination.
@@ -250,7 +261,7 @@ result. A quiz can disable `handwriting`/`voice` per item through `settings.allo
 | ORDER_UP | draggable rows; submit once |
 | SORTABLE | chips dragged into `buckets` |
 | SLIDESHOW | one slide at a time: `item.prompt` (image) with caption; input per item |
-| PICTURE_BOX | grid of covered boxes; a correct answer reveals that box's picture (`mediaId` is only sent after the play result) |
+| PICTURE_BOX | grid of covered boxes; a correct answer reveals that box's picture: the item's `mediaId` arrives in `reveal.mediaId` (check call, play result `perItem[]`, `match:reveal.correct`), so preload `doc.media[]` and look it up by id |
 
 Timing: `settings.timeLimitSec` is the whole-quiz budget for `timer.kind = "quiz"` modes;
 `timer.kind = "perItem"` uses `timer.seconds` per item. Record `latencyMs` per item from the
@@ -269,7 +280,11 @@ is Sporcle's most common complaint and our main differentiator in the typed form
 `context` is `SOLO`, `DAILY` or `PACK`; a pack play also sends `packId` (section 11.5) so the
 pack marks the quiz as played.
 
-Response: `{ playId, score, maxScore, correct, total, bestStreak, xpAwarded, rank, perItem: [{ itemId, points, isCorrect, closeness, streak, reveal }], progress: { streak, missions }, bingo }`.
+Response: `{ playId, score, maxScore, correct, total, bestStreak, xpAwarded, rank, perItem: [{ itemId, points, isCorrect, closeness, streak, reveal, explanation }], progress: { streak, missions }, bingo }`.
+`explanation` is a string or `null`. `rank` is your place on the (quiz, mode) leaderboard from
+your best entry, with the leaderboard's own order (score, then time, then whoever set it first),
+so a play below your best still shows your best's place; `null` when the play does not rank.
+In wager modes each answer's `wager` is clamped server-side as described in section 7.
 
 Rules the server applies: duplicate `itemId` → 400; unanswered items count as wrong; after a
 minefield (`lives`) or sudden-death stop the remaining answers are ignored; guests and
@@ -312,12 +327,15 @@ Mode Builder: `POST /api/modes { name, description?, rules (partial), applicable
 `PATCH /api/modes/:id`, `POST /api/modes/:id/publish`, `DELETE /api/modes/:id`, `GET /api/modes/mine`.
 Invalid combinations return 400 with `code: "INVALID_MODE"` and an `errors[]` list (for example
 "wager requires a per-item timer", "bingo applies to CLICKABLE quizzes only", "team size must
-be between 2 and 4").
+be between 2 and 4", "wager.min must be at least 1"). With `mode_builder` off, create,
+`PATCH`, publish and `DELETE` answer 403 `MODE_BUILDER_OFF`.
 
 What the client renders from a mode: `timer`, `order` (forced = next item only; random =
 shuffle `items` once per play), `minefield.lives` (hearts), `hints` (`afterSeconds` reveals
 `item.hint` after `hintDelaySec`), `showWrongInRed`, `giveUpAllowed`, `revealAtEnd`, `wager`
-(ask before each item, within `min`/`max`), `team`, `buzzer`, `suddenDeath`, `bingo` (section
+(ask before each item; offer `min` to `min(max, max(score, min))`, where `score` is the player's
+score before the item: the server clamps every bet to that range in solo plays and live matches,
+so a player at zero can still bet `min`. `wager-party` uses 100–1000), `team`, `buzzer`, `suddenDeath`, `bingo` (section
 5.4 solo, section 8 live), `tolerance` (slider percent, map kilometres: full points inside,
 linear decay to zero at three times the tolerance).
 
@@ -452,8 +470,9 @@ pre-review, minutes) then `LAB`, or straight to `LAB` without AI. A quiz kept in
 `DELETE /api/studio/quizzes/:id` removes.
 
 Imports: `POST /api/studio/imports/parse { text, kind?: 'paste'|'csv' }` → candidate items +
-`suggestedFormat`; `POST /api/studio/imports/document { items, format }` → a document to put into
-the draft; `POST /api/studio/imports/photo { imageBase64, mime, lang }` (AI vision);
+`suggestedFormat`; `POST /api/studio/imports/document { items, format? }` (send the parse, photo or voice
+items back unchanged, edited or not: `{ prompt, answer, aliases[], hint?, options?, correctIndex? }`;
+`format` is `CLASSIC` by default or `MULTIPLE_CHOICE`) → a document to put into the draft; `POST /api/studio/imports/photo { imageBase64, mime, lang }` (AI vision);
 `POST /api/studio/imports/voice { audioBase64, mime, lang }` (speech to text).
 
 AI draft: `POST /api/studio/quizzes/:id/ai-draft { topic, count?, lang?, difficulty?, inputKinds?, instructions? }`
@@ -490,7 +509,7 @@ be used in a quiz, so show its `error` to the creator.
 
 ### 11.4 Community, curation, discovery
 
-- Community: `GET/POST /api/quizzes/:id/comments`, `DELETE /api/comments/:id`,
+- Community: `GET/POST /api/quizzes/:id/comments` (`{ body }`, 1–1000 characters after trimming), `DELETE /api/comments/:id`,
   `PUT /api/quizzes/:id/rating { stars }`, `POST/DELETE /api/quizzes/:id/favorite`,
   `GET /api/me/favorites`. Reports: `POST /api/reports { targetType: QUIZ|COMMENT|USER|ROOM|MODE, targetId, reason, details? }`.
 - Curation (users with roles): `GET /api/curation/me` (my roles), `GET /api/curation/queue`,
@@ -634,7 +653,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 |---|---|---|
 | `UNAUTHORIZED`, `RATE_LIMITED`, `BAD_REQUEST` | sockets | not authenticated (wait for `hello`), per-socket bucket exceeded, invalid payload |
 | `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`, `MODE_NOT_APPLICABLE` | rooms | host-only action, invite needed, capacity reached, a match already runs, nobody connected, mode not valid for the quiz format |
-| `ROOMS_OFF`, `SHOWDOWN_OFF`, `LIVEKIT_OFF` | flags / config | feature disabled; hide the entry point |
+| `ROOMS_OFF`, `SHOWDOWN_OFF`, `LIVEKIT_OFF`, `MODE_BUILDER_OFF`, `FEATURE_UNAVAILABLE` | flags / config | feature disabled; hide the entry point |
 | `ROOM_SIZE_PLAN`, `AI_DRAFT_QUOTA`, `UPGRADE_UNAVAILABLE` | plan | needs Pro, or checkout is not open yet |
 | `GUEST_RESTRICTED`, `PUBLISH_QUOTA`, `INVALID_DOCUMENT`, `INVALID_MODE`, `COLLABORATOR_LIMIT` | studio | sign in to publish; monthly limit; validation `errors[]`; max 10 collaborators |
 | `BINGO_CARD_REQUIRED`, `BINGO_POOL_TOO_SMALL`, `MODE_NOT_BINGO` | Bingo | deal a card first; pool under 2×2; wrong mode |

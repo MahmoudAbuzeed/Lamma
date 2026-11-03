@@ -79,7 +79,7 @@ describe('validateRuleCombination', () => {
   it.each<[string, Parameters<typeof mergeRules>[0], QuizFormat[], string]>([
     [
       'wager without a per-item timer',
-      { wager: { enabled: true } },
+      { wager: { enabled: true, min: 10 } },
       ['CLASSIC'],
       'wager requires a per-item timer',
     ],
@@ -118,6 +118,12 @@ describe('validateRuleCombination', () => {
       { team: { enabled: true, size: 5 } },
       ['CLASSIC'],
       'team size must be between 2 and 4',
+    ],
+    [
+      'an enabled wager with a zero minimum',
+      { ...perItem, wager: { enabled: true, min: 0, max: 500 } },
+      ['CLASSIC'],
+      'wager.min must be at least 1',
     ],
     [
       'wager min above max',

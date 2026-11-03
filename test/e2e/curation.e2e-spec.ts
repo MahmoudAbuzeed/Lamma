@@ -408,6 +408,14 @@ describe('curation (e2e)', () => {
       ],
     ];
 
+    it('GET /admin/curation/reports: 400 VALIDATION for an unknown status', async () => {
+      const res = await client(t, admin).get(
+        '/admin/curation/reports?status=BOGUS',
+      );
+      expect(res.status).toBe(400);
+      expect(res.body.code).toBe('VALIDATION');
+    });
+
     it.each(routes)(
       '%s %s: 401 anonymous, 403 for a non-admin',
       async (m, path, body) => {

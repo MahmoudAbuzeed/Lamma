@@ -33,3 +33,7 @@ export class StartMatchDto {
   @IsString() modeId: string;
   @IsOptional() @IsIn(['ROOM', 'LIVE5']) kind?: 'ROOM' | 'LIVE5';
 }
+
+export class CreateInviteDto {
+  @IsOptional() @IsString() toUserId?: string;
+}

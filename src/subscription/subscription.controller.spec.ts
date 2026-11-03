@@ -205,9 +205,9 @@ describe('AdminBillingController', () => {
     expect(entitlements.setCapability).not.toHaveBeenCalled();
   });
 
-  it('coerces the enabled flag to a boolean', async () => {
+  it('passes the validated enabled flag through', async () => {
     const { ctl, entitlements } = build();
-    await ctl.setCapability('free', 'videoHd', {} as any);
+    await ctl.setCapability('free', 'videoHd', { enabled: false });
     expect(entitlements.setCapability).toHaveBeenCalledWith(
       'free',
       'videoHd',

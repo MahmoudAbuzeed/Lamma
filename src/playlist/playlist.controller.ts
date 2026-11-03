@@ -14,9 +14,13 @@ import { PlaylistService } from './playlist.service';
 import { CreatePlaylistDto, UpdatePlaylistDto } from './dto/playlist.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
+import { FeatureFlagGuard } from '../common/guards/feature-flag.guard';
+import { RequireFeature } from '../common/decorators/require-feature.decorator';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 
 @ApiTags('playlists')
+@UseGuards(FeatureFlagGuard)
+@RequireFeature('playlists')
 @Controller('playlists')
 export class PlaylistController {
   constructor(private readonly playlists: PlaylistService) {}

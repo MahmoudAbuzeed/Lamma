@@ -13,6 +13,7 @@ import {
 } from '../kit/quiz-studio';
 import {
   computeAnswerKeys,
+  sanitizeDocument,
   type QuizDocument,
 } from '../../src/quiz/quiz-document';
 import { scorePlay, type PlayScoreItem } from '../../src/scoring/scoring';
@@ -208,8 +209,30 @@ describe('quiz (e2e)', () => {
         ).toBe(true);
         expect(Array.isArray(res.body.myBest)).toBe(true);
         expect(Array.isArray(res.body.preload)).toBe(true);
+        expect(res.body.preload.map((m: Json) => m.id)).toEqual(
+          (res.body.doc.media ?? []).map((m: Json) => m.id),
+        );
+        expect(res.body.doc.media).toEqual(sanitizeDocument(fx.doc).media);
       },
     );
+
+    it('PICTURE_BOX pictures are not listed in item order', async () => {
+      const boxes = [...FIXTURES.values()].filter(
+        (fx) => fx.format === 'PICTURE_BOX',
+      );
+      expect(boxes.length).toBeGreaterThan(0);
+      let shuffled = 0;
+      for (const fx of boxes) {
+        const res = await client(t).get(`/quizzes/${qid(fx.id)}`);
+        const served = (res.body.doc.media as Json[]).map((m) => m.id);
+        expect([...served].sort()).toEqual(
+          fx.doc.media!.map((m) => m.id).sort(),
+        );
+        if (served.join() !== fx.doc.items.map((i) => i.mediaId).join())
+          shuffled += 1;
+      }
+      expect(shuffled).toBeGreaterThan(0);
+    });
 
     it('is public: no token needed', async () => {
       const res = await client(t).get(`/quizzes/${qid('mcq-1')}`);
@@ -432,6 +455,10 @@ describe('quiz (e2e)', () => {
         for (const p of perfect.body.perItem) {
           expect(p.reveal).toBeDefined();
           expect(p.points).toBeGreaterThan(0);
+          const item = fx.doc.items.find((i) => i.id === p.itemId)!;
+          expect(p.explanation).toBe(item.explanation ?? null);
+          // PICTURE_BOX: the box's picture is handed over with the reveal.
+          if (item.mediaId) expect(p.reveal.mediaId).toBe(item.mediaId);
         }
 
         const allWrong = await play(player, quizId, {
@@ -844,17 +871,11 @@ describe('quiz (e2e)', () => {
           name: player.name,
         }),
       );
-      // `me.rank` counts strictly higher scores, so equal scores share a rank
-      // even though `entries` breaks the tie by time.
-      const higher = (res.body.entries as Json[]).filter(
-        (e) => e.bestScore > mine!.bestScore,
-      ).length;
       expect(res.body.me).toEqual({
-        rank: higher + 1,
+        rank: mine!.rank,
         bestScore: mine!.bestScore,
         bestTimeMs: mine!.bestTimeMs,
       });
-      expect(res.body.me.rank).toBeLessThanOrEqual(mine!.rank);
       const ranks = (res.body.entries as Json[]).map((e) => e.rank);
       expect(ranks).toEqual(ranks.map((_, i) => i + 1));
     });

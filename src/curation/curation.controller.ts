@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
-import { PickType } from '@prisma/client';
+import { PickType, ReportStatus } from '@prisma/client';
 import { CurationService } from './curation.service';
 import {
   ApplyCuratorDto,
@@ -24,6 +24,7 @@ import {
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { AdminGuard } from '../common/guards/admin.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { OptionalEnumPipe } from '../common/pipes/optional-enum.pipe';
 
 @ApiTags('curation')
 @ApiBearerAuth('bearer')
@@ -141,7 +142,7 @@ export class AdminCurationController {
 
   @Get('reports')
   reports(
-    @Query('status') status?: 'OPEN' | 'ACTIONED' | 'DISMISSED',
+    @Query('status', new OptionalEnumPipe(ReportStatus)) status?: ReportStatus,
     @Query('cursor') cursor?: string,
   ) {
     return this.curation.reports(status ?? 'OPEN', cursor);

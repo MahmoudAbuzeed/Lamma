@@ -94,12 +94,12 @@ export class DiscoveryService {
       ),
       this.section(
         Prisma.sql`q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang}`,
-        Prisma.sql`q."plays" DESC, q."publishedAt" DESC`,
+        Prisma.sql`q."plays" DESC, q."publishedAt" DESC NULLS LAST`,
         10,
       ),
       this.section(
         Prisma.sql`q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang}`,
-        Prisma.sql`q."publishedAt" DESC`,
+        Prisma.sql`q."publishedAt" DESC NULLS LAST`,
         10,
       ),
       country ? this.nearYou(lang, country) : Promise.resolve([]),
@@ -172,7 +172,7 @@ export class DiscoveryService {
     const [quizzes, totals] = await Promise.all([
       this.section(
         Prisma.sql`q."authorId" = ${user.id} AND q."status"::text = ANY(${PUBLIC_STATUSES})`,
-        Prisma.sql`q."publishedAt" DESC`,
+        Prisma.sql`q."publishedAt" DESC NULLS LAST`,
         50,
       ),
       this.prisma.quiz.aggregate({

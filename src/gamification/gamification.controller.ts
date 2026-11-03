@@ -13,6 +13,8 @@ import { BadgeService } from './badge.service';
 import { DailyService } from './daily.service';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
+import { FeatureFlagGuard } from '../common/guards/feature-flag.guard';
+import { RequireFeature } from '../common/decorators/require-feature.decorator';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { Lang, ReqLocale, SUPPORTED_LOCALES } from '../i18n';
 import type { Locale } from '../i18n';
@@ -51,21 +53,24 @@ export class GamificationController {
   }
 
   @ApiBearerAuth('bearer')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, FeatureFlagGuard)
+  @RequireFeature('badges')
   @Get('me/badges')
   myBadges(@CurrentUser('id') userId: string, @ReqLocale() locale: Locale) {
     return this.badges.list(userId, locale);
   }
 
   @ApiBearerAuth('bearer')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, FeatureFlagGuard)
+  @RequireFeature('leagues')
   @Get('leagues/me')
   league(@CurrentUser('id') userId: string) {
     return this.leagues.getMyLeague(userId);
   }
 
   @ApiBearerAuth('bearer')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, FeatureFlagGuard)
+  @RequireFeature('leagues')
   @Post('leagues/preference')
   async leaguePreference(
     @CurrentUser('id') userId: string,
@@ -80,7 +85,8 @@ export class GamificationController {
   }
 
   @ApiBearerAuth('bearer')
-  @UseGuards(OptionalJwtAuthGuard)
+  @UseGuards(OptionalJwtAuthGuard, FeatureFlagGuard)
+  @RequireFeature('daily_dose')
   @Get('daily')
   @ApiOperation({
     summary:

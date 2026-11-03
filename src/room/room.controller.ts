@@ -15,7 +15,7 @@ import {
 } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { RoomService } from './room.service';
-import { CreateRoomDto, StartMatchDto } from './dto/room.dto';
+import { CreateInviteDto, CreateRoomDto, StartMatchDto } from './dto/room.dto';
 import { MatchEngine } from '../match/match.engine';
 import { PushService } from '../push/push.service';
 import { runInBackground } from '../common/utils/run-in-background';
@@ -89,9 +89,9 @@ export class RoomController {
   invite(
     @CurrentUser('id') userId: string,
     @Param('id') id: string,
-    @Body() body: { toUserId?: string },
+    @Body() dto: CreateInviteDto,
   ) {
-    return this.rooms.createInvite(userId, id, body?.toUserId);
+    return this.rooms.createInvite(userId, id, dto.toUserId);
   }
 
   @Get('invites/:code')

@@ -395,6 +395,21 @@ describe('rooms (e2e)', () => {
       ).toBe(401);
     });
 
+    it('400 VALIDATION for an unknown field or a non-string toUserId', async () => {
+      const room = (await create(host)).body.room;
+      for (const bad of [{ nope: 1 }, { toUserId: 42 }, { toUserId: [] }]) {
+        const res = await client(t, host).post(
+          `/rooms/${room.id}/invites`,
+          bad,
+        );
+        expect(res.status).toBe(400);
+        expect(res.body.code).toBe('VALIDATION');
+      }
+      expect(await t.prisma.invite.count({ where: { roomId: room.id } })).toBe(
+        0,
+      );
+    });
+
     it('GET /invites/{code}: 404 INVITE_EXPIRED for unknown or expired codes', async () => {
       const unknown = await client(t).get('/invites/NOPE1234');
       expect(unknown.status).toBe(404);

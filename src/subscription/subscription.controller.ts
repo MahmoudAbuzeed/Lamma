@@ -38,6 +38,7 @@ import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { AdminGuard } from '../common/guards/admin.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { coded, ReqLocale } from '../i18n';
+import { SetCapabilityDto } from './dto/subscription.dto';
 import type { Locale } from '../i18n';
 
 class CheckoutDto {
@@ -186,7 +187,7 @@ export class AdminBillingController {
   setCapability(
     @Param('planSlug') planSlug: string,
     @Param('key') key: string,
-    @Body() body: { enabled: boolean },
+    @Body() dto: SetCapabilityDto,
   ) {
     if (!CAPABILITY_KEYS.includes(key as CapabilityKey))
       throw new BadRequestException(coded('CAPABILITY_UNKNOWN'));
@@ -195,7 +196,7 @@ export class AdminBillingController {
     return this.entitlements.setCapability(
       planSlug,
       key as CapabilityKey,
-      !!body?.enabled,
+      dto.enabled,
     );
   }
 }

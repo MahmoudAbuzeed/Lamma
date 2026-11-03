@@ -458,12 +458,53 @@ describe('studio helpers (e2e)', () => {
         );
     });
 
-    it('the document route takes an untyped body: unknown fields pass through', async () => {
+    it('document: no items gives an empty CLASSIC document', async () => {
+      const res = await as(creator).post('/studio/imports/document', {});
+      expect(res.status).toBe(201);
+      expect(res.body).toMatchObject({ format: 'CLASSIC', items: [] });
+    });
+
+    it('document: takes parse output with an unmatched CSV answer (correctIndex -1 or null)', async () => {
+      const csv = await as(creator).post('/studio/imports/parse', {
+        kind: 'csv',
+        text: 'question,options,correct\nأكبر كوكب؟,المريخ;المشتري,زحل\nأصغر كوكب؟,عطارد;المريخ,0\n',
+      });
+      expect(csv.body.items.map((i: Json) => i.correctIndex)).toEqual([
+        null,
+        -1,
+      ]);
       const res = await as(creator).post('/studio/imports/document', {
-        nope: 1,
+        items: csv.body.items,
+        format: 'MULTIPLE_CHOICE',
       });
       expect(res.status).toBe(201);
-      expect(res.body.items).toEqual([]);
+      expect(res.body.items).toHaveLength(2);
+    });
+
+    it('document validates the body', async () => {
+      const item = { prompt: 'p', answer: 'a', aliases: [] };
+      for (const bad of [
+        { nope: 1 },
+        { items: [item], nope: 1 },
+        { items: [{ ...item, nope: 1 }] },
+        { items: 'x' },
+        { items: [item], format: 'BOGUS' },
+        { items: [{ ...item, answer: 3 }] },
+        { items: [{ prompt: 'p', aliases: [] }] },
+        { items: [{ ...item, aliases: 'a' }] },
+        { items: [{ ...item, aliases: [1] }] },
+        { items: [{ ...item, options: ['x', 2] }] },
+        { items: [{ ...item, correctIndex: '1' }] },
+        { items: [{ ...item, correctIndex: 1.5 }] },
+      ]) {
+        // More cases than the 10/s per-user limit allows in one burst.
+        await resetThrottles(t);
+        expectCoded(
+          await as(creator).post('/studio/imports/document', bad),
+          400,
+          'VALIDATION',
+        );
+      }
     });
 
     it('both need a token', async () => {
