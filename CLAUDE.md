@@ -96,8 +96,9 @@ admin/          React/Vite admin console (own package.json; excluded from the ro
 - **Node 20 resolves `localhost` to IPv6 first**: point proxies and tools at `127.0.0.1`.
 - **No secrets in the repo or in this file.** Real provider keys are never read by the assistant;
   the user exports them into the API process when running real-service checks.
-- **Commit only when asked.** Nothing has been committed yet (branch `master`, no commits); the
-  user commits. Never add AI attribution anywhere (see the global rules).
+- **Commit only when asked.** Remote `origin` is `git@github.com:MahmoudAbuzeed/Lamma.git`
+  (SSH; HTTPS git has no credentials in this shell), branch `main`. Never add AI attribution
+  anywhere (see the global rules).
 
 ## Production (planned, not applied)
 
