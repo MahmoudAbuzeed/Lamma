@@ -1,0 +1,102 @@
+import { defineMessages } from '../translator';
+
+/**
+ * Display names of the official modes. The database keeps the English text;
+ * these override `name`/`description` on official rows at read time.
+ */
+export const modes = defineMessages({
+  'classic.name': { 'ar-EG': 'كلاسيك', ar: 'كلاسيكي', en: 'Classic' },
+  'classic.description': {
+    'ar-EG': 'ترتيب حر، تايمر واحد للكويز كله، والتلميحات ظاهرة.',
+    ar: 'ترتيب حر، مؤقت واحد للاختبار كله، مع إظهار التلميحات.',
+    en: 'Free order, one timer for the whole quiz, hints shown.',
+  },
+  'minefield.name': {
+    'ar-EG': 'حقل ألغام',
+    ar: 'حقل الألغام',
+    en: 'Minefield',
+  },
+  'minefield.description': {
+    'ar-EG': 'غلطة واحدة وتخلص الكويز.',
+    ar: 'إجابة خاطئة واحدة تنهي الاختبار.',
+    en: 'One wrong answer ends the quiz.',
+  },
+  'forced-order.name': {
+    'ar-EG': 'بالترتيب',
+    ar: 'الترتيب الإجباري',
+    en: 'Forced Order',
+  },
+  'forced-order.description': {
+    'ar-EG': 'لازم تجاوب بالترتيب واحدة ورا التانية.',
+    ar: 'يجب تقديم الإجابات بالتسلسل.',
+    en: 'Answers must be given in sequence.',
+  },
+  'random-order.name': {
+    'ar-EG': 'ترتيب عشوائي',
+    ar: 'ترتيب عشوائي',
+    en: 'Random Order',
+  },
+  'random-order.description': {
+    'ar-EG': 'الأسئلة بتتخلط كل مرة تلعب.',
+    ar: 'تُخلط الأسئلة في كل مرة تُلعب.',
+    en: 'Questions are shuffled every play.',
+  },
+  'sudden-death.name': {
+    'ar-EG': 'الموت المفاجئ',
+    ar: 'الموت المفاجئ',
+    en: 'Sudden Death',
+  },
+  'sudden-death.description': {
+    'ar-EG': 'عشر ثواني لكل سؤال، وغلطة واحدة تطلعك.',
+    ar: 'عشر ثوانٍ لكل سؤال، وإجابة خاطئة واحدة تُقصيك.',
+    en: 'Ten seconds per item; one wrong answer and you are out.',
+  },
+  'speed-run.name': {
+    'ar-EG': 'سباق سرعة',
+    ar: 'سباق السرعة',
+    en: 'Speed Run',
+  },
+  'speed-run.description': {
+    'ar-EG': 'خمس ثواني لكل سؤال، السرعة هي كل حاجة.',
+    ar: 'خمس ثوانٍ لكل سؤال، والسرعة هي كل شيء.',
+    en: 'Five seconds per item; speed is everything.',
+  },
+  'wager-party.name': {
+    'ar-EG': 'حفلة رهان',
+    ar: 'حفلة الرهان',
+    en: 'Wager Party',
+  },
+  'wager-party.description': {
+    'ar-EG': 'راهن بنقطك على قد ما انت متأكد قبل كل إجابة.',
+    ar: 'راهن بنقاطك بقدر ثقتك قبل كل إجابة.',
+    en: 'Bet points on how sure you are before each answer.',
+  },
+  'buzzer.name': { 'ar-EG': 'الزرار', ar: 'الجرس', en: 'Buzzer' },
+  'buzzer.description': {
+    'ar-EG': 'أول واحد يدوس يجاوب، ولو غلط يتقفل عليه.',
+    ar: 'أول من يضغط الجرس يجيب، والخطأ يُقصيك من السؤال.',
+    en: 'First to buzz answers; a wrong answer locks you out.',
+  },
+  'live-5.name': { 'ar-EG': 'لايف ٥', ar: 'لايف ٥', en: 'Live 5' },
+  'live-5.description': {
+    'ar-EG': 'خمس أسئلة اختيارات سريعة، عشر ثواني لكل سؤال.',
+    ar: 'خمسة أسئلة اختيار من متعدد سريعة، عشر ثوانٍ لكل سؤال.',
+    en: 'Five quick multiple-choice items, ten seconds each.',
+  },
+  'showdown.name': { 'ar-EG': 'شو داون', ar: 'شو داون', en: 'Showdown' },
+  'showdown.description': {
+    'ar-EG': 'واحد لواحد: أول إجابة صح تاخد السؤال.',
+    ar: 'مواجهة ثنائية: أول إجابة صحيحة تحسم السؤال.',
+    en: 'One on one: the first correct answer takes the item.',
+  },
+  'trivia-bingo.name': {
+    'ar-EG': 'بينجو',
+    ar: 'بينجو المعلومات',
+    en: 'Trivia Bingo',
+  },
+  'trivia-bingo.description': {
+    'ar-EG': 'املا كارت ٥×٥، وأول خط كامل يكسب.',
+    ar: 'املأ بطاقة ٥×٥، وأول خط مكتمل يفوز.',
+    en: 'Fill a 5×5 card; the first full line wins.',
+  },
+});

@@ -6,7 +6,6 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma, QuizFormat } from '@prisma/client';
-import { createHash } from 'crypto';
 import { Job } from 'bullmq';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
@@ -26,7 +25,7 @@ import {
   FORMAT_INPUTS,
   validateDocumentSemantics,
 } from '../quiz/quiz-document';
-import { normalize } from '../answer-match/normalize';
+import { coerceDraft, contentHash } from './draft-coerce';
 import { VOICES } from '../tts/voices';
 import { parseCsv, parsePaste, ParsedItem } from './import-parser';
 import {
@@ -45,12 +44,15 @@ import {
   GridSlotsDto,
   ImageSuggestDto,
 } from './dto/studio.dto';
+import { coded, localeLabel, toLocale } from '../i18n';
+
+export { contentHash } from './draft-coerce';
 
 const ALIASES_SYSTEM = `You propose extra accepted spellings for trivia answers. For each item return aliases a player might reasonably type that are NOT covered by simple normalization (hamza, taa marbuta, diacritics, digits and the article "ال" are already folded). Useful aliases: transliterations between Arabic and Latin script, widely used alternative names or nicknames, dialect spellings (Egyptian, Gulf), common misspellings that stay unambiguous, abbreviations. Never add a different entity, a partial answer that could mean several things, or a translation that changes the meaning. Reply with JSON only: {"items":[{"id":"...","aliases":["..."]}]} with at most 8 aliases per item.`;
 
-const CLUES_SYSTEM = `You write crossword clues for a trivia app. For each word return one concise clue in the requested language (Egyptian Arabic for ar-EG, Gulf Arabic for ar-SA, English for en), at most 90 characters, that does not contain the answer or an obvious part of it. Keep clues fair and family-friendly, in the style of a newspaper crossword; use the theme when given. Reply with JSON only: {"clues":[{"id":"...","clue":"..."}]}.`;
+const CLUES_SYSTEM = `You write crossword clues for a trivia app. For each word return one concise clue in the requested language (Egyptian Arabic for ar-EG, Modern Standard Arabic for ar, English for en), at most 90 characters, that does not contain the answer or an obvious part of it. Keep clues fair and family-friendly, in the style of a newspaper crossword; use the theme when given. Reply with JSON only: {"clues":[{"id":"...","clue":"..."}]}.`;
 
-const IMAGE_SUGGEST_SYSTEM = `You help a trivia creator turn an image into a quiz item. Identify what the image shows as specifically as you can (film or series title, person, place, logo, team, dish, landmark). Reply with JSON only: {"subject":"what it shows","answer":"the expected answer in the requested language","aliases":["other accepted spellings, names or transliterations"],"tags":["3-6 short tags"],"prompt":"a one-line question to ask about this image, in the requested language","decoys":["3 plausible wrong options of the same kind"],"confidence":0.0-1.0,"notes":"anything the creator should check, such as rights or ambiguity"}. If you cannot identify it, say so in notes and keep confidence low.`;
+const IMAGE_SUGGEST_SYSTEM = `You help a trivia creator turn an image into a quiz item. Identify what the image shows as specifically as you can (film or series title, person, place, logo, team, dish, landmark). Reply with JSON only: {"subject":"what it shows","answer":"the expected answer in the requested language","aliases":["other accepted spellings, names or transliterations"],"tags":["3-6 short tags"],"prompt":"a one-line question to ask about this image, in the requested language","decoys":["3 plausible wrong options of the same kind"],"confidence":0.0-1.0,"notes":"anything the creator should check, such as rights or ambiguity"}. Write subject and notes in the requested language as well (lang codes: ar-EG = Egyptian Arabic, ar = Modern Standard Arabic, en = English). If you cannot identify it, say so in notes and keep confidence low.`;
 
 const AI_DRAFT_DAILY_LIMIT: Record<number, number> = {
   0: 3,
@@ -64,19 +66,6 @@ const PHOTO_SYSTEM = `You extract quiz material from a photo of a printed or han
 export interface PreReviewJob {
   quizId: string;
   version: number;
-}
-
-/** Stable fingerprint of a document's content for duplicate detection. */
-export function contentHash(doc: QuizDocument): string {
-  const parts = doc.items
-    .map(
-      (i) =>
-        `${normalize(i.prompt.text ?? '')}|${normalize(i.answer?.canonical ?? i.input.correctOptionId ?? '')}`,
-    )
-    .sort();
-  return createHash('sha256')
-    .update(`${doc.format}:${parts.join('\n')}`)
-    .digest('hex');
 }
 
 @Injectable()
@@ -106,7 +95,7 @@ export class StudioService {
 
   /** Rule-based spelling variants first, then an AI pass for transliterations and alternate names. */
   async aliases(dto: AliasesDto) {
-    const lang = dto.lang ?? 'ar-EG';
+    const lang = toLocale(dto.lang);
     const byId = dto.items.map((it, i) => ({
       id: it.id ?? `item-${i + 1}`,
       canonical: it.canonical.trim(),
@@ -170,7 +159,7 @@ export class StudioService {
     }>({
       system: CLUES_SYSTEM,
       user: JSON.stringify({
-        lang: dto.lang ?? 'ar-EG',
+        lang: toLocale(dto.lang),
         theme: dto.theme ?? null,
         words: dto.words,
       }),
@@ -206,7 +195,7 @@ export class StudioService {
     }>({
       system: IMAGE_SUGGEST_SYSTEM,
       user: JSON.stringify({
-        lang: dto.lang ?? 'ar-EG',
+        lang: toLocale(dto.lang),
         context: dto.context ?? null,
       }),
       tier: 'standard',
@@ -252,7 +241,7 @@ export class StudioService {
   async importPhoto(dto: PhotoImportDto): Promise<{ items: ParsedItem[] }> {
     const { data } = await this.ai.generateJson<{ items: ParsedItem[] }>({
       system: PHOTO_SYSTEM,
-      user: `Language hint: ${dto.lang ?? 'ar-EG'}. Extract the list.`,
+      user: `Language hint: ${localeLabel(dto.lang)}. Extract the list.`,
       tier: 'standard',
       maxTokens: 4000,
       images: [{ base64: dto.imageBase64, mediaType: dto.mime }],
@@ -274,7 +263,7 @@ export class StudioService {
     const candidates = await this.stt.recognize(
       Buffer.from(dto.audioBase64, 'base64'),
       dto.mime,
-      dto.lang ?? 'ar-EG',
+      toLocale(dto.lang),
     );
     const transcript = candidates[0]?.text ?? '';
     // Spoken lists use "then" / "و" / pauses; split on those and parse each chunk.
@@ -338,10 +327,7 @@ export class StudioService {
 
   async aiDraft(userId: string, quizId: string, dto: AiDraftDto) {
     if (!this.flags.isEnabled('ai_drafts'))
-      throw new ForbiddenException({
-        message: 'AI drafting is unavailable',
-        code: 'AI_DRAFTS_OFF',
-      });
+      throw new ForbiddenException(coded('AI_DRAFTS_OFF'));
     const quiz = await this.prisma.quiz.findUnique({
       where: { id: quizId },
       select: {
@@ -354,8 +340,9 @@ export class StudioService {
         title: true,
       },
     });
-    if (!quiz) throw new NotFoundException('Quiz not found');
-    if (quiz.authorId !== userId) throw new ForbiddenException('Not your quiz');
+    if (!quiz) throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
+    if (quiz.authorId !== userId)
+      throw new ForbiddenException(coded('QUIZ_ACCESS_DENIED'));
     await this.consumeDraftQuota(userId);
 
     const allowed = FORMAT_INPUTS[quiz.format];
@@ -408,37 +395,13 @@ export class StudioService {
   }
 
   private coerceDraft(data: QuizDocument, format: QuizFormat): QuizDocument {
-    const doc = { ...data, version: 1 as const, format };
-    const allowed = FORMAT_INPUTS[format];
-    doc.settings = {
-      ...(doc.settings ?? {}),
-      defaultInput: allowed.includes(doc.settings?.defaultInput)
-        ? doc.settings.defaultInput
-        : allowed[0],
-      allowedInputs: (doc.settings?.allowedInputs ?? [allowed[0]]).filter((k) =>
-        allowed.includes(k),
-      ),
-    };
-    if (!doc.settings.allowedInputs.length)
-      doc.settings.allowedInputs = [allowed[0]];
-    doc.items = (doc.items ?? []).map((item, i) => ({
-      ...item,
-      id: item.id || `i${i + 1}`,
-    }));
-    for (const item of doc.items) {
-      if (!doc.settings.allowedInputs.includes(item.input?.kind))
-        doc.settings.allowedInputs.push(item.input?.kind);
-    }
-    doc.settings.allowedInputs = doc.settings.allowedInputs.filter((k) =>
-      allowed.includes(k),
+    const { doc, errors } = coerceDraft(data, format, (d, f) =>
+      this.quizzes.validateDocumentSchemaOnly(d, f),
     );
-    const schemaErrors = this.quizzes.validateDocumentSchemaOnly(doc, format);
-    if (schemaErrors.length) {
-      throw new BadRequestException({
-        message: 'The AI draft did not match the document schema; try again',
-        code: 'AI_DRAFT_INVALID',
-        errors: schemaErrors.slice(0, 10),
-      });
+    if (errors.length) {
+      throw new BadRequestException(
+        coded('AI_DRAFT_INVALID', undefined, { errors: errors.slice(0, 10) }),
+      );
     }
     return doc;
   }
@@ -449,10 +412,7 @@ export class StudioService {
       select: { trustLevel: true, isAdmin: true, isGuest: true },
     });
     if (!user || user.isGuest)
-      throw new ForbiddenException({
-        message: 'Sign in to use AI drafts',
-        code: 'GUEST_RESTRICTED',
-      });
+      throw new ForbiddenException(coded('GUEST_RESTRICTED'));
     if (user.isAdmin) return;
     const plan = await this.entitlements.limitsFor(userId);
     const limit = plan.capabilities.unlimitedAiDrafts
@@ -467,10 +427,7 @@ export class StudioService {
     if (used === 1) await this.redis.client.expire(key, 36 * 3600);
     if (used > limit) {
       await this.redis.client.decr(key);
-      throw new ForbiddenException({
-        message: `AI drafts: ${limit} per day at your current level`,
-        code: 'AI_DRAFT_QUOTA',
-      });
+      throw new ForbiddenException(coded('AI_DRAFT_QUOTA', { limit }));
     }
   }
 
@@ -483,7 +440,7 @@ export class StudioService {
   async renderTts(userId: string, dto: TtsPromptDto) {
     const buf = await this.tts.synthesize(
       dto.text,
-      dto.lang ?? 'ar-EG',
+      toLocale(dto.lang),
       dto.voice,
       dto.style,
     );

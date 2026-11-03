@@ -1,3 +1,5 @@
+import { isRtl, Locale, t } from '../i18n';
+
 /**
  * HTML layout helpers for transactional emails.
  *
@@ -24,6 +26,21 @@ export interface BaseLayoutContext {
   year: number;
   /** Public frontend URL for the brand link in the footer */
   frontendUrl: string;
+  /** Recipient locale: sets `lang`, `dir` and the footer copy. */
+  locale: Locale;
+}
+
+const FONT_STACK =
+  "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Tahoma,Arial,sans-serif";
+
+/** `dir`/`lang` attributes and the text alignment for a locale. */
+export function direction(locale: Locale) {
+  const rtl = isRtl(locale);
+  return {
+    dir: rtl ? 'rtl' : 'ltr',
+    align: rtl ? 'right' : 'left',
+    lang: locale,
+  };
 }
 
 export function escapeHtml(s: string): string {
@@ -48,18 +65,19 @@ export function preheader(text: string): string {
 }
 
 export function footer(ctx: BaseLayoutContext): string {
+  const host = ctx.frontendUrl.replace(/^https?:\/\//, '');
   return `
     <table role="presentation" width="100%" style="border-collapse:collapse">
       <tr><td style="padding:0"><div style="height:1px;background:linear-gradient(90deg,transparent,#e4e4e7,transparent);margin:0 24px"></div></td></tr>
       <tr><td style="padding:20px 24px 24px;text-align:center">
-        <p style="margin:0 0 8px;font-size:11px;color:#a1a1aa;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
-          Made with \u{1F9E0} by the Lamma team
+        <p style="margin:0 0 8px;font-size:11px;color:#a1a1aa;font-family:${FONT_STACK}">
+          ${t(ctx.locale, 'mail.common.made_by')}
         </p>
-        <p style="margin:0 0 4px;font-size:11px;color:#a1a1aa;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
-          &copy; ${ctx.year} Lamma. All rights reserved.
+        <p style="margin:0 0 4px;font-size:11px;color:#a1a1aa;font-family:${FONT_STACK}">
+          ${t(ctx.locale, 'mail.common.rights', { year: ctx.year })}
         </p>
         <p style="margin:0">
-          <a href="${ctx.frontendUrl}" style="color:#6366f1;font-size:11px;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">architecto.com</a>
+          <a href="${escapeAttr(ctx.frontendUrl)}" style="color:#6366f1;font-size:11px;text-decoration:none;font-family:${FONT_STACK}">${escapeHtml(host)}</a>
         </p>
       </td></tr>
     </table>`;
@@ -76,7 +94,7 @@ export function btn(
   // call sites and to leave the door open for client-specific overrides.
   void hoverColor;
   return `<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td style="text-align:center;padding:8px 0">
-      <a href="${href}" style="display:inline-block;padding:14px 32px;background:${color};color:#ffffff!important;text-decoration:none;border-radius:10px;font-weight:700;font-size:15px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;letter-spacing:0.3px;mso-padding-alt:14px 32px" target="_blank">${label}</a>
+      <a href="${href}" style="display:inline-block;padding:14px 32px;background:${color};color:#ffffff!important;text-decoration:none;border-radius:10px;font-weight:700;font-size:15px;font-family:${FONT_STACK};letter-spacing:0.3px;mso-padding-alt:14px 32px" target="_blank">${label}</a>
     </td></tr></table>`;
 }
 
@@ -86,8 +104,9 @@ export function baseLayout(
   preheaderText: string,
   body: string,
 ): string {
+  const { dir, align, lang } = direction(ctx.locale);
   return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+<html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
 <style>
   @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
@@ -102,17 +121,17 @@ export function baseLayout(
   }
 </style>
 </head>
-<body style="margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased">
+<body dir="${dir}" style="margin:0;padding:0;font-family:${FONT_STACK};-webkit-font-smoothing:antialiased">
 ${preheader(preheaderText)}
 <table role="presentation" width="100%" style="border-collapse:collapse" class="email-bg"><tr><td style="background:#f4f4f5;padding:32px 16px">
 <table role="presentation" style="border-collapse:collapse;max-width:560px;width:100%;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08)" class="email-card">
   <!-- Header -->
   <tr><td style="background:${theme.gradient};padding:32px 24px;text-align:center">
     <div style="font-size:48px;line-height:1;margin-bottom:12px;animation:float 3s ease-in-out infinite">${theme.emoji}</div>
-    <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:800;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;letter-spacing:-0.3px">${theme.title}</h1>
+    <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:800;font-family:${FONT_STACK};letter-spacing:-0.3px">${theme.title}</h1>
   </td></tr>
   <!-- Body -->
-  <tr><td style="padding:32px 24px 16px">${body}</td></tr>
+  <tr><td dir="${dir}" style="padding:32px 24px 16px;text-align:${align}">${body}</td></tr>
   <!-- Footer -->
   <tr><td>${footer(ctx)}</td></tr>
 </table>
@@ -163,8 +182,9 @@ export function plainLayout(
   unsubscribeUrl: string,
 ): string {
   const host = ctx.frontendUrl.replace(/^https?:\/\//, '');
+  const { dir, align, lang } = direction(ctx.locale);
   return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+<html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
 <style>
   @media(prefers-color-scheme:dark){
     .plain-body{background:#18181b!important}
@@ -173,10 +193,10 @@ export function plainLayout(
   }
 </style>
 </head>
-<body class="plain-body" style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased">
-<div class="plain-text" style="max-width:560px;margin:0 auto;padding:28px 20px;font-size:15px;line-height:1.65;color:#18181b">
+<body class="plain-body" dir="${dir}" style="margin:0;padding:0;background:#ffffff;font-family:${FONT_STACK};-webkit-font-smoothing:antialiased">
+<div class="plain-text" dir="${dir}" style="max-width:560px;margin:0 auto;padding:28px 20px;font-size:15px;line-height:1.65;color:#18181b;text-align:${align}">
 ${bodyHtml}
-<p class="plain-muted" style="margin:32px 0 0;font-size:12px;line-height:1.6;color:#a1a1aa">Don't want these emails? <a href="${escapeAttr(unsubscribeUrl)}" style="color:#71717a">Unsubscribe</a>. &copy; ${ctx.year} Lamma &middot; <a href="${escapeAttr(ctx.frontendUrl)}" style="color:#71717a;text-decoration:none">${escapeHtml(host)}</a></p>
+<p class="plain-muted" style="margin:32px 0 0;font-size:12px;line-height:1.6;color:#a1a1aa">${t(ctx.locale, 'mail.common.unsubscribe')} <a href="${escapeAttr(unsubscribeUrl)}" style="color:#71717a">${t(ctx.locale, 'mail.common.unsubscribe_link')}</a>. ${t(ctx.locale, 'mail.common.rights', { year: ctx.year })} &middot; <a href="${escapeAttr(ctx.frontendUrl)}" style="color:#71717a;text-decoration:none">${escapeHtml(host)}</a></p>
 </div>
 </body></html>`;
 }

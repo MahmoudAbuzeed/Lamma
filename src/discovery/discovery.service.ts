@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma, QuizFormat } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
+import { coded } from '../i18n';
 
 const CARD = Prisma.sql`q."id", q."title", q."description", q."lang", q."format", q."categoryId", q."subcategoryId", q."tags", q."difficulty", q."status", q."itemCount", q."estimatedSeconds", q."coverMediaId", q."plays", q."avgScorePct", q."ratingSum", q."ratingCount", q."favoritesCount", q."publishedAt", u."id" AS "authorId", u."name" AS "authorName", u."username" AS "authorUsername", u."avatarUrl" AS "authorAvatarUrl"`;
 
@@ -145,7 +146,7 @@ export class DiscoveryService {
         AND (${lang ?? null}::text IS NULL OR q."lang" = ${lang ?? null})
         AND (${format ?? null}::text IS NULL OR q."format"::text = ${format ?? null})
       ORDER BY random() LIMIT 1`;
-    if (!rows.length) throw new NotFoundException('No quizzes yet');
+    if (!rows.length) throw new NotFoundException(coded('NO_QUIZZES_YET'));
     return shape(rows)[0];
   }
 
@@ -163,7 +164,7 @@ export class DiscoveryService {
         trustLevel: true,
       },
     });
-    if (!user) throw new NotFoundException('Creator not found');
+    if (!user) throw new NotFoundException(coded('CREATOR_NOT_FOUND'));
     const [quizzes, totals] = await Promise.all([
       this.section(
         Prisma.sql`q."authorId" = ${user.id} AND q."status"::text = ANY(${PUBLIC_STATUSES})`,

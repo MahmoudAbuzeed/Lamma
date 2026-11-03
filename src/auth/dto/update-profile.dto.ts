@@ -1,13 +1,12 @@
 import {
   IsBoolean,
-  IsIn,
   IsOptional,
   IsString,
   Length,
   Matches,
   MaxLength,
 } from 'class-validator';
-import { SUPPORTED_LOCALES } from '../../common/constants/locales';
+import { IsLocale } from '../../i18n';
 
 export class UpdateProfileDto {
   @IsOptional()
@@ -31,7 +30,7 @@ export class UpdateProfileDto {
   bio?: string | null;
 
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   locale?: string;
 
   @IsOptional()

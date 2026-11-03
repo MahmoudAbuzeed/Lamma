@@ -32,7 +32,7 @@ Local development: `docker compose up -d postgres redis livekit` (ports 5434, 63
 | Identity | `auth`, `subscription` | Email + OTP, Google/Apple token exchange, guest sessions and upgrade, RS256 JWT with refresh rotation and a Redis `jti` denylist, logout (single/everywhere), 13+ gate, anti-abuse (velocity, tombstones, Turnstile, proof of work); plans, capabilities, entitlements, providers, webhooks, reconcile cron |
 | Content | `quiz`, `answer-match`, `mode`, `scoring`, `taxonomy`, `media`, `recognition`, `studio`, `curation`, `community`, `discovery`, `playlist` | Quiz document model and validation, answer normalization/matching, mode rules and official modes, pure scoring, categories and maps, upload pipeline, handwriting/voice fallbacks, creator helpers and imports, publishing pipeline and moderation, comments/ratings/favorites, search and feeds, playlists |
 | Live | `room`, `match`, `realtime`, `livekit`, `showdown`, `social`, `push` | Rooms and invites, the match engine, the socket gateway, LiveKit tokens/controls/webhooks, matchmaking and the bot, friends/presence/invite links, device tokens and fan-out |
-| Engagement | `gamification`, `badge`, `daily`, `analytics`, `admin` | Streaks, leagues, XP, 140 badge definitions with a metric engine, Daily Dose and missions, first-party events, admin console API |
+| Engagement | `gamification`, `badge`, `daily`, `pack`, `analytics`, `admin` | Streaks, leagues, XP, 140 badge definitions with a metric engine, Daily Dose and missions, AI packs (themed bundles chosen and partly written by the AI behind guardrails), first-party events, admin console API |
 
 Everything that is pure (document validation, normalizer, scoring, mode rules, Bingo cards, grid
 numbering, alias rules) lives in plain modules with Jest tests and no I/O, so the same logic can be
@@ -49,6 +49,13 @@ ported to Dart from the contracts.
 - Feature flags are rows in `FeatureFlag` seeded from `prisma/seed-feature-flags.ts`, cached in
   memory and refreshed; `FeatureFlagGuard` + `@RequireFeature('rooms')` on controllers. Money and AI
   flags are fail-closed (`isExplicitlyEnabled`).
+- Locale is a cross-cutting request concern: `localeOf(req)` (`src/i18n/request-locale.ts`)
+  resolves `user.locale`, then `Accept-Language`, then `ar-EG`; `@ReqLocale()` gives it to
+  controllers, the exception filter uses the same function, sockets keep it in
+  `client.data.locale`. Everything a player reads goes through `t()` over the typed catalogues in
+  `src/i18n/messages` (errors by `code`, push, mail, host, modes, referee, media); database
+  content resolves `*Ar`/`*En` with `localizedField`. Locales are `ar-EG`, `ar` (fusha) and
+  `en`; `ar-SA` is folded into `ar`.
 - Logging is pino JSON; every request carries an id; audit writes are best effort and never fail
   a request.
 - Swagger builds `contracts/openapi.json` (`npm run contracts:export`); CI fails when the export
@@ -66,6 +73,15 @@ ported to Dart from the contracts.
   queue) into the Lab. Curators and editors promote (`Pick`), reports open a `Report` with an AI
   verdict suggestion, admins moderate. Collaborators share drafts; every version is kept and can be
   restored into the draft.
+- AI packs (`pack`): a player asks for a surprise pack; the theme is chosen among server-built
+  candidates (affinity, exploration, calendar; a denylist keeps religion, modern politics and
+  celebrities human-made), quizzes come from the catalogue and the "AI shelf", and at most one
+  text-only quiz is generated, schema- and semantics-checked, deduplicated by `contentHash`,
+  then reviewed by an independent verifier pass before it is stored `UNLISTED` under the
+  `lamma_ai` system user. Such quizzes open only through an `AiPackItem` grant, never reach
+  discovery, search, Daily Dose, Showdown or curator picks, and are pulled after three open
+  reports or an admin retract. The `ai_packs` flag is fail-closed; guests, exhausted quotas and
+  an unavailable model get a rules-only pack with no model call.
 - Typed, handwritten and spoken answers all pass through `answer-match/normalize.ts` (NFKC,
   tashkeel, tatweel, hamza, taa marbuta, alef maqsura, digits, articles, Latin diacritics, optional
   fuzzy). The TypeScript implementation and the Dart port share `contracts/vectors.json`.
@@ -96,7 +112,8 @@ side states: PAUSED (everyone gone ≤ 60 s), ABORTED
   `room:ping`). Showdown is first-correct-wins (`beaten`), buzzer modes lock after a wrong answer,
   minefield and sudden death eliminate, team mode sums member scores, Trivia Bingo deals a
   seeded card per player and ends the match at the first full line.
-- The AI host speaks through `host-lines.ts` (templated lines per locale and moment) rendered by
+- The AI host speaks through `host-lines.ts` (templated lines per locale `ar-EG`/`ar`/`en` and
+  moment, in the room `lang`) rendered by
   Azure TTS and cached per text; a Haiku recap job runs after the podium when the AI is on.
 - Rooms: `Room` and `RoomMember` in Postgres, connected sets and the current match pointer in
   Redis, invite codes with deep links, public lobby (audio-only), spectators, promote/demote
@@ -114,19 +131,22 @@ side states: PAUSED (everyone gone ≤ 60 s), ABORTED
 | `showdown` | matchmaking ticks |
 | `media-process` | upload complete → image/audio processing + moderation |
 | `pre-review` | publish → AI pre-review → LAB or stays REVIEW |
-| `ai-draft` | studio AI drafts |
+| `ai-draft` | reserved (studio drafts run inline today) |
+| `ai-pack` | pack request → theme pick (Haiku) → catalogue picks → one generated quiz (Sonnet) → verifier (Sonnet, temp 0) → READY / degraded |
 | `badge-eval` | plays, matches, publishes → metrics → `badge:unlocked` |
 | `push` | fan-out to device tokens |
 
 Crons use Postgres advisory locks (`CRON_LOCK`) so only one task runs them: subscription
 reconcile hourly at :07, streak freeze regeneration and league finalization early Monday,
-signup-attempt cleanup daily at 04:00.
+signup-attempt cleanup daily at 04:00, AI-pack sweep hourly at :20 (stuck PENDING → FAILED with
+the quota refunded, READY past `expiresAt` → EXPIRED).
 
 ## 7. Redis key families
 
 `match:*` (engine), `room:{id}:connected` / `room:{id}:match`, `presence:{userId}` (60 s TTL),
 `showdown:*` (queues), `throttle:*` (rate limits), `auth:deny:{jti}` / `auth:revoked:{userId}`
-(refresh rotation and logout-everywhere), `dispute:{userId}:{day}`, `quota:*` (AI drafts),
+(refresh rotation and logout-everywhere), `dispute:{userId}:{day}`, `quota:*` (AI drafts, AI packs per user and the global daily
+generation cap), `pack:inflight:{userId}` (one pack build at a time),
 `tts:*` (host line audio cache), `push:room-open:*` (once per friend per room). All keys carry a
 TTL; nothing in Redis is a system of record except the running match.
 
@@ -138,7 +158,8 @@ TTL; nothing in Redis is a system of record except the running match.
 - Headless clients in `tools/` are the executable spec and run in CI against a fresh API:
   `smoke-auth.sh`, `reference-client` (plays every fixture under three modes with score parity),
   `smoke-media.ts`, `smoke-platform.ts`, `smoke-gamification.ts`, `smoke-live.ts`,
-  `smoke-payments.ts`, `smoke-auth-hardening.ts`, `smoke-modes.ts`, `smoke-studio-helpers.ts`.
+  `smoke-payments.ts`, `smoke-auth-hardening.ts`, `smoke-modes.ts`, `smoke-studio-helpers.ts`,
+  `smoke-packs.ts`, `smoke-i18n.ts` (locale resolution, localized errors, catalogue fields, push).
   `smoke-real-services.ts` hits the real Claude and Azure endpoints and is run by hand with keys.
 - Unit tests (Jest) cover the pure modules; `tools/load/k6-live.js` drives N rooms × M guests
   through a full match over raw Engine.IO frames and asserts p95 fan-out under 300 ms.
@@ -169,5 +190,7 @@ payments all degrade to a 503 or a logged no-op.
   Raw SQL used for leaderboards, analytics and badge metrics is unaffected. Do it on a branch with
   `npm run db:migrate` against a fresh database plus the full smoke set; nothing in the live
   engine touches the ORM.
+- **Azure Speech** has no fusha-specific voice; the `ar` locale maps to the `ar-SA` neural voices
+  (`src/tts/voices.ts`), which read Modern Standard Arabic cleanly.
 - **NestJS 11 / throttler 6** are current. **Socket.IO 4** and **BullMQ** are current. LiveKit
   server SDK tracks the LiveKit Cloud API; pin to the version the Flutter SDK is tested against.

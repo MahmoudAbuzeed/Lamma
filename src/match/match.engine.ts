@@ -34,6 +34,8 @@ import {
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
 import { MatchState } from './match-state';
 import { hostLine, HostMoment } from './host-lines';
+import { coded, localeLabel, t, toLocale } from '../i18n';
+import { localizeMode } from '../mode/mode-i18n';
 import {
   BOT_MIN_DELAY_MS,
   HOST_CHECK_MS,
@@ -299,7 +301,8 @@ export class MatchEngine {
     text: string,
   ): Promise<string | null> {
     if (!this.tts.isConfigured()) return null;
-    const key = `tts:line:${createHash('sha1').update(`${ctx.meta.lang}|${text}`).digest('hex')}`;
+    const voice = ctx.meta.hostVoice ?? '';
+    const key = `tts:line:${createHash('sha1').update(`${ctx.meta.lang}|${voice}|${text}`).digest('hex')}`;
     const cached = await this.redis.client.get(key);
     if (cached) return this.media.urlFor(cached);
     void (async () => {
@@ -307,7 +310,7 @@ export class MatchEngine {
         const buf = await this.tts.synthesize(
           text,
           ctx.meta.lang,
-          undefined,
+          ctx.meta.hostVoice,
           'cheerful',
         );
         const asset = await this.media.createFromBuffer(
@@ -350,16 +353,10 @@ export class MatchEngine {
     },
   ): Promise<{ matchId: string }> {
     if (!this.flags.isEnabled('rooms'))
-      throw new ForbiddenException({
-        message: 'Rooms are unavailable',
-        code: 'ROOMS_OFF',
-      });
+      throw new ForbiddenException(coded('ROOMS_OFF'));
     const room = await this.rooms.assertHost(hostUserId, roomId);
     if (await this.rooms.currentMatchId(roomId))
-      throw new BadRequestException({
-        message: 'A match is already running',
-        code: 'MATCH_RUNNING',
-      });
+      throw new BadRequestException(coded('MATCH_RUNNING'));
 
     const quiz = await this.prisma.quiz.findUnique({
       where: { id: opts.quizId },
@@ -380,14 +377,14 @@ export class MatchEngine {
         quiz.authorId !== hostUserId) ||
       quiz.publishedVersion === 0
     )
-      throw new NotFoundException('Quiz not found');
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     const version = await this.prisma.quizVersion.findUnique({
       where: {
         quizId_version: { quizId: quiz.id, version: quiz.publishedVersion },
       },
       select: { doc: true },
     });
-    if (!version) throw new NotFoundException('Quiz version missing');
+    if (!version) throw new NotFoundException(coded('QUIZ_VERSION_MISSING'));
     const doc = version.doc as unknown as QuizDocument;
 
     const kind: MatchKind = opts.kind ?? 'ROOM';
@@ -395,26 +392,23 @@ export class MatchEngine {
       kind === 'LIVE5' ? 'live-5' : opts.modeId,
     );
     if (!mode.applicableFormats.includes(quiz.format))
-      throw new BadRequestException({
-        message: 'Mode does not apply to this quiz',
-        code: 'MODE_NOT_APPLICABLE',
-      });
+      throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
     const rules = this.modes.rulesOf(mode);
     const bingoSz = rules.bingo.enabled
       ? bingoSize((doc.pool ?? []).length, rules.bingo.size)
       : 0;
     if (rules.bingo.enabled && !bingoSz)
-      throw new BadRequestException({
-        message: 'This quiz has too few pool options for a Bingo card',
-        code: 'BINGO_POOL_TOO_SMALL',
-      });
+      throw new BadRequestException(coded('BINGO_POOL_TOO_SMALL'));
 
     let itemOrder = doc.items.filter((i) => !i.extra).map((i) => i.id);
     if (rules.order === 'random' || doc.settings.shuffleItems)
       itemOrder = shuffle(itemOrder);
     if (kind === 'LIVE5') itemOrder = shuffle(itemOrder).slice(0, 5);
-    if (!itemOrder.length) throw new BadRequestException('Quiz has no items');
+    if (!itemOrder.length)
+      throw new BadRequestException(coded('QUIZ_HAS_NO_ITEMS'));
 
+    const roomSettings = this.rooms.settingsOf(room);
+    const lang = toLocale(roomSettings.lang ?? quiz.lang);
     const members = await this.prisma.roomMember.findMany({
       where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
       orderBy: { joinedAt: 'asc' },
@@ -448,7 +442,7 @@ export class MatchEngine {
       const id = await this.botId();
       players.push({
         userId: id,
-        name: 'المضيف',
+        name: t(lang, 'host.name'),
         avatarUrl: null,
         role: 'PLAYER',
         team: null,
@@ -467,10 +461,7 @@ export class MatchEngine {
       });
     }
     if (!players.some((p) => p.connected || p.isBot))
-      throw new BadRequestException({
-        message: 'No connected players',
-        code: 'NO_PLAYERS',
-      });
+      throw new BadRequestException(coded('NO_PLAYERS'));
 
     const match = await this.prisma.match.create({
       data: {
@@ -503,7 +494,8 @@ export class MatchEngine {
         quizVersion: quiz.publishedVersion,
         modeId: mode.id,
         kind,
-        lang: this.rooms.settingsOf(room).lang ?? quiz.lang,
+        lang,
+        hostVoice: roomSettings.hostVoice,
         hostUserId,
         itemCount: itemOrder.length,
         phase: 'LOBBY',
@@ -550,7 +542,11 @@ export class MatchEngine {
         format: quiz.format,
         itemCount: itemOrder.length,
       },
-      mode: { id: mode.id, slug: mode.slug, name: mode.name },
+      mode: {
+        id: mode.id,
+        slug: mode.slug,
+        name: localizeMode(mode, lang).name,
+      },
       rules,
       players: this.standings(players, rules).standings,
       itemTimeMs: this.itemTimeMs(rules, itemOrder.length),
@@ -1070,7 +1066,7 @@ export class MatchEngine {
     rttMs = 0,
   ): Promise<{ status: AnswerStatus; serverMs?: number }> {
     const ctx = await this.state.context(matchId);
-    if (!ctx) throw new NotFoundException('Match not found');
+    if (!ctx) throw new NotFoundException(coded('MATCH_NOT_FOUND'));
     const m = ctx.meta;
     const qSeq = Number(
       await this.redis.client.hget(this.state.key(matchId), 'qSeq'),
@@ -1293,7 +1289,7 @@ export class MatchEngine {
 
   async snapshot(matchId: string, userId?: string) {
     const ctx = await this.state.context(matchId);
-    if (!ctx) throw new NotFoundException('Match not found');
+    if (!ctx) throw new NotFoundException(coded('MATCH_NOT_FOUND'));
     const m = ctx.meta;
     const players = await this.state.players(matchId);
     const { standings, teams } = this.standings(players, ctx.rules);
@@ -1721,6 +1717,7 @@ export class MatchEngine {
       include: {
         players: { include: { user: { select: { name: true } } } },
         quiz: { select: { title: true, lang: true } },
+        room: { select: { lang: true } },
       },
     });
     if (!match || !this.ai.isAvailable()) return;
@@ -1739,7 +1736,7 @@ export class MatchEngine {
       }>({
         system:
           'You are a witty trivia show host. Write a short, warm recap (2 sentences) of a finished match in the given locale and give each player a playful one-word-ish award title. Output JSON only: {"recap":"...","awards":[{"name":"...","title":"..."}]}.',
-        user: `Locale: ${match.quiz.lang}\nQuiz: ${match.quiz.title}\nResults:\n${summary}`,
+        user: `Locale: ${localeLabel(match.room?.lang ?? match.quiz.lang)}\nQuiz: ${match.quiz.title}\nResults:\n${summary}`,
         tier: 'light',
         maxTokens: 400,
         temperature: 0.8,

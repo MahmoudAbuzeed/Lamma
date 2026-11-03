@@ -8,16 +8,16 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { DevicePlatform } from '@prisma/client';
-import { IsEnum, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsEnum, IsOptional, IsString, MaxLength } from 'class-validator';
 import { PushService } from './push.service';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
-import { SUPPORTED_LOCALES } from '../common/constants/locales';
+import { DEFAULT_LOCALE, IsLocale } from '../i18n';
 
 class RegisterDeviceDto {
   @IsString() @MaxLength(512) token: string;
   @IsEnum(DevicePlatform) platform: DevicePlatform;
-  @IsOptional() @IsIn(SUPPORTED_LOCALES) lang?: string;
+  @IsOptional() @IsLocale() lang?: string;
 }
 
 @ApiTags('push')
@@ -33,7 +33,7 @@ export class PushController {
       userId,
       dto.token,
       dto.platform,
-      dto.lang ?? 'ar-EG',
+      dto.lang ?? DEFAULT_LOCALE,
     );
   }
 

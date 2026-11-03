@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import * as Sentry from '@sentry/nestjs';
+import { localeOf, localizeError } from '../../i18n';
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
@@ -22,34 +23,26 @@ export class AllExceptionsFilter implements ExceptionFilter {
       exception instanceof HttpException
         ? exception.getStatus()
         : HttpStatus.INTERNAL_SERVER_ERROR;
+    const body =
+      exception instanceof HttpException ? exception.getResponse() : undefined;
+    const locale = localeOf(request);
+    const error =
+      typeof body === 'object' && body !== null && 'error' in body
+        ? (body as { error?: unknown }).error
+        : undefined;
 
-    const exceptionResponse =
-      exception instanceof HttpException
-        ? exception.getResponse()
-        : 'Internal server error';
-
-    const details =
-      typeof exceptionResponse === 'object' && exceptionResponse !== null
-        ? (exceptionResponse as Record<string, unknown>)
-        : null;
-
+    // `code` is the stable discriminator the client branches on; `message`
+    // is already in the caller's locale, `params` lets it format its own copy.
     const errorResponse = {
       statusCode: status,
       timestamp: new Date().toISOString(),
       path: request.url,
       method: request.method,
-      message: details
-        ? (details.message ?? exceptionResponse)
-        : exceptionResponse,
-      // Preserve structured discriminators the client branches on (e.g.
-      // code: 'UPGRADE_REQUIRED' / 'TOPIC_LOCKED'). The old shape kept only
-      // `message`, silently swallowing these — which broke every REST-based
-      // upgrade-modal trigger (the modal never opened, just logged).
-      ...(details?.code ? { code: details.code } : {}),
-      ...(details?.error ? { error: details.error } : {}),
+      locale,
+      ...localizeError(locale, status, body),
+      ...(error ? { error } : {}),
     };
 
-    // Log 5xx errors as errors, 4xx as warnings
     if (status >= 500) {
       this.logger.error(
         `${request.method} ${request.url} ${status}`,
@@ -58,7 +51,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       Sentry.captureException(exception);
     } else if (status >= 400) {
       this.logger.warn(
-        `${request.method} ${request.url} ${status} - ${JSON.stringify(errorResponse.message)}`,
+        `${request.method} ${request.url} ${status} ${errorResponse.code} - ${errorResponse.message}`,
       );
     }
 

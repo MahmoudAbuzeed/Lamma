@@ -9,7 +9,11 @@ import {
   preheader,
 } from './mail-layout';
 
-const ctx = { year: 2026, frontendUrl: 'https://example.com' };
+const ctx = {
+  year: 2026,
+  frontendUrl: 'https://example.com',
+  locale: 'en' as const,
+};
 
 const theme: EmailTheme = {
   gradient: 'linear-gradient(135deg,#6366f1,#a855f7)',
@@ -73,6 +77,26 @@ describe('mail-layout', () => {
       expect(html).toContain('<p>Hello</p>');
       expect(html).toContain('2026');
       expect(html).toContain(theme.gradient);
+    });
+
+    it('renders left-to-right English with the English footer', () => {
+      const html = baseLayout(ctx, theme, 'p', '<p>Hello</p>');
+      expect(html).toContain('<html lang="en" dir="ltr">');
+      expect(html).toContain('Made with');
+      expect(html).not.toContain('architecto');
+    });
+
+    it('renders right-to-left Arabic with the Arabic footer', () => {
+      const html = baseLayout(
+        { ...ctx, locale: 'ar-EG' },
+        theme,
+        'p',
+        '<p>مرحبا</p>',
+      );
+      expect(html).toContain('<html lang="ar-EG" dir="rtl">');
+      expect(html).toContain('text-align:right');
+      expect(html).toContain('فريق لمّة');
+      expect(html).toContain('© 2026 لمّة');
     });
   });
 

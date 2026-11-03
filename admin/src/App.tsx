@@ -6,14 +6,16 @@ import { Flags } from './pages/Flags';
 import { Review } from './pages/Review';
 import { Reports } from './pages/Reports';
 import { Audit } from './pages/Audit';
+import { AiPacks } from './pages/AiPacks';
 
-type Page = 'overview' | 'users' | 'flags' | 'review' | 'reports' | 'audit';
+type Page = 'overview' | 'users' | 'flags' | 'review' | 'reports' | 'packs' | 'audit';
 const PAGES: Array<[Page, string]> = [
   ['overview', 'Overview'],
   ['users', 'Users'],
   ['flags', 'Feature flags'],
   ['review', 'Review queue'],
   ['reports', 'Reports'],
+  ['packs', 'AI packs'],
   ['audit', 'Audit log'],
 ];
 
@@ -71,6 +73,7 @@ export function App() {
         {page === 'flags' && <Flags />}
         {page === 'review' && <Review />}
         {page === 'reports' && <Reports />}
+        {page === 'packs' && <AiPacks />}
         {page === 'audit' && <Audit />}
       </main>
     </div>

@@ -17,12 +17,12 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: trivia
-          POSTGRES_PASSWORD: trivia_secret
-          POSTGRES_DB: trivia
+          POSTGRES_USER: lamma
+          POSTGRES_PASSWORD: lamma_secret
+          POSTGRES_DB: lamma
         ports: ['5432:5432']
         options: >-
-          --health-cmd "pg_isready -U trivia -d trivia"
+          --health-cmd "pg_isready -U lamma -d lamma"
           --health-interval 5s --health-timeout 5s --health-retries 10
       redis:
         image: redis:7-alpine
@@ -31,7 +31,7 @@ jobs:
           --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
     env:
       NODE_ENV: test
-      DATABASE_URL: postgresql://trivia:trivia_secret@localhost:5432/trivia
+      DATABASE_URL: postgresql://lamma:lamma_secret@localhost:5432/lamma
       REDIS_URL: redis://localhost:6379
       SEED_DEV_USERS: 'true'
     steps:
@@ -81,6 +81,8 @@ jobs:
           npx ts-node -P tsconfig.seed.json tools/smoke-auth-hardening.ts --base http://localhost:3000/api
           npx ts-node -P tsconfig.seed.json tools/smoke-modes.ts --base http://localhost:3000/api
           npx ts-node -P tsconfig.seed.json tools/smoke-studio-helpers.ts --base http://localhost:3000/api
+          npx ts-node -P tsconfig.seed.json tools/smoke-packs.ts --base http://localhost:3000/api
+          npx ts-node -P tsconfig.seed.json tools/smoke-i18n.ts --base http://localhost:3000/api
         env:
           PORT: 3000
           API_PUBLIC_URL: http://localhost:3000

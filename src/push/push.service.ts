@@ -6,20 +6,9 @@ import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { FeatureFlagService } from '../feature-flag/feature-flag.service';
 import { RealtimeService } from '../realtime/realtime.service';
+import { PushMessage, renderPush } from './push.render';
 
-export interface PushMessage {
-  kind:
-    | 'invite'
-    | 'room_opened_by_friend'
-    | 'match_starting'
-    | 'friend_request'
-    | 'friend_accepted'
-    | 'friend_joined_app'
-    | 'generic';
-  title: string;
-  body: string;
-  data?: Record<string, string>;
-}
+export type { PushKind, PushMessage, PushVars } from './push.render';
 
 /** Socket first when the user is online; FCM (APNs through FCM) otherwise. */
 @Injectable()
@@ -83,26 +72,34 @@ export class PushService {
     msg: PushMessage,
   ): Promise<'socket' | 'push' | 'skipped'> {
     if (!this.flags.isEnabled('push')) return 'skipped';
-    if (await this.realtime.isOnline(userId)) {
-      this.realtime.toUser(userId, 'notify', { ...msg, serverNow: Date.now() });
-      return 'socket';
-    }
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
-      select: { pushEnabled: true },
+      select: { pushEnabled: true, locale: true },
     });
-    if (!user?.pushEnabled) return 'skipped';
+    if (!user) return 'skipped';
+    const { title, body } = renderPush(user.locale, msg);
+    if (await this.realtime.isOnline(userId)) {
+      this.realtime.toUser(userId, 'notify', {
+        kind: msg.kind,
+        title,
+        body,
+        ...(msg.data && { data: msg.data }),
+        serverNow: Date.now(),
+      });
+      return 'socket';
+    }
+    if (!user.pushEnabled) return 'skipped';
     const tokens = await this.prisma.deviceToken.findMany({
       where: { userId },
       select: { token: true },
     });
     if (!tokens.length || !this.app) {
-      this.logger.debug(`[PUSH-DRY] ${userId} ${msg.kind}: ${msg.title}`);
+      this.logger.debug(`[PUSH-DRY] ${userId} ${msg.kind}: ${title}`);
       return 'skipped';
     }
     const res = await admin.messaging(this.app).sendEachForMulticast({
       tokens: tokens.map((t) => t.token),
-      notification: { title: msg.title, body: msg.body },
+      notification: { title, body },
       data: { kind: msg.kind, ...(msg.data ?? {}) },
       android: { priority: 'high' },
       apns: { payload: { aps: { sound: 'default' } } },
@@ -155,8 +152,8 @@ export class PushService {
       if (!ok) continue;
       await this.send(friendId, {
         kind: 'room_opened_by_friend',
-        title: `${host?.name ?? 'صاحبك'} فتح أوضة`,
-        body: title ?? 'تعال العب معاه',
+        vars: { name: host?.name },
+        bodyOverride: title ?? undefined,
         data: { roomId, roomCode },
       });
     }

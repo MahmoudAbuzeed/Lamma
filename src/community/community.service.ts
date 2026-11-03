@@ -7,6 +7,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
 import { CreateCommentDto, RateDto } from './dto/community.dto';
 import { GamificationService } from '../gamification/gamification.service';
+import { coded } from '../i18n';
 
 @Injectable()
 export class CommunityService {
@@ -21,7 +22,7 @@ export class CommunityService {
       select: { id: true, status: true, authorId: true },
     });
     if (!quiz || !PUBLIC_STATUSES.includes(quiz.status))
-      throw new NotFoundException('Quiz not found');
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     return quiz;
   }
 
@@ -58,22 +59,14 @@ export class CommunityService {
       where: { id: userId },
       select: { isGuest: true },
     });
-    if (user?.isGuest)
-      throw new ForbiddenException({
-        message: 'Sign in to comment',
-        code: 'GUEST_RESTRICTED',
-      });
+    if (user?.isGuest) throw new ForbiddenException(coded('GUEST_RESTRICTED'));
     if (dto.parentId) {
       const parent = await this.prisma.comment.findFirst({
         where: { id: dto.parentId, quizId, deletedAt: null },
         select: { id: true },
       });
-      if (!parent) throw new NotFoundException('Parent comment not found');
+      if (!parent) throw new NotFoundException(coded('COMMENT_NOT_FOUND'));
     }
-    const quizRow = await this.prisma.quiz.findUnique({
-      where: { id: quizId },
-      select: { lang: true },
-    });
     const [comment] = await this.prisma.$transaction([
       this.prisma.comment.create({
         data: { quizId, userId, body: dto.body.trim(), parentId: dto.parentId },
@@ -92,7 +85,7 @@ export class CommunityService {
         data: { commentsCount: { increment: 1 } },
       }),
     ]);
-    void this.gamification.onComment(userId, quizRow?.lang ?? 'ar-EG');
+    void this.gamification.onComment(userId);
     return comment;
   }
 
@@ -108,13 +101,13 @@ export class CommunityService {
       },
     });
     if (!comment || comment.deletedAt)
-      throw new NotFoundException('Comment not found');
+      throw new NotFoundException(coded('COMMENT_NOT_FOUND'));
     if (
       !isAdmin &&
       comment.userId !== userId &&
       comment.quiz.authorId !== userId
     )
-      throw new ForbiddenException('Not your comment');
+      throw new ForbiddenException(coded('NOT_COMMENT_AUTHOR'));
     await this.prisma.$transaction([
       this.prisma.comment.update({
         where: { id: commentId },
@@ -133,7 +126,7 @@ export class CommunityService {
   async rate(userId: string, quizId: string, dto: RateDto) {
     const quiz = await this.publicQuiz(quizId);
     if (quiz.authorId === userId)
-      throw new ForbiddenException('You cannot rate your own quiz');
+      throw new ForbiddenException(coded('CANNOT_RATE_OWN_QUIZ'));
     const existing = await this.prisma.rating.findUnique({
       where: { quizId_userId: { quizId, userId } },
     });

@@ -369,11 +369,58 @@ async function main() {
   check('accepted alias is live', nowOk.isCorrect === true);
   await api(`/studio/quizzes/${draft.id}`, { method: 'DELETE' }, t1);
 
-  const usage = await api<Json>(
-    '/admin/ai-usage',
-    {},
-    (await login('admin@dev.local')).accessToken,
-  ).catch(() => null);
+  // AI pack: theme pick (Haiku), one generated quiz (Sonnet) and the verifier pass.
+  const ta = (await login('admin@dev.local')).accessToken as string;
+  const flagWas = (
+    (await api<Json[]>('/admin/feature-flags', {}, ta)).find(
+      (f) => f.key === 'ai_packs',
+    ) ?? { enabled: false }
+  ).enabled as boolean;
+  await api(
+    '/admin/feature-flags/ai_packs',
+    { method: 'PUT', body: JSON.stringify({ enabled: true }) },
+    ta,
+  );
+  let pack = await api<Json>(
+    '/packs/ai',
+    { method: 'POST', body: JSON.stringify({ lang: 'ar-EG' }) },
+    t2,
+  );
+  for (let i = 0; i < 90 && pack.status === 'PENDING'; i++) {
+    await sleep(2000);
+    pack = await api<Json>(`/packs/ai/${pack.id}`, {}, t2);
+  }
+  check(
+    'AI pack is READY',
+    pack.status === 'READY' && pack.generator === 'AI',
+    `${pack.status} ${pack.generator} ${pack.failReason ?? ''} ${pack.degradedReason ?? ''}`,
+  );
+  const made = (pack.items ?? []).find((i: Json) => i.source === 'GENERATED');
+  check(
+    'pack has a generated quiz, or says why not',
+    !!made || !!pack.degradedReason || (pack.items ?? []).length >= 4,
+    `items=${(pack.items ?? []).map((i: Json) => i.source).join(',')}`,
+  );
+  if (made) {
+    const mine = await api<Json>(`/quizzes/${made.quiz.id}`, {}, t2);
+    check(
+      'generated quiz is readable by its recipient with answer keys',
+      !!mine.doc && !!mine.answerKeys && mine.isAiGenerated === true,
+    );
+    const leak = await raw(`/quizzes/${made.quiz.id}`, {}, t1);
+    check(
+      'generated quiz is hidden from others',
+      leak.status === 404,
+      `${leak.status}`,
+    );
+  }
+  await api(
+    '/admin/feature-flags/ai_packs',
+    { method: 'PUT', body: JSON.stringify({ enabled: flagWas }) },
+    ta,
+  );
+
+  const usage = await api<Json>('/admin/ai-usage', {}, ta).catch(() => null);
   if (usage) console.log('ai usage:', JSON.stringify(usage).slice(0, 300));
   console.log(
     failures ? `\n${failures} failure(s)` : '\nREAL SERVICES SMOKE PASSED',

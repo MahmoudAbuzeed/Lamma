@@ -1,10 +1,23 @@
 import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiQuery,
+  ApiTags,
+} from '@nestjs/swagger';
 import { QuizFormat } from '@prisma/client';
 import { DiscoveryService } from './discovery.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { Lang, OptionalLang, SUPPORTED_LOCALES } from '../i18n';
+import type { Locale } from '../i18n';
+
+const LANG_QUERY = {
+  name: 'lang',
+  required: false,
+  enum: SUPPORTED_LOCALES,
+} as const;
 
 @ApiTags('discovery')
 @Controller()
@@ -18,9 +31,10 @@ export class DiscoveryController {
   @ApiOperation({
     summary: 'Search published quizzes (titles, descriptions, tags)',
   })
+  @ApiQuery(LANG_QUERY)
   search(
     @Query('q') q = '',
-    @Query('lang') lang?: string,
+    @OptionalLang() lang?: Locale,
     @Query('format') format?: QuizFormat,
     @Query('categoryId') categoryId?: string,
     @Query('limit') limit?: string,
@@ -39,8 +53,9 @@ export class DiscoveryController {
   @ApiOperation({
     summary: 'Home feed: featured, popular, new, near you, for you',
   })
+  @ApiQuery(LANG_QUERY)
   async discover(
-    @Query('lang') lang = 'ar-EG',
+    @Lang() lang: Locale,
     @Query('country') country?: string,
     @CurrentUser('id') userId?: string,
   ) {
@@ -57,7 +72,8 @@ export class DiscoveryController {
 
   @Get('discover/random')
   @ApiOperation({ summary: 'One random published quiz' })
-  random(@Query('lang') lang?: string, @Query('format') format?: QuizFormat) {
+  @ApiQuery(LANG_QUERY)
+  random(@OptionalLang() lang?: Locale, @Query('format') format?: QuizFormat) {
     return this.discovery.random(lang, format);
   }
 

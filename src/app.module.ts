@@ -38,6 +38,7 @@ import { SocialModule } from './social/social.module';
 import { PushModule } from './push/push.module';
 import { GamificationModule } from './gamification/gamification.module';
 import { PlaylistModule } from './playlist/playlist.module';
+import { PackModule } from './pack/pack.module';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { MetricsService } from './common/metrics.service';
 import { SubscriptionModule } from './subscription/subscription.module';
@@ -109,6 +110,7 @@ import { AppController } from './app.controller';
     SocialModule,
     GamificationModule,
     PlaylistModule,
+    PackModule,
     AnalyticsModule,
     SubscriptionModule,
   ],

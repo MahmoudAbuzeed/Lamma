@@ -101,6 +101,13 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     category: 'ai',
     enabled: true,
   },
+  // Spends money without a creator prompt: read with isExplicitlyEnabled (missing → OFF).
+  {
+    key: 'ai_packs',
+    label: 'AI packs ("surprise me" bundles)',
+    category: 'ai',
+    enabled: false,
+  },
   // Inputs and media
   {
     key: 'handwriting_input',

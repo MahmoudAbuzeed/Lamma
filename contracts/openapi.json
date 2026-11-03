@@ -4,7 +4,22 @@
     "/api": {
       "get": {
         "operationId": "AppController_root",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -19,7 +34,22 @@
     "/api/health": {
       "get": {
         "operationId": "AppController_health",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -34,7 +64,22 @@
     "/api/push/devices": {
       "post": {
         "operationId": "PushController_register",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -71,6 +116,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -91,7 +150,22 @@
     "/api/feature-flags": {
       "get": {
         "operationId": "FeatureFlagController_getAll",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -105,7 +179,22 @@
     "/api/auth/register": {
       "post": {
         "operationId": "AuthController_register",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -130,7 +219,22 @@
     "/api/auth/pow/challenge": {
       "get": {
         "operationId": "AuthController_getPowChallenge",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -145,7 +249,22 @@
     "/api/auth/verify-otp": {
       "post": {
         "operationId": "AuthController_verifyOtp",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -170,7 +289,22 @@
     "/api/auth/resend-otp": {
       "post": {
         "operationId": "AuthController_resendOtp",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -194,7 +328,22 @@
     "/api/auth/login": {
       "post": {
         "operationId": "AuthController_login",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -218,7 +367,22 @@
     "/api/auth/refresh": {
       "post": {
         "operationId": "AuthController_refresh",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -243,7 +407,22 @@
     "/api/auth/guest": {
       "post": {
         "operationId": "AuthController_guest",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -268,7 +447,22 @@
     "/api/auth/google/mobile": {
       "post": {
         "operationId": "AuthController_googleMobile",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -293,7 +487,22 @@
     "/api/auth/apple/mobile": {
       "post": {
         "operationId": "AuthController_appleMobile",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -318,7 +527,22 @@
     "/api/auth/forgot-password": {
       "post": {
         "operationId": "AuthController_forgotPassword",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -342,7 +566,22 @@
     "/api/auth/reset-password": {
       "post": {
         "operationId": "AuthController_resetPassword",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -366,7 +605,22 @@
     "/api/auth/logout": {
       "post": {
         "operationId": "AuthController_logout",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -396,7 +650,22 @@
     "/api/auth/me": {
       "get": {
         "operationId": "AuthController_getMe",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -413,7 +682,22 @@
       },
       "patch": {
         "operationId": "AuthController_updateProfile",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -442,7 +726,22 @@
     "/api/auth/account": {
       "delete": {
         "operationId": "AuthController_deleteAccount",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -472,7 +771,22 @@
       "get": {
         "description": "Public verification keys for tokens issued by this authorization server. Mirrored at /.well-known/jwks.json via nginx.",
         "operationId": "JwksController_jwks",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -507,6 +821,20 @@
               ],
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -514,6 +842,11 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "summary": "Published modes (official first), optionally for one format",
         "tags": [
           "modes"
@@ -521,7 +854,22 @@
       },
       "post": {
         "operationId": "ModeController_create",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -551,7 +899,22 @@
     "/api/modes/mine": {
       "get": {
         "operationId": "ModeController_mine",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -578,6 +941,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -585,6 +962,11 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "summary": "One mode by id or official slug",
         "tags": [
           "modes"
@@ -602,6 +984,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -638,6 +1034,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -666,6 +1076,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -686,7 +1110,22 @@
     "/api/media/presign": {
       "post": {
         "operationId": "MediaController_presign",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -724,6 +1163,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -763,6 +1216,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -789,6 +1256,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -809,7 +1290,22 @@
     "/api/recognition/handwriting": {
       "post": {
         "operationId": "RecognitionController_handwriting",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -839,7 +1335,22 @@
     "/api/recognition/voice": {
       "post": {
         "operationId": "RecognitionController_voice",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -869,7 +1380,22 @@
     "/api/quizzes": {
       "get": {
         "operationId": "QuizController_list",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -892,6 +1418,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -921,6 +1461,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -950,6 +1504,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -978,6 +1546,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -1017,6 +1599,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -1056,6 +1652,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -1087,7 +1697,22 @@
     "/api/studio/quizzes": {
       "get": {
         "operationId": "StudioController_mine",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -1104,7 +1729,22 @@
       },
       "post": {
         "operationId": "StudioController_create",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1142,6 +1782,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -1169,6 +1823,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -1197,6 +1865,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -1235,6 +1917,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -1264,6 +1960,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -1290,6 +2000,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -1337,6 +2061,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -1365,6 +2103,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -1402,6 +2154,20 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -1438,6 +2204,20 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -1467,6 +2247,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -1496,6 +2290,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -1516,13 +2324,33 @@
     "/api/categories": {
       "get": {
         "operationId": "TaxonomyController_categories",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
           }
         },
-        "summary": "Categories with subcategories (Arabic and English names)",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Categories with subcategories (`name` in the request locale plus Arabic and English)",
         "tags": [
           "taxonomy"
         ]
@@ -1531,12 +2359,32 @@
     "/api/maps": {
       "get": {
         "operationId": "TaxonomyController_maps",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "tags": [
           "taxonomy"
         ]
@@ -1553,6 +2401,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -1560,6 +2422,11 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "summary": "Map asset: regions and the SVG URL",
         "tags": [
           "taxonomy"
@@ -1569,7 +2436,22 @@
     "/api/studio/aliases": {
       "post": {
         "operationId": "StudioController_aliases",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1599,7 +2481,22 @@
     "/api/studio/grid/slots": {
       "post": {
         "operationId": "StudioController_gridSlots",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1629,7 +2526,22 @@
     "/api/studio/grid/clues": {
       "post": {
         "operationId": "StudioController_gridClues",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1659,7 +2571,22 @@
     "/api/studio/images/{mediaId}/suggest": {
       "post": {
         "operationId": "StudioController_suggestFromImage",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1689,7 +2616,22 @@
     "/api/studio/imports/parse": {
       "post": {
         "operationId": "StudioController_parse",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1719,7 +2661,22 @@
     "/api/studio/imports/document": {
       "post": {
         "operationId": "StudioController_toDocument",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "201": {
             "description": ""
@@ -1739,7 +2696,22 @@
     "/api/studio/imports/photo": {
       "post": {
         "operationId": "StudioController_photo",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1769,7 +2741,22 @@
     "/api/studio/imports/voice": {
       "post": {
         "operationId": "StudioController_voice",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1807,6 +2794,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -1838,7 +2839,22 @@
     "/api/studio/voices": {
       "get": {
         "operationId": "StudioController_voices",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -1857,7 +2873,22 @@
     "/api/studio/tts": {
       "post": {
         "operationId": "StudioController_tts",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1887,7 +2918,22 @@
     "/api/curation/me": {
       "get": {
         "operationId": "CurationController_me",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -1923,6 +2969,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -1952,6 +3012,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -1998,6 +3072,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2018,7 +3106,22 @@
     "/api/curation/apply": {
       "post": {
         "operationId": "CurationController_apply",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -2048,7 +3151,22 @@
     "/api/reports": {
       "post": {
         "operationId": "ReportController_report",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -2086,6 +3204,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -2116,7 +3248,22 @@
     "/api/admin/curation/curators": {
       "post": {
         "operationId": "AdminCurationController_assignCurator",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -2153,6 +3300,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2173,7 +3334,22 @@
     "/api/admin/curation/editors": {
       "post": {
         "operationId": "AdminCurationController_assignEditor",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -2218,6 +3394,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2246,6 +3436,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2282,6 +3486,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2310,6 +3528,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -2356,6 +3588,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2377,6 +3623,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -2415,6 +3675,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2443,6 +3717,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -2481,6 +3769,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2507,6 +3809,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2535,6 +3851,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2556,14 +3886,6 @@
       "get": {
         "operationId": "DiscoveryController_search",
         "parameters": [
-          {
-            "name": "lang",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
           {
             "name": "format",
             "required": true,
@@ -2587,6 +3909,33 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2611,6 +3960,33 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2634,7 +4010,7 @@
         "operationId": "DiscoveryController_random",
         "parameters": [
           {
-            "name": "lang",
+            "name": "format",
             "required": true,
             "in": "query",
             "schema": {
@@ -2642,12 +4018,31 @@
             }
           },
           {
-            "name": "format",
-            "required": true,
+            "name": "lang",
+            "required": false,
             "in": "query",
             "schema": {
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ],
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2672,6 +4067,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2687,7 +4096,22 @@
     "/api/admin/stats": {
       "get": {
         "operationId": "AdminController_stats",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -2722,6 +4146,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2750,6 +4188,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2776,6 +4228,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -2806,7 +4272,22 @@
     "/api/admin/feature-flags": {
       "get": {
         "operationId": "AdminController_flags",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -2833,6 +4314,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -2863,7 +4358,22 @@
     "/api/admin/ai-usage": {
       "get": {
         "operationId": "AdminController_aiUsage",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -2890,6 +4400,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2934,6 +4458,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -2954,7 +4492,22 @@
     "/api/rooms": {
       "post": {
         "operationId": "RoomController_create",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -2984,7 +4537,22 @@
     "/api/rooms/mine": {
       "get": {
         "operationId": "RoomController_mine",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3005,7 +4573,7 @@
         "operationId": "RoomController_publicRooms",
         "parameters": [
           {
-            "name": "lang",
+            "name": "cursor",
             "required": true,
             "in": "query",
             "schema": {
@@ -3013,12 +4581,31 @@
             }
           },
           {
-            "name": "cursor",
-            "required": true,
+            "name": "lang",
+            "required": false,
             "in": "query",
             "schema": {
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ],
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3043,6 +4630,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3067,6 +4668,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3095,6 +4710,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3124,6 +4753,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3147,6 +4790,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -3186,6 +4843,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3214,6 +4885,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3243,6 +4928,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3272,6 +4971,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3301,6 +5014,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3321,7 +5048,22 @@
     "/api/social/friends": {
       "get": {
         "operationId": "SocialController_friends",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3341,7 +5083,22 @@
     "/api/social/requests": {
       "get": {
         "operationId": "SocialController_requests",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3358,7 +5115,22 @@
       },
       "post": {
         "operationId": "SocialController_request",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -3396,6 +5168,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3424,6 +5210,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3452,6 +5252,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3480,6 +5294,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3506,6 +5334,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3526,7 +5368,22 @@
     "/api/social/users": {
       "get": {
         "operationId": "SocialController_search",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3545,7 +5402,22 @@
     "/api/social/presence": {
       "get": {
         "operationId": "SocialController_presence",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3564,7 +5436,22 @@
     "/api/social/invite-link": {
       "post": {
         "operationId": "SocialController_inviteLink",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "201": {
             "description": ""
@@ -3591,6 +5478,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3611,7 +5512,22 @@
     "/api/me/progress": {
       "get": {
         "operationId": "GamificationController_summary",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3631,7 +5547,22 @@
     "/api/me/streak": {
       "get": {
         "operationId": "GamificationController_streak",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3650,7 +5581,22 @@
     "/api/me/badges": {
       "get": {
         "operationId": "GamificationController_myBadges",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3669,7 +5615,22 @@
     "/api/leagues/me": {
       "get": {
         "operationId": "GamificationController_league",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3688,7 +5649,22 @@
     "/api/leagues/preference": {
       "post": {
         "operationId": "GamificationController_leaguePreference",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "201": {
             "description": ""
@@ -3707,7 +5683,35 @@
     "/api/daily": {
       "get": {
         "operationId": "GamificationController_today",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3743,6 +5747,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3756,7 +5774,22 @@
       },
       "post": {
         "operationId": "PlaylistController_create",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -3785,7 +5818,22 @@
     "/api/playlists/mine": {
       "get": {
         "operationId": "PlaylistController_mine",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3812,6 +5860,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3838,6 +5900,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -3874,6 +5950,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -3891,10 +5981,290 @@
         ]
       }
     },
+    "/api/packs/ai": {
+      "post": {
+        "operationId": "PackController_request",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestPackDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ask for a surprise pack; READY right away (rules) or PENDING while the AI builds it",
+        "tags": [
+          "packs"
+        ]
+      }
+    },
+    "/api/packs/ai/mine": {
+      "get": {
+        "operationId": "PackController_mine",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "packs"
+        ]
+      }
+    },
+    "/api/packs/ai/{id}": {
+      "get": {
+        "operationId": "PackController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "packs"
+        ]
+      }
+    },
+    "/api/packs/ai/{id}/feedback": {
+      "post": {
+        "operationId": "PackController_feedback",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PackFeedbackDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "packs"
+        ]
+      }
+    },
+    "/api/admin/ai-packs": {
+      "get": {
+        "operationId": "AdminPackController_list",
+        "parameters": [
+          {
+            "name": "status",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/admin/ai-packs/{id}/retract": {
+      "post": {
+        "operationId": "AdminPackController_retract",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/analytics/events": {
       "post": {
         "operationId": "AnalyticsController_ingest",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -3924,7 +6294,22 @@
     "/api/admin/analytics/summary": {
       "get": {
         "operationId": "AnalyticsController_summary",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3943,12 +6328,32 @@
     "/api/subscription/plans": {
       "get": {
         "operationId": "SubscriptionController_plans",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "tags": [
           "subscription"
         ]
@@ -3957,7 +6362,22 @@
     "/api/subscription/me": {
       "get": {
         "operationId": "SubscriptionController_me",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -3977,7 +6397,22 @@
     "/api/subscription/checkout": {
       "post": {
         "operationId": "SubscriptionController_checkout",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -4007,7 +6442,22 @@
     "/api/subscription/cancel": {
       "post": {
         "operationId": "SubscriptionController_cancel",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "201": {
             "description": ""
@@ -4034,6 +6484,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "requestBody": {
@@ -4065,7 +6529,22 @@
     "/api/admin/billing/capabilities": {
       "get": {
         "operationId": "AdminBillingController_matrix",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -4100,6 +6579,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
         "responses": {
@@ -4337,6 +6830,14 @@
         "properties": {}
       },
       "UpdatePlaylistDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "RequestPackDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "PackFeedbackDto": {
         "type": "object",
         "properties": {}
       },

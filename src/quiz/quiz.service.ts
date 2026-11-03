@@ -21,6 +21,7 @@ import { JsonSchemaService } from '../common/schema/json-schema.service';
 import { ModeService } from '../mode/mode.service';
 import { MediaService } from '../media/media.service';
 import { AiService } from '../ai/ai.service';
+import { LAMMA_AI_USERNAME } from '../pack/pack.constants';
 import { QueueService } from '../queue/queue.service';
 import { QUEUES } from '../queue/queue.constants';
 import { GamificationService } from '../gamification/gamification.service';
@@ -58,10 +59,11 @@ import {
   DisputeDto,
   AnalyticsQuery,
 } from './dto/quiz.dto';
+import { coded, DEFAULT_LOCALE, Locale, localeLabel, t } from '../i18n';
 
 const DISPUTES_PER_DAY = 20;
 
-const REFEREE_SYSTEM = `You are the referee of a trivia game. A player typed an answer that the matcher did not accept. Decide whether it should count as correct for the canonical answer. Accept: transliterations between Arabic and Latin script, alternative official or widely used names and nicknames, dialect spellings, unambiguous misspellings, a missing or extra article or title. Reject: a different entity, an answer that is only partly right, an answer that could mean several things, or a guess that merely shares letters. Reply with JSON only: {"accepted":true|false,"reason":"short reason in the quiz language","alias":"the typed answer cleaned up, when accepted"}.`;
+const REFEREE_SYSTEM = `You are the referee of a trivia game. A player typed an answer that the matcher did not accept. Decide whether it should count as correct for the canonical answer. Accept: transliterations between Arabic and Latin script, alternative official or widely used names and nicknames, dialect spellings, unambiguous misspellings, a missing or extra article or title. Reject: a different entity, an answer that is only partly right, an answer that could mean several things, or a guess that merely shares letters. The input gives quizLang (the language of the quiz) and replyLang (the language of the player). Reply with JSON only: {"accepted":true|false,"reason":"short reason written in replyLang","alias":"the typed answer cleaned up, when accepted"}.`;
 
 export const PUBLIC_STATUSES: QuizStatus[] = [
   'LAB',
@@ -121,7 +123,7 @@ export function emptyDocument(format: QuizFormat): QuizDocument {
   };
 }
 
-function estimateSeconds(doc: QuizDocument): number {
+export function estimateSeconds(doc: QuizDocument): number {
   if (doc.settings.timeLimitSec) return doc.settings.timeLimitSec;
   const perItem: Partial<Record<QuizFormat, number>> = {
     GRID: 25,
@@ -163,26 +165,23 @@ export class QuizService {
   validateDocument(doc: unknown, format: QuizFormat): QuizDocument {
     const schemaErrors = this.schema.validate('quiz-document', doc);
     if (schemaErrors.length) {
-      throw new BadRequestException({
-        message: 'Invalid quiz document',
-        code: 'INVALID_DOCUMENT',
-        errors: schemaErrors,
-      });
+      throw new BadRequestException(
+        coded('INVALID_DOCUMENT', undefined, { errors: schemaErrors }),
+      );
     }
     const typed = doc as QuizDocument;
     if (typed.format !== format) {
-      throw new BadRequestException({
-        message: 'Document format does not match the quiz',
-        code: 'INVALID_DOCUMENT',
-      });
+      throw new BadRequestException(
+        coded('INVALID_DOCUMENT', undefined, {
+          details: ['Document format does not match the quiz'],
+        }),
+      );
     }
     const semantic = validateDocumentSemantics(typed);
     if (semantic.length) {
-      throw new BadRequestException({
-        message: 'Invalid quiz document',
-        code: 'INVALID_DOCUMENT',
-        errors: semantic,
-      });
+      throw new BadRequestException(
+        coded('INVALID_DOCUMENT', undefined, { errors: semantic }),
+      );
     }
     return typed;
   }
@@ -191,7 +190,7 @@ export class QuizService {
 
   async createDraft(userId: string, dto: CreateQuizDto) {
     if (!this.flags.isEnabled('studio'))
-      throw new ForbiddenException('The studio is currently unavailable');
+      throw new ForbiddenException(coded('STUDIO_OFF'));
     const doc = dto.doc
       ? this.validateDocumentLoose(dto.doc, dto.format)
       : emptyDocument(dto.format);
@@ -200,7 +199,7 @@ export class QuizService {
         authorId: userId,
         title: dto.title,
         description: dto.description,
-        lang: dto.lang ?? 'ar-EG',
+        lang: dto.lang ?? DEFAULT_LOCALE,
         format: dto.format,
         categoryId: dto.categoryId,
         subcategoryId: dto.subcategoryId,
@@ -227,18 +226,17 @@ export class QuizService {
   ): QuizDocument {
     const schemaErrors = this.schema.validate('quiz-document', doc);
     if (schemaErrors.length) {
-      throw new BadRequestException({
-        message: 'Invalid quiz document',
-        code: 'INVALID_DOCUMENT',
-        errors: schemaErrors,
-      });
+      throw new BadRequestException(
+        coded('INVALID_DOCUMENT', undefined, { errors: schemaErrors }),
+      );
     }
     const typed = doc as QuizDocument;
     if (typed.format !== format) {
-      throw new BadRequestException({
-        message: 'Document format does not match the quiz',
-        code: 'INVALID_DOCUMENT',
-      });
+      throw new BadRequestException(
+        coded('INVALID_DOCUMENT', undefined, {
+          details: ['Document format does not match the quiz'],
+        }),
+      );
     }
     return typed;
   }
@@ -258,11 +256,11 @@ export class QuizService {
       },
     });
     if (!quiz || quiz.status === 'REMOVED')
-      throw new NotFoundException('Quiz not found');
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     const allowed =
       quiz.authorId === userId ||
       quiz.collaborators.some((c) => c.userId === userId);
-    if (!allowed) throw new ForbiddenException('Not your quiz');
+    if (!allowed) throw new ForbiddenException(coded('QUIZ_ACCESS_DENIED'));
     return quiz;
   }
 
@@ -337,10 +335,10 @@ export class QuizService {
     const version = await this.prisma.quizVersion.findUnique({
       where: { quizId_version: { quizId, version: quiz.draftVersion } },
     });
-    if (!version) throw new BadRequestException('Nothing to publish');
+    if (!version) throw new BadRequestException(coded('NOTHING_TO_PUBLISH'));
     const doc = this.validateDocument(version.doc, quiz.format);
     if (doc.items.length < 1)
-      throw new BadRequestException('Add at least one item before publishing');
+      throw new BadRequestException(coded('QUIZ_HAS_NO_ITEMS'));
 
     if (!quiz.publishedAt) await this.assertPublishQuota(userId);
 
@@ -401,12 +399,8 @@ export class QuizService {
       where: { id: userId },
       select: { trustLevel: true, isAdmin: true, isGuest: true },
     });
-    if (!user) throw new ForbiddenException();
-    if (user.isGuest)
-      throw new ForbiddenException({
-        message: 'Sign in to publish quizzes',
-        code: 'GUEST_RESTRICTED',
-      });
+    if (!user) throw new ForbiddenException(coded('FORBIDDEN'));
+    if (user.isGuest) throw new ForbiddenException(coded('GUEST_RESTRICTED'));
     if (user.isAdmin) return;
     const limit = MONTHLY_PUBLISH_LIMIT[Math.min(user.trustLevel, 3)] ?? 5;
     const monthStart = new Date();
@@ -416,10 +410,7 @@ export class QuizService {
       where: { authorId: userId, publishedAt: { gte: monthStart } },
     });
     if (used >= limit) {
-      throw new ForbiddenException({
-        message: `You can publish ${limit} new quizzes per month at your current level`,
-        code: 'PUBLISH_QUOTA',
-      });
+      throw new ForbiddenException(coded('PUBLISH_QUOTA', { limit }));
     }
   }
 
@@ -438,7 +429,7 @@ export class QuizService {
   async remove(userId: string, quizId: string) {
     const quiz = await this.editable(userId, quizId);
     if (quiz.authorId !== userId)
-      throw new ForbiddenException('Only the author can remove a quiz');
+      throw new ForbiddenException(coded('NOT_QUIZ_AUTHOR'));
     await this.prisma.quiz.update({
       where: { id: quizId },
       data: { status: 'REMOVED', removedAt: new Date() },
@@ -488,10 +479,18 @@ export class QuizService {
       select: QUIZ_CARD_SELECT,
     });
     if (!quiz || quiz.status === 'REMOVED')
-      throw new NotFoundException('Quiz not found');
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     const isOwner = userId !== undefined && quiz.author.id === userId;
-    if (!PUBLIC_STATUSES.includes(quiz.status) && !isOwner)
-      throw new NotFoundException('Quiz not found');
+    if (!PUBLIC_STATUSES.includes(quiz.status) && !isOwner) {
+      // UNLISTED is also the moderation hide for creators' quizzes: only the AI
+      // author's quizzes open through a pack grant.
+      const granted =
+        userId !== undefined &&
+        quiz.status === 'UNLISTED' &&
+        quiz.author.username === LAMMA_AI_USERNAME &&
+        (await this.packGrant(quizId, userId));
+      if (!granted) throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
+    }
     if (quiz.publishedVersion === 0) {
       return {
         ...quiz,
@@ -505,7 +504,7 @@ export class QuizService {
       where: { quizId_version: { quizId, version: quiz.publishedVersion } },
       select: { doc: true, answerKeys: true, version: true },
     });
-    if (!version) throw new NotFoundException('Quiz version missing');
+    if (!version) throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
     const doc = version.doc as unknown as QuizDocument;
     const [modes, myBest, preload] = await Promise.all([
       this.modes.list(quiz.format),
@@ -529,6 +528,15 @@ export class QuizService {
 
   // ─── Play ─────────────────────────────────────────────────────────
 
+  /** True when the user received this quiz in one of their AI packs. */
+  private async packGrant(quizId: string, userId: string): Promise<boolean> {
+    const grant = await this.prisma.aiPackItem.findFirst({
+      where: { quizId, pack: { userId } },
+      select: { id: true },
+    });
+    return !!grant;
+  }
+
   private async loadForPlay(quizId: string, version: number) {
     const quiz = await this.prisma.quiz.findUnique({
       where: { id: quizId },
@@ -542,12 +550,12 @@ export class QuizService {
       },
     });
     if (!quiz || quiz.status === 'REMOVED')
-      throw new NotFoundException('Quiz not found');
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     const row = await this.prisma.quizVersion.findUnique({
       where: { quizId_version: { quizId, version } },
       select: { doc: true, publishedAt: true },
     });
-    if (!row) throw new NotFoundException('Quiz version not found');
+    if (!row) throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
     return {
       quiz,
       doc: row.doc as unknown as QuizDocument,
@@ -561,9 +569,9 @@ export class QuizService {
       dto.version,
     );
     if (!published && quiz.authorId !== userId)
-      throw new NotFoundException('Quiz version not found');
+      throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
     const item = doc.items.find((i) => i.id === dto.itemId);
-    if (!item) throw new NotFoundException('Item not found');
+    if (!item) throw new NotFoundException(coded('ITEM_NOT_FOUND'));
     const mode = dto.modeId
       ? await this.modes.getBySlugOrId(dto.modeId)
       : await this.modes.getBySlugOrId('classic');
@@ -589,17 +597,8 @@ export class QuizService {
   ): BingoCard | null {
     if (!rules.bingo.enabled) return null;
     const size = bingoSize((doc.pool ?? []).length, rules.bingo.size);
-    if (!size)
-      throw new BadRequestException({
-        message: 'This quiz has too few pool options for a Bingo card',
-        code: 'BINGO_POOL_TOO_SMALL',
-      });
-    if (!cardSeed)
-      throw new BadRequestException({
-        message:
-          'cardSeed is required: deal a card with GET /quizzes/:id/bingo-card',
-        code: 'BINGO_CARD_REQUIRED',
-      });
+    if (!size) throw new BadRequestException(coded('BINGO_POOL_TOO_SMALL'));
+    if (!cardSeed) throw new BadRequestException(coded('BINGO_CARD_REQUIRED'));
     const answers = doc.items
       .filter((i) => !i.extra)
       .map((i) => i.poolOptionId)
@@ -621,20 +620,17 @@ export class QuizService {
           select: { publishedVersion: true },
         })
       )?.publishedVersion;
-    if (!version) throw new NotFoundException('Quiz not published');
+    if (!version) throw new NotFoundException(coded('QUIZ_NOT_PUBLISHED'));
     const { quiz, doc, published } = await this.loadForPlay(quizId, version);
     if (!published && quiz.authorId !== userId)
-      throw new NotFoundException('Quiz version not found');
+      throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
     const mode = await this.modes.getBySlugOrId(q.modeId);
     const rules = this.modes.rulesOf(mode);
     if (!rules.bingo.enabled)
-      throw new BadRequestException({
-        message: 'Mode is not a Bingo mode',
-        code: 'MODE_NOT_BINGO',
-      });
+      throw new BadRequestException(coded('MODE_NOT_BINGO'));
     const cardSeed = randomBytes(12).toString('hex');
     const card = this.bingoCardFor(doc, rules, cardSeed);
-    if (!card) throw new BadRequestException('Mode is not a Bingo mode');
+    if (!card) throw new BadRequestException(coded('MODE_NOT_BINGO'));
     const pool = new Map((doc.pool ?? []).map((o) => [o.id, o]));
     return {
       cardSeed,
@@ -650,13 +646,16 @@ export class QuizService {
       dto.version,
     );
     if (!published && quiz.authorId !== userId)
-      throw new NotFoundException('Quiz version not found');
+      throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
+    if (
+      quiz.status === 'UNLISTED' &&
+      quiz.authorId !== userId &&
+      !(await this.packGrant(quizId, userId))
+    )
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     const mode = await this.modes.getBySlugOrId(dto.modeId);
     if (!mode.applicableFormats.includes(quiz.format)) {
-      throw new BadRequestException({
-        message: 'Mode does not apply to this format',
-        code: 'MODE_NOT_APPLICABLE',
-      });
+      throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
     }
     const rules = this.modes.rulesOf(mode);
     const card = this.bingoCardFor(doc, rules, dto.cardSeed);
@@ -683,9 +682,14 @@ export class QuizService {
       // Items after a minefield / sudden-death stop count as unanswered.
       if (stopped) break;
       if (seen.has(a.itemId))
-        throw new BadRequestException(`Duplicate answer for item ${a.itemId}`);
+        throw new BadRequestException(
+          coded('DUPLICATE_ANSWER', { itemId: a.itemId }),
+        );
       const item = byId.get(a.itemId);
-      if (!item) throw new BadRequestException(`Unknown item ${a.itemId}`);
+      if (!item)
+        throw new BadRequestException(
+          coded('UNKNOWN_ITEM', { itemId: a.itemId }),
+        );
       seen.add(a.itemId);
       const check = checkAnswer(
         doc,
@@ -845,6 +849,14 @@ export class QuizService {
         })) + 1
       : null;
 
+    if (dto.packId)
+      await this.prisma.aiPackItem
+        .updateMany({
+          where: { quizId, pack: { id: dto.packId, userId } },
+          data: { playedAt: new Date() },
+        })
+        .catch(() => undefined);
+
     const progress = await this.gamification
       .onPlay(userId, !!user?.isGuest, {
         quizId,
@@ -908,25 +920,21 @@ export class QuizService {
   ) {
     const quiz = await this.editable(userId, quizId);
     if (quiz.authorId !== userId)
-      throw new ForbiddenException('Only the author can add collaborators');
+      throw new ForbiddenException(coded('NOT_QUIZ_AUTHOR'));
     if (!dto.userId && !dto.username)
-      throw new BadRequestException('userId or username is required');
+      throw new BadRequestException(coded('COLLABORATOR_REF_REQUIRED'));
     const target = await this.prisma.user.findFirst({
       where: dto.userId ? { id: dto.userId } : { username: dto.username },
       select: { id: true, isGuest: true, isBanned: true },
     });
     if (!target || target.isGuest || target.isBanned)
-      throw new NotFoundException('User not found');
+      throw new NotFoundException(coded('USER_NOT_FOUND'));
     if (target.id === userId)
-      throw new BadRequestException('You are the author');
+      throw new BadRequestException(coded('COLLABORATOR_IS_AUTHOR'));
     const count = await this.prisma.quizCollaborator.count({
       where: { quizId },
     });
-    if (count >= 10)
-      throw new BadRequestException({
-        message: 'At most 10 collaborators',
-        code: 'COLLABORATOR_LIMIT',
-      });
+    if (count >= 10) throw new BadRequestException(coded('COLLABORATOR_LIMIT'));
     await this.prisma.quizCollaborator.upsert({
       where: { quizId_userId: { quizId, userId: target.id } },
       update: { role: dto.role ?? 'CO_AUTHOR' },
@@ -938,7 +946,7 @@ export class QuizService {
   async removeCollaborator(userId: string, quizId: string, targetId: string) {
     const quiz = await this.editable(userId, quizId);
     if (quiz.authorId !== userId && targetId !== userId)
-      throw new ForbiddenException('Only the author can remove collaborators');
+      throw new ForbiddenException(coded('NOT_QUIZ_AUTHOR'));
     await this.prisma.quizCollaborator.deleteMany({
       where: { quizId, userId: targetId },
     });
@@ -972,7 +980,7 @@ export class QuizService {
     const row = await this.prisma.quizVersion.findUnique({
       where: { quizId_version: { quizId, version } },
     });
-    if (!row) throw new NotFoundException('Version not found');
+    if (!row) throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
     return row;
   }
 
@@ -983,7 +991,7 @@ export class QuizService {
       where: { quizId_version: { quizId, version } },
       select: { doc: true, itemCount: true },
     });
-    if (!row) throw new NotFoundException('Version not found');
+    if (!row) throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
     if (version === quiz.draftVersion) return this.getDraft(userId, quizId);
     await this.prisma.quizVersion.upsert({
       where: { quizId_version: { quizId, version: quiz.draftVersion } },
@@ -1177,15 +1185,17 @@ export class QuizService {
    * "I typed X, it should have counted." Exact and fuzzy matching first; the AI
    * judges the rest. An accepted alias is added to the live version for everyone.
    */
-  async dispute(userId: string, quizId: string, dto: DisputeDto) {
+  async dispute(
+    userId: string,
+    quizId: string,
+    dto: DisputeDto,
+    locale: Locale = DEFAULT_LOCALE,
+  ) {
     const dayKey = `dispute:${userId}:${new Date().toISOString().slice(0, 10)}`;
     const used = await this.redis.client.incr(dayKey);
     if (used === 1) await this.redis.client.expire(dayKey, 86_400);
     if (used > DISPUTES_PER_DAY)
-      throw new ForbiddenException({
-        message: 'Daily dispute limit reached',
-        code: 'DISPUTE_LIMIT',
-      });
+      throw new ForbiddenException(coded('DISPUTE_LIMIT'));
 
     const meta = await this.prisma.quiz.findUnique({
       where: { id: quizId },
@@ -1199,21 +1209,18 @@ export class QuizService {
       },
     });
     if (!meta || !meta.publishedVersion || meta.status === 'REMOVED')
-      throw new NotFoundException('Quiz not found');
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     const version = dto.version ?? meta.publishedVersion;
     const row = await this.prisma.quizVersion.findUnique({
       where: { quizId_version: { quizId, version } },
     });
     if (!row?.publishedAt)
-      throw new NotFoundException('Quiz version not found');
+      throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
     const doc = row.doc as unknown as QuizDocument;
     const item = doc.items.find((i) => i.id === dto.itemId);
-    if (!item) throw new NotFoundException('Item not found');
+    if (!item) throw new NotFoundException(coded('ITEM_NOT_FOUND'));
     if (!TEXT_INPUTS.includes(item.input.kind) || !item.answer)
-      throw new BadRequestException({
-        message: 'Only typed answers can be disputed',
-        code: 'NOT_TYPED',
-      });
+      throw new BadRequestException(coded('NOT_TYPED'));
     const typed = dto.typed.trim();
     const opts = matchOptionsOf(doc);
     if (matchTyped(typed, item.answer, opts).matched)
@@ -1221,17 +1228,17 @@ export class QuizService {
         accepted: true,
         source: 'match' as const,
         alias: null,
-        reason: 'already accepted',
+        reason: t(locale, 'referee.already_accepted'),
       };
 
     let accepted = false;
     let source: 'fuzzy' | 'ai' | 'rules' = 'rules';
-    let reason = 'no_match';
+    let reason = t(locale, 'referee.no_match');
     let alias: string | null = null;
     if (matchTyped(typed, item.answer, { ...opts, fuzzy: true }).matched) {
       accepted = true;
       source = 'fuzzy';
-      reason = 'near miss';
+      reason = t(locale, 'referee.near_miss');
       alias = typed;
     } else if (this.ai.isAvailable()) {
       try {
@@ -1242,7 +1249,8 @@ export class QuizService {
         }>({
           system: REFEREE_SYSTEM,
           user: JSON.stringify({
-            lang: meta.lang,
+            quizLang: localeLabel(meta.lang),
+            replyLang: localeLabel(locale),
             prompt: item.prompt.text ?? null,
             hint: item.hint ?? item.columns?.hint ?? null,
             explanation: item.explanation ?? null,
@@ -1258,7 +1266,7 @@ export class QuizService {
         source = 'ai';
         reason =
           (data.reason ?? '').slice(0, 200) ||
-          (accepted ? 'accepted' : 'rejected');
+          t(locale, accepted ? 'referee.accepted' : 'referee.rejected');
         alias = accepted ? data.alias?.trim() || typed : null;
       } catch (err) {
         this.logger.warn(`dispute AI skipped: ${(err as Error).message}`);
@@ -1350,7 +1358,7 @@ export class QuizService {
       select: { id: true, status: true, defaultModeId: true, format: true },
     });
     if (!quiz || !PUBLIC_STATUSES.includes(quiz.status))
-      throw new NotFoundException('Quiz not found');
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     const mode = q.modeId
       ? await this.modes.getBySlugOrId(q.modeId)
       : await this.modes.getBySlugOrId(quiz.defaultModeId ?? 'classic');

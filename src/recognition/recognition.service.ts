@@ -10,6 +10,7 @@ import {
 } from '../quiz/quiz-document';
 import { DEFAULT_RULES } from '../mode/mode-rules';
 import { HandwritingDto, VoiceDto } from './dto/recognition.dto';
+import { coded, localeLabel, toLocale } from '../i18n';
 
 export interface RecognitionResult {
   candidates: Array<{ text: string; confidence: number; normalized: string }>;
@@ -36,7 +37,7 @@ export class RecognitionService {
       candidates: Array<{ text: string; confidence: number }>;
     }>({
       system: HANDWRITING_SYSTEM,
-      user: `Language hint: ${dto.lang ?? 'ar-EG'}. Transcribe the handwriting.`,
+      user: `Language hint: ${localeLabel(dto.lang)}. Transcribe the handwriting.`,
       tier: 'light',
       maxTokens: 300,
       images: [{ base64: dto.imageBase64, mediaType: dto.mime }],
@@ -50,7 +51,7 @@ export class RecognitionService {
     const candidates = await this.stt.recognize(
       audio,
       dto.mime,
-      dto.lang ?? 'ar-EG',
+      toLocale(dto.lang),
     );
     return this.finish(userId, candidates, dto);
   }
@@ -77,10 +78,10 @@ export class RecognitionService {
       },
     });
     if (!version || (!version.publishedAt && version.quiz.authorId !== userId))
-      throw new NotFoundException('Quiz version not found');
+      throw new NotFoundException(coded('NOT_FOUND'));
     const doc = version.doc as unknown as QuizDocument;
     const item = doc.items.find((i) => i.id === ctx.itemId);
-    if (!item) throw new NotFoundException('Item not found');
+    if (!item) throw new NotFoundException(coded('NOT_FOUND'));
     const opts = matchOptionsOf(doc);
     for (const c of candidates) {
       const r = checkAnswer(

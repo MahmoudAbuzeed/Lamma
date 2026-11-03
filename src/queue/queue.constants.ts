@@ -7,6 +7,7 @@ export const QUEUES = {
   PUSH: 'push',
   RECAP: 'match-recap',
   SHOWDOWN: 'showdown',
+  AI_PACK: 'ai-pack',
 } as const;
 
 export type QueueName = (typeof QUEUES)[keyof typeof QUEUES];

@@ -8,6 +8,7 @@ interface User {
   name: string;
   username: string | null;
   country: string | null;
+  locale: string;
   isAdmin: boolean;
   isGuest: boolean;
   isBanned: boolean;
@@ -60,7 +61,7 @@ export function Users() {
             <tr key={u.id}>
               <td>
                 <strong>{u.name}</strong> {u.username && <span className="muted">@{u.username}</span>}
-                <br /><span className="muted">{u.email ?? (u.isGuest ? 'guest' : '')} · {u.country ?? '—'}</span>
+                <br /><span className="muted">{u.email ?? (u.isGuest ? 'guest' : '')} · {u.country ?? '—'} · {u.locale}</span>
                 <br /><span className="muted" style={{ fontSize: 11 }}>{u.id}</span>
               </td>
               <td>{u.subscription ? `${u.subscription.planSlug} (${u.subscription.status})` : 'free'}

@@ -1,6 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { OAuth2Client, TokenPayload } from 'google-auth-library';
+import { coded } from '../i18n';
 
 export interface GoogleIdTokenProfile {
   email: string;
@@ -27,7 +28,7 @@ export class GoogleIdTokenVerifier {
 
   async verify(idToken: string): Promise<GoogleIdTokenProfile> {
     if (this.audiences.length === 0) {
-      throw new UnauthorizedException('Google sign-in is not configured');
+      throw new UnauthorizedException(coded('GOOGLE_NOT_CONFIGURED'));
     }
 
     let payload: TokenPayload | undefined;
@@ -38,14 +39,14 @@ export class GoogleIdTokenVerifier {
       });
       payload = ticket.getPayload();
     } catch {
-      throw new UnauthorizedException('Invalid Google token');
+      throw new UnauthorizedException(coded('GOOGLE_TOKEN_INVALID'));
     }
 
     if (!payload?.sub || !payload.email) {
-      throw new UnauthorizedException('Invalid Google token');
+      throw new UnauthorizedException(coded('GOOGLE_TOKEN_INVALID'));
     }
     if (payload.email_verified !== true) {
-      throw new UnauthorizedException('Google account email is not verified');
+      throw new UnauthorizedException(coded('GOOGLE_EMAIL_UNVERIFIED'));
     }
 
     return {

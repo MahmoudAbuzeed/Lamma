@@ -10,6 +10,8 @@ import { FeatureFlagService } from '../feature-flag/feature-flag.service';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
 import { ModeRules, mergeRules, validateRuleCombination } from './mode-rules';
 import { CreateModeDto, UpdateModeDto } from './dto/mode.dto';
+import { localizeMode } from './mode-i18n';
+import { coded } from '../i18n';
 
 const MODE_SELECT = {
   id: true,
@@ -35,12 +37,12 @@ export class ModeService {
   ) {}
 
   /** Official modes first, then published community modes. */
-  async list(format?: QuizFormat) {
+  async list(format?: QuizFormat, locale?: unknown) {
     const where: Prisma.ModeWhereInput = {
       status: 'PUBLISHED',
       ...(format && { applicableFormats: { has: format } }),
     };
-    return this.prisma.mode.findMany({
+    const rows = await this.prisma.mode.findMany({
       where,
       select: MODE_SELECT,
       orderBy: [
@@ -50,6 +52,7 @@ export class ModeService {
       ],
       take: 100,
     });
+    return rows.map((m) => localizeMode(m, locale));
   }
 
   async mine(userId: string) {
@@ -66,17 +69,17 @@ export class ModeService {
       select: MODE_SELECT,
     });
     if (!mode || mode.status === 'REMOVED')
-      throw new NotFoundException('Mode not found');
+      throw new NotFoundException(coded('MODE_NOT_FOUND'));
     return mode;
   }
 
-  async getBySlugOrId(ref: string) {
+  async getBySlugOrId(ref: string, locale?: unknown) {
     const mode = await this.prisma.mode.findFirst({
       where: { OR: [{ id: ref }, { slug: ref }], status: 'PUBLISHED' },
       select: MODE_SELECT,
     });
-    if (!mode) throw new NotFoundException('Mode not found');
-    return mode;
+    if (!mode) throw new NotFoundException(coded('MODE_NOT_FOUND'));
+    return localizeMode(mode, locale);
   }
 
   /** Merge over defaults, validate against the schema and the combination rules. */
@@ -89,11 +92,9 @@ export class ModeService {
     const comboErrors = validateRuleCombination(rules, formats);
     const errors = [...schemaErrors, ...comboErrors];
     if (errors.length) {
-      throw new BadRequestException({
-        message: 'Invalid mode rules',
-        code: 'INVALID_MODE',
-        errors,
-      });
+      throw new BadRequestException(
+        coded('INVALID_MODE', undefined, { errors }),
+      );
     }
     return rules;
   }
@@ -104,7 +105,7 @@ export class ModeService {
 
   async create(userId: string, dto: CreateModeDto) {
     if (!this.flags.isEnabled('mode_builder')) {
-      throw new ForbiddenException('The mode builder is currently unavailable');
+      throw new ForbiddenException(coded('MODE_BUILDER_OFF'));
     }
     const rules = this.buildRules(dto.rules, dto.applicableFormats);
     return this.prisma.mode.create({
@@ -127,9 +128,9 @@ export class ModeService {
       select: MODE_SELECT,
     });
     if (!mode || mode.status === 'REMOVED')
-      throw new NotFoundException('Mode not found');
+      throw new NotFoundException(coded('MODE_NOT_FOUND'));
     if (mode.isOfficial || mode.authorId !== userId)
-      throw new ForbiddenException('Not your mode');
+      throw new ForbiddenException(coded('NOT_MODE_AUTHOR'));
     return mode;
   }
 

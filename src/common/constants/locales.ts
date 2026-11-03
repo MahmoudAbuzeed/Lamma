@@ -1,3 +1,2 @@
-export const SUPPORTED_LOCALES = ['ar-EG', 'ar-SA', 'en'] as const;
-export type Locale = (typeof SUPPORTED_LOCALES)[number];
-export const DEFAULT_LOCALE: Locale = 'ar-EG';
+export { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '../../i18n/locale';
+export type { Locale } from '../../i18n/locale';

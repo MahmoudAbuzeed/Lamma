@@ -23,7 +23,7 @@ export class JwksController {
       this.config.get<string>('JWT_PUBLIC_KEY'),
       'JWT_PUBLIC_KEY',
     );
-    const kid = this.config.get<string>('JWT_KEY_ID', 'architecto-default');
+    const kid = this.config.get<string>('JWT_KEY_ID', 'lamma-default');
     const jwk = await getPublicJwk(publicPem, kid);
     return { keys: [jwk] };
   }

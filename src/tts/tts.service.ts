@@ -47,7 +47,7 @@ export class TtsService {
         code: 'SPEECH_UNAVAILABLE',
       });
     const voice = (voiceId && voiceById(voiceId)) || defaultVoice(locale);
-    const xmlLang = AZURE_LOCALE[voice.locale] ?? 'ar-EG';
+    const xmlLang = AZURE_LOCALE[voice.locale];
     const inner = style
       ? `<mstts:express-as style="${escapeXml(style)}"><prosody rate="${rate}">${escapeXml(text)}</prosody></mstts:express-as>`
       : `<prosody rate="${rate}">${escapeXml(text)}</prosody>`;

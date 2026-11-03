@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
+import { BadRequestException, ValidationPipe } from '@nestjs/common';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -9,6 +9,8 @@ import helmet from 'helmet';
 import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import { flattenValidationErrors } from './common/validation';
+import { coded, SUPPORTED_LOCALES } from './i18n';
 import { RedisIoAdapter } from './realtime/redis-io.adapter';
 import { RedisService } from './redis/redis.service';
 import { initSentry } from './sentry';
@@ -28,6 +30,14 @@ export function buildOpenApi(app: NestExpressApplication, issuer: string) {
       { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
       'bearer',
     )
+    .addGlobalParameters({
+      name: 'Accept-Language',
+      in: 'header',
+      required: false,
+      schema: { type: 'string', enum: [...SUPPORTED_LOCALES] },
+      description:
+        'Locale for server-written text before sign-in; the saved user locale wins afterwards.',
+    })
     .build();
   return SwaggerModule.createDocument(app, config);
 }
@@ -76,6 +86,12 @@ async function bootstrap() {
       whitelist: true,
       transform: true,
       forbidNonWhitelisted: true,
+      exceptionFactory: (errors) =>
+        new BadRequestException(
+          coded('VALIDATION', undefined, {
+            details: flattenValidationErrors(errors),
+          }),
+        ),
     }),
   );
 

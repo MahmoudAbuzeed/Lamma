@@ -7,6 +7,7 @@ import {
   PaymentProvider,
 } from './payment-provider.interface';
 import { PaymentProviderId, getByProviderProductId } from '../plans.config';
+import { coded } from '../../i18n';
 
 const ANON_PREFIX = '$RCAnonymousID';
 const str = (v: unknown): string =>
@@ -27,10 +28,10 @@ export class RevenueCatProvider implements PaymentProvider {
   constructor(private readonly config: ConfigService) {}
 
   createSubscriptionCheckout(): Promise<CheckoutResult> {
-    throw new BadRequestException('Store purchases are completed in-app.');
+    throw new BadRequestException(coded('STORE_PURCHASE_ONLY'));
   }
   createDayPassCheckout(): Promise<CheckoutResult> {
-    throw new BadRequestException('Store purchases are completed in-app.');
+    throw new BadRequestException(coded('STORE_PURCHASE_ONLY'));
   }
   cancelSubscription(): Promise<boolean> {
     return Promise.resolve(false);

@@ -36,6 +36,8 @@ export interface MatchMeta {
   modeId: string;
   kind: MatchKind;
   lang: string;
+  /** Azure voice id from the room settings; the locale default when unset. */
+  hostVoice?: string;
   hostUserId: string;
   itemCount: number;
   phase: Phase;

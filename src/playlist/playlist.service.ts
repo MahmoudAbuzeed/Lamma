@@ -6,6 +6,7 @@ import {
 import { PrismaService } from '../prisma/prisma.service';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
 import { CreatePlaylistDto, UpdatePlaylistDto } from './dto/playlist.dto';
+import { coded } from '../i18n';
 
 const QUIZ_CARD = {
   id: true,
@@ -31,9 +32,9 @@ export class PlaylistService {
       where: { id },
       select: { id: true, authorId: true },
     });
-    if (!p) throw new NotFoundException('Playlist not found');
+    if (!p) throw new NotFoundException(coded('PLAYLIST_NOT_FOUND'));
     if (p.authorId !== userId)
-      throw new ForbiddenException('Not your playlist');
+      throw new ForbiddenException(coded('NOT_PLAYLIST_AUTHOR'));
     return p;
   }
 
@@ -103,7 +104,7 @@ export class PlaylistService {
       },
     });
     if (!p || (!p.isPublic && p.authorId !== userId))
-      throw new NotFoundException('Playlist not found');
+      throw new NotFoundException(coded('PLAYLIST_NOT_FOUND'));
     const played = userId
       ? await this.prisma.quizPlay.findMany({
           where: {

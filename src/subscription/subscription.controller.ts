@@ -28,8 +28,11 @@ import { EntitlementService } from './entitlement.service';
 import { CAPABILITY_KEYS, PAYMENT_PROVIDER_IDS } from './plans.config';
 import type { CapabilityKey, PaymentProviderId } from './plans.config';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
+import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { AdminGuard } from '../common/guards/admin.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { coded, ReqLocale } from '../i18n';
+import type { Locale } from '../i18n';
 
 class CheckoutDto {
   @IsIn(['REVENUECAT', 'PAYMOB']) provider: PaymentProviderId;
@@ -53,9 +56,11 @@ export class SubscriptionController {
     private readonly registry: PaymentProviderRegistry,
   ) {}
 
+  @ApiBearerAuth('bearer')
+  @UseGuards(OptionalJwtAuthGuard)
   @Get('plans')
-  plans() {
-    return this.subscriptions.plans();
+  plans(@ReqLocale() locale: Locale) {
+    return this.subscriptions.plans(locale);
   }
 
   @ApiBearerAuth('bearer')
@@ -84,7 +89,7 @@ export class SubscriptionController {
         dto.passSlug,
       );
     if (!dto.planSlug)
-      throw new BadRequestException('planSlug or passSlug required');
+      throw new BadRequestException(coded('CHECKOUT_TARGET_REQUIRED'));
     return this.subscriptions.checkout(
       userId,
       dto.provider,
@@ -121,10 +126,10 @@ export class SubscriptionController {
     const id = map[providerParam.toLowerCase()];
     if (!id || !PAYMENT_PROVIDER_IDS.includes(id))
       throw new BadRequestException(
-        `Unknown webhook provider: ${providerParam}`,
+        coded('WEBHOOK_PROVIDER_UNKNOWN', { provider: providerParam }),
       );
     if (!body || Object.keys(body).length === 0)
-      throw new BadRequestException('Empty webhook body');
+      throw new BadRequestException(coded('WEBHOOK_EMPTY'));
     const provider = this.registry.get(id);
     const headers = { ...(req.headers as Record<string, string | undefined>) };
     if (id === 'PAYMOB' && hmac) headers['x-paymob-hmac'] = hmac;
@@ -136,7 +141,7 @@ export class SubscriptionController {
       )
     ) {
       this.logger.error(`${id} webhook rejected: invalid signature`);
-      throw new BadRequestException('Invalid webhook signature');
+      throw new BadRequestException(coded('WEBHOOK_SIGNATURE_INVALID'));
     }
     const event = provider.parseWebhookEvent(body, headers);
     await this.subscriptions.handleProviderWebhook(event);
@@ -182,7 +187,7 @@ export class AdminBillingController {
     @Body() body: { enabled: boolean },
   ) {
     if (!CAPABILITY_KEYS.includes(key as CapabilityKey))
-      throw new BadRequestException('Unknown capability');
+      throw new BadRequestException(coded('CAPABILITY_UNKNOWN'));
     return this.entitlements.setCapability(
       planSlug,
       key as CapabilityKey,

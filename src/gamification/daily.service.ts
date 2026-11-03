@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
+import { localizedField, toLocale } from '../i18n';
 
 export interface MissionTemplate {
   slug: string;
@@ -33,7 +34,7 @@ const MISSIONS: MissionTemplate[] = [
   },
   {
     slug: 'perfect-1',
-    titleAr: 'كويز كامل بدون غلطة',
+    titleAr: 'كويز كامل بدون أي خطأ',
     titleEn: 'One perfect quiz',
     rule: { metric: 'perfect', target: 1 },
     rewardXp: 80,
@@ -41,7 +42,7 @@ const MISSIONS: MissionTemplate[] = [
   },
   {
     slug: 'live-1',
-    titleAr: 'العب ماتش لايف مع صحابك',
+    titleAr: 'العب مباراة مباشرة مع أصدقائك',
     titleEn: 'Play one live match',
     rule: { metric: 'live_matches', target: 1 },
     rewardXp: 100,
@@ -73,7 +74,7 @@ const MISSIONS: MissionTemplate[] = [
   },
   {
     slug: 'comment-1',
-    titleAr: 'اكتب تعليق على كويز',
+    titleAr: 'اكتب تعليقًا على كويز',
     titleEn: 'Comment on a quiz',
     rule: { metric: 'comments', target: 1 },
     rewardXp: 30,
@@ -145,7 +146,7 @@ export class DailyService {
     return dose;
   }
 
-  async today(lang: string, userId?: string) {
+  async today(lang: string, userId?: string, locale: unknown = lang) {
     const day = utcDay();
     const dose = await this.ensureDay(lang, day);
     const date = new Date(`${day}T00:00:00Z`);
@@ -200,6 +201,7 @@ export class DailyService {
       missions: missions.map((m) => ({
         id: m.id,
         slug: m.slug,
+        title: localizedField(locale, m.titleAr, m.titleEn),
         titleAr: m.titleAr,
         titleEn: m.titleEn,
         rule: m.rule,
@@ -211,10 +213,12 @@ export class DailyService {
     };
   }
 
-  /** Called from the gamification hooks with what just happened. */
+  /**
+   * Called from the gamification hooks with what just happened. Progress lands
+   * on the missions of the user's own locale, the set they see in Daily Dose.
+   */
   async record(
     userId: string,
-    lang: string,
     event: {
       kind: 'play' | 'live_match' | 'showdown_win' | 'comment';
       perfect?: boolean;
@@ -223,6 +227,11 @@ export class DailyService {
   ) {
     const day = utcDay();
     const date = new Date(`${day}T00:00:00Z`);
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { locale: true },
+    });
+    const lang = toLocale(user?.locale);
     // A play before anyone opened Daily Dose today must still count.
     await this.ensureDay(lang, day);
     const missions = await this.prisma.mission.findMany({

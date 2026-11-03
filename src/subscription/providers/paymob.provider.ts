@@ -13,6 +13,7 @@ import {
   getDayPassBySlug,
   getPlanBySlug,
 } from '../plans.config';
+import { coded } from '../../i18n';
 
 /** Paymob (Egypt, EGP) via the unified intention flow. One-time charges; no auto-renew. */
 /** Paymob sends numbers, booleans and strings; anything else is treated as absent. */
@@ -34,7 +35,10 @@ export class PaymobProvider implements PaymentProvider {
 
   private key(name: string): string {
     const v = this.config.get<string>(name, '');
-    if (!v) throw new BadRequestException(`${name} is not configured.`);
+    if (!v)
+      throw new BadRequestException(
+        coded('PAYMENT_PROVIDER_NOT_CONFIGURED', { key: name }),
+      );
     return v;
   }
 
@@ -43,7 +47,7 @@ export class PaymobProvider implements PaymentProvider {
     const id = Number(raw);
     if (!raw || Number.isNaN(id))
       throw new BadRequestException(
-        `Paymob integration id not configured (${envKey}).`,
+        coded('PAYMENT_PROVIDER_NOT_CONFIGURED', { key: envKey ?? '' }),
       );
     return id;
   }
@@ -88,7 +92,7 @@ export class PaymobProvider implements PaymentProvider {
       id?: string;
     };
     if (!res.ok || !data.client_secret)
-      throw new BadRequestException('Paymob did not return a client secret.');
+      throw new BadRequestException(coded('PAYMENT_PROVIDER_FAILED'));
     const url = `${this.apiBase}/unifiedcheckout/?publicKey=${encodeURIComponent(this.key('PAYMOB_PUBLIC_KEY'))}&clientSecret=${encodeURIComponent(data.client_secret)}`;
     return { checkoutId: String(data.id ?? data.client_secret), url };
   }
@@ -98,7 +102,7 @@ export class PaymobProvider implements PaymentProvider {
   ): Promise<CheckoutResult> {
     const plan = getPlanBySlug(params.planSlug);
     if (!plan || plan.price === 0)
-      throw new BadRequestException(`Invalid plan: ${params.planSlug}`);
+      throw new BadRequestException(coded('PLAN_NOT_FOUND'));
     const keys = plan.providerKeys?.[this.id];
     const amount =
       params.billing === 'annual'
@@ -123,8 +127,7 @@ export class PaymobProvider implements PaymentProvider {
     params: DayPassCheckoutParams,
   ): Promise<CheckoutResult> {
     const pass = getDayPassBySlug(params.passSlug);
-    if (!pass)
-      throw new BadRequestException(`Invalid pass: ${params.passSlug}`);
+    if (!pass) throw new BadRequestException(coded('PASS_NOT_FOUND'));
     const keys = pass.providerKeys?.[this.id];
     return this.intention({
       amount: keys?.amount ?? pass.price,

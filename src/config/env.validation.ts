@@ -16,7 +16,7 @@ export const envValidationSchema = Joi.object({
 
   JWT_PRIVATE_KEY: Joi.string().required(),
   JWT_PUBLIC_KEY: Joi.string().required(),
-  JWT_KEY_ID: Joi.string().default('trivia-default'),
+  JWT_KEY_ID: Joi.string().default('lamma-default'),
   JWT_EXPIRATION: Joi.string().default('6h'),
   JWT_REFRESH_EXPIRATION: Joi.string().default('30d'),
   OAUTH_ISSUER: Joi.string().uri().default('http://localhost:3100'),
@@ -45,6 +45,8 @@ export const envValidationSchema = Joi.object({
   ANTHROPIC_API_KEY: optionalString,
   AI_MODEL_STANDARD: Joi.string().default('claude-sonnet-5-5'),
   AI_MODEL_LIGHT: Joi.string().default('claude-haiku-5-5'),
+  AI_PACK_DAILY_GLOBAL_LIMIT: Joi.number().integer().min(0).default(200),
+  AI_PACK_TTL_DAYS: Joi.number().integer().min(1).max(90).default(7),
 
   AZURE_SPEECH_KEY: optionalString,
   AZURE_SPEECH_REGION: optionalString,

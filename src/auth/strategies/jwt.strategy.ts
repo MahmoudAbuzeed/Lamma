@@ -8,6 +8,7 @@ import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PrismaService } from '../../prisma/prisma.service';
 import { decodePem } from '../jwt-keys.util';
+import { coded } from '../../i18n';
 
 export interface JwtPayload {
   sub: string;
@@ -47,7 +48,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 
   async validate(payload: JwtPayload): Promise<AuthUser> {
     if (payload.typ === 'refresh') {
-      throw new UnauthorizedException('Refresh token cannot be used as access');
+      throw new UnauthorizedException(coded('REFRESH_AS_ACCESS'));
     }
     const user = await this.prisma.user.findUnique({
       where: { id: payload.sub },
@@ -64,15 +65,15 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         trustLevel: true,
       },
     });
-    if (!user) throw new UnauthorizedException();
+    if (!user) throw new UnauthorizedException(coded('UNAUTHORIZED'));
     if (!user.isEmailVerified) {
-      throw new UnauthorizedException('Email not verified');
+      throw new UnauthorizedException(coded('EMAIL_NOT_VERIFIED'));
     }
     if (user.isBanned) {
       throw new ForbiddenException(
         user.banReason
-          ? `Your account has been suspended: ${user.banReason}`
-          : 'Your account has been suspended.',
+          ? coded('ACCOUNT_SUSPENDED_REASON', { reason: user.banReason })
+          : coded('ACCOUNT_SUSPENDED'),
       );
     }
     return {

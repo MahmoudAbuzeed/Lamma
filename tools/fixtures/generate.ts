@@ -20,7 +20,7 @@ export interface Fixture {
   id: string;
   title: string;
   description: string;
-  lang: 'ar-EG' | 'ar-SA' | 'en';
+  lang: 'ar-EG' | 'ar' | 'en';
   format: QuizFormat;
   category: string;
   subcategory?: string;
@@ -267,7 +267,7 @@ add({
   id: 'classic-5',
   title: 'اسمع واعرف',
   description: 'مقاطع صوتية قصيرة: اعرف الفيلم أو الأغنية',
-  lang: 'ar-SA',
+  lang: 'ar',
   format: 'CLASSIC',
   category: 'music',
   subcategory: 'khaleeji',
@@ -478,7 +478,7 @@ add({
   id: 'mcq-5',
   title: 'فوازير الإيموجي',
   description: 'خمن من الإيموجي',
-  lang: 'ar-SA',
+  lang: 'ar',
   format: 'MULTIPLE_CHOICE',
   category: 'just-for-fun',
   subcategory: 'emoji',
@@ -618,7 +618,7 @@ clickable(
 clickable(
   'clickable-5',
   'بينجو المدن العربية',
-  'ar-SA',
+  'ar',
   'geography',
   'arab-world',
   [
@@ -732,7 +732,7 @@ pictureClick(
 pictureClick(
   'pictureclick-3',
   'أعضاء الجسم',
-  'ar-SA',
+  'ar',
   'science',
   'biology',
   10,
@@ -861,7 +861,7 @@ mapQuiz(
 mapQuiz(
   'map-3',
   'مناطق السعودية',
-  'ar-SA',
+  'ar',
   'gulf',
   'map-saudi-regions',
   [
@@ -1248,7 +1248,7 @@ orderUp(
 orderUp(
   'orderup-4',
   'رتب الصلوات',
-  'ar-SA',
+  'ar',
   'religion',
   'general-religion',
   ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'],
@@ -1332,7 +1332,7 @@ sortable(
 sortable(
   'sortable-3',
   'ثدييات وطيور وزواحف',
-  'ar-SA',
+  'ar',
   'science',
   'biology',
   {
@@ -1483,7 +1483,7 @@ slideshow(
 slideshow(
   'slideshow-3',
   'أعلام بالكتابة',
-  'ar-SA',
+  'ar',
   'geography',
   'flags',
   26,
@@ -1630,7 +1630,7 @@ pictureBox(
 pictureBox(
   'picturebox-3',
   'سيارات',
-  'ar-SA',
+  'ar',
   'miscellaneous',
   'cars',
   46,

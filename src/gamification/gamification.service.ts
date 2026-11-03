@@ -15,7 +15,7 @@ export interface PlayEvent {
   total: number;
   finished: boolean;
   xp: number;
-  context: 'SOLO' | 'DAILY';
+  context: 'SOLO' | 'DAILY' | 'PACK';
 }
 
 /** Fan-out of play and match outcomes to streaks, leagues, missions and badges. */
@@ -35,26 +35,20 @@ export class GamificationService {
     engine.onFinish(async (matchId, results) => {
       const match = await this.prisma.match.findUnique({
         where: { id: matchId },
-        select: { kind: true, quiz: { select: { lang: true } } },
+        select: { kind: true },
       });
       for (const r of results) {
         await this.safe(async () => {
           const streak = await this.streaks.tick(r.userId);
           await this.leagues.incrementWeeklyXp(r.userId, r.xp);
-          const missions = await this.daily.record(
-            r.userId,
-            match?.quiz.lang ?? 'ar-EG',
-            {
-              kind:
-                match?.kind === 'SHOWDOWN' && r.rank === 1
-                  ? 'showdown_win'
-                  : 'live_match',
-            },
-          );
+          const missions = await this.daily.record(r.userId, {
+            kind:
+              match?.kind === 'SHOWDOWN' && r.rank === 1
+                ? 'showdown_win'
+                : 'live_match',
+          });
           if (match?.kind === 'SHOWDOWN' && r.rank === 1)
-            await this.daily.record(r.userId, match.quiz.lang, {
-              kind: 'live_match',
-            });
+            await this.daily.record(r.userId, { kind: 'live_match' });
           await this.badges.enqueue(r.userId, 'match');
           this.realtime.toUser(r.userId, 'progress', {
             streak,
@@ -83,7 +77,7 @@ export class GamificationService {
     });
     const streak = await this.streaks.tick(userId);
     if (!isGuest) await this.leagues.incrementWeeklyXp(userId, ev.xp);
-    const missions = await this.daily.record(userId, quiz?.lang ?? 'ar-EG', {
+    const missions = await this.daily.record(userId, {
       kind: 'play',
       perfect: ev.total > 0 && ev.correct >= ev.total,
       categorySlug: quiz?.category?.slug ?? null,
@@ -96,18 +90,18 @@ export class GamificationService {
     await this.badges.enqueue(userId, 'publish');
   }
 
-  async onComment(userId: string, lang: string) {
+  async onComment(userId: string) {
     await this.safe(async () => {
-      await this.daily.record(userId, lang, { kind: 'comment' });
+      await this.daily.record(userId, { kind: 'comment' });
       await this.badges.enqueue(userId, 'comment');
     });
   }
 
-  async summary(userId: string) {
+  async summary(userId: string, locale?: unknown) {
     const [streak, league, badges, user] = await Promise.all([
       this.streaks.get(userId),
       this.leagues.getMyLeague(userId),
-      this.badges.list(userId),
+      this.badges.list(userId, locale),
       this.prisma.user.findUnique({
         where: { id: userId },
         select: { xp: true, coins: true },

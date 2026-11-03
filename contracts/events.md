@@ -1,4 +1,4 @@
-# Realtime event catalog (v0.6, as implemented)
+# Realtime event catalog (v0.8, as implemented)
 
 Namespace `/game`, WebSocket transport only. Auth: `handshake.auth.token` = access JWT
 (refresh tokens are rejected; banned users are disconnected). On connect the server emits
@@ -7,7 +7,9 @@ Namespace `/game`, WebSocket transport only. Auth: `handshake.auth.token` = acce
 and use the `match` snapshot in its ack.
 
 Every client → server event takes an ack `(res) => void`:
-`{ ok: true, ...data }` or `{ ok: false, error: { code, message } }`.
+`{ ok: true, ...data }` or `{ ok: false, error: { code, message, params?, details?, errors? } }`.
+`message` is in the socket user's locale (read once at connect; reconnect after changing it);
+switch on `code`.
 Codes you will meet: `UNAUTHORIZED`, `RATE_LIMITED` (20 events/s, 5 answers/s per socket),
 `BAD_REQUEST`, `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`,
 `MODE_NOT_APPLICABLE`, `SHOWDOWN_OFF`, `ROOMS_OFF`, `HTTP_404`.
@@ -33,7 +35,7 @@ event whose `seq` is not greater than the last one you applied; after a reconnec
 | `match:wager` | `{ matchId, itemIdx, points }` during ROUND_INTRO/QUESTION before answering | `accepted, wager` |
 | `match:resync` | `{ matchId, lastSeq? }` | `snapshot: MatchSnapshot` |
 | `match:media_ready` | `{ matchId, itemIdx }` after preloading the item's media | — |
-| `showdown:queue` | `{ lang?, quizId? }` | `queued: true`, `matched?: { roomId, matchId }` |
+| `showdown:queue` | `{ lang?: 'ar-EG' \| 'ar' \| 'en', quizId? }` (`lang` defaults to the user's locale; legacy `ar-SA` is read as `ar`) | `queued: true`, `matched?: { roomId, matchId }` |
 | `showdown:cancel` | `{}` | `cancelled` |
 
 `payload` by `input.kind`: typed/handwriting/voice `{ text }`; mcq `{ optionId }`;
@@ -57,7 +59,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `room:rematch_scheduled` | `{ roomId, afterMatchId, quizId, modeId, startsAt, serverNow }` (settings.autoRematch; show a countdown to `startsAt`) |
 | `room:rematch_cancelled` | `{ roomId, reason: 'disabled' \| 'host_away' \| 'not_enough_players' \| 'start_failed', serverNow }` |
 | `match:pending` | `{ matchId, roomId, serverNow }` (to each player directly; join the room now) |
-| `match:started` | `{ quiz: { id, title, format, itemCount }, mode: { id, slug, name }, rules, players: Standing[], itemTimeMs }` |
+| `match:started` | `{ quiz: { id, title, format, itemCount }, mode: { id, slug, name }, rules, players: Standing[], itemTimeMs }` (official mode `name` in the room `lang`) |
 | `match:phase` | `{ phase, phaseSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount }` |
 | `match:item` | `{ itemIdx, item: SanitizedItem, timeLimitMs, preload: PreloadEntry[], pool?, buckets?, regions?, image?, mapAssetId? }` (sent in ROUND_INTRO) |
 | `match:answer_count` | `{ itemIdx, answered, total }` |
@@ -71,7 +73,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `match:leaderboard` | `{ standings: Standing[], teams, roundIdx }` |
 | `match:podium` | `{ standings, teams, awards: [{ key, userId, name, value }], xp: { userId: number }, recapPending }` |
 | `match:recap` | `{ recap, awards: [{ name, title }] }` (AI, later; only when configured) |
-| `match:host_line` | `{ text, mood, audioUrl \| null }` |
+| `match:host_line` | `{ text, mood, audioUrl \| null }` (the room `lang`, voiced by `settings.hostVoice` or that language's default) |
 | `media:state` | `{ userId, mic, cam, serverNow }` |
 | `media:participant` | `{ userId, joined, serverNow }` (from LiveKit webhooks) |
 | `media:muted` | `{ byHost, userId \| null, serverNow }` |
@@ -80,11 +82,11 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `social:friend_request` | `{ from: { id, name }, serverNow }` |
 | `social:friend_accepted` | `{ friend, serverNow }` |
 | `showdown:matched` | `{ roomId, code, quizId, opponent, isBot, serverNow }` |
-| `notify` | `{ kind, title, body, data, serverNow }` (push delivered over the socket while online) |
-| `badge:unlocked` | `{ badges: [{ slug, level, nameAr, nameEn, icon, xpReward }], xpGain, serverNow }` |
+| `notify` | `{ kind, title, body, data, serverNow }` (`title`/`body` in the recipient's locale; push delivered over the socket while online; `kind` is one of `invite`, `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`, `friend_joined_app`, `pack_ready`, `pack_failed`, `generic`) |
+| `badge:unlocked` | `{ badges: [{ slug, level, name, description, nameAr, nameEn, icon, xpReward }], xpGain, serverNow }` (`name`/`description` in the user's locale) |
 | `progress` | `{ streak, missions, xp, serverNow }` after a live match |
 | `server:restart` | `{ inSeconds, serverNow }` — reconnect with backoff |
-| `error` | `{ code, message }` |
+| `error` | `{ code, message, reason? }` (`message` localized from the handshake `Accept-Language`; `reason` is the English cause) |
 
 ## Phases and timing
 

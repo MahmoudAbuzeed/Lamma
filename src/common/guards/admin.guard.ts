@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import type { Request } from 'express';
+import { coded } from '../../i18n';
 
 @Injectable()
 export class AdminGuard extends AuthGuard('jwt') implements CanActivate {
@@ -19,7 +20,7 @@ export class AdminGuard extends AuthGuard('jwt') implements CanActivate {
     const user = request.user;
 
     if (!user?.isAdmin) {
-      throw new ForbiddenException('Admin access required');
+      throw new ForbiddenException(coded('ADMIN_REQUIRED'));
     }
 
     return true;

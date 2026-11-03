@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AZURE_LOCALE } from './voices';
+import { toLocale } from '../i18n';
 
 export interface SttCandidate {
   text: string;
@@ -38,7 +39,7 @@ export class SttService {
         message: 'Speech is not configured',
         code: 'SPEECH_UNAVAILABLE',
       });
-    const lang = AZURE_LOCALE[locale] ?? 'ar-EG';
+    const lang = AZURE_LOCALE[toLocale(locale)];
     const url = `https://${this.region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=${lang}&format=detailed&profanity=raw`;
     const res = await fetch(url, {
       method: 'POST',

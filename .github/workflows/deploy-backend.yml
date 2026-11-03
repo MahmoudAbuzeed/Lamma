@@ -12,11 +12,11 @@ concurrency:
 
 env:
   AWS_REGION: us-east-1
-  ECR_REPOSITORY: trivia-backend
-  ECS_CLUSTER: trivia-cluster
-  ECS_SERVICE: trivia-backend-svc
-  ECS_TASK_FAMILY: trivia-backend
-  ECS_CONTAINER_NAME: trivia-backend
+  ECR_REPOSITORY: lamma-backend
+  ECS_CLUSTER: lamma-cluster
+  ECS_SERVICE: lamma-backend-svc
+  ECS_TASK_FAMILY: lamma-backend
+  ECS_CONTAINER_NAME: lamma-backend
 
 jobs:
   deploy:
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::390926054705:role/trivia-backend-deploy
+          role-to-assume: arn:aws:iam::390926054705:role/lamma-backend-deploy
           aws-region: ${{ env.AWS_REGION }}
       - id: ecr-login
         uses: aws-actions/amazon-ecr-login@v2

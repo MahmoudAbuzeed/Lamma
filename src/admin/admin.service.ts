@@ -6,6 +6,7 @@ import { AiService } from '../ai/ai.service';
 import { AuditService } from '../audit/audit.service';
 import { RedisService } from '../redis/redis.service';
 import { UpdateUserDto } from './dto/admin.dto';
+import { coded } from '../i18n';
 
 @Injectable()
 export class AdminService {
@@ -157,7 +158,7 @@ export class AdminService {
         },
       },
     });
-    if (!user) throw new NotFoundException('User not found');
+    if (!user) throw new NotFoundException(coded('USER_NOT_FOUND'));
     return user;
   }
 

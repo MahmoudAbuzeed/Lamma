@@ -30,9 +30,14 @@ import {
 } from './dto/otp.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { localeOf } from '../i18n';
 
 function ctxOf(req: Request) {
-  return { ip: req.ip, userAgent: req.headers['user-agent'] };
+  return {
+    ip: req.ip,
+    userAgent: req.headers['user-agent'],
+    locale: localeOf(req),
+  };
 }
 
 @ApiTags('auth')
@@ -78,8 +83,8 @@ export class AuthController {
     long: { limit: 8, ttl: 3_600_000 },
   })
   @Post('resend-otp')
-  resendOtp(@Body() dto: EmailOnlyDto) {
-    return this.authService.resendOtp(dto.email);
+  resendOtp(@Body() dto: EmailOnlyDto, @Req() req: Request) {
+    return this.authService.resendOtp(dto.email, localeOf(req));
   }
 
   @Throttle({
@@ -147,8 +152,8 @@ export class AuthController {
     long: { limit: 8, ttl: 3_600_000 },
   })
   @Post('forgot-password')
-  forgotPassword(@Body() dto: EmailOnlyDto) {
-    return this.authService.forgotPassword(dto.email);
+  forgotPassword(@Body() dto: EmailOnlyDto, @Req() req: Request) {
+    return this.authService.forgotPassword(dto.email, localeOf(req));
   }
 
   @Throttle({
@@ -156,8 +161,13 @@ export class AuthController {
     long: { limit: 20, ttl: 3_600_000 },
   })
   @Post('reset-password')
-  resetPassword(@Body() dto: ResetPasswordDto) {
-    return this.authService.resetPassword(dto.email, dto.code, dto.password);
+  resetPassword(@Body() dto: ResetPasswordDto, @Req() req: Request) {
+    return this.authService.resetPassword(
+      dto.email,
+      dto.code,
+      dto.password,
+      localeOf(req),
+    );
   }
 
   @ApiBearerAuth('bearer')

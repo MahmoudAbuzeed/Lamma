@@ -4,6 +4,7 @@ import { PaymentProvider } from './payment-provider.interface';
 import { PAYMENT_PROVIDER_IDS, PaymentProviderId } from '../plans.config';
 import { RevenueCatProvider } from './revenuecat.provider';
 import { PaymobProvider } from './paymob.provider';
+import { coded } from '../../i18n';
 
 const MASTER_FLAG = 'subscription';
 
@@ -21,7 +22,8 @@ export class PaymentProviderRegistry {
 
   get(id: PaymentProviderId): PaymentProvider {
     const p = this.byId[id];
-    if (!p) throw new BadRequestException(`Unknown payment provider: ${id}`);
+    if (!p)
+      throw new BadRequestException(coded('PAYMENT_PROVIDER_UNKNOWN', { id }));
     return p;
   }
 

@@ -1,5 +1,10 @@
-import { Body, Controller, Get, Post, Query, UseGuards } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiQuery,
+  ApiTags,
+} from '@nestjs/swagger';
 import { GamificationService } from './gamification.service';
 import { StreakService } from './streak.service';
 import { LeagueService } from './league.service';
@@ -8,6 +13,8 @@ import { DailyService } from './daily.service';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { Lang, ReqLocale, SUPPORTED_LOCALES } from '../i18n';
+import type { Locale } from '../i18n';
 
 @ApiTags('gamification')
 @Controller()
@@ -26,8 +33,8 @@ export class GamificationController {
   @ApiOperation({
     summary: 'XP, coins, streak, league standing, unlocked badges',
   })
-  summary(@CurrentUser('id') userId: string) {
-    return this.gamification.summary(userId);
+  summary(@CurrentUser('id') userId: string, @ReqLocale() locale: Locale) {
+    return this.gamification.summary(userId, locale);
   }
 
   @ApiBearerAuth('bearer')
@@ -40,8 +47,8 @@ export class GamificationController {
   @ApiBearerAuth('bearer')
   @UseGuards(JwtAuthGuard)
   @Get('me/badges')
-  myBadges(@CurrentUser('id') userId: string) {
-    return this.badges.list(userId);
+  myBadges(@CurrentUser('id') userId: string, @ReqLocale() locale: Locale) {
+    return this.badges.list(userId, locale);
   }
 
   @ApiBearerAuth('bearer')
@@ -72,7 +79,12 @@ export class GamificationController {
     summary:
       "Today's Daily Dose quiz and missions (with my progress when signed in)",
   })
-  today(@Query('lang') lang = 'ar-EG', @CurrentUser('id') userId?: string) {
-    return this.daily.today(lang, userId);
+  @ApiQuery({ name: 'lang', required: false, enum: SUPPORTED_LOCALES })
+  today(
+    @Lang() lang: Locale,
+    @ReqLocale() locale: Locale,
+    @CurrentUser('id') userId?: string,
+  ) {
+    return this.daily.today(lang, userId, locale);
   }
 }

@@ -10,7 +10,6 @@ import {
   WebSocketGateway,
   WebSocketServer,
 } from '@nestjs/websockets';
-import { HttpException } from '@nestjs/common';
 import { Server, Socket } from 'socket.io';
 import { PrismaService } from '../prisma/prisma.service';
 import { RealtimeService } from './realtime.service';
@@ -18,10 +17,14 @@ import { RoomService } from '../room/room.service';
 import { MatchEngine } from '../match/match.engine';
 import { ShowdownService } from '../showdown/showdown.service';
 import type { AnswerPayload } from '../quiz/quiz-document';
+import { Locale, resolveLocale, t } from '../i18n';
+import { fail, fromError } from './ack';
+import type { Ack } from './ack';
 
 interface SocketData {
   userId: string;
   name: string;
+  locale: Locale;
   roomId?: string;
   rtt: number;
   heartbeat?: NodeJS.Timeout;
@@ -30,9 +33,6 @@ interface SocketData {
 }
 
 type GameSocket = Socket<any, any, any, SocketData>;
-type Ack =
-  | { ok: true; [k: string]: unknown }
-  | { ok: false; error: { code: string; message: string } };
 
 function refill(
   b: { tokens: number; at: number },
@@ -45,32 +45,6 @@ function refill(
   if (b.tokens < 1) return false;
   b.tokens -= 1;
   return true;
-}
-
-function fail(code: string, message: string): Ack {
-  return { ok: false, error: { code, message } };
-}
-
-function fromError(err: unknown): Ack {
-  if (err instanceof HttpException) {
-    const res = err.getResponse() as {
-      code?: string;
-      message?: string | string[];
-    };
-    const message =
-      typeof res === 'object' && res.message
-        ? Array.isArray(res.message)
-          ? res.message.join('; ')
-          : res.message
-        : err.message;
-    return fail(
-      typeof res === 'object' && res.code
-        ? res.code
-        : `HTTP_${err.getStatus()}`,
-      message,
-    );
-  }
-  return fail('ERROR', (err as Error).message ?? 'error');
 }
 
 /**
@@ -131,11 +105,15 @@ export class GameGateway
       if (payload.typ === 'refresh') throw new Error('refresh token');
       const user = await this.prisma.user.findUnique({
         where: { id: payload.sub },
-        select: { id: true, name: true, isBanned: true },
+        select: { id: true, name: true, isBanned: true, locale: true },
       });
       if (!user || user.isBanned) throw new Error('user unavailable');
       client.data.userId = user.id;
       client.data.name = user.name;
+      client.data.locale = resolveLocale({
+        userLocale: user.locale,
+        acceptLanguage: client.handshake.headers['accept-language'],
+      });
       client.data.rtt = 0;
       client.data.bucket = { tokens: 20, at: Date.now() };
       client.data.answerBucket = { tokens: 5, at: Date.now() };
@@ -156,9 +134,13 @@ export class GameGateway
         if (matchId) await this.engine.onReconnect(matchId, user.id);
       }
     } catch (err) {
+      const locale = resolveLocale({
+        acceptLanguage: client.handshake.headers['accept-language'],
+      });
       client.emit('error', {
         code: 'UNAUTHORIZED',
-        message: (err as Error).message,
+        message: t(locale, 'errors.UNAUTHORIZED'),
+        reason: (err as Error).message,
       });
       client.disconnect(true);
     }
@@ -183,11 +165,11 @@ export class GameGateway
   }
 
   private guard(client: GameSocket, answer = false): Ack | null {
-    if (!client.data.userId) return fail('UNAUTHORIZED', 'not authenticated');
+    if (!client.data.userId) return fail(client.data.locale, 'UNAUTHORIZED');
     if (!refill(client.data.bucket, 20, 20))
-      return fail('RATE_LIMITED', 'slow down');
+      return fail(client.data.locale, 'RATE_LIMITED');
     if (answer && !refill(client.data.answerBucket, 5, 5))
-      return fail('RATE_LIMITED', 'too many answers');
+      return fail(client.data.locale, 'RATE_LIMITED');
     return null;
   }
 
@@ -205,7 +187,10 @@ export class GameGateway
       const roomId =
         body?.roomId ??
         (body?.code ? (await this.rooms.byCode(body.code)).id : undefined);
-      if (!roomId) return fail('BAD_REQUEST', 'roomId or code required');
+      if (!roomId)
+        return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+          details: ['roomId or code required'],
+        });
       if (client.data.roomId && client.data.roomId !== roomId)
         await this.leave(client, { roomId: client.data.roomId });
       const state = await this.rooms.join(
@@ -239,7 +224,7 @@ export class GameGateway
       }
       return { ok: true, snapshot: state, match };
     } catch (err) {
-      return fromError(err);
+      return fromError(err, client.data.locale);
     }
   }
 
@@ -265,7 +250,7 @@ export class GameGateway
       await this.realtime.setPresence(client.data.userId, { status: 'online' });
       return { ok: true };
     } catch (err) {
-      return fromError(err);
+      return fromError(err, client.data.locale);
     }
   }
 
@@ -284,7 +269,7 @@ export class GameGateway
       );
       return { ok: true, settings };
     } catch (err) {
-      return fromError(err);
+      return fromError(err, client.data.locale);
     }
   }
 
@@ -303,7 +288,7 @@ export class GameGateway
       for (const s of sockets) void s.leave(`room:${body.roomId}`);
       return { ok: true };
     } catch (err) {
-      return fromError(err);
+      return fromError(err, client.data.locale);
     }
   }
 
@@ -326,7 +311,7 @@ export class GameGateway
       if (matchId) await this.engine.setRole(matchId, body.userId, body.role);
       return { ok: true, ...res };
     } catch (err) {
-      return fromError(err);
+      return fromError(err, client.data.locale);
     }
   }
 
@@ -351,7 +336,7 @@ export class GameGateway
       });
       return { ok: true, ...res };
     } catch (err) {
-      return fromError(err);
+      return fromError(err, client.data.locale);
     }
   }
 
@@ -406,10 +391,9 @@ export class GameGateway
       typeof body.answerId !== 'string' ||
       !body.payload
     )
-      return fail(
-        'BAD_REQUEST',
-        'matchId, itemIdx, seq, answerId, payload required',
-      );
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['matchId, itemIdx, seq, answerId, payload required'],
+      });
     try {
       const res = await this.engine.answer(
         body.matchId,
@@ -424,7 +408,7 @@ export class GameGateway
       );
       return { ok: true, ...res };
     } catch (err) {
-      return fromError(err);
+      return fromError(err, client.data.locale);
     }
   }
 
@@ -445,7 +429,7 @@ export class GameGateway
         )),
       };
     } catch (err) {
-      return fromError(err);
+      return fromError(err, client.data.locale);
     }
   }
 
@@ -465,7 +449,7 @@ export class GameGateway
       );
       return { ok: true, accepted: res.ok, wager: res.wager ?? null };
     } catch (err) {
-      return fromError(err);
+      return fromError(err, client.data.locale);
     }
   }
 
@@ -482,7 +466,7 @@ export class GameGateway
         snapshot: await this.engine.snapshot(body.matchId, client.data.userId),
       };
     } catch (err) {
-      return fromError(err);
+      return fromError(err, client.data.locale);
     }
   }
 
@@ -493,12 +477,16 @@ export class GameGateway
   ): Promise<Ack> {
     const g = this.guard(client);
     if (g) return g;
-    await this.engine.mediaReady(
-      body.matchId,
-      client.data.userId,
-      body.itemIdx,
-    );
-    return { ok: true };
+    try {
+      await this.engine.mediaReady(
+        body.matchId,
+        client.data.userId,
+        body.itemIdx,
+      );
+      return { ok: true };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
   }
 
   // ─── Showdown ─────────────────────────────────────────────────────
@@ -515,11 +503,11 @@ export class GameGateway
         ok: true,
         ...(await this.showdown.enqueue(client.data.userId, {
           quizId: body?.quizId,
-          lang: body?.lang,
+          lang: body?.lang ?? client.data.locale,
         })),
       };
     } catch (err) {
-      return fromError(err);
+      return fromError(err, client.data.locale);
     }
   }
 
@@ -527,6 +515,10 @@ export class GameGateway
   async showdownCancel(@ConnectedSocket() client: GameSocket): Promise<Ack> {
     const g = this.guard(client);
     if (g) return g;
-    return { ok: true, ...(await this.showdown.cancel(client.data.userId)) };
+    try {
+      return { ok: true, ...(await this.showdown.cancel(client.data.userId)) };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
   }
 }

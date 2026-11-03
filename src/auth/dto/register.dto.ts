@@ -1,7 +1,6 @@
 import {
   Equals,
   IsEmail,
-  IsIn,
   IsOptional,
   IsString,
   Length,
@@ -9,7 +8,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
-import { SUPPORTED_LOCALES } from '../../common/constants/locales';
+import { IsLocale } from '../../i18n';
 
 export class RegisterDto {
   @IsString()
@@ -21,17 +20,17 @@ export class RegisterDto {
   email: string;
 
   @IsString()
-  @MinLength(8, { message: 'Password must be at least 8 characters' })
-  @Matches(/(?=.*[a-zA-Z])/, { message: 'Password must contain a letter' })
-  @Matches(/(?=.*\d)/, { message: 'Password must contain a number' })
+  @MinLength(8, { message: 'PASSWORD_TOO_SHORT' })
+  @Matches(/(?=.*[a-zA-Z])/, { message: 'PASSWORD_NEEDS_LETTER' })
+  @Matches(/(?=.*\d)/, { message: 'PASSWORD_NEEDS_DIGIT' })
   password: string;
 
   /** The app shows a 13+ age gate; registration is refused without it. */
-  @Equals(true, { message: 'You must confirm you are 13 or older' })
+  @Equals(true, { message: 'AGE_CONFIRMATION_REQUIRED' })
   ageConfirmed: boolean;
 
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   locale?: string;
 
   @IsOptional()

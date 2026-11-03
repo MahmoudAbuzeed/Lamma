@@ -20,7 +20,9 @@ export type CapabilityKey =
 export interface CapabilityDef {
   key: CapabilityKey;
   label: string;
+  labelAr: string;
   description: string;
+  descriptionAr: string;
   featureFlagKey?: string;
 }
 
@@ -28,35 +30,47 @@ export const CAPABILITY_CATALOG: CapabilityDef[] = [
   {
     key: 'videoHd',
     label: 'HD video in rooms',
+    labelAr: 'فيديو HD في الغرف',
     description: '720p instead of 360p for players.',
+    descriptionAr: '720p بدلًا من 360p للاعبين.',
     featureFlagKey: 'video_rooms',
   },
   {
     key: 'biggerRooms',
     label: 'Bigger rooms',
+    labelAr: 'غرف أكبر',
     description: 'Up to 12 players instead of 8.',
+    descriptionAr: 'حتى ١٢ لاعبًا بدلًا من ٨.',
   },
   {
     key: 'unlimitedAiDrafts',
     label: 'Unlimited AI drafts',
+    labelAr: 'مسودات ذكاء اصطناعي بلا حدود',
     description: 'No daily cap on AI quiz drafting.',
+    descriptionAr: 'بدون حد يومي لمسودات الكويزات بالذكاء الاصطناعي.',
     featureFlagKey: 'ai_drafts',
   },
   {
     key: 'creatorAnalytics',
     label: 'Creator analytics',
+    labelAr: 'تحليلات المبدعين',
     description: 'Per-item stats and popular wrong answers.',
+    descriptionAr: 'إحصائيات لكل سؤال والإجابات الخاطئة الشائعة.',
   },
   {
     key: 'customHostVoice',
     label: 'Custom host voice',
+    labelAr: 'صوت مضيف مخصص',
     description: 'Pick the AI host voice per room.',
+    descriptionAr: 'اختر صوت المضيف الذكي لكل غرفة.',
     featureFlagKey: 'ai_host',
   },
   {
     key: 'earlyEvents',
     label: 'Early event access',
+    labelAr: 'وصول مبكر للفعاليات',
     description: 'Join seasonal events before everyone else.',
+    descriptionAr: 'انضم إلى الفعاليات الموسمية قبل الجميع.',
   },
 ];
 export const CAPABILITY_KEYS: CapabilityKey[] = CAPABILITY_CATALOG.map(
@@ -76,9 +90,11 @@ export interface PlanConfig {
   name: string;
   nameAr: string;
   description: string;
+  descriptionAr: string;
   price: number;
   annualPrice?: number;
   features: string[];
+  featuresAr: string[];
   limits: {
     maxPlayers: number;
     aiDraftsPerDay: number;
@@ -107,6 +123,7 @@ export const PLANS: PlanConfig[] = [
     name: 'Free',
     nameAr: 'مجاني',
     description: 'Everything, ad-free.',
+    descriptionAr: 'كل شيء، بدون إعلانات.',
     price: 0,
     features: [
       'All quiz formats and modes',
@@ -114,6 +131,13 @@ export const PLANS: PlanConfig[] = [
       'Create and publish quizzes',
       'Stats and leaderboards',
       'No ads, ever',
+    ],
+    featuresAr: [
+      'كل أنواع الكويزات والأنماط',
+      'غرف مباشرة بالصوت والفيديو',
+      'إنشاء الكويزات ونشرها',
+      'إحصائيات ولوحات صدارة',
+      'بدون إعلانات، أبدًا',
     ],
     limits: {
       maxPlayers: 8,
@@ -133,6 +157,8 @@ export const PLANS: PlanConfig[] = [
     nameAr: 'برو',
     description:
       'Bigger rooms, HD video, unlimited AI drafts, creator analytics.',
+    descriptionAr:
+      'غرف أكبر، فيديو HD، مسودات ذكاء اصطناعي بلا حدود، وتحليلات للمبدعين.',
     price: 160,
     annualPrice: 1600,
     features: [
@@ -142,6 +168,14 @@ export const PLANS: PlanConfig[] = [
       'Creator analytics',
       'Custom host voice',
       'Early event access',
+    ],
+    featuresAr: [
+      'غرف حتى ١٢ لاعبًا',
+      'فيديو HD',
+      'مسودات ذكاء اصطناعي بلا حدود',
+      'تحليلات المبدعين',
+      'صوت مضيف مخصص',
+      'وصول مبكر للفعاليات',
     ],
     limits: {
       maxPlayers: 12,
@@ -173,7 +207,7 @@ export const DAY_PASSES: DayPassConfig[] = [
   {
     slug: 'pass-3d',
     name: '3-day pass',
-    nameAr: 'باس ٣ أيام',
+    nameAr: 'تذكرة ٣ أيام',
     price: 99,
     days: 3,
     providerKeys: {
@@ -188,7 +222,7 @@ export const DAY_PASSES: DayPassConfig[] = [
   {
     slug: 'pass-7d',
     name: '7-day pass',
-    nameAr: 'باس أسبوع',
+    nameAr: 'تذكرة أسبوع',
     price: 199,
     days: 7,
     providerKeys: {
@@ -203,7 +237,7 @@ export const DAY_PASSES: DayPassConfig[] = [
   {
     slug: 'pass-14d',
     name: '14-day pass',
-    nameAr: 'باس أسبوعين',
+    nameAr: 'تذكرة أسبوعين',
     price: 349,
     days: 14,
     providerKeys: {

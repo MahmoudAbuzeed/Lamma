@@ -10,7 +10,7 @@
     "maxSpectators": { "type": "integer", "minimum": 0, "maximum": 50 },
     "videoEnabled": { "type": "boolean" },
     "allowLateJoin": { "type": "boolean" },
-    "lang": { "enum": ["ar-EG", "ar-SA", "en"] },
+    "lang": { "enum": ["ar-EG", "ar", "en"] },
     "hostVoice": { "type": "string", "maxLength": 60, "description": "AI host voice id; omitted = default for lang." },
     "autoRematch": { "type": "boolean", "default": false }
   }

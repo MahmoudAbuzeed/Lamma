@@ -3,6 +3,38 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.8.0 (2026-11-03)
+- AI packs ("surprise me"): `POST /packs/ai { lang?, categoryId? }` builds a themed bundle of
+  3–5 quizzes for the caller (`status` READY right away for the rules fallback, PENDING while
+  the AI builds it), `GET /packs/ai/:id`, `GET /packs/ai/mine`, `POST /packs/ai/:id/feedback
+  { reaction, quizId?, reason? }`. Admin: `GET /admin/ai-packs`, `POST /admin/ai-packs/:id/retract`.
+  Errors `AI_PACKS_OFF` (403, flag `ai_packs` is off unless explicitly true), `AI_PACK_PENDING`
+  (409). `POST /quizzes/:id/plays` accepts `context: "PACK"` and `packId`; creator analytics
+  `byContext` can now contain `PACK`. The `notify` event / push `data.kind` gains `pack_ready` and
+  `pack_failed` with `data.packId` and `data.status`. Quizzes generated for a pack are authored by `lamma_ai`,
+  carry `isAiGenerated: true`, and open through `GET /quizzes/:id` only for players who received
+  them in a pack.
+- Locales: `ar` (Modern Standard Arabic) replaces `ar-SA` everywhere (`user.locale`, `quiz.lang`,
+  room `lang` / `settings.lang`, `showdown:queue.lang`, every `?lang=`). Legacy `ar-SA` input is
+  accepted and stored as `ar`; existing rows were migrated. `room-settings.lang` enum is now
+  `ar-EG | ar | en`. Nine fixtures moved from `ar-SA` to `ar` (content unchanged).
+- Localization: every server-written text follows the request locale (explicit `?lang=` >
+  `user.locale` > `Accept-Language` > `ar-EG`; `Accept-Language` is documented as a global
+  header). Error bodies always carry `code` and a localized, displayable `message`, plus
+  `locale`, `params?` (the values used in the message), `details?` (validation lines, code
+  `VALIDATION`) and `errors?` (structured problems, previously dropped); socket acks and the
+  `error` event use the same shape. Every string-only exception now has a specific code
+  (`QUIZ_NOT_FOUND`-style); `HTTP_<status>` only appears for bodies without one.
+- Catalogue responses add resolved display fields next to the `*Ar`/`*En` pairs: `name` on
+  categories, subcategories and maps, `name` + `description` on badges (`GET /me/badges`,
+  `badge:unlocked`) and on official modes (`GET /modes`, `match:started.mode`), `title` on daily
+  missions, `name`/`description`/`features` on plans. `GET /daily` defaults `lang` to the
+  user's locale and mission progress lands on the user's locale.
+- Push: `notify` and FCM titles/bodies are rendered in the recipient's `user.locale`. The AI host
+  (`match:host_line`, recap) speaks the room `lang`; `settings.hostVoice` is validated against
+  `GET /studio/voices` for that `lang` and is used for host audio. The referee `reason` is written
+  in the caller's locale. `lang` query parameters are optional enums in the OpenAPI export.
+
 ## 0.7.1 (2026-11-03)
 - Product named **Lamma** (لمّة). `openapi.json` `info.title` is now `Lamma API`; the schema
   `$id`s moved from `https://contracts.trivia/…` to `https://contracts.lamma/…`. No route,

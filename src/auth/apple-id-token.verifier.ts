@@ -1,6 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
+import { coded } from '../i18n';
 
 export interface AppleIdTokenProfile {
   email: string;
@@ -31,7 +32,7 @@ export class AppleIdTokenVerifier {
     fullName?: string,
   ): Promise<AppleIdTokenProfile> {
     if (this.audiences.length === 0) {
-      throw new UnauthorizedException('Apple sign-in is not configured');
+      throw new UnauthorizedException(coded('APPLE_NOT_CONFIGURED'));
     }
 
     let payload: Record<string, unknown>;
@@ -42,19 +43,19 @@ export class AppleIdTokenVerifier {
       });
       payload = result.payload;
     } catch {
-      throw new UnauthorizedException('Invalid Apple token');
+      throw new UnauthorizedException(coded('APPLE_TOKEN_INVALID'));
     }
 
     const appleId = typeof payload.sub === 'string' ? payload.sub : '';
     const email = typeof payload.email === 'string' ? payload.email : '';
     if (!appleId || !email) {
-      throw new UnauthorizedException('Invalid Apple token');
+      throw new UnauthorizedException(coded('APPLE_TOKEN_INVALID'));
     }
     // Apple emails are inherently verified; only reject an explicit negative.
     // (email_verified may arrive as a boolean or the string "false".)
     const verified = payload.email_verified;
     if (verified === false || verified === 'false') {
-      throw new UnauthorizedException('Apple account email is not verified');
+      throw new UnauthorizedException(coded('APPLE_EMAIL_UNVERIFIED'));
     }
 
     return {

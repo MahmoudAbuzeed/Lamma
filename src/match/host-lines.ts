@@ -1,7 +1,10 @@
+import { Locale, toLocale } from '../i18n';
+
 /**
  * Pre-written AI-host lines with name slots, per locale and moment. Picked at
  * random on the game path (no LLM call); the voice is rendered by TtsService
- * and cached by text hash.
+ * and cached by text hash. The locale is the room's language: everyone in the
+ * room hears the same host.
  */
 export type HostMoment =
   | 'start'
@@ -13,7 +16,7 @@ export type HostMoment =
   | 'podium'
   | 'last_place';
 
-const LINES: Record<string, Record<HostMoment, string[]>> = {
+export const HOST_LINES: Record<Locale, Record<HostMoment, string[]>> = {
   'ar-EG': {
     start: [
       'يلا بينا! جهزوا نفسكم، أول سؤال جاي.',
@@ -51,41 +54,41 @@ const LINES: Record<string, Record<HostMoment, string[]>> = {
       'آخر مركز لـ {name}... جيبوله حاجة ساقعة.',
     ],
   },
-  'ar-SA': {
+  ar: {
     start: [
-      'يالله نبدأ! أول سؤال بعد شوي.',
-      'ركزوا، السرعة لها نقاط.',
-      'بدأنا، وأنا أراقبكم.',
+      'هيا بنا! استعدوا، السؤال الأول قادم.',
+      'ركّزوا معي، من يجيب أولًا يحصد النقاط.',
+      'بدأت المسابقة، وأنا أراقبكم جميعًا.',
     ],
     correct: [
-      '{name} جاوب صح! كفو.',
+      '{name} أصاب الإجابة! أحسنت.',
       'إجابة صحيحة من {name}.',
-      '{name} سبقكم هالمرة.',
+      '{name} سبقكم جميعًا هذه المرة.',
     ],
     wrong: [
-      'لا يا {name}، مو هذي.',
-      'خطأ يا {name}، حاول مرة ثانية.',
-      'قريب يا {name} بس مو صح.',
+      'لا يا {name}، ليست هذه.',
+      'خطأ يا {name}، فكّر جيدًا في المرة القادمة.',
+      'اقتربت يا {name}، لكنها ليست الإجابة الصحيحة.',
     ],
     streak: [
-      '{name} مشتعل! {streak} إجابات ورا بعض.',
-      'أحد يوقف {name}! سلسلة {streak}.',
+      '{name} متألق! {streak} إجابات متتالية.',
+      'من يوقف {name}؟ سلسلة من {streak}.',
     ],
     nobody: [
-      'ولا أحد جاوب صح؟ السؤال كان صعب بصراحة.',
-      'محد عرفها! الإجابة كانت قدامكم.',
+      'لم يجب أحد إجابة صحيحة؟ كان السؤال صعبًا بصراحة.',
+      'لم يعرفها أحد! كانت الإجابة أمامكم.',
     ],
     leaderboard: [
-      'شوفوا الترتيب، {leader} بالصدارة.',
-      'لسا فيه فرصة، {leader} متقدم بس مو بعيد.',
+      'انظروا إلى الترتيب، {leader} في الصدارة.',
+      'ما زالت الفرصة قائمة، {leader} متقدم لكن ليس ببعيد.',
     ],
     podium: [
-      'مبروك يا {winner}! بطل الليلة.',
-      '{winner} فاز، والباقي... المرة الجاية.',
+      'مبارك يا {winner}! بطل هذه الليلة.',
+      'فاز {winner}، أما البقية... فالمرة القادمة إن شاء الله.',
     ],
     last_place: [
-      '{name}، المرة الجاية تفوز أكيد.',
-      'آخر مركز لـ {name}... عادي.',
+      '{name}، في المرة القادمة ستفوز بالتأكيد. أليس كذلك؟',
+      'المركز الأخير من نصيب {name}... أحضروا له شيئًا باردًا.',
     ],
   },
   en: {
@@ -128,11 +131,11 @@ const LINES: Record<string, Record<HostMoment, string[]>> = {
 };
 
 export function hostLine(
-  locale: string,
+  locale: unknown,
   moment: HostMoment,
   vars: Record<string, string | number> = {},
 ): string {
-  const bank = LINES[locale] ?? LINES['ar-EG'];
+  const bank = HOST_LINES[toLocale(locale)];
   const options = bank[moment];
   const text = options[Math.floor(Math.random() * options.length)];
   return text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));

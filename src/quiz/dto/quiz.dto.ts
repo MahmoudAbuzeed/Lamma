@@ -18,7 +18,7 @@ import {
   Min,
   ValidateNested,
 } from 'class-validator';
-import { SUPPORTED_LOCALES } from '../../common/constants/locales';
+import { IsLocale } from '../../i18n';
 
 export class CreateQuizDto {
   @IsString()
@@ -29,7 +29,7 @@ export class CreateQuizDto {
   format: QuizFormat;
 
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   lang?: string;
 
   @IsOptional()
@@ -147,8 +147,13 @@ export class SubmitPlayDto {
   gaveUp?: boolean;
 
   @IsOptional()
-  @IsIn(['SOLO', 'DAILY'])
-  context?: 'SOLO' | 'DAILY';
+  @IsIn(['SOLO', 'DAILY', 'PACK'])
+  context?: 'SOLO' | 'DAILY' | 'PACK';
+
+  /** AI pack this play belongs to (marks the pack item as played). */
+  @IsOptional()
+  @IsUUID()
+  packId?: string;
 
   /** Trivia Bingo: the seed returned by GET /quizzes/:id/bingo-card. */
   @IsOptional()
@@ -187,7 +192,7 @@ export class CheckItemDto {
 
 export class ListQuizzesQuery {
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   lang?: string;
 
   @IsOptional()

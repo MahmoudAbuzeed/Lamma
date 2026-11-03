@@ -28,6 +28,7 @@ import {
   VIDEO_MIMES,
 } from './dto/media.dto';
 import { LocalDriver, S3Driver, StorageDriver } from './storage';
+import { coded, t } from '../i18n';
 
 const MODERATION_SYSTEM = `You moderate images uploaded to a trivia app used by teens and families in Egypt and the Gulf. Reply with JSON only: {"safe":true|false,"categories":["nudity"|"sexual"|"violence"|"gore"|"hate"|"drugs"|"weapons"|"self_harm"|"other"],"tags":["3-6 short descriptive tags"],"reason":"one line"}. "safe" is false for sexual content or nudity, graphic violence or gore, hateful symbols, drug use or self-harm. Film and series stills, sports, logos, maps, food, animals, places and ordinary people are safe.`;
 
@@ -149,11 +150,16 @@ export class MediaService implements OnModuleInit {
           : VIDEO_MIMES;
     if (!allowed.includes(dto.mime))
       throw new BadRequestException(
-        `Unsupported ${dto.kind.toLowerCase()} type ${dto.mime}`,
+        coded('UNSUPPORTED_MIME', {
+          kind: dto.kind.toLowerCase(),
+          mime: dto.mime,
+        }),
       );
     if (dto.bytes > MAX_BYTES[dto.kind])
       throw new BadRequestException(
-        `File too large (max ${Math.round(MAX_BYTES[dto.kind] / 1024 / 1024)} MB)`,
+        coded('FILE_TOO_LARGE', {
+          maxMb: Math.round(MAX_BYTES[dto.kind] / 1024 / 1024),
+        }),
       );
     const id = randomUUID();
     const ext = dto.mime
@@ -194,7 +200,11 @@ export class MediaService implements OnModuleInit {
         code: 'UPLOAD_MISSING',
       });
     if (head.size > MAX_BYTES[asset.kind])
-      throw new BadRequestException('Uploaded file exceeds the size limit');
+      throw new BadRequestException(
+        coded('FILE_TOO_LARGE', {
+          maxMb: Math.round(MAX_BYTES[asset.kind] / 1024 / 1024),
+        }),
+      );
     const updated = await this.prisma.mediaAsset.update({
       where: { id },
       data: { status: 'PROCESSING' },
@@ -291,7 +301,7 @@ export class MediaService implements OnModuleInit {
   async imageForVision(userId: string, mediaId: string): Promise<AiImage> {
     const asset = await this.owned(userId, mediaId);
     if (asset.kind !== 'IMAGE' || !this.storage)
-      throw new BadRequestException('Not an image');
+      throw new BadRequestException(coded('NOT_AN_IMAGE'));
     const original = await this.download(asset.s3Key);
     return this.visionImage(original);
   }
@@ -370,7 +380,7 @@ export class MediaService implements OnModuleInit {
     base: string,
     job: ProcessJob,
   ) {
-    const dir = await mkdtemp(join(tmpdir(), 'trivia-audio-'));
+    const dir = await mkdtemp(join(tmpdir(), 'lamma-audio-'));
     try {
       const inPath = join(dir, 'in');
       const outPath = join(dir, 'out.m4a');
@@ -506,18 +516,29 @@ export class MediaService implements OnModuleInit {
 
   private async owned(userId: string, id: string): Promise<MediaAsset> {
     const asset = await this.prisma.mediaAsset.findUnique({ where: { id } });
-    if (!asset) throw new NotFoundException('Media not found');
+    if (!asset) throw new NotFoundException(coded('MEDIA_NOT_FOUND'));
     if (asset.ownerId !== userId)
-      throw new ForbiddenException('Not your media');
+      throw new ForbiddenException(coded('NOT_MEDIA_OWNER'));
     return asset;
   }
 
-  async get(userId: string | undefined, id: string) {
+  async get(userId: string | undefined, id: string, locale?: unknown) {
     const asset = await this.prisma.mediaAsset.findUnique({ where: { id } });
-    if (!asset) throw new NotFoundException('Media not found');
+    if (!asset) throw new NotFoundException(coded('MEDIA_NOT_FOUND'));
     if (asset.status !== 'READY' && asset.ownerId !== userId)
-      throw new NotFoundException('Media not found');
-    return this.view(asset);
+      throw new NotFoundException(coded('MEDIA_NOT_FOUND'));
+    const view = await this.view(asset);
+    const moderation = asset.moderation as {
+      status?: string;
+      reason?: string;
+    } | null;
+    if (moderation?.status !== 'rejected') return view;
+    return {
+      ...view,
+      error: t(locale, 'media.rejected_by_moderation', {
+        reason: moderation.reason ?? '',
+      }),
+    };
   }
 
   async remove(userId: string, id: string) {

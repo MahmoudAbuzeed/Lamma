@@ -1,4 +1,4 @@
-# CLAUDE.md — Lamma backend (`trivia-backend`)
+# CLAUDE.md — Lamma backend (`lamma-backend`)
 
 Backend-only repo for **Lamma** (لمّة), an ad-free, Arabic-first social trivia platform (Sporcle
 parity: ten quiz formats, user-created quizzes and modes, Showdown 1v1, live audio/video rooms
@@ -46,7 +46,7 @@ Smokes (headless clients against a running API; each prints `… SMOKE PASSED`; 
 `tools/smoke-auth.sh`, `npm run ref:play -- --studio`, `tools/smoke-media.ts`,
 `tools/smoke-platform.ts`, `tools/smoke-gamification.ts`, `tools/smoke-live.ts`,
 `tools/smoke-payments.ts`, `tools/smoke-auth-hardening.ts`, `tools/smoke-modes.ts`,
-`tools/smoke-studio-helpers.ts`. Run a TypeScript smoke with
+`tools/smoke-studio-helpers.ts`, `tools/smoke-packs.ts`, `tools/smoke-i18n.ts`. Run a TypeScript smoke with
 `npx ts-node -P tsconfig.seed.json tools/<name>.ts`. `tools/smoke-real-services.ts` needs real
 keys in the API's environment and is run by the user. Load: `k6 run tools/load/k6-live.js`.
 Admin console: `cd admin && npm install && npm run dev` (port 5180, proxies `/api`).
@@ -103,9 +103,9 @@ admin/          React/Vite admin console (own package.json; excluded from the ro
 ## Production (planned, not applied)
 
 Target topology mirrors Architecto: ECS Fargate (ARM64) behind an ALB with no stickiness and a
-long idle timeout, RDS Postgres, ElastiCache Redis, S3 media bucket, Secrets Manager `trivia/prod`,
-GitHub OIDC deploy role `trivia-backend-deploy`, LiveKit Cloud. The stack is written in
-`~/workspace/personal/architecto-infra/live/trivia-prod` (nine new modules, `tofu validate` clean)
+long idle timeout, RDS Postgres, ElastiCache Redis, S3 media bucket, Secrets Manager `lamma/prod`,
+GitHub OIDC deploy role `lamma-backend-deploy`, LiveKit Cloud. The stack is written in
+`~/workspace/personal/architecto-infra/live/lamma-prod` (nine new modules, `tofu validate` clean)
 with placeholders for the domain, certificate and LiveKit URL; applying it needs the user's
 go-ahead. `.github/workflows/deploy-backend.yml` already expects those names. Secrets are injected
 by name from the JSON secret; adding a key means adding it to the task definition too.

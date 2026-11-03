@@ -4,6 +4,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { QueueService } from '../queue/queue.service';
 import { QUEUES } from '../queue/queue.constants';
 import { RealtimeService } from '../realtime/realtime.service';
+import { localizedField } from '../i18n';
 
 /** Accounts created before public launch earn the early-adopter badge. */
 const EARLY_ADOPTER_UNTIL = new Date('2027-04-01T00:00:00Z');
@@ -15,7 +16,7 @@ const HIJRI = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {
 });
 
 /** Umm al-Qura month/day for a YYYY-MM-DD local date (±1 day from moon sighting is accepted). */
-function hijriMonthDay(
+export function hijriMonthDay(
   isoDate: string,
 ): { month: number; day: number; md: string } | null {
   try {
@@ -321,15 +322,22 @@ export class BadgeService {
 
   async evaluate(job: Job<EvalJob>): Promise<void> {
     const { userId } = job.data;
-    const [defs, metrics, progress] = await Promise.all([
+    const [defs, metrics, progress, user] = await Promise.all([
       this.prisma.badgeDefinition.findMany({ where: { isActive: true } }),
       this.metrics(userId),
       this.prisma.badgeProgress.findMany({ where: { userId } }),
+      this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { locale: true },
+      }),
     ]);
+    const locale = user?.locale;
     const current = new Map(progress.map((p) => [p.badgeId, p]));
     const unlocked: Array<{
       slug: string;
       level: number;
+      name: string;
+      description: string;
       nameAr: string;
       nameEn: string;
       icon: string;
@@ -360,6 +368,12 @@ export class BadgeService {
         unlocked.push({
           slug: def.slug,
           level,
+          name: localizedField(locale, def.nameAr, def.nameEn),
+          description: localizedField(
+            locale,
+            def.descriptionAr,
+            def.descriptionEn,
+          ),
           nameAr: def.nameAr,
           nameEn: def.nameEn,
           icon: def.icon,
@@ -393,7 +407,7 @@ export class BadgeService {
     }
   }
 
-  async list(userId: string) {
+  async list(userId: string, locale?: unknown) {
     const [defs, progress] = await Promise.all([
       this.prisma.badgeDefinition.findMany({
         where: { isActive: true },
@@ -410,6 +424,8 @@ export class BadgeService {
       const next = rule.thresholds[level] ?? null;
       return {
         slug: d.slug,
+        name: localizedField(locale, d.nameAr, d.nameEn),
+        description: localizedField(locale, d.descriptionAr, d.descriptionEn),
         nameAr: d.nameAr,
         nameEn: d.nameEn,
         descriptionAr: d.descriptionAr,

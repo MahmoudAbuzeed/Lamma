@@ -13,6 +13,7 @@ import { SkipThrottle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import { MediaService } from './media.service';
 import { LocalDriver } from './storage';
+import { coded } from '../i18n';
 
 const MIME_BY_EXT: Record<string, string> = {
   webp: 'image/webp',
@@ -37,7 +38,8 @@ export class FilesController {
 
   private local(): LocalDriver {
     const s = this.media.storage;
-    if (!s || s.kind !== 'local') throw new NotFoundException();
+    if (!s || s.kind !== 'local')
+      throw new NotFoundException(coded('NOT_FOUND'));
     return s as LocalDriver;
   }
 
@@ -45,13 +47,12 @@ export class FilesController {
   async upload(@Param('token') token: string, @Req() req: Request) {
     const local = this.local();
     const grant = local.verifyUploadToken(token);
-    if (!grant)
-      throw new BadRequestException('Upload token invalid or expired');
+    if (!grant) throw new BadRequestException(coded('UPLOAD_TOKEN_INVALID'));
     const body = req.body as Buffer;
     if (!Buffer.isBuffer(body) || body.length === 0)
-      throw new BadRequestException('Empty body');
+      throw new BadRequestException(coded('UPLOAD_BODY_EMPTY'));
     if (body.length > grant.bytes * 1.05 + 1024)
-      throw new BadRequestException('Body larger than declared');
+      throw new BadRequestException(coded('UPLOAD_BODY_TOO_LARGE'));
     await local.put(grant.key, body, grant.contentType);
     return { ok: true };
   }
@@ -60,9 +61,9 @@ export class FilesController {
   async file(@Param('path') path: string | string[], @Res() res: Response) {
     const local = this.local();
     const key = Array.isArray(path) ? path.join('/') : path;
-    if (key.includes('..')) throw new NotFoundException();
+    if (key.includes('..')) throw new NotFoundException(coded('NOT_FOUND'));
     const head = await local.head(key);
-    if (!head) throw new NotFoundException();
+    if (!head) throw new NotFoundException(coded('NOT_FOUND'));
     const ext = key.split('.').pop() ?? '';
     const body = await local.get(key);
     res.setHeader(

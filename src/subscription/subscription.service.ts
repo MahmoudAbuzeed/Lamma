@@ -24,6 +24,7 @@ import {
   getDayPassBySlug,
   getPlanBySlug,
 } from './plans.config';
+import { coded, toLocale } from '../i18n';
 
 const DAY_MS = 24 * 3600 * 1000;
 
@@ -76,8 +77,22 @@ export class SubscriptionService {
     };
   }
 
-  plans() {
-    return { plans: this.entitlements.effectivePlans(), dayPasses: DAY_PASSES };
+  plans(locale?: unknown) {
+    const en = toLocale(locale) === 'en';
+    return {
+      plans: this.entitlements.effectivePlans().map((p) => ({
+        ...p,
+        name: en ? p.name : p.nameAr,
+        nameEn: p.name,
+        description: en ? p.description : p.descriptionAr,
+        features: en ? p.features : p.featuresAr,
+      })),
+      dayPasses: DAY_PASSES.map((d) => ({
+        ...d,
+        name: en ? d.name : d.nameAr,
+        nameEn: d.name,
+      })),
+    };
   }
 
   // ─── Checkout (flag-gated) ────────────────────────────────────────
@@ -87,7 +102,7 @@ export class SubscriptionService {
       where: { id: userId },
       select: { email: true, name: true, isGuest: true },
     });
-    if (!user) throw new NotFoundException('User not found');
+    if (!user) throw new NotFoundException(coded('USER_NOT_FOUND'));
     if (user.isGuest)
       throw new ForbiddenException({
         message: 'Sign in to subscribe',
@@ -108,7 +123,7 @@ export class SubscriptionService {
         code: 'PAYMENTS_OFF',
       });
     if (!getPlanBySlug(planSlug) || planSlug === 'free')
-      throw new BadRequestException('Invalid plan');
+      throw new BadRequestException(coded('PLAN_NOT_FOUND'));
     const user = await this.customer(userId);
     const res = await this.registry.get(provider).createSubscriptionCheckout({
       userId,
@@ -132,7 +147,7 @@ export class SubscriptionService {
         code: 'PAYMENTS_OFF',
       });
     if (!getDayPassBySlug(passSlug))
-      throw new BadRequestException('Invalid pass');
+      throw new BadRequestException(coded('PASS_NOT_FOUND'));
     const user = await this.customer(userId);
     const res = await this.registry.get(provider).createDayPassCheckout({
       userId,
@@ -149,7 +164,7 @@ export class SubscriptionService {
       where: { userId },
     });
     if (!sub || !EntitlementService.subscriptionEntitlesPaid(sub))
-      throw new NotFoundException('No active subscription');
+      throw new NotFoundException(coded('NO_ACTIVE_SUBSCRIPTION'));
     if (sub.provider === 'REVENUECAT')
       throw new BadRequestException({
         message:

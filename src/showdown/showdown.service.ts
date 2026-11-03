@@ -14,6 +14,7 @@ import { RealtimeService } from '../realtime/realtime.service';
 import { RoomService } from '../room/room.service';
 import { MatchEngine } from '../match/match.engine';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
+import { coded, t, toLocale } from '../i18n';
 
 const BOT_AFTER_MS = 10_000;
 const SHOWDOWN_FORMATS = [
@@ -61,11 +62,8 @@ export class ShowdownService {
     opts: { lang?: string; quizId?: string },
   ): Promise<{ queued: true; matched?: { roomId: string; matchId: string } }> {
     if (!this.flags.isEnabled('showdown'))
-      throw new ForbiddenException({
-        message: 'Showdown is unavailable',
-        code: 'SHOWDOWN_OFF',
-      });
-    const lang = opts.lang ?? 'ar-EG';
+      throw new ForbiddenException(coded('SHOWDOWN_OFF'));
+    const lang = toLocale(opts.lang);
     if (opts.quizId) {
       const quiz = await this.prisma.quiz.findUnique({
         where: { id: opts.quizId },
@@ -76,7 +74,7 @@ export class ShowdownService {
         !PUBLIC_STATUSES.includes(quiz.status) ||
         !SHOWDOWN_FORMATS.includes(quiz.format)
       )
-        throw new NotFoundException('Quiz not available for Showdown');
+        throw new NotFoundException(coded('SHOWDOWN_QUIZ_UNAVAILABLE'));
     }
     const key = this.queueKey(lang, opts.quizId);
     await this.cancel(userId);
@@ -150,8 +148,7 @@ export class ShowdownService {
     const rows = await this.prisma.$queryRaw<Array<{ id: string }>>`
       SELECT "id" FROM "Quiz" WHERE "status"::text = ANY(${PUBLIC_STATUSES}) AND "lang" = ${lang}
         AND "format"::text = ANY(${SHOWDOWN_FORMATS}) AND "itemCount" >= 3 ORDER BY random() LIMIT 1`;
-    if (!rows.length)
-      throw new NotFoundException('No quizzes available for Showdown');
+    if (!rows.length) throw new NotFoundException(coded('SHOWDOWN_NO_QUIZZES'));
     return rows[0];
   }
 
@@ -195,12 +192,13 @@ export class ShowdownService {
         username: true,
         avatarUrl: true,
         xp: true,
+        locale: true,
       },
     });
     for (const u of userIds) {
       const opponent = users.find((x) => x.id !== u) ?? {
         id: 'bot',
-        name: 'المضيف',
+        name: t(users.find((x) => x.id === u)?.locale, 'host.name'),
         username: 'host_bot',
         avatarUrl: null,
         xp: 0,

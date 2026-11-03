@@ -23,7 +23,7 @@ model User {
   avatarUrl               String?
   bio                     String?
   country                 String? // ISO 3166-1 alpha-2
-  locale                  String    @default("ar-EG") // ar-EG | ar-SA | en
+  locale                  String    @default("ar-EG") // ar-EG | ar | en
   timezone                String    @default("Africa/Cairo")
   isAdmin                 Boolean   @default(false)
   isGuest                 Boolean   @default(false)
@@ -69,6 +69,7 @@ model User {
   reports              Report[]            @relation("Reporter")
   mediaAssets          MediaAsset[]
   playlists            Playlist[]
+  aiPacks              AiPack[]
   missionProgress      MissionProgress[]
   friendshipsRequested Friendship[]        @relation("FriendRequester")
   friendshipsReceived  Friendship[]        @relation("FriendAddressee")
@@ -286,6 +287,72 @@ model BadgeProgress {
   @@index([userId, unlockedAt])
 }
 
+enum AiPackStatus {
+  PENDING
+  READY
+  FAILED
+  EXPIRED
+}
+
+enum AiPackGenerator {
+  AI
+  RULES
+}
+
+enum AiPackItemSource {
+  CATALOGUE
+  GENERATED
+  SHELF
+}
+
+/// A themed bundle the AI (or the rules fallback) assembled for one player.
+model AiPack {
+  id               String           @id @default(uuid())
+  userId           String
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lang             String           @default("ar-EG")
+  status           AiPackStatus     @default(PENDING)
+  generator        AiPackGenerator  @default(RULES)
+  title            String
+  description      String?
+  categoryId       String?
+  category         Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  subcategoryId    String?
+  subcategory      Subcategory?     @relation(fields: [subcategoryId], references: [id], onDelete: SetNull)
+  seed             String
+  promptVersion    Int              @default(1)
+  // Set before the generated quiz is persisted so a retried job never generates twice.
+  generatedQuizId  String?
+  degradedReason   String?
+  failReason       String?
+  usage            Json?
+  reaction         String?
+  expiresAt        DateTime
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  items            AiPackItem[]
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([status, expiresAt])
+  @@index([status, createdAt])
+}
+
+model AiPackItem {
+  id       String           @id @default(uuid())
+  packId   String
+  pack     AiPack           @relation(fields: [packId], references: [id], onDelete: Cascade)
+  quizId   String
+  quiz     Quiz             @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  order    Int
+  source   AiPackItemSource @default(CATALOGUE)
+  playedAt DateTime?
+  reaction String?
+  reason   String?
+
+  @@unique([packId, quizId])
+  @@index([quizId])
+}
+
 model DailyDose {
   id        String   @id @default(uuid())
   date      DateTime @db.Date
@@ -339,6 +406,7 @@ model Category {
   order         Int           @default(0)
   subcategories Subcategory[]
   quizzes       Quiz[]
+  aiPacks       AiPack[]
   editors       EditorAssignment[]
   createdAt     DateTime      @default(now())
 }
@@ -352,6 +420,7 @@ model Subcategory {
   nameEn     String
   order      Int                 @default(0)
   quizzes    Quiz[]
+  aiPacks    AiPack[]
   curators   CuratorAssignment[]
   createdAt  DateTime            @default(now())
 
@@ -438,6 +507,7 @@ model Quiz {
   favorites     Favorite[]
   picks         Pick[]
   playlistItems PlaylistItem[]
+  aiPackItems   AiPackItem[]
   dailyDoses    DailyDose[]
   matches       Match[]
 
@@ -523,6 +593,7 @@ enum PlayContext {
   SHOWDOWN
   LIVE
   DAILY
+  PACK
 }
 
 model QuizPlay {

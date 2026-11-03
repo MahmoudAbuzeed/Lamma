@@ -15,6 +15,8 @@ import { RealtimeService } from '../realtime/realtime.service';
 import { EntitlementService } from '../subscription/entitlement.service';
 import { PushService } from '../push/push.service';
 import { CreateRoomDto, RoomSettingsDto } from './dto/room.dto';
+import { coded, DEFAULT_LOCALE, toLocale } from '../i18n';
+import { voiceById } from '../tts/voices';
 
 export interface RoomSettings {
   maxPlayers: number;
@@ -31,7 +33,7 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   maxSpectators: 50,
   videoEnabled: true,
   allowLateJoin: true,
-  lang: 'ar-EG',
+  lang: DEFAULT_LOCALE,
   autoRematch: false,
 };
 
@@ -103,9 +105,11 @@ export class RoomService {
   }
 
   settingsOf(room: { settings: Prisma.JsonValue }): RoomSettings {
+    const stored = (room.settings as Partial<RoomSettings>) ?? {};
     return {
       ...DEFAULT_ROOM_SETTINGS,
-      ...((room.settings as Partial<RoomSettings>) ?? {}),
+      ...stored,
+      lang: toLocale(stored.lang ?? DEFAULT_ROOM_SETTINGS.lang),
     };
   }
 
@@ -115,20 +119,28 @@ export class RoomService {
     hostId: string,
     visibility: 'PRIVATE' | 'PUBLIC',
   ): Promise<RoomSettings> {
-    const merged = { ...base, ...partial };
+    const merged = {
+      ...base,
+      ...partial,
+      lang: toLocale(partial.lang ?? base.lang),
+    };
     const errors = this.schema.validate('room-settings', merged);
+    if (merged.hostVoice) {
+      const voice = voiceById(merged.hostVoice);
+      if (!voice || voice.locale !== merged.lang)
+        errors.push(
+          `/hostVoice must be a voice for ${merged.lang} (see GET /studio/voices)`,
+        );
+    }
     if (errors.length)
-      throw new BadRequestException({
-        message: 'Invalid room settings',
-        code: 'INVALID_ROOM_SETTINGS',
-        errors,
-      });
+      throw new BadRequestException(
+        coded('INVALID_ROOM_SETTINGS', undefined, { errors }),
+      );
     const limits = await this.entitlements.limitsFor(hostId);
     if (merged.maxPlayers > limits.maxPlayers) {
-      throw new BadRequestException({
-        message: `Rooms are limited to ${limits.maxPlayers} players on your plan`,
-        code: 'ROOM_SIZE_PLAN',
-      });
+      throw new BadRequestException(
+        coded('ROOM_SIZE_PLAN', { max: limits.maxPlayers }),
+      );
     }
     if (!this.flags.isEnabled('video_rooms')) merged.videoEnabled = false;
     // Public rooms stay audio-only until moderation tooling matures.
@@ -171,19 +183,13 @@ export class RoomService {
 
   async create(userId: string, dto: CreateRoomDto): Promise<RoomState> {
     if (!this.flags.isEnabled('rooms'))
-      throw new ForbiddenException({
-        message: 'Rooms are unavailable',
-        code: 'ROOMS_OFF',
-      });
+      throw new ForbiddenException(coded('ROOMS_OFF'));
     if (dto.visibility === 'PUBLIC' && !this.flags.isEnabled('public_rooms'))
-      throw new ForbiddenException({
-        message: 'Public rooms are unavailable',
-        code: 'PUBLIC_ROOMS_OFF',
-      });
+      throw new ForbiddenException(coded('PUBLIC_ROOMS_OFF'));
     const settings = await this.validateSettings(
       {
         ...(dto.settings ?? {}),
-        lang: dto.settings?.lang ?? dto.lang ?? 'ar-EG',
+        lang: dto.settings?.lang ?? dto.lang ?? DEFAULT_LOCALE,
       },
       DEFAULT_ROOM_SETTINGS,
       userId,
@@ -207,7 +213,7 @@ export class RoomService {
         if ((err as { code?: string }).code !== 'P2002') throw err;
       }
     }
-    if (!room) throw new BadRequestException('Could not allocate a room code');
+    if (!room) throw new BadRequestException(coded('ROOM_CODE_UNAVAILABLE'));
     return this.state(room.id, userId);
   }
 
@@ -217,7 +223,7 @@ export class RoomService {
       select: { id: true, status: true },
     });
     if (!room || room.status === 'CLOSED')
-      throw new NotFoundException('Room not found');
+      throw new NotFoundException(coded('ROOM_NOT_FOUND'));
     return room;
   }
 
@@ -232,7 +238,7 @@ export class RoomService {
         },
       },
     });
-    if (!room) throw new NotFoundException('Room not found');
+    if (!room) throw new NotFoundException(coded('ROOM_NOT_FOUND'));
     const connected = await this.connectedSet(roomId);
     const toPlayer = (m: (typeof room.members)[number]): RoomPlayer => ({
       userId: m.userId,
@@ -288,7 +294,7 @@ export class RoomService {
       },
     });
     if (!room || room.status === 'CLOSED')
-      throw new NotFoundException('Room not found');
+      throw new NotFoundException(coded('ROOM_NOT_FOUND'));
     const existing = room.members.find((m) => m.userId === userId);
     if (!existing) {
       if (room.visibility === 'PRIVATE') {
@@ -296,11 +302,7 @@ export class RoomService {
           inviteCode &&
           (inviteCode.toUpperCase() === room.code ||
             (await this.consumeInvite(inviteCode, roomId)));
-        if (!ok)
-          throw new ForbiddenException({
-            message: 'This room is private',
-            code: 'ROOM_PRIVATE',
-          });
+        if (!ok) throw new ForbiddenException(coded('ROOM_PRIVATE'));
       }
       const settings = this.settingsOf(room);
       const players = room.members.filter((m) => m.role !== 'SPECTATOR').length;
@@ -315,10 +317,7 @@ export class RoomService {
       )
         role = 'SPECTATOR';
       if (role === 'SPECTATOR' && spectators >= settings.maxSpectators)
-        throw new ForbiddenException({
-          message: 'Room is full',
-          code: 'ROOM_FULL',
-        });
+        throw new ForbiddenException(coded('ROOM_FULL'));
       await this.prisma.roomMember.upsert({
         where: { roomId_userId: { roomId, userId } },
         update: { role, leftAt: null, joinedAt: new Date() },
@@ -400,9 +399,9 @@ export class RoomService {
       },
     });
     if (!room || room.status === 'CLOSED')
-      throw new NotFoundException('Room not found');
+      throw new NotFoundException(coded('ROOM_NOT_FOUND'));
     if (room.hostUserId !== userId)
-      throw new ForbiddenException({ message: 'Host only', code: 'NOT_HOST' });
+      throw new ForbiddenException(coded('NOT_HOST'));
     return room;
   }
 
@@ -435,7 +434,7 @@ export class RoomService {
   async kick(hostId: string, roomId: string, userId: string) {
     await this.assertHost(hostId, roomId);
     if (userId === hostId)
-      throw new BadRequestException('Use leave to exit your own room');
+      throw new BadRequestException(coded('CANNOT_KICK_SELF'));
     await this.prisma.roomMember.updateMany({
       where: { roomId, userId, leftAt: null },
       data: { leftAt: new Date() },
@@ -463,10 +462,7 @@ export class RoomService {
         where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
       });
       if (players >= settings.maxPlayers)
-        throw new BadRequestException({
-          message: 'Room is at max players',
-          code: 'ROOM_FULL',
-        });
+        throw new BadRequestException(coded('ROOM_FULL'));
     }
     await this.prisma.roomMember.update({
       where: { roomId_userId: { roomId, userId } },
@@ -574,7 +570,7 @@ export class RoomService {
       where: { roomId, userId, leftAt: null },
       select: { id: true },
     });
-    if (!member) throw new ForbiddenException('Join the room first');
+    if (!member) throw new ForbiddenException(coded('JOIN_ROOM_FIRST'));
     const code = randomBytes(6)
       .toString('base64url')
       .replace(/[-_]/g, 'x')
@@ -614,18 +610,10 @@ export class RoomService {
         });
         delivery = 'socket';
       } else {
-        const name = from?.name ?? 'صاحبك';
-        const title =
-          room?.lang === 'en'
-            ? `${name} invited you to a room`
-            : room?.lang === 'ar-SA'
-              ? `${name} دعاك لغرفة`
-              : `${name} عزمك على أوضة`;
         delivery = await this.push.send(toUserId, {
           kind: 'invite',
-          title,
-          body:
-            room?.title ?? (room?.lang === 'en' ? 'Come play' : 'تعال العب'),
+          vars: { name: from?.name },
+          bodyOverride: room?.title ?? undefined,
           data: { roomId, roomCode: room?.code ?? '', inviteCode: invite.code },
         });
       }
@@ -675,7 +663,7 @@ export class RoomService {
       },
     });
     if (!invite || invite.expiresAt < new Date())
-      throw new NotFoundException('Invite expired');
+      throw new NotFoundException(coded('INVITE_EXPIRED'));
     return {
       kind: invite.kind,
       room: invite.room,

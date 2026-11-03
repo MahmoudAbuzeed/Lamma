@@ -22,6 +22,7 @@ export const CRON_LOCK = {
   ROOM_CLEANUP: 5,
   MEDIA_CLEANUP: 6,
   SUBSCRIPTION_RECONCILE: 7,
+  AI_PACK_SWEEP: 8,
 } as const;
 
 @Injectable()

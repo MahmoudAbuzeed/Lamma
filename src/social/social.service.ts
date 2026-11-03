@@ -12,6 +12,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { RealtimeService } from '../realtime/realtime.service';
 import { PushService } from '../push/push.service';
 import { runInBackground } from '../common/utils/run-in-background';
+import { coded } from '../i18n';
 
 const USER_SELECT = {
   id: true,
@@ -52,8 +53,9 @@ export class SocialService {
             select: { ...USER_SELECT, isGuest: true },
           })
         : null;
-    if (!target) throw new NotFoundException('User not found');
-    if (target.id === userId) throw new BadRequestException('That is you');
+    if (!target) throw new NotFoundException(coded('USER_NOT_FOUND'));
+    if (target.id === userId)
+      throw new BadRequestException(coded('CANNOT_FRIEND_SELF'));
     return target;
   }
 
@@ -63,11 +65,7 @@ export class SocialService {
       where: { id: userId },
       select: { isGuest: true, name: true },
     });
-    if (me?.isGuest)
-      throw new ForbiddenException({
-        message: 'Sign in to add friends',
-        code: 'GUEST_RESTRICTED',
-      });
+    if (me?.isGuest) throw new ForbiddenException(coded('GUEST_RESTRICTED'));
     const existing = await this.prisma.friendship.findFirst({
       where: {
         OR: [
@@ -77,7 +75,7 @@ export class SocialService {
       },
     });
     if (existing?.status === 'BLOCKED')
-      throw new ForbiddenException('Not possible');
+      throw new ForbiddenException(coded('USER_BLOCKED'));
     if (existing?.status === 'ACCEPTED')
       return { status: 'ACCEPTED', friend: target };
     if (existing && existing.requesterId === target.id)
@@ -93,8 +91,7 @@ export class SocialService {
     runInBackground(
       this.push.send(target.id, {
         kind: 'friend_request',
-        title: `${me?.name ?? 'حد'} عايز يصاحبك`,
-        body: 'افتح التطبيق للرد',
+        vars: { name: me?.name },
         data: { userId },
       }),
       'push.friend_request',
@@ -111,7 +108,7 @@ export class SocialService {
       },
     });
     if (!f || f.addresseeId !== userId)
-      throw new NotFoundException('Request not found');
+      throw new NotFoundException(coded('FRIEND_REQUEST_NOT_FOUND'));
     if (f.status === 'ACCEPTED')
       return { status: 'ACCEPTED', friend: f.requester };
     await this.prisma.friendship.update({
@@ -125,8 +122,7 @@ export class SocialService {
     runInBackground(
       this.push.send(f.requesterId, {
         kind: 'friend_accepted',
-        title: `${f.addressee.name} قبل صداقتك`,
-        body: 'افتحوا أوضة والعبوا',
+        vars: { name: f.addressee.name },
         data: { userId },
       }),
       'push.friend_accepted',
@@ -139,7 +135,7 @@ export class SocialService {
       where: { id: friendshipId },
     });
     if (!f || f.addresseeId !== userId)
-      throw new NotFoundException('Request not found');
+      throw new NotFoundException(coded('FRIEND_REQUEST_NOT_FOUND'));
     await this.prisma.friendship.delete({ where: { id: friendshipId } });
     return { declined: true };
   }
@@ -283,9 +279,9 @@ export class SocialService {
       invite.expiresAt < new Date() ||
       invite.uses >= invite.maxUses
     )
-      throw new NotFoundException('Invite expired');
+      throw new NotFoundException(coded('INVITE_EXPIRED'));
     if (invite.fromUserId === userId)
-      throw new ConflictException('That is your own link');
+      throw new ConflictException(coded('OWN_INVITE_LINK'));
     await this.prisma.invite.update({
       where: { id: invite.id },
       data: { uses: { increment: 1 }, consumedAt: new Date() },
@@ -299,7 +295,7 @@ export class SocialService {
       },
     });
     if (existing?.status === 'BLOCKED')
-      throw new ForbiddenException('Not possible');
+      throw new ForbiddenException(coded('USER_BLOCKED'));
     if (existing)
       await this.prisma.friendship.update({
         where: { id: existing.id },
@@ -329,8 +325,7 @@ export class SocialService {
     runInBackground(
       this.push.send(invite.fromUserId, {
         kind: 'friend_joined_app',
-        title: `${me?.name ?? 'صاحبك'} انضم من لينكك`,
-        body: 'بقيتوا أصحاب',
+        vars: { name: me?.name },
         data: { userId },
       }),
       'push.friend_joined',

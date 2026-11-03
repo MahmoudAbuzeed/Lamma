@@ -155,7 +155,7 @@ async function main() {
   );
 
   // Daily dose + missions
-  const daily = await api<Json>('/daily?lang=ar-EG', {}, t);
+  const daily = await api<Json>('/daily', {}, t);
   check(
     'daily dose today',
     !!daily.quiz && daily.missions.length === 3,
@@ -187,7 +187,7 @@ async function main() {
       },
       t,
     );
-    const dailyAfter = await api<Json>('/daily?lang=ar-EG', {}, t);
+    const dailyAfter = await api<Json>('/daily', {}, t);
     check(
       'daily play recorded',
       dailyAfter.played?.score === dp.score &&
@@ -195,7 +195,7 @@ async function main() {
       `played score=${dailyAfter.played?.score}`,
     );
   } else {
-    const dailyAfter = await api<Json>('/daily?lang=ar-EG', {}, t);
+    const dailyAfter = await api<Json>('/daily', {}, t);
     check(
       'daily missions progress from the first play',
       dailyAfter.missions.some((m: Json) => m.progress > 0),

@@ -9,6 +9,7 @@ import { AuthGuard } from '@nestjs/passport';
 import type { Request } from 'express';
 import { FeatureFlagService } from '../../feature-flag/feature-flag.service';
 import { FEATURE_FLAG_KEY } from '../decorators/require-feature.decorator';
+import { coded } from '../../i18n';
 
 /**
  * Blocks routes whose feature flag is disabled.
@@ -53,7 +54,7 @@ export class FeatureFlagGuard extends AuthGuard('jwt') implements CanActivate {
       .getRequest<Request & { user?: { isAdmin?: boolean } }>();
     if (request.user?.isAdmin) return true;
 
-    throw new ForbiddenException('This feature is currently unavailable');
+    throw new ForbiddenException(coded('FEATURE_UNAVAILABLE'));
   }
 
   // Never throw on a missing/invalid token — absence of a user is acceptable

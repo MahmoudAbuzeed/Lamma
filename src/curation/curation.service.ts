@@ -18,6 +18,7 @@ import {
   PickDto,
   ResolveReportDto,
 } from './dto/curation.dto';
+import { coded } from '../i18n';
 
 const STATUS_RANK: Record<QuizStatus, number> = {
   DRAFT: 0,
@@ -35,7 +36,7 @@ const PICK_STATUS: Record<PickType, QuizStatus> = {
   FEATURED: 'FEATURED',
 };
 
-const REPORT_SYSTEM = `You triage abuse reports on a trivia app. Output JSON only: {"likely":"valid"|"invalid"|"unsure","severity":"low"|"medium"|"high","note":"one line"}.`;
+const REPORT_SYSTEM = `You triage abuse reports on a trivia app. Output JSON only: {"likely":"valid"|"invalid"|"unsure","severity":"low"|"medium"|"high","note":"one line"}. Write the note in English; it is read by moderators.`;
 
 @Injectable()
 export class CurationService {
@@ -97,7 +98,7 @@ export class CurationService {
       },
     });
     if (!quiz || quiz.status === 'REMOVED')
-      throw new NotFoundException('Quiz not found');
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     return quiz;
   }
 
@@ -126,10 +127,7 @@ export class CurationService {
       roles.editorOf.some((e) => e.categoryId === quiz.categoryId)
     )
       return roles;
-    throw new ForbiddenException({
-      message: 'You do not curate this category',
-      code: 'NOT_CURATOR',
-    });
+    throw new ForbiddenException(coded('NOT_CURATOR'));
   }
 
   // ─── Picks ────────────────────────────────────────────────────────
@@ -138,7 +136,7 @@ export class CurationService {
     const quiz = await this.quizForCuration(quizId);
     await this.assertMayPick(userId, dto.type, quiz);
     if (STATUS_RANK[quiz.status] < STATUS_RANK.LAB)
-      throw new BadRequestException('Only published quizzes can be picked');
+      throw new BadRequestException(coded('QUIZ_NOT_PICKABLE'));
     const target = PICK_STATUS[dto.type];
     const nextStatus =
       STATUS_RANK[target] > STATUS_RANK[quiz.status] ? target : quiz.status;
@@ -203,10 +201,7 @@ export class CurationService {
       ? undefined
       : roles.editorOf.map((e) => e.categoryId);
     if (!roles.isAdmin && !subIds?.length && !catIds?.length)
-      throw new ForbiddenException({
-        message: 'No curation role',
-        code: 'NOT_CURATOR',
-      });
+      throw new ForbiddenException(coded('NOT_CURATOR'));
     const where: Prisma.QuizWhereInput = {
       status: { in: ['LAB', 'CURATOR_PICK'] },
       ...(subcategoryId
@@ -340,7 +335,7 @@ export class CurationService {
       where: { id: dto.subcategoryId },
       select: { id: true, curators: { select: { userId: true } } },
     });
-    if (!sub) throw new NotFoundException('Subcategory not found');
+    if (!sub) throw new NotFoundException(coded('SUBCATEGORY_NOT_FOUND'));
     await this.audit.log({
       userId,
       action: 'curation.apply',
@@ -460,7 +455,7 @@ export class CurationService {
     const report = await this.prisma.report.findUnique({
       where: { id: reportId },
     });
-    if (!report) throw new NotFoundException('Report not found');
+    if (!report) throw new NotFoundException(coded('REPORT_NOT_FOUND'));
     switch (dto.action) {
       case 'unlist':
       case 'remove':

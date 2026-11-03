@@ -1,5 +1,5 @@
-import { IsIn, IsOptional, IsString, Length, MaxLength } from 'class-validator';
-import { SUPPORTED_LOCALES } from '../../common/constants/locales';
+import { IsOptional, IsString, Length, MaxLength } from 'class-validator';
+import { IsLocale } from '../../i18n';
 
 export class GuestDto {
   @IsOptional()
@@ -8,7 +8,7 @@ export class GuestDto {
   name?: string;
 
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   locale?: string;
 
   @IsOptional()

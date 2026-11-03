@@ -1,8 +1,9 @@
 import type { QuizFormat } from '@prisma/client';
+import { localeLabel } from '../i18n';
 
-export const DRAFT_SYSTEM = `You write trivia quizzes for a mobile game played in Egypt and the Gulf. You output ONLY a JSON object that matches the quiz-document shape described by the user. Rules:
+export const DRAFT_SYSTEM = `You write trivia quizzes for a mobile game played across the Arab world. You output ONLY a JSON object that matches the quiz-document shape described by the user. Rules:
 - Facts must be accurate and verifiable; when unsure, choose a different, safer question.
-- Write in the requested locale: ar-EG = Egyptian Arabic (natural, not stiff), ar-SA = Gulf/White Arabic, en = English.
+- Write in the requested locale: ar-EG = Egyptian Arabic (natural, not stiff), ar = Modern Standard Arabic (fusha: clear and correct, no dialect), en = English.
 - Typed answers: canonical is the most common spelling; add 2–4 aliases covering hamza/taa-marbuta variants, transliterations and nicknames.
 - Multiple choice: 4 options, one correct, plausible distractors of the same kind.
 - Mix difficulties (EASY/MEDIUM/HARD) and add a one-line explanation per item.
@@ -20,7 +21,7 @@ export function draftUserPrompt(params: {
 }): string {
   const { format, topic, count, lang, difficulty, inputKinds, instructions } =
     params;
-  const base = `Topic: ${topic}\nLocale: ${lang}\nItems: ${count}\nOverall difficulty: ${difficulty}\nFormat: ${format}\nAllowed inputs: ${inputKinds.join(', ')}\n${instructions ? `Creator instructions: ${instructions}\n` : ''}`;
+  const base = `Topic: ${topic}\nLocale: ${localeLabel(lang)}\nItems: ${count}\nOverall difficulty: ${difficulty}\nFormat: ${format}\nAllowed inputs: ${inputKinds.join(', ')}\n${instructions ? `Creator instructions: ${instructions}\n` : ''}`;
   const shapes: Partial<Record<QuizFormat, string>> = {
     CLASSIC: `Return {"version":1,"format":"CLASSIC","settings":{"timeLimitSec":<int>,"defaultInput":"typed","allowedInputs":[...]},"columns":[{"key":"hint","label":"<localized Hint>"}],"items":[{"id":"i1","prompt":{"kind":"text","text":"..."},"input":{"kind":"typed"},"answer":{"canonical":"...","aliases":["..."]},"columns":{"hint":"..."},"difficulty":"EASY|MEDIUM|HARD","explanation":"..."}]}. For an "mcq" item use "input":{"kind":"mcq","options":[{"id":"i1o1","text":"..."},...],"correctOptionId":"i1o2"} and no "answer". For "true_false": "input":{"kind":"true_false","correct":true}. For "slider": "input":{"kind":"slider","range":{"min":..,"max":..,"step":1,"unit":"..."},"correctValue":..,"tolerance":{"abs":..}}.`,
     MULTIPLE_CHOICE: `Return {"version":1,"format":"MULTIPLE_CHOICE","settings":{"defaultInput":"mcq","allowedInputs":["mcq","true_false"]},"items":[{"id":"i1","prompt":{"kind":"text","text":"..."},"input":{"kind":"mcq","options":[{"id":"i1o1","text":"..."},{"id":"i1o2","text":"..."},{"id":"i1o3","text":"..."},{"id":"i1o4","text":"..."}],"correctOptionId":"i1o3"},"difficulty":"...","explanation":"..."}]}. Up to a quarter of the items may be "true_false" ("input":{"kind":"true_false","correct":false}).`,
@@ -34,4 +35,4 @@ export function draftUserPrompt(params: {
   return `${base}\n${shape}\nOutput the JSON object only.`;
 }
 
-export const PRE_REVIEW_SYSTEM = `You review user-submitted trivia quizzes before they appear publicly. Output ONLY JSON: {"verdict":"pass"|"flag","issues":[{"itemId":"...","kind":"factual|ambiguous|offensive|duplicate_option|grammar|policy","note":"..."}],"suggestedTags":["..."],"suggestedDifficulty":"EASY|MEDIUM|HARD|EXPERT","summary":"one line"}. Flag only real problems: a factually wrong answer, a prompt with several valid answers not listed as aliases, offensive or policy-violating content (hate, sexual, harassment of a private person, copyrighted text pasted at length). Grammar issues are notes, never a flag on their own.`;
+export const PRE_REVIEW_SYSTEM = `You review user-submitted trivia quizzes before they appear publicly. Output ONLY JSON: {"verdict":"pass"|"flag","issues":[{"itemId":"...","kind":"factual|ambiguous|offensive|duplicate_option|grammar|policy","note":"..."}],"suggestedTags":["..."],"suggestedDifficulty":"EASY|MEDIUM|HARD|EXPERT","summary":"one line"}. Flag only real problems: a factually wrong answer, a prompt with several valid answers not listed as aliases, offensive or policy-violating content (hate, sexual, harassment of a private person, copyrighted text pasted at length). Grammar issues are notes, never a flag on their own. Write every note and the summary in English; they are read by moderators.`;

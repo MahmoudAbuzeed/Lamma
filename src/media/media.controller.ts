@@ -14,6 +14,8 @@ import { CompleteDto, PresignDto } from './dto/media.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { ReqLocale } from '../i18n';
+import type { Locale } from '../i18n';
 
 @ApiTags('media')
 @Controller('media')
@@ -46,8 +48,12 @@ export class MediaController {
   @ApiBearerAuth('bearer')
   @UseGuards(OptionalJwtAuthGuard)
   @Get(':id')
-  get(@Param('id') id: string, @CurrentUser('id') userId?: string) {
-    return this.media.get(userId, id);
+  get(
+    @Param('id') id: string,
+    @ReqLocale() locale: Locale,
+    @CurrentUser('id') userId?: string,
+  ) {
+    return this.media.get(userId, id, locale);
   }
 
   @ApiBearerAuth('bearer')

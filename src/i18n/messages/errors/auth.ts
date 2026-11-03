@@ -1,0 +1,170 @@
+import { defineMessages } from '../../translator';
+
+/** Sign-in, sessions, profile and sign-up validation. */
+export const authErrors = defineMessages({
+  REFRESH_AS_ACCESS: {
+    'ar-EG': 'التوكن ده مش صالح للطلب ده.',
+    ar: 'هذا الرمز غير صالح لهذا الطلب.',
+    en: 'A refresh token cannot be used as an access token.',
+  },
+  EMAIL_NOT_VERIFIED: {
+    'ar-EG': 'فعّل إيميلك الأول.',
+    ar: 'يجب تفعيل بريدك الإلكتروني أولًا.',
+    en: 'Verify your email first.',
+  },
+  ACCOUNT_SUSPENDED: {
+    'ar-EG': 'حسابك موقوف.',
+    ar: 'تم إيقاف حسابك.',
+    en: 'Your account has been suspended.',
+  },
+  ACCOUNT_SUSPENDED_REASON: {
+    'ar-EG': 'حسابك موقوف: {reason}',
+    ar: 'تم إيقاف حسابك: {reason}',
+    en: 'Your account has been suspended: {reason}',
+  },
+  GUEST_RESTRICTED: {
+    'ar-EG': 'سجّل بحساب عشان تعمل كده.',
+    ar: 'سجّل بحساب للقيام بهذا الإجراء.',
+    en: 'Sign in with an account to do this.',
+  },
+  PASSWORD_TOO_SHORT: {
+    'ar-EG': 'الباسورد لازم يكون ٨ حروف على الأقل.',
+    ar: 'يجب أن تتكون كلمة المرور من ٨ أحرف على الأقل.',
+    en: 'Password must be at least 8 characters.',
+  },
+  PASSWORD_NEEDS_LETTER: {
+    'ar-EG': 'الباسورد لازم يكون فيه حرف.',
+    ar: 'يجب أن تحتوي كلمة المرور على حرف.',
+    en: 'Password must contain a letter.',
+  },
+  PASSWORD_NEEDS_DIGIT: {
+    'ar-EG': 'الباسورد لازم يكون فيه رقم.',
+    ar: 'يجب أن تحتوي كلمة المرور على رقم.',
+    en: 'Password must contain a number.',
+  },
+  AGE_CONFIRMATION_REQUIRED: {
+    'ar-EG': 'لازم تأكد إن عندك ١٣ سنة أو أكتر.',
+    ar: 'يجب تأكيد أن عمرك ١٣ عامًا أو أكثر.',
+    en: 'You must confirm you are 13 or older.',
+  },
+  LOCALE_UNSUPPORTED: {
+    'ar-EG': 'اللغة دي مش مدعومة.',
+    ar: 'هذه اللغة غير مدعومة.',
+    en: 'This language is not supported.',
+  },
+  SIGNUP_VELOCITY: {
+    'ar-EG': 'اتعملت حسابات كتير من الشبكة دي مؤخرًا. جرب تاني بعدين.',
+    ar: 'أُنشئت حسابات كثيرة من هذه الشبكة مؤخرًا. حاول مرة أخرى لاحقًا.',
+    en: 'Too many accounts have been created from this network recently. Please try again later.',
+  },
+  DISPOSABLE_EMAIL: {
+    'ar-EG': 'سجّل بإيميل دايم من فضلك.',
+    ar: 'يرجى التسجيل بعنوان بريد إلكتروني دائم.',
+    en: 'Please sign up with a permanent email address.',
+  },
+  POW_FAILED: {
+    'ar-EG': 'التحقق فشل. أعد المحاولة من فضلك.',
+    ar: 'فشل التحقق. يرجى إعادة المحاولة.',
+    en: 'Verification failed. Please retry the challenge.',
+  },
+  CAPTCHA_FAILED: {
+    'ar-EG': 'التحقق من إنك مش روبوت فشل.',
+    ar: 'فشل التحقق من أنك لست روبوتًا.',
+    en: 'CAPTCHA verification failed.',
+  },
+  EMAIL_ALREADY_REGISTERED: {
+    'ar-EG': 'الإيميل ده متسجل قبل كده.',
+    ar: 'هذا البريد الإلكتروني مسجّل بالفعل.',
+    en: 'Email already registered.',
+  },
+  OTP_INVALID: {
+    'ar-EG': 'الكود غلط أو انتهت صلاحيته.',
+    ar: 'الرمز غير صحيح أو انتهت صلاحيته.',
+    en: 'Invalid or expired code.',
+  },
+  OTP_LOCKED: {
+    'ar-EG': 'أكواد غلط كتير. جرب تاني بعد {mins} دقيقة.',
+    ar: 'رموز خاطئة كثيرة. حاول مرة أخرى بعد {mins} دقيقة.',
+    en: 'Too many incorrect codes. Try again in {mins} minute(s).',
+  },
+  INVALID_CREDENTIALS: {
+    'ar-EG': 'الإيميل أو الباسورد غلط.',
+    ar: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+    en: 'Invalid email or password.',
+  },
+  ACCOUNT_LOCKED: {
+    'ar-EG': 'الحساب اتقفل مؤقتًا. جرب تاني بعد {mins} دقيقة.',
+    ar: 'الحساب مقفل مؤقتًا. حاول مرة أخرى بعد {mins} دقيقة.',
+    en: 'Account locked. Try again after {mins} minute(s).',
+  },
+  REFRESH_INVALID: {
+    'ar-EG': 'الجلسة انتهت. سجّل دخول تاني.',
+    ar: 'انتهت الجلسة. يرجى تسجيل الدخول مجددًا.',
+    en: 'Invalid or expired refresh token.',
+  },
+  REFRESH_NOT_REFRESH: {
+    'ar-EG': 'التوكن ده مش توكن تجديد.',
+    ar: 'هذا الرمز ليس رمز تجديد.',
+    en: 'Not a refresh token.',
+  },
+  REFRESH_REVOKED: {
+    'ar-EG': 'التوكن ده اتلغى. سجّل دخول تاني.',
+    ar: 'تم إلغاء هذا الرمز. يرجى تسجيل الدخول مجددًا.',
+    en: 'Refresh token was revoked.',
+  },
+  SESSION_SIGNED_OUT: {
+    'ar-EG': 'الجلسة دي اتسجل خروجها. سجّل دخول تاني.',
+    ar: 'تم تسجيل الخروج من هذه الجلسة. يرجى تسجيل الدخول مجددًا.',
+    en: 'Session was signed out.',
+  },
+  GUEST_PLAY_OFF: {
+    'ar-EG': 'اللعب كضيف مش متاح دلوقتي.',
+    ar: 'اللعب كضيف غير متاح حاليًا.',
+    en: 'Guest play is disabled.',
+  },
+  SOCIAL_NO_EMAIL: {
+    'ar-EG': 'الحساب ده مفيهوش إيميل.',
+    ar: 'لا يحتوي هذا الحساب على بريد إلكتروني.',
+    en: 'Account has no email.',
+  },
+  USERNAME_TAKEN: {
+    'ar-EG': 'اسم المستخدم ده محجوز.',
+    ar: 'اسم المستخدم هذا محجوز.',
+    en: 'Username is taken.',
+  },
+  USER_NOT_FOUND: {
+    'ar-EG': 'المستخدم ده مش موجود.',
+    ar: 'المستخدم غير موجود.',
+    en: 'User not found.',
+  },
+  GOOGLE_NOT_CONFIGURED: {
+    'ar-EG': 'تسجيل الدخول بجوجل مش متاح دلوقتي.',
+    ar: 'تسجيل الدخول عبر جوجل غير متاح حاليًا.',
+    en: 'Google sign-in is not configured.',
+  },
+  GOOGLE_TOKEN_INVALID: {
+    'ar-EG': 'توكن جوجل مش صحيح.',
+    ar: 'رمز جوجل غير صالح.',
+    en: 'Invalid Google token.',
+  },
+  GOOGLE_EMAIL_UNVERIFIED: {
+    'ar-EG': 'إيميل حساب جوجل مش مفعّل.',
+    ar: 'بريد حساب جوجل غير مُفعّل.',
+    en: 'Google account email is not verified.',
+  },
+  APPLE_NOT_CONFIGURED: {
+    'ar-EG': 'تسجيل الدخول بآبل مش متاح دلوقتي.',
+    ar: 'تسجيل الدخول عبر آبل غير متاح حاليًا.',
+    en: 'Apple sign-in is not configured.',
+  },
+  APPLE_TOKEN_INVALID: {
+    'ar-EG': 'توكن آبل مش صحيح.',
+    ar: 'رمز آبل غير صالح.',
+    en: 'Invalid Apple token.',
+  },
+  APPLE_EMAIL_UNVERIFIED: {
+    'ar-EG': 'إيميل حساب آبل مش مفعّل.',
+    ar: 'بريد حساب آبل غير مُفعّل.',
+    en: 'Apple account email is not verified.',
+  },
+});

@@ -28,6 +28,8 @@ import {
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { ReqLocale } from '../i18n';
+import type { Locale } from '../i18n';
 
 @ApiTags('quizzes')
 @Controller('quizzes')
@@ -115,8 +117,9 @@ export class QuizController {
     @CurrentUser('id') userId: string,
     @Param('id') id: string,
     @Body() dto: DisputeDto,
+    @ReqLocale() locale: Locale,
   ) {
-    return this.quizzes.dispute(userId, id, dto);
+    return this.quizzes.dispute(userId, id, dto, locale);
   }
 }
 

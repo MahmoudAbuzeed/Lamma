@@ -7,7 +7,12 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiQuery,
+  ApiTags,
+} from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { RoomService } from './room.service';
 import { CreateRoomDto, StartMatchDto } from './dto/room.dto';
@@ -16,6 +21,8 @@ import { PushService } from '../push/push.service';
 import { runInBackground } from '../common/utils/run-in-background';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { OptionalLang, SUPPORTED_LOCALES } from '../i18n';
+import type { Locale } from '../i18n';
 
 @ApiTags('rooms')
 @Controller()
@@ -54,7 +61,8 @@ export class RoomController {
 
   @Get('rooms/public')
   @ApiOperation({ summary: 'Public lobby' })
-  publicRooms(@Query('lang') lang?: string, @Query('cursor') cursor?: string) {
+  @ApiQuery({ name: 'lang', required: false, enum: SUPPORTED_LOCALES })
+  publicRooms(@OptionalLang() lang?: Locale, @Query('cursor') cursor?: string) {
     return this.rooms.publicRooms(lang, cursor);
   }
 

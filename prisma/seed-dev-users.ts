@@ -21,7 +21,7 @@ export const DEV_USERS = [
     email: 'tester2@dev.local',
     name: 'خالد',
     isAdmin: false,
-    locale: 'ar-SA',
+    locale: 'ar',
     country: 'SA',
   },
   {
@@ -40,7 +40,7 @@ export async function seedDevUsers(prisma: PrismaClient): Promise<void> {
   for (const u of DEV_USERS) {
     await prisma.user.upsert({
       where: { email: u.email },
-      update: { isAdmin: u.isAdmin, isEmailVerified: true },
+      update: { isAdmin: u.isAdmin, isEmailVerified: true, locale: u.locale },
       create: {
         email: u.email,
         normalizedEmail: u.email,

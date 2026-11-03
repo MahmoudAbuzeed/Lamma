@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.7
+# Lamma mobile handoff (Flutter) — v0.8
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.7.1**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.8.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -27,8 +27,8 @@ checklist · Appendix A error codes · Appendix B a room match, event by event.
 
 Lamma (لمّة, "a get-together with friends") is an ad-free social trivia app. People play quizzes
 in ten formats, create quizzes and rulesets (modes), play head-to-head (Showdown) and together in
-live rooms with audio and video, hosted by an AI voice. Arabic-first (Egyptian and Gulf dialects),
-English later. Nothing in the core loop
+live rooms with audio and video, hosted by an AI voice. Arabic-first: Egyptian Arabic by default,
+Modern Standard Arabic as a second Arabic locale, and English. Nothing in the core loop
 is paid; the paid tier (bigger rooms, HD video, unlimited AI drafts, creator analytics) stays
 behind feature flags until the growth phase ends.
 
@@ -49,7 +49,7 @@ behind feature flags until the growth phase ends.
 ## 2. Environments and local setup
 
 ```bash
-git clone <backend repo> && cd trivia-backend
+git clone <backend repo> && cd lamma-backend
 nvm use && npm install                                    # Node 20
 docker compose up -d postgres redis livekit               # Postgres 5434, Redis 6380, LiveKit 7880
 cp .env.example .env && npm run gen:jwt-keys >> .env && echo SEED_DEV_USERS=true >> .env
@@ -73,7 +73,7 @@ npm run start:dev                                         # http://localhost:310
   only. Build the UI so those states are normal, not errors.
 - Feature flags: `GET /api/feature-flags` (public, no auth). Fetch at startup and after sign-in.
   Treat a missing flag as **on**, except `subscription`, `payment_revenuecat`, `payment_paymob`,
-  `coins_store`, `gifting`, which are **off** unless explicitly `true`. Flags you will switch UI
+  `coins_store`, `gifting` and `ai_packs`, which are **off** unless explicitly `true`. Flags you will switch UI
   on: `rooms`, `video_rooms`, `public_rooms`, `showdown`, `studio`, `mode_builder`, `playlists`,
   `daily_dose`, `leagues`, `badges`, `push`, `guest_play`, `ai_drafts`, `ai_host`,
   `ai_referee`, `handwriting_input`, `voice_input`, `audio_prompts`, `video_prompts`.
@@ -109,13 +109,17 @@ Session shape:
 }
 ```
 
-Error envelope for every non-2xx response: `{ statusCode, timestamp, path, method, message, code?, error? }`.
-`code` is the stable discriminator to switch on (Appendix A). Rate limits: per IP for
+Error envelope for every non-2xx response:
+`{ statusCode, timestamp, path, method, code, message, locale, params?, details?, errors?, error? }`.
+`code` is the stable discriminator to switch on (Appendix A); `message` is already in the caller's
+locale and safe to show, `params` holds the values used in it (for your own wording), `details`
+lists validation problems (`code: "VALIDATION"`) and `errors` structured ones (quiz documents,
+room settings). Rate limits: per IP for
 unauthenticated routes, per user otherwise; responses carry `X-RateLimit-*` headers; 429 on a
 breach. Register is 3 per 10 s and 10 per hour; guest sessions 3 per minute and 20 per hour.
 
-Locales: `ar-EG`, `ar-SA`, `en`. Send `Accept-Language` on every request; `user.locale` is the
-saved preference and drives host voices, Daily Dose and discovery feeds.
+Locales: `ar-EG` (default), `ar`, `en`; see §4.1 Localization. Send `Accept-Language` on every
+request; after sign-in `user.locale` is the saved preference and wins.
 
 ## 4. REST conventions and route index
 
@@ -140,6 +144,7 @@ Route index (full shapes in `contracts/openapi.json`):
 | Community | `GET/POST quizzes/:id/comments`, `DELETE comments/:id`, `PUT quizzes/:id/rating`, `POST/DELETE quizzes/:id/favorite`, `GET me/favorites`, `POST reports` |
 | Modes | `GET/POST modes`, `GET modes/mine`, `GET modes/:ref`, `PATCH/DELETE modes/:id`, `POST modes/:id/publish` |
 | Playlists | `GET/POST playlists`, `GET playlists/mine`, `GET/PATCH/DELETE playlists/:id` |
+| AI packs | `POST packs/ai`, `GET packs/ai/mine`, `GET packs/ai/:id`, `POST packs/ai/:id/feedback` |
 | Studio | `GET/POST studio/quizzes`, `GET/DELETE studio/quizzes/:id`, `PUT …/draft`, `POST …/publish`, `POST …/ai-draft`, `GET …/analytics`, `GET/POST …/collaborators`, `DELETE …/collaborators/:userId`, `GET …/versions`, `GET …/versions/:n`, `POST …/versions/:n/restore`; `POST studio/imports/parse`, `imports/document`, `imports/photo`, `imports/voice`; `POST studio/aliases`, `studio/grid/slots`, `studio/grid/clues`, `studio/images/:mediaId/suggest`; `GET studio/voices`, `POST studio/tts` |
 | Media | `POST media/presign`, `media/:id/complete`; `GET/DELETE media/:id` |
 | Rooms and matches | `POST rooms`, `GET rooms/mine`, `rooms/public`, `rooms/code/:code`, `rooms/:id`; `POST rooms/:id/invites`, `rooms/:id/start`, `rooms/:id/close`; `GET invites/:code`; `GET matches/:id`; `POST rooms/:id/livekit/token`, `rooms/:id/livekit/mute`, `rooms/:id/livekit/kick` |
@@ -150,6 +155,35 @@ Route index (full shapes in `contracts/openapi.json`):
 | Analytics | `POST analytics/events` |
 
 Admin routes (`/api/admin/*`) exist for the web console and are not part of the app.
+
+### 4.1 Localization
+
+| Locale | Meaning | Notes |
+|---|---|---|
+| `ar-EG` | Egyptian Arabic | the default for new users and for requests without a preference |
+| `ar` | Modern Standard Arabic (fusha) | replaces the old `ar-SA`; legacy `ar-SA` is accepted anywhere and stored as `ar` |
+| `en` | English | |
+
+- Resolution for everything the server writes: an explicit `?lang=` (content only) > `user.locale`
+  > `Accept-Language` > `ar-EG`. Send `Accept-Language` on every request so sign-up, login and
+  password-reset responses already come back in the device language; after sign-in the saved
+  preference wins over the header.
+- Switch with `PATCH /api/auth/me { locale }`. The socket reads the locale once at connect, so
+  reconnect it after changing the preference.
+- Localized by the server: error `message` (switch on `code`, show `message`), emails, push and
+  `notify` text (recipient's locale), the AI host's lines and voice and the match recap (the room
+  `lang`, shared by everyone in the room), the referee `reason` (your locale), official mode
+  `name`/`description`, `name` on categories, subcategories and maps, `name`/`description` on
+  badges, `title` on daily missions, plan `name`/`description`/`features`, and the moderation
+  message on a rejected media asset.
+- Not localized: user-written content (quiz titles, prompts, comments, user-made modes). Catalogue
+  rows keep their `*Ar`/`*En` pairs; the resolved field is the Arabic text for both Arabic locales
+  and the English text for `en`.
+- Content language is separate from the UI locale: a quiz, room or Daily Dose has its own `lang`.
+  `GET /api/daily` without `?lang=` uses the user's locale, and mission progress always lands on
+  the user's own locale. Search, discovery and the public lobby treat a missing `lang` as "all".
+- `settings.hostVoice` must be an id from `GET /api/studio/voices` for the room `lang`; anything
+  else is `INVALID_ROOM_SETTINGS` with `errors[]`.
 
 ## 5. Quiz document and rendering spec
 
@@ -231,6 +265,9 @@ is Sporcle's most common complaint and our main differentiator in the typed form
   "answers": [{ "itemId": "i1", "payload": { "text": "القاهرة" }, "latencyMs": 2300, "wager": 300 }] }
 ```
 
+`context` is `SOLO`, `DAILY` or `PACK`; a pack play also sends `packId` (section 11.5) so the
+pack marks the quiz as played.
+
 Response: `{ playId, score, maxScore, correct, total, bestStreak, xpAwarded, rank, perItem: [{ itemId, points, isCorrect, closeness, streak, reveal }], progress: { streak, missions }, bingo }`.
 
 Rules the server applies: duplicate `itemId` → 400; unanswered items count as wrong; after a
@@ -261,7 +298,8 @@ normalizer, so one implementation serves three inputs.
 
 ## 7. Modes
 
-`GET /api/modes?format=` (official first), `GET /api/modes/:idOrSlug`. Official slugs:
+`GET /api/modes?format=` (official first), `GET /api/modes/:idOrSlug`. Official modes return
+`name` and `description` in your locale; user-made modes come back as written. Official slugs:
 `classic`, `minefield`, `forced-order`, `random-order`, `sudden-death`, `speed-run`,
 `wager-party`, `buzzer`, `live-5`, `showdown`, `trivia-bingo`. Rules schema:
 `contracts/schemas/mode-rules.schema.json`.
@@ -345,7 +383,8 @@ Match loop:
   on, plus `progress` (streak, missions, xp) and `badge:unlocked` asynchronously.
 - The AI host: `match:host_line { text, mood, audioUrl }` at round intros, reveals, streaks and
   the podium; play `audioUrl` when present (Azure voice, cached), otherwise show the text with
-  the host character. Voice is picked from the room `lang`, or `settings.hostVoice`.
+  the host character. The host speaks the room `lang` for everyone; the voice is that language's
+  default or `settings.hostVoice` (validated against `GET /api/studio/voices`).
 - Team mode (`rules.team.enabled`): players are assigned round-robin to teams at start
   (`match:started.players[].team`); podium and leaderboard carry `teams[] { team, score, members }`.
 - Trivia Bingo live: each player receives a private `match:bingo_card { size, cells, marked, lines }`
@@ -437,7 +476,8 @@ be used in a quiz, so show its `error` to the creator.
   recognition first and call these on low confidence; in Showdown and live matches the server
   result is authoritative.
 - On the result screen of a typed item offer "I typed X, it should have counted":
-  `POST /api/quizzes/:id/disputes { itemId, typed, version? }` → `{ accepted, source: match | fuzzy | ai | rules, alias, reason }`.
+  `POST /api/quizzes/:id/disputes { itemId, typed, version? }` → `{ accepted, source: match | fuzzy | ai | rules, alias, reason }`
+  (`reason` is written in your locale).
   When accepted the alias is added to the live version for everyone (re-fetch `answerKeys`
   before replaying). `DISPUTE_LIMIT` (403) after 20 disputes per day; `NOT_TYPED` for non-text items.
 
@@ -454,6 +494,35 @@ be used in a quiz, so show its `error` to the creator.
   `GET /api/creators/:username`, `GET /api/categories` (categories with subcategories, Arabic
   and English names), playlists (`GET/POST /api/playlists`, `GET /api/playlists/mine`,
   `GET/PATCH/DELETE /api/playlists/:id`; create and update take `{ title, description?, isPublic?, quizIds? }`).
+
+### 11.5 AI packs ("surprise me")
+
+A pack is a themed bundle of 3–5 quizzes the backend assembles for one player: quizzes from the
+catalogue they have not played, plus at most one quiz written for them by the AI. Show the entry
+point only when the `ai_packs` flag is explicitly `true` (403 `AI_PACKS_OFF` otherwise).
+
+- `POST /api/packs/ai { lang?, categoryId? }` → a pack object. `status` is `READY` when the
+  rules fallback built it on the spot (guests, used-up daily quota, AI off), or `PENDING` while
+  the AI builds it: poll `GET /api/packs/ai/:id` every few seconds or wait for the `notify`
+  event / push with `data.kind = "pack_ready"` or `"pack_failed"` (`data.packId`, `data.status`).
+  409 `AI_PACK_PENDING` while one is in flight; one request per 10 s. `categoryId` (from
+  `GET /api/categories`) constrains the theme; the AI still picks the subcategory.
+- Pack object: `{ id, status: PENDING|READY|FAILED|EXPIRED, generator: AI|RULES, lang, title,
+  description, theme: { category, subcategory }, items: [{ order, source: CATALOGUE|SHELF|GENERATED,
+  played, playedAt, reaction, quiz: card }], progress: { played, total }, reaction,
+  degradedReason, failReason, expiresAt, createdAt }`. `source: GENERATED` (and `SHELF`, a quiz
+  written for another player's pack) have `quiz.isAiGenerated: true` and author `lamma_ai`:
+  label them "written by Lamma AI". `degradedReason` explains a pack with fewer or no generated
+  quizzes (`quota`, `guest`, `ai_unavailable`, `global_cap`, `rejected: …`); it is informational.
+- Play an item with the normal flow: `GET /api/quizzes/:id` (generated quizzes open only for
+  the player who received them), then `POST /api/quizzes/:id/plays` with `context: "PACK"` and
+  `packId`. Pack plays feed streaks, missions and badges; they never enter public leaderboards
+  for generated quizzes.
+- `POST /api/packs/ai/:id/feedback { reaction: up|down, quizId?, reason?: wrong_answer|offensive|boring|other }`.
+  Without `quizId` it rates the pack; with one it rates that quiz. A `down` with
+  `wrong_answer` or `offensive` on a generated quiz opens a report automatically.
+- `GET /api/packs/ai/mine?cursor=&limit=` lists the player's packs, newest first; packs expire
+  after 7 days (`EXPIRED`).
 
 ## 12. Social, push and presence
 
@@ -472,11 +541,13 @@ URL). Resolve a link with `GET /api/invites/:code` or `GET /api/rooms/code/:code
 online and as a push (`data.kind = invite`, `data.roomCode`, `data.inviteCode`) otherwise;
 `delivery` (`socket`, `push`, `skipped`) says which.
 
-Push: register the FCM token with `POST /api/push/devices { token, platform: IOS|ANDROID, lang }`,
+Push: register the FCM token with `POST /api/push/devices { token, platform: IOS|ANDROID, lang }`
+(`lang` is informational; notification text follows `user.locale`),
 remove it with `DELETE /api/push/devices/:token`. While the socket is connected notifications
 arrive as the `notify` socket event instead of a push. `data.kind` is one of `invite`,
 `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`,
-`friend_joined_app`, `generic`; deep-link on `data.roomCode` / `data.inviteCode` when present.
+`friend_joined_app`, `pack_ready`, `pack_failed`, `generic`; deep-link on `data.roomCode` / `data.inviteCode`
+when present and open the pack on `data.packId`.
 
 ## 13. Gamification
 
@@ -484,7 +555,7 @@ arrive as the `notify` socket event instead of a push. `data.kind` is one of `in
 (`atRisk` means play today or lose it; freezes cover one missed day), `GET /api/me/badges`
 (every definition with `level`, `value`, `nextThreshold`, `unlockedAt`, grouped by `category`:
 PLAY, CREATE, STREAK, SOCIAL, LIVE, SHOWDOWN, DATE, SPECIAL; 140 today), `GET /api/leagues/me`,
-`POST /api/leagues/preference { enabled }`, `GET /api/daily?lang=` (today's quiz, `modeId`, three
+`POST /api/leagues/preference { enabled }`, `GET /api/daily?lang=` (defaults to your locale; today's quiz, `modeId`, three
 missions with progress; play it with `context: "DAILY"`). Every play response carries
 `progress.streak` and `progress.missions`; socket events `badge:unlocked` and `progress` arrive
 asynchronously after plays and matches, so refresh the relevant screens on them. Date badges
@@ -535,13 +606,20 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.3 | Create a quiz per format in the studio; upload image and audio (`tools/smoke-media.ts`); publish to the Lab; comments, ratings, favorites, search, discover (`tools/smoke-platform.ts`). |
 | v0.4–0.5 | Join a room, play a synchronized match to the podium; reconnect mid-item; LiveKit call; Showdown and bot; friends and presence; push devices (`tools/smoke-live.ts`). |
 | v0.6 | Progress, streak, badges, leagues, Daily Dose and missions, playlists, analytics (`tools/smoke-gamification.ts`). |
-| v0.7 (current) | Refresh rotation, logout, age gate (`tools/smoke-auth-hardening.ts`); entitlements and flag-off checkout (`tools/smoke-payments.ts`); promote mid-match, auto-rematch, offline invite push (`tools/smoke-live.ts`); Trivia Bingo solo and live, team mode (`tools/smoke-modes.ts`); creator helpers, collaborators, versions, analytics, AI referee (`tools/smoke-studio-helpers.ts`); 140 badges. |
+| v0.8 (current) | AI packs: request, poll or `pack_ready`, play with `context: "PACK"`, feedback (`tools/smoke-packs.ts`). |
+| v0.7 | Refresh rotation, logout, age gate (`tools/smoke-auth-hardening.ts`); entitlements and flag-off checkout (`tools/smoke-payments.ts`); promote mid-match, auto-rematch, offline invite push (`tools/smoke-live.ts`); Trivia Bingo solo and live, team mode (`tools/smoke-modes.ts`); creator helpers, collaborators, versions, analytics, AI referee (`tools/smoke-studio-helpers.ts`); 140 badges. |
 
 Running a smoke: `npx ts-node -P tsconfig.seed.json tools/smoke-live.ts --base http://localhost:3100/api`.
 Each prints every check and ends with `… SMOKE PASSED`. Load reference: `k6 run tools/load/k6-live.js`
 drove 80 phones through 10 full matches with p95 join ack 15 ms, answer ack 18 ms, fan-out 1 ms.
 
 ## Appendix A. Error codes
+
+`code` is stable; `message` is localized and displayable. Generic fallbacks when a response has
+no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONFLICT`,
+`PAYLOAD_TOO_LARGE`, `RATE_LIMITED`, `INTERNAL`, `SERVICE_UNAVAILABLE`; validation failures are
+`VALIDATION` with `details[]`. Every other failure carries a specific code (`QUIZ_NOT_FOUND`,
+`ROOM_NOT_FOUND`, `INVALID_CREDENTIALS`, …); the full list is `src/i18n/messages/errors/*.ts`.
 
 | Code | Where | Meaning |
 |---|---|---|
@@ -553,7 +631,8 @@ drove 80 phones through 10 full matches with p95 join ack 15 ms, answer ack 18 m
 | `BINGO_CARD_REQUIRED`, `BINGO_POOL_TOO_SMALL`, `MODE_NOT_BINGO` | Bingo | deal a card first; pool under 2×2; wrong mode |
 | `DISPUTE_LIMIT`, `NOT_TYPED` | referee | 20 per day; only typed items |
 | `AI_UNAVAILABLE`, `SPEECH_UNAVAILABLE` | AI / speech | provider off or down; show the manual path |
-| `HTTP_404` | sockets | the room, match or quiz no longer exists |
+| `AI_PACKS_OFF`, `AI_PACK_PENDING`, `PACK_NOT_FOUND`, `QUIZ_NOT_IN_PACK`, `CATEGORY_NOT_FOUND` | AI packs | flag off (hide the entry point); a pack is already being built (show it); not yours or expired; feedback for a quiz outside the pack; unknown `categoryId` |
+| `HTTP_<status>` | sockets | only for a body without a code; rooms, matches and quizzes answer specific `*_NOT_FOUND` codes |
 
 ## Appendix B. A room match, event by event
 

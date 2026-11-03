@@ -6,7 +6,7 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import { SUPPORTED_LOCALES } from '../../common/constants/locales';
+import { IsLocale } from '../../i18n';
 
 class MatchContextDto {
   @IsOptional()
@@ -24,7 +24,7 @@ class MatchContextDto {
   itemId?: string;
 
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   lang?: string;
 }
 

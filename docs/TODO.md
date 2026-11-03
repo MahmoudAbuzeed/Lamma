@@ -44,13 +44,21 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [x] k6 load script for sockets and REST — `tools/load/k6-live.js` (`k6 run tools/load/k6-live.js -e ROOMS=10 -e PLAYERS=8`); local run 2026-11-03: 80 VUs, 10 matches to podium, 570/570 checks, p95 join 15 ms / answer ack 18 ms / fan-out 1 ms, 0 errors
 - [x] `docs/ARCHITECTURE.md`; handoff v0.7; contracts 0.7.1 (CHANGELOG + openapi 134 paths)
 - [x] Product named Lamma (لمّة): Swagger title, mail sender and templates, admin console, package names, docs; contracts 0.7.1
+- [x] Identifiers renamed trivia → lamma (2026-11-03): repo folder `lamma-backend`, compose containers/volumes/Postgres credentials, CI and `deploy-backend.yml` names, infra stack `live/lamma-prod`, JWT kid defaults, temp-dir prefix. The `trivia-bingo` mode slug and the generic noun stay
+- [x] Localization (2026-11-03): locales `ar-EG` (default) / `ar` (fusha, replaces `ar-SA`) / `en`; `src/i18n` catalogues; errors localized by `code`; mail (RTL), push, host lines, AI prompts, catalogue fields, plans; `ar-SA` data migration; contracts 0.8.0; `tools/smoke-i18n.ts`
 - [x] Prisma upgrade evaluation (5.22 → latest) — see `docs/ARCHITECTURE.md` §10: go 5→6→7 before production; 8 is still an RC; seeds must leave CommonJS first
 
 ## 9. Infrastructure as code
-- [x] Terragrunt/OpenTofu stack in `architecto-infra` — `live/trivia-prod/` (14 units) + 9 new parameterised modules (`sg-app`, `alb-ws`, `ecs-service-ws`, `iam-task-role`, `elasticache-redis`, `rds-postgres`, `s3-private-bucket`, `dns-alb-records`, `github-deploy-role`); all `tofu validate` clean, HCL formatted, **not applied** (domain/cert/LiveKit placeholders in `env.hcl`; bootstrap order in its README)
+- [x] Terragrunt/OpenTofu stack in `architecto-infra` — `live/lamma-prod/` (14 units) + 9 new parameterised modules (`sg-app`, `alb-ws`, `ecs-service-ws`, `iam-task-role`, `elasticache-redis`, `rds-postgres`, `s3-private-bucket`, `dns-alb-records`, `github-deploy-role`); all `tofu validate` clean, HCL formatted, **not applied** (domain/cert/LiveKit placeholders in `env.hcl`; bootstrap order in its README)
 
 ## 10. Optional
 - [x] Minimal admin web console (React/Vite) in `admin/` — login (admin only), overview + AI usage, users (trust, ban, grant Pro days), feature flags, review queue, reports, audit log. `cd admin && npm install && npm run dev` (port 5180, proxies `/api` to 127.0.0.1:3100); `npm run build` in CI. Build verified; the browser pass against the API was blocked by the local Docker hang below.
 
-## Local environment note (2026-11-03, end of session)
-- Docker Desktop wedged after the disk filled during OpenTofu provider downloads (freed since; 2.4 GB free). Symptoms: `docker ps`/`docker info` hang, Postgres on 5434 stops answering, the API (still running) stalls on every DB-backed request. Fix on your side: quit and reopen Docker Desktop (or `docker system prune` to shrink the 59.6 GB VM disk), then `docker compose up -d postgres redis livekit` and restart the API. Every smoke in `tools/` passed before the hang.
+## 11. AI packs ("surprise me", 2026-11-03)
+- [x] `pack` module: `POST /packs/ai`, `GET /packs/ai/:id`, `GET /packs/ai/mine`, feedback, admin list + retract, console page; `ai_packs` flag (fail-closed, seeded off); `lamma_ai` system author; two migrations (`PlayContext.PACK`, `AiPack`/`AiPackItem`); worker on `ai-pack`; hourly sweep; `tools/smoke-packs.ts` in CI; contracts 0.8.0; handoff v0.8
+- [ ] Real-service check of an AI pack (theme pick, generation, verifier) — **needs you**: with `ANTHROPIC_API_KEY` exported, turn `ai_packs` on in the admin console, request a pack as a signed-in dev user, confirm a `GENERATED` item appears, is readable only by that user and absent from discover/search/daily; `tools/smoke-real-services.ts` covers it when run with keys
+- [ ] Roadmap candidates (see the plan): live host that reacts, group packs for rooms, explanations on every item, shareable recap cards, smarter Showdown bot
+
+## Local environment note (2026-11-03, later)
+- Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke incl. `tools/smoke-packs.ts` passes against it. Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
+- Per-route `@Throttle` limits currently key by IP for signed-in users too: the global `UserThrottlerGuard` runs before `JwtAuthGuard`, so `req.user` is unset in `getTracker()`. Worth fixing before launch (decode the bearer in the tracker).

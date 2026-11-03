@@ -21,7 +21,7 @@ import { runInBackground } from '../common/utils/run-in-background';
 import { normalizeEmail } from '../common/utils/normalize-email';
 import { emailHash, hashIp } from '../common/utils/hash';
 import { isDisposableEmail } from '../common/utils/disposable-email';
-import { DEFAULT_LOCALE } from '../common/constants/locales';
+import { coded, DEFAULT_LOCALE, Locale, t } from '../i18n';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
@@ -30,6 +30,8 @@ import { GuestDto } from './dto/guest.dto';
 export interface RequestContext {
   ip?: string;
   userAgent?: string;
+  /** Resolved from Accept-Language; the sign-up default when the body has no locale. */
+  locale?: Locale;
 }
 
 const MAX_SIGNUPS_PER_IP_24H = Number(process.env.MAX_SIGNUPS_PER_IP_24H || 5);
@@ -69,6 +71,7 @@ type PublicUserRow = Prisma.UserGetPayload<{
 
 const SOCIAL_SELECT = {
   id: true,
+  locale: true,
   isEmailVerified: true,
   googleId: true,
   appleId: true,
@@ -108,9 +111,7 @@ export class AuthService {
       where: { ipHash: hashIp(ip), succeeded: true, createdAt: { gte: since } },
     });
     if (count >= MAX_SIGNUPS_PER_IP_24H) {
-      throw new ForbiddenException(
-        'Too many accounts have been created from this network recently. Please try again later.',
-      );
+      throw new ForbiddenException(coded('SIGNUP_VELOCITY'));
     }
   }
 
@@ -132,9 +133,7 @@ export class AuthService {
   private assertNotDisposable(email: string): void {
     if (!this.featureFlags.isEnabled('signup_block_disposable')) return;
     if (isDisposableEmail(email)) {
-      throw new BadRequestException(
-        'Please sign up with a permanent email address.',
-      );
+      throw new BadRequestException(coded('DISPOSABLE_EMAIL'));
     }
   }
 
@@ -144,12 +143,10 @@ export class AuthService {
     const normalizedEmail = normalizeEmail(dto.email);
 
     if (!this.pow.verify(dto.powSolution)) {
-      throw new BadRequestException(
-        'Verification failed. Please retry the challenge.',
-      );
+      throw new BadRequestException(coded('POW_FAILED'));
     }
     if (!(await this.turnstile.verify(dto.turnstileToken, ctx.ip))) {
-      throw new BadRequestException('CAPTCHA verification failed.');
+      throw new BadRequestException(coded('CAPTCHA_FAILED'));
     }
     this.assertNotDisposable(dto.email);
     await this.assertSignupVelocity(ctx.ip);
@@ -158,10 +155,12 @@ export class AuthService {
       where: { OR: [{ email: dto.email }, { normalizedEmail }] },
       select: { id: true },
     });
-    if (existing) throw new ConflictException('Email already registered');
+    if (existing)
+      throw new ConflictException(coded('EMAIL_ALREADY_REGISTERED'));
 
     const hashedPassword = await bcrypt.hash(dto.password, 12);
     const otp = sixDigits();
+    const locale = dto.locale ?? ctx.locale ?? DEFAULT_LOCALE;
 
     const user = await this.prisma.user.create({
       data: {
@@ -169,7 +168,7 @@ export class AuthService {
         email: dto.email,
         normalizedEmail,
         password: hashedPassword,
-        locale: dto.locale ?? DEFAULT_LOCALE,
+        locale,
         country: dto.country?.toUpperCase(),
         signupSource: dto.signupSource,
         ageConfirmedAt: dto.ageConfirmed ? new Date() : null,
@@ -181,7 +180,7 @@ export class AuthService {
 
     await this.recordSignupAttempt(normalizedEmail, true, ctx.ip);
     runInBackground(
-      this.mailService.sendOtpEmail(user.email, user.name, otp),
+      this.mailService.sendOtpEmail(user.email, user.name, otp, locale),
       'mail.sendOtpEmail.register',
     );
     runInBackground(
@@ -197,8 +196,7 @@ export class AuthService {
     );
 
     return {
-      message:
-        'Registration successful. Verify your email with the code we sent.',
+      message: t(locale, 'auth.registered'),
       email: user.email,
       requiresVerification: true,
     };
@@ -206,15 +204,13 @@ export class AuthService {
 
   async verifyOtp(email: string, otp: string, ctx: RequestContext = {}) {
     const user = await this.prisma.user.findUnique({ where: { email } });
-    if (!user) throw new BadRequestException('Invalid or expired code');
+    if (!user) throw new BadRequestException(coded('OTP_INVALID'));
 
     if (user.otpLockedUntil && user.otpLockedUntil > new Date()) {
       const mins = Math.ceil(
         (user.otpLockedUntil.getTime() - Date.now()) / 60000,
       );
-      throw new ForbiddenException(
-        `Too many incorrect codes. Try again in ${mins} minute(s).`,
-      );
+      throw new ForbiddenException(coded('OTP_LOCKED', { mins }));
     }
 
     const valid =
@@ -234,7 +230,7 @@ export class AuthService {
           }),
         },
       });
-      throw new BadRequestException('Invalid or expired code');
+      throw new BadRequestException(coded('OTP_INVALID'));
     }
 
     await this.prisma.user.update({
@@ -249,7 +245,7 @@ export class AuthService {
     });
 
     runInBackground(
-      this.mailService.sendWelcomeEmail(user.email, user.name),
+      this.mailService.sendWelcomeEmail(user.email, user.name, user.locale),
       'mail.sendWelcomeEmail.verify',
     );
     runInBackground(
@@ -274,16 +270,21 @@ export class AuthService {
     return this.session(user.id, true);
   }
 
-  async resendOtp(email: string) {
-    const generic = {
-      message: 'If an account exists, a new code has been sent.',
-    };
+  async resendOtp(email: string, locale?: unknown) {
+    const generic = { message: t(locale, 'auth.otp_resent') };
     const user = await this.prisma.user.findUnique({
       where: { email },
-      select: { id: true, email: true, name: true, isEmailVerified: true },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        locale: true,
+        isEmailVerified: true,
+      },
     });
     if (!user) return generic;
-    if (user.isEmailVerified) return { message: 'Email is already verified' };
+    if (user.isEmailVerified)
+      return { message: t(locale, 'auth.email_already_verified') };
 
     const otp = sixDigits();
     await this.prisma.user.update({
@@ -294,7 +295,7 @@ export class AuthService {
       },
     });
     runInBackground(
-      this.mailService.sendOtpEmail(user.email, user.name, otp),
+      this.mailService.sendOtpEmail(user.email, user.name, otp, user.locale),
       'mail.sendOtpEmail.resend',
     );
     return generic;
@@ -307,14 +308,12 @@ export class AuthService {
       where: { email: dto.email },
     });
     if (!user || user.isGuest) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedException(coded('INVALID_CREDENTIALS'));
     }
 
     if (user.lockedUntil && user.lockedUntil > new Date()) {
       const mins = Math.ceil((user.lockedUntil.getTime() - Date.now()) / 60000);
-      throw new ForbiddenException(
-        `Account locked. Try again after ${mins} minute(s).`,
-      );
+      throw new ForbiddenException(coded('ACCOUNT_LOCKED', { mins }));
     }
 
     const ok = await bcrypt.compare(dto.password, user.password);
@@ -342,11 +341,16 @@ export class AuthService {
       );
       if (locked) {
         runInBackground(
-          this.mailService.sendAccountLockedEmail(user.email, user.name),
+          this.mailService.sendAccountLockedEmail(
+            user.email,
+            user.name,
+            { attempts: LOGIN_MAX_ATTEMPTS, minutes: LOGIN_LOCK_MINUTES },
+            user.locale,
+          ),
           'mail.sendAccountLockedEmail',
         );
       }
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedException(coded('INVALID_CREDENTIALS'));
     }
 
     if (user.failedLoginAttempts > 0 || user.lockedUntil) {
@@ -366,13 +370,13 @@ export class AuthService {
         },
       });
       runInBackground(
-        this.mailService.sendOtpEmail(user.email, user.name, otp),
+        this.mailService.sendOtpEmail(user.email, user.name, otp, user.locale),
         'mail.sendOtpEmail.loginUnverified',
       );
       return {
         requiresVerification: true,
         email: user.email,
-        message: 'Email not verified. A new code has been sent.',
+        message: t(ctx.locale, 'auth.email_unverified_code_sent'),
       };
     }
 
@@ -402,28 +406,29 @@ export class AuthService {
     try {
       payload = await this.jwtService.verifyAsync(refreshToken);
     } catch {
-      throw new UnauthorizedException('Invalid or expired refresh token');
+      throw new UnauthorizedException(coded('REFRESH_INVALID'));
     }
     if (payload.typ !== 'refresh') {
-      throw new UnauthorizedException('Not a refresh token');
+      throw new UnauthorizedException(coded('REFRESH_NOT_REFRESH'));
     }
     if (
       payload.jti &&
       (await this.redis.client.exists(`auth:deny:${payload.jti}`))
     ) {
-      throw new UnauthorizedException('Refresh token was revoked');
+      throw new UnauthorizedException(coded('REFRESH_REVOKED'));
     }
     const revokedAt = Number(
       (await this.redis.client.get(`auth:revoked:${payload.sub}`)) ?? 0,
     );
     if (revokedAt && (payload.iat ?? 0) * 1000 < revokedAt) {
-      throw new UnauthorizedException('Session was signed out');
+      throw new UnauthorizedException(coded('SESSION_SIGNED_OUT'));
     }
     const user = await this.prisma.user.findUnique({
       where: { id: payload.sub },
       select: { id: true, isBanned: true },
     });
-    if (!user || user.isBanned) throw new UnauthorizedException();
+    if (!user || user.isBanned)
+      throw new UnauthorizedException(coded('UNAUTHORIZED'));
     // Rotation: the token just used can never be used again.
     if (payload.jti) await this.denylist(payload.jti, payload.exp);
     return this.session(user.id, false);
@@ -475,7 +480,7 @@ export class AuthService {
 
   async createGuest(dto: GuestDto, ctx: RequestContext = {}) {
     if (!this.featureFlags.isEnabled('guest_play')) {
-      throw new ForbiddenException('Guest play is disabled');
+      throw new ForbiddenException(coded('GUEST_PLAY_OFF'));
     }
     await this.assertSignupVelocity(ctx.ip);
     const id = crypto.randomUUID();
@@ -487,7 +492,7 @@ export class AuthService {
         normalizedEmail: email,
         password: await bcrypt.hash(crypto.randomBytes(32).toString('hex'), 10),
         name: dto.name?.trim() || 'Guest',
-        locale: dto.locale ?? DEFAULT_LOCALE,
+        locale: dto.locale ?? ctx.locale ?? DEFAULT_LOCALE,
         country: dto.country?.toUpperCase(),
         isGuest: true,
         isEmailVerified: true,
@@ -552,7 +557,7 @@ export class AuthService {
     guestUserId?: string,
     ageConfirmed?: boolean,
   ) {
-    if (!p.email) throw new BadRequestException('Account has no email');
+    if (!p.email) throw new BadRequestException(coded('SOCIAL_NO_EMAIL'));
     const normalizedEmail = normalizeEmail(p.email);
     const providerWhere =
       p.providerField === 'googleId'
@@ -607,6 +612,7 @@ export class AuthService {
               crypto.randomBytes(32).toString('hex'),
               10,
             ),
+            locale: ctx.locale ?? DEFAULT_LOCALE,
             isEmailVerified: true,
             ...(ageConfirmed && { ageConfirmedAt: new Date() }),
           },
@@ -616,7 +622,11 @@ export class AuthService {
       }
 
       runInBackground(
-        this.mailService.sendWelcomeEmail(p.email, p.name || 'there'),
+        this.mailService.sendWelcomeEmail(
+          p.email,
+          p.name || 'there',
+          user.locale,
+        ),
         `mail.sendWelcomeEmail.${p.method}`,
       );
       runInBackground(
@@ -666,13 +676,17 @@ export class AuthService {
 
   // ─── Password reset (code based, no web link) ─────────────────────
 
-  async forgotPassword(email: string) {
-    const generic = {
-      message: 'If an account exists, a reset code has been sent.',
-    };
+  async forgotPassword(email: string, locale?: unknown) {
+    const generic = { message: t(locale, 'auth.reset_code_sent') };
     const user = await this.prisma.user.findUnique({
       where: { email },
-      select: { id: true, email: true, name: true, isGuest: true },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        locale: true,
+        isGuest: true,
+      },
     });
     if (!user || user.isGuest) return generic;
     const code = sixDigits();
@@ -684,13 +698,23 @@ export class AuthService {
       },
     });
     runInBackground(
-      this.mailService.sendPasswordResetCodeEmail(user.email, user.name, code),
+      this.mailService.sendPasswordResetCodeEmail(
+        user.email,
+        user.name,
+        code,
+        user.locale,
+      ),
       'mail.sendPasswordResetCodeEmail',
     );
     return generic;
   }
 
-  async resetPassword(email: string, code: string, newPassword: string) {
+  async resetPassword(
+    email: string,
+    code: string,
+    newPassword: string,
+    locale?: unknown,
+  ) {
     const user = await this.prisma.user.findUnique({ where: { email } });
     const valid =
       user &&
@@ -698,7 +722,7 @@ export class AuthService {
       user.passwordResetToken === code &&
       user.passwordResetExpiry &&
       user.passwordResetExpiry >= new Date();
-    if (!valid) throw new BadRequestException('Invalid or expired code');
+    if (!valid) throw new BadRequestException(coded('OTP_INVALID'));
 
     await this.prisma.user.update({
       where: { id: user.id },
@@ -712,10 +736,14 @@ export class AuthService {
       },
     });
     runInBackground(
-      this.mailService.sendPasswordChangedEmail(user.email, user.name),
+      this.mailService.sendPasswordChangedEmail(
+        user.email,
+        user.name,
+        user.locale,
+      ),
       'mail.sendPasswordChangedEmail',
     );
-    return { message: 'Password updated' };
+    return { message: t(locale, 'auth.password_updated') };
   }
 
   // ─── Profile ──────────────────────────────────────────────────────
@@ -725,7 +753,7 @@ export class AuthService {
       where: { id: userId },
       select: PUBLIC_USER_SELECT,
     });
-    if (!user) throw new UnauthorizedException();
+    if (!user) throw new UnauthorizedException(coded('UNAUTHORIZED'));
     return this.toPublicUser(user);
   }
 
@@ -735,7 +763,7 @@ export class AuthService {
         where: { username: dto.username, NOT: { id: userId } },
         select: { id: true },
       });
-      if (taken) throw new ConflictException('Username is taken');
+      if (taken) throw new ConflictException(coded('USERNAME_TAKEN'));
     }
     const user = await this.prisma.user.update({
       where: { id: userId },
@@ -762,9 +790,15 @@ export class AuthService {
   async deleteAccount(userId: string, ctx: RequestContext = {}) {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
-      select: { id: true, email: true, name: true, isGuest: true },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        locale: true,
+        isGuest: true,
+      },
     });
-    if (!user) throw new UnauthorizedException();
+    if (!user) throw new UnauthorizedException(coded('UNAUTHORIZED'));
 
     if (!user.isGuest) {
       const hash = emailHash(user.email);
@@ -797,7 +831,11 @@ export class AuthService {
     );
     if (!user.isGuest) {
       runInBackground(
-        this.mailService.sendAccountDeletedEmail(user.email, user.name),
+        this.mailService.sendAccountDeletedEmail(
+          user.email,
+          user.name,
+          user.locale,
+        ),
         'mail.sendAccountDeletedEmail',
       );
     }
@@ -825,7 +863,7 @@ export class AuthService {
       where: { id: userId },
       select: PUBLIC_USER_SELECT,
     });
-    if (!user) throw new UnauthorizedException();
+    if (!user) throw new UnauthorizedException(coded('UNAUTHORIZED'));
     const tokens = await this.generateTokens(user.id, user.email);
     if (stampLogin) {
       runInBackground(

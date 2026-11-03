@@ -1,0 +1,125 @@
+import { defineMessages } from '../../translator';
+
+/** Rooms, matches, Showdown, audio/video, social. */
+export const liveErrors = defineMessages({
+  INVALID_ROOM_SETTINGS: {
+    'ar-EG': 'إعدادات الأوضة مش صحيحة.',
+    ar: 'إعدادات الغرفة غير صالحة.',
+    en: 'Invalid room settings.',
+  },
+  ROOM_SIZE_PLAN: {
+    'ar-EG': 'الأوضة بتاخد لحد {max} لاعيبة على خطتك الحالية.',
+    ar: 'تقتصر الغرف على {max} لاعبين في خطتك الحالية.',
+    en: 'Rooms are limited to {max} players on your plan.',
+  },
+  ROOMS_OFF: {
+    'ar-EG': 'الأوض مش متاحة دلوقتي.',
+    ar: 'الغرف غير متاحة حاليًا.',
+    en: 'Rooms are unavailable.',
+  },
+  PUBLIC_ROOMS_OFF: {
+    'ar-EG': 'الأوض العامة مش متاحة دلوقتي.',
+    ar: 'الغرف العامة غير متاحة حاليًا.',
+    en: 'Public rooms are unavailable.',
+  },
+  ROOM_PRIVATE: {
+    'ar-EG': 'الأوضة دي خاصة، محتاج دعوة.',
+    ar: 'هذه الغرفة خاصة وتحتاج إلى دعوة.',
+    en: 'This room is private.',
+  },
+  ROOM_FULL: {
+    'ar-EG': 'الأوضة كاملة.',
+    ar: 'الغرفة ممتلئة.',
+    en: 'Room is full.',
+  },
+  NOT_HOST: {
+    'ar-EG': 'الهوست بس اللي يقدر يعمل كده.',
+    ar: 'المضيف فقط من يمكنه ذلك.',
+    en: 'Host only.',
+  },
+  MATCH_RUNNING: {
+    'ar-EG': 'في ماتش شغال دلوقتي.',
+    ar: 'هناك مباراة جارية بالفعل.',
+    en: 'A match is already running.',
+  },
+  NO_PLAYERS: {
+    'ar-EG': 'مفيش لاعيبة متصلين.',
+    ar: 'لا يوجد لاعبون متصلون.',
+    en: 'No connected players.',
+  },
+  SHOWDOWN_OFF: {
+    'ar-EG': 'شو داون مش متاح دلوقتي.',
+    ar: 'شو داون غير متاح حاليًا.',
+    en: 'Showdown is unavailable.',
+  },
+  LIVEKIT_OFF: {
+    'ar-EG': 'الصوت والفيديو مش متاحين.',
+    ar: 'الصوت والفيديو غير متاحين.',
+    en: 'Audio/video is not configured.',
+  },
+  ROOM_NOT_FOUND: {
+    'ar-EG': 'الأوضة دي مش موجودة أو اتقفلت.',
+    ar: 'هذه الغرفة غير موجودة أو أُغلقت.',
+    en: 'Room not found.',
+  },
+  ROOM_CODE_UNAVAILABLE: {
+    'ar-EG': 'معرفناش نعمل كود للأوضة، جرب تاني.',
+    ar: 'تعذّر إنشاء رمز للغرفة، حاول مجددًا.',
+    en: 'Could not allocate a room code.',
+  },
+  CANNOT_KICK_SELF: {
+    'ar-EG': 'عشان تخرج من أوضتك استخدم "خروج".',
+    ar: 'لمغادرة غرفتك استخدم "مغادرة".',
+    en: 'Use leave to exit your own room.',
+  },
+  JOIN_ROOM_FIRST: {
+    'ar-EG': 'ادخل الأوضة الأول.',
+    ar: 'انضم إلى الغرفة أولًا.',
+    en: 'Join the room first.',
+  },
+  INVITE_EXPIRED: {
+    'ar-EG': 'الدعوة دي انتهت أو مش صالحة.',
+    ar: 'انتهت صلاحية هذه الدعوة أو أنها غير صالحة.',
+    en: 'This invite has expired or is invalid.',
+  },
+  OWN_INVITE_LINK: {
+    'ar-EG': 'ده لينك الدعوة بتاعك انت.',
+    ar: 'هذا رابط الدعوة الخاص بك.',
+    en: 'That is your own invite link.',
+  },
+  QUIZ_VERSION_MISSING: {
+    'ar-EG': 'النسخة المنشورة من الكويز مش موجودة.',
+    ar: 'النسخة المنشورة من الاختبار غير موجودة.',
+    en: 'The published quiz version is missing.',
+  },
+  MATCH_NOT_FOUND: {
+    'ar-EG': 'الماتش ده مش موجود أو خلص.',
+    ar: 'هذه المباراة غير موجودة أو انتهت.',
+    en: 'Match not found.',
+  },
+  SHOWDOWN_QUIZ_UNAVAILABLE: {
+    'ar-EG': 'الكويز ده مش متاح في شو داون.',
+    ar: 'هذا الاختبار غير متاح في شو داون.',
+    en: 'This quiz is not available for Showdown.',
+  },
+  SHOWDOWN_NO_QUIZZES: {
+    'ar-EG': 'مفيش كويزات متاحة لشو داون دلوقتي.',
+    ar: 'لا توجد اختبارات متاحة لشو داون حاليًا.',
+    en: 'No quizzes are available for Showdown right now.',
+  },
+  CANNOT_FRIEND_SELF: {
+    'ar-EG': 'ده انت! مينفعش تضيف نفسك.',
+    ar: 'هذا أنت! لا يمكنك إضافة نفسك.',
+    en: 'You cannot add yourself.',
+  },
+  USER_BLOCKED: {
+    'ar-EG': 'الإجراء ده مش ممكن مع المستخدم ده.',
+    ar: 'هذا الإجراء غير ممكن مع هذا المستخدم.',
+    en: 'This action is not possible with this user.',
+  },
+  FRIEND_REQUEST_NOT_FOUND: {
+    'ar-EG': 'طلب الصداقة ده مش موجود.',
+    ar: 'طلب الصداقة هذا غير موجود.',
+    en: 'Friend request not found.',
+  },
+});

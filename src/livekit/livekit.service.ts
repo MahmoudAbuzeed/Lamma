@@ -18,6 +18,7 @@ import { FeatureFlagService } from '../feature-flag/feature-flag.service';
 import { RealtimeService } from '../realtime/realtime.service';
 import { RoomService } from '../room/room.service';
 import { EntitlementService } from '../subscription/entitlement.service';
+import { coded } from '../i18n';
 
 /**
  * Audio/video rooms. The backend only mints tokens and controls rooms; media
@@ -80,7 +81,7 @@ export class LivekitService {
       },
     });
     if (!member || member.room.status === 'CLOSED')
-      throw new NotFoundException('Join the room first');
+      throw new NotFoundException(coded('LIVEKIT_JOIN_ROOM_FIRST'));
     const settings = this.rooms.settingsOf(member.room);
     const canPublish = member.role !== 'SPECTATOR';
     const video =
@@ -176,13 +177,15 @@ export class LivekitService {
     rawBody: string,
     authorization: string | undefined,
   ): Promise<{ ok: true; event: string }> {
-    if (!this.receiver) throw new ForbiddenException('LiveKit not configured');
+    if (!this.receiver) throw new ForbiddenException(coded('LIVEKIT_OFF'));
     let event: WebhookEvent;
     try {
       event = await this.receiver.receive(rawBody, authorization ?? '');
     } catch (err) {
       throw new UnauthorizedException(
-        `Invalid webhook signature: ${(err as Error).message}`,
+        coded('WEBHOOK_SIGNATURE_INVALID', undefined, {
+          details: [(err as Error).message],
+        }),
       );
     }
     const roomName = event.room?.name ?? '';

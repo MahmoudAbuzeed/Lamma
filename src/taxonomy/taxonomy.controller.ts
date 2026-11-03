@@ -1,9 +1,20 @@
-import { Controller, Get, NotFoundException, Param } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  UseGuards,
+} from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { PrismaService } from '../prisma/prisma.service';
 import { MediaService } from '../media/media.service';
+import { coded, localizedField, ReqLocale } from '../i18n';
+import type { Locale } from '../i18n';
 
 @ApiTags('taxonomy')
+@ApiBearerAuth('bearer')
+@UseGuards(OptionalJwtAuthGuard)
 @Controller()
 export class TaxonomyController {
   constructor(
@@ -13,10 +24,11 @@ export class TaxonomyController {
 
   @Get('categories')
   @ApiOperation({
-    summary: 'Categories with subcategories (Arabic and English names)',
+    summary:
+      'Categories with subcategories (`name` in the request locale plus Arabic and English)',
   })
-  categories() {
-    return this.prisma.category.findMany({
+  async categories(@ReqLocale() locale: Locale) {
+    const rows = await this.prisma.category.findMany({
       orderBy: { order: 'asc' },
       select: {
         id: true,
@@ -37,11 +49,19 @@ export class TaxonomyController {
         },
       },
     });
+    return rows.map((c) => ({
+      ...c,
+      name: localizedField(locale, c.nameAr, c.nameEn),
+      subcategories: c.subcategories.map((s) => ({
+        ...s,
+        name: localizedField(locale, s.nameAr, s.nameEn),
+      })),
+    }));
   }
 
   @Get('maps')
-  maps() {
-    return this.prisma.mapAsset.findMany({
+  async maps(@ReqLocale() locale: Locale) {
+    const rows = await this.prisma.mapAsset.findMany({
       orderBy: { nameEn: 'asc' },
       select: {
         id: true,
@@ -51,18 +71,26 @@ export class TaxonomyController {
         isBundled: true,
       },
     });
+    return rows.map((m) => ({
+      ...m,
+      name: localizedField(locale, m.nameAr, m.nameEn),
+    }));
   }
 
   @Get('maps/:ref')
   @ApiOperation({ summary: 'Map asset: regions and the SVG URL' })
-  async map(@Param('ref') ref: string) {
+  async map(@Param('ref') ref: string, @ReqLocale() locale: Locale) {
     const map = await this.prisma.mapAsset.findFirst({
       where: { OR: [{ id: ref }, { slug: ref }] },
     });
-    if (!map) throw new NotFoundException('Map not found');
+    if (!map) throw new NotFoundException(coded('MAP_NOT_FOUND'));
     const svgUrl = this.media.isConfigured()
       ? await this.media.urlFor(map.svgKey)
       : null;
-    return { ...map, svgUrl };
+    return {
+      ...map,
+      name: localizedField(locale, map.nameAr, map.nameEn),
+      svgUrl,
+    };
   }
 }

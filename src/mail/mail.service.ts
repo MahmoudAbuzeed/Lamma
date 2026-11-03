@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as nodemailer from 'nodemailer';
 import { baseLayout as renderBaseLayout } from './mail-layout';
+import { Locale, toLocale } from '../i18n';
 import type { BuiltTemplate } from './templates/types';
 import { otpTemplate } from './templates/otp.template';
 import { welcomeTemplate } from './templates/welcome.template';
@@ -20,6 +21,8 @@ interface SendMailOptions {
   html: string;
   text?: string;
   replyTo?: string;
+  /** One-time code carried in the body, surfaced in the dry-run log. */
+  code?: string;
 }
 
 @Injectable()
@@ -60,8 +63,9 @@ export class MailService {
 
   private async send(options: SendMailOptions): Promise<void> {
     if (!this.transporter) {
+      // `code=` keeps the one-time code machine-readable in every locale.
       this.logger.log(
-        `[MAIL-DRY] To: ${options.to} | Subject: ${options.subject} | ${options.text ?? ''}`,
+        `[MAIL-DRY] To: ${options.to} | Subject: ${options.subject} | code=${options.code ?? '-'} | ${options.text ?? ''}`,
       );
       return;
     }
@@ -83,59 +87,101 @@ export class MailService {
   private async sendTemplated(
     to: string,
     template: BuiltTemplate,
+    locale: Locale,
+    meta: { code?: string } = {},
   ): Promise<void> {
     await this.send({
       to,
       subject: template.subject,
       html: renderBaseLayout(
-        { year: this.year, frontendUrl: this.appLinkBase },
+        { year: this.year, frontendUrl: this.appLinkBase, locale },
         template.theme,
         template.preheader,
         template.body,
       ),
       text: template.text,
+      ...(meta.code && { code: meta.code }),
     });
   }
 
-  async sendOtpEmail(to: string, name: string, otp: string): Promise<void> {
-    await this.sendTemplated(to, otpTemplate(name, otp));
+  async sendOtpEmail(
+    to: string,
+    name: string,
+    otp: string,
+    locale?: unknown,
+  ): Promise<void> {
+    const l = toLocale(locale);
+    await this.sendTemplated(to, otpTemplate(l, name, otp), l, { code: otp });
   }
 
-  async sendWelcomeEmail(to: string, name: string): Promise<void> {
-    await this.sendTemplated(to, welcomeTemplate(name, this.appLinkBase));
+  async sendWelcomeEmail(
+    to: string,
+    name: string,
+    locale?: unknown,
+  ): Promise<void> {
+    const l = toLocale(locale);
+    await this.sendTemplated(to, welcomeTemplate(l, name, this.appLinkBase), l);
   }
 
   async sendPasswordResetCodeEmail(
     to: string,
     name: string,
     code: string,
+    locale?: unknown,
   ): Promise<void> {
-    await this.sendTemplated(to, passwordResetCodeTemplate(name, code));
+    const l = toLocale(locale);
+    await this.sendTemplated(to, passwordResetCodeTemplate(l, name, code), l, {
+      code,
+    });
   }
 
-  async sendPasswordChangedEmail(to: string, name: string): Promise<void> {
+  async sendPasswordChangedEmail(
+    to: string,
+    name: string,
+    locale?: unknown,
+  ): Promise<void> {
+    const l = toLocale(locale);
     await this.sendTemplated(
       to,
-      passwordChangedTemplate(name, this.appLinkBase),
+      passwordChangedTemplate(l, name, this.appLinkBase),
+      l,
     );
   }
 
-  async sendAccountLockedEmail(to: string, name: string): Promise<void> {
-    await this.sendTemplated(to, accountLockedTemplate(name, this.appLinkBase));
-  }
-
-  async sendAccountDeletedEmail(to: string, name: string): Promise<void> {
+  async sendAccountLockedEmail(
+    to: string,
+    name: string,
+    lock: { attempts: number; minutes: number },
+    locale?: unknown,
+  ): Promise<void> {
+    const l = toLocale(locale);
     await this.sendTemplated(
       to,
-      accountDeletedTemplate(name, this.appLinkBase),
+      accountLockedTemplate(l, name, this.appLinkBase, lock),
+      l,
     );
   }
 
+  async sendAccountDeletedEmail(
+    to: string,
+    name: string,
+    locale?: unknown,
+  ): Promise<void> {
+    const l = toLocale(locale);
+    await this.sendTemplated(
+      to,
+      accountDeletedTemplate(l, name, this.appLinkBase),
+      l,
+    );
+  }
+
+  /** Internal notice to the team; always English. */
   async sendNewUserNotificationEmail(user: NewUserPayload): Promise<void> {
     if (!this.contactEmail) return;
     await this.sendTemplated(
       this.contactEmail,
       newUserNotificationTemplate(user, this.appLinkBase),
+      'en',
     );
   }
 }

@@ -16,7 +16,7 @@ import {
   Min,
   ValidateNested,
 } from 'class-validator';
-import { SUPPORTED_LOCALES } from '../../common/constants/locales';
+import { IsLocale } from '../../i18n';
 
 export class ParseTextDto {
   @IsString()
@@ -37,7 +37,7 @@ export class PhotoImportDto {
   mime: 'image/png' | 'image/jpeg' | 'image/webp';
 
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   lang?: string;
 }
 
@@ -50,7 +50,7 @@ export class VoiceImportDto {
   mime: string;
 
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   lang?: string;
 }
 
@@ -66,7 +66,7 @@ export class AiDraftDto {
   count?: number;
 
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   lang?: string;
 
   @IsOptional()
@@ -111,7 +111,7 @@ export class TtsPromptDto {
   style?: string;
 
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   lang?: string;
 }
 
@@ -135,7 +135,7 @@ export class AliasItemDto {
 
 export class AliasesDto {
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   lang?: string;
 
   @IsArray()
@@ -201,7 +201,7 @@ export class GridWordDto {
 
 export class GridCluesDto {
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   lang?: string;
 
   @IsOptional()
@@ -219,7 +219,7 @@ export class GridCluesDto {
 
 export class ImageSuggestDto {
   @IsOptional()
-  @IsIn(SUPPORTED_LOCALES)
+  @IsLocale()
   lang?: string;
 
   @IsOptional()

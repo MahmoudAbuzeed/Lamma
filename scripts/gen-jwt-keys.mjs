@@ -15,7 +15,7 @@ const { privateKey, publicKey } = generateKeyPairSync('rsa', {
   privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
 });
 
-const kid = `trivia-${new Date().toISOString().slice(0, 7)}`;
+const kid = `lamma-${new Date().toISOString().slice(0, 7)}`;
 
 const privateBase64 = Buffer.from(privateKey).toString('base64');
 const publicBase64 = Buffer.from(publicKey).toString('base64');
