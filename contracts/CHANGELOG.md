@@ -3,6 +3,16 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.9.1 (2026-11-08)
+Documentation only: `events.md` now describes what the server already does. No payload changed.
+- Events without `seq`: `match:pending`, `match:bingo_card` and `match:recap`. A strict seq
+  filter must let them through. `match:resync` does not replay missed events; `lastSeq` is ignored.
+- `match:bingo.marked` is a count (the card's `marked` in `match:bingo_card` stays an id array).
+- `MatchSnapshot` lists every field it carries: `seq`, `startedAt`, `roundIdx`, `itemCount`, `kind`,
+  `quizId`, `modeId`, `answered`, `teams` and `bingo` were missing from the list.
+- Socket error codes: `ERROR` for an unexpected server failure; missing records answer their
+  specific `*_NOT_FOUND` code rather than `HTTP_404`.
+
 ## 0.9.0 (2026-11-06)
 Party mode: a hosted, host-refereed live match with confidence points and a voted finale.
 The `Phase` set grows and the mode-rules schema gains a required block, hence the minor bump.

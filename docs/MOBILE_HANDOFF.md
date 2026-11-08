@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.9
+# Lamma mobile handoff (Flutter) — v0.9.1
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.9.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.9.1**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -10,7 +10,7 @@ What you receive:
 
 | Artifact | Use |
 |---|---|
-| `contracts/openapi.json` | Every REST route with request and response shapes (Swagger UI at `/api/docs` when the backend runs). |
+| `contracts/openapi.json` | Every REST route with its request body schema (Swagger UI at `/api/docs` when the backend runs). It carries no response shapes: those are in this document. |
 | `contracts/schemas/*.schema.json` | Quiz document, mode rules and room settings (JSON Schema 2020-12); generate Dart models from them. |
 | `contracts/events.md` | The Socket.IO event catalog with payloads, acks, error codes, phases and timing. |
 | `contracts/answer-match.md` + `contracts/vectors.json` | The typed-answer normalizer you port to Dart and the test vectors both sides must pass. |
@@ -61,7 +61,7 @@ npm run start:dev                                         # http://localhost:310
   LAN IP from a phone). Socket.IO: same host, namespace `/game`. Staging and production URLs
   will be added here once the domain exists.
 - Swagger UI: `http://localhost:3100/api/docs`; raw spec `/api/docs-json` (same as
-  `contracts/openapi.json`). Health: `GET /api/health` → `{ status, database, redis, sockets }`.
+  `contracts/openapi.json`). Health: `GET /api/health` → `{ status: ok|degraded, timestamp, database, redis, sockets }`, always HTTP 200.
 - Dev users (password `Passw0rd!`): `admin@dev.local`, `tester1@dev.local`, `tester2@dev.local`,
   `tester3@dev.local`.
 - OTP and password-reset codes are printed in the server log when SMTP is not configured:
@@ -70,20 +70,28 @@ npm run start:dev                                         # http://localhost:310
   same presigned flow as production (section 10).
 - AI (Claude), speech (Azure) and push (Firebase) are off without keys: the related endpoints
   answer 503 `AI_UNAVAILABLE` / `SPEECH_UNAVAILABLE`, and notifications arrive over the socket
-  only. Build the UI so those states are normal, not errors.
+  only. With the `push` flag off no notification is sent at all, not even the `notify` socket
+  event. Build the UI so those states are normal, not errors.
 - Feature flags: `GET /api/feature-flags` (public, no auth). Fetch at startup and after sign-in.
   Treat a missing flag as **on**, except `subscription`, `payment_revenuecat`, `payment_paymob`,
   `coins_store`, `gifting` and `ai_packs`, which are **off** unless explicitly `true`. Flags you will switch UI
   on: `rooms`, `video_rooms`, `public_rooms`, `showdown`, `studio`, `mode_builder`, `playlists`,
-  `daily_dose`, `leagues`, `badges`, `push`, `guest_play`, `ai_drafts`, `ai_host`,
-  `ai_referee`, `handwriting_input`, `voice_input`, `audio_prompts`, `video_prompts`.
+  `daily_dose`, `leagues`, `badges`, `push`, `guest_play`, `ai_drafts`, `ai_packs`, `ai_host`,
+  `ai_referee`, `handwriting_input`, `voice_input`, `audio_prompts`, `video_prompts`; sign-up
+  also reads `signup_captcha` and `signup_pow` (section 3).
   The server enforces them too: with the flag off, `playlists/*` (`playlists`), `me/badges`
   (`badges`), `leagues/me` and `leagues/preference` (`leagues`), `daily` (`daily_dose`) and the
   recognition fallbacks (`handwriting_input`, `voice_input`) answer 403 `FEATURE_UNAVAILABLE`;
-  creating, editing, publishing or deleting a mode answers 403 `MODE_BUILDER_OFF`. Hide the entry point instead of
+  creating, editing, publishing or deleting a mode answers 403 `MODE_BUILDER_OFF`. Other flags
+  answer their own 403 code: `rooms` → `ROOMS_OFF` (room create, match start), `public_rooms` →
+  `PUBLIC_ROOMS_OFF` (a PUBLIC room), `studio` → `STUDIO_OFF` (new draft), `showdown` →
+  `SHOWDOWN_OFF`, `guest_play` → `GUEST_PLAY_OFF` (`POST auth/guest`), `ai_drafts` →
+  `AI_DRAFTS_OFF`, `ai_packs` → `AI_PACKS_OFF`. `video_rooms` and `ai_host` fail silently: video
+  is forced off in new rooms and matches run without the host. Hide the entry point instead of
   showing the error.
-- Local anti-abuse: at most 5 sign-ups or guest sessions per IP per 24 h. If you hit the 403,
-  the backend developer can reset it; it is per client IP in production.
+- Local anti-abuse: at most 5 new accounts (email, guest, or first Google/Apple sign-in) per IP
+  per 24 h, then 403 `SIGNUP_VELOCITY`. If you hit it, the backend developer can reset it; it is
+  per client IP in production.
 
 ## 3. Auth
 
@@ -91,17 +99,17 @@ All routes are under `/api/auth`. Tokens are RS256 JWTs; public keys at `GET /ap
 
 | Flow | Calls |
 |---|---|
-| Email sign-up | `POST register { name, email, password, ageConfirmed: true, locale?, country?, turnstileToken?, powSolution?, signupSource? }` → `{ requiresVerification: true, email }` → `POST verify-otp { email, otp }` → session. `POST resend-otp { email }`. `ageConfirmed` must be `true` (show a 13+ gate; 400 otherwise). |
-| Email login | `POST login { email, password }` → session, or `{ requiresVerification: true }` (a new OTP was sent), or 401. Five failures lock the account for 15 minutes (403). |
+| Email sign-up | `POST register { name, email, password, ageConfirmed: true, locale?, country?, turnstileToken?, powSolution?, signupSource? }` → `{ requiresVerification: true, email }` → `POST verify-otp { email, otp }` → session. `POST resend-otp { email }`. `ageConfirmed` must be `true` (show a 13+ gate; 400 otherwise). The password needs a letter and a digit. Errors: 409 `EMAIL_ALREADY_REGISTERED`, 400 `DISPOSABLE_EMAIL` (with the `signup_block_disposable` flag), 400 `POW_FAILED` / `CAPTCHA_FAILED`, 400 `OTP_INVALID` for a wrong code. |
+| Email login | `POST login { email, password }` → session, or `{ requiresVerification: true, email, message }` (a new OTP was sent), or 401 `INVALID_CREDENTIALS`. After five failures the account is locked for 15 minutes: 403 `ACCOUNT_LOCKED` with `params.mins`, even with the right password. A banned user gets 403 `ACCOUNT_SUSPENDED` (or `ACCOUNT_SUSPENDED_REASON` with `params.reason`). |
 | Google | Native Google Sign-In → `POST google/mobile { idToken, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Send `ageConfirmed: true` after the age gate on first sign-in. |
 | Apple | Sign in with Apple → `POST apple/mobile { identityToken, fullName?, guestUserId?, ageConfirmed? }` → session + `isNewUser`. |
-| Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in so progress carries over. Guests cannot publish, enter leaderboards or add collaborators (`GUEST_RESTRICTED`). |
-| Refresh | `POST refresh { refreshToken }` → new `{ accessToken, refreshToken }`. Access lasts 6 h, refresh 30 d. **Each refresh token is single-use**: store the new one immediately. Reusing an old one, or one revoked by logout, returns 401 → go to sign-in. A refresh token used as a bearer is rejected. |
+| Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in so progress carries over: the guest is upgraded in place when that Google or Apple identity (and its email) has no account yet (`isNewUser: true`); when an account already exists the guest's progress is not merged. 403 `GUEST_PLAY_OFF` when the `guest_play` flag is off. Guests cannot publish, enter leaderboards, add collaborators, comment or send friend requests (`GUEST_RESTRICTED`). |
+| Refresh | `POST refresh { refreshToken }` → a full session (`{ user, accessToken, refreshToken }`). Access lasts 6 h, refresh 30 d. **Each refresh token is single-use**: store the new one immediately. Reusing an old one, or one revoked by logout, returns 401 (`REFRESH_INVALID`, `REFRESH_REVOKED`, `REFRESH_NOT_REFRESH`, `SESSION_SIGNED_OUT`) → go to sign-in. A refresh token used as a bearer is 401 `REFRESH_AS_ACCESS`. |
 | Logout | `POST logout { refreshToken?, everywhere? }` (bearer required). With `refreshToken` that token is revoked; with `everywhere: true` every refresh and access token issued before now is revoked (401 `SESSION_SIGNED_OUT` on REST, `reason: session signed out` at the socket handshake). Clear local tokens afterwards. |
 | Profile | `GET me`, `PATCH me { name?, username?, avatarUrl?, bio?, locale?, country?, timezone?, pushEnabled?, leaguesEnabled? }`. |
-| Password | `POST forgot-password { email }` → code by email → `POST reset-password { email, code, password }`. Five wrong codes lock it for 15 minutes (403 `OTP_LOCKED`, `params.mins`). |
+| Password | `POST forgot-password { email }` → code by email → `POST reset-password { email, code, password }` (8–128 characters). A wrong code is 400 `OTP_INVALID`; five wrong codes, counted together with sign-up `verify-otp`, lock both for 15 minutes (403 `OTP_LOCKED`, `params.mins`). |
 | Delete | `DELETE account { confirmation: "DELETE MY ACCOUNT" }`. |
-| Anti-bot | `GET pow/challenge` → `{ enabled: false }` or `{ enabled: true, challenge }`; when enabled solve it and send `powSolution` on register. Send a Turnstile token only when the `signup_captcha` flag is on. |
+| Anti-bot | `GET pow/challenge` → `{ enabled: false }` or `{ enabled: true, challenge: { algorithm, challenge, salt, maxnumber, signature } }` (Altcha-style proof of work, `signup_pow` flag); when enabled find `number`, then send `powSolution` = base64 of the JSON `{ algorithm, challenge, number, salt, signature }` on register. Send a Turnstile token only when the `signup_captcha` flag is on. A missing `signup_*` flag counts as on. |
 
 Session shape:
 
@@ -121,10 +129,14 @@ locale and safe to show, `params` holds the values used in it (for your own word
 lists validation problems (`code: "VALIDATION"`) and `errors` structured ones (quiz documents,
 room settings). Rate limits: 10 per second, 60 per 10 s and 300 per minute, counted per user
 when the request carries a valid access token and per IP otherwise (a refresh, expired or bad
-token counts as anonymous); responses carry `X-RateLimit-*` headers; 429 `RATE_LIMITED` on a
-breach. Request bodies reject unknown fields (400 `VALIDATION`); `GET modes?format=` rejects an
+token counts as anonymous); responses carry `X-RateLimit-{Limit,Remaining,Reset}-{short,medium,long}`
+headers (one set per window); 429 `RATE_LIMITED` on a breach, with `Retry-After-<window>`
+rather than a plain `Retry-After`. Request bodies reject unknown fields (400 `VALIDATION`); `GET modes?format=` rejects an
 unknown format the same way. Register is 3 per 10 s and 10 per hour; guest sessions 3 per minute and 20 per hour;
-play submissions (`POST quizzes/:id/plays`) 10 per 10 s and 300 per hour.
+play submissions (`POST quizzes/:id/plays`) 10 per 10 s and 300 per hour; login 5 per 10 s and 60
+per hour; `resend-otp` and `forgot-password` 2 per minute and 8 per hour; `verify-otp` 5 per
+minute and 40 per hour; `reset-password` 5 per minute and 20 per hour; `google/mobile` and
+`apple/mobile` 5 per 10 s and 30 per hour.
 
 Locales: `ar-EG` (default), `ar`, `en`; see §4.1 Localization. Send `Accept-Language` on every
 request; after sign-in `user.locale` is the saved preference and wins.
@@ -133,8 +145,13 @@ request; after sign-in `user.locale` is the saved preference and wins.
 
 - JSON everywhere (`content-type: application/json`). Unknown body fields are rejected with 400,
   so send only documented fields.
-- Lists are cursor-paginated: `?cursor=&limit=` → `{ items, nextCursor }` (`nextCursor` null at
-  the end).
+- Paged lists take `?cursor=` → `{ items, nextCursor }` (`nextCursor` null at the end). Only
+  `GET quizzes`, `packs/ai/mine` and `search` honour `?limit=`; the other paged lists (`me/plays`,
+  comments, `me/favorites`, `playlists`, `rooms/public`) use a fixed page size. Some lists are
+  not paged at all: `social/friends` and `social/users` (at most 20) are bare arrays,
+  `social/requests` is `{ incoming, outgoing }`, `social/presence` an object keyed by user id,
+  `search` is `{ items, query }`; `studio/quizzes`, `modes`, `modes/mine`, `playlists/mine` and
+  `rooms/mine` return everything at once.
 - Times are ISO-8601 UTC strings; durations are milliseconds; money is minor units with a
   currency code.
 - Retries are safe: solo plays carry client-generated item answers, live answers carry an
@@ -142,7 +159,7 @@ request; after sign-in `user.locale` is the saved preference and wins.
 - `GET /api/quizzes/:id` and similar public reads accept an optional bearer and personalize
   (`myBest`, favorites) when present.
 
-Route index (full shapes in `contracts/openapi.json`):
+Route index (request bodies in `contracts/openapi.json`, response shapes in the sections below):
 
 | Area | Routes |
 |---|---|
@@ -173,7 +190,9 @@ Admin routes (`/api/admin/*`) exist for the web console and are not part of the 
 | `en` | English | |
 
 - Resolution for everything the server writes: an explicit `?lang=` (content only) > `user.locale`
-  > `Accept-Language` > `ar-EG`. Send `Accept-Language` on every request so sign-up, login and
+  > `Accept-Language` > `ar-EG`. `user.locale` only applies on routes that read the bearer; public
+  routes such as `feature-flags` and `invites/:code` follow `Accept-Language`, so keep the
+  header in step with the saved preference. Send `Accept-Language` on every request so sign-up, login and
   password-reset responses already come back in the device language; after sign-in the saved
   preference wins over the header.
 - Switch with `PATCH /api/auth/me { locale }`. The socket reads the locale once at connect, so
@@ -189,7 +208,8 @@ Admin routes (`/api/admin/*`) exist for the web console and are not part of the 
   and the English text for `en`.
 - Content language is separate from the UI locale: a quiz, room or Daily Dose has its own `lang`.
   `GET /api/daily` without `?lang=` uses the user's locale, and mission progress always lands on
-  the user's own locale. Search, discovery and the public lobby treat a missing `lang` as "all".
+  the user's own locale. Search, `discover/random` and the public lobby treat a missing `lang` as
+"all"; `GET /api/discover` without `lang` uses your locale for every section.
 - `settings.hostVoice` must be an id from `GET /api/studio/voices` for the room `lang`; anything
   else is `INVALID_ROOM_SETTINGS` with `errors[]`.
 
@@ -201,7 +221,8 @@ format, prompt medium and input: `contracts/fixtures/*.json` (seeded locally; fi
 
 ### 5.1 Reading a quiz
 
-`GET /api/quizzes/:id` returns the card (title, author, category, counts, rating), `doc` (the
+`GET /api/quizzes/:id` returns the card (title, author, `category` and `subcategory` objects,
+counts, `ratingSum` and `ratingCount`: compute the average yourself), `doc` (the
 **sanitized** published document), `answerKeys` (`{ salt, items: { [itemId]: hashedKey[] } }`),
 `modes` (compatible modes, official first), `preload[]` (resolved media URLs) and `myBest`
 (per-mode best when signed in). The sanitized document never contains `answer`,
@@ -210,10 +231,11 @@ format, prompt medium and input: `contracts/fixtures/*.json` (seeded locally; fi
 `explanation` usually gives the answer away, so it arrives with the answer instead (the check
 call, the play result's `perItem[]` and `match:reveal`). In PICTURE_BOX quizzes item `mediaId`s
 are removed and `doc.media[]` is in an order unrelated to the items: never pair a box with a
-picture by position.
+picture by position. A quiz that was never published (only its author sees it) comes back with
+`doc`, `answerKeys` and `myBest` set to `null` and no `preload`.
 
-`GET /api/quizzes?lang=&format=&categoryId=&subcategoryId=&sort=new|popular|rating|featured&cursor=&limit=`
-lists cards with cursor pagination.
+`GET /api/quizzes?lang=&format=&categoryId=&subcategoryId=&authorId=&sort=new|popular|rating|featured&cursor=&limit=`
+(`limit` 20 by default, at most 50) → `{ items, nextCursor }` of cards in the same shape.
 
 ### 5.2 Item anatomy
 
@@ -244,7 +266,8 @@ Every item has a `prompt` and an `input`:
 
 Hash: `sha256(salt + ":" + key)` hex. Typed keys are the normalized text; other kinds use the
 literal prefixed strings above. Slider and point_map have no local check: call
-`POST /api/quizzes/:id/check { version, itemId, payload, modeId? }` →
+`POST /api/quizzes/:id/check { version, itemId, payload, modeId? }` (`modeId` must be a published
+mode) →
 `{ isCorrect, closeness, reveal, explanation }` (10 per second per user) or wait for the play
 result. A quiz can disable `handwriting`/`voice` per item through `settings.allowedInputs`.
 
@@ -278,13 +301,19 @@ is Sporcle's most common complaint and our main differentiator in the typed form
 ```
 
 `context` is `SOLO`, `DAILY` or `PACK`; a pack play also sends `packId` (section 11.5) so the
-pack marks the quiz as played.
+pack marks the quiz as played. `finished` defaults to `true` when omitted; send `false` for an
+abandoned play. An `itemId` sent twice is 400 `DUPLICATE_ANSWER`, one that is not in the document
+400 `UNKNOWN_ITEM`. In wager modes an answer without `wager` bets `min`.
 
 Response: `{ playId, score, maxScore, correct, total, bestStreak, xpAwarded, rank, perItem: [{ itemId, points, isCorrect, closeness, streak, reveal, explanation }], progress: { streak, missions }, bingo }`.
 `explanation` is a string or `null`. `rank` is your place on the (quiz, mode) leaderboard from
 your best entry, with the leaderboard's own order (score, then time, then whoever set it first),
 so a play below your best still shows your best's place; `null` when the play does not rank.
-In wager modes each answer's `wager` is clamped server-side as described in section 7.
+In wager modes each answer's `wager` is clamped server-side as described in section 7, and
+`score` can go negative. `perItem[]` lists every item; answered ones also echo the `payload` you
+sent, while unanswered ones carry no `reveal` and no `closeness` (use the check call if you want
+to show their answer). `progress` is `null` for an unfinished play, `bingo` is `null` outside
+Bingo modes.
 
 Rules the server applies: duplicate `itemId` → 400; unanswered items count as wrong; after a
 minefield (`lives`) or sudden-death stop the remaining answers are ignored; guests and
@@ -297,14 +326,23 @@ Trivia Bingo (a `bingo.enabled` mode on a CLICKABLE quiz): first
 `GET /api/quizzes/:id/bingo-card?modeId=` → `{ cardSeed, size, cells: [{ id, text, mediaId }], lineBonus }`.
 Render the `size × size` card from `cells` (row-major) and mark a cell when the player taps the
 pool option that answers the current item. Send `cardSeed` with the play; the response adds
-`bingo: { size, cells, marked, lines, bingoAtItem, bonus }`. The first completed row, column or
+`bingo: { size, cells, marked, lines, bingoAtItem, bonus }`, where `cells` and `marked` are
+plain pool-option ids (the dealt card from `GET …/bingo-card?modeId=&version=`, which needs a
+bearer, holds full option objects in `cells`). The first completed row, column or
 diagonal ends the play (`bingoAtItem` is 1-based; later answers are ignored) and adds
 `lineBonus`. Without `cardSeed` the play is refused (`BINGO_CARD_REQUIRED`); a pool smaller than
-2×2 cannot be played in Bingo (`BINGO_POOL_TOO_SMALL`). Read `size` instead of assuming 5.
+2×2 cannot be played in Bingo (`BINGO_POOL_TOO_SMALL`); dealing a card for a mode without Bingo is 400 `MODE_NOT_BINGO`, for an
+unpublished quiz 404 `QUIZ_NOT_PUBLISHED`. `maxScore` includes one `lineBonus`. Read `size`
+instead of assuming 5.
 
 Leaderboards: `GET /api/quizzes/:id/leaderboard?modeId=&scope=global|country&limit=` →
 `{ modeId, entries: [{ rank, userId, name, username, avatarUrl, bestScore, bestTimeMs, country }], me: { rank, bestScore, bestTimeMs } | null }`.
-History: `GET /api/me/plays?cursor=`.
+`limit` is 50 by default, at most 100; `scope=country` falls back to global for a caller without
+a country (guests included).
+History: `GET /api/me/plays?cursor=` (20 per page, newest first) → `{ items: [{ id, score,
+maxScore, correct, total, durationMs, finished, gaveUp, context, createdAt, modeId, quiz: { id,
+title, format, lang, coverMediaId } }], nextCursor }`. Only `modeId` is returned: resolve the mode
+name from `GET /api/modes` when you show it.
 
 ## 6. Answer matching
 
@@ -317,8 +355,13 @@ normalizer, so one implementation serves three inputs.
 
 ## 7. Modes
 
-`GET /api/modes?format=` (official first), `GET /api/modes/:idOrSlug`. Official modes return
-`name` and `description` in your locale; user-made modes come back as written. Official slugs:
+`GET /api/modes?format=` (official first) → a plain array (no pagination, at most 100) of
+`{ id, slug, name, description, isOfficial, rules, applicableFormats, status, plays, authorId,
+createdAt, updatedAt }`, where `rules` is the full rules object with every default filled in.
+`GET /api/modes/:idOrSlug` returns one. Official modes return `name` and `description` in your
+locale; user-made modes come back as written. Only published modes can be fetched or played: a
+draft (created with `publish: false`) is visible in `GET /api/modes/mine` only, and anywhere else
+its id answers 404 `MODE_NOT_FOUND`. Official slugs:
 `classic`, `minefield`, `forced-order`, `random-order`, `sudden-death`, `speed-run`,
 `wager-party`, `buzzer`, `live-5`, `showdown`, `trivia-bingo`, `party`. Rules schema:
 `contracts/schemas/mode-rules.schema.json`.
@@ -330,12 +373,14 @@ rules block is `party: { enabled, hostPlays, uniquePicks, reviewSeconds, finale:
 voteSeconds, wagerSeconds } }`; it needs a per-item timer and excludes wager, buzzer, bingo,
 team, suddenDeath and minefield. The match loop is in section 8 ("Party").
 
-Mode Builder: `POST /api/modes { name, description?, rules (partial), applicableFormats, publish? }`,
+Mode Builder: `POST /api/modes { name (2–40 characters), description? (≤ 300), rules (partial),
+applicableFormats (at least one), publish? }`,
 `PATCH /api/modes/:id`, `POST /api/modes/:id/publish`, `DELETE /api/modes/:id`, `GET /api/modes/mine`.
 Invalid combinations return 400 with `code: "INVALID_MODE"` and an `errors[]` list (for example
 "wager requires a per-item timer", "bingo applies to CLICKABLE quizzes only", "team size must
-be between 2 and 4", "wager.min must be at least 1"). With `mode_builder` off, create,
-`PATCH`, publish and `DELETE` answer 403 `MODE_BUILDER_OFF`.
+be between 2 and 4", "wager.min must be at least 1"). Editing someone else's mode (official ones
+included) is 403 `NOT_MODE_AUTHOR`. With `mode_builder` off, create, `PATCH`, publish and
+`DELETE` answer 403 `MODE_BUILDER_OFF`.
 
 What the client renders from a mode: `timer`, `order` (forced = next item only; random =
 shuffle `items` once per play), `minefield.lives` (hearts), `hints` (`afterSeconds` reveals
@@ -384,21 +429,27 @@ Rooms:
 - Host-only: `room:settings { roomId, patch }`, `room:kick`, `room:promote { userId, role }`
   (works mid-match: the player joins the running match and scores from the current item on;
   listen for `match:player_joined` or `match:role_changed`), `room:start { roomId, quizId, modeId, kind? }`
-  (`kind: 'LIVE5'` picks five random items). Everyone: `room:leave`, `room:ping { rtt }` (the
-  server credits up to 150 ms of your RTT on answers), `media:state { mic, cam }` (UI mirror).
+  (`kind: 'LIVE5'` picks five random items and always plays the `live-5` mode, whatever `modeId`
+  says). Everyone: `room:leave`, `room:ping { rtt }` (the server credits half your RTT, at most
+  150 ms, on answers), `media:state { mic, cam }` (UI mirror). Also listen for `room:player_left`
+  (`kicked` when removed), `room:kicked` (you were removed), `room:role_changed`,
+  `room:presence`, `room:closed` and the `media:state` broadcast of others.
 - `autoRematch: true` in settings replays the same quiz and mode after every podium:
   `room:rematch_scheduled` carries `startsAt` for a countdown, then the usual `match:pending` and
   `match:started`; `room:rematch_cancelled` says why it did not happen (`disabled`, `host_away`,
   `not_enough_players`, `start_failed`).
-- Host migration: if the host socket is gone for 15 s the earliest connected player becomes host
-  (`room:host_changed`). A match with nobody connected pauses and aborts after 60 s.
+- Host migration: during a match, if the host socket is gone for 15 s the earliest connected
+  player becomes host (`room:host_changed`); in the lobby the host changes only when the host
+  sends `room:leave`. A match with nobody connected goes to `PAUSED` and to `ABORTED` after 60 s;
+  when someone returns it resumes at the current item's ROUND_INTRO.
 - Public lobby: `GET /api/rooms/public?lang=`; mine: `GET /api/rooms/mine`; close: `POST /api/rooms/:id/close`.
 
 Match loop:
 - Phases: `STARTING (3 s; 8 s for Showdown) → ROUND_INTRO (3 s or until everyone sent media_ready)
   → QUESTION (itemTimeMs) → LOCKED (250 ms) → REVEAL (4 s) → … → LEADERBOARD (5 s, every 5 items)
-  → … → PODIUM (15 s) → ENDED`. `itemTimeMs` is the per-item timer, or the quiz timer divided by
-  the item count clamped to 8–30 s. Count down locally from `endsAt` in `match:phase`.
+  → … → PODIUM (15 s) → ENDED`, plus `PAUSED` and `ABORTED` (above). `itemTimeMs` is the
+  per-item timer, or the quiz timer divided by the item count clamped to 8–30 s, or 30 s when the
+  mode has no timer. Count down locally from `endsAt` in `match:phase`.
 - `match:item` arrives in ROUND_INTRO with the sanitized item, `preload[]` (media URLs) and the
   format extras (`pool`, `buckets`, `regions`, `image`, `mapAssetId`). Preload, then send
   `match:media_ready { matchId, itemIdx }`; QUESTION starts when everyone is ready or after 3 s.
@@ -408,25 +459,37 @@ Match loop:
   `wrong_phase`, `locked`, `not_player`, `beaten`; it never reveals correctness. Wait for
   `match:reveal { itemIdx, correct, explanation, perPlayer[] }`. QUESTION ends early when every
   active player has answered.
-- Buzzer modes: `match:buzz` first; the winner answers, a wrong answer locks them out
-  (`lockoutAfterWrong`). Wager modes: `match:wager { points }` during ROUND_INTRO or QUESTION
-  before answering. Minefield and sudden death emit `match:player_eliminated`; eliminated
+- Buzzer modes: `match:buzz { matchId, itemIdx }` first (ack `won`, `lost`, `wrong_phase` or
+  `locked`); everyone receives `match:buzz_winner { itemIdx, userId, serverMs }`. Only the winner
+  may answer (others are acked `locked`); a correct answer ends QUESTION, a wrong one locks the
+  winner out (`lockoutAfterWrong`) and reopens the buzzer silently, so let the others buzz again.
+  Wager modes: `match:wager { matchId, itemIdx, points }` for the current item during ROUND_INTRO
+  or QUESTION before answering. A refused bet is not an error: the ack is
+  `{ ok: true, accepted: false, wager: null }`, so check `accepted`. Minefield and sudden death emit `match:player_eliminated`; eliminated
   players keep watching.
 - Standings: `match:answer_count`, `match:leaderboard { standings, teams }`,
   `match:podium { standings, teams, awards, xp, recapPending }` then `match:recap` when the AI is
   on, plus `progress` (streak, missions, xp) and `badge:unlocked` asynchronously.
-- The AI host: `match:host_line { text, mood, audioUrl }` at round intros, reveals, streaks and
-  the podium; play `audioUrl` when present (Azure voice, cached), otherwise show the text with
+- The AI host (`ai_host` flag): `match:host_line { text, mood, audioUrl }` at STARTING (`start`),
+  REVEAL (`correct`, `nobody`, `streak`), LEADERBOARD (`leaderboard`) and PODIUM (`podium`,
+  `last_place`), where `mood` is the key in brackets; play `audioUrl` when present (Azure voice, cached), otherwise show the text with
   the host character. The host speaks the room `lang` for everyone; the voice is that language's
   default or `settings.hostVoice` (validated against `GET /api/studio/voices`).
 - Team mode (`rules.team.enabled`): players are assigned round-robin to teams at start
   (`match:started.players[].team`); podium and leaderboard carry `teams[] { team, score, members }`.
+  Late joiners and promoted players have `team: null` and count towards team 0.
 - Trivia Bingo live: each player receives a private `match:bingo_card { size, cells, marked, lines }`
   (also in the snapshot as `bingo`); correct taps on a card cell mark it; `match:bingo { userId, lines }`
   announces a completed line and the match goes to PODIUM after that item's reveal.
-- Resync any time with `match:resync { matchId, lastSeq? }` → `MatchSnapshot` (`phase, phaseSeq,
-  questionSeq, endsAt, itemIdx, item, reveal, myAnswer, standings, players, rules, itemTimeMs,
-  bingo` plus the format extras); REST equivalent `GET /api/matches/:id`.
+- Resync any time with `match:resync { matchId }` → `MatchSnapshot` (`seq, phase, phaseSeq,
+  questionSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount, kind, quizId, modeId, hostUserId,
+  item, reveal, myAnswer, answered, standings, teams, players, rules, itemTimeMs, bingo` plus the
+  format extras and the party fields); REST equivalent `GET /api/matches/:id`. Missed events are
+  not replayed (`lastSeq` is ignored): rebuild the screen from the snapshot. During REVEAL the
+  snapshot holds the correct answer only, without `perPlayer`, `explanation` or `preload`.
+- `match:pending`, `match:bingo_card` and `match:recap` carry no `seq`: apply them without the
+  seq filter. `match:recap` can arrive after ENDED, and `room:rematch_scheduled` right after
+  `match:podium`.
 - `server:restart { inSeconds }` precedes a deploy: reconnect with backoff after it fires.
 
 Party (`rules.party.enabled`, official mode `party`):
@@ -458,18 +521,22 @@ Party (`rules.party.enabled`, official mode `party`):
   category preferred); when none exists `finale` is false and the last reveal goes to the podium.
 
 Showdown: `showdown:queue { lang?, quizId? }` → `{ queued: true, matched? }`; `showdown:matched { roomId, code, quizId, opponent, isBot }`
-arrives within 10 s (a bot when nobody is waiting); then `room:join { roomId }` and play as
-above. The first correct answer per item wins it; a later correct answer is acked `beaten`
+arrives within 10 s (a bot when nobody is waiting; its `opponent.id` is `bot`, while in the match
+the bot plays under its own user id, so match it by `isBot`, not by id); then `room:join { roomId }`
+and play as above. A `quizId` that is not public or not a Showdown format is 404
+`SHOWDOWN_QUIZ_UNAVAILABLE`. When no quiz exists for the language the bot cannot be seated and
+nothing arrives, so give up after your own timeout and offer to try again. The first correct answer per item wins it; a later correct answer is acked `beaten`
 with zero points. `showdown:cancel {}` leaves the queue.
 
 ## 9. Audio/video
 
-`POST /api/rooms/:id/livekit/token` → `{ url, token, roomName, canPublish, videoAllowed, policy }`.
+`POST /api/rooms/:id/livekit/token` → `{ url, token, roomName, canPublish, videoAllowed, policy }`
+(join the room over the socket first: 404 `LIVEKIT_JOIN_ROOM_FIRST` otherwise).
 Connect with `livekit_client` using `url` and `token`. Players publish microphone (and camera
 when `videoAllowed`), spectators only subscribe. `policy` carries the plan's limits
 (`maxVideoHeight` 360 free / 720 Pro, simulcast, adaptive stream, dynacast) and the rule to
 drop to audio-only after 5 s of poor connection quality. The LiveKit room is per social room
-(`room:<roomId>`) and survives rematches, so keep the call up between matches. Public rooms are
+(`room-<roomId>`) and survives rematches, so keep the call up between matches. Public rooms are
 audio-only. Host controls: `POST /api/rooms/:id/livekit/mute { userId? }` (everyone when omitted)
 and `POST /api/rooms/:id/livekit/kick { userId }`; the socket event `media:muted` tells the
 muted side. Mirror mic and camera toggles with `media:state`; `media:participant { userId, joined }`
@@ -480,17 +547,22 @@ over LiveKit data channels.
 ## 10. Media
 
 Upload: `POST /api/media/presign { kind: IMAGE|AUDIO|VIDEO, mime, bytes, attribution? }` →
-`{ assetId, uploadUrl, method, headers }` → PUT the bytes to `uploadUrl` with those headers →
+`{ assetId, uploadUrl, method, headers }` → PUT the bytes to `uploadUrl` with those headers
+within 15 minutes →
 `POST /api/media/:id/complete { startMs?, endMs? }` (audio trim window, capped at 15 s) → poll
 `GET /api/media/:id` until `status` is `READY` (`FAILED` and `REJECTED` carry `error`;
-`moderation.status` is `ok`, `rejected` or `skipped`). READY assets expose `urls.variants`:
-images `1600`, `800`, `thumb` (WebP); audio `aac`. Limits: image 10 MB (jpeg, png, webp), audio
-20 MB (mp3, m4a, aac, ogg, wav, webm), video deferred to v1.1. Quiz reads include `preload[]`
+`moderation.status` is `ok`, `rejected` or `skipped`; audio is not moderated and has
+`moderation: null`; completing before the upload is 400 `UPLOAD_MISSING`). READY assets expose `urls.variants`:
+images `1600`, `800`, `thumb` (WebP); audio `aac`. Asset URLs are signed for an hour: cache the
+bytes, not the URL, and re-read the asset or quiz for fresh ones. Limits: image 10 MB (`image/jpeg`,
+`image/png`, `image/webp`), audio 20 MB (`audio/mpeg`, `audio/mp4`, `audio/x-m4a`, `audio/aac`,
+`audio/ogg`, `audio/wav`, `audio/webm`; other spellings such as `audio/mp3` are 400
+`UNSUPPORTED_MIME`), video deferred to v1.1. Quiz reads include `preload[]`
 with resolved URLs for every media reference; in live matches `match:item.preload` does the
 same per item. Host-voiced prompts: `GET /api/studio/voices`,
 `POST /api/studio/tts { text, voice?, style?, lang? }` → an audio asset plus a ready `mediaRef`
 to put in the document. Maps: `GET /api/maps`, `GET /api/maps/:ref` (regions + `svgUrl`);
-bundled maps cover the world, the Arab world, Egypt, Saudi Arabia, Africa and Europe.
+bundled maps are `world`, `arab-world`, `egypt-governorates`, `saudi-regions` and `africa`.
 
 ## 11. Studio
 
@@ -499,34 +571,45 @@ bundled maps cover the world, the Arab world, Egypt, Saudi Arabia, Africa and Eu
 `POST /api/studio/quizzes { title, format, lang?, description?, categoryId?, subcategoryId?, tags?, difficulty?, doc? }`
 → card + `draftVersion` + `doc`. `GET /api/studio/quizzes/:id` → the full draft (answers
 included) plus `problems[]` (semantic validation to show inline). `PUT /api/studio/quizzes/:id/draft { doc?, title?, description?, categoryId?, subcategoryId?, tags?, difficulty?, defaultModeId? }`
-(schema-validated; incomplete documents are allowed; autosave here). `POST /api/studio/quizzes/:id/publish`
-validates fully (400 `INVALID_DOCUMENT` with `errors[]`), enforces the monthly quota by trust
-level (403 `PUBLISH_QUOTA`; guests get `GUEST_RESTRICTED`) and moves the quiz to `REVIEW` (AI
-pre-review, minutes) then `LAB`, or straight to `LAB` without AI. A quiz kept in `REVIEW` carries
-`reviewNotes` the creator can act on. `GET /api/studio/quizzes` lists mine;
-`DELETE /api/studio/quizzes/:id` removes.
+(schema-validated; incomplete documents are allowed; autosave here; a document whose format does
+not match the quiz is 400 `INVALID_DOCUMENT` with `details[]`). Creating answers 403 `STUDIO_OFF`
+when the `studio` flag is off. `POST /api/studio/quizzes/:id/publish`
+validates fully (400 `INVALID_DOCUMENT` with `errors[]`; 400 `NOTHING_TO_PUBLISH` when the draft
+equals the live version, `QUIZ_HAS_NO_ITEMS` for a document without items), enforces the monthly
+quota by trust level on a quiz's first publish (403 `PUBLISH_QUOTA`; guests get
+`GUEST_RESTRICTED`), returns the quiz as `GET /api/quizzes/:id` would, and moves it to `REVIEW`
+(AI pre-review, minutes) then `LAB`, or straight to `LAB` without AI. `GET /api/studio/quizzes`
+lists mine; `DELETE /api/studio/quizzes/:id` removes (author only, collaborators get 403
+`NOT_QUIZ_AUTHOR`).
 
 Imports: `POST /api/studio/imports/parse { text, kind?: 'paste'|'csv' }` → candidate items +
 `suggestedFormat`; `POST /api/studio/imports/document { items, format? }` (send the parse, photo or voice
 items back unchanged, edited or not: `{ prompt, answer, aliases[], hint?, options?, correctIndex? }`;
-`format` is `CLASSIC` by default or `MULTIPLE_CHOICE`) → a document to put into the draft; `POST /api/studio/imports/photo { imageBase64, mime, lang }` (AI vision);
-`POST /api/studio/imports/voice { audioBase64, mime, lang }` (speech to text).
+`format` is `CLASSIC` by default or `MULTIPLE_CHOICE`, any other value builds a CLASSIC document,
+and MULTIPLE_CHOICE drops items with fewer than two options) → a document to put into the draft;
+`POST /api/studio/imports/photo { imageBase64, mime, lang }` (AI vision) → `{ items }` without
+`options` or `correctIndex`; `POST /api/studio/imports/voice { audioBase64, mime, lang }` (speech
+to text) → `{ items, transcript }`.
 
 AI draft: `POST /api/studio/quizzes/:id/ai-draft { topic, count?, lang?, difficulty?, inputKinds?, instructions? }`
-→ `{ doc, problems, usage }` saved as the draft. Daily quota by plan (3 free); 503
-`AI_UNAVAILABLE` when AI is off; 403 `AI_DRAFT_QUOTA` when used up.
+→ `{ doc, problems, usage }` saved as the draft. `count` is 3–30 (default 10); `inputKinds` takes
+at most four kinds and keeps only those the format supports. Author only (collaborators get 403
+`QUIZ_ACCESS_DENIED`, guests `GUEST_RESTRICTED`). The daily quota is the higher of the trust-level
+limit (3, 10, 30, 1000) and the plan's `aiDraftsPerDay`; 403 `AI_DRAFT_QUOTA` when used up. 403
+`AI_DRAFTS_OFF` when the `ai_drafts` flag is off (checked first), 503 `AI_UNAVAILABLE` when AI is
+off, 400 `AI_DRAFT_INVALID` with `errors[]` when the model's draft fails validation.
 
 ### 11.2 Creator helpers
 
 | Call | Use in the editor |
 |---|---|
-| `POST /api/studio/aliases { lang?, items: [{ id?, canonical, aliases? }], useAi? }` | After the creator types an answer: show `suggestions[]` (`source: rule \| ai`) as chips to accept. Only variants the matcher cannot already fold are returned; `ai: false` means the AI pass was skipped. |
+| `POST /api/studio/aliases { lang?, items: [{ id?, canonical, aliases? }], useAi? }` | After the creator types an answer: `{ ai, items: [{ id, canonical, suggestions: [{ text, source: rule \| ai }] }] }`; show the suggestions as chips to accept. Only variants the matcher cannot already fold are returned; `ai: false` means the AI pass was skipped. |
 | `POST /api/studio/grid/slots { rows, cols, cells: [{ row, col, block? }] }` | Crossword numbering: `numbers[]` to print in cells, `slots[]` (`number`, `direction`, `cells`) to build the clue list. Pure; call on every layout change. |
 | `POST /api/studio/grid/clues { lang?, theme?, words: [{ id, answer, direction? }] }` | AI clue suggestions per slot; 503 when the AI is off, so keep the manual clue field. |
-| `POST /api/studio/images/:mediaId/suggest { lang?, context? }` | After an image upload (own assets only): `subject`, `answer`, `aliases`, `tags`, `prompt`, `decoys`, `confidence`, `notes`. Prefill, never auto-save. 503 when the AI is off. |
+| `POST /api/studio/images/:mediaId/suggest { lang?, context? }` | After an image upload (own assets only): `subject`, `answer`, `aliases`, `tags`, `prompt`, `decoys`, `confidence`, `notes`, `usage`. Prefill, never auto-save. 503 when the AI is off. |
 | `GET/POST/DELETE /api/studio/quizzes/:id/collaborators[/:userId]` | Co-authors and editors (`{ userId \| username, role: CO_AUTHOR \| EDITOR }`, author only, max 10). Collaborators read and edit the draft and can publish; a collaborator can remove themselves. |
 | `GET /api/studio/quizzes/:id/versions`, `GET …/versions/:n`, `POST …/versions/:n/restore` | History (`isDraft`, `isLive`, `publishedAt`, `changelog`); restore copies an older document into the current draft; the live version changes only on the next publish. |
-| `GET /api/studio/quizzes/:id/analytics?days=30` | `lifetime`, `window` (plays, by context, live matches), `series[]` per day, `completion`, `gaveUpRate`, `items[]` (`shown`, `correctRate`, `popularWrong[]`). When `locked` is `creatorAnalytics` the per-item part needs the Pro capability (only once the `subscription` flag is on). |
+| `GET /api/studio/quizzes/:id/analytics?days=30` | `lifetime`, `window` (plays, by context, live matches), `series[]` per day, `completion`, `gaveUpRate`, `items[]` (`shown`, `correctRate`, `popularWrong[]`). When `locked` is `creatorAnalytics` the user lacks that capability and `completion`, `gaveUpRate` and `items[]` are left out (only once the `subscription` flag is on). |
 
 Image moderation: every processed image carries `moderation.status`; a `REJECTED` asset cannot
 be used in a quiz, so show its `error` to the creator.
@@ -535,38 +618,58 @@ be used in a quiz, so show its `error` to the creator.
 
 - `POST /api/recognition/handwriting { imageBase64, mime, lang, quizId?, version?, itemId? }` and
   `POST /api/recognition/voice { audioBase64 (wav/ogg-opus/webm-opus ≤ 5 s), mime, lang, … }` →
-  `{ candidates: [{ text, confidence, normalized }], matched, matchedText }`. Use on-device
+  `{ candidates: [{ text, confidence, normalized }], matched, matchedText }`. `lang` is optional;
+images are png, jpeg or webp up to 2 MB, audio up to 1.5 MB. With the `handwriting_input` or
+`voice_input` flag off the call answers 403 `FEATURE_UNAVAILABLE`. Use on-device
   recognition first and call these on low confidence; in Showdown and live matches the server
   result is authoritative.
 - On the result screen of a typed item offer "I typed X, it should have counted":
   `POST /api/quizzes/:id/disputes { itemId, typed, version? }` → `{ accepted, source: match | fuzzy | ai | rules, alias, reason }`
   (`reason` is written in your locale).
   When accepted the alias is added to the live version for everyone (re-fetch `answerKeys`
-  before replaying). `DISPUTE_LIMIT` (403) after 20 disputes per day; `NOT_TYPED` for non-text items.
+  before replaying). `DISPUTE_LIMIT` (403) after 20 disputes per day; 400 `NOT_TYPED` for non-text items.
 
 ### 11.4 Community, curation, discovery
 
-- Community: `GET/POST /api/quizzes/:id/comments` (`{ body }`, 1–1000 characters after trimming), `DELETE /api/comments/:id`,
-  `PUT /api/quizzes/:id/rating { stars }`, `POST/DELETE /api/quizzes/:id/favorite`,
-  `GET /api/me/favorites`. Reports: `POST /api/reports { targetType: QUIZ|COMMENT|USER|ROOM|MODE, targetId, reason, details? }`.
+- Community: `GET /api/quizzes/:id/comments?cursor=` (30 per page, oldest first) →
+  `{ items: [{ id, body, parentId, createdAt, user: { id, name, username, avatarUrl } }], nextCursor }`;
+  `POST /api/quizzes/:id/comments { body, parentId? }` (`body` 1–1000 characters after trimming,
+  `parentId` a comment id to reply to; guests get `GUEST_RESTRICTED`) → the new comment in the same
+  shape; `DELETE /api/comments/:id` (the author, the quiz author or an admin) → `{ deleted: true }`.
+  `PUT /api/quizzes/:id/rating { stars }` (1–5, not on your own quiz) → `{ stars, average, count }`.
+  `POST/DELETE /api/quizzes/:id/favorite` → `{ favorited }`. `GET /api/me/favorites?cursor=` →
+  `{ items: [{ id, createdAt, quiz: { id, title, format, lang, itemCount, plays, ratingSum,
+  ratingCount, coverMediaId, author: { id, name, username } } }], nextCursor }` (newest first; the
+  card is nested under `quiz`, and `id` is the favorite's id, used as the cursor). Reports: `POST /api/reports { targetType: QUIZ|COMMENT|USER|ROOM|MODE, targetId, reason, details? }`
+→ `{ id, duplicate }`; `reason` is one of `wrong_answer`, `offensive`, `copyright`, `spam`,
+`cheating`, `harassment`, `other` (free text goes in `details`); 30 per hour.
 - Curation (users with roles): `GET /api/curation/me` (my roles), `GET /api/curation/queue`,
   `POST /api/curation/quizzes/:id/pick { type: CURATOR|EDITOR|FEATURED, note? }`,
   `DELETE …/pick/:type`, `POST /api/curation/apply { subcategoryId, note }`.
-- Discovery: `GET /api/search?q=&lang=&format=&categoryId=&limit=` (ranked, not paginated), `GET /api/discover?lang=&country=`
-  (`featured`, `popular`, `new`, `nearYou`, `forYou`), `GET /api/discover/random?lang=&format=`,
+- Discovery: `GET /api/search?q=&lang=&format=&categoryId=&limit=` (ranked, not paginated; `limit`
+  20 by default, at most 50; a `q` under two characters returns nothing) → `{ items, query }`,
+  `GET /api/discover?lang=&country=` (`featured`, `popular`, `new`, `nearYou`, `forYou`),
+  `GET /api/discover/random?lang=&format=` → one card, or 404 `NO_QUIZZES_YET` when nothing
+  matches. Search, discover, random and creator cards are lighter than `GET /api/quizzes` cards:
+  `author { id, name, username, avatarUrl }`, `categoryId`/`subcategoryId` without the objects,
+  `ratingSum`/`ratingCount`, `favoritesCount`, no `commentsCount`.
   `GET /api/creators/:username`, `GET /api/categories` (categories with subcategories, Arabic
-  and English names), playlists (`GET/POST /api/playlists`, `GET /api/playlists/mine`,
-  `GET/PATCH/DELETE /api/playlists/:id`; create and update take `{ title, description?, isPublic?, quizIds? }`).
+  and English names), playlists (`GET /api/playlists?authorId=&cursor=`, `POST /api/playlists`,
+  `GET /api/playlists/mine`, `GET/PATCH/DELETE /api/playlists/:id`; create and update take
+  `{ title (2–80 characters), description?, isPublic?, quizIds? (at most 200) }`; 403
+  `FEATURE_UNAVAILABLE` when the `playlists` flag is off).
 
 ### 11.5 AI packs ("surprise me")
 
-A pack is a themed bundle of 3–5 quizzes the backend assembles for one player: quizzes from the
+A pack is a themed bundle of up to five quizzes (usually three or more) the backend assembles for one player: quizzes from the
 catalogue they have not played, plus at most one quiz written for them by the AI. Show the entry
-point only when the `ai_packs` flag is explicitly `true` (403 `AI_PACKS_OFF` otherwise).
+point only when the `ai_packs` flag is explicitly `true` (`POST /api/packs/ai` answers 403
+`AI_PACKS_OFF` otherwise; reading existing packs and sending feedback keep working).
 
 - `POST /api/packs/ai { lang?, categoryId? }` → a pack object. `status` is `READY` when the
   rules fallback built it on the spot (guests, used-up daily quota, AI off), or `PENDING` while
-  the AI builds it: poll `GET /api/packs/ai/:id` every few seconds or wait for the `notify`
+  the AI builds it (with `items: []` until then), or `FAILED` with `failReason: "no_content"` when
+nothing is left to put in it: poll a `PENDING` pack with `GET /api/packs/ai/:id` every few seconds or wait for the `notify`
   event / push with `data.kind = "pack_ready"` or `"pack_failed"` (`data.packId`, `data.status`).
   409 `AI_PACK_PENDING` while one is in flight; one request per 10 s. `categoryId` (from
   `GET /api/categories`) constrains the theme; the AI still picks the subcategory.
@@ -581,7 +684,8 @@ point only when the `ai_packs` flag is explicitly `true` (403 `AI_PACKS_OFF` oth
   the player who received them), then `POST /api/quizzes/:id/plays` with `context: "PACK"` and
   `packId`. Pack plays feed streaks, missions and badges; they never enter public leaderboards
   for generated quizzes.
-- `POST /api/packs/ai/:id/feedback { reaction: up|down, quizId?, reason?: wrong_answer|offensive|boring|other }`.
+- `POST /api/packs/ai/:id/feedback { reaction: up|down, quizId?, reason?: wrong_answer|offensive|boring|other }`
+  → `{ ok, reported }`.
   Without `quizId` it rates the pack; with one it rates that quiz. A `down` with
   `wrong_answer` or `offensive` on a generated quiz opens a report automatically.
 - `GET /api/packs/ai/mine?cursor=&limit=` lists the player's packs, newest first; packs expire
@@ -590,39 +694,53 @@ point only when the `ai_packs` flag is explicitly `true` (403 `AI_PACKS_OFF` oth
 ## 12. Social, push and presence
 
 Friends: `GET /api/social/friends` (each with `presence.status`: `online`, `in_room`, `in_match`,
-`offline`), `GET/POST /api/social/requests` (`{ username }` or `{ userId }`),
-`POST /api/social/requests/:id/accept|decline`, `DELETE /api/social/friends/:userId`,
-`POST/DELETE /api/social/block/:userId`, `GET /api/social/users?q=`,
-`GET /api/social/presence?ids=a,b`. Socket events `social:friend_request` and
-`social:friend_accepted` arrive live. Invite links: `POST /api/social/invite-link` → `link`
-(`<APP_LINK_BASE>/f/<code>`), `POST /api/social/invite-link/:code/accept`.
+`offline`), `GET /api/social/requests` → `{ incoming, outgoing }`, `POST /api/social/requests { username }`
+or `{ userId }` → `{ status: PENDING|ACCEPTED, friend }` (ACCEPTED when they had already asked
+you; 404 `USER_NOT_FOUND` when neither field matches, `CANNOT_FRIEND_SELF`, 403 `USER_BLOCKED`,
+60 per hour), `POST /api/social/requests/:id/accept|decline` (accept → `{ status, friend }`, 404
+`FRIEND_REQUEST_NOT_FOUND`), `DELETE /api/social/friends/:userId`,
+`POST/DELETE /api/social/block/:userId`, `GET /api/social/users?q=` (a `q` under two characters
+returns `[]`), `GET /api/social/presence?ids=a,b`. Socket events `social:friend_request
+{ from: { id, name }, serverNow }` (no request id: fetch `GET /api/social/requests` to accept) and
+`social:friend_accepted` arrive live. Invite links: `POST /api/social/invite-link` →
+`{ code, link, whatsapp, expiresAt }` (`link` is `<APP_LINK_BASE>/f/<code>`; 7 days, 100 uses),
+`POST /api/social/invite-link/:code/accept` → `{ status, friend }` (404 `INVITE_EXPIRED`, 409
+`OWN_INVITE_LINK`, 403 `USER_BLOCKED`); the link's owner then gets `friend_joined_app`.
 
 Room links are `<APP_LINK_BASE>/r/<roomCode>?i=<inviteCode>`; `POST /api/rooms/:id/invites { toUserId? }`
 returns `{ code, link, whatsapp, expiresAt, delivery }` (`whatsapp` is a ready `wa.me` share
-URL). Resolve a link with `GET /api/invites/:code` or `GET /api/rooms/code/:code`, then
-`room:join { code, inviteCode }`. An invite created with `toUserId` admits only that user, and a
-single-use invite admits exactly one, even when two people join at the same moment. Direct invites reach the invitee as `social:invite` while
-online and as a push (`data.kind = invite`, `data.roomCode`, `data.inviteCode`) otherwise;
-`delivery` (`socket`, `push`, `skipped`) says which.
+URL). Only members of the room can create one (403 `JOIN_ROOM_FIRST`); invites last 24 h and
+admit up to 50 people. Resolve a link with `GET /api/invites/:code` or `GET /api/rooms/code/:code`, then
+`room:join { code, inviteCode }`. An invite created with `toUserId` admits only that user; the
+use count is enforced atomically, so the last use cannot be taken twice. Direct invites reach the
+invitee as `social:invite` while online and as a push (`data.kind = invite`, `data.roomId`,
+`data.roomCode`, `data.inviteCode`) otherwise; `delivery` (`socket`, `push`, `skipped`) says
+which, and is `null` without `toUserId`.
 
-Push: register the FCM token with `POST /api/push/devices { token, platform: IOS|ANDROID, lang }`
+Push: register the FCM token with `POST /api/push/devices { token, platform: IOS|ANDROID|WEB, lang? }`
 (`lang` is informational; notification text follows `user.locale`),
 remove it with `DELETE /api/push/devices/:token` (only removes your own device). While the socket is connected notifications
 arrive as the `notify` socket event instead of a push. `data.kind` is one of `invite`,
 `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`,
-`friend_joined_app`, `pack_ready`, `pack_failed`, `generic`; deep-link on `data.roomCode` / `data.inviteCode`
-when present and open the pack on `data.packId`.
+`friend_joined_app`, `pack_ready`, `pack_failed`, `generic`. Data keys: `invite` → `roomId`,
+`roomCode`, `inviteCode`; `room_opened_by_friend` → `roomId`, `roomCode`; `match_starting` →
+`roomId`, `roomCode`, `matchId`; `friend_request`, `friend_accepted`, `friend_joined_app` →
+`userId`; `pack_ready`, `pack_failed` → `packId`, `status`. Deep-link on `data.roomCode` /
+`data.inviteCode` when present and open the pack on `data.packId`.
 
 ## 13. Gamification
 
 `GET /api/me/progress` (xp, coins, streak, league, unlocked badges), `GET /api/me/streak`
 (`atRisk` means play today or lose it; freezes cover one missed day), `GET /api/me/badges`
-(every definition with `level`, `value`, `nextThreshold`, `unlockedAt`, grouped by `category`:
-PLAY, CREATE, STREAK, SOCIAL, LIVE, SHOWDOWN, DATE, SPECIAL; 140 today), `GET /api/leagues/me`,
+(a flat list of every definition, sorted by `category`, each with `category`, `level`, `value`,
+`nextThreshold`, `unlockedAt`; categories PLAY, CREATE, STREAK, SOCIAL, LIVE, SHOWDOWN, DATE,
+SPECIAL; 140 today), `GET /api/leagues/me`,
 `POST /api/leagues/preference { enabled }`, `GET /api/daily?lang=` (defaults to your locale; today's quiz, `modeId`, three
-missions with progress; play it with `context: "DAILY"`). Every play response carries
-`progress.streak` and `progress.missions`; socket events `badge:unlocked` and `progress` arrive
-asynchronously after plays and matches, so refresh the relevant screens on them. Date badges
+missions with progress; play it with `context: "DAILY"`). The Daily quiz rolls over at UTC
+midnight; streak days follow the user's `timezone` (Cairo by default). Every finished play
+response carries `progress.streak` and `progress.missions`; the socket event `badge:unlocked`
+arrives asynchronously after plays and matches, and `progress` after live matches only, so
+refresh the relevant screens on them. Date badges
 use Cairo local time and the Umm al-Qura Hijri calendar (Ramadan, both Eids, national days).
 
 ## 14. Monetization plumbing (flag-off)
@@ -634,21 +752,24 @@ later without a migration. Read entitlements from the server, never from a hard-
 
 | Call | Returns |
 |---|---|
-| `GET /api/subscription/me` | `{ planSlug, maxPlayers, aiDraftsPerDay, maxVideoHeight, capabilities, subscription }`. Use `maxPlayers` to cap the room-size picker; `capabilities` says which of `videoHd`, `biggerRooms`, `unlimitedAiDrafts`, `creatorAnalytics`, `customHostVoice`, `earlyEvents` the user holds. |
-| `GET /api/subscription/plans` | Catalogue for the future paywall: `{ slug, name, priceEgp, priceUsd, annual, limits, capabilities, providers }` plus day passes. |
-| `POST /api/subscription/checkout { planSlug, interval: 'monthly'\|'annual', provider: 'REVENUECAT'\|'PAYMOB' }` | 403 `UPGRADE_UNAVAILABLE` while the flags are off. RevenueCat: the app runs the store purchase and the backend learns about it from the RevenueCat webhook. Paymob: a hosted checkout URL to open in a web view. |
-| `POST /api/subscription/cancel` | Store subscriptions answer `MANAGE_IN_STORE` (open the OS subscription screen); Paymob subscriptions cancel at period end. |
+| `GET /api/subscription/me` | `{ planSlug, capabilities, maxPlayers, aiDraftsPerDay, maxVideoHeight, subscription }`; `subscription` is `null` or `{ planSlug, status, provider, billingCycle, currentPeriodEnd, cancelledAt, paidAccess }`. Use `maxPlayers` to cap the room-size picker; `capabilities` says which of `videoHd`, `biggerRooms`, `unlimitedAiDrafts`, `creatorAnalytics`, `customHostVoice`, `earlyEvents` the user holds. |
+| `GET /api/subscription/plans` | Catalogue for the future paywall (public, bearer optional): `{ plans: [{ slug, name, nameEn, nameAr, description, descriptionAr, price, annualPrice?, features, featuresAr, limits }], dayPasses: [{ slug, name, nameEn, nameAr, price, days }] }`. `name`, `description` and `features` are already in your locale; `limits` holds `maxPlayers`, `aiDraftsPerDay`, `maxVideoHeight` and one boolean per capability key. Prices are EGP. |
+| `POST /api/subscription/checkout { provider: 'REVENUECAT'\|'PAYMOB', planSlug?, billing?: 'monthly'\|'annual', passSlug? }` | `{ checkoutUrl, checkoutId }`. Send `planSlug` (with `billing`, default `monthly`) for a subscription or `passSlug` for a day pass; neither is 400 `CHECKOUT_TARGET_REQUIRED`, an unknown or free plan 400 `PLAN_NOT_FOUND`, an unknown pass 400 `PASS_NOT_FOUND`. 403 `PAYMENTS_OFF` unless both `subscription` and the provider's flag (`payment_revenuecat`, `payment_paymob`) are explicitly on. Paymob: open `checkoutUrl` in a web view. RevenueCat: the app runs the store purchase and the backend learns about it from the RevenueCat webhook. |
+| `POST /api/subscription/cancel` | `{ status: 'CANCELLED', accessUntil }`; Paymob subscriptions cancel at period end. Store subscriptions answer 400 `MANAGE_IN_STORE` (open the OS subscription screen); nothing to cancel is 404 `NO_ACTIVE_SUBSCRIPTION`. |
 
 Errors that mean "upgrade": `ROOM_SIZE_PLAN` (room bigger than the plan allows),
-`AI_DRAFT_QUOTA` (daily AI drafts used). Paid access holds while `subscription.status` is
+`AI_DRAFT_QUOTA` (daily AI drafts used). `PAYMENTS_OFF` means checkout is not open yet. Paid access holds while `subscription.status` is
 `ACTIVE`, or `CANCELLED` / `PAST_DUE` with `currentPeriodEnd` in the future.
 
 ## 15. Observability
 
 Send batched product events: `POST /api/analytics/events { events: [{ name, props?, ts, sessionId? }] }`
-(`ts` is epoch milliseconds; max 50 per call; names like `screen_view`, `room_open`, `quiz_start`, `quiz_finish`,
-`invite_share`). Generate an `X-Request-Id` per request and log it on your side; the server logs
-every request with its id, so support can match a crash to a server log line. `GET /api/health`
+→ `{ accepted }` (`ts` is epoch milliseconds, an integer, clamped to at most a minute ahead; max 50
+per call, 20 calls per 10 s; `name` matches `^[a-z][a-z0-9_.]{1,60}$`, like `screen_view`,
+`room_open`, `quiz_start`, `quiz_finish`, `invite_share`; `props` is an object; `sessionId` at most
+64 characters). You may send an `X-Request-Id` per request and log it on your side; the server
+records it among the logged request headers but does not echo it or use it as its own log id.
+`/api/health` is not logged. `GET /api/health`
 reports database, redis and the task's socket count.
 
 ## 16. Recommended Flutter architecture (guidance, not a requirement)
@@ -670,8 +791,9 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.3 | Create a quiz per format in the studio; upload image and audio (`test/e2e/media-files.e2e-spec.ts`); publish to the Lab; comments, ratings, favorites, search, discover (`test/e2e/community.e2e-spec.ts`, `discovery-taxonomy.e2e-spec.ts`). |
 | v0.4–0.5 | Join a room, play a synchronized match to the podium; reconnect mid-item; LiveKit call; Showdown and bot; friends and presence; push devices (`test/e2e/socket-*.e2e-spec.ts`, `livekit.e2e-spec.ts`, `social.e2e-spec.ts`). |
 | v0.6 | Progress, streak, badges, leagues, Daily Dose and missions, playlists, analytics (`test/e2e/gamification.e2e-spec.ts`, `playlists.e2e-spec.ts`). |
-| v0.8 (current) | AI packs: request, poll or `pack_ready`, play with `context: "PACK"`, feedback (`test/e2e/packs.e2e-spec.ts`). |
 | v0.7 | Refresh rotation, logout, age gate (`test/e2e/auth.e2e-spec.ts`); entitlements and flag-off checkout (`subscription.e2e-spec.ts`); promote mid-match, auto-rematch, offline invite push (`socket-room`, `socket-match`); Trivia Bingo solo and live, team mode (`quiz`, `socket-match`); creator helpers, collaborators, versions, analytics, AI referee (`studio-helpers`, `studio-quizzes`); 140 badges. |
+| v0.8 | AI packs: request, poll or `pack_ready`, play with `context: "PACK"`, feedback (`test/e2e/packs.e2e-spec.ts`). |
+| v0.9 (current) | Party: host referees, confidence picks, `match:next` / `match:override`, voted and wagered finale, `match_starting` push to offline members, lobby preview `nextQuizId` / `nextModeId` (`test/e2e/socket-party.e2e-spec.ts`, `rooms`). |
 
 Running the suites: `npm run test:e2e` (or one file: `npx jest --config test/jest-e2e.json
 --runInBand test/e2e/socket-match`) with Postgres and Redis from `docker compose`; no API process
@@ -692,12 +814,18 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`, `MODE_NOT_APPLICABLE` | rooms | host-only action (also `match:next` / `match:override`), invite needed, capacity reached, a match already runs, nobody connected (party: no player besides the referee), mode not valid for the quiz format |
 | `MODE_LIVE_ONLY` | solo plays | the mode (party) is only played in a room |
 | `ROOMS_OFF`, `SHOWDOWN_OFF`, `LIVEKIT_OFF`, `MODE_BUILDER_OFF`, `FEATURE_UNAVAILABLE` | flags / config | feature disabled; hide the entry point |
-| `ROOM_SIZE_PLAN`, `AI_DRAFT_QUOTA`, `UPGRADE_UNAVAILABLE` | plan | needs Pro, or checkout is not open yet |
+| `ROOM_SIZE_PLAN`, `AI_DRAFT_QUOTA`, `PAYMENTS_OFF` | plan | needs Pro, or checkout is not open yet |
+| `CHECKOUT_TARGET_REQUIRED`, `PLAN_NOT_FOUND`, `PASS_NOT_FOUND`, `NO_ACTIVE_SUBSCRIPTION`, `MANAGE_IN_STORE` | subscription | send `planSlug` or `passSlug`; unknown plan; unknown day pass; nothing to cancel; cancel in the store |
 | `GUEST_RESTRICTED`, `PUBLISH_QUOTA`, `INVALID_DOCUMENT`, `INVALID_MODE`, `COLLABORATOR_LIMIT` | studio | sign in to publish; monthly limit; validation `errors[]`; max 10 collaborators |
 | `BINGO_CARD_REQUIRED`, `BINGO_POOL_TOO_SMALL`, `MODE_NOT_BINGO` | Bingo | deal a card first; pool under 2×2; wrong mode |
 | `DISPUTE_LIMIT`, `NOT_TYPED` | referee | 20 per day; only typed items |
 | `AI_UNAVAILABLE`, `SPEECH_UNAVAILABLE` | AI / speech | provider off or down; show the manual path |
 | `AI_PACKS_OFF`, `AI_PACK_PENDING`, `PACK_NOT_FOUND`, `QUIZ_NOT_IN_PACK`, `CATEGORY_NOT_FOUND` | AI packs | flag off (hide the entry point); a pack is already being built (show it); not yours or expired; feedback for a quiz outside the pack; unknown `categoryId` |
+| `INVALID_ROOM_SETTINGS`, `PUBLIC_ROOMS_OFF`, `CANNOT_KICK_SELF`, `JOIN_ROOM_FIRST`, `INVITE_EXPIRED`, `MATCH_NOT_FOUND`, `QUIZ_HAS_NO_ITEMS` | rooms and matches | settings `errors[]`; public rooms off; host kicked themselves; invite from outside the room; dead invite or friend link; unknown match; quiz without items |
+| `SHOWDOWN_QUIZ_UNAVAILABLE`, `LIVEKIT_JOIN_ROOM_FIRST` | Showdown, calls | the requested quiz cannot be played 1v1; join the room before asking for a call token |
+| `UPLOAD_MISSING`, `UNSUPPORTED_MIME`, `FILE_TOO_LARGE`, `MEDIA_NOT_FOUND`, `NOT_MEDIA_OWNER`, `MAP_NOT_FOUND` | media and maps | complete after the PUT; exact MIME list in section 10; size limit; unknown asset; not your asset; unknown map |
+| `ACCOUNT_LOCKED`, `OTP_LOCKED`, `OTP_INVALID`, `SIGNUP_VELOCITY`, `REFRESH_REVOKED`, `SESSION_SIGNED_OUT` | auth | section 3 |
+| `ERROR` | sockets | an unexpected server failure; retry or resync |
 | `HTTP_<status>` | sockets | only for a body without a code; rooms, matches and quizzes answer specific `*_NOT_FOUND` codes |
 
 ## Appendix B. A room match, event by event
