@@ -110,7 +110,7 @@ describe('MatchState', () => {
     await state.create(ctx, []);
     expect(await state.meta('m1')).toEqual(ctx.meta);
     const loaded = await state.context('m1');
-    expect(loaded).toEqual({ ...ctx, meta: ctx.meta });
+    expect(loaded).toEqual({ ...ctx, meta: ctx.meta, finale: null });
   });
 
   it('context is null when the ctx blob expired', async () => {
@@ -152,7 +152,13 @@ describe('MatchState', () => {
     await state.setHost('m1', 'u7');
     await state.setPaused('m1', 12345);
     expect(c.hset).toHaveBeenCalledWith('match:m1', 'hostUserId', 'u7');
-    expect(c.hset).toHaveBeenCalledWith('match:m1', 'pausedAt', '12345');
+    expect(c.hset).toHaveBeenCalledWith(
+      'match:m1',
+      'pausedAt',
+      '12345',
+      'pausedPhase',
+      '',
+    );
     expect(await state.nextSeq('m1')).toBe(1);
     expect(await state.nextSeq('m1')).toBe(2);
     expect(c.incr).toHaveBeenCalledWith('match:m1:seq');
@@ -222,6 +228,82 @@ describe('MatchState', () => {
     expect(await state.markReady('m1', 1, 'u2')).toBe(2);
     expect(c.sadd).toHaveBeenCalledWith('match:m1:ready:1', 'u1');
     expect(c.expire).toHaveBeenCalledWith('match:m1:ready:1', TTL);
+  });
+
+  it('registers the matchAnswerCas Lua command with one key', () => {
+    const { c } = setup();
+    const call = c.defineCommand.mock.calls.find(
+      (x: unknown[]) => x[0] === 'matchAnswerCas',
+    );
+    expect(call[1]).toMatchObject({ numberOfKeys: 1 });
+    expect(call[1].lua).toContain("HGET', KEYS[1], ARGV[1]");
+    expect(call[1].lua).toContain("HSET', KEYS[1], ARGV[1], ARGV[3]");
+  });
+
+  it('casAnswer swaps the stored answer only when it still reads as expected', async () => {
+    const { c, state } = setup();
+    await state.putAnswer('m1', 0, 'u1', answer('a'));
+    const raw = (await state.answerRaw('m1', 0, 'u1'))!;
+    expect(JSON.parse(raw)).toEqual(answer('a'));
+    const next = JSON.stringify({
+      ...answer('a'),
+      isCorrect: false,
+      points: -100,
+    });
+    expect(await state.casAnswer('m1', 0, 'u1', raw, next)).toBe(true);
+    expect(c.matchAnswerCas).toHaveBeenCalledWith(
+      'match:m1:answers:0',
+      'u1',
+      raw,
+      next,
+    );
+    expect(await state.casAnswer('m1', 0, 'u1', raw, 'again')).toBe(false);
+    expect((await state.answers('m1', 0)).u1.points).toBe(-100);
+    expect(await state.answerRaw('m1', 0, 'nobody')).toBeNull();
+  });
+
+  it('stores the finale with the context, records votes and bets, and clears the round', async () => {
+    const { state } = setup();
+    const ctx = ctxOf();
+    const finale = {
+      candidates: { EASY: { quizId: 'q9', versionId: 'v9', itemIdx: 1 } },
+      difficulty: null,
+      tally: null,
+      item: null,
+      doc: null,
+    };
+    await state.create({ ...ctx, finale }, []);
+    expect((await state.context('m1'))?.finale).toEqual(finale);
+    await state.setFinale('m1', { ...finale, difficulty: 'EASY' });
+    expect((await state.context('m1'))?.finale?.difficulty).toBe('EASY');
+
+    expect(await state.vote('m1', 'u1', 'HARD')).toEqual({
+      tally: { EASY: 0, MEDIUM: 0, HARD: 1 },
+      voted: 1,
+    });
+    expect(await state.vote('m1', 'u1', 'EASY')).toEqual({
+      tally: { EASY: 1, MEDIUM: 0, HARD: 0 },
+      voted: 1,
+    });
+    await state.vote('m1', 'u2', 'EASY');
+    expect(await state.votes('m1')).toEqual({ u1: 'EASY', u2: 'EASY' });
+    expect(await state.markWagered('m1', 'u1')).toBe(1);
+    expect(await state.markWagered('m1', 'u1')).toBe(1);
+    expect(await state.markWagered('m1', 'u2')).toBe(2);
+    await state.clearFinaleRound('m1');
+    expect(await state.votes('m1')).toEqual({});
+    expect(await state.markWagered('m1', 'u3')).toBe(1);
+  });
+
+  it('setPaused remembers the phase and meta reads it back', async () => {
+    const { state } = setup();
+    await state.create(ctxOf(), []);
+    expect((await state.meta('m1'))?.pausedPhase).toBeUndefined();
+    await state.setPaused('m1', 5, 'FINALE_VOTE');
+    expect(await state.meta('m1')).toMatchObject({
+      pausedAt: 5,
+      pausedPhase: 'FINALE_VOTE',
+    });
   });
 
   it('destroy deletes every key of the match', async () => {

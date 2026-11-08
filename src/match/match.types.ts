@@ -1,6 +1,6 @@
 import type { MatchKind } from '@prisma/client';
 import type { ModeRules } from '../mode/mode-rules';
-import type { QuizDocument } from '../quiz/quiz-document';
+import type { Item, QuizDocument } from '../quiz/quiz-document';
 
 export type Phase =
   | 'LOBBY'
@@ -10,10 +10,31 @@ export type Phase =
   | 'LOCKED'
   | 'REVEAL'
   | 'LEADERBOARD'
+  | 'FINALE_VOTE'
+  | 'FINALE_WAGER'
   | 'PODIUM'
   | 'ENDED'
   | 'PAUSED'
   | 'ABORTED';
+
+export type FinaleDifficulty = 'EASY' | 'MEDIUM' | 'HARD';
+
+/** Where a party finale item lives; `itemIdx` indexes that version's `doc.items`. */
+export interface FinaleCandidate {
+  quizId: string;
+  versionId: string;
+  itemIdx: number;
+}
+
+/** Party finale: candidates are chosen at start, the item once the vote is in. */
+export interface FinaleState {
+  candidates: Partial<Record<FinaleDifficulty, FinaleCandidate>>;
+  difficulty: FinaleDifficulty | null;
+  tally: Record<FinaleDifficulty, number> | null;
+  item: Item | null;
+  /** The finale quiz's document trimmed to the one item (answer keys, media, pool). */
+  doc: QuizDocument | null;
+}
 
 export const PHASE_MS = {
   STARTING: 3000,
@@ -47,6 +68,8 @@ export interface MatchMeta {
   itemIdx: number;
   roundIdx: number;
   pausedAt: number;
+  /** Phase the match was in when it paused; decides where a reconnect resumes. */
+  pausedPhase?: Phase;
 }
 
 export interface PlayerState {
@@ -67,6 +90,8 @@ export interface PlayerState {
   wager: number;
   correct: number;
   answered: number;
+  /** Party: confidence value spent per item index. */
+  picks?: Record<string, number>;
   /** Trivia Bingo: this player's card (pool option ids), marks and completed lines. */
   card?: string[];
   marked?: string[];
@@ -81,6 +106,9 @@ export interface StoredAnswer {
   closeness: number;
   points: number;
   streakAfter: number;
+  /** Party: the stake this answer was scored against (pick or finale bet). */
+  wager?: number;
+  overriddenBy?: string;
 }
 
 export interface MatchContext {
@@ -88,6 +116,7 @@ export interface MatchContext {
   rules: ModeRules;
   doc: QuizDocument;
   itemOrder: string[];
+  finale?: FinaleState | null;
 }
 
 export interface Standing {

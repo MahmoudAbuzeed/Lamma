@@ -94,6 +94,22 @@ describe('rooms (e2e)', () => {
       expect(me).toEqual({ role: 'HOST' });
     });
 
+    it('keeps the lobby preview keys in settings', async () => {
+      const res = await create(host, {
+        settings: { nextQuizId: mcq1.id, nextModeId: 'party' },
+      });
+      expect(res.status).toBe(201);
+      expect(res.body.room.settings).toMatchObject({
+        nextQuizId: mcq1.id,
+        nextModeId: 'party',
+      });
+      expect(
+        t.app
+          .get(JsonSchemaService)
+          .validate('room-settings', res.body.room.settings),
+      ).toEqual([]);
+    });
+
     it('takes the language from settings.lang over lang', async () => {
       const res = await create(host, { lang: 'ar', settings: { lang: 'en' } });
       expect(res.body.room.lang).toBe('en');

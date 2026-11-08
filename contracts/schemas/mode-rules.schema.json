@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://contracts.lamma/mode-rules.schema.json",
   "title": "ModeRules",
-  "description": "Ruleset applied to any quiz. Official modes are seeded from src/mode/mode-rules.ts; user modes are validated against this schema and validateRuleCombination().",
+  "description": "Ruleset applied to any quiz. Official modes are seeded from src/mode/mode-rules.ts; user modes are validated against this schema and validateRuleCombination(). Cross-field rules live there: party.enabled requires timer.kind = perItem and excludes wager, buzzer, bingo, team, suddenDeath and minefield.",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "timer", "order", "minefield", "hints", "hintDelaySec", "showWrongInRed", "giveUpAllowed", "revealAtEnd", "scoring", "wager", "team", "buzzer", "suddenDeath", "bingo", "tolerance"],
@@ -116,6 +116,28 @@
       "properties": {
         "sliderPct": { "type": "number", "minimum": 0, "maximum": 100 },
         "mapKm": { "type": "number", "minimum": 0, "maximum": 20000 }
+      }
+    },
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "hostPlays", "uniquePicks", "reviewSeconds", "finale"],
+      "description": "Hosted party: the host referees (hostPlays false), players spend the confidence values 1..itemCount once each (uniquePicks), REVEAL and LEADERBOARD wait for the host's match:next up to reviewSeconds, then a voted finale question with a free wager. Optional so rules stored before 0.9.0 stay valid; a missing block means the defaults (enabled false). The server always writes it.",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "hostPlays": { "type": "boolean" },
+        "uniquePicks": { "type": "boolean" },
+        "reviewSeconds": { "type": "integer", "minimum": 10, "maximum": 600 },
+        "finale": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "voteSeconds", "wagerSeconds"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "voteSeconds": { "type": "integer", "minimum": 5, "maximum": 60 },
+            "wagerSeconds": { "type": "integer", "minimum": 5, "maximum": 60 }
+          }
+        }
       }
     }
   }

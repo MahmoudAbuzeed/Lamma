@@ -96,6 +96,7 @@ ported to Dart from the contracts.
 
 ```
 LOBBY → STARTING → ROUND_INTRO → QUESTION → LOCKED → REVEAL → (LEADERBOARD every 5) → … → PODIUM → ENDED
+party: … → last REVEAL → FINALE_VOTE → FINALE_WAGER → QUESTION(itemIdx = itemCount) → LOCKED → REVEAL → PODIUM
 side states: PAUSED (everyone gone ≤ 60 s), ABORTED
 ```
 
@@ -112,6 +113,18 @@ side states: PAUSED (everyone gone ≤ 60 s), ABORTED
   `room:ping`). Showdown is first-correct-wins (`beaten`), buzzer modes lock after a wrong answer,
   minefield and sudden death eliminate, team mode sums member scores, Trivia Bingo deals a
   seeded card per player and ends the match at the first full line.
+- Party mode (`rules.party`): the host keeps a `PlayerState` with role SPECTATOR (host checks and
+  presence still work, nothing scores), picks live in `PlayerState.wager` and the spent values in
+  `PlayerState.picks` (keyed by item index, so a replayed reveal cannot spend twice). REVEAL and
+  LEADERBOARD are ordinary timed phases whose length is `reviewSeconds`; `match:next` simply runs
+  `advance()` for the current `phaseSeq`, so the pending timer job turns stale. Finale candidates
+  (one per difficulty, from published quizzes of the same format and language) are chosen at start
+  and kept in `match:{id}:finale`; votes and bets are a hash and a set under the same prefix; the
+  chosen item and its trimmed document are loaded when FINALE_WAGER begins and the finale QUESTION
+  skips ROUND_INTRO so the bets survive the wager reset. A host override swaps the stored answer
+  with a Lua compare-and-set on its JSON string (`match-finale.ts` holds the pure helpers) and
+  upserts the `Answer` row by its id; the paused phase is remembered so a reconnect resumes the
+  finale where it stopped.
 - The AI host speaks through `host-lines.ts` (templated lines per locale `ar-EG`/`ar`/`en` and
   moment, in the room `lang`) rendered by
   Azure TTS and cached per text; a Haiku recap job runs after the podium when the AI is on.

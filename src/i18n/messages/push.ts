@@ -5,13 +5,13 @@ export const push = defineMessages({
   fallback_friend: { 'ar-EG': 'صاحبك', ar: 'صديقك', en: 'Your friend' },
   fallback_someone: { 'ar-EG': 'حد', ar: 'شخص ما', en: 'Someone' },
   'invite.title': {
-    'ar-EG': '{name} عزمك على أوضة',
+    'ar-EG': '{name} عزمك على روم',
     ar: '{name} دعاك إلى غرفة',
     en: '{name} invited you to a room',
   },
   'invite.body': { 'ar-EG': 'تعال العب', ar: 'تعال والعب', en: 'Come play' },
   'room_opened_by_friend.title': {
-    'ar-EG': '{name} فتح أوضة',
+    'ar-EG': '{name} فتح روم',
     ar: '{name} فتح غرفة',
     en: '{name} opened a room',
   },
@@ -36,7 +36,7 @@ export const push = defineMessages({
     en: '{name} accepted your friend request',
   },
   'friend_accepted.body': {
-    'ar-EG': 'افتحوا أوضة والعبوا',
+    'ar-EG': 'افتحوا روم والعبوا',
     ar: 'افتحا غرفة والعبا معًا',
     en: 'Open a room and play',
   },
@@ -76,7 +76,7 @@ export const push = defineMessages({
     en: 'Match starting',
   },
   'match_starting.body': {
-    'ar-EG': 'ادخل الأوضة دلوقتي',
+    'ar-EG': 'ادخل الروم دلوقتي',
     ar: 'ادخل الغرفة الآن',
     en: 'Join the room now',
   },

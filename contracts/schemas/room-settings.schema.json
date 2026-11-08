@@ -12,6 +12,8 @@
     "allowLateJoin": { "type": "boolean" },
     "lang": { "enum": ["ar-EG", "ar", "en"] },
     "hostVoice": { "type": "string", "maxLength": 60, "description": "AI host voice id; omitted = default for lang." },
-    "autoRematch": { "type": "boolean", "default": false }
+    "autoRematch": { "type": "boolean", "default": false },
+    "nextQuizId": { "type": ["string", "null"], "maxLength": 64, "description": "Lobby preview: the quiz the host intends to start; room:start still names the quiz." },
+    "nextModeId": { "type": ["string", "null"], "maxLength": 64, "description": "Lobby preview: the mode (id or slug) the host intends to start." }
   }
 }

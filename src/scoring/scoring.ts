@@ -74,6 +74,18 @@ export function scoreItem(
   rules: ModeRules,
 ): ItemScoreResult {
   const cfg = rules.scoring;
+  if (rules.party.enabled) {
+    // The engine validates the stake (a confidence pick or the finale bet);
+    // streaks never count, so the standings tie-break stays stable after a
+    // host override.
+    const stake = Math.max(0, Math.round(input.wager ?? 0));
+    return {
+      points: input.isCorrect ? stake : -stake || 0,
+      speedMult: 1,
+      streakMult: 0,
+      streakAfter: 0,
+    };
+  }
   if (rules.wager.enabled) {
     const wager = Math.min(
       Math.max(input.wager ?? 0, rules.wager.min),
@@ -110,6 +122,7 @@ export function maxItemPoints(
   rules: ModeRules,
 ): number {
   const cfg = rules.scoring;
+  if (rules.party.enabled) return 0;
   if (rules.wager.enabled) return rules.wager.max;
   return Math.round(
     cfg.basePoints *
@@ -186,7 +199,10 @@ export function scorePlay(
     });
   }
   return {
-    score: Math.max(score, rules.wager.enabled ? -Infinity : 0),
+    score: Math.max(
+      score,
+      rules.wager.enabled || rules.party.enabled ? -Infinity : 0,
+    ),
     maxScore,
     correct,
     total,

@@ -887,6 +887,20 @@ describe('QuizService', () => {
       );
     });
 
+    it('refuses a party mode: it is played live only', async () => {
+      const h = harness();
+      await expectCode(
+        h.service.submitPlay('p', 'q1', {
+          version: 1,
+          modeId: 'party',
+          answers: [],
+          durationMs: 0,
+        }),
+        BadRequestException,
+        'MODE_LIVE_ONLY',
+      );
+    });
+
     it('an unpublished version is the author’s only, and never ranks', async () => {
       const h = harness({ published: false });
       await expectCode(

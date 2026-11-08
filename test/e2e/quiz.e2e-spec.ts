@@ -619,6 +619,11 @@ describe('quiz (e2e)', () => {
         400,
         'MODE_NOT_APPLICABLE',
       );
+      expectCoded(
+        await play(player, qid('classic-1'), body({ modeId: 'party' })),
+        400,
+        'MODE_LIVE_ONLY',
+      );
     });
 
     it('404s for an unknown quiz, an unknown version and someone else’s draft version', async () => {

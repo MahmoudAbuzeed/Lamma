@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.8
+# Lamma mobile handoff (Flutter) — v0.9
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.8.2**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.9.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -320,8 +320,15 @@ normalizer, so one implementation serves three inputs.
 `GET /api/modes?format=` (official first), `GET /api/modes/:idOrSlug`. Official modes return
 `name` and `description` in your locale; user-made modes come back as written. Official slugs:
 `classic`, `minefield`, `forced-order`, `random-order`, `sudden-death`, `speed-run`,
-`wager-party`, `buzzer`, `live-5`, `showdown`, `trivia-bingo`. Rules schema:
+`wager-party`, `buzzer`, `live-5`, `showdown`, `trivia-bingo`, `party`. Rules schema:
 `contracts/schemas/mode-rules.schema.json`.
+
+`party` is live-only (solo plays answer 400 `MODE_LIVE_ONLY`): the host referees instead of
+playing, every player spends the confidence values 1..itemCount once each, the host paces each
+reveal and may flip a verdict, and a voted finale question with a free bet closes the match. Its
+rules block is `party: { enabled, hostPlays, uniquePicks, reviewSeconds, finale: { enabled,
+voteSeconds, wagerSeconds } }`; it needs a per-item timer and excludes wager, buzzer, bingo,
+team, suddenDeath and minefield. The match loop is in section 8 ("Party").
 
 Mode Builder: `POST /api/modes { name, description?, rules (partial), applicableFormats, publish? }`,
 `PATCH /api/modes/:id`, `POST /api/modes/:id/publish`, `DELETE /api/modes/:id`, `GET /api/modes/mine`.
@@ -367,7 +374,9 @@ Connection:
 Rooms:
 - Create with `POST /api/rooms { title?, lang?, visibility?, settings? }` → `{ room: { id, code, settings, … } }`;
   settings are `maxPlayers` (2–12, plan-limited: 8 free), `maxSpectators` (≤ 50), `videoEnabled`
-  (forced off in PUBLIC rooms), `allowLateJoin`, `lang`, `hostVoice`, `autoRematch`
+  (forced off in PUBLIC rooms), `allowLateJoin`, `lang`, `hostVoice`, `autoRematch`, and the lobby
+  preview `nextQuizId` / `nextModeId` (nullable; what the host intends to start, shown to everyone
+  through `room:settings_changed`; `room:start` still names the quiz and mode)
   (`contracts/schemas/room-settings.schema.json`).
 - Join with `room:join { roomId }` or `{ code, inviteCode? }` → `{ snapshot: RoomState, match }`.
   `RoomState` = `{ room, players[], spectators[], me: { role } }`; members beyond `maxPlayers` or
@@ -419,6 +428,34 @@ Match loop:
   questionSeq, endsAt, itemIdx, item, reveal, myAnswer, standings, players, rules, itemTimeMs,
   bingo` plus the format extras); REST equivalent `GET /api/matches/:id`.
 - `server:restart { inSeconds }` precedes a deploy: reconnect with backoff after it fires.
+
+Party (`rules.party.enabled`, official mode `party`):
+- `match:started` carries `hostUserId` and `finale`. With `hostPlays` off the host is not in
+  `players`: render them as the referee, never show them an answer input (`match:answer` acks
+  `not_player`), and give them the host controls below. Members who are not connected when the
+  host starts receive the push `match_starting { roomId, roomCode, matchId }`.
+- Each QUESTION: the player picks an unused confidence value with `match:wager { matchId, itemIdx,
+  points }` (integer 1..itemCount; the ack returns `remaining[]`, a spent value is refused), then
+  answers. Answering without a pick spends the lowest unused value; never answering spends the
+  pick (or the lowest unused value) for 0 points. `match:reveal.perPlayer[].wager` shows the stake,
+  `points` is `±stake`. Streaks stay 0 and scores can go negative. The host may close the answers
+  early with `match:next`.
+- REVEAL and LEADERBOARD wait for the host: `match:next { matchId }` → `{ phase }` moves on, and
+  `endsAt` is the safety timeout (`reviewSeconds`). During REVEAL the host may flip a verdict with
+  `match:override { matchId, itemIdx, userId, isCorrect }` → `{ points, score }`; everyone receives
+  `match:answer_corrected { itemIdx, userId, isCorrect, points, score, byUserId }` and should patch
+  that player's row and total (`score` is absolute).
+- After the last reveal (when `match:started.finale` is true): `FINALE_VOTE` opens with
+  `match:finale_vote { tally, voted, total }` (repeated after every `match:vote { matchId,
+  difficulty }`; re-voting replaces), ends when everyone voted, the host sends `match:next`, or
+  `voteSeconds` pass. `FINALE_WAGER` begins with `match:finale { difficulty, tally }`; each player
+  bets with `match:wager { points }` (`0..max(score, itemCount)`), the phase ends when everyone bet,
+  on `match:next`, or after `wagerSeconds`. Then `match:phase QUESTION` with `itemIdx = itemCount`
+  and `match:item { …, finale: true, difficulty }` (no ROUND_INTRO: the item arrives with the
+  question, so there is no preload window); answer as usual, the reveal is host-paced again, then
+  PODIUM. Snapshots carry `picksUsed`, `myWager`, `myVote` and `finale` for a resume.
+- The finale item comes from another published quiz of the same format and language (same
+  category preferred); when none exists `finale` is false and the last reveal goes to the podium.
 
 Showdown: `showdown:queue { lang?, quizId? }` → `{ queued: true, matched? }`; `showdown:matched { roomId, code, quizId, opponent, isBot }`
 arrives within 10 s (a bot when nobody is waiting); then `room:join { roomId }` and play as
@@ -652,7 +689,8 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | Code | Where | Meaning |
 |---|---|---|
 | `UNAUTHORIZED`, `RATE_LIMITED`, `BAD_REQUEST` | sockets | not authenticated (wait for `hello`), per-socket bucket exceeded, invalid payload |
-| `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`, `MODE_NOT_APPLICABLE` | rooms | host-only action, invite needed, capacity reached, a match already runs, nobody connected, mode not valid for the quiz format |
+| `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`, `MODE_NOT_APPLICABLE` | rooms | host-only action (also `match:next` / `match:override`), invite needed, capacity reached, a match already runs, nobody connected (party: no player besides the referee), mode not valid for the quiz format |
+| `MODE_LIVE_ONLY` | solo plays | the mode (party) is only played in a room |
 | `ROOMS_OFF`, `SHOWDOWN_OFF`, `LIVEKIT_OFF`, `MODE_BUILDER_OFF`, `FEATURE_UNAVAILABLE` | flags / config | feature disabled; hide the entry point |
 | `ROOM_SIZE_PLAN`, `AI_DRAFT_QUOTA`, `UPGRADE_UNAVAILABLE` | plan | needs Pro, or checkout is not open yet |
 | `GUEST_RESTRICTED`, `PUBLISH_QUOTA`, `INVALID_DOCUMENT`, `INVALID_MODE`, `COLLABORATOR_LIMIT` | studio | sign in to publish; monthly limit; validation `errors[]`; max 10 collaborators |
@@ -681,3 +719,9 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
    `autoRematch`, `room:rematch_scheduled { startsAt }` follows and step 3 repeats on its own.
 8. Dropped mid-match: reconnect → `room:join` → apply `match` snapshot → keep applying events with
    a higher `seq`.
+
+Party variant: in step 5 the player sends `match:wager` (the pick) before `match:answer`; after
+`match:reveal` the host reviews, optionally `match:override`, then `match:next`; after the last
+reveal `match:phase FINALE_VOTE` + `match:finale_vote` → `match:vote` → `match:phase FINALE_WAGER`
++ `match:finale` → `match:wager` (the bet) → `match:phase QUESTION { itemIdx: itemCount }` +
+`match:item { finale: true }` → answer → reveal → `match:next` → podium.

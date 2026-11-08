@@ -57,6 +57,11 @@ export const contentErrors = defineMessages({
     ar: 'هذا النمط لا يناسب هذا الاختبار.',
     en: 'This mode does not apply to this quiz.',
   },
+  MODE_LIVE_ONLY: {
+    'ar-EG': 'المود ده بيتلعب لايف في روم بس.',
+    ar: 'هذا النمط يُلعب مباشرة داخل غرفة فقط.',
+    en: 'This mode is played live in a room.',
+  },
   COLLABORATOR_LIMIT: {
     'ar-EG': 'أقصى عدد مشاركين ١٠.',
     ar: 'الحد الأقصى للمتعاونين ١٠.',

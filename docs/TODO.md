@@ -68,6 +68,11 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [ ] Decide whether `POST /quizzes/:id/check` should reveal the answer for a wrong attempt (today it always returns `reveal`/`explanation`, documented as practice feedback; combined with 10/s it works as an answer oracle)
 - [ ] Studio: give PICTURE_BOX media refs random ids (author-chosen ids like `img40, img41…` still sort in item order)
 
+## 13. Party mode (2026-11-06, contracts 0.9.0)
+- [x] Official `party` mode: referee host (match role SPECTATOR, no `MatchPlayer` row), confidence picks 1..N spent once each (`match:wager` + `remaining`), host-paced REVEAL/LEADERBOARD (`match:next`, `reviewSeconds` timeout), host override during REVEAL (`match:override` → `match:answer_corrected`, Lua CAS on the stored answer + `Answer` upsert), finale vote (`match:vote`, `match:finale_vote`, majority with MEDIUM/HARD tie rules) and bet (`0..max(score, N)`), finale item from another published quiz of the same format and language, resume targets for pauses inside the finale, room settings `nextQuizId`/`nextModeId`, `match_starting` push to members who are not connected, solo plays refuse party modes (`MODE_LIVE_ONLY`); unit, integration and e2e (`socket-party.e2e-spec.ts`) coverage
+- [ ] Decide whether a party finale should also draw from the main quiz's `extra` items when no other quiz of the same format and language exists (today the finale is skipped)
+- [ ] The finale item is only in Redis (`Match.itemOrder` keeps the main order; its `Answer` rows sit at `itemIdx = itemCount`); a durable record would need a column
+
 ## Local environment note (2026-11-03, later)
 - Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke passed against it before the smokes were replaced by the e2e suite (section 12). Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
 - Rate limits key by user for a verified access token and by IP otherwise (`UserThrottlerGuard` verifies the bearer itself because it runs before `JwtAuthGuard`).

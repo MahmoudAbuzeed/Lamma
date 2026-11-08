@@ -99,4 +99,11 @@ export const modes = defineMessages({
     ar: 'املأ بطاقة ٥×٥، وأول خط مكتمل يفوز.',
     en: 'Fill a 5×5 card; the first full line wins.',
   },
+  'party.name': { 'ar-EG': 'حفلة لمّة', ar: 'حفلة لمّة', en: 'Party' },
+  'party.description': {
+    'ar-EG':
+      'نقط ثقة من ١ لحد عدد الأسئلة، المضيف هو الحكم، وسؤال حسم بالرهان في الآخر.',
+    ar: 'نقاط ثقة من ١ إلى عدد الأسئلة، والمضيف هو الحكم، وسؤال حسم بالرهان في النهاية.',
+    en: 'Confidence points 1..N, a referee host and a wagered finale.',
+  },
 });

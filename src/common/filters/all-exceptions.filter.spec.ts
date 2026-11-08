@@ -39,7 +39,7 @@ describe('AllExceptionsFilter', () => {
     expect(status).toBe(400);
     expect(body.code).toBe('ROOM_SIZE_PLAN');
     expect(body.locale).toBe('ar-EG');
-    expect(body.message).toBe('الأوضة بتاخد لحد 8 لاعيبة على خطتك الحالية.');
+    expect(body.message).toBe('الروم بياخد لحد 8 لاعيبة على خطتك الحالية.');
     expect(body.params).toEqual({ max: 8 });
   });
 

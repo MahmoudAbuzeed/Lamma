@@ -5,7 +5,7 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { MatchKind, Prisma } from '@prisma/client';
+import { MatchKind, Prisma, QuizFormat } from '@prisma/client';
 import { Job } from 'bullmq';
 import { createHash, randomUUID } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
@@ -32,15 +32,26 @@ import {
   sanitizeDocument,
 } from '../quiz/quiz-document';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
-import { MatchState } from './match-state';
+import { MatchState, tallyVotes } from './match-state';
+import {
+  buildFinaleCandidates,
+  lowestUnused,
+  nearestDifficulty,
+  remainingPicks,
+  resolveDifficulty,
+  resumeTarget,
+} from './party-finale';
 import { hostLine, HostMoment } from './host-lines';
 import { coded, localeLabel, t, toLocale } from '../i18n';
 import { localizeMode } from '../mode/mode-i18n';
 import {
   BOT_MIN_DELAY_MS,
+  FinaleDifficulty,
+  FinaleState,
   HOST_CHECK_MS,
   MatchContext,
   PAUSE_ABORT_MS,
+  Phase,
   PHASE_MS,
   PlayerState,
   ROUND_SIZE,
@@ -163,10 +174,109 @@ export class MatchEngine {
   }
 
   private itemAt(ctx: MatchContext, idx: number): Item {
+    if (idx === ctx.meta.itemCount && ctx.finale?.item) return ctx.finale.item;
     const id = ctx.itemOrder[idx];
     const item = ctx.doc.items.find((i) => i.id === id);
     if (!item) throw new Error(`item ${id} missing`);
     return item;
+  }
+
+  /** The finale item is judged and preloaded against its own quiz's document. */
+  private docAt(ctx: MatchContext, idx: number): QuizDocument {
+    return idx === ctx.meta.itemCount && ctx.finale?.doc
+      ? ctx.finale.doc
+      : ctx.doc;
+  }
+
+  private isFinaleItem(ctx: MatchContext, idx: number): boolean {
+    return ctx.rules.party.enabled && idx >= ctx.meta.itemCount;
+  }
+
+  private partyMs(ctx: MatchContext, fixed: number): number {
+    return ctx.rules.party.enabled
+      ? ctx.rules.party.reviewSeconds * 1000
+      : fixed;
+  }
+
+  private humans(players: PlayerState[]): PlayerState[] {
+    return this.active(players).filter((p) => !p.isBot);
+  }
+
+  /** Media manifest for one item; PICTURE_BOX sends the whole scrambled set. */
+  private preloadFor(doc: QuizDocument, item: Item) {
+    // A PICTURE_BOX item's picture is its reward: preloading only that one
+    // would give the answer away, so the whole (order-scrambled) set is sent.
+    return this.media.manifestFor(
+      doc.format === 'PICTURE_BOX'
+        ? sanitizeDocument(doc)
+        : {
+            ...doc,
+            media: (doc.media ?? []).filter(
+              (m) =>
+                m.id === item.prompt.mediaId ||
+                m.id === item.mediaId ||
+                (item.input.options ?? []).some((o) => o.mediaId === m.id),
+            ),
+          },
+    );
+  }
+
+  private async pickFinaleCandidates(quiz: {
+    id: string;
+    format: QuizFormat;
+    lang: string;
+    categoryId: string | null;
+  }): Promise<FinaleState | null> {
+    const quizzes = await this.prisma.quiz.findMany({
+      where: {
+        id: { not: quiz.id },
+        status: { in: PUBLIC_STATUSES },
+        format: quiz.format,
+        lang: quiz.lang,
+        publishedVersion: { gt: 0 },
+      },
+      select: {
+        id: true,
+        difficulty: true,
+        categoryId: true,
+        publishedVersion: true,
+      },
+      orderBy: { plays: 'desc' },
+      take: 60,
+    });
+    if (!quizzes.length) return null;
+    const same = shuffle(
+      quizzes.filter((q) => q.categoryId === quiz.categoryId),
+    );
+    const other = shuffle(
+      quizzes.filter((q) => q.categoryId !== quiz.categoryId),
+    );
+    const picked = [...same, ...other].slice(0, 12);
+    const versions = await this.prisma.quizVersion.findMany({
+      where: {
+        OR: picked.map((q) => ({ quizId: q.id, version: q.publishedVersion })),
+      },
+      select: { id: true, quizId: true, doc: true },
+    });
+    const byQuiz = new Map(picked.map((q) => [q.id, q]));
+    const candidates = buildFinaleCandidates(
+      versions.flatMap((v) => {
+        const q = byQuiz.get(v.quizId);
+        if (!q) return [];
+        return [
+          {
+            quizId: v.quizId,
+            versionId: v.id,
+            quizDifficulty: q.difficulty,
+            categoryId: q.categoryId,
+            items: (v.doc as unknown as QuizDocument).items ?? [],
+          },
+        ];
+      }),
+      quiz.categoryId,
+    );
+    if (!Object.keys(candidates).length) return null;
+    return { candidates, difficulty: null, tally: null, item: null, doc: null };
   }
 
   private async emit(
@@ -197,6 +307,11 @@ export class MatchEngine {
       removeOnFail: 50,
       attempts: 1,
     });
+  }
+
+  /** Humans who played (the party referee and bots never count as plays). */
+  private scorers(players: PlayerState[]): PlayerState[] {
+    return players.filter((p) => p.role === 'PLAYER' && !p.isBot);
   }
 
   private active(players: PlayerState[]): PlayerState[] {
@@ -366,6 +481,7 @@ export class MatchEngine {
         format: true,
         lang: true,
         difficulty: true,
+        categoryId: true,
         publishedVersion: true,
         authorId: true,
         title: true,
@@ -407,6 +523,8 @@ export class MatchEngine {
     if (!itemOrder.length)
       throw new BadRequestException(coded('QUIZ_HAS_NO_ITEMS'));
 
+    const party = rules.party.enabled;
+    const hostPlays = !party || rules.party.hostPlays;
     const roomSettings = this.rooms.settingsOf(room);
     const lang = toLocale(roomSettings.lang ?? quiz.lang);
     const members = await this.prisma.roomMember.findMany({
@@ -421,7 +539,8 @@ export class MatchEngine {
       userId: m.userId,
       name: m.user.name,
       avatarUrl: m.user.avatarUrl,
-      role: 'PLAYER',
+      // The party referee keeps a seat (host checks, presence) but never scores.
+      role: !hostPlays && m.userId === hostUserId ? 'SPECTATOR' : 'PLAYER',
       team: rules.team.enabled
         ? i % Math.max(2, Math.ceil(members.length / rules.team.size))
         : null,
@@ -460,8 +579,12 @@ export class MatchEngine {
         answered: 0,
       });
     }
-    if (!players.some((p) => p.connected || p.isBot))
+    if (!players.some((p) => p.role === 'PLAYER' && (p.connected || p.isBot)))
       throw new BadRequestException(coded('NO_PLAYERS'));
+    const finale =
+      party && rules.party.finale.enabled
+        ? await this.pickFinaleCandidates(quiz)
+        : null;
 
     const match = await this.prisma.match.create({
       data: {
@@ -475,11 +598,13 @@ export class MatchEngine {
         status: 'RUNNING',
         startedAt: new Date(),
         players: {
-          create: players.map((p) => ({
-            userId: p.userId,
-            team: p.team,
-            isBot: p.isBot,
-          })),
+          create: players
+            .filter((p) => p.role === 'PLAYER')
+            .map((p) => ({
+              userId: p.userId,
+              team: p.team,
+              isBot: p.isBot,
+            })),
         },
       },
       select: { id: true },
@@ -509,6 +634,7 @@ export class MatchEngine {
       rules,
       doc,
       itemOrder,
+      finale,
     };
     if (bingoSz) for (const p of players) this.dealCard(ctx, p, bingoSz);
     await this.state.create(ctx, players);
@@ -550,6 +676,8 @@ export class MatchEngine {
       rules,
       players: this.standings(players, rules).standings,
       itemTimeMs: this.itemTimeMs(rules, itemOrder.length),
+      hostUserId,
+      finale: !!finale,
     });
     await this.enter(
       ctx,
@@ -622,14 +750,25 @@ export class MatchEngine {
       case 'STARTING':
         return this.enterRoundIntro(ctx, expectedSeq, 0);
       case 'ROUND_INTRO':
-        return this.enterQuestion(ctx, expectedSeq);
+        await this.enterQuestion(ctx, expectedSeq);
+        return;
       case 'QUESTION':
         return this.enterLocked(ctx, expectedSeq);
       case 'LOCKED':
         return this.enterReveal(ctx, expectedSeq);
       case 'REVEAL': {
+        if (this.isFinaleItem(ctx, m.itemIdx))
+          return this.enterPodium(ctx, expectedSeq);
         const next = m.itemIdx + 1;
-        if (next >= m.itemCount) return this.enterPodium(ctx, expectedSeq);
+        if (next >= m.itemCount) {
+          if (
+            ctx.rules.party.enabled &&
+            ctx.finale &&
+            Object.keys(ctx.finale.candidates).length
+          )
+            return this.enterFinaleVote(ctx, expectedSeq);
+          return this.enterPodium(ctx, expectedSeq);
+        }
         if (await this.redis.client.hget(this.state.key(matchId), 'bingoWon'))
           return this.enterPodium(ctx, expectedSeq);
         const alive = this.active(await this.state.players(matchId));
@@ -640,6 +779,10 @@ export class MatchEngine {
       }
       case 'LEADERBOARD':
         return this.enterRoundIntro(ctx, expectedSeq, m.itemIdx + 1);
+      case 'FINALE_VOTE':
+        return this.enterFinaleWager(ctx, expectedSeq);
+      case 'FINALE_WAGER':
+        return this.enterFinaleQuestion(ctx, expectedSeq);
       case 'PODIUM':
         return this.enterEnded(ctx, expectedSeq);
       case 'PAUSED':
@@ -665,21 +808,7 @@ export class MatchEngine {
     );
     if (!seq) return;
     const sanitized = sanitizeDocument({ ...ctx.doc, items: [item] }).items[0];
-    // A PICTURE_BOX item's picture is its reward: preloading only that one
-    // would give the answer away, so the whole (order-scrambled) set is sent.
-    const preload = await this.media.manifestFor(
-      ctx.doc.format === 'PICTURE_BOX'
-        ? sanitizeDocument(ctx.doc)
-        : {
-            ...ctx.doc,
-            media: (ctx.doc.media ?? []).filter(
-              (m) =>
-                m.id === item.prompt.mediaId ||
-                m.id === item.mediaId ||
-                (item.input.options ?? []).some((o) => o.mediaId === m.id),
-            ),
-          },
-    );
+    const preload = await this.preloadFor(ctx.doc, item);
     const players = await this.state.players(ctx.meta.id);
     for (const p of players)
       if (p.lockedOut || p.wager)
@@ -700,17 +829,21 @@ export class MatchEngine {
     });
   }
 
-  private async enterQuestion(ctx: MatchContext, expectedSeq: number) {
+  private async enterQuestion(
+    ctx: MatchContext,
+    expectedSeq: number,
+    itemIdx = ctx.meta.itemIdx,
+  ): Promise<number> {
     const ms = this.itemTimeMs(ctx.rules, ctx.meta.itemCount);
     const seq = await this.enter(
       ctx,
       expectedSeq,
       'QUESTION',
       ms,
-      ctx.meta.itemIdx,
+      itemIdx,
       ctx.meta.roundIdx,
     );
-    if (!seq) return;
+    if (!seq) return 0;
     await this.redis.client.hset(
       this.state.key(ctx.meta.id),
       'qStart',
@@ -736,6 +869,7 @@ export class MatchEngine {
         `${ctx.meta.id}-bot-${p.userId}-${ctx.meta.itemIdx}`,
       );
     }
+    return seq;
   }
 
   private async enterLocked(ctx: MatchContext, expectedSeq: number) {
@@ -754,13 +888,15 @@ export class MatchEngine {
       ctx,
       expectedSeq,
       'REVEAL',
-      PHASE_MS.REVEAL,
+      this.partyMs(ctx, PHASE_MS.REVEAL),
       ctx.meta.itemIdx,
       ctx.meta.roundIdx,
     );
     if (!seq) return;
     const idx = ctx.meta.itemIdx;
     const item = this.itemAt(ctx, idx);
+    const party = ctx.rules.party.enabled;
+    const consumesPick = party && !this.isFinaleItem(ctx, idx);
     const [answers, players] = await Promise.all([
       this.state.answers(ctx.meta.id, idx),
       this.state.players(ctx.meta.id),
@@ -772,6 +908,7 @@ export class MatchEngine {
       ms: number;
       points: number;
       streak: number;
+      wager?: number;
     }> = [];
     for (const p of players) {
       if (p.role !== 'PLAYER') continue;
@@ -784,10 +921,26 @@ export class MatchEngine {
           ms: a.serverMs,
           points: a.points,
           streak: a.streakAfter,
+          ...(party && { wager: a.wager ?? 0 }),
         });
       } else if (!p.eliminated) {
         if (p.streak)
           await this.state.updatePlayer(ctx.meta.id, p.userId, { streak: 0 });
+        let stake = 0;
+        if (consumesPick) {
+          // Silence still spends a value, so every pick is used exactly once;
+          // keyed by item so a replayed reveal cannot spend it twice.
+          const already = p.picks?.[idx];
+          stake =
+            already ??
+            (p.wager ||
+              lowestUnused(Object.values(p.picks ?? {}), ctx.meta.itemCount));
+          if (already === undefined)
+            await this.state.updatePlayer(ctx.meta.id, p.userId, {
+              picks: { ...p.picks, [idx]: stake },
+              wager: 0,
+            });
+        }
         perPlayer.push({
           userId: p.userId,
           payload: null,
@@ -795,6 +948,7 @@ export class MatchEngine {
           ms: 0,
           points: 0,
           streak: 0,
+          ...(party && { wager: stake }),
         });
       }
     }
@@ -841,7 +995,7 @@ export class MatchEngine {
       ctx,
       expectedSeq,
       'LEADERBOARD',
-      PHASE_MS.LEADERBOARD,
+      this.partyMs(ctx, PHASE_MS.LEADERBOARD),
       ctx.meta.itemIdx,
       ctx.meta.roundIdx,
     );
@@ -855,6 +1009,94 @@ export class MatchEngine {
     });
     if (standings[0])
       await this.hostSay(ctx, 'leaderboard', { leader: standings[0].name });
+  }
+
+  // ─── Party finale ─────────────────────────────────────────────────
+
+  private async enterFinaleVote(ctx: MatchContext, expectedSeq: number) {
+    const seq = await this.enter(
+      ctx,
+      expectedSeq,
+      'FINALE_VOTE',
+      ctx.rules.party.finale.voteSeconds * 1000,
+      ctx.meta.itemCount - 1,
+      ctx.meta.roundIdx,
+    );
+    if (!seq) return;
+    await this.state.clearFinaleRound(ctx.meta.id);
+    const players = await this.state.players(ctx.meta.id);
+    for (const p of players)
+      if (p.wager)
+        await this.state.updatePlayer(ctx.meta.id, p.userId, { wager: 0 });
+    await this.emit(ctx, 'match:finale_vote', {
+      tally: tallyVotes([]),
+      voted: 0,
+      total: this.humans(players).length,
+    });
+  }
+
+  private async enterFinaleWager(ctx: MatchContext, expectedSeq: number) {
+    const finale = ctx.finale;
+    if (!finale) return this.enterPodium(ctx, expectedSeq);
+    const votes = await this.state.votes(ctx.meta.id);
+    const tally = tallyVotes(Object.values(votes));
+    const difficulty = nearestDifficulty(
+      resolveDifficulty(tally),
+      Object.keys(finale.candidates) as FinaleDifficulty[],
+    );
+    const cand = difficulty ? finale.candidates[difficulty] : undefined;
+    if (!difficulty || !cand) return this.enterPodium(ctx, expectedSeq);
+    const version = await this.prisma.quizVersion.findUnique({
+      where: { id: cand.versionId },
+      select: { doc: true },
+    });
+    const doc = version?.doc as unknown as QuizDocument | undefined;
+    const item = doc?.items?.[cand.itemIdx];
+    if (!doc || !item) return this.enterPodium(ctx, expectedSeq);
+    const next: FinaleState = {
+      ...finale,
+      difficulty,
+      tally,
+      item,
+      doc: { ...doc, items: [item] },
+    };
+    await this.state.setFinale(ctx.meta.id, next);
+    ctx.finale = next;
+    const seq = await this.enter(
+      ctx,
+      expectedSeq,
+      'FINALE_WAGER',
+      ctx.rules.party.finale.wagerSeconds * 1000,
+      ctx.meta.itemCount - 1,
+      ctx.meta.roundIdx,
+    );
+    if (!seq) return;
+    await this.emit(ctx, 'match:finale', { difficulty, tally });
+  }
+
+  /** The finale skips ROUND_INTRO so the bets placed in FINALE_WAGER survive. */
+  private async enterFinaleQuestion(ctx: MatchContext, expectedSeq: number) {
+    const item = ctx.finale?.item;
+    const doc = ctx.finale?.doc;
+    if (!item || !doc) return this.enterPodium(ctx, expectedSeq);
+    const idx = ctx.meta.itemCount;
+    const seq = await this.enterQuestion(ctx, expectedSeq, idx);
+    if (!seq) return;
+    const sanitized = sanitizeDocument({ ...doc, items: [item] }).items[0];
+    const preload = await this.preloadFor(doc, item);
+    await this.emit(ctx, 'match:item', {
+      itemIdx: idx,
+      item: sanitized,
+      timeLimitMs: this.itemTimeMs(ctx.rules, ctx.meta.itemCount),
+      preload,
+      pool: doc.pool,
+      buckets: doc.buckets,
+      regions: doc.regions,
+      image: doc.image,
+      mapAssetId: doc.mapAssetId,
+      finale: true,
+      difficulty: ctx.finale?.difficulty ?? null,
+    });
   }
 
   private async enterPodium(ctx: MatchContext, expectedSeq: number) {
@@ -908,8 +1150,8 @@ export class MatchEngine {
       this.prisma.quiz.update({
         where: { id: ctx.meta.quizId },
         data: {
-          plays: { increment: players.filter((p) => !p.isBot).length },
-          finishes: { increment: players.filter((p) => !p.isBot).length },
+          plays: { increment: this.scorers(players).length },
+          finishes: { increment: this.scorers(players).length },
         },
       }),
     ]);
@@ -1103,8 +1345,26 @@ export class MatchEngine {
     );
     if (serverMs > itemTimeMs + PHASE_MS.LOCKED) return { status: 'late' };
 
+    const party = ctx.rules.party.enabled;
+    const finaleItem = this.isFinaleItem(ctx, m.itemIdx);
+    let stake = 0;
+    if (party) {
+      // The pick placed for this item, or the lowest value left when the
+      // player answered without choosing; the finale bet is never implied.
+      stake =
+        player.wager ||
+        player.picks?.[m.itemIdx] ||
+        (finaleItem
+          ? 0
+          : lowestUnused(Object.values(player.picks ?? {}), m.itemCount));
+    }
     const item = this.itemAt(ctx, m.itemIdx);
-    const check = checkAnswer(ctx.doc, item, dto.payload, ctx.rules.tolerance);
+    const check = checkAnswer(
+      this.docAt(ctx, m.itemIdx),
+      item,
+      dto.payload,
+      ctx.rules.tolerance,
+    );
     let beaten = false;
     if (m.kind === 'SHOWDOWN' && check.isCorrect) {
       const won = await this.redis.client.set(
@@ -1124,7 +1384,7 @@ export class MatchEngine {
         timeLimitMs: itemTimeMs,
         difficulty: itemDifficulty(item, 'MEDIUM'),
         streak: player.streak,
-        wager: player.wager,
+        wager: party ? stake : player.wager,
       },
       ctx.rules,
     );
@@ -1150,6 +1410,7 @@ export class MatchEngine {
       closeness: check.closeness,
       points,
       streakAfter: scored.streakAfter,
+      ...(party && { wager: stake }),
     };
     const put = await this.state.putAnswer(matchId, m.itemIdx, userId, stored);
     if (!put.stored) return { status: 'dup', serverMs: put.existing.serverMs };
@@ -1164,6 +1425,10 @@ export class MatchEngine {
     if (bingo) {
       patch.marked = bingo.marked;
       patch.bingoLines = bingo.lines;
+    }
+    if (party && !finaleItem) {
+      patch.picks = { ...player.picks, [m.itemIdx]: stake };
+      patch.wager = 0;
     }
     if (!check.isCorrect) {
       if (ctx.rules.minefield.enabled) {
@@ -1251,8 +1516,10 @@ export class MatchEngine {
     userId: string,
     itemIdx: number,
     points: number,
-  ): Promise<{ ok: boolean; wager?: number }> {
+  ): Promise<{ ok: boolean; wager?: number; remaining?: number[] }> {
     const ctx = await this.state.context(matchId);
+    if (ctx?.rules.party.enabled)
+      return this.partyWager(ctx, userId, itemIdx, points);
     if (
       !ctx ||
       !ctx.rules.wager.enabled ||
@@ -1267,6 +1534,176 @@ export class MatchEngine {
     const wager = clampWager(points, ctx.rules.wager, player.score);
     await this.state.updatePlayer(matchId, userId, { wager });
     return { ok: true, wager };
+  }
+
+  /**
+   * Party: during QUESTION the bet is a confidence value 1..N (each spent once
+   * when `uniquePicks`); during FINALE_WAGER it is a free bet up to the
+   * player's score (or N, so a trailing player still has something to play).
+   */
+  private async partyWager(
+    ctx: MatchContext,
+    userId: string,
+    itemIdx: number,
+    points: number,
+  ): Promise<{ ok: boolean; wager?: number; remaining?: number[] }> {
+    const m = ctx.meta;
+    const player = await this.state.player(m.id, userId);
+    if (!player || player.role !== 'PLAYER' || !Number.isInteger(points))
+      return { ok: false };
+    if (m.phase === 'FINALE_WAGER') {
+      if (itemIdx !== m.itemIdx && itemIdx !== m.itemCount)
+        return { ok: false };
+      if (points < 0 || points > Math.max(player.score, m.itemCount))
+        return { ok: false };
+      await this.state.updatePlayer(m.id, userId, { wager: points });
+      const count = await this.state.markWagered(m.id, userId);
+      if (count >= this.humans(await this.state.players(m.id)).length)
+        await this.enterFinaleQuestion(ctx, m.phaseSeq);
+      return { ok: true, wager: points };
+    }
+    if (
+      m.phase !== 'QUESTION' ||
+      itemIdx !== m.itemIdx ||
+      itemIdx >= m.itemCount
+    )
+      return { ok: false };
+    const answers = await this.state.answers(m.id, itemIdx);
+    if (answers[userId]) return { ok: false };
+    if (points < 1 || points > m.itemCount) return { ok: false };
+    const used = Object.values(player.picks ?? {});
+    if (ctx.rules.party.uniquePicks && used.includes(points))
+      return { ok: false };
+    await this.state.updatePlayer(m.id, userId, { wager: points });
+    return {
+      ok: true,
+      wager: points,
+      remaining: remainingPicks(used, points, m.itemCount),
+    };
+  }
+
+  async vote(
+    matchId: string,
+    userId: string,
+    difficulty: FinaleDifficulty,
+  ): Promise<{ ok: boolean }> {
+    const ctx = await this.state.context(matchId);
+    if (!ctx || !ctx.rules.party.enabled || ctx.meta.phase !== 'FINALE_VOTE')
+      return { ok: false };
+    const player = await this.state.player(matchId, userId);
+    if (!player || player.role !== 'PLAYER') return { ok: false };
+    const { tally, voted } = await this.state.vote(matchId, userId, difficulty);
+    const total = this.humans(await this.state.players(matchId)).length;
+    await this.emit(ctx, 'match:finale_vote', { tally, voted, total });
+    if (voted >= total) await this.enterFinaleWager(ctx, ctx.meta.phaseSeq);
+    return { ok: true };
+  }
+
+  private assertPartyHost(ctx: MatchContext, userId: string) {
+    if (!ctx.rules.party.enabled)
+      throw new BadRequestException(
+        coded('BAD_REQUEST', undefined, { details: ['not a party match'] }),
+      );
+    if (ctx.meta.hostUserId !== userId)
+      throw new ForbiddenException(coded('NOT_HOST'));
+  }
+
+  private static readonly NEXTABLE: Phase[] = [
+    'QUESTION',
+    'REVEAL',
+    'LEADERBOARD',
+    'FINALE_VOTE',
+    'FINALE_WAGER',
+  ];
+
+  /** Host: close the answers or move on; the pending timer job turns stale. */
+  async next(matchId: string, userId: string): Promise<{ phase: Phase }> {
+    const ctx = await this.state.context(matchId);
+    if (!ctx) throw new NotFoundException(coded('MATCH_NOT_FOUND'));
+    this.assertPartyHost(ctx, userId);
+    if (!MatchEngine.NEXTABLE.includes(ctx.meta.phase))
+      throw new BadRequestException(
+        coded('BAD_REQUEST', undefined, { details: ['wrong phase'] }),
+      );
+    await this.advance(matchId, ctx.meta.phaseSeq);
+    const meta = await this.state.meta(matchId);
+    return { phase: meta?.phase ?? ctx.meta.phase };
+  }
+
+  /** Host flips a verdict during REVEAL; the stored answer is swapped by compare-and-set. */
+  async override(
+    matchId: string,
+    hostId: string,
+    dto: { itemIdx: number; userId: string; isCorrect: boolean },
+  ): Promise<{ points: number; score: number }> {
+    const ctx = await this.state.context(matchId);
+    if (!ctx) throw new NotFoundException(coded('MATCH_NOT_FOUND'));
+    this.assertPartyHost(ctx, hostId);
+    const bad = (why: string) =>
+      new BadRequestException(
+        coded('BAD_REQUEST', undefined, { details: [why] }),
+      );
+    if (ctx.meta.phase !== 'REVEAL' || dto.itemIdx !== ctx.meta.itemIdx)
+      throw bad('wrong phase');
+    if (dto.userId === hostId) throw bad('cannot override your own answer');
+    const raw = await this.state.answerRaw(matchId, dto.itemIdx, dto.userId);
+    const player = await this.state.player(matchId, dto.userId);
+    if (!raw || !player) throw bad('no such answer');
+    const a = JSON.parse(raw) as StoredAnswer;
+    if (a.isCorrect === dto.isCorrect)
+      return { points: a.points, score: player.score };
+    const stake = a.wager ?? 0;
+    const points = dto.isCorrect ? stake : -stake;
+    const next: StoredAnswer = {
+      ...a,
+      isCorrect: dto.isCorrect,
+      closeness: dto.isCorrect ? 1 : 0,
+      points,
+      overriddenBy: hostId,
+    };
+    const won = await this.state.casAnswer(
+      matchId,
+      dto.itemIdx,
+      dto.userId,
+      raw,
+      JSON.stringify(next),
+    );
+    if (!won) {
+      const current = JSON.parse(
+        (await this.state.answerRaw(matchId, dto.itemIdx, dto.userId)) ?? raw,
+      ) as StoredAnswer;
+      const p = await this.state.player(matchId, dto.userId);
+      return { points: current.points, score: p?.score ?? player.score };
+    }
+    const updated = await this.state.updatePlayer(matchId, dto.userId, {
+      score: player.score + (points - a.points),
+      correct: Math.max(0, player.correct + (dto.isCorrect ? 1 : -1)),
+    });
+    const score = updated?.score ?? player.score + (points - a.points);
+    await this.prisma.answer.upsert({
+      where: { id: a.answerId },
+      create: {
+        id: a.answerId,
+        matchId,
+        userId: dto.userId,
+        itemIdx: dto.itemIdx,
+        payload: a.payload as Prisma.InputJsonValue,
+        isCorrect: dto.isCorrect,
+        latencyMs: a.serverMs,
+        points,
+        streakAtTime: a.streakAfter,
+      },
+      update: { isCorrect: dto.isCorrect, points },
+    });
+    await this.emit(ctx, 'match:answer_corrected', {
+      itemIdx: dto.itemIdx,
+      userId: dto.userId,
+      isCorrect: dto.isCorrect,
+      points,
+      score,
+      byUserId: hostId,
+    });
+    return { points, score };
   }
 
   async mediaReady(
@@ -1298,10 +1735,18 @@ export class MatchEngine {
       ['ROUND_INTRO', 'QUESTION', 'LOCKED', 'REVEAL'].includes(m.phase) &&
       m.itemIdx >= 0;
     const item = inItem ? this.itemAt(ctx, m.itemIdx) : null;
+    const doc = inItem ? this.docAt(ctx, m.itemIdx) : ctx.doc;
     const answers = inItem ? await this.state.answers(matchId, m.itemIdx) : {};
     const qSeq = Number(
       await this.redis.client.hget(this.state.key(matchId), 'qSeq'),
     );
+    const me = userId ? players.find((p) => p.userId === userId) : null;
+    const inFinale =
+      !!ctx.finale &&
+      (m.phase === 'FINALE_VOTE' ||
+        m.phase === 'FINALE_WAGER' ||
+        this.isFinaleItem(ctx, m.itemIdx));
+    const votes = inFinale ? await this.state.votes(matchId) : {};
     return {
       matchId,
       phase: m.phase,
@@ -1318,12 +1763,21 @@ export class MatchEngine {
       modeId: m.modeId,
       rules: ctx.rules,
       itemTimeMs: this.itemTimeMs(ctx.rules, m.itemCount),
-      item: item
-        ? sanitizeDocument({ ...ctx.doc, items: [item] }).items[0]
-        : null,
+      item: item ? sanitizeDocument({ ...doc, items: [item] }).items[0] : null,
       reveal: item && m.phase === 'REVEAL' ? revealFor(item) : null,
       myAnswer: userId ? (answers[userId] ?? null) : null,
       answered: Object.keys(answers).length,
+      picksUsed: Object.values(me?.picks ?? {}),
+      myWager: me?.wager ?? 0,
+      myVote: userId ? (votes[userId] ?? null) : null,
+      finale: inFinale
+        ? {
+            tally: ctx.finale?.tally ?? tallyVotes(Object.values(votes)),
+            voted: Object.keys(votes).length,
+            total: this.humans(players).length,
+            difficulty: ctx.finale?.difficulty ?? null,
+          }
+        : null,
       standings,
       teams: teams ?? null,
       players: players.map((p) => ({
@@ -1336,22 +1790,19 @@ export class MatchEngine {
         team: p.team,
         isBot: p.isBot,
       })),
-      pool: ctx.doc.pool ?? null,
-      bingo: (() => {
-        const me = userId ? players.find((p) => p.userId === userId) : null;
-        return me?.card
-          ? {
-              size: Math.round(Math.sqrt(me.card.length)),
-              cells: me.card,
-              marked: me.marked ?? [],
-              lines: me.bingoLines ?? 0,
-            }
-          : null;
-      })(),
-      buckets: ctx.doc.buckets ?? null,
-      regions: ctx.doc.regions ?? null,
-      image: ctx.doc.image ?? null,
-      mapAssetId: ctx.doc.mapAssetId ?? null,
+      pool: doc.pool ?? null,
+      bingo: me?.card
+        ? {
+            size: Math.round(Math.sqrt(me.card.length)),
+            cells: me.card,
+            marked: me.marked ?? [],
+            lines: me.bingoLines ?? 0,
+          }
+        : null,
+      buckets: doc.buckets ?? null,
+      regions: doc.regions ?? null,
+      image: doc.image ?? null,
+      mapAssetId: doc.mapAssetId ?? null,
       seq: Number(await this.redis.client.get(this.state.key(matchId, 'seq'))),
       serverNow: Date.now(),
     };
@@ -1374,6 +1825,7 @@ export class MatchEngine {
       !stillHere &&
       !['PODIUM', 'ENDED', 'ABORTED', 'PAUSED'].includes(ctx.meta.phase)
     ) {
+      const before = ctx.meta.phase;
       const seq = await this.enter(
         ctx,
         ctx.meta.phaseSeq,
@@ -1382,7 +1834,7 @@ export class MatchEngine {
         ctx.meta.itemIdx,
         ctx.meta.roundIdx,
       );
-      if (seq) await this.state.setPaused(matchId, Date.now());
+      if (seq) await this.state.setPaused(matchId, Date.now(), before);
     }
     if (ctx.meta.hostUserId === userId) {
       await this.schedule(
@@ -1399,12 +1851,22 @@ export class MatchEngine {
     const ctx = await this.state.context(matchId);
     if (!ctx) return;
     await this.state.updatePlayer(matchId, userId, { connected: true });
-    if (ctx.meta.phase === 'PAUSED') {
-      await this.enterRoundIntro(
-        ctx,
-        ctx.meta.phaseSeq,
-        Math.max(0, ctx.meta.itemIdx),
-      );
+    if (ctx.meta.phase !== 'PAUSED') return;
+    switch (
+      resumeTarget(ctx.meta.pausedPhase, ctx.meta.itemIdx, ctx.meta.itemCount)
+    ) {
+      case 'FINALE_VOTE':
+        return this.enterFinaleVote(ctx, ctx.meta.phaseSeq);
+      case 'FINALE_QUESTION':
+        return this.enterFinaleQuestion(ctx, ctx.meta.phaseSeq);
+      case 'FINALE_REVEAL':
+        return this.enterReveal(ctx, ctx.meta.phaseSeq);
+      default:
+        return this.enterRoundIntro(
+          ctx,
+          ctx.meta.phaseSeq,
+          Math.max(0, ctx.meta.itemIdx),
+        );
     }
   }
 
@@ -1534,6 +1996,12 @@ export class MatchEngine {
     const ctx = await this.state.context(matchId);
     if (!ctx) return;
     if (['PODIUM', 'ENDED', 'ABORTED'].includes(ctx.meta.phase)) return;
+    if (
+      ctx.rules.party.enabled &&
+      !ctx.rules.party.hostPlays &&
+      userId === ctx.meta.hostUserId
+    )
+      return;
     const existing = await this.state.player(matchId, userId);
     if (!existing)
       return this.addParticipant(matchId, userId, role === 'PLAYER');
@@ -1630,7 +2098,7 @@ export class MatchEngine {
     const item = this.itemAt(ctx, job.itemIdx);
     const correct = Math.random() < 0.7;
     const payload = correct
-      ? this.correctPayload(ctx.doc, item)
+      ? this.correctPayload(this.docAt(ctx, job.itemIdx), item)
       : this.wrongPayload(item);
     if (!payload) return;
     await this.answer(job.matchId, job.userId, {

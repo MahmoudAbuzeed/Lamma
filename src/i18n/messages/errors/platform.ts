@@ -78,7 +78,7 @@ export const platformErrors = defineMessages({
     en: 'Unknown capability.',
   },
   LIVEKIT_JOIN_ROOM_FIRST: {
-    'ar-EG': 'ادخل الأوضة الأول.',
+    'ar-EG': 'ادخل الروم الأول.',
     ar: 'انضم إلى الغرفة أولًا.',
     en: 'Join the room first.',
   },

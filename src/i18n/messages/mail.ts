@@ -103,13 +103,13 @@ export const mail = defineMessages({
   },
   'welcome.intro': {
     'ar-EG':
-      'حسابك اتفعّل. افتح أوضة، اعزم صحابك، والعبوا أي كويز مع بعض بالصوت والفيديو. من غير إعلانات، أبدًا.',
+      'حسابك اتفعّل. افتح روم، اعزم صحابك، والعبوا أي كويز مع بعض بالصوت والفيديو. من غير إعلانات، أبدًا.',
     ar: 'تم تفعيل حسابك. افتح غرفة، وادعُ أصدقاءك، والعبوا أي كويز معًا بالصوت والفيديو. بدون إعلانات، أبدًا.',
     en: 'Your account is verified. Open a room, invite your friends, and play any quiz together with voice and video. No ads, ever.',
   },
   'welcome.text': {
     'ar-EG':
-      'أهلًا بيك في لمّة يا {name}! افتح أوضة واعزم صحابك والعبوا مع بعض: {url}',
+      'أهلًا بيك في لمّة يا {name}! افتح روم واعزم صحابك والعبوا مع بعض: {url}',
     ar: 'مرحبًا بك في لمّة يا {name}! افتح غرفة وادعُ أصدقاءك والعبوا معًا: {url}',
     en: 'Welcome to Lamma, {name}! Open a room, invite your friends and play together: {url}',
   },

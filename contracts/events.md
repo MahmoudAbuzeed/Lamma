@@ -1,4 +1,4 @@
-# Realtime event catalog (v0.8, as implemented)
+# Realtime event catalog (v0.9, as implemented)
 
 Namespace `/game`, WebSocket transport only. Auth: `handshake.auth.token` = access JWT
 (refresh tokens are rejected; banned users are disconnected). On connect the server emits
@@ -32,7 +32,10 @@ event whose `seq` is not greater than the last one you applied; after a reconnec
 | `media:state` | `{ roomId, mic, cam }` (UI mirror only) | — |
 | `match:answer` | `{ matchId, itemIdx, seq, answerId: uuid, payload }` — `seq` is the `phaseSeq` of the QUESTION phase | `status: 'accepted' \| 'dup' \| 'late' \| 'wrong_phase' \| 'locked' \| 'not_player' \| 'beaten'`, `serverMs` |
 | `match:buzz` | `{ matchId, itemIdx }` (buzzer modes) | `status: 'won' \| 'lost' \| 'wrong_phase' \| 'locked'` |
-| `match:wager` | `{ matchId, itemIdx, points }` during ROUND_INTRO/QUESTION before answering | `accepted, wager` (the bet as clamped to `min ≤ wager ≤ min(max, max(score, min))`) |
+| `match:wager` | `{ matchId, itemIdx, points }` during ROUND_INTRO/QUESTION before answering | `accepted, wager` (the bet as clamped to `min ≤ wager ≤ min(max, max(score, min))`). Party: during QUESTION the confidence pick, an integer 1..itemCount not yet spent (ack adds `remaining: number[]`); during FINALE_WAGER the finale bet, `0 ≤ points ≤ max(score, itemCount)` |
+| `match:next` | `{ matchId }` (party host) in QUESTION (closes the answers), REVEAL, LEADERBOARD, FINALE_VOTE or FINALE_WAGER | `phase` (the phase entered); `NOT_HOST`, `BAD_REQUEST` (`details: ['wrong phase']` or `['not a party match']`) |
+| `match:override` | `{ matchId, itemIdx, userId, isCorrect }` (party host, during that item's REVEAL) — flips a verdict and rescored ±stake | `points, score` (the player's new values); `NOT_HOST`, `BAD_REQUEST` (`wrong phase`, `no such answer`, `cannot override your own answer`) |
+| `match:vote` | `{ matchId, difficulty: 'EASY' \| 'MEDIUM' \| 'HARD' }` (players, during FINALE_VOTE; a second vote replaces the first) | `accepted` |
 | `match:resync` | `{ matchId, lastSeq? }` | `snapshot: MatchSnapshot` |
 | `match:media_ready` | `{ matchId, itemIdx }` after preloading the item's media | — |
 | `showdown:queue` | `{ lang?: 'ar-EG' \| 'ar' \| 'en', quizId? }` (`lang` defaults to the user's locale; legacy `ar-SA` is read as `ar`) | `queued: true`, `matched?: { roomId, matchId }` |
@@ -59,9 +62,9 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `room:rematch_scheduled` | `{ roomId, afterMatchId, quizId, modeId, startsAt, serverNow }` (settings.autoRematch; show a countdown to `startsAt`) |
 | `room:rematch_cancelled` | `{ roomId, reason: 'disabled' \| 'host_away' \| 'not_enough_players' \| 'start_failed', serverNow }` |
 | `match:pending` | `{ matchId, roomId, serverNow }` (to each player directly; join the room now) |
-| `match:started` | `{ quiz: { id, title, format, itemCount }, mode: { id, slug, name }, rules, players: Standing[], itemTimeMs }` (official mode `name` in the room `lang`) |
+| `match:started` | `{ quiz: { id, title, format, itemCount }, mode: { id, slug, name }, rules, players: Standing[], itemTimeMs, hostUserId, finale }` (official mode `name` in the room `lang`; in a party match with `hostPlays` off the host referees and is not in `players`; `finale` says whether a finale question will be played) |
 | `match:phase` | `{ phase, phaseSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount }` |
-| `match:item` | `{ itemIdx, item: SanitizedItem, timeLimitMs, preload: PreloadEntry[], pool?, buckets?, regions?, image?, mapAssetId? }` (sent in ROUND_INTRO) |
+| `match:item` | `{ itemIdx, item: SanitizedItem, timeLimitMs, preload: PreloadEntry[], pool?, buckets?, regions?, image?, mapAssetId?, finale?, difficulty? }` (sent in ROUND_INTRO; the party finale item is sent with its QUESTION phase instead, with `itemIdx = itemCount`, `finale: true` and the voted `difficulty`) |
 | `match:answer_count` | `{ itemIdx, answered, total }` |
 | `match:buzz_winner` | `{ itemIdx, userId, serverMs }` |
 | `match:player_eliminated` | `{ userId, itemIdx }` (minefield, sudden death) |
@@ -69,7 +72,10 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `match:bingo` | `{ userId, itemIdx, lines, marked }` (a player completed a line; the match goes to PODIUM after this item's reveal) |
 | `match:player_joined` | `{ userId, name, avatarUrl, role, joinedAtItem }` (late joiner) |
 | `match:role_changed` | `{ userId, role, joinedAtItem }` (host promoted a spectator or demoted a player mid-match; a promoted player scores from `joinedAtItem` on) |
-| `match:reveal` | `{ itemIdx, correct: Reveal, explanation, perPlayer: [{ userId, payload, isCorrect, ms, points, streak }] }` (`correct` carries `mediaId` when the item has a picture: the PICTURE_BOX box to uncover; `explanation` is only sent here, never in `match:item`) |
+| `match:reveal` | `{ itemIdx, correct: Reveal, explanation, perPlayer: [{ userId, payload, isCorrect, ms, points, streak, wager? }] }` (`correct` carries `mediaId` when the item has a picture: the PICTURE_BOX box to uncover; `explanation` is only sent here, never in `match:item`; `wager` is the stake in party matches) |
+| `match:answer_corrected` | `{ itemIdx, userId, isCorrect, points, score, byUserId }` (party: the host flipped a verdict during REVEAL; `score` is that player's new total) |
+| `match:finale_vote` | `{ tally: { EASY, MEDIUM, HARD }, voted, total }` (party: when FINALE_VOTE opens and after every vote) |
+| `match:finale` | `{ difficulty, tally }` (party: FINALE_WAGER begins; `difficulty` is the majority vote, a tie with MEDIUM settles there, EASY/HARD settles on HARD, no votes means MEDIUM, then the nearest level with a candidate item) |
 | `match:leaderboard` | `{ standings: Standing[], teams, roundIdx }` |
 | `match:podium` | `{ standings, teams, awards: [{ key, userId, name, value }], xp: { userId: number }, recapPending }` |
 | `match:recap` | `{ recap, awards: [{ name, title }] }` (AI, later; only when configured) |
@@ -95,6 +101,17 @@ STARTING(3s; 8s for Showdown) → ROUND_INTRO(3s or until everyone sent media_re
   → QUESTION(itemTimeMs) → LOCKED(250ms) → REVEAL(4s) → … → LEADERBOARD(5s, every 5 items)
   → … → PODIUM(15s) → ENDED
 Side states: PAUSED (no connected players, aborts after 60s) → ABORTED
+
+Party (rules.party.enabled):
+STARTING → ROUND_INTRO → QUESTION(itemTimeMs; ends early when every player answered or the host
+  sends match:next) → LOCKED → REVEAL(host-paced: until match:next, at most reviewSeconds)
+  → [LEADERBOARD every 5 items, host-paced the same way] → … → after the last REVEAL:
+  FINALE_VOTE(voteSeconds, or until everyone voted / match:next)
+  → FINALE_WAGER(wagerSeconds, or until everyone bet / match:next)
+  → QUESTION(the finale item, itemIdx = itemCount, no ROUND_INTRO) → LOCKED → REVEAL(host-paced)
+  → PODIUM → ENDED
+Without a finale item (rules.party.finale.enabled false, or no other published quiz of the same
+format and language): last REVEAL → PODIUM.
 ```
 
 - `itemTimeMs` = `rules.timer.seconds × 1000` for per-item modes, otherwise the quiz timer
@@ -106,6 +123,17 @@ Side states: PAUSED (no connected players, aborts after 60s) → ABORTED
   death: one wrong answer eliminates. Wager: send `match:wager` before answering.
 - Host migration: if the host socket is gone for 15 s the earliest connected player becomes
   host (`room:host_changed`).
+- Party: with `hostPlays` off the host is the referee (match role SPECTATOR, absent from the
+  standings, `not_player` on answers) and keeps host control through `match:next` and
+  `match:override`; after host migration the new host both plays and referees. Each player
+  spends the confidence values 1..itemCount once each: pick with `match:wager` during QUESTION,
+  then answer. Correct `+pick`, wrong `−pick`; a player who never answers still spends the
+  current pick (or the lowest unused value) for 0 points, and an answer without a pick uses the
+  lowest unused value. Streaks stay 0. In FINALE_WAGER the bet is `0..max(score, itemCount)`;
+  the finale answer scores `±bet`. Scores may be negative.
 - `MatchSnapshot` (from `room:join`, `match:resync`, `GET /api/matches/:id`) carries
   `phase, phaseSeq, questionSeq, endsAt, itemIdx, item, reveal, myAnswer, standings, players,
-  rules, itemTimeMs` plus the format extras (`pool, buckets, regions, image, mapAssetId`).
+  rules, itemTimeMs, hostUserId` plus the format extras (`pool, buckets, regions, image,
+  mapAssetId`) and, for party matches, `picksUsed` (the values the caller has spent), `myWager`,
+  `myVote` and `finale: { tally, voted, total, difficulty } | null`; when `itemIdx === itemCount`
+  the snapshot `item` is the finale item.

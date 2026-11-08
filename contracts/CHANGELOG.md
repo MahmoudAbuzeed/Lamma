@@ -3,6 +3,46 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.9.0 (2026-11-06)
+Party mode: a hosted, host-refereed live match with confidence points and a voted finale.
+The `Phase` set grows and the mode-rules schema gains a required block, hence the minor bump.
+- **Mode rules** gain a `party` block (`contracts/schemas/mode-rules.schema.json`; optional in the
+  schema so rules stored before 0.9.0 stay valid, a missing block means the defaults, the server
+  always writes it):
+  `{ enabled, hostPlays, uniquePicks, reviewSeconds (10–600), finale: { enabled, voteSeconds
+  (5–60), wagerSeconds (5–60) } }`, defaults `false / false / true / 120 / true, 15, 20`.
+  `party.enabled` requires a per-item timer and excludes `wager`, `buzzer`, `bingo`, `team`,
+  `suddenDeath` and `minefield` (`INVALID_MODE` errors "party requires a per-item timer",
+  "party is incompatible with <rule>"). New official mode `party` (all formats, 30 s per item).
+- **Solo play refuses party modes**: `POST /quizzes/:id/plays` with such a mode is 400 `MODE_LIVE_ONLY`.
+- **Phases** `FINALE_VOTE` and `FINALE_WAGER` (party only). Party flow: `STARTING → ROUND_INTRO →
+  QUESTION → LOCKED → REVEAL (waits for the host, `reviewSeconds` timeout) → [LEADERBOARD, also
+  host-paced] → … → FINALE_VOTE → FINALE_WAGER → QUESTION (the finale item, `itemIdx = itemCount`,
+  no ROUND_INTRO) → LOCKED → REVEAL → PODIUM`. Without a finale item the last REVEAL goes to PODIUM.
+- **The host referees** when `party.hostPlays` is false: they are absent from `match:started.players`
+  and the standings, cannot answer (`not_player`), and keep host control. `match:started` gains
+  `hostUserId` and `finale: boolean`.
+- **New client → server events**: `match:next { matchId }` (host; closes QUESTION early or leaves
+  REVEAL / LEADERBOARD / FINALE_VOTE / FINALE_WAGER; ack `{ phase }`), `match:override { matchId,
+  itemIdx, userId, isCorrect }` (host, during REVEAL; ack `{ points, score }`), `match:vote
+  { matchId, difficulty }` (players, FINALE_VOTE; ack `{ accepted }`). `match:wager` in party mode
+  is the confidence pick during QUESTION (integer 1..itemCount, each spent once; ack adds
+  `remaining: number[]`) and the free bet during FINALE_WAGER (`0..max(score, itemCount)`).
+- **New server → client events**: `match:answer_corrected { itemIdx, userId, isCorrect, points,
+  score, byUserId }`, `match:finale_vote { tally, voted, total }` (when the vote opens and after
+  every vote), `match:finale { difficulty, tally }` (when FINALE_WAGER begins). The finale
+  `match:item` carries `finale: true` and `difficulty`. In party matches `match:reveal.perPlayer[]`
+  carries `wager` (the stake, also for players who did not answer: silence still spends the
+  lowest unused value for 0 points).
+- **Scoring in party mode**: correct `+stake`, wrong `−stake`, no answer `0`; streaks stay 0;
+  scores may go negative.
+- **`MatchSnapshot`** gains `picksUsed: number[]`, `myWager`, `myVote`, `finale: { tally, voted,
+  total, difficulty } | null`; the finale item is the snapshot `item` when `itemIdx === itemCount`.
+- **Room settings** gain optional nullable `nextQuizId` and `nextModeId` (lobby preview of what
+  the host will start; `room:start` is still authoritative).
+- Members of a room who are not connected when the host starts a match now receive the push
+  `match_starting` (kind already in the catalogue; `data: { roomId, roomCode, matchId }`).
+
 ## 0.8.2 (2026-11-04)
 Hardening, second pass. No new routes. Changes the app must act on come first.
 - **The player document no longer carries `item.explanation`.** `GET /quizzes/:id` (and the live

@@ -1,8 +1,9 @@
 /**
  * Live-engine helpers for unit specs: an in-memory Redis that also emulates
- * the `matchTransition` Lua compare-and-set (the real script is covered in
- * test/integration/match-state.int-spec.ts), a MatchEngine wired to the kit
- * mocks, and builders for quiz documents, players and running matches.
+ * the `matchTransition` and `matchAnswerCas` Lua compare-and-sets (the real
+ * scripts are covered in test/integration/match-state.int-spec.ts), a
+ * MatchEngine wired to the kit mocks, and builders for quiz documents,
+ * players and running matches.
  */
 import {
   DEFAULT_RULES,
@@ -60,6 +61,14 @@ export function makeMatchRedis() {
       h.set('itemIdx', itemIdx);
       h.set('roundIdx', roundIdx);
       return Promise.resolve(next);
+    },
+  );
+  c.matchAnswerCas = jest.fn(
+    (key: string, field: string, expected: string, next: string) => {
+      const h = hashes.get(key);
+      if (!h || h.get(field) !== expected) return Promise.resolve(0);
+      h.set(field, next);
+      return Promise.resolve(1);
     },
   );
   c.keys = jest.fn((pattern: string) => {

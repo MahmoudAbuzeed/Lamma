@@ -680,6 +680,8 @@ export class QuizService {
       throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
     }
     const rules = this.modes.rulesOf(mode);
+    if (rules.party.enabled)
+      throw new BadRequestException(coded('MODE_LIVE_ONLY'));
     const card = this.bingoCardFor(doc, rules, dto.cardSeed);
     const marked = new Set<string>();
     let bingoLines = 0;

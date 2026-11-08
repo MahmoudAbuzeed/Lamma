@@ -26,6 +26,9 @@ export interface RoomSettings {
   lang: string;
   hostVoice?: string;
   autoRematch?: boolean;
+  /** Lobby preview of what the host will start; `room:start` is still authoritative. */
+  nextQuizId?: string | null;
+  nextModeId?: string | null;
 }
 
 export const DEFAULT_ROOM_SETTINGS: RoomSettings = {

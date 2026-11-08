@@ -1145,7 +1145,7 @@ describe('MatchEngine podium', () => {
     });
     expect(k.prisma.quiz.update).toHaveBeenCalledWith({
       where: { id: 'quiz-1' },
-      data: { plays: { increment: 3 }, finishes: { increment: 3 } },
+      data: { plays: { increment: 2 }, finishes: { increment: 2 } },
     });
     expect(k.rooms.setCurrentMatch).toHaveBeenCalledWith('room-1', null);
     expect(k.rooms.setStatus).toHaveBeenCalledWith('room-1', 'OPEN');
@@ -1776,5 +1776,866 @@ describe('MatchEngine job ids', () => {
     const ids = jobIds(k);
     expect(ids.length).toBeGreaterThanOrEqual(6);
     for (const jobId of ids) expect(jobId).not.toContain(':');
+  });
+});
+
+describe('MatchEngine party', () => {
+  const PARTY = {
+    timer: { kind: 'perItem' as const, seconds: 30 },
+    party: { enabled: true },
+  };
+  const HOST = 'host';
+  const referee = () => player(HOST, { role: 'SPECTATOR' });
+  const seedParty = (k: EngineKit, o: Parameters<typeof seedMatch>[1] = {}) =>
+    seedMatch(k, {
+      rules: PARTY,
+      hostUserId: HOST,
+      players: [referee(), player('u1'), player('u2')],
+      ...o,
+    });
+  const finaleDoc = mcqDoc(1, { items: [mcqItem(7)] });
+  const candidates = { EASY: { quizId: 'q2', versionId: 'v2', itemIdx: 0 } };
+  const pendingFinale = () => ({
+    candidates,
+    difficulty: null,
+    tally: null,
+    item: null,
+    doc: null,
+  });
+  const readyFinale = () => ({
+    candidates,
+    difficulty: 'EASY' as const,
+    tally: { EASY: 1, MEDIUM: 0, HARD: 0 },
+    item: finaleDoc.items[0],
+    doc: finaleDoc,
+  });
+  const badRequest = (p: Promise<unknown>, detail: string) =>
+    expect(p).rejects.toMatchObject({
+      response: expect.objectContaining({
+        code: 'BAD_REQUEST',
+        details: [detail],
+      }),
+    });
+
+  describe('start', () => {
+    function arrangeParty(
+      k: EngineKit,
+      o: { members?: string[]; connected?: string[]; rules?: object } = {},
+    ) {
+      k.modes.mode.rules = o.rules ?? PARTY;
+      k.modes.mode.slug = 'party';
+      arrangeStart(k, { members: o.members, connected: o.connected });
+      k.prisma.quiz.findMany.mockResolvedValue([]);
+    }
+
+    it('seats the host as a non-scoring referee', async () => {
+      const k = makeEngine();
+      arrangeParty(k);
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'party',
+      });
+      const players = await ctxPlayers(k);
+      expect(players.u1.role).toBe('SPECTATOR');
+      expect(players.u2.role).toBe('PLAYER');
+      const create = k.prisma.match.create.mock.calls[0][0];
+      expect(create.data.players.create.map((p: any) => p.userId)).toEqual([
+        'u2',
+      ]);
+      const started = k.realtime.events('match:started')[0].payload as any;
+      expect(started).toMatchObject({ hostUserId: 'u1', finale: false });
+      expect(started.players.map((p: any) => p.userId)).toEqual(['u2']);
+    });
+
+    it('needs a connected player besides the referee', async () => {
+      const k = makeEngine();
+      arrangeParty(k, { members: ['u1', 'u2'], connected: ['u1'] });
+      await expect(
+        k.engine.start('u1', 'room-1', { quizId: 'quiz-1', modeId: 'party' }),
+      ).rejects.toMatchObject(codeOf('NO_PLAYERS'));
+    });
+
+    it('lets the host play when hostPlays is on', async () => {
+      const k = makeEngine();
+      arrangeParty(k, {
+        rules: { ...PARTY, party: { enabled: true, hostPlays: true } },
+      });
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'party',
+      });
+      expect((await ctxPlayers(k)).u1.role).toBe('PLAYER');
+    });
+
+    it('picks one finale candidate per difficulty from published quizzes of the same format and language', async () => {
+      const k = makeEngine();
+      arrangeParty(k);
+      k.prisma.quiz.findMany.mockResolvedValue([
+        { id: 'q2', difficulty: 'EASY', categoryId: 'c1', publishedVersion: 1 },
+        { id: 'q3', difficulty: 'HARD', categoryId: 'c2', publishedVersion: 2 },
+      ]);
+      k.prisma.quizVersion.findMany.mockResolvedValue([
+        { id: 'v2', quizId: 'q2', doc: mcqDoc(2) },
+        { id: 'v3', quizId: 'q3', doc: mcqDoc(1) },
+      ]);
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'party',
+      });
+      expect(k.prisma.quiz.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({
+            id: { not: 'quiz-1' },
+            format: 'MULTIPLE_CHOICE',
+            lang: 'ar',
+            publishedVersion: { gt: 0 },
+          }),
+        }),
+      );
+      const finale = (await k.state.context('m1'))?.finale;
+      expect(finale?.candidates).toEqual({
+        EASY: { quizId: 'q2', versionId: 'v2', itemIdx: expect.any(Number) },
+        HARD: { quizId: 'q3', versionId: 'v3', itemIdx: 0 },
+      });
+      expect(finale).toMatchObject({ difficulty: null, item: null });
+      expect(
+        (k.realtime.events('match:started')[0].payload as any).finale,
+      ).toBe(true);
+    });
+  });
+
+  describe('confidence picks', () => {
+    it('accepts an unused value during QUESTION and lists what is left', async () => {
+      const k = makeEngine();
+      await seedParty(k);
+      await expect(k.engine.wager('m1', 'u1', 0, 3)).resolves.toEqual({
+        ok: true,
+        wager: 3,
+        remaining: [1, 2],
+      });
+      expect((await ctxPlayers(k)).u1.wager).toBe(3);
+      await expect(k.engine.wager('m1', 'u1', 0, 1)).resolves.toEqual({
+        ok: true,
+        wager: 1,
+        remaining: [2, 3],
+      });
+    });
+
+    it.each([
+      ['zero', {}, 'u1', 0, 0],
+      ['above the item count', {}, 'u1', 0, 4],
+      ['a fraction', {}, 'u1', 0, 1.5],
+      ['the referee', {}, HOST, 0, 2],
+      ['another item', {}, 'u1', 1, 2],
+      ['ROUND_INTRO', { phase: 'ROUND_INTRO' }, 'u1', 0, 2],
+      ['REVEAL', { phase: 'REVEAL' }, 'u1', 0, 2],
+      ['the finale item', { itemIdx: 3 }, 'u1', 3, 2],
+    ])('refuses %s', async (_l, seed: any, userId, itemIdx, points) => {
+      const k = makeEngine();
+      await seedParty(k, seed);
+      await expect(
+        k.engine.wager('m1', userId, itemIdx, points),
+      ).resolves.toEqual({ ok: false });
+    });
+
+    it('refuses a value already spent unless uniquePicks is off', async () => {
+      const k = makeEngine();
+      await seedParty(k, {
+        itemIdx: 1,
+        players: [referee(), player('u1', { picks: { 0: 2 } })],
+      });
+      await expect(k.engine.wager('m1', 'u1', 1, 2)).resolves.toEqual({
+        ok: false,
+      });
+      await expect(k.engine.wager('m1', 'u1', 1, 3)).resolves.toEqual({
+        ok: true,
+        wager: 3,
+        remaining: [1],
+      });
+      const k2 = makeEngine();
+      await seedParty(k2, {
+        itemIdx: 1,
+        rules: { ...PARTY, party: { enabled: true, uniquePicks: false } },
+        players: [referee(), player('u1', { picks: { 0: 2 } })],
+      });
+      await expect(k2.engine.wager('m1', 'u1', 1, 2)).resolves.toMatchObject({
+        ok: true,
+        wager: 2,
+      });
+    });
+
+    it('refuses once the player has answered', async () => {
+      const k = makeEngine();
+      await seedParty(k);
+      await k.engine.answer('m1', 'u1', answerDto(0, 5, right(1)));
+      await expect(k.engine.wager('m1', 'u1', 0, 2)).resolves.toEqual({
+        ok: false,
+      });
+    });
+  });
+
+  describe('answers', () => {
+    it('scores plus or minus the pick, records it and clears the bet', async () => {
+      const k = makeEngine();
+      await seedParty(k);
+      await k.engine.wager('m1', 'u1', 0, 3);
+      await k.engine.wager('m1', 'u2', 0, 2);
+      await expect(
+        k.engine.answer('m1', 'u1', answerDto(0, 5, right(1), 'a1')),
+      ).resolves.toMatchObject({ status: 'accepted' });
+      await k.engine.answer('m1', 'u2', answerDto(0, 5, wrong(1), 'a2'));
+      const players = await ctxPlayers(k);
+      expect(players.u1).toMatchObject({
+        score: 3,
+        wager: 0,
+        picks: { 0: 3 },
+        streak: 0,
+        correct: 1,
+      });
+      expect(players.u2).toMatchObject({ score: -2, picks: { 0: 2 } });
+      const stored = await k.state.answers('m1', 0);
+      expect(stored.u1).toMatchObject({ points: 3, wager: 3 });
+      expect(stored.u2).toMatchObject({ points: -2, wager: 2 });
+      expect(k.realtime.events('match:answer_count')[0].payload).toMatchObject({
+        answered: 1,
+        total: 2,
+      });
+      expect(await phaseOf(k)).toMatchObject({ phase: 'LOCKED' });
+    });
+
+    it('spends the lowest unused value when answering without a pick', async () => {
+      const k = makeEngine();
+      await seedParty(k, {
+        itemIdx: 2,
+        players: [
+          referee(),
+          player('u1', { picks: { 0: 1, 1: 2 } }),
+          player('u2'),
+        ],
+      });
+      await k.engine.answer('m1', 'u1', answerDto(2, 5, right(3)));
+      expect((await ctxPlayers(k)).u1).toMatchObject({
+        score: 3,
+        picks: { 0: 1, 1: 2, 2: 3 },
+      });
+      await k.engine.answer('m1', 'u2', answerDto(2, 5, wrong(3)));
+      expect((await ctxPlayers(k)).u2).toMatchObject({
+        score: -1,
+        picks: { 2: 1 },
+      });
+    });
+
+    it('the referee cannot answer', async () => {
+      const k = makeEngine();
+      await seedParty(k);
+      await expect(
+        k.engine.answer('m1', HOST, answerDto(0, 5, right(1))),
+      ).resolves.toEqual({ status: 'not_player' });
+    });
+  });
+
+  describe('reveal', () => {
+    it('waits for the host up to reviewSeconds and spends a pick for silence', async () => {
+      const k = makeEngine();
+      await seedParty(k, {
+        phase: 'LOCKED',
+        players: [referee(), player('u1'), player('u2', { wager: 2 })],
+      });
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'REVEAL', seq: 6 });
+      expect(k.queue.add).toHaveBeenCalledWith(
+        'match-phase',
+        'advance',
+        { matchId: 'm1', expectedSeq: 6 },
+        expect.objectContaining({ delay: 120_000 }),
+      );
+      const reveal = k.realtime.events('match:reveal')[0].payload as any;
+      expect(reveal.perPlayer).toEqual([
+        expect.objectContaining({ userId: 'u1', points: 0, wager: 1 }),
+        expect.objectContaining({ userId: 'u2', points: 0, wager: 2 }),
+      ]);
+      const players = await ctxPlayers(k);
+      expect(players.u1.picks).toEqual({ 0: 1 });
+      expect(players.u2).toMatchObject({ picks: { 0: 2 }, wager: 0 });
+      expect(players.host.picks).toBeUndefined();
+    });
+
+    it('does not spend a second pick when a reveal replays', async () => {
+      const k = makeEngine();
+      await seedParty(k, {
+        phase: 'LOCKED',
+        players: [referee(), player('u1', { picks: { 0: 1 }, wager: 3 })],
+      });
+      await k.engine.advance('m1', 5);
+      const reveal = k.realtime.events('match:reveal')[0].payload as any;
+      expect(reveal.perPlayer[0]).toMatchObject({ userId: 'u1', wager: 1 });
+      expect((await ctxPlayers(k)).u1.picks).toEqual({ 0: 1 });
+    });
+
+    it('LEADERBOARD also waits for the host', async () => {
+      const k = makeEngine();
+      await seedParty(k, { doc: mcqDoc(6), phase: 'REVEAL', itemIdx: 4 });
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'LEADERBOARD' });
+      expect(k.queue.add).toHaveBeenCalledWith(
+        'match-phase',
+        'advance',
+        { matchId: 'm1', expectedSeq: 6 },
+        expect.objectContaining({ delay: 120_000 }),
+      );
+    });
+  });
+
+  describe('match:next', () => {
+    it('is for the party host only', async () => {
+      const k = makeEngine();
+      await seedParty(k);
+      await expect(k.engine.next('m1', 'u1')).rejects.toMatchObject(
+        codeOf('NOT_HOST'),
+      );
+      await expect(k.engine.next('nope', HOST)).rejects.toBeInstanceOf(
+        NotFoundException,
+      );
+      const plain = makeEngine();
+      await seedMatch(plain);
+      await badRequest(plain.engine.next('m1', 'u1'), 'not a party match');
+    });
+
+    it.each(['STARTING', 'LOCKED', 'PODIUM', 'ROUND_INTRO'] as const)(
+      'refuses in %s',
+      async (phase) => {
+        const k = makeEngine();
+        await seedParty(k, { phase });
+        await badRequest(k.engine.next('m1', HOST), 'wrong phase');
+      },
+    );
+
+    it('closes the answers early and leaves the old timer stale', async () => {
+      const k = makeEngine();
+      await seedParty(k);
+      await expect(k.engine.next('m1', HOST)).resolves.toEqual({
+        phase: 'LOCKED',
+      });
+      expect(await phaseOf(k)).toMatchObject({ phase: 'LOCKED', seq: 6 });
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'LOCKED', seq: 6 });
+    });
+
+    it('moves on from REVEAL and LEADERBOARD', async () => {
+      const k = makeEngine();
+      await seedParty(k, { phase: 'REVEAL', itemIdx: 0 });
+      await expect(k.engine.next('m1', HOST)).resolves.toEqual({
+        phase: 'ROUND_INTRO',
+      });
+      expect(await phaseOf(k)).toMatchObject({
+        phase: 'ROUND_INTRO',
+        itemIdx: 1,
+      });
+      const k2 = makeEngine();
+      await seedParty(k2, { doc: mcqDoc(6), phase: 'LEADERBOARD', itemIdx: 4 });
+      await expect(k2.engine.next('m1', HOST)).resolves.toEqual({
+        phase: 'ROUND_INTRO',
+      });
+      expect(await phaseOf(k2)).toMatchObject({ itemIdx: 5 });
+    });
+  });
+
+  describe('match:override', () => {
+    async function revealed(
+      k: EngineKit,
+      a: { isCorrect: boolean; points: number; wager: number },
+      score: number,
+      o: Parameters<typeof seedMatch>[1] = {},
+    ) {
+      await seedParty(k, {
+        phase: 'REVEAL',
+        players: [
+          referee(),
+          player('u1', { score, correct: a.isCorrect ? 1 : 0 }),
+          player('u2'),
+        ],
+        ...o,
+      });
+      await k.state.putAnswer('m1', o.itemIdx ?? 0, 'u1', {
+        answerId: 'ans-1',
+        payload: { optionId: 'x' },
+        serverMs: 500,
+        closeness: a.isCorrect ? 1 : 0,
+        streakAfter: 0,
+        ...a,
+      });
+    }
+
+    it('flips a wrong answer to correct and pays twice the stake', async () => {
+      const k = makeEngine();
+      await revealed(k, { isCorrect: false, points: -2, wager: 2 }, -2);
+      await expect(
+        k.engine.override('m1', HOST, {
+          itemIdx: 0,
+          userId: 'u1',
+          isCorrect: true,
+        }),
+      ).resolves.toEqual({ points: 2, score: 2 });
+      expect((await ctxPlayers(k)).u1).toMatchObject({ score: 2, correct: 1 });
+      expect((await k.state.answers('m1', 0)).u1).toMatchObject({
+        isCorrect: true,
+        points: 2,
+        closeness: 1,
+        overriddenBy: HOST,
+      });
+      expect(k.prisma.answer.upsert).toHaveBeenCalledWith({
+        where: { id: 'ans-1' },
+        create: expect.objectContaining({
+          id: 'ans-1',
+          matchId: 'm1',
+          userId: 'u1',
+          itemIdx: 0,
+          isCorrect: true,
+          points: 2,
+          latencyMs: 500,
+        }),
+        update: { isCorrect: true, points: 2 },
+      });
+      expect(
+        k.realtime.events('match:answer_corrected')[0].payload,
+      ).toMatchObject({
+        itemIdx: 0,
+        userId: 'u1',
+        isCorrect: true,
+        points: 2,
+        score: 2,
+        byUserId: HOST,
+      });
+    });
+
+    it('flips a correct answer to wrong', async () => {
+      const k = makeEngine();
+      await revealed(k, { isCorrect: true, points: 3, wager: 3 }, 3);
+      await expect(
+        k.engine.override('m1', HOST, {
+          itemIdx: 0,
+          userId: 'u1',
+          isCorrect: false,
+        }),
+      ).resolves.toEqual({ points: -3, score: -3 });
+      expect((await ctxPlayers(k)).u1).toMatchObject({ score: -3, correct: 0 });
+    });
+
+    it('is a no-op for the same verdict', async () => {
+      const k = makeEngine();
+      await revealed(k, { isCorrect: false, points: -2, wager: 2 }, -2);
+      await expect(
+        k.engine.override('m1', HOST, {
+          itemIdx: 0,
+          userId: 'u1',
+          isCorrect: false,
+        }),
+      ).resolves.toEqual({ points: -2, score: -2 });
+      expect(k.realtime.events('match:answer_corrected')).toHaveLength(0);
+      expect(k.prisma.answer.upsert).not.toHaveBeenCalled();
+    });
+
+    it('loses a concurrent flip without double-applying', async () => {
+      const k = makeEngine();
+      await revealed(k, { isCorrect: false, points: -2, wager: 2 }, -2);
+      k.redis.client.matchAnswerCas.mockResolvedValueOnce(0);
+      await expect(
+        k.engine.override('m1', HOST, {
+          itemIdx: 0,
+          userId: 'u1',
+          isCorrect: true,
+        }),
+      ).resolves.toEqual({ points: -2, score: -2 });
+      expect((await ctxPlayers(k)).u1.score).toBe(-2);
+      expect(k.realtime.events('match:answer_corrected')).toHaveLength(0);
+    });
+
+    it('refuses non-hosts, other phases, missing answers, the host itself and plain matches', async () => {
+      const k = makeEngine();
+      await revealed(k, { isCorrect: false, points: -2, wager: 2 }, -2);
+      const dto = { itemIdx: 0, userId: 'u1', isCorrect: true };
+      await expect(k.engine.override('m1', 'u2', dto)).rejects.toMatchObject(
+        codeOf('NOT_HOST'),
+      );
+      await badRequest(
+        k.engine.override('m1', HOST, { ...dto, itemIdx: 1 }),
+        'wrong phase',
+      );
+      await badRequest(
+        k.engine.override('m1', HOST, { ...dto, userId: 'u2' }),
+        'no such answer',
+      );
+      await badRequest(
+        k.engine.override('m1', HOST, { ...dto, userId: HOST }),
+        'cannot override your own answer',
+      );
+      const q = makeEngine();
+      await seedParty(q);
+      await badRequest(q.engine.override('m1', HOST, dto), 'wrong phase');
+      const plain = makeEngine();
+      await seedMatch(plain, { phase: 'REVEAL' });
+      await badRequest(
+        plain.engine.override('m1', 'u1', dto),
+        'not a party match',
+      );
+      await expect(k.engine.override('nope', HOST, dto)).rejects.toBeInstanceOf(
+        NotFoundException,
+      );
+    });
+
+    it('corrects the finale answer against its bet', async () => {
+      const k = makeEngine();
+      await revealed(k, { isCorrect: false, points: -10, wager: 10 }, -10, {
+        itemIdx: 3,
+      });
+      await k.state.setFinale('m1', readyFinale());
+      await expect(
+        k.engine.override('m1', HOST, {
+          itemIdx: 3,
+          userId: 'u1',
+          isCorrect: true,
+        }),
+      ).resolves.toEqual({ points: 10, score: 10 });
+    });
+  });
+
+  describe('finale', () => {
+    it('opens the vote after the last reveal, resetting bets', async () => {
+      const k = makeEngine();
+      await seedParty(k, {
+        phase: 'REVEAL',
+        itemIdx: 2,
+        players: [referee(), player('u1', { wager: 3 }), player('u2')],
+      });
+      await k.state.setFinale('m1', pendingFinale());
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({
+        phase: 'FINALE_VOTE',
+        seq: 6,
+        itemIdx: 2,
+      });
+      expect(k.queue.add).toHaveBeenCalledWith(
+        'match-phase',
+        'advance',
+        { matchId: 'm1', expectedSeq: 6 },
+        expect.objectContaining({ delay: 15_000 }),
+      );
+      expect((await ctxPlayers(k)).u1.wager).toBe(0);
+      expect(k.realtime.events('match:finale_vote')[0].payload).toMatchObject({
+        tally: { EASY: 0, MEDIUM: 0, HARD: 0 },
+        voted: 0,
+        total: 2,
+      });
+    });
+
+    it('ends the match after the last reveal when there is no finale', async () => {
+      const k = makeEngine();
+      await seedParty(k, { phase: 'REVEAL', itemIdx: 2 });
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'PODIUM' });
+      expect(k.prisma.matchPlayer.updateMany).not.toHaveBeenCalledWith(
+        expect.objectContaining({ where: { matchId: 'm1', userId: HOST } }),
+      );
+      const podium = k.realtime.events('match:podium')[0].payload as any;
+      expect(Object.keys(podium.xp).sort()).toEqual(['u1', 'u2']);
+    });
+
+    it('tallies votes, lets a player change their mind, ignores the referee, and opens the bets once everyone voted', async () => {
+      const k = makeEngine();
+      await seedParty(k, { phase: 'FINALE_VOTE', itemIdx: 2 });
+      await k.state.setFinale('m1', pendingFinale());
+      k.prisma.quizVersion.findUnique.mockResolvedValue({ doc: finaleDoc });
+      await expect(k.engine.vote('m1', 'u1', 'HARD')).resolves.toEqual({
+        ok: true,
+      });
+      expect(k.realtime.events('match:finale_vote')[0].payload).toMatchObject({
+        tally: { EASY: 0, MEDIUM: 0, HARD: 1 },
+        voted: 1,
+        total: 2,
+      });
+      await k.engine.vote('m1', 'u1', 'EASY');
+      expect(k.realtime.events('match:finale_vote')[1].payload).toMatchObject({
+        tally: { EASY: 1, MEDIUM: 0, HARD: 0 },
+        voted: 1,
+      });
+      await expect(k.engine.vote('m1', HOST, 'EASY')).resolves.toEqual({
+        ok: false,
+      });
+      expect(await phaseOf(k)).toMatchObject({ phase: 'FINALE_VOTE' });
+      await k.engine.vote('m1', 'u2', 'HARD');
+      expect(await phaseOf(k)).toMatchObject({ phase: 'FINALE_WAGER', seq: 6 });
+      expect(k.queue.add).toHaveBeenCalledWith(
+        'match-phase',
+        'advance',
+        { matchId: 'm1', expectedSeq: 6 },
+        expect.objectContaining({ delay: 20_000 }),
+      );
+      expect(k.realtime.events('match:finale')[0].payload).toMatchObject({
+        difficulty: 'EASY',
+        tally: { EASY: 1, MEDIUM: 0, HARD: 1 },
+      });
+      const finale = (await k.state.context('m1'))?.finale;
+      expect(finale?.item?.id).toBe('i7');
+      expect(finale?.doc?.items.map((i) => i.id)).toEqual(['i7']);
+      await expect(k.engine.vote('m1', 'u1', 'EASY')).resolves.toEqual({
+        ok: false,
+      });
+    });
+
+    it('the vote timeout resolves the majority to the nearest available level', async () => {
+      const k = makeEngine();
+      await seedParty(k, { phase: 'FINALE_VOTE', itemIdx: 2 });
+      await k.state.setFinale('m1', {
+        ...pendingFinale(),
+        candidates: {
+          ...candidates,
+          HARD: { quizId: 'q3', versionId: 'v3', itemIdx: 0 },
+        },
+      });
+      await k.state.vote('m1', 'u1', 'HARD');
+      await k.state.vote('m1', 'u2', 'HARD');
+      k.prisma.quizVersion.findUnique.mockResolvedValue({ doc: finaleDoc });
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'FINALE_WAGER' });
+      expect(k.prisma.quizVersion.findUnique).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { id: 'v3' } }),
+      );
+      expect(k.realtime.events('match:finale')[0].payload).toMatchObject({
+        difficulty: 'HARD',
+      });
+    });
+
+    it('ends the match when the finale item cannot be loaded', async () => {
+      const k = makeEngine();
+      await seedParty(k, { phase: 'FINALE_VOTE', itemIdx: 2 });
+      await k.state.setFinale('m1', pendingFinale());
+      k.prisma.quizVersion.findUnique.mockResolvedValue(null);
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'PODIUM' });
+    });
+
+    it('takes bets within 0..max(score, N) and opens the finale question once everyone has bet', async () => {
+      const k = makeEngine();
+      await seedParty(k, {
+        phase: 'FINALE_WAGER',
+        itemIdx: 2,
+        players: [
+          referee(),
+          player('u1', { score: 50 }),
+          player('u2', { score: -5 }),
+        ],
+      });
+      await k.state.setFinale('m1', readyFinale());
+      for (const bad of [51, -1, 2.5])
+        await expect(k.engine.wager('m1', 'u1', 2, bad)).resolves.toEqual({
+          ok: false,
+        });
+      await expect(k.engine.wager('m1', HOST, 2, 1)).resolves.toEqual({
+        ok: false,
+      });
+      await expect(k.engine.wager('m1', 'u1', 3, 10)).resolves.toEqual({
+        ok: true,
+        wager: 10,
+      });
+      await expect(k.engine.wager('m1', 'u1', 2, 50)).resolves.toEqual({
+        ok: true,
+        wager: 50,
+      });
+      expect(await phaseOf(k)).toMatchObject({ phase: 'FINALE_WAGER' });
+      await expect(k.engine.wager('m1', 'u2', 2, 4)).resolves.toEqual({
+        ok: false,
+      });
+      await expect(k.engine.wager('m1', 'u2', 2, 3)).resolves.toEqual({
+        ok: true,
+        wager: 3,
+      });
+      expect(await phaseOf(k)).toMatchObject({
+        phase: 'QUESTION',
+        seq: 6,
+        itemIdx: 3,
+      });
+      const item = k.realtime.events('match:item')[0].payload as any;
+      expect(item).toMatchObject({
+        itemIdx: 3,
+        finale: true,
+        difficulty: 'EASY',
+      });
+      expect(item.item.id).toBe('i7');
+      expect(item.item.input.correctOptionId).toBeUndefined();
+      expect(await k.redis.client.hget('match:m1', 'qSeq')).toBe('6');
+      const players = await ctxPlayers(k);
+      expect(players.u1.wager).toBe(50);
+      expect(players.u2.wager).toBe(3);
+    });
+
+    it('the bet timeout also opens the finale question', async () => {
+      const k = makeEngine();
+      await seedParty(k, { phase: 'FINALE_WAGER', itemIdx: 2 });
+      await k.state.setFinale('m1', readyFinale());
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'QUESTION', itemIdx: 3 });
+    });
+
+    it('scores the finale answer against its own quiz and the bet, then ends at the podium', async () => {
+      const k = makeEngine();
+      await seedParty(k, {
+        phase: 'QUESTION',
+        itemIdx: 3,
+        players: [
+          referee(),
+          player('u1', { score: 20, wager: 10, picks: { 0: 1, 1: 2, 2: 3 } }),
+          player('u2', { score: 1, wager: 4 }),
+        ],
+      });
+      await k.state.setFinale('m1', readyFinale());
+      await expect(
+        k.engine.answer('m1', 'u1', answerDto(3, 5, right(7), 'f1')),
+      ).resolves.toMatchObject({ status: 'accepted' });
+      await k.engine.answer('m1', 'u2', answerDto(3, 5, wrong(7), 'f2'));
+      const players = await ctxPlayers(k);
+      expect(players.u1).toMatchObject({
+        score: 30,
+        picks: { 0: 1, 1: 2, 2: 3 },
+      });
+      expect(players.u2).toMatchObject({ score: -3 });
+      expect((await k.state.answers('m1', 3)).u1).toMatchObject({
+        points: 10,
+        wager: 10,
+      });
+      expect(await phaseOf(k)).toMatchObject({ phase: 'LOCKED', seq: 6 });
+      await k.engine.advance('m1', 6);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'REVEAL', itemIdx: 3 });
+      const reveal = k.realtime.events('match:reveal')[0].payload as any;
+      expect(reveal).toMatchObject({
+        itemIdx: 3,
+        correct: { optionId: 'i7o1' },
+      });
+      expect(k.prisma.answer.createMany).toHaveBeenCalledWith({
+        data: expect.arrayContaining([
+          expect.objectContaining({ id: 'f1', itemIdx: 3, points: 10 }),
+        ]),
+        skipDuplicates: true,
+      });
+      await k.engine.advance('m1', 7);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'PODIUM' });
+    });
+  });
+
+  it('snapshot exposes picks, votes and the finale', async () => {
+    const k = makeEngine();
+    await seedParty(k, {
+      phase: 'FINALE_VOTE',
+      itemIdx: 2,
+      players: [
+        referee(),
+        player('u1', { picks: { 0: 3, 1: 1 } }),
+        player('u2'),
+      ],
+    });
+    await k.state.setFinale('m1', pendingFinale());
+    await k.state.vote('m1', 'u1', 'HARD');
+    expect(await k.engine.snapshot('m1', 'u1')).toMatchObject({
+      hostUserId: HOST,
+      picksUsed: [3, 1],
+      myVote: 'HARD',
+      finale: {
+        tally: { EASY: 0, MEDIUM: 0, HARD: 1 },
+        voted: 1,
+        total: 2,
+        difficulty: null,
+      },
+    });
+    expect(await k.engine.snapshot('m1', 'u2')).toMatchObject({
+      picksUsed: [],
+      myVote: null,
+    });
+    const q = makeEngine();
+    await seedParty(q, {
+      phase: 'QUESTION',
+      itemIdx: 3,
+      players: [referee(), player('u1', { wager: 7 })],
+    });
+    await q.state.setFinale('m1', readyFinale());
+    const snap = await q.engine.snapshot('m1', 'u1');
+    expect(snap).toMatchObject({
+      itemIdx: 3,
+      myWager: 7,
+      finale: { difficulty: 'EASY', tally: { EASY: 1, MEDIUM: 0, HARD: 0 } },
+    });
+    expect((snap.item as any).id).toBe('i7');
+    expect((snap.item as any).input.correctOptionId).toBeUndefined();
+    const plain = makeEngine();
+    await seedMatch(plain);
+    expect(await plain.engine.snapshot('m1', 'u1')).toMatchObject({
+      finale: null,
+      picksUsed: [],
+    });
+  });
+
+  it('never promotes the referee', async () => {
+    const k = makeEngine();
+    await seedParty(k);
+    await k.engine.setRole('m1', HOST, 'PLAYER');
+    expect((await ctxPlayers(k)).host.role).toBe('SPECTATOR');
+    expect(k.realtime.events('match:role_changed')).toHaveLength(0);
+  });
+
+  it('a migrated host can pace the match', async () => {
+    const k = makeEngine();
+    await seedParty(k, {
+      phase: 'REVEAL',
+      players: [
+        player(HOST, { role: 'SPECTATOR', connected: false }),
+        player('u1'),
+      ],
+    });
+    k.rooms.migrateHost.mockResolvedValue('u1');
+    await k.queue.run('match-phase', {
+      name: 'hostcheck',
+      data: { matchId: 'm1', userId: HOST },
+    });
+    await expect(k.engine.next('m1', 'u1')).resolves.toEqual({
+      phase: 'ROUND_INTRO',
+    });
+  });
+
+  it.each([
+    ['FINALE_VOTE', 2, 'FINALE_VOTE', 2],
+    ['FINALE_WAGER', 2, 'FINALE_VOTE', 2],
+    ['QUESTION', 3, 'QUESTION', 3],
+    ['LOCKED', 3, 'QUESTION', 3],
+    ['REVEAL', 3, 'REVEAL', 3],
+    ['REVEAL', 1, 'ROUND_INTRO', 1],
+  ] as const)(
+    'a pause taken in %s at item %i resumes in %s',
+    async (paused, itemIdx, expected, expectedIdx) => {
+      const k = makeEngine();
+      await seedParty(k, {
+        phase: 'PAUSED',
+        itemIdx,
+        players: [referee(), player('u1', { connected: false })],
+      });
+      await k.state.setFinale('m1', readyFinale());
+      await k.redis.client.hset('match:m1', 'pausedPhase', paused);
+      await k.engine.onReconnect('m1', 'u1');
+      expect(await phaseOf(k)).toMatchObject({
+        phase: expected,
+        itemIdx: expectedIdx,
+      });
+    },
+  );
+
+  it('a disconnect remembers the phase it paused in', async () => {
+    const k = makeEngine();
+    await seedParty(k, {
+      phase: 'FINALE_VOTE',
+      itemIdx: 2,
+      players: [referee(), player('u1')],
+    });
+    await k.engine.onDisconnect('m1', 'u1');
+    expect(await k.state.meta('m1')).toMatchObject({
+      phase: 'PAUSED',
+      pausedPhase: 'FINALE_VOTE',
+    });
   });
 });

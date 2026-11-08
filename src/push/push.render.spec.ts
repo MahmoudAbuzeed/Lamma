@@ -26,7 +26,7 @@ describe('renderPush', () => {
         kind: 'room_opened_by_friend',
         vars: { name: null },
       }).title,
-    ).toBe('صاحبك فتح أوضة');
+    ).toBe('صاحبك فتح روم');
     expect(renderPush('en', { kind: 'friend_joined_app' }).title).toBe(
       'Your friend joined from your link',
     );

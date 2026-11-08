@@ -94,11 +94,17 @@ function setup() {
     onDisconnect: jest.fn().mockResolvedValue(undefined),
     onReconnect: jest.fn().mockResolvedValue(undefined),
     setRole: jest.fn().mockResolvedValue(undefined),
+    next: jest.fn().mockResolvedValue({ phase: 'LOCKED' }),
+    override: jest.fn().mockResolvedValue({ points: 3, score: 9 }),
+    vote: jest.fn().mockResolvedValue({ ok: true }),
   };
   const redis = makeRedis();
   const showdown = {
     enqueue: jest.fn().mockResolvedValue({ queued: true }),
     cancel: jest.fn().mockResolvedValue({ cancelled: true }),
+  };
+  const push = {
+    notifyMatchStarting: jest.fn().mockResolvedValue(undefined),
   };
   const gw = new GameGateway(
     jwt,
@@ -108,6 +114,7 @@ function setup() {
     engine as any,
     showdown as any,
     redis as any,
+    push as any,
   );
   const serverEmit = jest.fn();
   const peer = { leave: jest.fn() };
@@ -130,6 +137,7 @@ function setup() {
     server,
     serverEmit,
     peer,
+    push,
   };
 }
 
@@ -753,6 +761,89 @@ describe('GameGateway match and showdown handlers', () => {
       accepted: false,
       wager: null,
     });
+  });
+
+  it('match:wager passes the party pick list through', async () => {
+    const k = setup();
+    const s = await connect(k);
+    k.engine.wager.mockResolvedValue({ ok: true, wager: 3, remaining: [1, 2] });
+    expect(
+      await k.gw.wager(s as any, { matchId: 'm1', itemIdx: 0, points: 3 }),
+    ).toEqual({ ok: true, accepted: true, wager: 3, remaining: [1, 2] });
+  });
+
+  it('match:next needs a matchId, forwards to the engine and maps its errors', async () => {
+    const k = setup();
+    const s = await connect(k);
+    expect(errCode(await k.gw.next(s as any, {} as any))).toBe('BAD_REQUEST');
+    expect(await k.gw.next(s as any, { matchId: 'm1' })).toEqual({
+      ok: true,
+      phase: 'LOCKED',
+    });
+    expect(k.engine.next).toHaveBeenCalledWith('m1', 'u1');
+    k.engine.next.mockRejectedValue(new ForbiddenException(coded('NOT_HOST')));
+    expect(errCode(await k.gw.next(s as any, { matchId: 'm1' }))).toBe(
+      'NOT_HOST',
+    );
+  });
+
+  it('match:override validates the body, forwards and maps errors', async () => {
+    const k = setup();
+    const s = await connect(k);
+    for (const body of [
+      {},
+      { matchId: 'm1', itemIdx: '0', userId: 'u2', isCorrect: true },
+      { matchId: 'm1', itemIdx: 0, userId: 7, isCorrect: true },
+      { matchId: 'm1', itemIdx: 0, userId: 'u2', isCorrect: 'yes' },
+    ])
+      expect(errCode(await k.gw.override(s as any, body as any))).toBe(
+        'BAD_REQUEST',
+      );
+    expect(
+      await k.gw.override(s as any, {
+        matchId: 'm1',
+        itemIdx: 0,
+        userId: 'u2',
+        isCorrect: true,
+      }),
+    ).toEqual({ ok: true, points: 3, score: 9 });
+    expect(k.engine.override).toHaveBeenCalledWith('m1', 'u1', {
+      itemIdx: 0,
+      userId: 'u2',
+      isCorrect: true,
+    });
+    k.engine.override.mockRejectedValue(
+      new NotFoundException(coded('MATCH_NOT_FOUND')),
+    );
+    expect(
+      errCode(
+        await k.gw.override(s as any, {
+          matchId: 'm1',
+          itemIdx: 0,
+          userId: 'u2',
+          isCorrect: false,
+        }),
+      ),
+    ).toBe('MATCH_NOT_FOUND');
+  });
+
+  it('match:vote accepts only the three difficulties and reports acceptance', async () => {
+    const k = setup();
+    const s = await connect(k);
+    expect(
+      errCode(
+        await k.gw.vote(s as any, { matchId: 'm1', difficulty: 'EXPERT' }),
+      ),
+    ).toBe('BAD_REQUEST');
+    expect(errCode(await k.gw.vote(s as any, {} as any))).toBe('BAD_REQUEST');
+    expect(
+      await k.gw.vote(s as any, { matchId: 'm1', difficulty: 'HARD' }),
+    ).toEqual({ ok: true, accepted: true });
+    expect(k.engine.vote).toHaveBeenCalledWith('m1', 'u1', 'HARD');
+    k.engine.vote.mockResolvedValue({ ok: false });
+    expect(
+      await k.gw.vote(s as any, { matchId: 'm1', difficulty: 'EASY' }),
+    ).toEqual({ ok: true, accepted: false });
   });
 
   it('match:resync returns a snapshot for the caller', async () => {

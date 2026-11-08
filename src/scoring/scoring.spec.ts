@@ -301,6 +301,69 @@ describe('scoring edge cases', () => {
     });
   });
 
+  describe('party mode', () => {
+    const party = mergeRules({
+      timer: { kind: 'perItem', seconds: 30 },
+      party: { enabled: true },
+    });
+    const input = (isCorrect: boolean, wager?: number) => ({
+      isCorrect,
+      latencyMs: 100,
+      timeLimitMs: 30_000,
+      difficulty: 'HARD' as const,
+      streak: 4,
+      wager,
+    });
+
+    it('pays or charges the stake, ignoring speed, difficulty and streak', () => {
+      expect(scoreItem(input(true, 7), party)).toEqual({
+        points: 7,
+        speedMult: 1,
+        streakMult: 0,
+        streakAfter: 0,
+      });
+      expect(scoreItem(input(false, 7), party)).toEqual({
+        points: -7,
+        speedMult: 1,
+        streakMult: 0,
+        streakAfter: 0,
+      });
+    });
+
+    it('scores 0 without a stake and never clamps to the wager range', () => {
+      expect(scoreItem(input(true), party).points).toBe(0);
+      expect(scoreItem(input(false), party).points).toBe(0);
+      expect(scoreItem(input(true, 99_999), party).points).toBe(99_999);
+      expect(scoreItem(input(true, 2.4), party).points).toBe(2);
+      expect(maxItemPoints('HARD', party)).toBe(0);
+    });
+
+    it('scorePlay keeps a negative party total', () => {
+      const r = scorePlay(
+        [
+          {
+            itemId: 'a',
+            isCorrect: false,
+            latencyMs: 1,
+            difficulty: 'EASY',
+            wager: 3,
+          },
+          {
+            itemId: 'b',
+            isCorrect: true,
+            latencyMs: 1,
+            difficulty: 'EASY',
+            wager: 1,
+          },
+        ],
+        party,
+      );
+      expect(r.score).toBe(-2);
+      expect(r.maxScore).toBe(0);
+      expect(r.bestStreak).toBe(0);
+    });
+  });
+
   it('maxItemPoints includes the full streak bonus', () => {
     expect(maxItemPoints('EASY', rules)).toBe(1500);
     expect(maxItemPoints('HARD', rules)).toBe(2250);

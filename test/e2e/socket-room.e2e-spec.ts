@@ -377,6 +377,40 @@ describe('socket rooms (e2e)', () => {
       expect(row.lang).toBe('en');
     });
 
+    it('host previews the next quiz and mode; null clears the preview', async () => {
+      const [h, p] = await users(2);
+      const r = await room(h, [p]);
+      const ack = await r.clients[0].emit('room:settings', {
+        roomId: r.roomId,
+        patch: { nextQuizId: mcq2.id, nextModeId: 'party' },
+      });
+      expect(ack.ok).toBe(true);
+      expect(ack.settings).toMatchObject({
+        nextQuizId: mcq2.id,
+        nextModeId: 'party',
+      });
+      const ev = await r.clients[1].waitFor(
+        'room:settings_changed',
+        (e) => e.settings.nextModeId === 'party',
+      );
+      expect(ev.settings.nextQuizId).toBe(mcq2.id);
+      const cleared = await r.clients[0].emit('room:settings', {
+        roomId: r.roomId,
+        patch: { nextQuizId: null },
+      });
+      expect(cleared.ok).toBe(true);
+      expect(cleared.settings).toMatchObject({
+        nextQuizId: null,
+        nextModeId: 'party',
+      });
+      const tooLong = await r.clients[0].emit('room:settings', {
+        roomId: r.roomId,
+        patch: { nextQuizId: 'x'.repeat(65) },
+      });
+      expect(tooLong.ok).toBe(false);
+      expect(tooLong.error.code).toBe('INVALID_ROOM_SETTINGS');
+    });
+
     it('refuses non-hosts, bad settings and unknown rooms', async () => {
       const [h, p] = await users(2);
       const r = await room(h, [p]);

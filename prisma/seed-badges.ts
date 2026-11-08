@@ -1311,7 +1311,7 @@ export const BADGES: BadgeSeed[] = [
     'host',
     'المضيف',
     'Host',
-    'فتحت أوض ولعبت مع أصحابك',
+    'فتحت رومات ولعبت مع أصحابك',
     'Host rooms for your friends',
     '🎙️',
     'SOCIAL',

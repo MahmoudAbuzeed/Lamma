@@ -60,6 +60,26 @@ describe('mergeRules', () => {
     expect(r.version).toBe(1);
   });
 
+  it('carries the party defaults and deep-merges party.finale', () => {
+    expect(mergeRules().party).toEqual({
+      enabled: false,
+      hostPlays: false,
+      uniquePicks: true,
+      reviewSeconds: 120,
+      finale: { enabled: true, voteSeconds: 15, wagerSeconds: 20 },
+    });
+    const r = mergeRules({
+      party: { enabled: true, finale: { voteSeconds: 5 } },
+    });
+    expect(r.party).toEqual({
+      enabled: true,
+      hostPlays: false,
+      uniquePicks: true,
+      reviewSeconds: 120,
+      finale: { enabled: true, voteSeconds: 5, wagerSeconds: 20 },
+    });
+  });
+
   it('never mutates the defaults', () => {
     const snapshot = JSON.stringify(DEFAULT_RULES);
     const r = mergeRules({ scoring: { speed: { exponent: 5 } } });
@@ -135,6 +155,68 @@ describe('validateRuleCombination', () => {
     expect(validateRuleCombination(mergeRules(partial), formats)).toEqual([
       message,
     ]);
+  });
+
+  it.each<[string, Parameters<typeof mergeRules>[0], string]>([
+    [
+      'party on a quiz timer',
+      { party: { enabled: true } },
+      'party requires a per-item timer',
+    ],
+    [
+      'party with wager',
+      {
+        ...perItem,
+        party: { enabled: true },
+        wager: { enabled: true, min: 1 },
+      },
+      'party is incompatible with wager',
+    ],
+    [
+      'party with buzzer',
+      { ...perItem, party: { enabled: true }, buzzer: { enabled: true } },
+      'party is incompatible with buzzer',
+    ],
+    [
+      'party with bingo',
+      { ...perItem, party: { enabled: true }, bingo: { enabled: true } },
+      'party is incompatible with bingo',
+    ],
+    [
+      'party with teams',
+      { ...perItem, party: { enabled: true }, team: { enabled: true } },
+      'party is incompatible with team',
+    ],
+    [
+      'party with sudden death',
+      { ...perItem, party: { enabled: true }, suddenDeath: true },
+      'party is incompatible with suddenDeath',
+    ],
+    [
+      'party with minefield',
+      { ...perItem, party: { enabled: true }, minefield: { enabled: true } },
+      'party is incompatible with minefield',
+    ],
+  ])('rejects %s', (_label, partial, message) => {
+    const formats: QuizFormat[] = partial?.bingo?.enabled
+      ? ['CLICKABLE']
+      : ['CLASSIC'];
+    expect(validateRuleCombination(mergeRules(partial), formats)).toEqual([
+      message,
+    ]);
+  });
+
+  it('accepts the official party rules and a disabled party block', () => {
+    const party = OFFICIAL_MODES.find((m) => m.slug === 'party')!;
+    expect(
+      validateRuleCombination(mergeRules(party.rules), ALL_FORMATS),
+    ).toEqual([]);
+    expect(
+      validateRuleCombination(
+        mergeRules({ party: { enabled: false }, suddenDeath: true }),
+        ['CLASSIC'],
+      ),
+    ).toEqual([]);
   });
 
   it('reports every broken rule at once', () => {

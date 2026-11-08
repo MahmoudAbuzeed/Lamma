@@ -32,7 +32,30 @@ export interface ModeRules {
   bingo: { enabled: boolean; size: number };
   /** Distance inputs: full points inside tolerance, linear decay to 0 at 3x. */
   tolerance: { sliderPct: number; mapKm: number };
+  /**
+   * Hosted party: the host referees instead of playing, each player spends
+   * the confidence values 1..N once, REVEAL waits for the host, and a voted
+   * finale question with a free wager closes the match.
+   */
+  party: PartyRules;
 }
+
+export interface PartyRules {
+  enabled: boolean;
+  hostPlays: boolean;
+  uniquePicks: boolean;
+  /** Safety timeout of the host-paced REVEAL and LEADERBOARD phases. */
+  reviewSeconds: number;
+  finale: { enabled: boolean; voteSeconds: number; wagerSeconds: number };
+}
+
+export const DEFAULT_PARTY: PartyRules = {
+  enabled: false,
+  hostPlays: false,
+  uniquePicks: true,
+  reviewSeconds: 120,
+  finale: { enabled: true, voteSeconds: 15, wagerSeconds: 20 },
+};
 
 export const DEFAULT_SCORING: ScoringConfig = {
   basePoints: 1000,
@@ -59,6 +82,7 @@ export const DEFAULT_RULES: ModeRules = {
   suddenDeath: false,
   bingo: { enabled: false, size: 5 },
   tolerance: { sliderPct: 5, mapKm: 100 },
+  party: DEFAULT_PARTY,
 };
 
 type DeepPartial<T> = {
@@ -88,6 +112,11 @@ export function mergeRules(partial: DeepPartial<ModeRules> = {}): ModeRules {
     buzzer: { ...base.buzzer, ...partial.buzzer },
     bingo: { ...base.bingo, ...partial.bingo },
     tolerance: { ...base.tolerance, ...partial.tolerance },
+    party: {
+      ...base.party,
+      ...partial.party,
+      finale: { ...base.party.finale, ...partial.party?.finale },
+    },
   };
 }
 
@@ -133,6 +162,20 @@ export function validateRuleCombination(
   }
   if (rules.wager.enabled && rules.wager.min > rules.wager.max) {
     errors.push('wager.min must be <= wager.max');
+  }
+  if (rules.party.enabled) {
+    if (rules.timer.kind !== 'perItem')
+      errors.push('party requires a per-item timer');
+    const clashes: Array<[string, boolean]> = [
+      ['wager', rules.wager.enabled],
+      ['buzzer', rules.buzzer.enabled],
+      ['bingo', rules.bingo.enabled],
+      ['team', rules.team.enabled],
+      ['suddenDeath', rules.suddenDeath],
+      ['minefield', rules.minefield.enabled],
+    ];
+    for (const [name, on] of clashes)
+      if (on) errors.push(`party is incompatible with ${name}`);
   }
   return errors;
 }
@@ -276,5 +319,16 @@ export const OFFICIAL_MODES: OfficialMode[] = [
       bingo: { enabled: true, size: 5 },
     },
     applicableFormats: ['CLICKABLE'],
+  },
+  {
+    slug: 'party',
+    name: 'Party',
+    description: 'Confidence points 1..N, a referee host and a wagered finale.',
+    rules: {
+      timer: { kind: 'perItem', seconds: 30 },
+      party: { enabled: true },
+      hints: 'never',
+    },
+    applicableFormats: ALL_FORMATS,
   },
 ];

@@ -185,6 +185,68 @@ describe('claimBuzz', () => {
   });
 });
 
+describe('MatchState party helpers on real Redis', () => {
+  it('casAnswer swaps an answer exactly once under concurrent flips', async () => {
+    const id = randomUUID();
+    await state.create(ctxOf(id), [player('u1')]);
+    await state.putAnswer(id, 0, 'u1', stored('a'));
+    const raw = (await state.answerRaw(id, 0, 'u1'))!;
+    const results = await Promise.all(
+      Array.from({ length: 8 }, (_, i) =>
+        stateOnOwnConnection().casAnswer(
+          id,
+          0,
+          'u1',
+          raw,
+          JSON.stringify({ ...stored('a'), points: 100 + i }),
+        ),
+      ),
+    );
+    expect(results.filter(Boolean)).toHaveLength(1);
+    const after = (await state.answers(id, 0)).u1;
+    expect(after.points).toBeGreaterThanOrEqual(100);
+    expect(await state.casAnswer(id, 0, 'u1', raw, 'stale')).toBe(false);
+    expect((await state.answers(id, 0)).u1).toEqual(after);
+    expect(await state.casAnswer(id, 0, 'ghost', raw, 'x')).toBe(false);
+  });
+
+  it('keeps the finale, votes, bets and the paused phase', async () => {
+    const id = randomUUID();
+    const finale = {
+      candidates: { HARD: { quizId: 'q', versionId: 'v', itemIdx: 2 } },
+      difficulty: null,
+      tally: null,
+      item: null,
+      doc: null,
+    };
+    await state.create({ ...ctxOf(id), finale }, [player('u1')]);
+    expect((await state.context(id))?.finale).toEqual(finale);
+    expect(await state.vote(id, 'u1', 'EASY')).toEqual({
+      tally: { EASY: 1, MEDIUM: 0, HARD: 0 },
+      voted: 1,
+    });
+    expect(await state.vote(id, 'u1', 'HARD')).toEqual({
+      tally: { EASY: 0, MEDIUM: 0, HARD: 1 },
+      voted: 1,
+    });
+    expect(await state.markWagered(id, 'u1')).toBe(1);
+    expect(await state.markWagered(id, 'u1')).toBe(1);
+    await state.clearFinaleRound(id);
+    expect(await state.votes(id)).toEqual({});
+    await state.setPaused(id, 7, 'FINALE_WAGER');
+    expect(await state.meta(id)).toMatchObject({
+      pausedAt: 7,
+      pausedPhase: 'FINALE_WAGER',
+    });
+    await state.setPaused(id, 8);
+    expect((await state.meta(id))?.pausedPhase).toBeUndefined();
+    const keys = await redis.client.keys(`match:${id}*`);
+    expect(keys).toEqual(expect.arrayContaining([`match:${id}:finale`]));
+    await state.destroy(id);
+    expect(await redis.client.keys(`match:${id}*`)).toEqual([]);
+  });
+});
+
 describe('MatchEngine on real Redis', () => {
   function engineOnRealRedis() {
     return makeEngine({ redis: redis as any });

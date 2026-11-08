@@ -3,32 +3,32 @@ import { defineMessages } from '../../translator';
 /** Rooms, matches, Showdown, audio/video, social. */
 export const liveErrors = defineMessages({
   INVALID_ROOM_SETTINGS: {
-    'ar-EG': 'إعدادات الأوضة مش صحيحة.',
+    'ar-EG': 'إعدادات الروم مش صحيحة.',
     ar: 'إعدادات الغرفة غير صالحة.',
     en: 'Invalid room settings.',
   },
   ROOM_SIZE_PLAN: {
-    'ar-EG': 'الأوضة بتاخد لحد {max} لاعيبة على خطتك الحالية.',
+    'ar-EG': 'الروم بياخد لحد {max} لاعيبة على خطتك الحالية.',
     ar: 'تقتصر الغرف على {max} لاعبين في خطتك الحالية.',
     en: 'Rooms are limited to {max} players on your plan.',
   },
   ROOMS_OFF: {
-    'ar-EG': 'الأوض مش متاحة دلوقتي.',
+    'ar-EG': 'الرومات مش متاحة دلوقتي.',
     ar: 'الغرف غير متاحة حاليًا.',
     en: 'Rooms are unavailable.',
   },
   PUBLIC_ROOMS_OFF: {
-    'ar-EG': 'الأوض العامة مش متاحة دلوقتي.',
+    'ar-EG': 'الرومات العامة مش متاحة دلوقتي.',
     ar: 'الغرف العامة غير متاحة حاليًا.',
     en: 'Public rooms are unavailable.',
   },
   ROOM_PRIVATE: {
-    'ar-EG': 'الأوضة دي خاصة، محتاج دعوة.',
+    'ar-EG': 'الروم ده خاص، محتاج دعوة.',
     ar: 'هذه الغرفة خاصة وتحتاج إلى دعوة.',
     en: 'This room is private.',
   },
   ROOM_FULL: {
-    'ar-EG': 'الأوضة كاملة.',
+    'ar-EG': 'الروم كامل.',
     ar: 'الغرفة ممتلئة.',
     en: 'Room is full.',
   },
@@ -58,22 +58,22 @@ export const liveErrors = defineMessages({
     en: 'Audio/video is not configured.',
   },
   ROOM_NOT_FOUND: {
-    'ar-EG': 'الأوضة دي مش موجودة أو اتقفلت.',
+    'ar-EG': 'الروم ده مش موجود أو اتقفل.',
     ar: 'هذه الغرفة غير موجودة أو أُغلقت.',
     en: 'Room not found.',
   },
   ROOM_CODE_UNAVAILABLE: {
-    'ar-EG': 'معرفناش نعمل كود للأوضة، جرب تاني.',
+    'ar-EG': 'معرفناش نعمل كود للروم، جرب تاني.',
     ar: 'تعذّر إنشاء رمز للغرفة، حاول مجددًا.',
     en: 'Could not allocate a room code.',
   },
   CANNOT_KICK_SELF: {
-    'ar-EG': 'عشان تخرج من أوضتك استخدم "خروج".',
+    'ar-EG': 'عشان تخرج من الروم بتاعك استخدم "خروج".',
     ar: 'لمغادرة غرفتك استخدم "مغادرة".',
     en: 'Use leave to exit your own room.',
   },
   JOIN_ROOM_FIRST: {
-    'ar-EG': 'ادخل الأوضة الأول.',
+    'ar-EG': 'ادخل الروم الأول.',
     ar: 'انضم إلى الغرفة أولًا.',
     en: 'Join the room first.',
   },

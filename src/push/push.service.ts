@@ -123,6 +123,37 @@ export class PushService {
     return 'push';
   }
 
+  /** Members who are not connected when the host starts, once per match. */
+  async notifyMatchStarting(roomId: string, matchId: string) {
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: { code: true, hostUserId: true },
+    });
+    if (!room) return;
+    const members = await this.prisma.roomMember.findMany({
+      where: { roomId, leftAt: null },
+      select: { userId: true },
+    });
+    const connected = new Set(
+      await this.redis.client.smembers(`room:${roomId}:connected`),
+    );
+    for (const m of members) {
+      if (m.userId === room.hostUserId || connected.has(m.userId)) continue;
+      const ok = await this.redis.client.set(
+        `push:match-start:${matchId}:${m.userId}`,
+        '1',
+        'EX',
+        3600,
+        'NX',
+      );
+      if (!ok) continue;
+      await this.send(m.userId, {
+        kind: 'match_starting',
+        data: { roomId, roomCode: room.code, matchId },
+      });
+    }
+  }
+
   /** Once per room per friend. */
   async notifyFriendsRoomOpened(
     hostId: string,

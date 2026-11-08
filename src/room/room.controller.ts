@@ -106,16 +106,21 @@ export class RoomController {
     summary:
       'Host: start a match (also available over the socket as room:start)',
   })
-  start(
+  async start(
     @CurrentUser('id') userId: string,
     @Param('id') id: string,
     @Body() dto: StartMatchDto,
   ) {
-    return this.engine.start(userId, id, {
+    const res = await this.engine.start(userId, id, {
       quizId: dto.quizId,
       modeId: dto.modeId,
       kind: dto.kind,
     });
+    runInBackground(
+      this.push.notifyMatchStarting(id, res.matchId),
+      'push.match_starting',
+    );
+    return res;
   }
 
   @ApiBearerAuth('bearer')

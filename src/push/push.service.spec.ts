@@ -185,6 +185,41 @@ describe('PushService', () => {
     });
   });
 
+  describe('notifyMatchStarting', () => {
+    it('reaches members who are not connected, never the host, once per match', async () => {
+      prisma.room.findUnique.mockResolvedValue({
+        code: 'ABC234',
+        hostUserId: 'host',
+      });
+      prisma.roomMember.findMany.mockResolvedValue([
+        { userId: 'host' },
+        { userId: 'p1' },
+        { userId: 'p2' },
+      ]);
+      await redis.client.sadd('room:r1:connected', 'p1');
+      realtime.isOnline.mockResolvedValue(true);
+      const svc = make();
+      await svc.notifyMatchStarting('r1', 'm1');
+      await svc.notifyMatchStarting('r1', 'm1');
+      const sent = realtime.events('notify');
+      expect(sent.map((e) => e.to)).toEqual(['user:p2']);
+      expect(sent[0].payload).toMatchObject({
+        kind: 'match_starting',
+        data: { roomId: 'r1', roomCode: 'ABC234', matchId: 'm1' },
+      });
+      expect(redis.client.set).toHaveBeenCalledWith(
+        'push:match-start:m1:p2',
+        '1',
+        'EX',
+        3600,
+        'NX',
+      );
+      prisma.room.findUnique.mockResolvedValue(null);
+      await svc.notifyMatchStarting('gone', 'm2');
+      expect(realtime.events('notify')).toHaveLength(1);
+    });
+  });
+
   describe('notifyFriendsRoomOpened', () => {
     it('notifies each friend once per room', async () => {
       prisma.user.findUnique.mockImplementation(({ select }: any) =>

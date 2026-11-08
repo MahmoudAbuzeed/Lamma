@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import Redis from 'ioredis';
 import { RedisService } from '../redis/redis.service';
 import {
+  FinaleDifficulty,
+  FinaleState,
   MatchContext,
   MatchMeta,
   Phase,
@@ -10,6 +12,18 @@ import {
 } from './match.types';
 
 const TTL = 6 * 3600;
+
+export function tallyVotes(
+  votes: FinaleDifficulty[],
+): Record<FinaleDifficulty, number> {
+  const tally: Record<FinaleDifficulty, number> = {
+    EASY: 0,
+    MEDIUM: 0,
+    HARD: 0,
+  };
+  for (const v of votes) if (v in tally) tally[v] += 1;
+  return tally;
+}
 
 /**
  * All live match state in Redis so any task can serve any socket. Phase
@@ -31,6 +45,15 @@ export class MatchState {
         redis.call('HSET', KEYS[1], 'phase', ARGV[2], 'phaseSeq', next, 'phaseStartedAt', ARGV[3], 'phaseEndsAt', ARGV[4], 'itemIdx', ARGV[5], 'roundIdx', ARGV[6])
         redis.call('EXPIRE', KEYS[1], ${TTL})
         return next
+      `,
+    });
+    this.r.defineCommand('matchAnswerCas', {
+      numberOfKeys: 1,
+      lua: `
+        local cur = redis.call('HGET', KEYS[1], ARGV[1])
+        if cur == false or cur ~= ARGV[2] then return 0 end
+        redis.call('HSET', KEYS[1], ARGV[1], ARGV[3])
+        return 1
       `,
     });
   }
@@ -59,6 +82,7 @@ export class MatchState {
       itemIdx: String(m.itemIdx),
       roundIdx: String(m.roundIdx),
       pausedAt: '0',
+      pausedPhase: '',
     });
     multi.set(
       this.key(m.id, 'ctx'),
@@ -70,6 +94,13 @@ export class MatchState {
       'EX',
       TTL,
     );
+    if (ctx.finale)
+      multi.set(
+        this.key(m.id, 'finale'),
+        JSON.stringify(ctx.finale),
+        'EX',
+        TTL,
+      );
     for (const p of players)
       multi.hset(this.key(m.id, 'players'), p.userId, JSON.stringify(p));
     multi.expire(this.key(m.id, 'players'), TTL);
@@ -97,17 +128,23 @@ export class MatchState {
       itemIdx: Number(h.itemIdx),
       roundIdx: Number(h.roundIdx),
       pausedAt: Number(h.pausedAt ?? 0),
+      ...(h.pausedPhase && { pausedPhase: h.pausedPhase as Phase }),
     };
   }
 
   async context(id: string): Promise<MatchContext | null> {
-    const [meta, raw] = await Promise.all([
+    const [meta, raw, finale] = await Promise.all([
       this.meta(id),
       this.r.get(this.key(id, 'ctx')),
+      this.r.get(this.key(id, 'finale')),
     ]);
     if (!meta || !raw) return null;
     const parsed = JSON.parse(raw) as Omit<MatchContext, 'meta'>;
-    return { meta, ...parsed };
+    return {
+      meta,
+      ...parsed,
+      finale: finale ? (JSON.parse(finale) as FinaleState) : null,
+    };
   }
 
   /** Returns the new phaseSeq, or 0 when `expectedSeq` was stale. */
@@ -141,8 +178,58 @@ export class MatchState {
     await this.r.hset(this.key(id), 'hostUserId', userId);
   }
 
-  async setPaused(id: string, at: number) {
-    await this.r.hset(this.key(id), 'pausedAt', String(at));
+  async setPaused(id: string, at: number, phase?: Phase) {
+    await this.r.hset(
+      this.key(id),
+      'pausedAt',
+      String(at),
+      'pausedPhase',
+      phase ?? '',
+    );
+  }
+
+  // ─── Party finale ─────────────────────────────────────────────────
+
+  async setFinale(id: string, finale: FinaleState) {
+    await this.r.set(this.key(id, 'finale'), JSON.stringify(finale), 'EX', TTL);
+  }
+
+  /** Records (or replaces) a vote and returns the tally so far. */
+  async vote(
+    id: string,
+    userId: string,
+    difficulty: FinaleDifficulty,
+  ): Promise<{ tally: Record<FinaleDifficulty, number>; voted: number }> {
+    const key = this.key(id, 'finale:votes');
+    await this.r.hset(key, userId, difficulty);
+    await this.r.expire(key, TTL);
+    const votes = await this.votes(id);
+    return {
+      tally: tallyVotes(Object.values(votes)),
+      voted: Object.keys(votes).length,
+    };
+  }
+
+  async votes(id: string): Promise<Record<string, FinaleDifficulty>> {
+    const h = await this.r.hgetall(this.key(id, 'finale:votes'));
+    return Object.fromEntries(
+      Object.entries(h).map(([k, v]) => [k, v as FinaleDifficulty]),
+    );
+  }
+
+  /** Counts distinct players who placed their finale bet. */
+  async markWagered(id: string, userId: string): Promise<number> {
+    const key = this.key(id, 'finale:wagered');
+    await this.r.sadd(key, userId);
+    await this.r.expire(key, TTL);
+    return this.r.scard(key);
+  }
+
+  async clearFinaleRound(id: string) {
+    await this.r.del(
+      this.key(id, 'finale:votes'),
+      this.key(id, 'finale:wagered'),
+    );
   }
 
   async nextSeq(id: string): Promise<number> {
@@ -194,6 +281,37 @@ export class MatchState {
       (await this.r.hget(key, userId)) as string,
     ) as StoredAnswer;
     return { stored: false, existing };
+  }
+
+  async answerRaw(
+    id: string,
+    itemIdx: number,
+    userId: string,
+  ): Promise<string | null> {
+    return this.r.hget(this.key(id, `answers:${itemIdx}`), userId);
+  }
+
+  /** Replaces a stored answer only if it still reads `expectedRaw` (host override). */
+  async casAnswer(
+    id: string,
+    itemIdx: number,
+    userId: string,
+    expectedRaw: string,
+    nextRaw: string,
+  ): Promise<boolean> {
+    const client = this.r as Redis & {
+      matchAnswerCas: (
+        key: string,
+        ...args: (string | number)[]
+      ) => Promise<number>;
+    };
+    const ok = await client.matchAnswerCas(
+      this.key(id, `answers:${itemIdx}`),
+      userId,
+      expectedRaw,
+      nextRaw,
+    );
+    return ok === 1;
   }
 
   async answers(

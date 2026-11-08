@@ -559,6 +559,22 @@ describe('RoomService', () => {
       );
     });
 
+    it('updateSettings keeps the lobby preview keys and null clears them', async () => {
+      hostRoom({ settings: { nextQuizId: 'quiz-9' } });
+      const s = await svc.updateSettings(HOST, ROOM, { nextModeId: 'party' });
+      expect(s).toMatchObject({ nextQuizId: 'quiz-9', nextModeId: 'party' });
+      hostRoom({ settings: { nextQuizId: 'quiz-9', nextModeId: 'party' } });
+      const cleared = await svc.updateSettings(HOST, ROOM, {
+        nextQuizId: null,
+      });
+      expect(cleared.nextQuizId).toBeNull();
+      expect(cleared.nextModeId).toBe('party');
+      hostRoom();
+      await expect(
+        svc.updateSettings(HOST, ROOM, { nextQuizId: 'x'.repeat(65) }),
+      ).rejects.toMatchObject({ response: { code: 'INVALID_ROOM_SETTINGS' } });
+    });
+
     it('updateSettings keeps public rooms audio-only', async () => {
       hostRoom({ visibility: 'PUBLIC' });
       const s = await svc.updateSettings(HOST, ROOM, {

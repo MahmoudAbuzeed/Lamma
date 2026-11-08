@@ -19,6 +19,8 @@ export class RoomSettingsDto {
   @IsOptional() @IsLocale() lang?: string;
   @IsOptional() @IsString() @MaxLength(60) hostVoice?: string;
   @IsOptional() @IsBoolean() autoRematch?: boolean;
+  @IsOptional() @IsString() @MaxLength(64) nextQuizId?: string | null;
+  @IsOptional() @IsString() @MaxLength(64) nextModeId?: string | null;
 }
 
 export class CreateRoomDto {

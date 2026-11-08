@@ -17,8 +17,11 @@ import { RoomService } from '../room/room.service';
 import { MatchEngine } from '../match/match.engine';
 import { ShowdownService } from '../showdown/showdown.service';
 import { RedisService } from '../redis/redis.service';
+import { PushService } from '../push/push.service';
+import { runInBackground } from '../common/utils/run-in-background';
 import { sessionsRevokedKey } from '../auth/auth.service';
 import type { AnswerPayload } from '../quiz/quiz-document';
+import type { FinaleDifficulty } from '../match/match.types';
 import { Locale, resolveLocale, t } from '../i18n';
 import { fail, fromError } from './ack';
 import type { Ack } from './ack';
@@ -75,6 +78,7 @@ export class GameGateway
     private readonly engine: MatchEngine,
     private readonly showdown: ShowdownService,
     private readonly redis: RedisService,
+    private readonly push: PushService,
   ) {}
 
   afterInit(server: Server) {
@@ -355,6 +359,10 @@ export class GameGateway
         modeId: body.modeId,
         kind: body.kind,
       });
+      runInBackground(
+        this.push.notifyMatchStarting(body.roomId, res.matchId),
+        'push.match_starting',
+      );
       return { ok: true, ...res };
     } catch (err) {
       return fromError(err, client.data.locale);
@@ -468,7 +476,94 @@ export class GameGateway
         body.itemIdx,
         Number(body.points),
       );
-      return { ok: true, accepted: res.ok, wager: res.wager ?? null };
+      return {
+        ok: true,
+        accepted: res.ok,
+        wager: res.wager ?? null,
+        ...(res.remaining && { remaining: res.remaining }),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  // ─── Party (host-paced) ───────────────────────────────────────────
+
+  @SubscribeMessage('match:next')
+  async next(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    if (!body?.matchId)
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['matchId required'],
+      });
+    try {
+      return {
+        ok: true,
+        ...(await this.engine.next(body.matchId, client.data.userId)),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  @SubscribeMessage('match:override')
+  async override(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody()
+    body: {
+      matchId: string;
+      itemIdx: number;
+      userId: string;
+      isCorrect: boolean;
+    },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    if (
+      !body?.matchId ||
+      typeof body.itemIdx !== 'number' ||
+      typeof body.userId !== 'string' ||
+      typeof body.isCorrect !== 'boolean'
+    )
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['matchId, itemIdx, userId, isCorrect required'],
+      });
+    try {
+      return {
+        ok: true,
+        ...(await this.engine.override(body.matchId, client.data.userId, {
+          itemIdx: body.itemIdx,
+          userId: body.userId,
+          isCorrect: body.isCorrect,
+        })),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  @SubscribeMessage('match:vote')
+  async vote(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; difficulty: string },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    if (!body?.matchId || !['EASY', 'MEDIUM', 'HARD'].includes(body.difficulty))
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['matchId and difficulty (EASY | MEDIUM | HARD) required'],
+      });
+    try {
+      const res = await this.engine.vote(
+        body.matchId,
+        client.data.userId,
+        body.difficulty as FinaleDifficulty,
+      );
+      return { ok: true, accepted: res.ok };
     } catch (err) {
       return fromError(err, client.data.locale);
     }
