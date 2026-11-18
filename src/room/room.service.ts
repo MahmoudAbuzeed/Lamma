@@ -17,6 +17,7 @@ import { PushService } from '../push/push.service';
 import { CreateRoomDto, RoomSettingsDto } from './dto/room.dto';
 import { coded, DEFAULT_LOCALE, toLocale } from '../i18n';
 import { voiceById } from '../tts/voices';
+import type { DifficultyChoice } from '../mode/difficulty';
 
 export interface RoomSettings {
   maxPlayers: number;
@@ -29,6 +30,8 @@ export interface RoomSettings {
   /** Lobby preview of what the host will start; `room:start` is still authoritative. */
   nextQuizId?: string | null;
   nextModeId?: string | null;
+  /** The level the host will start at; RANDOM is drawn at `room:start`. */
+  nextDifficulty?: DifficultyChoice | null;
 }
 
 export const DEFAULT_ROOM_SETTINGS: RoomSettings = {

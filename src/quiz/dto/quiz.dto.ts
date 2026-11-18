@@ -19,6 +19,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { IsLocale } from '../../i18n';
+import { DIFFICULTY_LEVELS, type DifficultyLevel } from '../../mode/difficulty';
 
 export class CreateQuizDto {
   @IsString()
@@ -160,6 +161,14 @@ export class SubmitPlayDto {
   @IsString()
   @Length(8, 64)
   cardSeed?: string;
+
+  /**
+   * The level the play was set up at (contracts/difficulty.md); MEDIUM when
+   * omitted. RANDOM is resolved by the app before it plays.
+   */
+  @IsOptional()
+  @IsIn(DIFFICULTY_LEVELS)
+  difficulty?: DifficultyLevel;
 }
 
 export class BingoCardQuery {
@@ -171,6 +180,11 @@ export class BingoCardQuery {
   @IsInt()
   @Min(1)
   version?: number;
+
+  /** The level the play will be scored at; the line bonus follows its base points. */
+  @IsOptional()
+  @IsIn(DIFFICULTY_LEVELS)
+  difficulty?: DifficultyLevel;
 }
 
 export class CheckItemDto {
@@ -214,6 +228,11 @@ export class ListQuizzesQuery {
   @IsOptional()
   @IsIn(['new', 'popular', 'rating', 'featured'])
   sort?: 'new' | 'popular' | 'rating' | 'featured';
+
+  /** Only quizzes tagged with this level (HARD also matches EXPERT). */
+  @IsOptional()
+  @IsIn(DIFFICULTY_LEVELS)
+  difficulty?: DifficultyLevel;
 
   @IsOptional()
   @IsString()

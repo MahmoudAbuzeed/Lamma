@@ -115,6 +115,7 @@ export class RoomController {
       quizId: dto.quizId,
       modeId: dto.modeId,
       kind: dto.kind,
+      difficulty: dto.difficulty,
     });
     runInBackground(
       this.push.notifyMatchStarting(id, res.matchId),

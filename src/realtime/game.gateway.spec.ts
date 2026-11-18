@@ -654,6 +654,22 @@ describe('GameGateway room handlers', () => {
     });
   });
 
+  it('room:start passes the level choice through to the engine', async () => {
+    const k = setup();
+    const s = await connect(k);
+    await k.gw.start(s as any, {
+      roomId: 'room-1',
+      quizId: 'q1',
+      modeId: 'classic',
+      difficulty: 'RANDOM',
+    });
+    expect(k.engine.start).toHaveBeenCalledWith('u1', 'room-1', {
+      quizId: 'q1',
+      modeId: 'classic',
+      difficulty: 'RANDOM',
+    });
+  });
+
   it('media:state relays only inside the caller’s room and coerces flags', async () => {
     const k = setup();
     const s = await connect(k);

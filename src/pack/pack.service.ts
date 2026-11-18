@@ -162,6 +162,7 @@ export class PackService {
         title: themeTitle(prep.theme, lang),
         categoryId: prep.theme.categoryId,
         subcategoryId: prep.theme.subcategoryId,
+        difficulty: dto.difficulty ?? null,
         seed,
         expiresAt,
         degradedReason,
@@ -448,6 +449,7 @@ export class PackService {
       title: p.title,
       description: p.description,
       theme: { category: p.category, subcategory: p.subcategory },
+      difficulty: p.difficulty,
       items,
       progress: {
         played: items.filter((i) => i.played).length,

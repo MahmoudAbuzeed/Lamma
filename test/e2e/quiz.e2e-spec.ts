@@ -18,6 +18,7 @@ import {
 } from '../../src/quiz/quiz-document';
 import { scorePlay, type PlayScoreItem } from '../../src/scoring/scoring';
 import { mergeRules, type ModeRules } from '../../src/mode/mode-rules';
+import { applyDifficulty } from '../../src/mode/difficulty';
 import { MIN_ANSWER_MS, PUBLIC_STATUSES } from '../../src/quiz/quiz.service';
 
 export const COVERS = [
@@ -656,6 +657,66 @@ describe('quiz (e2e)', () => {
       expect(lb).toEqual([]);
     });
 
+    it('plays at the chosen level: HARD scores more, is stored, RANDOM is refused', async () => {
+      const fx = FIXTURES.get('classic-1')!;
+      const medium = await play(player, qid('classic-1'), body());
+      const hard = await play(
+        player,
+        qid('classic-1'),
+        body({ difficulty: 'HARD' }),
+      );
+      expect(hard.status).toBe(201);
+      const rules = applyDifficulty(mergeRules(mode('classic').rules), 'HARD');
+      const local = localScore(
+        fx,
+        body().answers.map((a) => ({ ...a, isCorrect: true })),
+        rules,
+      );
+      expect(hard.body.score).toBe(local.score);
+      expect(hard.body.maxScore).toBe(local.maxScore);
+      expect(hard.body.score).toBeGreaterThan(medium.body.score);
+      const rows = await t.prisma.quizPlay.findMany({
+        where: { id: { in: [medium.body.playId, hard.body.playId] } },
+        select: { id: true, difficulty: true },
+      });
+      expect(rows.find((r) => r.id === medium.body.playId)?.difficulty).toBe(
+        'MEDIUM',
+      );
+      expect(rows.find((r) => r.id === hard.body.playId)?.difficulty).toBe(
+        'HARD',
+      );
+      const mine = await client(t, player).get('/me/plays');
+      expect(mine.body.items[0]).toMatchObject({
+        id: hard.body.playId,
+        difficulty: 'HARD',
+      });
+      expectCoded(
+        await play(player, qid('classic-1'), body({ difficulty: 'RANDOM' })),
+        400,
+        'VALIDATION',
+      );
+    });
+
+    it('EASY minefield survives two misses; HARD stops at the first', async () => {
+      const doc = fixtureDoc('classic-1');
+      const answers = body().answers;
+      answers[0] = { ...answers[0], payload: wrongPayload(doc.items[0], doc) };
+      answers[1] = { ...answers[1], payload: wrongPayload(doc.items[1], doc) };
+      const easy = await play(
+        player,
+        qid('classic-1'),
+        body({ modeId: 'minefield', answers, difficulty: 'EASY' }),
+      );
+      expect(easy.status).toBe(201);
+      expect(easy.body.correct).toBeGreaterThan(0);
+      const hard = await play(
+        player,
+        qid('classic-1'),
+        body({ modeId: 'minefield', answers, difficulty: 'HARD' }),
+      );
+      expect(hard.body.correct).toBe(0);
+    });
+
     it('a gave-up play does not rank; minefield stops at the first miss', async () => {
       const gaveUp = await play(
         player,
@@ -793,6 +854,17 @@ describe('quiz (e2e)', () => {
       expect(res.body.bingo.bonus).toBeGreaterThanOrEqual(card.body.lineBonus);
       expect(res.body.correct).toBe(res.body.bingo.bingoAtItem);
       expect(res.body.total).toBe(25);
+    });
+
+    it('the line bonus follows the level', async () => {
+      const medium = await client(t, player).get(
+        `/quizzes/${bingoQuiz()}/bingo-card?modeId=trivia-bingo`,
+      );
+      const hard = await client(t, player).get(
+        `/quizzes/${bingoQuiz()}/bingo-card?modeId=trivia-bingo&difficulty=HARD`,
+      );
+      expect(hard.status).toBe(200);
+      expect(hard.body.lineBonus).toBeGreaterThan(medium.body.lineBonus);
     });
 
     it('a bingo play without a seed is refused', async () => {
@@ -961,6 +1033,32 @@ describe('quiz (e2e)', () => {
       expect(second.body.items.some((x: Json) => firstIds.has(x.id))).toBe(
         false,
       );
+    });
+
+    it('q filters by quiz title, case-insensitively', async () => {
+      const first = await client(t, player).get('/me/plays');
+      const title: string = first.body.items[0].quiz.title;
+      const needle = title.slice(0, Math.min(6, title.length));
+      const hit = await client(t, player).get(
+        `/me/plays?q=${encodeURIComponent(needle)}`,
+      );
+      expect(hit.status).toBe(200);
+      expect(hit.body.items.length).toBeGreaterThan(0);
+      for (const p of hit.body.items)
+        expect(p.quiz.title.toLowerCase()).toContain(needle.toLowerCase());
+      const upper = needle.toUpperCase();
+      if (upper.length === needle.length) {
+        const same = await client(t, player).get(
+          `/me/plays?q=${encodeURIComponent(upper)}`,
+        );
+        expect(same.body.items.map((x: Json) => x.id)).toEqual(
+          hit.body.items.map((x: Json) => x.id),
+        );
+      }
+      const miss = await client(t, player).get('/me/plays?q=no-such-quiz-zz');
+      expect(miss.body).toEqual({ items: [], nextCursor: null });
+      const blank = await client(t, player).get('/me/plays?q=%20%20');
+      expect(blank.body.items).toHaveLength(20);
     });
 
     it('is private to the caller and needs a token', async () => {

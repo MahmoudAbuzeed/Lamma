@@ -295,6 +295,30 @@ describe('SocialService', () => {
       expect(realtime.presenceOf).toHaveBeenCalledWith(['a', 'b']);
     });
 
+    it('friends filters the other side by name or @username with q', async () => {
+      prisma.friendship.findMany.mockResolvedValue([]);
+      realtime.presenceOf.mockResolvedValue({});
+      expect(await svc.friends(ME, ' @Zai ')).toEqual([]);
+      const match = {
+        OR: [
+          { username: { startsWith: 'zai' } },
+          { name: { contains: 'zai', mode: 'insensitive' } },
+        ],
+      };
+      expect(prisma.friendship.findMany.mock.calls[0][0].where).toEqual({
+        status: 'ACCEPTED',
+        OR: [
+          { requesterId: ME, addressee: match },
+          { addresseeId: ME, requester: match },
+        ],
+      });
+      await svc.friends(ME, '   ');
+      expect(prisma.friendship.findMany.mock.calls[1][0].where.OR).toEqual([
+        { requesterId: ME },
+        { addresseeId: ME },
+      ]);
+    });
+
     it('requests splits incoming and outgoing', async () => {
       const at = new Date();
       prisma.friendship.findMany

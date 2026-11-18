@@ -1,0 +1,2071 @@
+{
+  "version": 1,
+  "paths": [
+    "timer.kind",
+    "timer.seconds",
+    "order",
+    "minefield.enabled",
+    "minefield.lives",
+    "hints",
+    "hintDelaySec",
+    "scoring.basePoints",
+    "scoring.wrongPenalty",
+    "scoring.speed.minFraction",
+    "scoring.speed.exponent",
+    "scoring.streak.cap",
+    "scoring.difficultyMult.HARD",
+    "suddenDeath",
+    "wager.enabled",
+    "wager.min",
+    "buzzer.enabled",
+    "team.enabled",
+    "bingo.enabled",
+    "party.enabled",
+    "tolerance.mapKm"
+  ],
+  "cases": [
+    {
+      "id": "classic-easy",
+      "level": "EASY",
+      "rules": {},
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 450,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "classic-medium",
+      "level": "MEDIUM",
+      "rules": {},
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 300,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1000,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "classic-hard",
+      "level": "HARD",
+      "rules": {},
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 210,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "minefield-easy",
+      "level": "EASY",
+      "rules": {
+        "minefield": {
+          "enabled": true,
+          "lives": 1
+        },
+        "showWrongInRed": false
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 450,
+        "order": "free",
+        "minefield.enabled": true,
+        "minefield.lives": 3,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "minefield-medium",
+      "level": "MEDIUM",
+      "rules": {
+        "minefield": {
+          "enabled": true,
+          "lives": 1
+        },
+        "showWrongInRed": false
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 300,
+        "order": "free",
+        "minefield.enabled": true,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1000,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "minefield-hard",
+      "level": "HARD",
+      "rules": {
+        "minefield": {
+          "enabled": true,
+          "lives": 1
+        },
+        "showWrongInRed": false
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 210,
+        "order": "free",
+        "minefield.enabled": true,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "forced-order-easy",
+      "level": "EASY",
+      "rules": {
+        "order": "forced"
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 450,
+        "order": "forced",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "forced-order-medium",
+      "level": "MEDIUM",
+      "rules": {
+        "order": "forced"
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 300,
+        "order": "forced",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1000,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "forced-order-hard",
+      "level": "HARD",
+      "rules": {
+        "order": "forced"
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 210,
+        "order": "forced",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "random-order-easy",
+      "level": "EASY",
+      "rules": {
+        "order": "random"
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 450,
+        "order": "random",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "random-order-medium",
+      "level": "MEDIUM",
+      "rules": {
+        "order": "random"
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 300,
+        "order": "random",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1000,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "random-order-hard",
+      "level": "HARD",
+      "rules": {
+        "order": "random"
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 210,
+        "order": "random",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "sudden-death-easy",
+      "level": "EASY",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 10
+        },
+        "suddenDeath": true,
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 15,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": true,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "sudden-death-medium",
+      "level": "MEDIUM",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 10
+        },
+        "suddenDeath": true,
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 10,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1000,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": true,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "sudden-death-hard",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 10
+        },
+        "suddenDeath": true,
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 7,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": true,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "speed-run-easy",
+      "level": "EASY",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 5
+        },
+        "scoring": {
+          "speed": {
+            "minFraction": 0.2,
+            "exponent": 2
+          }
+        },
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 8,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.2,
+        "scoring.speed.exponent": 1,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "speed-run-medium",
+      "level": "MEDIUM",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 5
+        },
+        "scoring": {
+          "speed": {
+            "minFraction": 0.2,
+            "exponent": 2
+          }
+        },
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 5,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1000,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.2,
+        "scoring.speed.exponent": 2,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "speed-run-hard",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 5
+        },
+        "scoring": {
+          "speed": {
+            "minFraction": 0.2,
+            "exponent": 2
+          }
+        },
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 4,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.2,
+        "scoring.speed.exponent": 3,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "wager-party-easy",
+      "level": "EASY",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 20
+        },
+        "wager": {
+          "enabled": true,
+          "min": 100,
+          "max": 1000
+        }
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 30,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": true,
+        "wager.min": 100,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "wager-party-medium",
+      "level": "MEDIUM",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 20
+        },
+        "wager": {
+          "enabled": true,
+          "min": 100,
+          "max": 1000
+        }
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 20,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1000,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": true,
+        "wager.min": 100,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "wager-party-hard",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 20
+        },
+        "wager": {
+          "enabled": true,
+          "min": 100,
+          "max": 1000
+        }
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 14,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": true,
+        "wager.min": 100,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "buzzer-easy",
+      "level": "EASY",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 15
+        },
+        "buzzer": {
+          "enabled": true,
+          "lockoutAfterWrong": true
+        }
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 23,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": true,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "buzzer-medium",
+      "level": "MEDIUM",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 15
+        },
+        "buzzer": {
+          "enabled": true,
+          "lockoutAfterWrong": true
+        }
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 15,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1000,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": true,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "buzzer-hard",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 15
+        },
+        "buzzer": {
+          "enabled": true,
+          "lockoutAfterWrong": true
+        }
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 11,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": true,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "live-5-easy",
+      "level": "EASY",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 10
+        },
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 15,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "live-5-medium",
+      "level": "MEDIUM",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 10
+        },
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 10,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1000,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "live-5-hard",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 10
+        },
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 7,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "showdown-easy",
+      "level": "EASY",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 15
+        },
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 23,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "showdown-medium",
+      "level": "MEDIUM",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 15
+        },
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 15,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1000,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "showdown-hard",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 15
+        },
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 11,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "trivia-bingo-easy",
+      "level": "EASY",
+      "rules": {
+        "timer": {
+          "kind": "quiz",
+          "seconds": 240
+        },
+        "bingo": {
+          "enabled": true,
+          "size": 5
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 360,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": true,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "trivia-bingo-medium",
+      "level": "MEDIUM",
+      "rules": {
+        "timer": {
+          "kind": "quiz",
+          "seconds": 240
+        },
+        "bingo": {
+          "enabled": true,
+          "size": 5
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 240,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1000,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": true,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "trivia-bingo-hard",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "quiz",
+          "seconds": 240
+        },
+        "bingo": {
+          "enabled": true,
+          "size": 5
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 168,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": true,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "party-easy",
+      "level": "EASY",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 30
+        },
+        "party": {
+          "enabled": true
+        },
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 45,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": true,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "party-medium",
+      "level": "MEDIUM",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 30
+        },
+        "party": {
+          "enabled": true
+        },
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 30,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1000,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": true,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "party-hard",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 30
+        },
+        "party": {
+          "enabled": true
+        },
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 21,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": true,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "timer-none-easy",
+      "level": "EASY",
+      "rules": {
+        "timer": {
+          "kind": "none",
+          "seconds": 300
+        }
+      },
+      "expect": {
+        "timer.kind": "none",
+        "timer.seconds": 300,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "timer-none-hard",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "none",
+          "seconds": 300
+        }
+      },
+      "expect": {
+        "timer.kind": "none",
+        "timer.seconds": 300,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "per-item-3s-hard",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 3
+        }
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 3,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "per-item-5s-hard-rounds-half-up",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 5
+        }
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 4,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "quiz-40s-hard-floor",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "quiz",
+          "seconds": 40
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 30,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "quiz-3000s-easy-cap",
+      "level": "EASY",
+      "rules": {
+        "timer": {
+          "kind": "quiz",
+          "seconds": 3000
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 3600,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "lives-9-easy-cap",
+      "level": "EASY",
+      "rules": {
+        "minefield": {
+          "enabled": true,
+          "lives": 9
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 450,
+        "order": "free",
+        "minefield.enabled": true,
+        "minefield.lives": 10,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "lives-off-easy-untouched",
+      "level": "EASY",
+      "rules": {
+        "minefield": {
+          "enabled": false,
+          "lives": 5
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 450,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 5,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "lives-off-hard-untouched",
+      "level": "HARD",
+      "rules": {
+        "minefield": {
+          "enabled": false,
+          "lives": 5
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 210,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 5,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "exponent-0.4-easy-floor",
+      "level": "EASY",
+      "rules": {
+        "scoring": {
+          "speed": {
+            "exponent": 0.4
+          }
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 450,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.25,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "exponent-3-hard-cap",
+      "level": "HARD",
+      "rules": {
+        "scoring": {
+          "speed": {
+            "exponent": 3
+          }
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 210,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 4,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "penalty-500-hard-keeps-harsher",
+      "level": "HARD",
+      "rules": {
+        "scoring": {
+          "wrongPenalty": -500
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 210,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -500,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "penalty-100-hard-raises",
+      "level": "HARD",
+      "rules": {
+        "scoring": {
+          "wrongPenalty": -100
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 210,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "penalty-500-easy-zero",
+      "level": "EASY",
+      "rules": {
+        "scoring": {
+          "wrongPenalty": -500
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 450,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "hints-after-easy-untouched",
+      "level": "EASY",
+      "rules": {
+        "hints": "afterSeconds",
+        "hintDelaySec": 20
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 450,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "afterSeconds",
+        "hintDelaySec": 20,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "hints-after-hard-never",
+      "level": "HARD",
+      "rules": {
+        "hints": "afterSeconds",
+        "hintDelaySec": 20
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 210,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 20,
+        "scoring.basePoints": 1300,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "hints-never-easy-stays",
+      "level": "EASY",
+      "rules": {
+        "hints": "never"
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 450,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 800,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "base-1-easy",
+      "level": "EASY",
+      "rules": {
+        "scoring": {
+          "basePoints": 1
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 450,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "base-1-hard",
+      "level": "HARD",
+      "rules": {
+        "scoring": {
+          "basePoints": 1
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 210,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "base-999-hard",
+      "level": "HARD",
+      "rules": {
+        "scoring": {
+          "basePoints": 999
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 210,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 1299,
+        "scoring.wrongPenalty": -250,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "base-1001-easy",
+      "level": "EASY",
+      "rules": {
+        "scoring": {
+          "basePoints": 1001
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 450,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "always",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 801,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 0.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "base-100000-hard-cap",
+      "level": "HARD",
+      "rules": {
+        "scoring": {
+          "basePoints": 100000
+        }
+      },
+      "expect": {
+        "timer.kind": "quiz",
+        "timer.seconds": 210,
+        "order": "free",
+        "minefield.enabled": false,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 100000,
+        "scoring.wrongPenalty": -25000,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.5,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "user-mode-hard-combo",
+      "level": "HARD",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 12
+        },
+        "minefield": {
+          "enabled": true,
+          "lives": 4
+        },
+        "hints": "afterSeconds",
+        "scoring": {
+          "basePoints": 500,
+          "speed": {
+            "exponent": 2.5
+          }
+        }
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 8,
+        "order": "free",
+        "minefield.enabled": true,
+        "minefield.lives": 1,
+        "hints": "never",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 650,
+        "scoring.wrongPenalty": -125,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 3.75,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    },
+    {
+      "id": "user-mode-easy-combo",
+      "level": "EASY",
+      "rules": {
+        "timer": {
+          "kind": "perItem",
+          "seconds": 12
+        },
+        "minefield": {
+          "enabled": true,
+          "lives": 4
+        },
+        "hints": "afterSeconds",
+        "scoring": {
+          "basePoints": 500,
+          "speed": {
+            "exponent": 2.5
+          }
+        }
+      },
+      "expect": {
+        "timer.kind": "perItem",
+        "timer.seconds": 18,
+        "order": "free",
+        "minefield.enabled": true,
+        "minefield.lives": 6,
+        "hints": "afterSeconds",
+        "hintDelaySec": 0,
+        "scoring.basePoints": 400,
+        "scoring.wrongPenalty": 0,
+        "scoring.speed.minFraction": 0.5,
+        "scoring.speed.exponent": 1.25,
+        "scoring.streak.cap": 0.5,
+        "scoring.difficultyMult.HARD": 1.5,
+        "suddenDeath": false,
+        "wager.enabled": false,
+        "wager.min": 0,
+        "buzzer.enabled": false,
+        "team.enabled": false,
+        "bingo.enabled": false,
+        "party.enabled": false,
+        "tolerance.mapKm": 100
+      }
+    }
+  ]
+}

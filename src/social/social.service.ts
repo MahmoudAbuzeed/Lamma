@@ -12,6 +12,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { RealtimeService } from '../realtime/realtime.service';
 import { PushService } from '../push/push.service';
 import { runInBackground } from '../common/utils/run-in-background';
+import { searchTerm } from '../common/utils/search-term';
 import { coded } from '../i18n';
 
 const USER_SELECT = {
@@ -175,11 +176,23 @@ export class SocialService {
     return { blocked: false };
   }
 
-  async friends(userId: string) {
+  async friends(userId: string, q?: string) {
+    const term = searchTerm(q)?.toLowerCase().replace(/^@/, '');
+    const match: Prisma.UserWhereInput | undefined = term
+      ? {
+          OR: [
+            { username: { startsWith: term } },
+            { name: { contains: term, mode: 'insensitive' } },
+          ],
+        }
+      : undefined;
     const rows = await this.prisma.friendship.findMany({
       where: {
         status: 'ACCEPTED',
-        OR: [{ requesterId: userId }, { addresseeId: userId }],
+        OR: [
+          { requesterId: userId, ...(match && { addressee: match }) },
+          { addresseeId: userId, ...(match && { requester: match }) },
+        ],
       },
       include: {
         requester: { select: USER_SELECT },

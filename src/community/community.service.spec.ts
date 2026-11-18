@@ -264,6 +264,21 @@ describe('CommunityService', () => {
       expect(prisma.quiz.findUnique).not.toHaveBeenCalled();
     });
 
+    it('myFavorites filters by quiz title with q', async () => {
+      const { service, prisma } = setup();
+      prisma.favorite.findMany.mockResolvedValue([]);
+      await service.myFavorites('u', 'cur', 30, ' Film ');
+      const args = prisma.favorite.findMany.mock.calls[0][0];
+      expect(args.where).toEqual({
+        userId: 'u',
+        quiz: {
+          status: { in: ['LAB', 'CURATOR_PICK', 'EDITOR_PICK', 'FEATURED'] },
+          title: { contains: 'Film', mode: 'insensitive' },
+        },
+      });
+      expect(args.cursor).toEqual({ id: 'cur' });
+    });
+
     it('myFavorites lists public quizzes only, newest first', async () => {
       const { service, prisma } = setup();
       prisma.favorite.findMany.mockResolvedValue([{ id: 'a' }, { id: 'b' }]);

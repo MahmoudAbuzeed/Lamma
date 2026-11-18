@@ -12,6 +12,7 @@ import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { Lang, OptionalLang, SUPPORTED_LOCALES } from '../i18n';
 import type { Locale } from '../i18n';
+import { isDifficultyLevel } from '../mode/difficulty';
 
 const LANG_QUERY = {
   name: 'lang',
@@ -73,8 +74,16 @@ export class DiscoveryController {
   @Get('discover/random')
   @ApiOperation({ summary: 'One random published quiz' })
   @ApiQuery(LANG_QUERY)
-  random(@OptionalLang() lang?: Locale, @Query('format') format?: QuizFormat) {
-    return this.discovery.random(lang, format);
+  random(
+    @OptionalLang() lang?: Locale,
+    @Query('format') format?: QuizFormat,
+    @Query('difficulty') difficulty?: string,
+  ) {
+    return this.discovery.random(
+      lang,
+      format,
+      isDifficultyLevel(difficulty) ? difficulty : undefined,
+    );
   }
 
   @Get('creators/:username')

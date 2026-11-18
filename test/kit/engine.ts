@@ -261,6 +261,7 @@ export async function seedMatch(k: EngineKit, o: SeedOpts = {}) {
       modeId: 'mode-1',
       kind: o.kind ?? 'ROOM',
       lang: 'ar',
+      difficulty: 'MEDIUM' as const,
       hostUserId: o.hostUserId ?? 'u1',
       itemCount: doc.items.filter((i) => !i.extra).length,
       phase: o.phase ?? 'QUESTION',

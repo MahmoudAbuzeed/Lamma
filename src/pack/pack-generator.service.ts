@@ -493,7 +493,7 @@ export class PackGeneratorService {
       seededRandom(`${pack.seed}:format`)() < 0.6
         ? 'MULTIPLE_CHOICE'
         : 'CLASSIC';
-    const difficulty = difficultyFor(theme.accuracy);
+    const difficulty = pack.difficulty ?? difficultyFor(theme.accuracy);
     const inputKinds = format === 'CLASSIC' ? ['typed', 'mcq'] : ['mcq'];
 
     let doc: QuizDocument | null = null;

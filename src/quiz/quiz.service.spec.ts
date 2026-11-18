@@ -16,6 +16,7 @@ import {
 } from '../../test/kit/mocks';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
 import { mergeRules, OFFICIAL_MODES } from '../mode/mode-rules';
+import { applyDifficulty } from '../mode/difficulty';
 import { PlayScoreItem, scorePlay } from '../scoring/scoring';
 import { LAMMA_AI_USERNAME } from '../pack/pack.constants';
 import { QUEUES } from '../queue/queue.constants';
@@ -798,6 +799,43 @@ describe('QuizService', () => {
     });
   });
 
+  describe('personal lists', () => {
+    it('myPlays pages newest first and filters by quiz title with q', async () => {
+      const h = harness();
+      h.prisma.quizPlay.findMany.mockResolvedValue([
+        { id: 'p1' },
+        { id: 'p2' },
+      ]);
+      const page = await h.service.myPlays('u1', undefined, 1);
+      expect(h.prisma.quizPlay.findMany.mock.calls[0][0].where).toEqual({
+        userId: 'u1',
+      });
+      expect(page).toEqual({ items: [{ id: 'p1' }], nextCursor: 'p1' });
+      await h.service.myPlays('u1', 'p1', 20, '  Capitals ');
+      const args = h.prisma.quizPlay.findMany.mock.calls[1][0];
+      expect(args.where).toEqual({
+        userId: 'u1',
+        quiz: { title: { contains: 'Capitals', mode: 'insensitive' } },
+      });
+      expect(args.cursor).toEqual({ id: 'p1' });
+      expect(args.skip).toBe(1);
+    });
+
+    it('mine filters by title with q and ignores a blank q', async () => {
+      const h = harness();
+      h.prisma.quiz.findMany.mockResolvedValue([]);
+      await h.service.mine('u1', '   ');
+      expect(h.prisma.quiz.findMany.mock.calls[0][0].where).toEqual({
+        OR: [{ authorId: 'u1' }, { collaborators: { some: { userId: 'u1' } } }],
+        status: { not: 'REMOVED' },
+      });
+      await h.service.mine('u1', 'عواصم');
+      expect(h.prisma.quiz.findMany.mock.calls[1][0].where).toMatchObject({
+        title: { contains: 'عواصم', mode: 'insensitive' },
+      });
+    });
+  });
+
   describe('submitPlay', () => {
     it('hands each item its explanation and picture with the reveal', async () => {
       const doc = fixture('picturebox-1');
@@ -982,6 +1020,86 @@ describe('QuizService', () => {
           .data;
         expect(play.answers).toHaveLength(2);
       }
+    });
+
+    it('scores at the chosen level with the effective rules and stores it', async () => {
+      const medium = harness();
+      const base = await medium.service.submitPlay('p', 'q1', {
+        version: 1,
+        modeId: 'classic',
+        answers: allCorrect(medium.doc),
+        durationMs: 30_000,
+      });
+      expect(
+        (medium.prisma.quizPlay.create as jest.Mock).mock.calls[0][0].data
+          .difficulty,
+      ).toBe('MEDIUM');
+
+      const hard = harness();
+      const res = await hard.service.submitPlay('p', 'q1', {
+        version: 1,
+        modeId: 'classic',
+        answers: allCorrect(hard.doc),
+        durationMs: 30_000,
+        difficulty: 'HARD',
+      });
+      const expected = scorePlay(
+        hard.doc.items.map((i): PlayScoreItem => ({
+          itemId: i.id,
+          isCorrect: true,
+          latencyMs: 1000,
+          difficulty: i.difficulty ?? 'MEDIUM',
+          extra: i.extra,
+        })),
+        applyDifficulty(mergeRules({}), 'HARD'),
+      );
+      expect(res.score).toBe(expected.score);
+      expect(res.maxScore).toBe(expected.maxScore);
+      expect(res.score).toBeGreaterThan(base.score);
+      expect(
+        (hard.prisma.quizPlay.create as jest.Mock).mock.calls[0][0].data
+          .difficulty,
+      ).toBe('HARD');
+    });
+
+    it('EASY minefield keeps three lives; HARD charges wrong answers but never below zero', async () => {
+      const easy = harness();
+      const answers = allCorrect(easy.doc);
+      answers[0] = { ...answers[0], payload: { text: 'wrong' } };
+      answers[1] = { ...answers[1], payload: { text: 'wrong' } };
+      const res = await easy.service.submitPlay('p', 'q1', {
+        version: 1,
+        modeId: 'minefield',
+        answers,
+        durationMs: 10_000,
+        difficulty: 'EASY',
+      });
+      expect(res.correct).toBe(
+        easy.doc.items.filter((i) => !i.extra).length - 2,
+      );
+      const hard = harness();
+      const stopped = await hard.service.submitPlay('p', 'q1', {
+        version: 1,
+        modeId: 'minefield',
+        answers,
+        durationMs: 10_000,
+        difficulty: 'HARD',
+      });
+      expect(stopped.correct).toBe(0);
+      expect(stopped.score).toBe(0);
+      const wrongs = harness();
+      const allWrong = await wrongs.service.submitPlay('p', 'q1', {
+        version: 1,
+        modeId: 'classic',
+        answers: allCorrect(wrongs.doc).map((a) => ({
+          ...a,
+          payload: { text: 'wrong' },
+        })),
+        durationMs: 10_000,
+        difficulty: 'HARD',
+      });
+      expect(allWrong.score).toBe(0);
+      expect(allWrong.maxScore).toBeGreaterThan(0);
     });
 
     it('guests, gave-up and unfinished plays never reach the leaderboard', async () => {

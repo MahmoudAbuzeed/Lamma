@@ -143,6 +143,24 @@ describe('rooms (e2e)', () => {
       expect((await create(host, { lang: 'fr' })).body.code).toBe('VALIDATION');
     });
 
+    it('keeps the level preview and validates it', async () => {
+      const res = await create(host, {
+        settings: { nextDifficulty: 'RANDOM' },
+      });
+      expect(res.status).toBe(201);
+      expect(res.body.room.settings.nextDifficulty).toBe('RANDOM');
+      expect(
+        t.app
+          .get(JsonSchemaService)
+          .validate('room-settings', res.body.room.settings),
+      ).toEqual([]);
+      const bad = await create(host, {
+        settings: { nextDifficulty: 'EXPERT' },
+      });
+      expect(bad.status).toBe(400);
+      expect(bad.body.code).toBe('INVALID_ROOM_SETTINGS');
+    });
+
     it('400 INVALID_ROOM_SETTINGS for settings outside the schema', async () => {
       for (const settings of [
         { maxPlayers: 1 },

@@ -3,6 +3,10 @@ import { Prisma, QuizFormat } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
 import { coded } from '../i18n';
+import {
+  contentDifficultiesFor,
+  type DifficultyLevel,
+} from '../mode/difficulty';
 
 const CARD = Prisma.sql`q."id", q."title", q."description", q."lang", q."format", q."categoryId", q."subcategoryId", q."tags", q."difficulty", q."status", q."itemCount", q."estimatedSeconds", q."coverMediaId", q."plays", q."avgScorePct", q."ratingSum", q."ratingCount", q."favoritesCount", q."publishedAt", u."id" AS "authorId", u."name" AS "authorName", u."username" AS "authorUsername", u."avatarUrl" AS "authorAvatarUrl"`;
 
@@ -143,15 +147,36 @@ export class DiscoveryService {
     return shape(rows);
   }
 
-  async random(lang?: string, format?: QuizFormat) {
-    const rows = await this.prisma.$queryRaw<QuizCardRow[]>`
+  /** A level is a preference: when nothing is tagged with it, any quiz will do. */
+  async random(
+    lang?: string,
+    format?: QuizFormat,
+    difficulty?: DifficultyLevel,
+  ) {
+    let rows = difficulty
+      ? await this.randomRows(
+          lang,
+          format,
+          contentDifficultiesFor(difficulty).map(String),
+        )
+      : [];
+    if (!rows.length) rows = await this.randomRows(lang, format, null);
+    if (!rows.length) throw new NotFoundException(coded('NO_QUIZZES_YET'));
+    return shape(rows)[0];
+  }
+
+  private randomRows(
+    lang: string | undefined,
+    format: QuizFormat | undefined,
+    difficulties: string[] | null,
+  ) {
+    return this.prisma.$queryRaw<QuizCardRow[]>`
       SELECT ${CARD} FROM "Quiz" q JOIN "User" u ON u."id" = q."authorId"
       WHERE q."status"::text = ANY(${PUBLIC_STATUSES})
         AND (${lang ?? null}::text IS NULL OR q."lang" = ${lang ?? null})
         AND (${format ?? null}::text IS NULL OR q."format"::text = ${format ?? null})
+        AND (${difficulties}::text[] IS NULL OR q."difficulty"::text = ANY(${difficulties}))
       ORDER BY random() LIMIT 1`;
-    if (!rows.length) throw new NotFoundException(coded('NO_QUIZZES_YET'));
-    return shape(rows)[0];
   }
 
   async creator(username: string) {

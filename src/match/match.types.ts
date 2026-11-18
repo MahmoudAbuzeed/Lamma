@@ -1,5 +1,6 @@
 import type { MatchKind } from '@prisma/client';
 import type { ModeRules } from '../mode/mode-rules';
+import type { DifficultyLevel } from '../mode/difficulty';
 import type { Item, QuizDocument } from '../quiz/quiz-document';
 
 export type Phase =
@@ -17,7 +18,8 @@ export type Phase =
   | 'PAUSED'
   | 'ABORTED';
 
-export type FinaleDifficulty = 'EASY' | 'MEDIUM' | 'HARD';
+/** The finale vote offers the same three levels a match is played at. */
+export type FinaleDifficulty = DifficultyLevel;
 
 /** Where a party finale item lives; `itemIdx` indexes that version's `doc.items`. */
 export interface FinaleCandidate {
@@ -57,6 +59,8 @@ export interface MatchMeta {
   modeId: string;
   kind: MatchKind;
   lang: string;
+  /** The resolved level; `MatchContext.rules` already has it applied. */
+  difficulty: DifficultyLevel;
   /** Azure voice id from the room settings; the locale default when unset. */
   hostVoice?: string;
   hostUserId: string;

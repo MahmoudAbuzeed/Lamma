@@ -352,6 +352,27 @@ describe('community (e2e)', () => {
       expect((await client(t).get('/me/favorites')).status).toBe(401);
     });
 
+    it('GET /me/favorites?q= filters by quiz title', async () => {
+      const u = await signUp(t);
+      const c = client(t, u);
+      const film = (
+        await publishQuiz(t, author, { title: 'Egyptian film stars' })
+      ).id;
+      const geo = (
+        await publishQuiz(t, author, { title: 'Capitals of Africa' })
+      ).id;
+      await c.post(`/quizzes/${film}/favorite`);
+      await c.post(`/quizzes/${geo}/favorite`);
+      const hit = await c.get('/me/favorites?q=FILM');
+      expect(hit.status).toBe(200);
+      expect(hit.body.items.map((f: any) => f.quiz.id)).toEqual([film]);
+      expect((await c.get('/me/favorites?q=zzz-nothing')).body).toEqual({
+        items: [],
+        nextCursor: null,
+      });
+      expect((await c.get('/me/favorites?q=')).body.items).toHaveLength(2);
+    });
+
     it('favorite is idempotent and counts once; unfavorite is idempotent', async () => {
       const q = (await publishQuiz(t, author)).id;
       const u = await signUp(t);

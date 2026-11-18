@@ -25,6 +25,7 @@ function ctxOf(id: string, phaseSeq = 0): MatchContext {
       modeId: 'mode-1',
       kind: 'ROOM',
       lang: 'en',
+      difficulty: 'MEDIUM' as const,
       hostUserId: 'u1',
       itemCount: 3,
       phase: 'QUESTION',

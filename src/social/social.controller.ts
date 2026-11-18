@@ -8,12 +8,18 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiQuery,
+  ApiTags,
+} from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { SocialService } from './social.service';
 import { FriendRequestDto, SearchUsersQuery } from './dto/social.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { searchQuery } from '../common/utils/search-term';
 
 @ApiTags('social')
 @ApiBearerAuth('bearer')
@@ -24,8 +30,9 @@ export class SocialController {
 
   @Get('friends')
   @ApiOperation({ summary: 'Friends with live presence (online first)' })
-  friends(@CurrentUser('id') userId: string) {
-    return this.social.friends(userId);
+  @ApiQuery(searchQuery('Filter by name or @username'))
+  friends(@CurrentUser('id') userId: string, @Query('q') q?: string) {
+    return this.social.friends(userId, q);
   }
 
   @Get('requests')

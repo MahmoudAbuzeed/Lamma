@@ -9,12 +9,13 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { CommunityService } from './community.service';
 import { CreateCommentDto, RateDto } from './dto/community.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { searchQuery } from '../common/utils/search-term';
 
 @ApiTags('community')
 @Controller()
@@ -79,10 +80,12 @@ export class CommunityController {
   @ApiBearerAuth('bearer')
   @UseGuards(JwtAuthGuard)
   @Get('me/favorites')
+  @ApiQuery(searchQuery('Filter by quiz title (case-insensitive substring)'))
   myFavorites(
     @CurrentUser('id') userId: string,
     @Query('cursor') cursor?: string,
+    @Query('q') q?: string,
   ) {
-    return this.community.myFavorites(userId, cursor);
+    return this.community.myFavorites(userId, cursor, 30, q);
   }
 }

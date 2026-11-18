@@ -329,6 +329,8 @@ model AiPack {
   category         Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   subcategoryId    String?
   subcategory      Subcategory?     @relation(fields: [subcategoryId], references: [id], onDelete: SetNull)
+  // The level the player asked for; NULL lets the generator pick from their accuracy.
+  difficulty       Difficulty?
   seed             String
   promptVersion    Int              @default(1)
   // Set before the generated quiz is persisted so a retried job never generates twice.
@@ -624,6 +626,8 @@ model QuizPlay {
   gaveUp      Boolean     @default(false)
   answers     Json?
   context     PlayContext @default(SOLO)
+  // The level the play was set up at (contracts/difficulty.md); NULL rows predate it and mean MEDIUM.
+  difficulty  Difficulty?
   matchId     String?
   createdAt   DateTime    @default(now())
 
@@ -985,7 +989,9 @@ model Match {
   modeId      String
   mode        Mode          @relation(fields: [modeId], references: [id], onDelete: Cascade)
   kind        MatchKind     @default(ROOM)
-  // Frozen copy of the mode rules at start so rule edits never change a running match.
+  // The resolved level; `rules` below already has it applied (contracts/difficulty.md).
+  difficulty  Difficulty?
+  // Frozen copy of the effective rules at start so rule edits never change a running match.
   rules       Json
   // Item ids in play order (after random order / sampling).
   itemOrder   Json

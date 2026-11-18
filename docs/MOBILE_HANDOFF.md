@@ -1,4 +1,4 @@
-# Lamma mobile handoff (Flutter) — v0.9.1
+# Lamma mobile handoff (Flutter) — v0.10.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
@@ -234,7 +234,7 @@ are removed and `doc.media[]` is in an order unrelated to the items: never pair 
 picture by position. A quiz that was never published (only its author sees it) comes back with
 `doc`, `answerKeys` and `myBest` set to `null` and no `preload`.
 
-`GET /api/quizzes?lang=&format=&categoryId=&subcategoryId=&authorId=&sort=new|popular|rating|featured&cursor=&limit=`
+`GET /api/quizzes?lang=&format=&categoryId=&subcategoryId=&authorId=&difficulty=&sort=new|popular|rating|featured&cursor=&limit=`
 (`limit` 20 by default, at most 50) → `{ items, nextCursor }` of cards in the same shape.
 
 ### 5.2 Item anatomy
@@ -296,7 +296,7 @@ is Sporcle's most common complaint and our main differentiator in the typed form
 `POST /api/quizzes/:id/plays`
 
 ```json
-{ "version": 1, "modeId": "<id or slug>", "durationMs": 61234, "finished": true, "context": "SOLO",
+{ "version": 1, "modeId": "<id or slug>", "difficulty": "HARD", "durationMs": 61234, "finished": true, "context": "SOLO",
   "answers": [{ "itemId": "i1", "payload": { "text": "القاهرة" }, "latencyMs": 2300, "wager": 300 }] }
 ```
 
@@ -304,6 +304,9 @@ is Sporcle's most common complaint and our main differentiator in the typed form
 pack marks the quiz as played. `finished` defaults to `true` when omitted; send `false` for an
 abandoned play. An `itemId` sent twice is 400 `DUPLICATE_ANSWER`, one that is not in the document
 400 `UNKNOWN_ITEM`. In wager modes an answer without `wager` bets `min`.
+`difficulty` is the level the game was set up at, `EASY`, `MEDIUM` or `HARD` (section 7,
+"Difficulty levels"); omit it for `MEDIUM`. Draw `RANDOM` in the app before playing and send the
+drawn level: the server scores with the effective rules of that level and refuses `RANDOM`.
 
 Response: `{ playId, score, maxScore, correct, total, bestStreak, xpAwarded, rank, perItem: [{ itemId, points, isCorrect, closeness, streak, reveal, explanation }], progress: { streak, missions }, bingo }`.
 `explanation` is a string or `null`. `rank` is your place on the (quiz, mode) leaderboard from
@@ -323,7 +326,8 @@ timer, and the stored `durationMs` is at least the sum of the answer latencies a
 the per-item limit. Send the real measurements; the clamps only stop impossible values.
 
 Trivia Bingo (a `bingo.enabled` mode on a CLICKABLE quiz): first
-`GET /api/quizzes/:id/bingo-card?modeId=` → `{ cardSeed, size, cells: [{ id, text, mediaId }], lineBonus }`.
+`GET /api/quizzes/:id/bingo-card?modeId=&difficulty=` → `{ cardSeed, size, cells: [{ id, text, mediaId }], lineBonus }`
+(`lineBonus` follows the level's base points, so pass the level you will play at).
 Render the `size × size` card from `cells` (row-major) and mark a cell when the player taps the
 pool option that answers the current item. Send `cardSeed` with the play; the response adds
 `bingo: { size, cells, marked, lines, bingoAtItem, bonus }`, where `cells` and `marked` are
@@ -339,10 +343,11 @@ Leaderboards: `GET /api/quizzes/:id/leaderboard?modeId=&scope=global|country&lim
 `{ modeId, entries: [{ rank, userId, name, username, avatarUrl, bestScore, bestTimeMs, country }], me: { rank, bestScore, bestTimeMs } | null }`.
 `limit` is 50 by default, at most 100; `scope=country` falls back to global for a caller without
 a country (guests included).
-History: `GET /api/me/plays?cursor=` (20 per page, newest first) → `{ items: [{ id, score,
-maxScore, correct, total, durationMs, finished, gaveUp, context, createdAt, modeId, quiz: { id,
+History: `GET /api/me/plays?cursor=&q=` (20 per page, newest first) → `{ items: [{ id, score,
+maxScore, correct, total, durationMs, finished, gaveUp, context, difficulty, createdAt, modeId, quiz: { id,
 title, format, lang, coverMediaId } }], nextCursor }`. Only `modeId` is returned: resolve the mode
-name from `GET /api/modes` when you show it.
+name from `GET /api/modes` when you show it. `q` filters by quiz title (trimmed, case-insensitive
+substring, at most 100 characters; blank means no filter) and combines with `cursor`.
 
 ## 6. Answer matching
 
@@ -393,6 +398,29 @@ linear decay to zero at three times the tolerance).
 
 Every leaderboard is keyed by (quiz, mode), so a user-made mode has its own ranking.
 
+### Difficulty levels
+
+Every game is set up at a level: `EASY`, `MEDIUM`, `HARD` or `RANDOM` (one level drawn per play or
+match, never per item). The level is an overlay on the chosen mode's rules, applied once
+(`contracts/difficulty.md`, vectors in `contracts/difficulty-vectors.json`; the app ships the same
+`applyDifficulty`, so the HUD and the server agree). `MEDIUM` is the mode as written. `EASY` gives
+×1.5 timers, +2 minefield lives, no wrong penalty, a gentler speed curve and ×0.8 base points.
+`HARD` gives ×0.7 timers (never under 3 s per item or 30 s per quiz), one life in minefield, no
+hints, a wrong penalty of at least 25 % of the base points, a steeper speed curve and ×1.3 base
+points. Nothing else changes, so every mode stays valid at every level; the quiz document's own
+`settings.timeLimitSec` is scaled the same way (`scaleSeconds`).
+
+Where it travels: solo plays send the resolved level in `POST /api/quizzes/:id/plays { difficulty }`
+(draw `RANDOM` in the app first; sending it is 400) and read it back on `GET /api/me/plays`;
+`GET /api/quizzes/:id/bingo-card?difficulty=` returns the matching `lineBonus`; rooms preview it in
+`settings.nextDifficulty`, start with `room:start { difficulty? }` and receive the resolved level in
+`match:started.difficulty` and the snapshot (section 8). Showdown and the Daily Dose always play
+`MEDIUM`. Leaderboards stay keyed by (quiz, mode): harder levels are simply worth more points.
+Content stays tagged separately (`quiz.difficulty` and `item.difficulty`, `EXPERT` included) and
+keeps scaling points through `scoring.difficultyMult`; when the server picks a quiz for the player
+(`GET /api/discover/random?difficulty=`, `GET /api/quizzes?difficulty=`, AI packs) it prefers
+quizzes tagged with the level (`HARD` also matches `EXPERT`).
+
 ## 8. Realtime
 
 Full catalog with payloads, phases, timing rules and error codes: `contracts/events.md`. The
@@ -420,24 +448,28 @@ Rooms:
 - Create with `POST /api/rooms { title?, lang?, visibility?, settings? }` → `{ room: { id, code, settings, … } }`;
   settings are `maxPlayers` (2–12, plan-limited: 8 free), `maxSpectators` (≤ 50), `videoEnabled`
   (forced off in PUBLIC rooms), `allowLateJoin`, `lang`, `hostVoice`, `autoRematch`, and the lobby
-  preview `nextQuizId` / `nextModeId` (nullable; what the host intends to start, shown to everyone
-  through `room:settings_changed`; `room:start` still names the quiz and mode)
+  preview `nextQuizId` / `nextModeId` / `nextDifficulty` (nullable; what the host intends to start, shown
+  to everyone through `room:settings_changed`; `room:start` still names the quiz and mode;
+  `nextDifficulty` is `EASY | MEDIUM | HARD | RANDOM`)
   (`contracts/schemas/room-settings.schema.json`).
 - Join with `room:join { roomId }` or `{ code, inviteCode? }` → `{ snapshot: RoomState, match }`.
   `RoomState` = `{ room, players[], spectators[], me: { role } }`; members beyond `maxPlayers` or
   arriving during a match with `allowLateJoin` off become spectators.
 - Host-only: `room:settings { roomId, patch }`, `room:kick`, `room:promote { userId, role }`
   (works mid-match: the player joins the running match and scores from the current item on;
-  listen for `match:player_joined` or `match:role_changed`), `room:start { roomId, quizId, modeId, kind? }`
+  listen for `match:player_joined` or `match:role_changed`), `room:start { roomId, quizId, modeId, kind?, difficulty? }`
   (`kind: 'LIVE5'` picks five random items and always plays the `live-5` mode, whatever `modeId`
-  says). Everyone: `room:leave`, `room:ping { rtt }` (the server credits half your RTT, at most
+  says; `difficulty` falls back to `settings.nextDifficulty`, then `MEDIUM`, and `RANDOM` is drawn at
+  the start). Everyone: `room:leave`, `room:ping { rtt }` (the server credits half your RTT, at most
   150 ms, on answers), `media:state { mic, cam }` (UI mirror). Also listen for `room:player_left`
   (`kicked` when removed), `room:kicked` (you were removed), `room:role_changed`,
   `room:presence`, `room:closed` and the `media:state` broadcast of others.
 - `autoRematch: true` in settings replays the same quiz and mode after every podium:
-  `room:rematch_scheduled` carries `startsAt` for a countdown, then the usual `match:pending` and
-  `match:started`; `room:rematch_cancelled` says why it did not happen (`disabled`, `host_away`,
+  `room:rematch_scheduled` carries `startsAt` for a countdown and the room's `difficulty`, then the
+  usual `match:pending` and `match:started`; `room:rematch_cancelled` says why it did not happen (`disabled`, `host_away`,
   `not_enough_players`, `start_failed`).
+- `match:started` and the `MatchSnapshot` carry `difficulty`, the resolved level; their `rules` and
+  `itemTimeMs` already have it applied, so render them as they come.
 - Host migration: during a match, if the host socket is gone for 15 s the earliest connected
   player becomes host (`room:host_changed`); in the lobby the host changes only when the host
   sends `room:leave`. A match with nobody connected goes to `PAUSED` and to `ABORTED` after 60 s;
@@ -578,8 +610,9 @@ validates fully (400 `INVALID_DOCUMENT` with `errors[]`; 400 `NOTHING_TO_PUBLISH
 equals the live version, `QUIZ_HAS_NO_ITEMS` for a document without items), enforces the monthly
 quota by trust level on a quiz's first publish (403 `PUBLISH_QUOTA`; guests get
 `GUEST_RESTRICTED`), returns the quiz as `GET /api/quizzes/:id` would, and moves it to `REVIEW`
-(AI pre-review, minutes) then `LAB`, or straight to `LAB` without AI. `GET /api/studio/quizzes`
-lists mine; `DELETE /api/studio/quizzes/:id` removes (author only, collaborators get 403
+(AI pre-review, minutes) then `LAB`, or straight to `LAB` without AI. `GET /api/studio/quizzes?q=`
+lists mine (author or collaborator, last edited first; `q` filters by title, case-insensitive
+substring); `DELETE /api/studio/quizzes/:id` removes (author only, collaborators get 403
 `NOT_QUIZ_AUTHOR`).
 
 Imports: `POST /api/studio/imports/parse { text, kind?: 'paste'|'csv' }` → candidate items +
@@ -637,10 +670,11 @@ images are png, jpeg or webp up to 2 MB, audio up to 1.5 MB. With the `handwriti
   `parentId` a comment id to reply to; guests get `GUEST_RESTRICTED`) → the new comment in the same
   shape; `DELETE /api/comments/:id` (the author, the quiz author or an admin) → `{ deleted: true }`.
   `PUT /api/quizzes/:id/rating { stars }` (1–5, not on your own quiz) → `{ stars, average, count }`.
-  `POST/DELETE /api/quizzes/:id/favorite` → `{ favorited }`. `GET /api/me/favorites?cursor=` →
+  `POST/DELETE /api/quizzes/:id/favorite` → `{ favorited }`. `GET /api/me/favorites?cursor=&q=` →
   `{ items: [{ id, createdAt, quiz: { id, title, format, lang, itemCount, plays, ratingSum,
   ratingCount, coverMediaId, author: { id, name, username } } }], nextCursor }` (newest first; the
-  card is nested under `quiz`, and `id` is the favorite's id, used as the cursor). Reports: `POST /api/reports { targetType: QUIZ|COMMENT|USER|ROOM|MODE, targetId, reason, details? }`
+  card is nested under `quiz`, and `id` is the favorite's id, used as the cursor; `q` filters by
+  quiz title, case-insensitive substring). Reports: `POST /api/reports { targetType: QUIZ|COMMENT|USER|ROOM|MODE, targetId, reason, details? }`
 → `{ id, duplicate }`; `reason` is one of `wrong_answer`, `offensive`, `copyright`, `spam`,
 `cheating`, `harassment`, `other` (free text goes in `details`); 30 per hour.
 - Curation (users with roles): `GET /api/curation/me` (my roles), `GET /api/curation/queue`,
@@ -649,7 +683,8 @@ images are png, jpeg or webp up to 2 MB, audio up to 1.5 MB. With the `handwriti
 - Discovery: `GET /api/search?q=&lang=&format=&categoryId=&limit=` (ranked, not paginated; `limit`
   20 by default, at most 50; a `q` under two characters returns nothing) → `{ items, query }`,
   `GET /api/discover?lang=&country=` (`featured`, `popular`, `new`, `nearYou`, `forYou`),
-  `GET /api/discover/random?lang=&format=` → one card, or 404 `NO_QUIZZES_YET` when nothing
+  `GET /api/discover/random?lang=&format=&difficulty=` → one card (the level is a preference:
+  any quiz when none is tagged with it), or 404 `NO_QUIZZES_YET` when nothing
   matches. Search, discover, random and creator cards are lighter than `GET /api/quizzes` cards:
   `author { id, name, username, avatarUrl }`, `categoryId`/`subcategoryId` without the objects,
   `ratingSum`/`ratingCount`, `favoritesCount`, no `commentsCount`.
@@ -666,7 +701,7 @@ catalogue they have not played, plus at most one quiz written for them by the AI
 point only when the `ai_packs` flag is explicitly `true` (`POST /api/packs/ai` answers 403
 `AI_PACKS_OFF` otherwise; reading existing packs and sending feedback keep working).
 
-- `POST /api/packs/ai { lang?, categoryId? }` → a pack object. `status` is `READY` when the
+- `POST /api/packs/ai { lang?, categoryId?, difficulty? }` → a pack object. `status` is `READY` when the
   rules fallback built it on the spot (guests, used-up daily quota, AI off), or `PENDING` while
   the AI builds it (with `items: []` until then), or `FAILED` with `failReason: "no_content"` when
 nothing is left to put in it: poll a `PENDING` pack with `GET /api/packs/ai/:id` every few seconds or wait for the `notify`
@@ -693,8 +728,9 @@ nothing is left to put in it: poll a `PENDING` pack with `GET /api/packs/ai/:id`
 
 ## 12. Social, push and presence
 
-Friends: `GET /api/social/friends` (each with `presence.status`: `online`, `in_room`, `in_match`,
-`offline`), `GET /api/social/requests` → `{ incoming, outgoing }`, `POST /api/social/requests { username }`
+Friends: `GET /api/social/friends?q=` (each with `presence.status`: `online`, `in_room`, `in_match`,
+`offline`; `q` filters by name or `@username` with the `social/users` rule and keeps the online-first
+order), `GET /api/social/requests` → `{ incoming, outgoing }`, `POST /api/social/requests { username }`
 or `{ userId }` → `{ status: PENDING|ACCEPTED, friend }` (ACCEPTED when they had already asked
 you; 404 `USER_NOT_FOUND` when neither field matches, `CANNOT_FRIEND_SELF`, 403 `USER_BLOCKED`,
 60 per hour), `POST /api/social/requests/:id/accept|decline` (accept → `{ status, friend }`, 404
@@ -793,7 +829,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.6 | Progress, streak, badges, leagues, Daily Dose and missions, playlists, analytics (`test/e2e/gamification.e2e-spec.ts`, `playlists.e2e-spec.ts`). |
 | v0.7 | Refresh rotation, logout, age gate (`test/e2e/auth.e2e-spec.ts`); entitlements and flag-off checkout (`subscription.e2e-spec.ts`); promote mid-match, auto-rematch, offline invite push (`socket-room`, `socket-match`); Trivia Bingo solo and live, team mode (`quiz`, `socket-match`); creator helpers, collaborators, versions, analytics, AI referee (`studio-helpers`, `studio-quizzes`); 140 badges. |
 | v0.8 | AI packs: request, poll or `pack_ready`, play with `context: "PACK"`, feedback (`test/e2e/packs.e2e-spec.ts`). |
-| v0.9 (current) | Party: host referees, confidence picks, `match:next` / `match:override`, voted and wagered finale, `match_starting` push to offline members, lobby preview `nextQuizId` / `nextModeId` (`test/e2e/socket-party.e2e-spec.ts`, `rooms`). |
+| v0.9 | Party: host referees, confidence picks, `match:next` / `match:override`, voted and wagered finale, `match_starting` push to offline members, lobby preview `nextQuizId` / `nextModeId` (`test/e2e/socket-party.e2e-spec.ts`, `rooms`). |
+| v0.10 (current) | Difficulty levels: an EASY / MEDIUM / HARD / RANDOM picker on every mode, `difficulty` on plays and `room:start`, lobby `nextDifficulty`, `match:started.difficulty`, content preference on `discover/random`, the quiz list and AI packs (`test/e2e/quiz.e2e-spec.ts`, `socket-room`, `discovery-taxonomy`). |
 
 Running the suites: `npm run test:e2e` (or one file: `npx jest --config test/jest-e2e.json
 --runInBand test/e2e/socket-match`) with Postgres and Redis from `docker compose`; no API process
@@ -834,7 +871,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 2. Everyone: connect to `/game`, wait for `hello`, `room:join { code, inviteCode }` → `snapshot`.
    Others see `room:player_joined`. Optional: `POST /api/rooms/:id/livekit/token` and join the call.
 3. Host: `room:start { roomId, quizId, modeId }` → ack `{ matchId }`. All players receive
-   `match:pending` then `match:started { quiz, mode, rules, players, itemTimeMs }` (and
+   `match:pending` then `match:started { quiz, mode, rules, difficulty, players, itemTimeMs }` (and
    `match:bingo_card` in Bingo modes).
 4. `match:phase STARTING` → `match:host_line` (intro) → `match:phase ROUND_INTRO` with
    `match:item` → preload → `match:media_ready`.

@@ -3,7 +3,9 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { searchTerm } from '../common/utils/search-term';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
 import { CreateCommentDto, RateDto } from './dto/community.dto';
 import { GamificationService } from '../gamification/gamification.service';
@@ -192,9 +194,17 @@ export class CommunityService {
     return { favorited: false };
   }
 
-  async myFavorites(userId: string, cursor?: string, limit = 30) {
+  async myFavorites(userId: string, cursor?: string, limit = 30, q?: string) {
+    const term = searchTerm(q);
+    const where: Prisma.FavoriteWhereInput = {
+      userId,
+      quiz: {
+        status: { in: PUBLIC_STATUSES },
+        ...(term && { title: { contains: term, mode: 'insensitive' } }),
+      },
+    };
     const rows = await this.prisma.favorite.findMany({
-      where: { userId, quiz: { status: { in: PUBLIC_STATUSES } } },
+      where,
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       take: limit + 1,
       ...(cursor && { cursor: { id: cursor }, skip: 1 }),

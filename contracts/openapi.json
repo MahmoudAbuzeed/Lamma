@@ -1699,6 +1699,15 @@
         "operationId": "StudioController_mine",
         "parameters": [
           {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Filter by title (case-insensitive substring)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "Accept-Language",
             "in": "header",
             "required": false,
@@ -1723,6 +1732,7 @@
             "bearer": []
           }
         ],
+        "summary": "My quizzes (author or collaborator), last edited first",
         "tags": [
           "studio"
         ]
@@ -2292,6 +2302,15 @@
             }
           },
           {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Filter by quiz title (case-insensitive substring)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "Accept-Language",
             "in": "header",
             "required": false,
@@ -2316,6 +2335,7 @@
             "bearer": []
           }
         ],
+        "summary": "My play history, newest first (cursor paginated)",
         "tags": [
           "me"
         ]
@@ -3863,6 +3883,15 @@
             }
           },
           {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Filter by quiz title (case-insensitive substring)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "Accept-Language",
             "in": "header",
             "required": false,
@@ -4021,6 +4050,14 @@
         "parameters": [
           {
             "name": "format",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "difficulty",
             "required": true,
             "in": "query",
             "schema": {
@@ -5089,6 +5126,15 @@
       "get": {
         "operationId": "SocialController_friends",
         "parameters": [
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Filter by name or @username",
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "Accept-Language",
             "in": "header",

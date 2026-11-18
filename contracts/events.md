@@ -1,4 +1,4 @@
-# Realtime event catalog (v0.9, as implemented)
+# Realtime event catalog (v0.10, as implemented)
 
 Namespace `/game`, WebSocket transport only. Auth: `handshake.auth.token` = access JWT
 (refresh tokens are rejected; banned users are disconnected). On connect the server emits
@@ -26,10 +26,10 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 |---|---|---|
 | `room:join` | `{ roomId }` or `{ code }`, plus `inviteCode?` for private rooms | `snapshot: RoomState`, `match: MatchSnapshot \| null` |
 | `room:leave` | `{ roomId }` | — |
-| `room:settings` | `{ roomId, patch: Partial<RoomSettings> }` (host) | `settings` |
+| `room:settings` | `{ roomId, patch: Partial<RoomSettings> }` (host; the patch may carry `nextDifficulty: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM' \| null`) | `settings` |
 | `room:kick` | `{ roomId, userId }` (host) | — |
 | `room:promote` | `{ roomId, userId, role: 'PLAYER' \| 'SPECTATOR' }` (host) | `role` |
-| `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5' }` (host) | `matchId` |
+| `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM' }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`) | `matchId` |
 | `room:ping` | `{ t?, rtt? }` — send your measured RTT so the server credits up to 150 ms on answers | `t, serverNow` |
 | `media:state` | `{ roomId, mic, cam }` (UI mirror only) | — |
 | `match:answer` | `{ matchId, itemIdx, seq, answerId: uuid, payload }` — `seq` is the `phaseSeq` of the QUESTION phase | `status: 'accepted' \| 'dup' \| 'late' \| 'wrong_phase' \| 'locked' \| 'not_player' \| 'beaten'`, `serverMs` |
@@ -61,10 +61,10 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `room:role_changed` | `{ userId, role, serverNow }` |
 | `room:kicked` | `{ roomId }` (to the kicked user) |
 | `room:closed` | `{ roomId, serverNow }` |
-| `room:rematch_scheduled` | `{ roomId, afterMatchId, quizId, modeId, startsAt, serverNow }` (settings.autoRematch; show a countdown to `startsAt`) |
+| `room:rematch_scheduled` | `{ roomId, afterMatchId, quizId, modeId, difficulty, startsAt, serverNow }` (settings.autoRematch; show a countdown to `startsAt`; `difficulty` is the room's choice, RANDOM is drawn again at the start) |
 | `room:rematch_cancelled` | `{ roomId, reason: 'disabled' \| 'host_away' \| 'not_enough_players' \| 'start_failed', serverNow }` |
 | `match:pending` | `{ matchId, roomId, serverNow }` (to each player directly; join the room now) |
-| `match:started` | `{ quiz: { id, title, format, itemCount }, mode: { id, slug, name }, rules, players: Standing[], itemTimeMs, hostUserId, finale }` (official mode `name` in the room `lang`; in a party match with `hostPlays` off the host referees and is not in `players`; `finale` says whether a finale question will be played) |
+| `match:started` | `{ quiz: { id, title, format, itemCount }, mode: { id, slug, name }, rules, difficulty, players: Standing[], itemTimeMs, hostUserId, finale }` (`difficulty` is the resolved level, `EASY \| MEDIUM \| HARD`; `rules` and `itemTimeMs` are the effective ones with the level applied; official mode `name` in the room `lang`; in a party match with `hostPlays` off the host referees and is not in `players`; `finale` says whether a finale question will be played) |
 | `match:phase` | `{ phase, phaseSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount }` |
 | `match:item` | `{ itemIdx, item: SanitizedItem, timeLimitMs, preload: PreloadEntry[], pool?, buckets?, regions?, image?, mapAssetId?, finale?, difficulty? }` (sent in ROUND_INTRO; the party finale item is sent with its QUESTION phase instead, with `itemIdx = itemCount`, `finale: true` and the voted `difficulty`) |
 | `match:answer_count` | `{ itemIdx, answered, total }` |
@@ -135,7 +135,7 @@ format and language): last REVEAL → PODIUM.
   the finale answer scores `±bet`. Scores may be negative.
 - `MatchSnapshot` (from `room:join`, `match:resync`, `GET /api/matches/:id`) carries
   `seq, phase, phaseSeq, questionSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount, kind,
-  quizId, modeId, item, reveal, myAnswer, answered, standings, teams, players, rules, itemTimeMs,
-  hostUserId, bingo` plus the format extras (`pool, buckets, regions, image, mapAssetId`) and, for party matches, `picksUsed` (the values the caller has spent), `myWager`,
+  quizId, modeId, difficulty, item, reveal, myAnswer, answered, standings, teams, players, rules,
+  itemTimeMs, hostUserId, bingo` plus the format extras (`pool, buckets, regions, image, mapAssetId`) and, for party matches, `picksUsed` (the values the caller has spent), `myWager`,
   `myVote` and `finale: { tally, voted, total, difficulty } | null`; when `itemIdx === itemCount`
   the snapshot `item` is the finale item.

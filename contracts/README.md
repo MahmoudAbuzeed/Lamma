@@ -10,6 +10,7 @@ The single source of truth shared with the mobile app.
 | `schemas/room-settings.schema.json` | Room settings JSON. |
 | `events.md` | Socket.IO namespaces, rooms, events, payloads, sequence diagrams. |
 | `answer-match.md` + `vectors.json` | Typed-answer normalization spec and the shared test vectors the Dart port must pass. |
+| `difficulty.md` + `difficulty-vectors.json` | The EASY / MEDIUM / HARD rules overlay (`applyDifficulty`) and the vectors both implementations must pass. |
 | `fixtures/` | Golden quizzes, five per format, used by the server tests, the reference client and the mobile integration tests. |
 | `VERSION`, `CHANGELOG.md` | Semver of this package. The mobile repo vendors a tagged version. |
 

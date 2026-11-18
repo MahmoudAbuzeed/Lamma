@@ -22,7 +22,7 @@ import {
   seedMatch,
   wrong,
 } from '../../test/kit/engine';
-import { OFFICIAL_MODES, mergeRules } from '../mode/mode-rules';
+import { OFFICIAL_MODES, mergeRules, type ModeRules } from '../mode/mode-rules';
 import { clampWager } from '../scoring/scoring';
 
 const QUIZ = {
@@ -295,6 +295,137 @@ describe('MatchEngine.start', () => {
     expect(ctx!.itemOrder).toHaveLength(5);
     expect(new Set(ctx!.itemOrder).size).toBe(5);
     expect(ctx!.meta.itemCount).toBe(5);
+  });
+
+  it('plays at the chosen level: effective rules frozen, broadcast and in the snapshot', async () => {
+    const k = makeEngine();
+    arrangeStart(k);
+    k.modes.getBySlugOrId.mockResolvedValue({
+      ...k.modes.mode,
+      slug: 'sudden-death',
+      rules: {
+        timer: { kind: 'perItem', seconds: 10 },
+        suddenDeath: true,
+        hints: 'never',
+      },
+    });
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'sudden-death',
+      difficulty: 'EASY',
+    });
+    const started = k.realtime.events('match:started')[0].payload as {
+      difficulty: string;
+      rules: ModeRules;
+    };
+    expect(started).toMatchObject({
+      difficulty: 'EASY',
+      itemTimeMs: 15_000,
+      rules: expect.objectContaining({
+        timer: { kind: 'perItem', seconds: 15 },
+        suddenDeath: true,
+        hints: 'never',
+      }),
+    });
+    expect(started.rules.scoring.basePoints).toBe(800);
+    expect(k.prisma.match.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          difficulty: 'EASY',
+          rules: expect.objectContaining({
+            timer: { kind: 'perItem', seconds: 15 },
+          }),
+        }),
+      }),
+    );
+    const ctx = await k.state.context('m1');
+    expect(ctx!.meta.difficulty).toBe('EASY');
+    expect(ctx!.rules.timer.seconds).toBe(15);
+    expect((await k.engine.snapshot('m1')).difficulty).toBe('EASY');
+  });
+
+  it('minefield lives follow the level', async () => {
+    for (const [level, lives] of [
+      ['HARD', 1],
+      ['EASY', 3],
+      ['MEDIUM', 1],
+    ] as const) {
+      const k = makeEngine();
+      arrangeStart(k);
+      k.modes.getBySlugOrId.mockResolvedValue({
+        ...k.modes.mode,
+        rules: { minefield: { enabled: true, lives: 1 } },
+      });
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'minefield',
+        difficulty: level,
+      });
+      expect((await ctxPlayers(k)).u1.lives).toBe(lives);
+    }
+  });
+
+  it('draws RANDOM from the engine rng, else the room setting, else MEDIUM', async () => {
+    const k = makeEngine();
+    arrangeStart(k);
+    k.engine.rng = () => 0.99;
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+      difficulty: 'RANDOM',
+    });
+    expect(k.realtime.events('match:started')[0].payload).toMatchObject({
+      difficulty: 'HARD',
+    });
+
+    const k2 = makeEngine();
+    arrangeStart(k2);
+    k2.rooms.assertHost.mockResolvedValue({
+      id: 'room-1',
+      settings: { nextDifficulty: 'EASY' },
+    });
+    await k2.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+    });
+    expect(k2.realtime.events('match:started')[0].payload).toMatchObject({
+      difficulty: 'EASY',
+    });
+
+    const k3 = makeEngine();
+    arrangeStart(k3);
+    await k3.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+    });
+    expect(k3.realtime.events('match:started')[0].payload).toMatchObject({
+      difficulty: 'MEDIUM',
+      rules: mergeRules({}),
+    });
+  });
+
+  it('Showdown always plays MEDIUM; an unknown level is refused', async () => {
+    const k = makeEngine();
+    arrangeStart(k);
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+      kind: 'SHOWDOWN',
+      difficulty: 'HARD',
+    });
+    expect(k.realtime.events('match:started')[0].payload).toMatchObject({
+      difficulty: 'MEDIUM',
+    });
+    const k2 = makeEngine();
+    arrangeStart(k2);
+    await expect(
+      k2.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'classic',
+        difficulty: 'EXPERT' as never,
+      }),
+    ).rejects.toMatchObject(codeOf('BAD_REQUEST'));
+    expect(k2.prisma.match.create).not.toHaveBeenCalled();
   });
 
   it('adds the seeded bot, which counts as a player when nobody is connected', async () => {

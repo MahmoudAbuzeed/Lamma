@@ -20,6 +20,13 @@ import { TtsService } from '../tts/tts.service';
 import { AiService } from '../ai/ai.service';
 import { RoomService } from '../room/room.service';
 import { ModeRules } from '../mode/mode-rules';
+import {
+  applyDifficulty,
+  isDifficultyChoice,
+  resolveDifficultyChoice,
+  type DifficultyChoice,
+  type DifficultyLevel,
+} from '../mode/difficulty';
 import { clampWager, scoreItem } from '../scoring/scoring';
 import { bingoSize, buildCard, countLines, lineBonus } from '../mode/bingo';
 import {
@@ -116,6 +123,8 @@ function shuffle<T>(arr: T[]): T[] {
 @Injectable()
 export class MatchEngine {
   private readonly logger = new Logger(MatchEngine.name);
+  /** Draws RANDOM levels; tests pin it. */
+  rng: () => number = Math.random;
   private botUserId: string | null = null;
 
   constructor(
@@ -465,6 +474,7 @@ export class MatchEngine {
       kind?: MatchKind;
       startingMs?: number;
       botCount?: number;
+      difficulty?: DifficultyChoice;
     },
   ): Promise<{ matchId: string }> {
     if (!this.flags.isEnabled('rooms'))
@@ -509,7 +519,22 @@ export class MatchEngine {
     );
     if (!mode.applicableFormats.includes(quiz.format))
       throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
-    const rules = this.modes.rulesOf(mode);
+    if (opts.difficulty !== undefined && !isDifficultyChoice(opts.difficulty))
+      throw new BadRequestException(
+        coded('BAD_REQUEST', undefined, {
+          details: ['difficulty must be EASY, MEDIUM, HARD or RANDOM'],
+        }),
+      );
+    const roomSettings = this.rooms.settingsOf(room);
+    // Showdown pairs strangers, so it always plays the mode as written.
+    const difficulty: DifficultyLevel =
+      kind === 'SHOWDOWN'
+        ? 'MEDIUM'
+        : resolveDifficultyChoice(
+            opts.difficulty ?? roomSettings.nextDifficulty,
+            this.rng,
+          );
+    const rules = applyDifficulty(this.modes.rulesOf(mode), difficulty);
     const bingoSz = rules.bingo.enabled
       ? bingoSize((doc.pool ?? []).length, rules.bingo.size)
       : 0;
@@ -525,7 +550,6 @@ export class MatchEngine {
 
     const party = rules.party.enabled;
     const hostPlays = !party || rules.party.hostPlays;
-    const roomSettings = this.rooms.settingsOf(room);
     const lang = toLocale(roomSettings.lang ?? quiz.lang);
     const members = await this.prisma.roomMember.findMany({
       where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
@@ -593,6 +617,7 @@ export class MatchEngine {
         quizVersion: quiz.publishedVersion,
         modeId: mode.id,
         kind,
+        difficulty,
         rules: rules as unknown as Prisma.InputJsonValue,
         itemOrder,
         status: 'RUNNING',
@@ -620,6 +645,7 @@ export class MatchEngine {
         modeId: mode.id,
         kind,
         lang,
+        difficulty,
         hostVoice: roomSettings.hostVoice,
         hostUserId,
         itemCount: itemOrder.length,
@@ -674,6 +700,7 @@ export class MatchEngine {
         name: localizeMode(mode, lang).name,
       },
       rules,
+      difficulty,
       players: this.standings(players, rules).standings,
       itemTimeMs: this.itemTimeMs(rules, itemOrder.length),
       hostUserId,
@@ -1761,6 +1788,7 @@ export class MatchEngine {
       kind: m.kind,
       quizId: m.quizId,
       modeId: m.modeId,
+      difficulty: m.difficulty,
       rules: ctx.rules,
       itemTimeMs: this.itemTimeMs(ctx.rules, m.itemCount),
       item: item ? sanitizeDocument({ ...doc, items: [item] }).items[0] : null,
@@ -1927,7 +1955,8 @@ export class MatchEngine {
       select: { settings: true, status: true },
     });
     if (!room || room.status === 'CLOSED') return;
-    if (!this.rooms.settingsOf(room).autoRematch) return;
+    const settings = this.rooms.settingsOf(room);
+    if (!settings.autoRematch) return;
     const delay = PHASE_MS.PODIUM + REMATCH_DELAY_MS;
     await this.schedule(
       ctx.meta.id,
@@ -1947,6 +1976,7 @@ export class MatchEngine {
       afterMatchId: ctx.meta.id,
       quizId: ctx.meta.quizId,
       modeId: ctx.meta.modeId,
+      difficulty: settings.nextDifficulty ?? 'MEDIUM',
       startsAt: Date.now() + delay,
       serverNow: Date.now(),
     });

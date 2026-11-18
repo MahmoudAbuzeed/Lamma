@@ -9,6 +9,7 @@ import {
   Min,
 } from 'class-validator';
 import { IsLocale } from '../../i18n';
+import { DIFFICULTY_LEVELS, type DifficultyLevel } from '../../mode/difficulty';
 
 export class RequestPackDto {
   @IsOptional()
@@ -19,6 +20,11 @@ export class RequestPackDto {
   @IsOptional()
   @IsUUID()
   categoryId?: string;
+
+  /** Overrides the adaptive pick (the player's recent accuracy) for the generated quiz. */
+  @IsOptional()
+  @IsIn(DIFFICULTY_LEVELS)
+  difficulty?: DifficultyLevel;
 }
 
 export const PACK_FEEDBACK_REASONS = [

@@ -166,6 +166,34 @@ describe('DiscoveryService', () => {
       const { values } = sqlOf(prisma.$queryRaw.mock.calls[0]);
       expect(values).toEqual(expect.arrayContaining(['en', 'MAP']));
     });
+
+    it('prefers the level, then falls back to any quiz', async () => {
+      const { service, prisma } = setup();
+      prisma.$queryRaw
+        .mockResolvedValueOnce([])
+        .mockResolvedValueOnce([row('q2')]);
+      const r = await service.random('en', undefined, 'HARD');
+      expect(r.id).toBe('q2');
+      expect(prisma.$queryRaw).toHaveBeenCalledTimes(2);
+      const first = sqlOf(prisma.$queryRaw.mock.calls[0]);
+      expect(first.values).toEqual(
+        expect.arrayContaining([['HARD', 'EXPERT'], 'en']),
+      );
+      const second = sqlOf(prisma.$queryRaw.mock.calls[1]);
+      expect(second.values).not.toEqual(
+        expect.arrayContaining([['HARD', 'EXPERT']]),
+      );
+    });
+
+    it('stops at the first query when the level has a match', async () => {
+      const { service, prisma } = setup();
+      prisma.$queryRaw.mockResolvedValue([row('q1')]);
+      await service.random(undefined, undefined, 'EASY');
+      expect(prisma.$queryRaw).toHaveBeenCalledTimes(1);
+      expect(sqlOf(prisma.$queryRaw.mock.calls[0]).values).toEqual(
+        expect.arrayContaining([['EASY']]),
+      );
+    });
   });
 
   describe('creator', () => {

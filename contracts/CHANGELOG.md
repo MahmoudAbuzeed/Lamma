@@ -3,6 +3,42 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.10.0 (2026-11-17)
+Personal lists take an optional `q` filter so the app can search them on the server (no payload
+changed):
+- `GET /me/plays?q=`, `GET /me/favorites?q=` and `GET /studio/quizzes?q=` filter by quiz title
+  (trimmed, case-insensitive substring, at most 100 characters; blank means no filter). Order and
+  paging are unchanged, so `cursor` combines with `q`.
+- `GET /social/friends?q=` filters by name (substring) or `@username` (prefix, the `@` is
+  optional), the same rule as `GET /social/users`; presence and the online-first order are unchanged.
+
+Difficulty levels: the player picks EASY / MEDIUM / HARD / RANDOM for any mode. The level is a
+rules overlay (`contracts/difficulty.md`, vectors in `contracts/difficulty-vectors.json`) applied
+by the server and mirrored by the app; MEDIUM is today's behaviour, so clients that send nothing
+see no change. New optional fields only, hence the minor bump.
+- **Overlay** `applyDifficulty(rules, level)`: EASY timers ×1.5 (at most 3600 s), minefield lives
+  +2 (at most 10), wrong penalty 0, speed exponent ×0.5 (at least 0.25), base points ×0.8; HARD
+  timers ×0.7 (at least 3 s per item, 30 s per quiz), 1 life, no hints, wrong penalty at least
+  25 % of the base points, speed exponent ×1.5 (at most 4), base points ×1.3. `timer.kind: none`,
+  every `enabled` flag, the wager / buzzer / team / bingo / party blocks, `difficultyMult` and
+  the streak settings are untouched, so effective rules always pass the schema and the
+  combination rules. Rounding is `Math.round`. EXPERT content counts as HARD. RANDOM draws one
+  level per play or match, never per item.
+- **Solo**: `POST /quizzes/:id/plays` takes optional `difficulty: 'EASY' | 'MEDIUM' | 'HARD'`
+  (default MEDIUM; the app resolves RANDOM itself, `RANDOM` is 400 `VALIDATION`). The play is
+  scored with the effective rules and stores the level; `GET /me/plays` items carry `difficulty`.
+  `GET /quizzes/:id/bingo-card?difficulty=` returns the `lineBonus` of that level.
+- **Rooms**: settings gain optional nullable `nextDifficulty` (`EASY | MEDIUM | HARD | RANDOM`,
+  broadcast through `room:settings_changed`); `room:start` and `POST /rooms/:id/start` take
+  optional `difficulty` (falls back to `settings.nextDifficulty`, then MEDIUM; an auto-rematch
+  draws RANDOM again). `match:started` and `MatchSnapshot` carry the resolved `difficulty`; their
+  `rules` and `itemTimeMs` are already the effective ones. `room:rematch_scheduled` carries the
+  room's choice. Showdown and the Daily Dose always play MEDIUM.
+- **Content preference**: `GET /quizzes?difficulty=` and `GET /discover/random?difficulty=` prefer
+  quizzes tagged with the level (HARD also matches EXPERT; `discover/random` falls back to any
+  quiz when none match); `POST /packs/ai { difficulty? }` overrides the adaptive pick.
+- Leaderboards stay keyed by (quiz, mode); harder levels score more through the base-points factor.
+
 ## 0.9.1 (2026-11-08)
 Documentation only: `events.md` now describes what the server already does. No payload changed.
 - Events without `seq`: `match:pending`, `match:bingo_card` and `match:recap`. A strict seq

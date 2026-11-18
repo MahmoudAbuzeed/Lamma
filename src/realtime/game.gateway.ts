@@ -22,6 +22,7 @@ import { runInBackground } from '../common/utils/run-in-background';
 import { sessionsRevokedKey } from '../auth/auth.service';
 import type { AnswerPayload } from '../quiz/quiz-document';
 import type { FinaleDifficulty } from '../match/match.types';
+import type { DifficultyChoice } from '../mode/difficulty';
 import { Locale, resolveLocale, t } from '../i18n';
 import { fail, fromError } from './ack';
 import type { Ack } from './ack';
@@ -349,6 +350,7 @@ export class GameGateway
       quizId: string;
       modeId: string;
       kind?: 'ROOM' | 'LIVE5';
+      difficulty?: DifficultyChoice;
     },
   ): Promise<Ack> {
     const g = this.guard(client);
@@ -358,6 +360,7 @@ export class GameGateway
         quizId: body.quizId,
         modeId: body.modeId,
         kind: body.kind,
+        difficulty: body.difficulty,
       });
       runInBackground(
         this.push.notifyMatchStarting(body.roomId, res.matchId),

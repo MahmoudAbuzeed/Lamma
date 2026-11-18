@@ -23,6 +23,7 @@ import {
   normalize,
 } from '../answer-match/normalize';
 import { FeatureFlagService } from '../feature-flag/feature-flag.service';
+import { searchTerm } from '../common/utils/search-term';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
 import { ModeService } from '../mode/mode.service';
 import { MediaService } from '../media/media.service';
@@ -33,6 +34,7 @@ import { QUEUES } from '../queue/queue.constants';
 import { GamificationService } from '../gamification/gamification.service';
 import { scorePlay, PlayScoreItem } from '../scoring/scoring';
 import type { ModeRules } from '../mode/mode-rules';
+import { applyDifficulty, contentDifficultiesFor } from '../mode/difficulty';
 import {
   bingoSize,
   buildCard,
@@ -436,12 +438,15 @@ export class QuizService {
     }
   }
 
-  async mine(userId: string) {
+  async mine(userId: string, q?: string) {
+    const term = searchTerm(q);
+    const where: Prisma.QuizWhereInput = {
+      OR: [{ authorId: userId }, { collaborators: { some: { userId } } }],
+      status: { not: 'REMOVED' },
+      ...(term && { title: { contains: term, mode: 'insensitive' } }),
+    };
     return this.prisma.quiz.findMany({
-      where: {
-        OR: [{ authorId: userId }, { collaborators: { some: { userId } } }],
-        status: { not: 'REMOVED' },
-      },
+      where,
       select: QUIZ_CARD_SELECT,
       orderBy: { updatedAt: 'desc' },
       take: 200,
@@ -470,6 +475,9 @@ export class QuizService {
       ...(q.categoryId && { categoryId: q.categoryId }),
       ...(q.subcategoryId && { subcategoryId: q.subcategoryId }),
       ...(q.authorId && { authorId: q.authorId }),
+      ...(q.difficulty && {
+        difficulty: { in: contentDifficultiesFor(q.difficulty) },
+      }),
     };
     const orderBy: Prisma.QuizOrderByWithRelationInput[] =
       q.sort === 'popular'
@@ -647,7 +655,10 @@ export class QuizService {
     if (!published && quiz.authorId !== userId)
       throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
     const mode = await this.modes.getBySlugOrId(q.modeId);
-    const rules = this.modes.rulesOf(mode);
+    const rules = applyDifficulty(
+      this.modes.rulesOf(mode),
+      q.difficulty ?? 'MEDIUM',
+    );
     if (!rules.bingo.enabled)
       throw new BadRequestException(coded('MODE_NOT_BINGO'));
     const cardSeed = randomBytes(12).toString('hex');
@@ -679,7 +690,8 @@ export class QuizService {
     if (!mode.applicableFormats.includes(quiz.format)) {
       throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
     }
-    const rules = this.modes.rulesOf(mode);
+    const difficulty = dto.difficulty ?? 'MEDIUM';
+    const rules = applyDifficulty(this.modes.rulesOf(mode), difficulty);
     if (rules.party.enabled)
       throw new BadRequestException(coded('MODE_LIVE_ONLY'));
     const card = this.bingoCardFor(doc, rules, dto.cardSeed);
@@ -822,6 +834,7 @@ export class QuizService {
           gaveUp: dto.gaveUp ?? false,
           answers: results as unknown as Prisma.InputJsonValue,
           context: dto.context ?? 'SOLO',
+          difficulty,
         },
         select: { id: true },
       });
@@ -1498,9 +1511,16 @@ export class QuizService {
     return ahead + 1;
   }
 
-  async myPlays(userId: string, cursor?: string, limit = 20) {
+  async myPlays(userId: string, cursor?: string, limit = 20, q?: string) {
+    const term = searchTerm(q);
+    const where: Prisma.QuizPlayWhereInput = {
+      userId,
+      ...(term && {
+        quiz: { title: { contains: term, mode: 'insensitive' } },
+      }),
+    };
     const rows = await this.prisma.quizPlay.findMany({
-      where: { userId },
+      where,
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       take: limit + 1,
       ...(cursor && { cursor: { id: cursor }, skip: 1 }),
@@ -1514,6 +1534,7 @@ export class QuizService {
         finished: true,
         gaveUp: true,
         context: true,
+        difficulty: true,
         createdAt: true,
         modeId: true,
         quiz: {

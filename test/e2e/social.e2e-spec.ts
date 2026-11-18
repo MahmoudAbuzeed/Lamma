@@ -260,6 +260,25 @@ describe('social (e2e)', () => {
       expect(res.body[0]).not.toHaveProperty('email');
     });
 
+    it('GET /social/friends?q= filters by name or @username', async () => {
+      const me = await signUp(t);
+      const zaina = await signUp(t, { name: 'Zaina Farouk' });
+      const omar = await signUp(t, { name: 'Omar Nabil' });
+      await befriend(me, zaina);
+      await befriend(omar, me);
+      const hit = await client(t, me).get('/social/friends?q=zai');
+      expect(hit.status).toBe(200);
+      expect(hit.body.map((f: any) => f.id)).toEqual([zaina.id]);
+      const byLastName = await client(t, me).get('/social/friends?q=NABIL');
+      expect(byLastName.body.map((f: any) => f.id)).toEqual([omar.id]);
+      expect(
+        (await client(t, me).get('/social/friends?q=nobody-zz')).body,
+      ).toEqual([]);
+      expect((await client(t, me).get('/social/friends?q=')).body).toHaveLength(
+        2,
+      );
+    });
+
     it('GET /social/presence reports each id', async () => {
       const [me, on, off] = await users(3);
       await live(on);

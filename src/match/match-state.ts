@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import Redis from 'ioredis';
 import { RedisService } from '../redis/redis.service';
+import { isDifficultyLevel } from '../mode/difficulty';
 import {
   FinaleDifficulty,
   FinaleState,
@@ -73,6 +74,7 @@ export class MatchState {
       modeId: m.modeId,
       kind: m.kind,
       lang: m.lang,
+      difficulty: m.difficulty,
       hostUserId: m.hostUserId,
       itemCount: String(m.itemCount),
       phase: m.phase,
@@ -119,6 +121,8 @@ export class MatchState {
       modeId: h.modeId,
       kind: h.kind as MatchMeta['kind'],
       lang: h.lang,
+      // Matches started before levels existed read as MEDIUM.
+      difficulty: isDifficultyLevel(h.difficulty) ? h.difficulty : 'MEDIUM',
       hostUserId: h.hostUserId,
       itemCount: Number(h.itemCount),
       phase: h.phase as Phase,

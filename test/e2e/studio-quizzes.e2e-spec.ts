@@ -342,6 +342,11 @@ describe('studio quizzes (e2e)', () => {
       expect(res.body[0].author).toEqual(
         expect.objectContaining({ id: expect.any(String) }),
       );
+      const hit = await as(me).get('/studio/quizzes?q=shared%20WITH');
+      expect(hit.body.map((q: Json) => q.id)).toEqual([shared.id]);
+      expect((await as(me).get('/studio/quizzes?q=zzz-nothing')).body).toEqual(
+        [],
+      );
       expectCoded(await as({}).get('/studio/quizzes'), 401, 'UNAUTHORIZED');
     });
   });

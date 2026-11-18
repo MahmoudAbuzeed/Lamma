@@ -411,6 +411,59 @@ describe('socket rooms (e2e)', () => {
       expect(tooLong.error.code).toBe('INVALID_ROOM_SETTINGS');
     });
 
+    it('host previews the level; the start carries it into the match', async () => {
+      const [h, p] = await users(2);
+      const r = await room(h, [p]);
+      const ack = await r.clients[0].emit('room:settings', {
+        roomId: r.roomId,
+        patch: { nextDifficulty: 'RANDOM' },
+      });
+      expect(ack.ok).toBe(true);
+      expect(ack.settings.nextDifficulty).toBe('RANDOM');
+      const ev = await r.clients[1].waitFor(
+        'room:settings_changed',
+        (e) => e.settings.nextDifficulty === 'RANDOM',
+      );
+      expect(ev.settings.nextDifficulty).toBe('RANDOM');
+      const bad = await r.clients[0].emit('room:settings', {
+        roomId: r.roomId,
+        patch: { nextDifficulty: 'EXPERT' },
+      });
+      expect(bad.ok).toBe(false);
+      expect(bad.error.code).toBe('INVALID_ROOM_SETTINGS');
+
+      const badStart = await r.clients[0].emit('room:start', {
+        roomId: r.roomId,
+        quizId: mcq2.id,
+        modeId: 'sudden-death',
+        difficulty: 'EXPERT',
+      });
+      expect(badStart.ok).toBe(false);
+      expect(badStart.error.code).toBe('BAD_REQUEST');
+
+      const st = await r.clients[0].emit('room:start', {
+        roomId: r.roomId,
+        quizId: mcq2.id,
+        modeId: 'sudden-death',
+        difficulty: 'HARD',
+      });
+      expect(st.ok).toBe(true);
+      const started = await r.clients[1].waitFor('match:started');
+      expect(started.difficulty).toBe('HARD');
+      expect(started.rules.timer).toEqual({ kind: 'perItem', seconds: 7 });
+      expect(started.rules.scoring.basePoints).toBe(1300);
+      expect(started.itemTimeMs).toBe(7000);
+      const snap = await r.clients[1].emit('match:resync', {
+        matchId: st.matchId,
+      });
+      expect(snap.snapshot.difficulty).toBe('HARD');
+      expect(snap.snapshot.rules.timer.seconds).toBe(7);
+      const row = await t.prisma.match.findUniqueOrThrow({
+        where: { id: st.matchId },
+      });
+      expect(row.difficulty).toBe('HARD');
+    });
+
     it('refuses non-hosts, bad settings and unknown rooms', async () => {
       const [h, p] = await users(2);
       const r = await room(h, [p]);

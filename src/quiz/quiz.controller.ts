@@ -10,7 +10,12 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiQuery,
+  ApiTags,
+} from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { QuizService } from './quiz.service';
 import {
@@ -28,6 +33,7 @@ import {
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { searchQuery } from '../common/utils/search-term';
 import { ReqLocale } from '../i18n';
 import type { Locale } from '../i18n';
 
@@ -135,8 +141,12 @@ export class StudioController {
   constructor(private readonly quizzes: QuizService) {}
 
   @Get()
-  mine(@CurrentUser('id') userId: string) {
-    return this.quizzes.mine(userId);
+  @ApiOperation({
+    summary: 'My quizzes (author or collaborator), last edited first',
+  })
+  @ApiQuery(searchQuery('Filter by title (case-insensitive substring)'))
+  mine(@CurrentUser('id') userId: string, @Query('q') q?: string) {
+    return this.quizzes.mine(userId, q);
   }
 
   @Post()
@@ -248,7 +258,13 @@ export class MePlaysController {
   constructor(private readonly quizzes: QuizService) {}
 
   @Get('plays')
-  plays(@CurrentUser('id') userId: string, @Query('cursor') cursor?: string) {
-    return this.quizzes.myPlays(userId, cursor);
+  @ApiOperation({ summary: 'My play history, newest first (cursor paginated)' })
+  @ApiQuery(searchQuery('Filter by quiz title (case-insensitive substring)'))
+  plays(
+    @CurrentUser('id') userId: string,
+    @Query('cursor') cursor?: string,
+    @Query('q') q?: string,
+  ) {
+    return this.quizzes.myPlays(userId, cursor, 20, q);
   }
 }

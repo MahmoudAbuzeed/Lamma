@@ -10,6 +10,10 @@ import {
   Min,
 } from 'class-validator';
 import { IsLocale } from '../../i18n';
+import {
+  DIFFICULTY_CHOICES,
+  type DifficultyChoice,
+} from '../../mode/difficulty';
 
 export class RoomSettingsDto {
   @IsOptional() @IsInt() @Min(2) @Max(12) maxPlayers?: number;
@@ -21,6 +25,9 @@ export class RoomSettingsDto {
   @IsOptional() @IsBoolean() autoRematch?: boolean;
   @IsOptional() @IsString() @MaxLength(64) nextQuizId?: string | null;
   @IsOptional() @IsString() @MaxLength(64) nextModeId?: string | null;
+  @IsOptional()
+  @IsIn(DIFFICULTY_CHOICES)
+  nextDifficulty?: DifficultyChoice | null;
 }
 
 export class CreateRoomDto {
@@ -34,6 +41,8 @@ export class StartMatchDto {
   @IsString() quizId: string;
   @IsString() modeId: string;
   @IsOptional() @IsIn(['ROOM', 'LIVE5']) kind?: 'ROOM' | 'LIVE5';
+  /** Falls back to settings.nextDifficulty, then MEDIUM; RANDOM is drawn at start. */
+  @IsOptional() @IsIn(DIFFICULTY_CHOICES) difficulty?: DifficultyChoice;
 }
 
 export class CreateInviteDto {

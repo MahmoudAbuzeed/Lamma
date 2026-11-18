@@ -16,6 +16,7 @@ function ctxOf(): MatchContext {
       modeId: 'mode-1',
       kind: 'ROOM',
       lang: 'en',
+      difficulty: 'MEDIUM' as const,
       hostUserId: 'u1',
       itemCount: 2,
       phase: 'LOBBY',

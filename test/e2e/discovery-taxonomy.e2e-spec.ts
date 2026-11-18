@@ -240,6 +240,20 @@ describe('discovery and taxonomy (e2e)', () => {
       expect(map.body.format).toBe('MAP');
     });
 
+    it('prefers the level and falls back to any quiz', async () => {
+      const hard = await client(t).get(
+        '/discover/random?format=CLASSIC&difficulty=HARD',
+      );
+      expect(hard.status).toBe(200);
+      expect(['HARD', 'EXPERT']).toContain(hard.body.difficulty);
+      // Every GRID fixture is MEDIUM: the level is a preference, not a filter.
+      const grid = await client(t).get(
+        '/discover/random?format=GRID&difficulty=EASY',
+      );
+      expect(grid.status).toBe(200);
+      expect(grid.body.format).toBe('GRID');
+    });
+
     it('404s when nothing matches', async () => {
       expectCode(
         await client(t).get('/discover/random?lang=ar&format=GRID'),

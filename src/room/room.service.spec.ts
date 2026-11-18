@@ -160,6 +160,23 @@ describe('RoomService', () => {
       expect(data.lang).toBe('en');
     });
 
+    it('keeps the level preview, RANDOM and null included, and rejects other values', async () => {
+      await svc.create(HOST, { settings: { nextDifficulty: 'RANDOM' } });
+      expect(
+        prisma.room.create.mock.calls[0][0].data.settings.nextDifficulty,
+      ).toBe('RANDOM');
+      await svc.create(HOST, { settings: { nextDifficulty: null } });
+      expect(
+        prisma.room.create.mock.calls[1][0].data.settings.nextDifficulty,
+      ).toBeNull();
+      const err = await svc
+        .create(HOST, { settings: { nextDifficulty: 'EXPERT' as never } })
+        .catch((e) => e);
+      expect(err).toBeInstanceOf(BadRequestException);
+      expect(err.response.code).toBe('INVALID_ROOM_SETTINGS');
+      expect(err.response.errors.join(' ')).toContain('/nextDifficulty');
+    });
+
     it('caps the room size at the plan limit', async () => {
       entitlements.limitsFor.mockResolvedValue({ maxPlayers: 4 });
       await expect(
