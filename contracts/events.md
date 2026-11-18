@@ -69,6 +69,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `match:item` | `{ itemIdx, item: SanitizedItem, timeLimitMs, preload: PreloadEntry[], pool?, buckets?, regions?, image?, mapAssetId?, finale?, difficulty? }` (sent in ROUND_INTRO; the party finale item is sent with its QUESTION phase instead, with `itemIdx = itemCount`, `finale: true` and the voted `difficulty`) |
 | `match:answer_count` | `{ itemIdx, answered, total }` |
 | `match:buzz_winner` | `{ itemIdx, userId, serverMs }` |
+| `match:buzz_released` | `{ itemIdx, lockedOutUserId }` (buzzer: winner answered wrong with lockout enabled; buzz is released for remaining players. Identifies `lockedOutUserId` and must not be interpreted by clients as unconditional removal of a different, newer buzzer winner who may have claimed the buzz in an interleaved steal) |
 | `match:player_eliminated` | `{ userId, itemIdx }` (minefield, sudden death) |
 | `match:bingo_card` | `{ matchId, size, cells: poolOptionId[], marked, lines, serverNow }` (to each player directly at start, on late join and on promotion; Trivia Bingo only; also in the snapshot as `bingo`) |
 | `match:bingo` | `{ userId, itemIdx, lines, marked }` (`marked` is a count here; a player completed a line; the match goes to PODIUM after this item's reveal) |
@@ -136,6 +137,6 @@ format and language): last REVEAL → PODIUM.
 - `MatchSnapshot` (from `room:join`, `match:resync`, `GET /api/matches/:id`) carries
   `seq, phase, phaseSeq, questionSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount, kind,
   quizId, modeId, difficulty, item, reveal, myAnswer, answered, standings, teams, players, rules,
-  itemTimeMs, hostUserId, bingo` plus the format extras (`pool, buckets, regions, image, mapAssetId`) and, for party matches, `picksUsed` (the values the caller has spent), `myWager`,
-  `myVote` and `finale: { tally, voted, total, difficulty } | null`; when `itemIdx === itemCount`
+  itemTimeMs, hostUserId, bingo, buzzWinner, myLockedOut` plus the format extras (`pool, buckets, regions, image, mapAssetId`), `players[].lives` (persisted integer remaining lives when minefield is enabled, else `null`), and, for party matches, `picksUsed` (the values the caller has spent), `myWager`,
+  `myVote` and `finale: { tally, voted, total, difficulty } | null`; `buzzWinner` is the active winner's user ID during Buzzer `QUESTION` (else `null`); `myLockedOut` indicates whether the requesting user is locked out; when `itemIdx === itemCount`
   the snapshot `item` is the finale item.

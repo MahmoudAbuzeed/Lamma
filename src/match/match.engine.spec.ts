@@ -1012,6 +1012,128 @@ describe('MatchEngine.answer', () => {
     expect(await phaseOf(k)).toMatchObject({ phase: 'QUESTION' });
   });
 
+  it('buzzer miss emits match:buzz_released before match:answer_count and allows steal', async () => {
+    const k = makeEngine();
+    await seedMatch(k, {
+      rules: { buzzer: { enabled: true, lockoutAfterWrong: true } },
+      players: [player('u1'), player('u2'), player('u3')],
+    });
+    await k.state.claimBuzz('m1', 0, 'u1');
+
+    // Prove invocation order: verify player lockout is persisted in Redis BEFORE releaseBuzz is called
+    let lockedOutAtRelease: boolean | undefined;
+    const origRelease = k.state.releaseBuzz.bind(k.state);
+    jest.spyOn(k.state, 'releaseBuzz').mockImplementation(async (id, itemIdx) => {
+      const p = await k.state.player(id, 'u1');
+      lockedOutAtRelease = p?.lockedOut;
+      return origRelease(id, itemIdx);
+    });
+
+    await k.engine.answer('m1', 'u1', answerDto(0, 5, wrong(1)));
+
+    // Lockout was persisted before release was called
+    expect(lockedOutAtRelease).toBe(true);
+    // Lockout remains persisted after completion
+    expect((await ctxPlayers(k)).u1.lockedOut).toBe(true);
+    // Redis buzzer claim is released
+    expect(await k.state.buzzWinner('m1', 0)).toBeNull();
+
+    // Event emitted with correct payload and sequencing
+    const releasedEvents = k.realtime.events('match:buzz_released');
+    expect(releasedEvents).toHaveLength(1);
+    expect(releasedEvents[0].payload).toMatchObject({
+      matchId: 'm1',
+      itemIdx: 0,
+      lockedOutUserId: 'u1',
+    });
+    const releaseSeq = (releasedEvents[0].payload as any).seq;
+    expect(typeof releaseSeq).toBe('number');
+    expect(typeof (releasedEvents[0].payload as any).serverNow).toBe('number');
+
+    // Ordered before match:answer_count with strictly increasing sequence numbers
+    const allEvents = k.realtime.emitted;
+    const releaseIdx = allEvents.findIndex(
+      (e) => e.event === 'match:buzz_released',
+    );
+    const answerCountIdx = allEvents.findIndex(
+      (e) => e.event === 'match:answer_count',
+    );
+    expect(releaseIdx).toBeGreaterThanOrEqual(0);
+    expect(answerCountIdx).toBeGreaterThan(releaseIdx);
+    const answerCountSeq = (allEvents[answerCountIdx].payload as any).seq;
+    expect(typeof answerCountSeq).toBe('number');
+    expect(answerCountSeq).toBeGreaterThan(releaseSeq);
+
+    // Another player can now buzz and win
+    await expect(k.engine.buzz('m1', 'u2', 0)).resolves.toEqual({
+      status: 'won',
+    });
+    expect(await k.state.buzzWinner('m1', 0)).toBe('u2');
+
+    // Locked-out player cannot buzz
+    await expect(k.engine.buzz('m1', 'u1', 0)).resolves.toEqual({
+      status: 'locked',
+    });
+  });
+
+  it('prevents self-reclaim race during buzzer release', async () => {
+    const k = makeEngine();
+    await seedMatch(k, {
+      rules: { buzzer: { enabled: true, lockoutAfterWrong: true } },
+      players: [player('u1'), player('u2'), player('u3')],
+    });
+    await k.state.claimBuzz('m1', 0, 'u1');
+
+    let selfBuzzResult: { status: string } | undefined;
+    let otherBuzzResult: { status: string } | undefined;
+    const origRelease = k.state.releaseBuzz.bind(k.state);
+
+    jest.spyOn(k.state, 'releaseBuzz').mockImplementation(async (id, itemIdx) => {
+      // 1. Release buzzer in Redis
+      await origRelease(id, itemIdx);
+
+      // 2. Before release operation returns to answer flow, simulate failing player trying to buzz again
+      selfBuzzResult = await k.engine.buzz(id, 'u1', itemIdx);
+
+      // 3. Simulate another eligible player buzzing in concurrently
+      otherBuzzResult = await k.engine.buzz(id, 'u2', itemIdx);
+    });
+
+    await k.engine.answer('m1', 'u1', answerDto(0, 5, wrong(1)));
+
+    // Rejection with 'locked' because updatePlayer persisted lockedOut = true before release
+    expect(selfBuzzResult).toEqual({ status: 'locked' });
+
+    // Eligible player successfully claimed buzzer
+    expect(otherBuzzResult).toEqual({ status: 'won' });
+
+    // Final state verification
+    expect((await ctxPlayers(k)).u1.lockedOut).toBe(true);
+    expect(await k.state.buzzWinner('m1', 0)).toBe('u2');
+  });
+
+  it('correct answer does not emit match:buzz_released', async () => {
+    const k = makeEngine();
+    await seedMatch(k, {
+      rules: { buzzer: { enabled: true, lockoutAfterWrong: true } },
+      players: [player('u1'), player('u2')],
+    });
+    await k.state.claimBuzz('m1', 0, 'u1');
+    await k.engine.answer('m1', 'u1', answerDto(0, 5, right(1)));
+    expect(k.realtime.events('match:buzz_released')).toHaveLength(0);
+  });
+
+  it('buzzer miss with lockoutAfterWrong disabled does not emit match:buzz_released', async () => {
+    const k = makeEngine();
+    await seedMatch(k, {
+      rules: { buzzer: { enabled: true, lockoutAfterWrong: false } },
+      players: [player('u1'), player('u2')],
+    });
+    await k.state.claimBuzz('m1', 0, 'u1');
+    await k.engine.answer('m1', 'u1', answerDto(0, 5, wrong(1)));
+    expect(k.realtime.events('match:buzz_released')).toHaveLength(0);
+  });
+
   it('bingo: a correct answer marks the card, pays the line bonus and flags the win', async () => {
     const k = makeEngine();
     const pool = Array.from({ length: 9 }, (_, n) => ({
@@ -1217,6 +1339,142 @@ describe('MatchEngine.snapshot: item time and standings', () => {
     await expect(k.engine.snapshot('nope')).rejects.toBeInstanceOf(
       NotFoundException,
     );
+  });
+
+  it('snapshot exposes buzzWinner and myLockedOut during QUESTION', async () => {
+    const k = makeEngine();
+    await seedMatch(k, {
+      phase: 'QUESTION',
+      rules: { buzzer: { enabled: true, lockoutAfterWrong: true } },
+      players: [player('u1'), player('u2', { lockedOut: true })],
+    });
+    // Unclaimed buzzer
+    const snap1 = await k.engine.snapshot('m1', 'u1');
+    expect(snap1.buzzWinner).toBeNull();
+    expect(snap1.myLockedOut).toBe(false);
+
+    // Locked-out player receives myLockedOut = true
+    const snap2 = await k.engine.snapshot('m1', 'u2');
+    expect(snap2.myLockedOut).toBe(true);
+
+    // Claimed buzzer returns buzzWinner
+    await k.state.claimBuzz('m1', 0, 'u1');
+    const snap3 = await k.engine.snapshot('m1', 'u1');
+    expect(snap3.buzzWinner).toBe('u1');
+
+    // Unknown or omitted user defaults myLockedOut = false
+    const snapAnon = await k.engine.snapshot('m1');
+    expect(snapAnon.buzzWinner).toBe('u1');
+    expect(snapAnon.myLockedOut).toBe(false);
+  });
+
+  it('snapshot returns buzzWinner = null outside QUESTION or without buzzer rule', async () => {
+    const k = makeEngine();
+    // Non-buzzer match
+    await seedMatch(k, {
+      phase: 'QUESTION',
+      rules: { buzzer: { enabled: false } },
+      players: [player('u1')],
+    });
+    await k.state.claimBuzz('m1', 0, 'u1');
+    expect((await k.engine.snapshot('m1', 'u1')).buzzWinner).toBeNull();
+
+    // Buzzer match but outside QUESTION (e.g. ROUND_INTRO)
+    await seedMatch(k, {
+      phase: 'ROUND_INTRO',
+      rules: { buzzer: { enabled: true } },
+      players: [player('u1')],
+    });
+    expect((await k.engine.snapshot('m1', 'u1')).buzzWinner).toBeNull();
+  });
+
+  it('snapshot serializes persisted lives in Minefield and null in non-Minefield', async () => {
+    const k = makeEngine();
+    // Minefield match with multiple lives
+    await seedMatch(k, {
+      rules: { minefield: { enabled: true, lives: 3 } },
+      players: [
+        player('u1', { lives: 3 }),
+        player('u2', { lives: 1, eliminated: false }),
+        player('u3', { lives: 0, eliminated: true }),
+      ],
+    });
+    const snapMinefield = await k.engine.snapshot('m1', 'u1');
+    expect(
+      snapMinefield.players.map((p) => [p.userId, p.lives, p.eliminated]),
+    ).toEqual([
+      ['u1', 3, false],
+      ['u2', 1, false],
+      ['u3', 0, true],
+    ]);
+
+    // Non-minefield match returns lives: null (not sentinel 999)
+    await seedMatch(k, {
+      rules: { minefield: { enabled: false } },
+      players: [player('u1', { lives: 999 })],
+    });
+    const snapPlain = await k.engine.snapshot('m1', 'u1');
+    expect(snapPlain.players[0].lives).toBeNull();
+  });
+
+  it('initializes bot lives to configured Minefield lives and serializes in snapshot', async () => {
+    const k = makeEngine();
+    arrangeStart(k, { members: ['u1'], connected: ['u1'] });
+    k.prisma.user.findUnique.mockResolvedValue({ id: 'bot-1' });
+    k.modes.getBySlugOrId.mockResolvedValue({
+      id: 'minefield',
+      slug: 'minefield',
+      name: 'Minefield',
+      rules: { minefield: { enabled: true, lives: 3 } },
+      applicableFormats: ['MULTIPLE_CHOICE'],
+    });
+
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'minefield',
+      botCount: 1,
+    });
+
+    // Both human and bot begin with configured Minefield lives in state
+    const players = await ctxPlayers(k, 'm1');
+    expect(players['u1'].lives).toBe(3);
+    expect(players['bot-1'].lives).toBe(3);
+
+    // Snapshot serializes configured lives for both
+    const snap = await k.engine.snapshot('m1', 'u1');
+    const u1Snap = snap.players.find((p) => p.userId === 'u1');
+    const botSnap = snap.players.find((p) => p.userId === 'bot-1');
+    expect(u1Snap?.lives).toBe(3);
+    expect(botSnap?.lives).toBe(3);
+
+    // Eliminated bot lives are accurately represented in snapshot
+    await seedMatch(k, {
+      id: 'm-elim',
+      rules: { minefield: { enabled: true, lives: 3 } },
+      players: [
+        player('u1', { lives: 2 }),
+        player('bot-elim', { isBot: true, lives: 0, eliminated: true }),
+      ],
+    });
+    const snapElim = await k.engine.snapshot('m-elim', 'u1');
+    const botElimSnap = snapElim.players.find((p) => p.userId === 'bot-elim');
+    expect(botElimSnap?.lives).toBe(0);
+    expect(botElimSnap?.eliminated).toBe(true);
+
+    // Non-minefield snapshots still return lives: null for both bots and humans
+    await seedMatch(k, {
+      id: 'm-plain',
+      rules: { minefield: { enabled: false } },
+      players: [
+        player('u1', { lives: 999 }),
+        player('bot-plain', { isBot: true, lives: 999 }),
+      ],
+    });
+    const snapPlain = await k.engine.snapshot('m-plain', 'u1');
+    expect(snapPlain.players.find((p) => p.userId === 'u1')?.lives).toBeNull();
+    expect(
+      snapPlain.players.find((p) => p.userId === 'bot-plain')?.lives,
+    ).toBeNull();
   });
 });
 

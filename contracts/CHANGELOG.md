@@ -39,6 +39,15 @@ see no change. New optional fields only, hence the minor bump.
   quiz when none match); `POST /packs/ai { difficulty? }` overrides the adaptive pick.
 - Leaderboards stay keyed by (quiz, mode); harder levels score more through the base-points factor.
 
+## 0.9.2 (2026-11-16)
+Additive contract improvements for Buzzer and Minefield state recovery and resynchronization.
+- **`MatchSnapshot`** gains:
+  - `buzzWinner: string | null` (active buzz winner user ID during Buzzer `QUESTION` phase; `null` if unclaimed or outside Buzzer `QUESTION`).
+  - `myLockedOut: boolean` (whether the requesting user is currently locked out in Buzzer mode; defaults to `false`).
+  - `players[].lives: number | null` (persisted integer remaining lives when `rules.minefield.enabled` is `true`; `null` for non-minefield matches, eliminating the internal 999 sentinel).
+- **New sequenced server → client event**:
+  - `match:buzz_released { matchId, itemIdx, lockedOutUserId, seq, serverNow }`: emitted in Buzzer mode when a winner answers incorrectly and `lockoutAfterWrong` is enabled. Emitted strictly after player lockout and buzzer claim release in Redis, and before `match:answer_count`.
+
 ## 0.9.1 (2026-11-08)
 Documentation only: `events.md` now describes what the server already does. No payload changed.
 - Events without `seq`: `match:pending`, `match:bingo_card` and `match:recap`. A strict seq

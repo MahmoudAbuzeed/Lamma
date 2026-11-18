@@ -595,7 +595,7 @@ export class MatchEngine {
         score: 0,
         streak: 0,
         bestStreak: 0,
-        lives: 999,
+        lives: rules.minefield.enabled ? rules.minefield.lives : 999,
         eliminated: false,
         lockedOut: false,
         wager: 0,
@@ -1457,6 +1457,7 @@ export class MatchEngine {
       patch.picks = { ...player.picks, [m.itemIdx]: stake };
       patch.wager = 0;
     }
+    let buzzReleased = false;
     if (!check.isCorrect) {
       if (ctx.rules.minefield.enabled) {
         patch.lives = player.lives - 1;
@@ -1465,7 +1466,7 @@ export class MatchEngine {
       if (ctx.rules.suddenDeath) patch.eliminated = true;
       if (ctx.rules.buzzer.enabled && ctx.rules.buzzer.lockoutAfterWrong) {
         patch.lockedOut = true;
-        await this.state.releaseBuzz(matchId, m.itemIdx);
+        buzzReleased = true;
       }
     }
     await this.state.updatePlayer(matchId, userId, patch);
@@ -1474,6 +1475,13 @@ export class MatchEngine {
         userId,
         itemIdx: m.itemIdx,
       });
+    if (buzzReleased) {
+      await this.state.releaseBuzz(matchId, m.itemIdx);
+      await this.emit(ctx, 'match:buzz_released', {
+        itemIdx: m.itemIdx,
+        lockedOutUserId: userId,
+      });
+    }
     if (bingo?.newLines) {
       await this.emit(ctx, 'match:bingo', {
         userId,
@@ -1768,6 +1776,10 @@ export class MatchEngine {
       await this.redis.client.hget(this.state.key(matchId), 'qSeq'),
     );
     const me = userId ? players.find((p) => p.userId === userId) : null;
+    const buzzWinner =
+      ctx.rules.buzzer.enabled && m.phase === 'QUESTION' && m.itemIdx >= 0
+        ? await this.state.buzzWinner(matchId, m.itemIdx)
+        : null;
     const inFinale =
       !!ctx.finale &&
       (m.phase === 'FINALE_VOTE' ||
@@ -1797,6 +1809,8 @@ export class MatchEngine {
       answered: Object.keys(answers).length,
       picksUsed: Object.values(me?.picks ?? {}),
       myWager: me?.wager ?? 0,
+      myLockedOut: me?.lockedOut ?? false,
+      buzzWinner,
       myVote: userId ? (votes[userId] ?? null) : null,
       finale: inFinale
         ? {
@@ -1815,6 +1829,7 @@ export class MatchEngine {
         role: p.role,
         connected: p.connected,
         eliminated: p.eliminated,
+        lives: ctx.rules.minefield.enabled ? p.lives : null,
         team: p.team,
         isBot: p.isBot,
       })),
