@@ -1,4 +1,9 @@
+import { execFileSync } from 'child_process';
+import { existsSync } from 'fs';
+import { mkdir } from 'fs/promises';
+import { resolve } from 'path';
 import { PrismaClient } from '@prisma/client';
+import sharp from 'sharp';
 
 /**
  * Placeholder media for the golden fixtures (local and CI only) and the bundled
@@ -147,4 +152,73 @@ export async function seedFixtureMedia(
     });
   }
   console.log(`Seeded ${rows.length} fixture media assets`);
+}
+
+/**
+ * The fixture rows above point at `fixtures/*` keys that no upload ever wrote, so
+ * with the local-disk driver every fixture image and clip 404s. This writes a
+ * labelled placeholder for each (missing files only). S3 setups are skipped.
+ */
+export async function writeFixtureMediaFiles(): Promise<void> {
+  const driver = process.env.MEDIA_DRIVER || 'auto';
+  if (driver === 's3' || (driver === 'auto' && process.env.S3_BUCKET)) return;
+  const dir = resolve(process.env.LOCAL_MEDIA_DIR || '.data/media', 'fixtures');
+  await mkdir(dir, { recursive: true });
+
+  let images = 0;
+  for (let n = 1; n <= 60; n++) {
+    const id = `fx-img-${String(n).padStart(3, '0')}`;
+    const file = resolve(dir, `${id}.jpg`);
+    if (existsSync(file)) continue;
+    const hue = (n * 47) % 360;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="hsl(${hue},55%,42%)"/>
+    <stop offset="1" stop-color="hsl(${(hue + 40) % 360},60%,28%)"/>
+  </linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <circle cx="860" cy="250" r="90" fill="hsl(45,90%,70%)" opacity="0.85"/>
+  <path d="M0 800 L330 430 L560 640 L760 480 L1200 800 Z" fill="#fff" opacity="0.18"/>
+  <text x="600" y="430" font-family="Helvetica, Arial, sans-serif" font-size="150"
+    font-weight="700" fill="#fff" text-anchor="middle">#${n}</text>
+  <text x="600" y="520" font-family="Helvetica, Arial, sans-serif" font-size="44"
+    fill="#fff" opacity="0.8" text-anchor="middle">${id}</text>
+</svg>`;
+    await sharp(Buffer.from(svg)).jpeg({ quality: 80 }).toFile(file);
+    images++;
+  }
+
+  let clips = 0;
+  audio: for (let n = 1; n <= 10; n++) {
+    const id = `fx-aud-${String(n).padStart(3, '0')}`;
+    for (const ext of ['mp3', 'm4a']) {
+      const file = resolve(dir, `${id}.${ext}`);
+      if (existsSync(file)) continue;
+      try {
+        execFileSync(
+          'ffmpeg',
+          [
+            '-v',
+            'error',
+            '-y',
+            '-f',
+            'lavfi',
+            '-i',
+            `sine=frequency=${220 + n * 55}:duration=8`,
+            '-ac',
+            '1',
+            file,
+          ],
+          { stdio: 'ignore' },
+        );
+        clips++;
+      } catch {
+        console.warn('ffmpeg unavailable: fixture audio left missing');
+        break audio;
+      }
+    }
+  }
+  console.log(
+    `Wrote ${images} fixture images and ${clips} fixture clips to ${dir}`,
+  );
 }

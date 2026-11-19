@@ -22,6 +22,11 @@ import { UpdateProfileDto } from './dto/update-profile.dto';
 import { DeleteAccountDto } from './dto/delete-account.dto';
 import { GuestDto } from './dto/guest.dto';
 import {
+  GuestUpgradeDto,
+  GuestUpgradeVerifyDto,
+} from './dto/guest-upgrade.dto';
+import type { AuthUser } from './strategies/jwt.strategy';
+import {
   EmailOnlyDto,
   LogoutDto,
   RefreshDto,
@@ -110,6 +115,53 @@ export class AuthController {
   @ApiOperation({ summary: 'Create a guest session (play before signing up)' })
   guest(@Body() dto: GuestDto, @Req() req: Request) {
     return this.authService.createGuest(dto, ctxOf(req));
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Throttle({
+    short: { limit: 3, ttl: 10_000 },
+    long: { limit: 10, ttl: 3_600_000 },
+  })
+  @Post('guest/upgrade')
+  @ApiOperation({
+    summary: 'A guest signs up with email; sends a 6-digit OTP',
+  })
+  guestUpgrade(
+    @CurrentUser() user: AuthUser,
+    @Body() dto: GuestUpgradeDto,
+    @Req() req: Request,
+  ) {
+    return this.authService.requestGuestUpgrade(user, dto, ctxOf(req));
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Throttle({
+    short: { limit: 5, ttl: 60_000 },
+    long: { limit: 40, ttl: 3_600_000 },
+  })
+  @Post('guest/upgrade/verify')
+  @ApiOperation({
+    summary: 'Confirm the OTP; the guest becomes an account with the same id',
+  })
+  guestUpgradeVerify(
+    @CurrentUser('id') userId: string,
+    @Body() dto: GuestUpgradeVerifyDto,
+    @Req() req: Request,
+  ) {
+    return this.authService.confirmGuestUpgrade(userId, dto.otp, ctxOf(req));
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Throttle({
+    short: { limit: 2, ttl: 60_000 },
+    long: { limit: 8, ttl: 3_600_000 },
+  })
+  @Post('guest/upgrade/resend')
+  guestUpgradeResend(@CurrentUser() user: AuthUser, @Req() req: Request) {
+    return this.authService.resendGuestUpgrade(user, localeOf(req));
   }
 
   @Throttle({

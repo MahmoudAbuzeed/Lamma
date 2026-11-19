@@ -21,6 +21,8 @@ model User {
   // Public creator handle. Optional until the user picks one.
   username                String?   @unique
   avatarUrl               String?
+  // The MediaAsset behind avatarUrl; null for a legacy free-text URL or no picture.
+  avatarMediaId           String?
   bio                     String?
   country                 String? // ISO 3166-1 alpha-2
   locale                  String    @default("ar-EG") // ar-EG | ar | en

@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.11.0
+# Lamma mobile handoff (Flutter) — v0.13.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.11.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.13.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -39,11 +39,11 @@ behind feature flags until the growth phase ends.
 | Item | One question inside a quiz. Has a `prompt` (text, image, audio, host-voiced `tts`, emoji) and an `input` (typed, mcq, true_false, handwriting, voice, tap_region, drag_order, drag_bucket, slider, point_map, emoji). |
 | Mode | A ruleset applied to a quiz: timer, order, minefield, hints, scoring, wager, team, buzzer, sudden death, bingo, tolerance. Official modes are seeded; users author their own (Mode Builder). `contracts/schemas/mode-rules.schema.json`. |
 | Play | One solo attempt of a quiz under a mode. Scored by the server; feeds leaderboards, streaks, badges. |
-| Room | A persistent social space with a host, players (up to 8 free, 12 Pro) and spectators (up to 50), one LiveKit audio/video session, and zero or more matches. |
+| Room | A persistent social space with a host, players (up to 8 free, no limit on Pro) and spectators (up to 50), one LiveKit audio/video session, and zero or more matches. |
 | Match | One synchronized game inside a room (or a Showdown pair). Server-authoritative phases (section 8). |
 | Showdown | Real-time 1v1 on a quiz; the first correct answer takes the item. A scripted bot steps in when nobody is queued. |
 | Lab, picks | Publishing pipeline: DRAFT → REVIEW (AI pre-review) → LAB → CURATOR_PICK → EDITOR_PICK → FEATURED; side states UNLISTED, REMOVED. |
-| Guest | A user created without an email to play before signing up; upgraded in place on Google or Apple sign-in. |
+| Guest | A user created without an email to play before signing up; upgraded in place on Google or Apple sign-in, or by email through `auth/guest/upgrade`. |
 | Daily Dose | One quiz per day per language plus three missions. |
 
 ## 2. Environments and local setup
@@ -103,10 +103,11 @@ All routes are under `/api/auth`. Tokens are RS256 JWTs; public keys at `GET /ap
 | Email login | `POST login { email, password }` → session, or `{ requiresVerification: true, email, message }` (a new OTP was sent), or 401 `INVALID_CREDENTIALS`. After five failures the account is locked for 15 minutes: 403 `ACCOUNT_LOCKED` with `params.mins`, even with the right password. A banned user gets 403 `ACCOUNT_SUSPENDED` (or `ACCOUNT_SUSPENDED_REASON` with `params.reason`). |
 | Google | Native Google Sign-In → `POST google/mobile { idToken, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Send `ageConfirmed: true` after the age gate on first sign-in. |
 | Apple | Sign in with Apple → `POST apple/mobile { identityToken, fullName?, guestUserId?, ageConfirmed? }` → session + `isNewUser`. |
-| Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in so progress carries over: the guest is upgraded in place when that Google or Apple identity (and its email) has no account yet (`isNewUser: true`); when an account already exists the guest's progress is not merged. 403 `GUEST_PLAY_OFF` when the `guest_play` flag is off. Guests cannot publish, enter leaderboards, add collaborators, comment or send friend requests (`GUEST_RESTRICTED`). |
+| Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in so progress carries over: the guest is upgraded in place when that Google or Apple identity (and its email) has no account yet (`isNewUser: true`); when an account already exists the guest's progress is not merged. 403 `GUEST_PLAY_OFF` when the `guest_play` flag is off. Guests cannot publish, enter leaderboards, request AI drafts, subscribe, comment or send friend requests (`GUEST_RESTRICTED`). |
+| Guest → email | With the guest's bearer: `POST guest/upgrade { name, email, password, ageConfirmed: true, locale?, country?, signupSource? }` → `{ requiresVerification: true, email }` and a code by email → `POST guest/upgrade/verify { otp }` → a session for the **same `user.id`** with `isGuest: false` (XP, plays, rooms and friends are kept; the guest's tokens stay valid). `POST guest/upgrade/resend` mails a new code. Nothing exists under the email until the code is confirmed, the guest keeps playing meanwhile, and a second `guest/upgrade` replaces the first. Errors: 403 `NOT_A_GUEST`, 409 `EMAIL_ALREADY_REGISTERED` (at the request, or at the code when the email was registered meanwhile), 400 `DISPOSABLE_EMAIL`, 400 `OTP_INVALID`, 403 `OTP_LOCKED`. `register` from a guest still creates a separate empty account: use this flow instead. |
 | Refresh | `POST refresh { refreshToken }` → a full session (`{ user, accessToken, refreshToken }`). Access lasts 6 h, refresh 30 d. **Each refresh token is single-use**: store the new one immediately. Reusing an old one, or one revoked by logout, returns 401 (`REFRESH_INVALID`, `REFRESH_REVOKED`, `REFRESH_NOT_REFRESH`, `SESSION_SIGNED_OUT`) → go to sign-in. A refresh token used as a bearer is 401 `REFRESH_AS_ACCESS`. |
 | Logout | `POST logout { refreshToken?, everywhere? }` (bearer required). With `refreshToken` that token is revoked; with `everywhere: true` every refresh and access token issued before now is revoked (401 `SESSION_SIGNED_OUT` on REST, `reason: session signed out` at the socket handshake). Clear local tokens afterwards. |
-| Profile | `GET me`, `PATCH me { name?, username?, avatarUrl?, bio?, locale?, country?, timezone?, pushEnabled?, leaguesEnabled? }`. |
+| Profile | `GET me`, `PATCH me { name?, username?, avatarMediaId?, avatarUrl?, bio?, locale?, country?, timezone?, pushEnabled?, leaguesEnabled? }`. The picture is set with `avatarMediaId` (a `READY` image the caller uploaded, section 10) and read as `avatarUrl`; `avatarMediaId: null` or `avatarUrl: null` removes it, and any other `avatarUrl` is 400 `VALIDATION`. |
 | Password | `POST forgot-password { email }` → code by email → `POST reset-password { email, code, password }` (8–128 characters). A wrong code is 400 `OTP_INVALID`; five wrong codes, counted together with sign-up `verify-otp`, lock both for 15 minutes (403 `OTP_LOCKED`, `params.mins`). |
 | Delete | `DELETE account { confirmation: "DELETE MY ACCOUNT" }`. |
 | Anti-bot | `GET pow/challenge` → `{ enabled: false }` or `{ enabled: true, challenge: { algorithm, challenge, salt, maxnumber, signature } }` (Altcha-style proof of work, `signup_pow` flag); when enabled find `number`, then send `powSolution` = base64 of the JSON `{ algorithm, challenge, number, salt, signature }` on register. Send a Turnstile token only when the `signup_captcha` flag is on. A missing `signup_*` flag counts as on. |
@@ -132,10 +133,10 @@ when the request carries a valid access token and per IP otherwise (a refresh, e
 token counts as anonymous); responses carry `X-RateLimit-{Limit,Remaining,Reset}-{short,medium,long}`
 headers (one set per window); 429 `RATE_LIMITED` on a breach, with `Retry-After-<window>`
 rather than a plain `Retry-After`. Request bodies reject unknown fields (400 `VALIDATION`); `GET modes?format=` rejects an
-unknown format the same way. Register is 3 per 10 s and 10 per hour; guest sessions 3 per minute and 20 per hour;
+unknown format the same way. Register and `guest/upgrade` are 3 per 10 s and 10 per hour; guest sessions 3 per minute and 20 per hour;
 play submissions (`POST quizzes/:id/plays`) 10 per 10 s and 300 per hour; login 5 per 10 s and 60
-per hour; `resend-otp` and `forgot-password` 2 per minute and 8 per hour; `verify-otp` 5 per
-minute and 40 per hour; `reset-password` 5 per minute and 20 per hour; `google/mobile` and
+per hour; `resend-otp`, `guest/upgrade/resend` and `forgot-password` 2 per minute and 8 per hour;
+`verify-otp` and `guest/upgrade/verify` 5 per minute and 40 per hour; `reset-password` 5 per minute and 20 per hour; `google/mobile` and
 `apple/mobile` 5 per 10 s and 30 per hour.
 
 Locales: `ar-EG` (default), `ar`, `en`; see §4.1 Localization. Send `Accept-Language` on every
@@ -163,7 +164,7 @@ Route index (request bodies in `contracts/openapi.json`, response shapes in the 
 
 | Area | Routes |
 |---|---|
-| Auth | `POST auth/register`, `verify-otp`, `resend-otp`, `login`, `refresh`, `logout`, `guest`, `google/mobile`, `apple/mobile`, `forgot-password`, `reset-password`; `GET/PATCH auth/me`; `DELETE auth/account`; `GET auth/jwks`, `auth/pow/challenge` |
+| Auth | `POST auth/register`, `verify-otp`, `resend-otp`, `login`, `refresh`, `logout`, `guest`, `guest/upgrade`, `guest/upgrade/verify`, `guest/upgrade/resend`, `google/mobile`, `apple/mobile`, `forgot-password`, `reset-password`; `GET/PATCH auth/me`; `DELETE auth/account`; `GET auth/jwks`, `auth/pow/challenge` |
 | Catalogue | `GET quizzes`, `quizzes/:id`, `quizzes/:id/leaderboard`, `quizzes/:id/bingo-card`; `GET categories`, `maps`, `maps/:ref`; `GET search`, `discover`, `discover/random`, `creators/:username`; `GET feature-flags` |
 | Play | `POST quizzes/:id/check`, `quizzes/:id/plays`, `quizzes/:id/disputes`; `GET me/plays`; `POST recognition/handwriting`, `recognition/voice` |
 | Community | `GET/POST quizzes/:id/comments`, `DELETE comments/:id`, `PUT quizzes/:id/rating`, `POST/DELETE quizzes/:id/favorite`, `GET me/favorites`, `POST reports` |
@@ -171,7 +172,7 @@ Route index (request bodies in `contracts/openapi.json`, response shapes in the 
 | Playlists | `GET/POST playlists`, `GET playlists/mine`, `GET/PATCH/DELETE playlists/:id` |
 | AI packs | `POST packs/ai`, `GET packs/ai/mine`, `GET packs/ai/:id`, `POST packs/ai/:id/feedback` |
 | Studio | `GET/POST studio/quizzes`, `GET/DELETE studio/quizzes/:id`, `PUT …/draft`, `POST …/publish`, `POST …/ai-draft`, `GET …/analytics`, `GET/POST …/collaborators`, `DELETE …/collaborators/:userId`, `GET …/versions`, `GET …/versions/:n`, `POST …/versions/:n/restore`; `POST studio/imports/parse`, `imports/document`, `imports/photo`, `imports/voice`; `POST studio/aliases`, `studio/grid/slots`, `studio/grid/clues`, `studio/images/:mediaId/suggest`; `GET studio/voices`, `POST studio/tts` |
-| Media | `POST media/presign`, `media/:id/complete`; `GET/DELETE media/:id` |
+| Media | `POST media/presign`, `media/:id/complete`; `GET/DELETE media/:id`; `GET media/:id/avatar` |
 | Rooms and matches | `POST rooms`, `GET rooms/mine`, `rooms/public`, `rooms/code/:code`, `rooms/:id`; `POST rooms/:id/invites`, `rooms/:id/start`, `rooms/:id/close`; `GET invites/:code`; `GET matches/:id`; `POST rooms/:id/livekit/token`, `rooms/:id/livekit/mute`, `rooms/:id/livekit/kick` |
 | Social and push | `GET social/friends`, `DELETE social/friends/:userId`, `GET/POST social/requests`, `POST social/requests/:id/accept`, `…/decline`, `POST/DELETE social/block/:userId`, `GET social/users`, `social/presence`, `POST social/invite-link`, `social/invite-link/:code/accept`; `POST push/devices`, `DELETE push/devices/:token` |
 | Gamification | `GET me/progress`, `me/streak`, `me/badges`, `leagues/me`, `POST leagues/preference`, `GET daily` |
@@ -459,15 +460,18 @@ Connection:
 
 Rooms:
 - Create with `POST /api/rooms { title?, lang?, visibility?, settings? }` → `{ room: { id, code, settings, … } }`;
-  settings are `maxPlayers` (2–12, plan-limited: 8 free), `maxSpectators` (≤ 50), `videoEnabled`
-  (forced off in PUBLIC rooms), `allowLateJoin`, `lang`, `hostVoice`, `autoRematch`, and the lobby
+  settings are `maxPlayers` (2–12, or `null` for no limit; plan-limited: 8 free, no limit on Pro),
+  `maxSpectators` (≤ 50), `videoEnabled` (forced off in PUBLIC rooms and in rooms with no player
+  limit), `allowLateJoin`, `lang`, `hostVoice`, `autoRematch`, and the lobby
   preview `nextQuizId` / `nextModeId` / `nextDifficulty` (nullable; what the host intends to start, shown
   to everyone through `room:settings_changed`; `room:start` still names the quiz and mode;
   `nextDifficulty` is `EASY | MEDIUM | HARD | RANDOM`)
   (`contracts/schemas/room-settings.schema.json`).
 - Join with `room:join { roomId }` or `{ code, inviteCode? }` → `{ snapshot: RoomState, match }`.
   `RoomState` = `{ room, players[], spectators[], me: { role } }`; members beyond `maxPlayers` or
-  arriving during a match with `allowLateJoin` off become spectators.
+  arriving during a match with `allowLateJoin` off become spectators. A room with no limit
+  (`maxPlayers: null`) still stops seating players at a server ceiling the app is not told
+  (100 by default); show such a room as having no limit and expect late arrivals as spectators.
 - Host-only: `room:settings { roomId, patch }`, `room:kick`, `room:promote { userId, role }`
   (works mid-match: the player joins the running match and scores from the current item on;
   listen for `match:player_joined` or `match:role_changed`), `room:start { roomId, quizId, modeId, kind?, difficulty? }`
@@ -581,8 +585,8 @@ Connect with `livekit_client` using `url` and `token`. Players publish microphon
 when `videoAllowed`), spectators only subscribe. `policy` carries the plan's limits
 (`maxVideoHeight` 360 free / 720 Pro, simulcast, adaptive stream, dynacast) and the rule to
 drop to audio-only after 5 s of poor connection quality. The LiveKit room is per social room
-(`room-<roomId>`) and survives rematches, so keep the call up between matches. Public rooms are
-audio-only. Host controls: `POST /api/rooms/:id/livekit/mute { userId? }` (everyone when omitted)
+(`room-<roomId>`) and survives rematches, so keep the call up between matches. Public rooms and
+rooms with no player limit (`maxPlayers: null`) are audio-only. Host controls: `POST /api/rooms/:id/livekit/mute { userId? }` (everyone when omitted)
 and `POST /api/rooms/:id/livekit/kick { userId }`; the socket event `media:muted` tells the
 muted side. Mirror mic and camera toggles with `media:state`; `media:participant { userId, joined }`
 tells you who joined or left the call. When LiveKit is not configured the token call returns
@@ -608,6 +612,14 @@ same per item. Host-voiced prompts: `GET /api/studio/voices`,
 `POST /api/studio/tts { text, voice?, style?, lang? }` → an audio asset plus a ready `mediaRef`
 to put in the document. Maps: `GET /api/maps`, `GET /api/maps/:ref` (regions + `svgUrl`);
 bundled maps are `world`, `arab-world`, `egypt-governorates`, `saudi-regions` and `africa`.
+
+Profile picture: upload an image as above (a square around 512 px is enough), then
+`PATCH /api/auth/me { avatarMediaId }`. Every payload shows it as `avatarUrl`, which is
+`<API>/api/media/<id>/avatar`: a public link that redirects (302) to the 200 px WebP thumbnail
+and, unlike asset URLs, never expires, so cache by it. A new picture has a new id and therefore
+a new link. Setting a new picture deletes the asset it replaces, and `DELETE /api/media/:id` of
+the asset in use removes the picture, so use a dedicated upload for the avatar. A picture
+rejected by moderation never becomes `READY` and is refused with 400 `MEDIA_NOT_READY`.
 
 ## 11. Studio
 
@@ -824,12 +836,12 @@ later without a migration. Read entitlements from the server, never from a hard-
 
 | Call | Returns |
 |---|---|
-| `GET /api/subscription/me` | `{ planSlug, capabilities, maxPlayers, aiDraftsPerDay, maxVideoHeight, subscription }`; `subscription` is `null` or `{ planSlug, status, provider, billingCycle, currentPeriodEnd, cancelledAt, paidAccess }`. Use `maxPlayers` to cap the room-size picker; `capabilities` says which of `videoHd`, `biggerRooms`, `unlimitedAiDrafts`, `creatorAnalytics`, `customHostVoice`, `earlyEvents` the user holds. |
-| `GET /api/subscription/plans` | Catalogue for the future paywall (public, bearer optional): `{ plans: [{ slug, name, nameEn, nameAr, description, descriptionAr, price, annualPrice?, features, featuresAr, limits }], dayPasses: [{ slug, name, nameEn, nameAr, price, days }] }`. `name`, `description` and `features` are already in your locale; `limits` holds `maxPlayers`, `aiDraftsPerDay`, `maxVideoHeight` and one boolean per capability key. Prices are EGP. |
+| `GET /api/subscription/me` | `{ planSlug, capabilities, maxPlayers, aiDraftsPerDay, maxVideoHeight, subscription }`; `subscription` is `null` or `{ planSlug, status, provider, billingCycle, currentPeriodEnd, cancelledAt, paidAccess }`. Use `maxPlayers` to cap the room-size picker: a number is the largest room the plan allows, `null` means the plan has no limit, so offer 2–12 and "no limit" (sent as `maxPlayers: null`); `capabilities` says which of `videoHd`, `biggerRooms`, `unlimitedAiDrafts`, `creatorAnalytics`, `customHostVoice`, `earlyEvents` the user holds. |
+| `GET /api/subscription/plans` | Catalogue for the future paywall (public, bearer optional): `{ plans: [{ slug, name, nameEn, nameAr, description, descriptionAr, price, annualPrice?, features, featuresAr, limits }], dayPasses: [{ slug, name, nameEn, nameAr, price, days }] }`. `name`, `description` and `features` are already in your locale; `limits` holds `maxPlayers` (`null` = no limit), `aiDraftsPerDay`, `maxVideoHeight` and one boolean per capability key. Prices are EGP. |
 | `POST /api/subscription/checkout { provider: 'REVENUECAT'\|'PAYMOB', planSlug?, billing?: 'monthly'\|'annual', passSlug? }` | `{ checkoutUrl, checkoutId }`. Send `planSlug` (with `billing`, default `monthly`) for a subscription or `passSlug` for a day pass; neither is 400 `CHECKOUT_TARGET_REQUIRED`, an unknown or free plan 400 `PLAN_NOT_FOUND`, an unknown pass 400 `PASS_NOT_FOUND`. 403 `PAYMENTS_OFF` unless both `subscription` and the provider's flag (`payment_revenuecat`, `payment_paymob`) are explicitly on. Paymob: open `checkoutUrl` in a web view. RevenueCat: the app runs the store purchase and the backend learns about it from the RevenueCat webhook. |
 | `POST /api/subscription/cancel` | `{ status: 'CANCELLED', accessUntil }`; Paymob subscriptions cancel at period end. Store subscriptions answer 400 `MANAGE_IN_STORE` (open the OS subscription screen); nothing to cancel is 404 `NO_ACTIVE_SUBSCRIPTION`. |
 
-Errors that mean "upgrade": `ROOM_SIZE_PLAN` (room bigger than the plan allows),
+Errors that mean "upgrade": `ROOM_SIZE_PLAN` (room bigger than the plan allows, or no limit asked on a plan that has one; `params.max` is the plan's limit),
 `AI_DRAFT_QUOTA` (daily AI drafts used). `PAYMENTS_OFF` means checkout is not open yet. Paid access holds while `subscription.status` is
 `ACTIVE`, or `CANCELLED` / `PAST_DUE` with `currentPeriodEnd` in the future.
 
@@ -867,7 +879,9 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.8 | AI packs: request, poll or `pack_ready`, play with `context: "PACK"`, feedback (`test/e2e/packs.e2e-spec.ts`). |
 | v0.9 | Party: host referees, confidence picks, `match:next` / `match:override`, voted and wagered finale, `match_starting` push to offline members, lobby preview `nextQuizId` / `nextModeId` (`test/e2e/socket-party.e2e-spec.ts`, `rooms`). |
 | v0.10 | Difficulty levels: an EASY / MEDIUM / HARD / RANDOM picker on every mode, `difficulty` on plays and `room:start`, lobby `nextDifficulty`, `match:started.difficulty`, content preference on `discover/random`, the quiz list and AI packs (`test/e2e/quiz.e2e-spec.ts`, `socket-room`, `discovery-taxonomy`). |
-| v0.11 (current) | A category chip on every quiz card from the card's own `category` object; the player level and its bar from `GET me/progress`, a level-up from a play result's `progress.level` (`test/e2e/discovery-taxonomy.e2e-spec.ts`, `gamification`, `quiz`, `playlists`, `packs`, `community`). |
+| v0.11 | A category chip on every quiz card from the card's own `category` object; the player level and its bar from `GET me/progress`, a level-up from a play result's `progress.level` (`test/e2e/discovery-taxonomy.e2e-spec.ts`, `gamification`, `quiz`, `playlists`, `packs`, `community`). |
+| v0.12 | Open the app as a guest with no sign-in screen; a guest signs up by email and keeps the same account (`guest/upgrade`); a profile picture uploaded through media and set with `avatarMediaId` (`test/e2e/auth.e2e-spec.ts`, `media-files.e2e-spec.ts`). |
+| v0.13 (current) | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 
 Running the suites: `npm run test:e2e` (or one file: `npx jest --config test/jest-e2e.json
 --runInBand test/e2e/socket-match`) with Postgres and Redis from `docker compose`; no API process
@@ -897,8 +911,8 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `AI_PACKS_OFF`, `AI_PACK_PENDING`, `PACK_NOT_FOUND`, `QUIZ_NOT_IN_PACK`, `CATEGORY_NOT_FOUND` | AI packs | flag off (hide the entry point); a pack is already being built (show it); not yours or expired; feedback for a quiz outside the pack; unknown `categoryId` |
 | `INVALID_ROOM_SETTINGS`, `PUBLIC_ROOMS_OFF`, `CANNOT_KICK_SELF`, `JOIN_ROOM_FIRST`, `INVITE_EXPIRED`, `MATCH_NOT_FOUND`, `QUIZ_HAS_NO_ITEMS` | rooms and matches | settings `errors[]`; public rooms off; host kicked themselves; invite from outside the room; dead invite or friend link; unknown match; quiz without items |
 | `SHOWDOWN_QUIZ_UNAVAILABLE`, `LIVEKIT_JOIN_ROOM_FIRST` | Showdown, calls | the requested quiz cannot be played 1v1; join the room before asking for a call token |
-| `UPLOAD_MISSING`, `UNSUPPORTED_MIME`, `FILE_TOO_LARGE`, `MEDIA_NOT_FOUND`, `NOT_MEDIA_OWNER`, `MAP_NOT_FOUND` | media and maps | complete after the PUT; exact MIME list in section 10; size limit; unknown asset; not your asset; unknown map |
-| `ACCOUNT_LOCKED`, `OTP_LOCKED`, `OTP_INVALID`, `SIGNUP_VELOCITY`, `REFRESH_REVOKED`, `SESSION_SIGNED_OUT` | auth | section 3 |
+| `UPLOAD_MISSING`, `UNSUPPORTED_MIME`, `FILE_TOO_LARGE`, `MEDIA_NOT_FOUND`, `NOT_MEDIA_OWNER`, `MEDIA_NOT_READY`, `MAP_NOT_FOUND` | media and maps | complete after the PUT; exact MIME list in section 10; size limit; unknown asset; not your asset; a profile picture must be a `READY` image; unknown map |
+| `ACCOUNT_LOCKED`, `OTP_LOCKED`, `OTP_INVALID`, `SIGNUP_VELOCITY`, `REFRESH_REVOKED`, `SESSION_SIGNED_OUT`, `NOT_A_GUEST` | auth | section 3; `NOT_A_GUEST`: the caller already has an account, so `guest/upgrade` does not apply |
 | `ERROR` | sockets | an unexpected server failure; retry or resync |
 | `HTTP_<status>` | sockets | only for a body without a code; rooms, matches and quizzes answer specific `*_NOT_FOUND` codes |
 

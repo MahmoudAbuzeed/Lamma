@@ -59,6 +59,7 @@ export const envValidationSchema = Joi.object({
   LIVEKIT_API_KEY: optionalString,
   LIVEKIT_API_SECRET: optionalString,
   LIVEKIT_WEBHOOK_SECRET: optionalString,
+  ROOM_PLAYER_CEILING: Joi.number().integer().min(12).default(100),
 
   MEDIA_DRIVER: Joi.string().valid('auto', 'local', 's3').default('auto'),
   LOCAL_MEDIA_DIR: Joi.string().default('.data/media'),

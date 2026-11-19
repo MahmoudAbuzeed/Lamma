@@ -1,6 +1,6 @@
 import { HttpException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { AuthService } from './auth.service';
+import { AuthService, guestUpgradeKey } from './auth.service';
 import { emailHash, hashIp } from '../common/utils/hash';
 import {
   makeAudit,
@@ -112,6 +112,13 @@ function setup(flagMap: Record<string, boolean> = {}) {
     verify: jest.fn().mockReturnValue(true),
     createChallenge: jest.fn().mockReturnValue(null),
   };
+  const media = {
+    assertAvatarAsset: jest.fn().mockResolvedValue(undefined),
+    avatarUrl: jest.fn(
+      (id: string) => `http://api.test/api/media/${id}/avatar`,
+    ),
+    remove: jest.fn().mockResolvedValue({ removed: true }),
+  };
   const service = new AuthService(
     prisma as any,
     redis as any,
@@ -122,6 +129,7 @@ function setup(flagMap: Record<string, boolean> = {}) {
     flags as any,
     turnstile as any,
     pow as any,
+    media as any,
   );
   return {
     service,
@@ -134,6 +142,7 @@ function setup(flagMap: Record<string, boolean> = {}) {
     flags,
     turnstile,
     pow,
+    media,
   };
 }
 
@@ -340,6 +349,20 @@ describe('AuthService', () => {
       const { service } = setup();
       const err = await failure(service.verifyOtp('x@test.local', '123456'));
       expect(err).toMatchObject({ status: 400, code: 'OTP_INVALID' });
+    });
+
+    it('treats a guest as unknown and counts nothing against it', async () => {
+      const { service, users } = setup();
+      users.insert({
+        id: 'g1',
+        email: 'guest+g1@guest.invalid',
+        isGuest: true,
+      });
+      const err = await failure(
+        service.verifyOtp('guest+g1@guest.invalid', '000000'),
+      );
+      expect(err).toMatchObject({ status: 400, code: 'OTP_INVALID' });
+      expect(users.rows[0].failedOtpAttempts).toBe(0);
     });
 
     it('counts a wrong code and locks on the fifth', async () => {
@@ -669,6 +692,253 @@ describe('AuthService', () => {
     });
   });
 
+  describe('guest upgrade', () => {
+    const ME = { id: 'g1', isGuest: true, locale: 'ar-EG' };
+    const UP = {
+      name: 'Omar',
+      email: 'Omar.Up@Example.com',
+      password: 'Passw0rd!',
+      ageConfirmed: true,
+    };
+
+    function guest(over: Row = {}) {
+      const s = setup();
+      s.users.insert({
+        id: 'g1',
+        email: 'guest+g1@guest.invalid',
+        name: 'Guest',
+        isGuest: true,
+        xp: 40,
+        ...over,
+      });
+      return s;
+    }
+
+    async function held(s: ReturnType<typeof setup>): Promise<Row | null> {
+      const raw = await s.redis.client.get(guestUpgradeKey('g1'));
+      return raw ? (JSON.parse(raw) as Row) : null;
+    }
+
+    it('is refused for an account that is not a guest', async () => {
+      const { service, users } = setup();
+      users.insert({ id: 'u1', email: 'u@test.local' });
+      const member = { id: 'u1', isGuest: false, locale: 'en' };
+      for (const p of [
+        service.requestGuestUpgrade(member, UP),
+        service.resendGuestUpgrade(member),
+        service.confirmGuestUpgrade('u1', '123456'),
+        service.confirmGuestUpgrade('missing', '123456'),
+      ])
+        expect(await failure(p)).toMatchObject({
+          status: 403,
+          code: 'NOT_A_GUEST',
+        });
+    });
+
+    it('refuses a disposable email and one that is already registered', async () => {
+      const s = guest();
+      s.users.insert({
+        email: 'OmarTest@gmail.com',
+        normalizedEmail: 'omartest@gmail.com',
+      });
+      expect(
+        await failure(
+          s.service.requestGuestUpgrade(ME, {
+            ...UP,
+            email: 'x@mailinator.com',
+          }),
+        ),
+      ).toMatchObject({ status: 400, code: 'DISPOSABLE_EMAIL' });
+      expect(
+        await failure(
+          s.service.requestGuestUpgrade(ME, {
+            ...UP,
+            email: 'omar.test+promo@googlemail.com',
+          }),
+        ),
+      ).toMatchObject({ status: 409, code: 'EMAIL_ALREADY_REGISTERED' });
+      expect(await held(s)).toBeNull();
+    });
+
+    it('holds the sign-up in Redis and leaves the guest row alone', async () => {
+      const s = guest();
+      s.prisma.signupAttempt.count.mockResolvedValue(99);
+      const res = await s.service.requestGuestUpgrade(
+        ME,
+        { ...UP, country: 'eg' },
+        { ip: '1.2.3.4', locale: 'en' },
+      );
+      expect(res).toEqual({
+        message: expect.any(String),
+        email: UP.email,
+        requiresVerification: true,
+      });
+      const pending = await held(s);
+      expect(pending).toMatchObject({
+        email: UP.email,
+        normalizedEmail: 'omar.up@example.com',
+        password: 'hashed:Passw0rd!',
+        name: 'Omar',
+        country: 'EG',
+        locale: 'en',
+      });
+      expect(pending!.otp).toMatch(/^\d{6}$/);
+      expect(s.redis.client.set).toHaveBeenCalledWith(
+        guestUpgradeKey('g1'),
+        expect.any(String),
+        'EX',
+        600,
+      );
+      expect(s.mail.sendOtpEmail).toHaveBeenCalledWith(
+        UP.email,
+        'Omar',
+        pending!.otp,
+        'en',
+      );
+      expect(s.users.rows).toHaveLength(1);
+      expect(s.users.rows[0]).toMatchObject({
+        email: 'guest+g1@guest.invalid',
+        isGuest: true,
+        emailVerificationToken: null,
+      });
+      // The guest already counted toward the IP limit when it was created.
+      expect(s.prisma.signupAttempt.count).not.toHaveBeenCalled();
+      expect(s.prisma.signupAttempt.create).not.toHaveBeenCalled();
+    });
+
+    it('lets a second request replace the first, so a typo is not kept', async () => {
+      const s = guest();
+      await s.service.requestGuestUpgrade(ME, {
+        ...UP,
+        email: 'typo@test.local',
+      });
+      await s.service.requestGuestUpgrade(ME, UP);
+      expect((await held(s))!.email).toBe(UP.email);
+      expect(s.users.rows).toHaveLength(1);
+    });
+
+    it('resends a fresh code for the held sign-up, and nothing without one', async () => {
+      const s = guest();
+      await s.service.resendGuestUpgrade(ME);
+      expect(s.mail.sendOtpEmail).not.toHaveBeenCalled();
+      await s.service.requestGuestUpgrade(ME, UP);
+      const first = (await held(s))!.otp;
+      let next = first;
+      for (let i = 0; i < 5 && next === first; i++) {
+        await s.service.resendGuestUpgrade(ME);
+        next = (await held(s))!.otp;
+      }
+      expect(next).not.toBe(first);
+      expect(s.mail.sendOtpEmail).toHaveBeenLastCalledWith(
+        UP.email,
+        'Omar',
+        next,
+        'ar-EG',
+      );
+    });
+
+    it('counts a wrong or missing code and locks on the fifth', async () => {
+      const s = guest();
+      expect(
+        await failure(s.service.confirmGuestUpgrade('g1', '123456')),
+      ).toMatchObject({ status: 400, code: 'OTP_INVALID' });
+      expect(s.users.rows[0].failedOtpAttempts).toBe(1);
+      await s.service.requestGuestUpgrade(ME, UP);
+      const { otp } = (await held(s))!;
+      const wrong = otp === '000000' ? '111111' : '000000';
+      for (let i = 2; i <= 5; i++)
+        await failure(s.service.confirmGuestUpgrade('g1', wrong));
+      expect(minutesFromNow(s.users.rows[0].otpLockedUntil)).toBeCloseTo(15, 0);
+      expect(
+        await failure(s.service.confirmGuestUpgrade('g1', otp)),
+      ).toMatchObject({ status: 403, code: 'OTP_LOCKED' });
+      expect(s.users.rows[0].isGuest).toBe(true);
+    });
+
+    it('turns the guest into an account with the same id and progress', async () => {
+      const s = guest({ failedOtpAttempts: 2 });
+      await s.service.requestGuestUpgrade(ME, {
+        ...UP,
+        locale: 'en',
+        signupSource: 'ad',
+      });
+      const { otp } = (await held(s))!;
+      const res = await s.service.confirmGuestUpgrade('g1', otp, {
+        ip: '1.2.3.4',
+      });
+      expect(s.users.rows).toHaveLength(1);
+      expect(s.users.rows[0]).toMatchObject({
+        id: 'g1',
+        email: UP.email,
+        normalizedEmail: 'omar.up@example.com',
+        password: 'hashed:Passw0rd!',
+        name: 'Omar',
+        locale: 'en',
+        signupSource: 'ad',
+        isGuest: false,
+        isEmailVerified: true,
+        failedOtpAttempts: 0,
+        otpLockedUntil: null,
+        xp: 40,
+      });
+      expect(s.users.rows[0].ageConfirmedAt).toBeInstanceOf(Date);
+      expect(res.user).toMatchObject({
+        id: 'g1',
+        email: UP.email,
+        isGuest: false,
+        xp: 40,
+      });
+      expect(s.jwt.decode(res.accessToken)).toMatchObject({ sub: 'g1' });
+      expect(await held(s)).toBeNull();
+      expect(s.mail.sendWelcomeEmail).toHaveBeenCalledWith(
+        UP.email,
+        'Omar',
+        'en',
+      );
+      expect(s.prisma.signupAttempt.create).not.toHaveBeenCalled();
+      // The same person can now log in with the password they chose.
+      const login = await s.service.login({
+        email: UP.email,
+        password: UP.password,
+      });
+      expect((login as Row).user.id).toBe('g1');
+    });
+
+    it('keeps the guest locale when the request names none', async () => {
+      const s = guest({ locale: 'ar' });
+      await s.service.requestGuestUpgrade({ ...ME, locale: 'ar' }, UP);
+      const { otp } = (await held(s))!;
+      await s.service.confirmGuestUpgrade('g1', otp);
+      expect(s.users.rows[0].locale).toBe('ar');
+    });
+
+    it('answers 409 and drops the held sign-up when the email was taken meanwhile', async () => {
+      const s = guest();
+      await s.service.requestGuestUpgrade(ME, UP);
+      const { otp } = (await held(s))!;
+      s.prisma.user.update.mockRejectedValueOnce(
+        Object.assign(new Error('unique'), { code: 'P2002' }),
+      );
+      expect(
+        await failure(s.service.confirmGuestUpgrade('g1', otp)),
+      ).toMatchObject({ status: 409, code: 'EMAIL_ALREADY_REGISTERED' });
+      expect(await held(s)).toBeNull();
+      expect(s.users.rows[0].isGuest).toBe(true);
+    });
+
+    it('answers NOT_A_GUEST when the row stopped being a guest mid-request', async () => {
+      const s = guest();
+      await s.service.requestGuestUpgrade(ME, UP);
+      const { otp } = (await held(s))!;
+      s.prisma.user.update.mockRejectedValueOnce(
+        Object.assign(new Error('gone'), { code: 'P2025' }),
+      );
+      expect(
+        await failure(s.service.confirmGuestUpgrade('g1', otp)),
+      ).toMatchObject({ status: 403, code: 'NOT_A_GUEST' });
+    });
+  });
+
   describe('social login', () => {
     const google = { email: 'g@test.local', name: 'G', googleId: 'gid-1' };
 
@@ -977,6 +1247,81 @@ describe('AuthService', () => {
       });
       await service.updateProfile('a', { country: '' });
       expect(users.rows[0].country).toBeNull();
+    });
+
+    it('updateProfile sets the picture from an uploaded asset', async () => {
+      const { service, users, media } = setup();
+      users.insert({ id: 'a', email: 'a@test.local' });
+      const res = await service.updateProfile('a', { avatarMediaId: 'm1' });
+      expect(media.assertAvatarAsset).toHaveBeenCalledWith('a', 'm1');
+      expect(users.rows[0]).toMatchObject({
+        avatarMediaId: 'm1',
+        avatarUrl: 'http://api.test/api/media/m1/avatar',
+      });
+      expect(res.avatarUrl).toBe('http://api.test/api/media/m1/avatar');
+      expect(media.remove).not.toHaveBeenCalled();
+    });
+
+    it('updateProfile refuses an asset the media service rejects', async () => {
+      const { service, users, media } = setup();
+      users.insert({ id: 'a', email: 'a@test.local', avatarMediaId: 'old' });
+      media.assertAvatarAsset.mockRejectedValue(new Error('not yours'));
+      await expect(
+        service.updateProfile('a', { avatarMediaId: 'm1' }),
+      ).rejects.toThrow('not yours');
+      expect(users.rows[0].avatarMediaId).toBe('old');
+      expect(media.remove).not.toHaveBeenCalled();
+    });
+
+    it('updateProfile deletes the picture it replaces, not the same one again', async () => {
+      const { service, users, media } = setup();
+      users.insert({
+        id: 'a',
+        email: 'a@test.local',
+        avatarMediaId: 'old',
+        avatarUrl: 'http://api.test/api/media/old/avatar',
+      });
+      await service.updateProfile('a', { avatarMediaId: 'new' });
+      expect(media.remove).toHaveBeenCalledWith('a', 'old');
+      media.remove.mockClear();
+      await service.updateProfile('a', { avatarMediaId: 'new' });
+      expect(media.remove).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['avatarMediaId: null', { avatarMediaId: null }],
+      ['avatarUrl: null', { avatarUrl: null }],
+    ])('updateProfile clears the picture with %s', async (_label, patch) => {
+      const { service, users, media } = setup();
+      users.insert({
+        id: 'a',
+        email: 'a@test.local',
+        avatarMediaId: 'old',
+        avatarUrl: 'http://api.test/api/media/old/avatar',
+      });
+      await service.updateProfile('a', patch);
+      expect(users.rows[0]).toMatchObject({
+        avatarMediaId: null,
+        avatarUrl: null,
+      });
+      expect(media.remove).toHaveBeenCalledWith('a', 'old');
+    });
+
+    it('updateProfile leaves the picture alone when it is not mentioned', async () => {
+      const { service, users, media } = setup();
+      users.insert({
+        id: 'a',
+        email: 'a@test.local',
+        avatarMediaId: 'old',
+        avatarUrl: 'keep',
+      });
+      await service.updateProfile('a', { bio: 'hi' });
+      expect(users.rows[0]).toMatchObject({
+        avatarMediaId: 'old',
+        avatarUrl: 'keep',
+      });
+      expect(media.assertAvatarAsset).not.toHaveBeenCalled();
+      expect(media.remove).not.toHaveBeenCalled();
     });
   });
 

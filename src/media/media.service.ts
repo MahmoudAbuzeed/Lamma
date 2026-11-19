@@ -69,6 +69,7 @@ export interface PreloadEntry {
 export class MediaService implements OnModuleInit {
   private readonly logger = new Logger(MediaService.name);
   readonly storage: StorageDriver | null;
+  private readonly apiPublicUrl: string;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -85,6 +86,7 @@ export class MediaService implements OnModuleInit {
     const apiPublicUrl = (
       config.get<string>('API_PUBLIC_URL') || 'http://localhost:3100'
     ).replace(/\/$/, '');
+    this.apiPublicUrl = apiPublicUrl;
 
     if ((driver === 's3' || driver === 'auto') && s3Ready) {
       const endpoint = config.get<string>('S3_ENDPOINT') || undefined;
@@ -541,8 +543,47 @@ export class MediaService implements OnModuleInit {
     };
   }
 
+  // ─── Profile pictures ─────────────────────────────────────────────
+
+  /** Refuses anything but a READY image the caller uploaded. */
+  async assertAvatarAsset(userId: string, id: string): Promise<void> {
+    const asset = await this.owned(userId, id);
+    if (asset.kind !== 'IMAGE')
+      throw new BadRequestException(coded('NOT_AN_IMAGE'));
+    if (asset.status !== 'READY')
+      throw new BadRequestException(coded('MEDIA_NOT_READY'));
+  }
+
+  /**
+   * The value stored in `User.avatarUrl`. It never expires: the route behind
+   * it redirects to wherever the thumbnail lives right now, so a signed S3 URL
+   * can lapse without breaking the rooms and leaderboards that copied it.
+   */
+  avatarUrl(id: string): string {
+    return `${this.apiPublicUrl}/api/media/${id}/avatar`;
+  }
+
+  /** Where the avatar route sends the browser, or 404 for anything not shown. */
+  async avatarTarget(id: string): Promise<string> {
+    const asset = await this.prisma.mediaAsset.findUnique({ where: { id } });
+    const thumb = (asset?.variants as Record<string, string> | null)?.thumb;
+    if (
+      !asset ||
+      asset.kind !== 'IMAGE' ||
+      asset.status !== 'READY' ||
+      !thumb ||
+      !this.storage
+    )
+      throw new NotFoundException(coded('MEDIA_NOT_FOUND'));
+    return this.urlFor(thumb);
+  }
+
   async remove(userId: string, id: string) {
     const asset = await this.owned(userId, id);
+    await this.prisma.user.updateMany({
+      where: { id: userId, avatarMediaId: id },
+      data: { avatarMediaId: null, avatarUrl: null },
+    });
     if (this.storage) {
       const keys = [
         asset.s3Key,

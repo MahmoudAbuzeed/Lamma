@@ -93,7 +93,7 @@ describe('SubscriptionService', () => {
       entitlements.limitsFor.mockResolvedValue({
         planSlug: 'pro',
         capabilities: { biggerRooms: true },
-        maxPlayers: 12,
+        maxPlayers: null,
         aiDraftsPerDay: 1000,
         maxVideoHeight: 720,
         subscription: {
@@ -109,7 +109,7 @@ describe('SubscriptionService', () => {
       const me = await svc.me('u1');
       expect(me).toMatchObject({
         planSlug: 'pro',
-        maxPlayers: 12,
+        maxPlayers: null,
         subscription: {
           status: 'CANCELLED',
           currentPeriodEnd: end,

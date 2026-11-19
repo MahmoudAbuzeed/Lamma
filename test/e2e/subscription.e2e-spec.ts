@@ -88,7 +88,7 @@ describe('subscription and billing', () => {
         slug: 'pro',
         nameEn: 'Pro',
         name: 'برو',
-        limits: { maxPlayers: 12, biggerRooms: true },
+        limits: { maxPlayers: null, biggerRooms: true },
       });
       expect(res.body.dayPasses.map((d: any) => [d.slug, d.days])).toEqual([
         ['pass-3d', 3],
@@ -368,7 +368,7 @@ describe('subscription and billing', () => {
       let body = await me(u);
       expect(body).toMatchObject({
         planSlug: 'pro',
-        maxPlayers: 12,
+        maxPlayers: null,
         maxVideoHeight: 720,
         subscription: {
           planSlug: 'pro',
@@ -777,6 +777,12 @@ describe('subscription and billing', () => {
       const big = await c.post('/rooms', { settings: { maxPlayers: 12 } });
       expect(big.status).toBe(400);
       expect(big.body.code).toBe('ROOM_SIZE_PLAN');
+      const open = await c.post('/rooms', { settings: { maxPlayers: null } });
+      expect(open.status).toBe(400);
+      expect(open.body).toMatchObject({
+        code: 'ROOM_SIZE_PLAN',
+        params: { max: 8 },
+      });
 
       await rcWebhook({
         type: 'INITIAL_PURCHASE',
@@ -792,6 +798,39 @@ describe('subscription and billing', () => {
         const lk = await c.post(`/rooms/${room.body.room.id}/livekit/token`);
         expect(lk.status).toBe(201);
         expect(lk.body.policy.maxVideoHeight).toBe(720);
+      } finally {
+        await c.post(`/rooms/${room.body.room.id}/close`);
+      }
+    });
+
+    it('Pro opens a room with no player limit, and it is audio-only', async () => {
+      const u = await signUp(t);
+      const c = client(t, u);
+      await rcWebhook({
+        type: 'INITIAL_PURCHASE',
+        app_user_id: u.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: `tx-${uid()}`,
+        expiration_at_ms: Date.now() + 30 * DAY,
+      });
+      expect((await me(u)).maxPlayers).toBeNull();
+      const room = await c.post('/rooms', {
+        settings: { maxPlayers: null, videoEnabled: true },
+      });
+      expect(room.status).toBe(201);
+      expect(room.body.room.settings).toMatchObject({
+        maxPlayers: null,
+        videoEnabled: false,
+      });
+      try {
+        const lk = await c.post(`/rooms/${room.body.room.id}/livekit/token`);
+        expect(lk.status).toBe(201);
+        expect(lk.body).toMatchObject({
+          canPublish: true,
+          videoAllowed: false,
+        });
+        const state = await c.get(`/rooms/${room.body.room.id}`);
+        expect(state.body.room.settings.maxPlayers).toBeNull();
       } finally {
         await c.post(`/rooms/${room.body.room.id}/close`);
       }

@@ -20,7 +20,8 @@ import { voiceById } from '../tts/voices';
 import type { DifficultyChoice } from '../mode/difficulty';
 
 export interface RoomSettings {
-  maxPlayers: number;
+  /** Player seats; `null` is no limit, which the server ceiling still bounds. */
+  maxPlayers: number | null;
   maxSpectators: number;
   videoEnabled: boolean;
   allowLateJoin: boolean;
@@ -42,6 +43,12 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   lang: DEFAULT_LOCALE,
   autoRematch: false,
 };
+
+/**
+ * Seats in a room with no player limit unless `ROOM_PLAYER_CEILING` says otherwise.
+ * Every score update goes to every member, so one room cannot grow without bound.
+ */
+export const DEFAULT_ROOM_PLAYER_CEILING = 100;
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const PLAYER_SELECT = {
@@ -85,6 +92,7 @@ export interface RoomState {
 @Injectable()
 export class RoomService {
   private readonly linkBase: string;
+  private readonly playerCeiling: number;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -99,9 +107,16 @@ export class RoomService {
     this.linkBase = (
       config.get<string>('APP_LINK_BASE') || 'https://app.example.com'
     ).replace(/\/$/, '');
+    this.playerCeiling =
+      Number(config.get('ROOM_PLAYER_CEILING')) || DEFAULT_ROOM_PLAYER_CEILING;
   }
 
   // ─── Helpers ──────────────────────────────────────────────────────
+
+  /** Players a room seats before newcomers become spectators. */
+  playerSeats(settings: RoomSettings): number {
+    return settings.maxPlayers ?? this.playerCeiling;
+  }
 
   private code(): string {
     let s = '';
@@ -143,7 +158,10 @@ export class RoomService {
         coded('INVALID_ROOM_SETTINGS', undefined, { errors }),
       );
     const limits = await this.entitlements.limitsFor(hostId);
-    if (merged.maxPlayers > limits.maxPlayers) {
+    if (
+      limits.maxPlayers !== null &&
+      (merged.maxPlayers === null || merged.maxPlayers > limits.maxPlayers)
+    ) {
       throw new BadRequestException(
         coded('ROOM_SIZE_PLAN', { max: limits.maxPlayers }),
       );
@@ -151,6 +169,8 @@ export class RoomService {
     if (!this.flags.isEnabled('video_rooms')) merged.videoEnabled = false;
     // Public rooms stay audio-only until moderation tooling matures.
     if (visibility === 'PUBLIC') merged.videoEnabled = false;
+    // A video grid stops working past a dozen tiles, so a room with no limit is audio-only.
+    if (merged.maxPlayers === null) merged.videoEnabled = false;
     return merged;
   }
 
@@ -318,7 +338,7 @@ export class RoomService {
       const matchRunning = room.status === 'IN_MATCH';
       let role: MemberRole = 'PLAYER';
       if (
-        players >= settings.maxPlayers ||
+        players >= this.playerSeats(settings) ||
         (matchRunning && !settings.allowLateJoin)
       )
         role = 'SPECTATOR';
@@ -467,7 +487,7 @@ export class RoomService {
       const players = await this.prisma.roomMember.count({
         where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
       });
-      if (players >= settings.maxPlayers)
+      if (players >= this.playerSeats(settings))
         throw new BadRequestException(coded('ROOM_FULL'));
     }
     await this.prisma.roomMember.update({

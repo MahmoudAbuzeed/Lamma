@@ -1,7 +1,9 @@
 import {
+  Equals,
   IsBoolean,
   IsOptional,
   IsString,
+  IsUUID,
   Length,
   Matches,
   MaxLength,
@@ -19,10 +21,15 @@ export class UpdateProfileDto {
   @Matches(/^[a-z0-9_]{3,24}$/)
   username?: string;
 
+  /** Only `null` (remove the picture). A picture is set with `avatarMediaId`. */
   @IsOptional()
-  @IsString()
-  @MaxLength(2048)
-  avatarUrl?: string | null;
+  @Equals(null)
+  avatarUrl?: null;
+
+  /** A READY image asset the caller uploaded; `null` removes the picture. */
+  @IsOptional()
+  @IsUUID()
+  avatarMediaId?: string | null;
 
   @IsOptional()
   @IsString()

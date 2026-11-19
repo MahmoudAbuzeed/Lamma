@@ -26,6 +26,8 @@ import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { GuestDto } from './dto/guest.dto';
+import { GuestUpgradeDto } from './dto/guest-upgrade.dto';
+import { MediaService } from '../media/media.service';
 
 export interface RequestContext {
   ip?: string;
@@ -44,6 +46,24 @@ const LOGIN_LOCK_MINUTES = 15;
 
 /** Holds the time of the last logout-everywhere; tokens issued before it are dead. */
 export const sessionsRevokedKey = (userId: string) => `auth:revoked:${userId}`;
+
+/** A guest's email sign-up, held until its code is confirmed. */
+export const guestUpgradeKey = (userId: string) =>
+  `auth:guest-upgrade:${userId}`;
+
+interface PendingGuestUpgrade {
+  email: string;
+  normalizedEmail: string;
+  /** bcrypt hash */
+  password: string;
+  name: string;
+  locale: string;
+  /** Set only when the request named one; the guest's own locale stays otherwise. */
+  newLocale?: string;
+  country?: string;
+  signupSource?: string;
+  otp: string;
+}
 
 const PUBLIC_USER_SELECT = {
   id: true,
@@ -100,6 +120,7 @@ export class AuthService {
     private featureFlags: FeatureFlagService,
     private turnstile: TurnstileService,
     private pow: PowService,
+    private media: MediaService,
   ) {}
 
   // ─── Anti-abuse ───────────────────────────────────────────────────
@@ -249,7 +270,10 @@ export class AuthService {
 
   async verifyOtp(email: string, otp: string, ctx: RequestContext = {}) {
     const user = await this.prisma.user.findUnique({ where: { email } });
-    if (!user) throw new BadRequestException(coded('OTP_INVALID'));
+    // A guest's placeholder email follows from its public id, so this open
+    // route must not count attempts against one.
+    if (!user || user.isGuest)
+      throw new BadRequestException(coded('OTP_INVALID'));
 
     this.assertCodeNotLocked(user);
 
@@ -535,6 +559,175 @@ export class AuthService {
     return this.session(user.id, true);
   }
 
+  // ─── Guest → email account ────────────────────────────────────────
+  //
+  // The guest row is untouched until the code is confirmed, so an abandoned
+  // attempt leaves nothing behind and never reserves the email.
+
+  private assertGuest(user: { isGuest: boolean }): void {
+    if (!user.isGuest) throw new ForbiddenException(coded('NOT_A_GUEST'));
+  }
+
+  private async pendingGuestUpgrade(
+    userId: string,
+  ): Promise<PendingGuestUpgrade | null> {
+    const raw = await this.redis.client.get(guestUpgradeKey(userId));
+    return raw ? (JSON.parse(raw) as PendingGuestUpgrade) : null;
+  }
+
+  private async holdGuestUpgrade(
+    userId: string,
+    pending: PendingGuestUpgrade,
+  ): Promise<void> {
+    await this.redis.client.set(
+      guestUpgradeKey(userId),
+      JSON.stringify(pending),
+      'EX',
+      OTP_TTL_MS / 1000,
+    );
+  }
+
+  async requestGuestUpgrade(
+    user: { id: string; isGuest: boolean; locale: string },
+    dto: GuestUpgradeDto,
+    ctx: RequestContext = {},
+  ) {
+    this.assertGuest(user);
+    this.assertNotDisposable(dto.email);
+    const normalizedEmail = normalizeEmail(dto.email);
+    const existing = await this.prisma.user.findFirst({
+      where: { OR: [{ email: dto.email }, { normalizedEmail }] },
+      select: { id: true },
+    });
+    if (existing)
+      throw new ConflictException(coded('EMAIL_ALREADY_REGISTERED'));
+
+    const otp = sixDigits();
+    const locale = dto.locale ?? ctx.locale ?? user.locale;
+    await this.holdGuestUpgrade(user.id, {
+      email: dto.email,
+      normalizedEmail,
+      password: await bcrypt.hash(dto.password, 12),
+      name: dto.name,
+      locale,
+      newLocale: dto.locale,
+      country: dto.country?.toUpperCase(),
+      signupSource: dto.signupSource,
+      otp,
+    });
+    runInBackground(
+      this.mailService.sendOtpEmail(dto.email, dto.name, otp, locale),
+      'mail.sendOtpEmail.guestUpgrade',
+    );
+    return {
+      message: t(locale, 'auth.registered'),
+      email: dto.email,
+      requiresVerification: true,
+    };
+  }
+
+  async resendGuestUpgrade(
+    user: { id: string; isGuest: boolean },
+    locale?: unknown,
+  ) {
+    this.assertGuest(user);
+    const generic = { message: t(locale, 'auth.otp_resent') };
+    const pending = await this.pendingGuestUpgrade(user.id);
+    if (!pending) return generic;
+    pending.otp = sixDigits();
+    await this.holdGuestUpgrade(user.id, pending);
+    runInBackground(
+      this.mailService.sendOtpEmail(
+        pending.email,
+        pending.name,
+        pending.otp,
+        pending.locale,
+      ),
+      'mail.sendOtpEmail.guestUpgradeResend',
+    );
+    return generic;
+  }
+
+  async confirmGuestUpgrade(
+    userId: string,
+    otp: string,
+    ctx: RequestContext = {},
+  ) {
+    const guest = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true, isGuest: true, otpLockedUntil: true },
+    });
+    if (!guest?.isGuest) throw new ForbiddenException(coded('NOT_A_GUEST'));
+    this.assertCodeNotLocked(guest);
+
+    const pending = await this.pendingGuestUpgrade(userId);
+    if (!pending || pending.otp !== otp) {
+      await this.countFailedCode(userId);
+      throw new BadRequestException(coded('OTP_INVALID'));
+    }
+
+    try {
+      await this.prisma.user.update({
+        where: { id: userId, isGuest: true },
+        data: {
+          email: pending.email,
+          normalizedEmail: pending.normalizedEmail,
+          password: pending.password,
+          name: pending.name,
+          ...(pending.newLocale && { locale: pending.newLocale }),
+          ...(pending.country && { country: pending.country }),
+          ...(pending.signupSource && { signupSource: pending.signupSource }),
+          ageConfirmedAt: new Date(),
+          isGuest: false,
+          isEmailVerified: true,
+          failedOtpAttempts: 0,
+          otpLockedUntil: null,
+        },
+      });
+    } catch (err) {
+      const code = (err as { code?: string }).code;
+      // Someone registered the email while the code was in the inbox.
+      if (code === 'P2002') {
+        await this.redis.client.del(guestUpgradeKey(userId));
+        throw new ConflictException(coded('EMAIL_ALREADY_REGISTERED'));
+      }
+      if (code === 'P2025') throw new ForbiddenException(coded('NOT_A_GUEST'));
+      throw err;
+    }
+    await this.redis.client.del(guestUpgradeKey(userId));
+
+    runInBackground(
+      this.mailService.sendWelcomeEmail(
+        pending.email,
+        pending.name,
+        pending.locale,
+      ),
+      'mail.sendWelcomeEmail.guestUpgrade',
+    );
+    runInBackground(
+      this.mailService.sendNewUserNotificationEmail({
+        name: pending.name,
+        email: pending.email,
+        method: 'email',
+      }),
+      'mail.sendNewUserNotificationEmail',
+    );
+    runInBackground(
+      this.auditService.log({
+        userId,
+        action: 'user.register',
+        resource: 'user',
+        resourceId: userId,
+        metadata: { method: 'email', guestUpgrade: true },
+        ipAddress: ctx.ip,
+        userAgent: ctx.userAgent,
+      }),
+      'audit.user.guest_upgrade',
+    );
+
+    return this.session(userId, true);
+  }
+
   // ─── Social sign-in ───────────────────────────────────────────────
 
   async googleLogin(
@@ -807,12 +1000,13 @@ export class AuthService {
       });
       if (taken) throw new ConflictException(coded('USERNAME_TAKEN'));
     }
+    const avatar = await this.avatarPatch(userId, dto);
     const user = await this.prisma.user.update({
       where: { id: userId },
       data: {
         ...(dto.name !== undefined && { name: dto.name }),
         ...(dto.username !== undefined && { username: dto.username }),
-        ...(dto.avatarUrl !== undefined && { avatarUrl: dto.avatarUrl }),
+        ...avatar?.data,
         ...(dto.bio !== undefined && { bio: dto.bio }),
         ...(dto.locale !== undefined && { locale: dto.locale }),
         ...(dto.country !== undefined && {
@@ -826,7 +1020,44 @@ export class AuthService {
       },
       select: PUBLIC_USER_SELECT,
     });
+    if (avatar?.replaced) {
+      runInBackground(
+        this.media.remove(userId, avatar.replaced),
+        'media.removeOldAvatar',
+      );
+    }
     return this.toPublicUser(user);
+  }
+
+  /**
+   * The picture columns to write, and the asset the new value replaces. A
+   * picture is always an uploaded asset, so nothing unmoderated reaches the
+   * players who see it.
+   */
+  private async avatarPatch(
+    userId: string,
+    dto: UpdateProfileDto,
+  ): Promise<{
+    data: { avatarMediaId: string | null; avatarUrl: string | null };
+    replaced: string | null;
+  } | null> {
+    const clear = dto.avatarMediaId === null || dto.avatarUrl === null;
+    if (!dto.avatarMediaId && !clear) return null;
+    if (dto.avatarMediaId)
+      await this.media.assertAvatarAsset(userId, dto.avatarMediaId);
+    const current = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { avatarMediaId: true },
+    });
+    const next = dto.avatarMediaId ?? null;
+    const previous = current?.avatarMediaId ?? null;
+    return {
+      data: {
+        avatarMediaId: next,
+        avatarUrl: next ? this.media.avatarUrl(next) : null,
+      },
+      replaced: previous && previous !== next ? previous : null,
+    };
   }
 
   async deleteAccount(userId: string, ctx: RequestContext = {}) {

@@ -444,6 +444,130 @@
         ]
       }
     },
+    "/api/auth/guest/upgrade": {
+      "post": {
+        "operationId": "AuthController_guestUpgrade",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestUpgradeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "A guest signs up with email; sends a 6-digit OTP",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/guest/upgrade/verify": {
+      "post": {
+        "operationId": "AuthController_guestUpgradeVerify",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestUpgradeVerifyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Confirm the OTP; the guest becomes an account with the same id",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/guest/upgrade/resend": {
+      "post": {
+        "operationId": "AuthController_guestUpgradeResend",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/api/auth/google/mobile": {
       "post": {
         "operationId": "AuthController_googleMobile",
@@ -1200,6 +1324,44 @@
           }
         ],
         "summary": "Mark the upload done; processing starts (poll GET /media/:id)",
+        "tags": [
+          "media"
+        ]
+      }
+    },
+    "/api/media/{id}/avatar": {
+      "get": {
+        "operationId": "MediaController_avatar",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Redirect to the profile-picture thumbnail; the link in avatarUrl",
         "tags": [
           "media"
         ]
@@ -6764,6 +6926,14 @@
         "properties": {}
       },
       "GuestDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "GuestUpgradeDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "GuestUpgradeVerifyDto": {
         "type": "object",
         "properties": {}
       },

@@ -492,6 +492,14 @@ describe('socket rooms (e2e)', () => {
         ).error,
       ).toMatchObject({ code: 'ROOM_SIZE_PLAN', params: { max: 8 } });
       expect(
+        (
+          await emit(r.clients[0], {
+            roomId: r.roomId,
+            patch: { maxPlayers: null },
+          })
+        ).error,
+      ).toMatchObject({ code: 'ROOM_SIZE_PLAN', params: { max: 8 } });
+      expect(
         (await emit(r.clients[0], { roomId: randomUUID(), patch: {} })).error
           .code,
       ).toBe('ROOM_NOT_FOUND');

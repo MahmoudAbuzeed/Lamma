@@ -11,6 +11,7 @@ export const COVERS = [
   'POST /media/presign',
   'POST /media/{id}/complete',
   'GET /media/{id}',
+  'GET /media/{id}/avatar',
   'DELETE /media/{id}',
   'PUT /files/upload/{token}',
   'GET /files/{*path}',
@@ -485,6 +486,181 @@ describe('media and files (e2e)', () => {
         ...Object.values(asset.urls.variants),
       ] as string[])
         expect((await t.http.get(local(url))).status).toBe(404);
+    });
+  });
+
+  describe('profile picture', () => {
+    const square = () => png(512, 512);
+    const me = async (who: Actor) =>
+      (await client(t, who).get('/auth/me')).body;
+    const upload = async (who: Actor) => {
+      const asset = await uploadAndProcess(
+        who,
+        'IMAGE',
+        'image/png',
+        await square(),
+      );
+      expect(asset.status).toBe('READY');
+      return asset;
+    };
+
+    it('sets the picture from an uploaded image and serves it without a token', async () => {
+      const u = await signUp(t);
+      const asset = await upload(u);
+      const res = await client(t, u).patch('/auth/me', {
+        avatarMediaId: asset.id,
+      });
+      expect(res.status).toBe(200);
+      expect(res.body.avatarUrl).toMatch(
+        new RegExp(`/api/media/${asset.id}/avatar$`),
+      );
+      expect(res.body).not.toHaveProperty('avatarMediaId');
+
+      const link = await t.http.get(local(res.body.avatarUrl)).redirects(0);
+      expect(link.status).toBe(302);
+      expect(link.headers['cache-control']).toBe('public, max-age=300');
+      expect(link.headers.location).toBe(asset.urls.variants.thumb);
+
+      const img = await t.http
+        .get(local(link.headers.location))
+        .buffer(true)
+        .parse((r, cb) => {
+          const chunks: Buffer[] = [];
+          r.on('data', (c: Buffer) => chunks.push(c));
+          r.on('end', () => cb(null, Buffer.concat(chunks)));
+        });
+      expect(img.status).toBe(200);
+      const meta = await sharp(img.body as Buffer).metadata();
+      expect([meta.format, meta.width, meta.height]).toEqual([
+        'webp',
+        200,
+        200,
+      ]);
+    });
+
+    it('is not rate limited: a screen of avatars loads from one address', async () => {
+      const u = await signUp(t);
+      const asset = await upload(u);
+      const one = client(t);
+      const hits = await Promise.all(
+        Array.from({ length: 25 }, () =>
+          one.get(`/media/${asset.id}/avatar`).redirects(0),
+        ),
+      );
+      expect(hits.map((h) => h.status)).toEqual(Array(25).fill(302));
+    });
+
+    it('refuses an asset that is not a READY image of the caller', async () => {
+      const u = await signUp(t);
+      const foreign = await upload(other);
+      const pending = await presign(u);
+      t.ai.respondWith(() => ({
+        safe: false,
+        categories: ['gore'],
+        tags: [],
+        reason: 'blood',
+      }));
+      let rejected: any;
+      try {
+        rejected = await uploadAndProcess(
+          u,
+          'IMAGE',
+          'image/png',
+          await square(),
+        );
+      } finally {
+        t.ai.respondWith(null);
+      }
+      expect(rejected.status).toBe('REJECTED');
+
+      for (const [id, status, code] of [
+        [foreign.id, 403, 'NOT_MEDIA_OWNER'],
+        [pending.body.assetId, 400, 'MEDIA_NOT_READY'],
+        [rejected.id, 400, 'MEDIA_NOT_READY'],
+        [randomUUID(), 404, 'MEDIA_NOT_FOUND'],
+      ] as const) {
+        const res = await client(t, u).patch('/auth/me', { avatarMediaId: id });
+        expect([res.status, res.body.code]).toEqual([status, code]);
+      }
+      expect((await me(u)).avatarUrl).toBeNull();
+      for (const id of [pending.body.assetId, rejected.id, randomUUID()])
+        expect(
+          (await client(t).get(`/media/${id}/avatar`).redirects(0)).status,
+        ).toBe(404);
+    });
+
+    it('accepts only null for avatarUrl and a UUID for avatarMediaId', async () => {
+      const u = await signUp(t);
+      for (const body of [
+        { avatarUrl: 'https://example.com/a.png' },
+        { avatarUrl: '' },
+        { avatarMediaId: 'not-a-uuid' },
+        { avatarMediaId: 7 },
+      ]) {
+        const res = await client(t, u).patch('/auth/me', body);
+        expect([res.status, res.body.code]).toEqual([400, 'VALIDATION']);
+      }
+      const row = await t.prisma.user.findUniqueOrThrow({
+        where: { id: u.id },
+      });
+      expect(row.avatarUrl).toBeNull();
+    });
+
+    it('deletes the picture it replaces and keeps other fields', async () => {
+      const u = await signUp(t);
+      const first = await upload(u);
+      const second = await upload(u);
+      await client(t, u).patch('/auth/me', {
+        avatarMediaId: first.id,
+        bio: 'a',
+      });
+      const res = await client(t, u).patch('/auth/me', {
+        avatarMediaId: second.id,
+      });
+      expect(res.body).toMatchObject({ bio: 'a' });
+      expect(res.body.avatarUrl).toContain(second.id);
+      for (let i = 0; i < 50; i++) {
+        if (
+          !(await t.prisma.mediaAsset.findUnique({ where: { id: first.id } }))
+        )
+          break;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      expect(
+        await t.prisma.mediaAsset.findUnique({ where: { id: first.id } }),
+      ).toBeNull();
+      expect(
+        (await client(t).get(`/media/${first.id}/avatar`).redirects(0)).status,
+      ).toBe(404);
+      expect(
+        (await client(t).get(`/media/${second.id}/avatar`).redirects(0)).status,
+      ).toBe(302);
+    });
+
+    it.each([
+      ['avatarMediaId: null', { avatarMediaId: null }],
+      ['avatarUrl: null', { avatarUrl: null }],
+    ])('removes the picture with %s', async (_label, body) => {
+      const u = await signUp(t);
+      const asset = await upload(u);
+      await client(t, u).patch('/auth/me', { avatarMediaId: asset.id });
+      const res = await client(t, u).patch('/auth/me', body);
+      expect(res.status).toBe(200);
+      expect(res.body.avatarUrl).toBeNull();
+      const row = await t.prisma.user.findUniqueOrThrow({
+        where: { id: u.id },
+      });
+      expect(row.avatarMediaId).toBeNull();
+    });
+
+    it('DELETE /media/{id} of the current picture clears the profile', async () => {
+      const u = await signUp(t);
+      const asset = await upload(u);
+      await client(t, u).patch('/auth/me', { avatarMediaId: asset.id });
+      expect((await client(t, u).delete(`/media/${asset.id}`)).status).toBe(
+        200,
+      );
+      expect((await me(u)).avatarUrl).toBeNull();
     });
   });
 

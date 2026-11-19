@@ -48,6 +48,11 @@ export const mediaErrors = defineMessages({
     ar: 'هذا الملف ليس صورة.',
     en: 'This media is not an image.',
   },
+  MEDIA_NOT_READY: {
+    'ar-EG': 'الصورة لسه مش جاهزة.',
+    ar: 'الصورة ليست جاهزة بعد.',
+    en: 'This media is not ready yet.',
+  },
   UPLOAD_TOKEN_INVALID: {
     'ar-EG': 'رابط الرفع مش صالح أو انتهى، اطلب رابط جديد.',
     ar: 'رابط الرفع غير صالح أو منتهٍ، اطلب رابطًا جديدًا.',

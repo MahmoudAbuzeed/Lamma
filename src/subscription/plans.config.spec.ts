@@ -39,7 +39,7 @@ describe('plans config', () => {
       expect(plan.features.length).toBe(plan.featuresAr.length);
       for (const f of plan.featuresAr) expect(f).toMatch(ARABIC);
       expect(plan.nameAr).toMatch(ARABIC);
-      expect(plan.limits.maxPlayers).toBeGreaterThan(0);
+      expect(plan.limits.maxPlayers ?? Infinity).toBeGreaterThan(0);
       expect(plan.limits.maxVideoHeight).toBeGreaterThan(0);
     },
   );
@@ -55,7 +55,8 @@ describe('plans config', () => {
     const free = getPlanBySlug('free')!;
     const pro = getPlanBySlug('pro')!;
     for (const k of CAPABILITY_KEYS) expect(pro.limits[k]).toBe(true);
-    expect(pro.limits.maxPlayers).toBeGreaterThan(free.limits.maxPlayers);
+    expect(free.limits.maxPlayers).toBe(8);
+    expect(pro.limits.maxPlayers).toBeNull();
     expect(pro.limits.aiDraftsPerDay).toBeGreaterThan(
       free.limits.aiDraftsPerDay,
     );

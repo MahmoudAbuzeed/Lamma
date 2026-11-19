@@ -39,8 +39,8 @@ export const CAPABILITY_CATALOG: CapabilityDef[] = [
     key: 'biggerRooms',
     label: 'Bigger rooms',
     labelAr: 'غرف أكبر',
-    description: 'Up to 12 players instead of 8.',
-    descriptionAr: 'حتى ١٢ لاعبًا بدلًا من ٨.',
+    description: 'No player limit instead of 8.',
+    descriptionAr: 'بلا حد لعدد اللاعبين بدلًا من ٨.',
   },
   {
     key: 'unlimitedAiDrafts',
@@ -96,7 +96,8 @@ export interface PlanConfig {
   features: string[];
   featuresAr: string[];
   limits: {
-    maxPlayers: number;
+    /** Players a host on this plan may seat; `null` is no limit. */
+    maxPlayers: number | null;
     aiDraftsPerDay: number;
     maxVideoHeight: number;
   } & Record<CapabilityKey, boolean>;
@@ -162,7 +163,7 @@ export const PLANS: PlanConfig[] = [
     price: 160,
     annualPrice: 1600,
     features: [
-      'Rooms up to 12 players',
+      'Rooms with no player limit',
       'HD video',
       'Unlimited AI drafts',
       'Creator analytics',
@@ -170,7 +171,7 @@ export const PLANS: PlanConfig[] = [
       'Early event access',
     ],
     featuresAr: [
-      'غرف حتى ١٢ لاعبًا',
+      'غرف بلا حد لعدد اللاعبين',
       'فيديو HD',
       'مسودات ذكاء اصطناعي بلا حدود',
       'تحليلات المبدعين',
@@ -178,7 +179,7 @@ export const PLANS: PlanConfig[] = [
       'وصول مبكر للفعاليات',
     ],
     limits: {
-      maxPlayers: 12,
+      maxPlayers: null,
       aiDraftsPerDay: 1000,
       maxVideoHeight: 720,
       videoHd: true,

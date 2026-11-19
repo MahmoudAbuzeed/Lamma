@@ -3,6 +3,63 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.13.0 (2026-11-19)
+A room can have no player limit. Pro goes from 12 players to no limit; the free plan stays at 8.
+One field changes type, in three places: `maxPlayers` may be `null`.
+
+- `room-settings.maxPlayers` is `2`–`12` or **`null`** (no limit). Send `maxPlayers: null` in
+  `POST /rooms { settings }` or the `room:settings` patch to ask for it; leaving the key out of a
+  patch still means "unchanged". `RoomState.room.settings.maxPlayers` and `room:settings_changed`
+  carry `null` for such a room, so a client that reads it as a number must accept `null`.
+- `GET /subscription/me` → `maxPlayers` is a number (the largest room the plan allows) or `null`
+  (the plan has no limit). `GET /subscription/plans` → `limits.maxPlayers` likewise. Pro is `null`.
+- 400 `ROOM_SIZE_PLAN` (`params.max` = the plan's limit) also answers `maxPlayers: null` from a
+  host whose plan has a limit.
+- A room with no limit is audio-only: `videoEnabled` is stored and returned as `false` whatever
+  the request says, and the LiveKit token answers `videoAllowed: false`. Switching a room to no
+  limit turns its video off; set a limit of 12 or fewer to turn it back on.
+- The server still stops seating players at a ceiling it does not publish (100 unless the
+  operator changes it). Past it a newcomer joins as a spectator, and `room:promote` to `PLAYER`
+  answers `ROOM_FULL`, exactly as in a room that is full today. Show the room as having no limit.
+- The `biggerRooms` capability text and Pro's feature list now say "no player limit".
+
+## 0.12.0 (2026-11-19)
+A guest can become an email account without losing anything, and a profile picture is an
+uploaded image behind a link that does not expire. Three new routes, one new route in media,
+and one request rule that is stricter than before.
+
+Guest → email account (all three need the guest's bearer token):
+- `POST /auth/guest/upgrade { name, email, password, ageConfirmed: true, locale?, country?,
+  signupSource? }` → `{ requiresVerification: true, email, message }` and a 6-digit code by email.
+  The same rules as `register` for the name, the password and the age gate; no Turnstile or
+  proof-of-work fields. 403 `NOT_A_GUEST` for an account that is not a guest, 409
+  `EMAIL_ALREADY_REGISTERED`, 400 `DISPOSABLE_EMAIL`. Nothing is created under the email and the
+  guest keeps playing; a second call replaces the first (a corrected address). It does not count
+  toward the per-IP signup limit.
+- `POST /auth/guest/upgrade/verify { otp }` → a session for the **same `user.id`** with
+  `isGuest: false`, the email set, and XP, plays, rooms and friends untouched. Tokens issued to
+  the guest stay valid. 400 `OTP_INVALID` (wrong, expired after 10 minutes, or never requested),
+  403 `OTP_LOCKED` after five wrong codes, 409 `EMAIL_ALREADY_REGISTERED` when the email was
+  registered while the code was in the inbox.
+- `POST /auth/guest/upgrade/resend` (empty body) mails a new code for the pending request.
+- `POST /auth/verify-otp` now answers `OTP_INVALID` for a guest's placeholder email without
+  counting an attempt.
+
+Profile picture:
+- `PATCH /auth/me` takes `avatarMediaId`: the id of a `READY` image asset the caller uploaded
+  through `/media/presign` (404 `MEDIA_NOT_FOUND`, 403 `NOT_MEDIA_OWNER`, 400 `NOT_AN_IMAGE`,
+  400 `MEDIA_NOT_READY` for one still processing, failed or rejected by moderation). The response
+  and every other payload keep showing the picture as `avatarUrl`, now
+  `<API>/api/media/<id>/avatar`. `avatarMediaId: null` removes the picture. Setting a new one
+  deletes the asset it replaces, so keep avatar assets for avatars.
+- `GET /media/:id/avatar` (no token, not rate limited) answers `302` to the 200 px WebP
+  thumbnail with `cache-control: public, max-age=300`; 404 `MEDIA_NOT_FOUND` when the asset is
+  gone or not a `READY` image. Unlike asset URLs this link never expires: cache by it. A new
+  picture has a new id, so the link changes when the picture does.
+- **Breaking:** `PATCH /auth/me { avatarUrl }` accepts only `null` (remove the picture). Any
+  other value is 400 `VALIDATION`; before, any string up to 2048 characters was stored and shown
+  to other players. `DELETE /media/:id` of the asset in use also removes the picture.
+
 ## 0.11.0 (2026-11-18)
 Two additions to response payloads, so the app no longer joins cards to the taxonomy or works out
 a level by itself. New response fields only: no request changed and `openapi.json` is untouched.

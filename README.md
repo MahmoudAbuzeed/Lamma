@@ -12,7 +12,7 @@ This repo is the backend only. The Flutter app is in a separate repo and is buil
 | **Stack** | Node 20 · NestJS 11 · TypeScript 5 · PostgreSQL 16 (Prisma 5.22) · Redis 7 · BullMQ · Socket.IO 4 · LiveKit |
 | **AI / speech** | Anthropic (Sonnet 5.5, Haiku 5.5) · Azure Speech TTS/STT |
 | **API** | REST under `/api` (≈140 paths), Swagger at `/api/docs`, sockets on namespace `/game` |
-| **Contracts** | `contracts/VERSION` **0.11.0** |
+| **Contracts** | `contracts/VERSION` **0.13.0** |
 | **Locales** | `ar-EG` (default), `ar` (Modern Standard Arabic), `en` |
 
 ## Contents
@@ -602,6 +602,7 @@ only the database, Redis and JWT keys are required locally.
 | AI | `ANTHROPIC_API_KEY`, `AI_MODEL_STANDARD`, `AI_MODEL_LIGHT`, `AI_PACK_*` | 503 or skipped |
 | Speech | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | No host voice, no voice answers |
 | LiveKit | `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `LIVEKIT_WEBHOOK_SECRET` | Rooms without audio/video |
+| Rooms | `ROOM_PLAYER_CEILING` | A room with no player limit seats 100 |
 | Media | `MEDIA_DRIVER` (`local` or `s3`), `LOCAL_MEDIA_DIR`, `MEDIA_PUBLIC_URL`, `S3_*` | Local disk |
 | Payments | `REVENUECAT_*`, `RC_PRO_*_PRODUCT_ID`, `PAYMOB_*` | Checkout refused |
 | Push | `FIREBASE_SERVICE_ACCOUNT_B64` | Push logged, not sent |

@@ -1,5 +1,5 @@
 import { createLocalJWKSet, jwtVerify } from 'jose';
-import { createTestApp, TestApp } from '../kit/app';
+import { createTestApp, resetThrottles, TestApp } from '../kit/app';
 import {
   Actor,
   asAdmin,
@@ -15,7 +15,7 @@ import {
   verify,
 } from '../kit/actors';
 import { fakeIdToken } from '../kit/fakes/identity.fake';
-import { emailHash } from '../../src/common/utils/hash';
+import { emailHash, hashIp } from '../../src/common/utils/hash';
 
 export const COVERS = [
   'DELETE /auth/account',
@@ -27,6 +27,9 @@ export const COVERS = [
   'POST /auth/forgot-password',
   'POST /auth/google/mobile',
   'POST /auth/guest',
+  'POST /auth/guest/upgrade',
+  'POST /auth/guest/upgrade/resend',
+  'POST /auth/guest/upgrade/verify',
   'POST /auth/login',
   'POST /auth/logout',
   'POST /auth/refresh',
@@ -657,6 +660,238 @@ describe('auth (e2e)', () => {
         await t.flags.refreshCache();
       }
       expect((await anon(t).post('/auth/guest', {})).status).toBe(201);
+    });
+  });
+
+  describe('guest → email account', () => {
+    const body = (email: string, over: object = {}) => ({
+      name: 'Omar',
+      email,
+      password: PASSWORD,
+      ageConfirmed: true,
+      ...over,
+    });
+    const signups = (ip: string) =>
+      t.prisma.signupAttempt.count({ where: { ipHash: hashIp(ip) } });
+
+    it('keeps the id and the progress, and the old tokens keep working', async () => {
+      const g = await guest(t, { locale: 'ar-EG' });
+      await t.prisma.user.update({ where: { id: g.id }, data: { xp: 70 } });
+      const email = uniqueEmail('up');
+      const before = await signups(g.ip);
+
+      const asked = await client(t, g).post('/auth/guest/upgrade', body(email));
+      expect(asked.status).toBe(201);
+      expect(asked.body).toEqual({
+        message: expect.any(String),
+        email,
+        requiresVerification: true,
+      });
+      // Nothing exists under the email until the code is confirmed.
+      expect(await t.prisma.user.findUnique({ where: { email } })).toBeNull();
+      expect((await client(t, g).get('/auth/me')).body.isGuest).toBe(true);
+
+      const otp = await t.mail.lastCode(email, 'otp');
+      const done = await client(t, g).post('/auth/guest/upgrade/verify', {
+        otp,
+      });
+      expect(done.status).toBe(201);
+      expectSession(done.body);
+      expect(done.body.user).toMatchObject({
+        id: g.id,
+        email,
+        name: 'Omar',
+        isGuest: false,
+        isEmailVerified: true,
+        xp: 70,
+        locale: 'ar-EG',
+      });
+      const row = await t.prisma.user.findUniqueOrThrow({
+        where: { id: g.id },
+      });
+      expect(row.ageConfirmedAt).toBeInstanceOf(Date);
+      expect(await signups(g.ip)).toBe(before);
+      expect(t.mail.count(email, 'welcome')).toBe(1);
+
+      const old = await client(t, g).get('/auth/me');
+      expect(old.status).toBe(200);
+      expect(old.body).toMatchObject({ id: g.id, email, isGuest: false });
+      expect((await login(t, email)).id).toBe(g.id);
+
+      const again = await client(t, g).post('/auth/guest/upgrade/verify', {
+        otp,
+      });
+      expect([again.status, again.body.code]).toEqual([403, 'NOT_A_GUEST']);
+    });
+
+    it('is for guests only and needs the guest session', async () => {
+      const email = uniqueEmail('up');
+      for (const path of [
+        '/auth/guest/upgrade',
+        '/auth/guest/upgrade/verify',
+        '/auth/guest/upgrade/resend',
+      ])
+        expect((await anon(t).post(path, body(email))).status).toBe(401);
+      const member = await signUp(t);
+      const asked = await client(t, member).post(
+        '/auth/guest/upgrade',
+        body(email),
+      );
+      expect([asked.status, asked.body.code]).toEqual([403, 'NOT_A_GUEST']);
+      const verify = await client(t, member).post(
+        '/auth/guest/upgrade/verify',
+        {
+          otp: '123456',
+        },
+      );
+      expect([verify.status, verify.body.code]).toEqual([403, 'NOT_A_GUEST']);
+      const resend = await client(t, member).post('/auth/guest/upgrade/resend');
+      expect([resend.status, resend.body.code]).toEqual([403, 'NOT_A_GUEST']);
+    });
+
+    it('validates like register and refuses a taken or disposable email', async () => {
+      const g = await guest(t);
+      const taken = await signUp(t);
+      const c = client(t, g);
+      for (const bad of [
+        body(uniqueEmail(), { password: 'short1' }),
+        body(uniqueEmail(), { password: 'nodigitshere' }),
+        body(uniqueEmail(), { ageConfirmed: false }),
+        body(uniqueEmail(), { name: 'x' }),
+        body('not-an-email'),
+        body(uniqueEmail(), { turnstileToken: 't' }),
+      ]) {
+        await resetThrottles(t);
+        const res = await c.post('/auth/guest/upgrade', bad);
+        expect([res.status, res.body.code]).toEqual([400, 'VALIDATION']);
+      }
+      await resetThrottles(t);
+      const dup = await c.post('/auth/guest/upgrade', body(taken.email));
+      expect([dup.status, dup.body.code]).toEqual([
+        409,
+        'EMAIL_ALREADY_REGISTERED',
+      ]);
+      const disposable = await c.post(
+        '/auth/guest/upgrade',
+        body(`x-${Date.now()}@mailinator.com`),
+      );
+      expect([disposable.status, disposable.body.code]).toEqual([
+        400,
+        'DISPOSABLE_EMAIL',
+      ]);
+      const short = await c.post('/auth/guest/upgrade/verify', { otp: '123' });
+      expect(short.body.code).toBe('VALIDATION');
+    });
+
+    it('a corrected email leaves nothing behind for the mistyped one', async () => {
+      const g = await guest(t);
+      const typo = uniqueEmail('typo');
+      const right = uniqueEmail('right');
+      await client(t, g).post('/auth/guest/upgrade', body(typo));
+      const stale = await t.mail.lastCode(typo, 'otp');
+      await client(t, g).post('/auth/guest/upgrade', body(right));
+      const otp = await t.mail.lastCode(right, 'otp');
+      if (stale !== otp) {
+        const res = await client(t, g).post('/auth/guest/upgrade/verify', {
+          otp: stale,
+        });
+        expect(res.body.code).toBe('OTP_INVALID');
+      }
+      const done = await client(t, g).post('/auth/guest/upgrade/verify', {
+        otp,
+      });
+      expect(done.body.user).toMatchObject({ id: g.id, email: right });
+      expect(
+        await t.prisma.user.findUnique({ where: { email: typo } }),
+      ).toBeNull();
+      // The mistyped address is free for whoever owns it.
+      expect((await register(t, { email: typo })).res.status).toBe(201);
+    });
+
+    it('resend mails a new code that verifies; without a request it mails nothing', async () => {
+      const g = await guest(t);
+      const idle = await client(t, g).post('/auth/guest/upgrade/resend');
+      expect(idle.status).toBe(201);
+      const email = uniqueEmail('up');
+      await client(t, g).post('/auth/guest/upgrade', body(email));
+      await t.mail.lastCode(email, 'otp');
+      const res = await client(t, g).post('/auth/guest/upgrade/resend');
+      expect(res.status).toBe(201);
+      for (let i = 0; i < 100 && t.mail.count(email, 'otp') < 2; i++)
+        await wait(20);
+      expect(t.mail.count(email, 'otp')).toBe(2);
+      const otp = await t.mail.lastCode(email, 'otp');
+      const done = await client(t, g).post('/auth/guest/upgrade/verify', {
+        otp,
+      });
+      expect(done.body.user).toMatchObject({ id: g.id, email });
+    });
+
+    it('locks after five wrong codes, even for the right one', async () => {
+      const g = await guest(t);
+      const email = uniqueEmail('up');
+      await client(t, g).post('/auth/guest/upgrade', body(email));
+      const otp = await t.mail.lastCode(email, 'otp');
+      const wrong = otp === '000000' ? '111111' : '000000';
+      for (let i = 0; i < 5; i++) {
+        const res = await client(t, g).post('/auth/guest/upgrade/verify', {
+          otp: wrong,
+        });
+        expect([res.status, res.body.code]).toEqual([400, 'OTP_INVALID']);
+        await resetThrottles(t);
+      }
+      const locked = await client(t, g).post('/auth/guest/upgrade/verify', {
+        otp,
+      });
+      expect([locked.status, locked.body.code]).toEqual([403, 'OTP_LOCKED']);
+      expect((await client(t, g).get('/auth/me')).body.isGuest).toBe(true);
+    });
+
+    it('answers 409 at the code when someone registered the email meanwhile', async () => {
+      const g = await guest(t);
+      const email = uniqueEmail('race');
+      await client(t, g).post('/auth/guest/upgrade', body(email));
+      const otp = await t.mail.lastCode(email, 'otp');
+      expect((await register(t, { email })).res.status).toBe(201);
+      const res = await client(t, g).post('/auth/guest/upgrade/verify', {
+        otp,
+      });
+      expect([res.status, res.body.code]).toEqual([
+        409,
+        'EMAIL_ALREADY_REGISTERED',
+      ]);
+      expect((await client(t, g).get('/auth/me')).body.isGuest).toBe(true);
+    });
+
+    it('Google after an abandoned email attempt still upgrades the guest in place', async () => {
+      const g = await guest(t);
+      const email = uniqueEmail('abandon');
+      await client(t, g).post('/auth/guest/upgrade', body(email));
+      const res = await anon(t).post('/auth/google/mobile', {
+        idToken: fakeIdToken({ sub: `g-ab-${Date.now()}`, email }),
+        guestUserId: g.id,
+      });
+      expect(res.status).toBe(201);
+      expect(res.body).toMatchObject({
+        isNewUser: true,
+        user: { id: g.id, email, isGuest: false },
+      });
+    });
+
+    it('the open verify-otp route cannot count attempts against a guest', async () => {
+      const g = await guest(t);
+      const placeholder = `guest+${g.id}@guest.invalid`;
+      for (let i = 0; i < 6; i++) {
+        const res = await anon(t).post('/auth/verify-otp', {
+          email: placeholder,
+          otp: '000000',
+        });
+        expect([res.status, res.body.code]).toEqual([400, 'OTP_INVALID']);
+      }
+      const row = await t.prisma.user.findUniqueOrThrow({
+        where: { id: g.id },
+      });
+      expect([row.failedOtpAttempts, row.otpLockedUntil]).toEqual([0, null]);
     });
   });
 

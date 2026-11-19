@@ -450,12 +450,85 @@ describe('MediaService', () => {
       });
     });
 
+    it('takes the picture off a profile that was showing the asset', async () => {
+      prisma.mediaAsset.findUnique.mockResolvedValue(asset());
+      await svc.remove(OWNER, 'a1');
+      expect(prisma.user.updateMany).toHaveBeenCalledWith({
+        where: { id: OWNER, avatarMediaId: 'a1' },
+        data: { avatarMediaId: null, avatarUrl: null },
+      });
+    });
+
     it('is 403 for another owner', async () => {
       prisma.mediaAsset.findUnique.mockResolvedValue(asset());
       await expect(svc.remove('other', 'a1')).rejects.toBeInstanceOf(
         ForbiddenException,
       );
       expect(prisma.mediaAsset.delete).not.toHaveBeenCalled();
+      expect(prisma.user.updateMany).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('profile pictures', () => {
+    const ready = (over: Record<string, unknown> = {}) =>
+      asset({
+        status: 'READY',
+        variants: { '800': 'k/800.webp', thumb: 'k/thumb.webp' },
+        ...over,
+      });
+
+    it('accepts only a READY image the caller owns', async () => {
+      prisma.mediaAsset.findUnique.mockResolvedValue(null);
+      await expect(svc.assertAvatarAsset(OWNER, 'a1')).rejects.toBeInstanceOf(
+        NotFoundException,
+      );
+      prisma.mediaAsset.findUnique.mockResolvedValue(ready());
+      await expect(svc.assertAvatarAsset('other', 'a1')).rejects.toBeInstanceOf(
+        ForbiddenException,
+      );
+      prisma.mediaAsset.findUnique.mockResolvedValue(ready({ kind: 'AUDIO' }));
+      await expect(svc.assertAvatarAsset(OWNER, 'a1')).rejects.toMatchObject({
+        response: { code: 'NOT_AN_IMAGE' },
+      });
+      for (const status of ['PENDING', 'PROCESSING', 'REJECTED', 'FAILED']) {
+        prisma.mediaAsset.findUnique.mockResolvedValue(ready({ status }));
+        await expect(svc.assertAvatarAsset(OWNER, 'a1')).rejects.toMatchObject({
+          response: { code: 'MEDIA_NOT_READY' },
+        });
+      }
+      prisma.mediaAsset.findUnique.mockResolvedValue(ready());
+      await expect(svc.assertAvatarAsset(OWNER, 'a1')).resolves.toBeUndefined();
+    });
+
+    it('builds the stored link on the public API origin', () => {
+      expect(svc.avatarUrl('a1')).toBe(`${API}/api/media/a1/avatar`);
+    });
+
+    it('points the link at the thumbnail', async () => {
+      prisma.mediaAsset.findUnique.mockResolvedValue(ready());
+      expect(await svc.avatarTarget('a1')).toBe(
+        `${API}/api/files/k/thumb.webp`,
+      );
+    });
+
+    it.each([
+      ['a missing asset', null],
+      ['a rejected image', ready({ status: 'REJECTED' })],
+      ['an image still processing', ready({ status: 'PROCESSING' })],
+      ['audio', ready({ kind: 'AUDIO', variants: { aac: 'k/a.m4a' } })],
+      ['an image without a thumbnail', ready({ variants: { '800': 'k' } })],
+    ])('has no link target for %s', async (_label, row) => {
+      prisma.mediaAsset.findUnique.mockResolvedValue(row);
+      await expect(svc.avatarTarget('a1')).rejects.toBeInstanceOf(
+        NotFoundException,
+      );
+    });
+
+    it('has no link target without storage', async () => {
+      prisma.mediaAsset.findUnique.mockResolvedValue(ready());
+      await expect(
+        make({ NODE_ENV: 'production' }).avatarTarget('a1'),
+      ).rejects.toBeInstanceOf(NotFoundException);
     });
   });
 

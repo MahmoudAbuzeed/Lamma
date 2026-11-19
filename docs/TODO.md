@@ -17,6 +17,8 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [x] Promoting a spectator mid-match updates the running match (`match:role_changed` / late `match:player_joined`)
 - [x] Push notification for a direct room invite when the invitee is offline (`delivery` in the invite response)
 - [x] Auto-rematch setting (`settings.autoRematch`; `room:rematch_scheduled` / `room:rematch_cancelled`)
+- [x] Rooms with no player limit on Pro (2026-11-19, contracts 0.13.0): `maxPlayers: null` in plan limits and room settings, audio-only, seats stop at `ROOM_PLAYER_CEILING` (default 100)
+- [ ] Load-test one room at the ceiling before Pro is sold: `tools/load/k6-live.js` still caps a room at 12 players, so 100 is a chosen number, not a measured one
 
 ## 4. Modes not yet live
 - [x] Trivia Bingo scoring (solo `GET /quizzes/:id/bingo-card` + `cardSeed`; live `match:bingo_card`/`match:bingo`, first line ends the match)

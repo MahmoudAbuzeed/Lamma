@@ -5,10 +5,13 @@ import {
   Get,
   Param,
   Post,
+  Res,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { Throttle } from '@nestjs/throttler';
+import { SkipThrottle, Throttle } from '@nestjs/throttler';
+import type { Response } from 'express';
+import { SKIP_ALL_THROTTLERS } from '../common/throttlers';
 import { MediaService } from './media.service';
 import { CompleteDto, PresignDto } from './dto/media.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
@@ -43,6 +46,18 @@ export class MediaController {
     @Body() dto: CompleteDto,
   ) {
     return this.media.complete(userId, id, dto);
+  }
+
+  // Image tags send no bearer, so a screen of avatars would count against one IP.
+  @SkipThrottle(SKIP_ALL_THROTTLERS)
+  @Get(':id/avatar')
+  @ApiOperation({
+    summary: 'Redirect to the profile-picture thumbnail; the link in avatarUrl',
+  })
+  async avatar(@Param('id') id: string, @Res() res: Response) {
+    const target = await this.media.avatarTarget(id);
+    res.setHeader('cache-control', 'public, max-age=300');
+    res.redirect(302, target);
   }
 
   @ApiBearerAuth('bearer')

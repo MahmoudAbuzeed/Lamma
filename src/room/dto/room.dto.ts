@@ -16,7 +16,8 @@ import {
 } from '../../mode/difficulty';
 
 export class RoomSettingsDto {
-  @IsOptional() @IsInt() @Min(2) @Max(12) maxPlayers?: number;
+  /** `null` asks for no player limit (plans that allow it). */
+  @IsOptional() @IsInt() @Min(2) @Max(12) maxPlayers?: number | null;
   @IsOptional() @IsInt() @Min(0) @Max(50) maxSpectators?: number;
   @IsOptional() @IsBoolean() videoEnabled?: boolean;
   @IsOptional() @IsBoolean() allowLateJoin?: boolean;

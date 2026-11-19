@@ -3,7 +3,11 @@ import {
   ForbiddenException,
   NotFoundException,
 } from '@nestjs/common';
-import { RoomService, DEFAULT_ROOM_SETTINGS } from './room.service';
+import {
+  RoomService,
+  DEFAULT_ROOM_PLAYER_CEILING,
+  DEFAULT_ROOM_SETTINGS,
+} from './room.service';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
 import {
   makeConfig,
@@ -184,6 +188,31 @@ describe('RoomService', () => {
       ).rejects.toMatchObject({
         response: { code: 'ROOM_SIZE_PLAN', params: { max: 4 } },
       });
+    });
+
+    it('refuses a room with no player limit on a plan that has one', async () => {
+      await expect(
+        svc.create(HOST, { settings: { maxPlayers: null } }),
+      ).rejects.toMatchObject({
+        response: { code: 'ROOM_SIZE_PLAN', params: { max: 8 } },
+      });
+    });
+
+    it('lets a plan with no limit pick any size, and keeps a room with no limit audio-only', async () => {
+      entitlements.limitsFor.mockResolvedValue({ maxPlayers: null });
+      await svc.create(HOST, {
+        settings: { maxPlayers: 12, videoEnabled: true },
+      });
+      expect(prisma.room.create.mock.calls[0][0].data.settings).toMatchObject({
+        maxPlayers: 12,
+        videoEnabled: true,
+      });
+      await svc.create(HOST, {
+        settings: { maxPlayers: null, videoEnabled: true },
+      });
+      const stored = prisma.room.create.mock.calls[1][0].data.settings;
+      expect(stored.maxPlayers).toBeNull();
+      expect(stored.videoEnabled).toBe(false);
     });
 
     it('makes the creator host of a private room with default settings', async () => {
@@ -443,6 +472,31 @@ describe('RoomService', () => {
       );
     });
 
+    it('seats players past twelve in a room with no limit, up to the server ceiling', async () => {
+      const crowd = (n: number) => [
+        member(HOST, 'HOST'),
+        ...Array.from({ length: n - 1 }, (_, i) => member(`p${i}`, 'PLAYER')),
+      ];
+      joinRoom({
+        visibility: 'PUBLIC',
+        settings: { maxPlayers: null },
+        members: crowd(DEFAULT_ROOM_PLAYER_CEILING - 1),
+      });
+      await svc.join('u1', ROOM);
+      expect(prisma.roomMember.upsert.mock.calls[0][0].create.role).toBe(
+        'PLAYER',
+      );
+      joinRoom({
+        visibility: 'PUBLIC',
+        settings: { maxPlayers: null },
+        members: crowd(DEFAULT_ROOM_PLAYER_CEILING),
+      });
+      await svc.join('u2', ROOM);
+      expect(prisma.roomMember.upsert.mock.calls[1][0].create.role).toBe(
+        'SPECTATOR',
+      );
+    });
+
     it('seats a joiner as spectator during a match without late join', async () => {
       joinRoom({
         visibility: 'PUBLIC',
@@ -600,6 +654,26 @@ describe('RoomService', () => {
       expect(s.videoEnabled).toBe(false);
     });
 
+    it('updateSettings to no limit turns video off and a later limit can turn it back on', async () => {
+      entitlements.limitsFor.mockResolvedValue({ maxPlayers: null });
+      hostRoom({ settings: { maxPlayers: 6, videoEnabled: true } });
+      const open = await svc.updateSettings(HOST, ROOM, { maxPlayers: null });
+      expect(open).toMatchObject({ maxPlayers: null, videoEnabled: false });
+      hostRoom({ settings: open });
+      const capped = await svc.updateSettings(HOST, ROOM, {
+        maxPlayers: 10,
+        videoEnabled: true,
+      });
+      expect(capped).toMatchObject({ maxPlayers: 10, videoEnabled: true });
+    });
+
+    it('updateSettings leaves the size alone when the patch does not name it', async () => {
+      entitlements.limitsFor.mockResolvedValue({ maxPlayers: null });
+      hostRoom({ settings: { maxPlayers: null, videoEnabled: false } });
+      const s = await svc.updateSettings(HOST, ROOM, { allowLateJoin: false });
+      expect(s.maxPlayers).toBeNull();
+    });
+
     it('kick refuses the host and notifies the room and the user', async () => {
       hostRoom();
       await expect(svc.kick(HOST, ROOM, HOST)).rejects.toMatchObject({
@@ -623,6 +697,28 @@ describe('RoomService', () => {
       prisma.roomMember.count.mockResolvedValue(2);
       await expect(
         svc.promote(HOST, ROOM, 'u1', 'PLAYER'),
+      ).rejects.toMatchObject({ response: { code: 'ROOM_FULL' } });
+    });
+
+    it('promote in a room with no limit stops at the server ceiling', async () => {
+      const ceiling = new RoomService(
+        prisma as never,
+        redis as never,
+        flags as never,
+        new JsonSchemaService(),
+        realtime as never,
+        entitlements as never,
+        push as never,
+        makeConfig({ ROOM_PLAYER_CEILING: 20 }) as never,
+      );
+      hostRoom({ settings: { maxPlayers: null } });
+      prisma.roomMember.count.mockResolvedValue(19);
+      await expect(
+        ceiling.promote(HOST, ROOM, 'u1', 'PLAYER'),
+      ).resolves.toEqual({ role: 'PLAYER' });
+      prisma.roomMember.count.mockResolvedValue(20);
+      await expect(
+        ceiling.promote(HOST, ROOM, 'u1', 'PLAYER'),
       ).rejects.toMatchObject({ response: { code: 'ROOM_FULL' } });
     });
 

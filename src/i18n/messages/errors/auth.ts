@@ -27,6 +27,11 @@ export const authErrors = defineMessages({
     ar: 'سجّل بحساب للقيام بهذا الإجراء.',
     en: 'Sign in with an account to do this.',
   },
+  NOT_A_GUEST: {
+    'ar-EG': 'إنت مسجّل بحساب بالفعل.',
+    ar: 'أنت مسجّل بحساب بالفعل.',
+    en: 'You already have an account.',
+  },
   PASSWORD_TOO_SHORT: {
     'ar-EG': 'الباسورد لازم يكون ٨ حروف على الأقل.',
     ar: 'يجب أن تتكون كلمة المرور من ٨ أحرف على الأقل.',

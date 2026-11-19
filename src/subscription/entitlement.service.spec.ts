@@ -101,7 +101,7 @@ describe('EntitlementService', () => {
       const limits = await svc.limitsFor('u1');
       expect(limits).toMatchObject({
         planSlug: 'pro',
-        maxPlayers: 12,
+        maxPlayers: null,
         maxVideoHeight: 720,
       });
       expect(Object.keys(limits.capabilities).sort()).toEqual(
@@ -150,7 +150,7 @@ describe('EntitlementService', () => {
       await build([], { video_rooms: false });
       const pro = svc.effectivePlans().find((p) => p.slug === 'pro')!;
       expect(pro.limits).toMatchObject({
-        maxPlayers: 12,
+        maxPlayers: null,
         videoHd: false,
         biggerRooms: true,
       });

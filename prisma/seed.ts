@@ -3,7 +3,11 @@ import { seedFeatureFlags } from './seed-feature-flags';
 import { seedCategories } from './seed-categories';
 import { seedModes } from './seed-modes';
 import { seedDevUsers } from './seed-dev-users';
-import { seedFixtureMedia, seedMapAssets } from './seed-media';
+import {
+  seedFixtureMedia,
+  seedMapAssets,
+  writeFixtureMediaFiles,
+} from './seed-media';
 import { seedFixtures } from './seed-fixtures';
 import { seedSystemUsers } from './seed-system-users';
 import { seedBadges } from './seed-badges';
@@ -31,6 +35,7 @@ async function main() {
     });
     if (admin) {
       await seedFixtureMedia(prisma, admin.id);
+      await writeFixtureMediaFiles();
       await seedFixtures(prisma, admin.id);
     }
   }
