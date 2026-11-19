@@ -1,6 +1,6 @@
 import { createTestApp, resetThrottles, TestApp } from '../kit/app';
 import { Actor, asAdmin, client, guest, signUp } from '../kit/actors';
-import { expectCode, publishQuiz } from '../kit/content';
+import { expectCategoryRef, expectCode, publishQuiz } from '../kit/content';
 
 export const COVERS = [
   'GET /quizzes/{id}/comments',
@@ -355,11 +355,13 @@ describe('community (e2e)', () => {
     it('GET /me/favorites?q= filters by quiz title', async () => {
       const u = await signUp(t);
       const c = client(t, u);
+      // A creator of its own: `author` uses up a month's five first publishes elsewhere in this file.
+      const writer = await signUp(t);
       const film = (
-        await publishQuiz(t, author, { title: 'Egyptian film stars' })
+        await publishQuiz(t, writer, { title: 'Egyptian film stars' })
       ).id;
       const geo = (
-        await publishQuiz(t, author, { title: 'Capitals of Africa' })
+        await publishQuiz(t, writer, { title: 'Capitals of Africa' })
       ).id;
       await c.post(`/quizzes/${film}/favorite`);
       await c.post(`/quizzes/${geo}/favorite`);
@@ -389,6 +391,24 @@ describe('community (e2e)', () => {
         format: 'CLASSIC',
         author: { id: author.id },
       });
+      expect(Object.keys(mine.body.items[0].quiz).sort()).toEqual(
+        [
+          'author',
+          'category',
+          'categoryId',
+          'coverMediaId',
+          'format',
+          'id',
+          'itemCount',
+          'lang',
+          'plays',
+          'ratingCount',
+          'ratingSum',
+          'title',
+        ].sort(),
+      );
+      expectCategoryRef(mine.body.items[0].quiz);
+      expect(mine.body.items[0].quiz.category.slug).toBe('geography');
       expect(mine.body.nextCursor).toBeNull();
       expect((await c.delete(`/quizzes/${q}/favorite`)).body).toEqual({
         favorited: false,

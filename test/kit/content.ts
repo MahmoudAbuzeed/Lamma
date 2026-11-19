@@ -116,6 +116,33 @@ export function expectCode(res: Response, status: number, code?: string) {
     );
 }
 
+/**
+ * Asserts the category a quiz card carries: `null` together with a null
+ * `categoryId`, or exactly `{ id, slug, nameAr, nameEn, icon }` of that id.
+ */
+export function expectCategoryRef(card: Record<string, any>) {
+  const fail = (why: string): never => {
+    throw new Error(
+      `card category: ${why} in ${JSON.stringify(card).slice(0, 400)}`,
+    );
+  };
+  if (!('categoryId' in card) || !('category' in card))
+    fail('categoryId or category is missing');
+  const ref = card.category as Record<string, unknown> | null;
+  if (ref === null) {
+    if (card.categoryId !== null) fail('null category beside a categoryId');
+    return;
+  }
+  if (typeof ref !== 'object') fail('category is not an object');
+  const keys = Object.keys(ref).sort().join();
+  if (keys !== 'icon,id,nameAr,nameEn,slug') fail(`category keys are ${keys}`);
+  if (ref.id !== card.categoryId) fail('category.id is not the categoryId');
+  for (const k of ['id', 'slug', 'nameAr', 'nameEn'])
+    if (typeof ref[k] !== 'string' || !ref[k]) fail(`category.${k} is empty`);
+  if (ref.icon !== null && typeof ref.icon !== 'string')
+    fail('category.icon is neither a string nor null');
+}
+
 /** Polls `fn` until `done` holds or the timeout passes; returns the last value. */
 export async function until<T>(
   fn: () => Promise<T>,

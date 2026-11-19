@@ -11,6 +11,7 @@ import {
   quizDocumentErrors,
   wrongPayload,
 } from '../kit/quiz-studio';
+import { expectCategoryRef } from '../kit/content';
 import {
   computeAnswerKeys,
   sanitizeDocument,
@@ -143,7 +144,10 @@ describe('quiz (e2e)', () => {
           }),
         );
         expect(q.doc).toBeUndefined();
+        expectCategoryRef(q);
       }
+      // Every fixture is filed under a seeded category, which has an emoji icon.
+      for (const q of fixtures) expect(typeof q.category.icon).toBe('string');
     });
 
     it('cursor pages do not overlap', async () => {
@@ -210,6 +214,8 @@ describe('quiz (e2e)', () => {
         ).toBe(true);
         expect(Array.isArray(res.body.myBest)).toBe(true);
         expect(Array.isArray(res.body.preload)).toBe(true);
+        expectCategoryRef(res.body);
+        expect(res.body.category.slug).toBe(fx.category);
         expect(res.body.preload.map((m: Json) => m.id)).toEqual(
           (res.body.doc.media ?? []).map((m: Json) => m.id),
         );
@@ -1023,6 +1029,20 @@ describe('quiz (e2e)', () => {
           }),
         }),
       );
+      for (const x of first.body.items) {
+        expect(Object.keys(x.quiz).sort()).toEqual(
+          [
+            'category',
+            'categoryId',
+            'coverMediaId',
+            'format',
+            'id',
+            'lang',
+            'title',
+          ].sort(),
+        );
+        expectCategoryRef(x.quiz);
+      }
       const times = first.body.items.map((x: Json) => Date.parse(x.createdAt));
       expect([...times].sort((a, b) => b - a)).toEqual(times);
       const second = await client(t, player).get(

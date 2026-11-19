@@ -177,6 +177,9 @@
       },
       "./src/subscription/plans.config.ts": {
         "lines": 90
+      },
+      "./src/gamification/level.ts": {
+        "lines": 90
       }
     }
   }

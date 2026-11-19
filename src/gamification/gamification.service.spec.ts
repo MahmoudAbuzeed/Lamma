@@ -96,8 +96,23 @@ describe('GamificationService', () => {
     it('ticks the streak, adds league XP, records the mission event and queues badges', async () => {
       const missions = [{ slug: 'geo-2', rewardXp: 50, rewardCoins: 10 }];
       daily.record.mockResolvedValue(missions);
+      prisma.user.findUnique.mockResolvedValue({ xp: 158 });
       const r = await svc.onPlay('u1', false, play());
-      expect(r).toEqual({ streak: STREAK, missions });
+      // 158 XP now; the play gave 8 and the mission 50, so it started at 100.
+      expect(r).toEqual({
+        streak: STREAK,
+        missions,
+        level: {
+          level: 3,
+          xpIntoLevel: 8,
+          xpForNextLevel: 150,
+          previousLevel: 2,
+        },
+      });
+      expect(prisma.user.findUnique).toHaveBeenCalledWith({
+        where: { id: 'u1' },
+        select: { xp: true },
+      });
       expect(streaks.tick).toHaveBeenCalledWith('u1');
       expect(leagues.incrementWeeklyXp).toHaveBeenCalledWith('u1', 8);
       expect(daily.record).toHaveBeenCalledWith('u1', {
@@ -124,11 +139,60 @@ describe('GamificationService', () => {
     });
 
     it('guests keep streaks and missions but get no league XP or badges', async () => {
-      await svc.onPlay('g1', true, play());
+      prisma.user.findUnique.mockResolvedValue({ xp: 8 });
+      const r = await svc.onPlay('g1', true, play());
       expect(streaks.tick).toHaveBeenCalledWith('g1');
       expect(daily.record).toHaveBeenCalled();
       expect(leagues.incrementWeeklyXp).not.toHaveBeenCalled();
       expect(badges.enqueue).not.toHaveBeenCalled();
+      expect(r?.level).toEqual({
+        level: 1,
+        xpIntoLevel: 8,
+        xpForNextLevel: 50,
+        previousLevel: 1,
+      });
+    });
+
+    it.each([
+      ['the play alone crosses a boundary', 50, 8, [], 2, 1],
+      ['one XP short of the boundary', 49, 8, [], 1, 1],
+      ['already past the boundary before the play', 58, 8, [], 2, 2],
+      ['only the mission rewards cross it', 150, 0, [60, 90], 3, 1],
+      ['a play worth no XP', 300, 0, [], 4, 4],
+    ])(
+      'level-up: %s',
+      async (_name, xpNow, playXp, rewards, level, previousLevel) => {
+        daily.record.mockResolvedValue(
+          rewards.map((rewardXp, i) => ({
+            slug: `m${i}`,
+            rewardXp,
+            rewardCoins: 0,
+          })),
+        );
+        prisma.user.findUnique.mockResolvedValue({ xp: xpNow });
+        const r = await svc.onPlay('u1', false, play({ xp: playXp }));
+        expect(r?.level).toMatchObject({ level, previousLevel });
+      },
+    );
+
+    it('reads the XP after the missions paid and before badges are queued', async () => {
+      await svc.onPlay('u1', false, play());
+      const order = (m: jest.Mock) => m.mock.invocationCallOrder[0];
+      expect(order(prisma.user.findUnique)).toBeGreaterThan(
+        order(daily.record),
+      );
+      expect(order(prisma.user.findUnique)).toBeLessThan(order(badges.enqueue));
+    });
+
+    it('a missing user row reads as level 1', async () => {
+      prisma.user.findUnique.mockResolvedValue(null);
+      const r = await svc.onPlay('u1', false, play());
+      expect(r?.level).toEqual({
+        level: 1,
+        xpIntoLevel: 0,
+        xpForNextLevel: 50,
+        previousLevel: 1,
+      });
     });
   });
 
@@ -203,7 +267,7 @@ describe('GamificationService', () => {
     });
   });
 
-  it('summary combines XP, coins, streak, league and unlocked badges', async () => {
+  it('summary combines XP, level, coins, streak, league and unlocked badges', async () => {
     badges.list.mockResolvedValue([
       { slug: 'a', level: 1 },
       { slug: 'b', level: 0 },
@@ -213,6 +277,9 @@ describe('GamificationService', () => {
     prisma.user.findUnique.mockResolvedValue({ xp: 120, coins: 15 });
     expect(await svc.summary('u1', 'en')).toEqual({
       xp: 120,
+      level: 2,
+      xpIntoLevel: 70,
+      xpForNextLevel: 100,
       coins: 15,
       streak: { currentStreak: 2 },
       league: { enabled: true, league: null },
@@ -228,5 +295,10 @@ describe('GamificationService', () => {
     const empty = await svc.summary('u1');
     expect(empty.xp).toBe(0);
     expect(empty.coins).toBe(0);
+    expect(empty).toMatchObject({
+      level: 1,
+      xpIntoLevel: 0,
+      xpForNextLevel: 50,
+    });
   });
 });

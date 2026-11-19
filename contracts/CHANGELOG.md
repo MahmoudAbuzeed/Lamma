@@ -3,6 +3,35 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.11.0 (2026-11-18)
+Two additions to response payloads, so the app no longer joins cards to the taxonomy or works out
+a level by itself. New response fields only: no request changed and `openapi.json` is untouched.
+
+Category on every quiz card: wherever a quiz card appears it carries
+`category: { id, slug, nameAr, nameEn, icon } | null` next to `categoryId`. `category` is `null`
+exactly when `categoryId` is, `category.id` equals `categoryId`, and `icon` is the category's
+emoji or `null`.
+- `GET /quizzes`, `GET /quizzes/:id` and the studio cards already had the object; it gains `icon`.
+- `GET /search`, every `GET /discover` section, `GET /discover/random` and the `quizzes[]` of
+  `GET /creators/:username` gain `category` (they had `categoryId` only).
+- The `quiz` of an AI pack item gains `category`.
+- The `quiz` of `GET /daily`, of a playlist item, of a `GET /me/favorites` item and of a
+  `GET /me/plays` item gain both `categoryId` and `category`.
+
+Player level: the server computes the level from lifetime `xp`. The app shows it and must never
+derive a level from `xp`, so the curve can change without an app release.
+- `GET /me/progress` gains top-level `level` (1 for a new account), `xpIntoLevel` (XP earned
+  since the level started) and `xpForNextLevel` (the size of the current level): the bar is
+  `xpIntoLevel / xpForNextLevel`.
+- The `progress` block of a finished `POST /quizzes/:id/plays` gains
+  `level: { level, xpIntoLevel, xpForNextLevel, previousLevel }`: the level once this play's XP
+  and the rewards of the missions it completed are in, and the level before them
+  (`level > previousLevel` is a level-up). `progress` stays `null` for an unfinished play.
+- Today's curve: leaving level L costs 50 × L XP, so level L starts at 25 × L × (L − 1) total XP
+  (level 2 at 50, 3 at 150, 4 at 300, 5 at 500, 10 at 2,250).
+- The socket `progress` event after live matches is unchanged (`streak`, `missions`, `xp`): read
+  `GET /me/progress` for the level.
+
 ## 0.10.0 (2026-11-17)
 Personal lists take an optional `q` filter so the app can search them on the server (no payload
 changed):

@@ -13,6 +13,7 @@ export interface Fixture {
   id: string;
   title: string;
   format: QuizDocument['format'];
+  category: string;
   difficulty: 'EASY' | 'MEDIUM' | 'HARD' | 'EXPERT';
   status: string;
   tags: string[];

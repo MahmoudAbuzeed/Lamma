@@ -55,6 +55,7 @@ import {
   matchOptionsOf,
   TEXT_INPUTS,
 } from './quiz-document';
+import { CATEGORY_REF_SELECT } from './quiz-card';
 import {
   CheckItemDto,
   CreateQuizDto,
@@ -131,7 +132,7 @@ const QUIZ_CARD_SELECT = {
   createdAt: true,
   updatedAt: true,
   author: { select: { id: true, name: true, username: true, avatarUrl: true } },
-  category: { select: { id: true, slug: true, nameAr: true, nameEn: true } },
+  category: { select: CATEGORY_REF_SELECT },
   subcategory: { select: { id: true, slug: true, nameAr: true, nameEn: true } },
 } satisfies Prisma.QuizSelect;
 
@@ -1544,6 +1545,8 @@ export class QuizService {
             format: true,
             lang: true,
             coverMediaId: true,
+            categoryId: true,
+            category: { select: CATEGORY_REF_SELECT },
           },
         },
       },

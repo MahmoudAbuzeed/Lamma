@@ -6,6 +6,8 @@ import {
   loadFixture,
   perfectAnswers,
 } from '../kit/gamification';
+import { expectCategoryRef } from '../kit/content';
+import { levelForXp, levelInfo } from '../../src/gamification/level';
 
 export const COVERS = [
   'GET /me/progress',
@@ -17,6 +19,13 @@ export const COVERS = [
 ];
 
 type Json = Record<string, any>;
+
+/** The XP a finished play credited: its own plus the missions it completed. */
+const xpGained = (play: Json): number =>
+  play.progress.missions.reduce(
+    (sum: number, m: Json) => sum + m.rewardXp,
+    play.xpAwarded,
+  );
 
 describe('gamification (e2e)', () => {
   let t: TestApp;
@@ -57,6 +66,9 @@ describe('gamification (e2e)', () => {
     expect(progress.body).toEqual(
       expect.objectContaining({
         xp: 0,
+        level: 1,
+        xpIntoLevel: 0,
+        xpForNextLevel: 50,
         coins: 0,
         badges: [],
         badgeCount: 0,
@@ -91,10 +103,21 @@ describe('gamification (e2e)', () => {
       play = res.body;
     });
 
-    it('play returns progress (streak, missions)', () => {
+    it('play returns progress (streak, missions, level)', () => {
+      expect(Object.keys(play.progress).sort()).toEqual(
+        ['level', 'missions', 'streak'].sort(),
+      );
       expect(play.progress.streak.currentStreak).toBeGreaterThanOrEqual(1);
       expect(play.progress.streak.isNewDay).toBe(true);
       expect(Array.isArray(play.progress.missions)).toBe(true);
+      expect(play.xpAwarded).toBeGreaterThan(0);
+      expect(play.progress.level).toEqual({
+        ...levelInfo(before.xp + xpGained(play)),
+        previousLevel: before.level,
+      });
+      expect(play.progress.level.level).toBeGreaterThanOrEqual(
+        play.progress.level.previousLevel,
+      );
     });
 
     it('streak endpoint', async () => {
@@ -145,6 +168,13 @@ describe('gamification (e2e)', () => {
       expect(res.status).toBe(200);
       const p = res.body;
       expect(p.xp).toBeGreaterThan(before.xp);
+      expect(p.level).toBe(levelForXp(p.xp));
+      expect({
+        level: p.level,
+        xpIntoLevel: p.xpIntoLevel,
+        xpForNextLevel: p.xpForNextLevel,
+      }).toEqual(levelInfo(p.xp));
+      expect(p.level).toBeGreaterThanOrEqual(play.progress.level.level);
       expect(p.badgeCount).toBeGreaterThanOrEqual(2);
       expect(p.badges.every((b: Json) => b.level > 0)).toBe(true);
       expect(p.league.enabled).toBe(true);
@@ -163,6 +193,23 @@ describe('gamification (e2e)', () => {
           lang: 'ar-EG',
         }),
       );
+      expect(Object.keys(d.quiz).sort()).toEqual(
+        [
+          'author',
+          'category',
+          'categoryId',
+          'coverMediaId',
+          'difficulty',
+          'estimatedSeconds',
+          'format',
+          'id',
+          'itemCount',
+          'lang',
+          'plays',
+          'title',
+        ].sort(),
+      );
+      expectCategoryRef(d.quiz);
       expect(d.missions).toHaveLength(3);
       expect(d.date).toBe(new Date().toISOString().slice(0, 10));
       expect(d.lang).toBe('ar-EG');
@@ -260,7 +307,70 @@ describe('gamification (e2e)', () => {
       expect(res.status).toBe(200);
       expect(res.body.lang).toBe('en');
       for (const m of res.body.missions) expect(m.title).toBe(m.titleEn);
-      if (res.body.quiz) expect(res.body.quiz.lang).toBe('en');
+      if (res.body.quiz) {
+        expect(res.body.quiz.lang).toBe('en');
+        expectCategoryRef(res.body.quiz);
+      }
+    });
+  });
+
+  describe('player level', () => {
+    const playMcq = async (who: Actor, finished = true) => {
+      const q = await fixtureQuiz(t.prisma, 'mcq-1');
+      const res = await client(t, who).post(`/quizzes/${q.id}/plays`, {
+        version: q.publishedVersion,
+        modeId: 'classic',
+        durationMs: 12000,
+        finished,
+        answers: perfectAnswers(loadFixture('mcq-1').doc),
+      });
+      expect(res.status).toBe(201);
+      return res.body as Json;
+    };
+    const setXp = (who: Actor, xp: number) =>
+      t.prisma.user.update({ where: { id: who.id }, data: { xp } });
+
+    it('a play that crosses a boundary reports the level-up, and the summary agrees', async () => {
+      const u = await signUp(t);
+      await setXp(u, 49);
+      const play = await playMcq(u);
+      expect(play.xpAwarded).toBeGreaterThan(0);
+      expect(play.progress.level).toEqual({
+        ...levelInfo(49 + xpGained(play)),
+        previousLevel: 1,
+      });
+      expect(play.progress.level.level).toBeGreaterThanOrEqual(2);
+      const p = (await client(t, u).get('/me/progress')).body;
+      expect(p.xp).toBeGreaterThanOrEqual(49 + xpGained(play));
+      expect(p.level).toBe(levelForXp(p.xp));
+      expect(p.level).toBeGreaterThanOrEqual(play.progress.level.level);
+    });
+
+    it('a play inside a level keeps previousLevel equal to level', async () => {
+      const u = await signUp(t);
+      await setXp(u, 100_000);
+      const play = await playMcq(u);
+      const at = levelForXp(100_000);
+      expect(play.progress.level.level).toBe(at);
+      expect(play.progress.level.previousLevel).toBe(at);
+      expect(play.progress.level.xpIntoLevel).toBeLessThan(
+        play.progress.level.xpForNextLevel,
+      );
+    });
+
+    it('guests get a level too; an unfinished play has no progress block', async () => {
+      const g = await guest(t);
+      const play = await playMcq(g);
+      expect(play.progress.level).toEqual({
+        ...levelInfo(xpGained(play)),
+        previousLevel: 1,
+      });
+      const u = await signUp(t);
+      const abandoned = await playMcq(u, false);
+      expect(abandoned.progress).toBeNull();
+      const p = (await client(t, u).get('/me/progress')).body;
+      expect(p.xp).toBe(abandoned.xpAwarded);
+      expect(p.level).toBe(levelForXp(p.xp));
     });
   });
 

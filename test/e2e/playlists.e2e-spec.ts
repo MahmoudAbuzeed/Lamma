@@ -2,6 +2,7 @@ import { randomUUID } from 'crypto';
 import { createTestApp, resetThrottles, TestApp } from '../kit/app';
 import { Actor, asAdmin, client, setFlags, signUp } from '../kit/actors';
 import { fixtureQuiz, loadFixture, perfectAnswers } from '../kit/gamification';
+import { expectCategoryRef } from '../kit/content';
 
 export const COVERS = [
   'POST /playlists',
@@ -87,6 +88,8 @@ describe('playlists (e2e)', () => {
       expect(Object.keys(pl.items[0].quiz).sort()).toEqual(
         [
           'author',
+          'category',
+          'categoryId',
           'coverMediaId',
           'difficulty',
           'format',
@@ -100,6 +103,10 @@ describe('playlists (e2e)', () => {
           'title',
         ].sort(),
       );
+      for (const i of pl.items) expectCategoryRef(i.quiz);
+      const fixture = await fixtureQuiz(t.prisma, 'mcq-1');
+      expect(fixture.categoryId).not.toBeNull();
+      expect(pl.items[0].quiz.categoryId).toBe(fixture.categoryId);
     });
 
     it('drops non-public, unknown and duplicate quizzes', async () => {
@@ -216,6 +223,7 @@ describe('playlists (e2e)', () => {
       expect(res.status).toBe(200);
       expect(res.body.progress).toEqual({ played: 0, total: 3 });
       expect(res.body.items.every((i: Json) => i.played === false)).toBe(true);
+      for (const i of res.body.items) expectCategoryRef(i.quiz);
     });
 
     it('signed-in readers see their own progress', async () => {

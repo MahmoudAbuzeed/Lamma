@@ -3,8 +3,10 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
+import { CATEGORY_REF_SELECT } from '../quiz/quiz-card';
 import { CreatePlaylistDto, UpdatePlaylistDto } from './dto/playlist.dto';
 import { coded } from '../i18n';
 
@@ -20,8 +22,10 @@ const QUIZ_CARD = {
   ratingCount: true,
   coverMediaId: true,
   status: true,
+  categoryId: true,
+  category: { select: CATEGORY_REF_SELECT },
   author: { select: { id: true, name: true, username: true } },
-};
+} satisfies Prisma.QuizSelect;
 
 @Injectable()
 export class PlaylistService {

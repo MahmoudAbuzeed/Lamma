@@ -1,7 +1,7 @@
 import { randomBytes } from 'crypto';
 import { createTestApp, resetThrottles, TestApp } from '../kit/app';
 import { Actor, asAdmin, client, guest, setFlags, signUp } from '../kit/actors';
-import { expectCode, taxonomy, until } from '../kit/content';
+import { expectCategoryRef, expectCode, taxonomy, until } from '../kit/content';
 import type { GenerateOptions } from '../../src/ai/ai.service';
 import { THEME_SYSTEM, VERIFY_SYSTEM } from '../../src/pack/pack.prompts';
 import { DRAFT_SYSTEM } from '../../src/studio/ai-draft.prompts';
@@ -25,6 +25,7 @@ const PACK_KEYS = [
   'title',
   'description',
   'theme',
+  'difficulty',
   'items',
   'progress',
   'reaction',
@@ -34,13 +35,40 @@ const PACK_KEYS = [
   'createdAt',
 ];
 
+const PACK_QUIZ_KEYS = [
+  'id',
+  'title',
+  'description',
+  'lang',
+  'format',
+  'categoryId',
+  'subcategoryId',
+  'tags',
+  'difficulty',
+  'status',
+  'publishedVersion',
+  'itemCount',
+  'estimatedSeconds',
+  'coverMediaId',
+  'isAiGenerated',
+  'plays',
+  'avgScorePct',
+  'ratingSum',
+  'ratingCount',
+  'author',
+  'category',
+];
+
 function expectPack(p: Record<string, any>) {
   expect(Object.keys(p).sort()).toEqual([...PACK_KEYS].sort());
   expect(p.progress.total).toBe(p.items.length);
-  for (const i of p.items)
+  for (const i of p.items) {
     expect(Object.keys(i).sort()).toEqual(
       ['order', 'played', 'playedAt', 'quiz', 'reaction', 'source'].sort(),
     );
+    expect(Object.keys(i.quiz).sort()).toEqual([...PACK_QUIZ_KEYS].sort());
+    expectCategoryRef(i.quiz);
+  }
 }
 
 /**
@@ -230,6 +258,8 @@ describe('packs (e2e)', () => {
         format: expect.stringMatching(/^(MULTIPLE_CHOICE|CLASSIC)$/),
         tags: ['ai-pack'],
         itemCount: 8,
+        categoryId: sports,
+        category: { id: sports, slug: 'sports' },
       });
     });
 

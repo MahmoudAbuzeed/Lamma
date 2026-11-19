@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
+import { CATEGORY_REF_SELECT } from '../quiz/quiz-card';
 import { localizedField, toLocale } from '../i18n';
 
 export interface MissionTemplate {
@@ -164,6 +165,8 @@ export class DailyService {
               estimatedSeconds: true,
               coverMediaId: true,
               plays: true,
+              categoryId: true,
+              category: { select: CATEGORY_REF_SELECT },
               author: { select: { id: true, name: true, username: true } },
             },
           })

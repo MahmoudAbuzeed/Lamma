@@ -6,6 +6,7 @@ import { LeagueService } from './league.service';
 import { BadgeService } from './badge.service';
 import { DailyService } from './daily.service';
 import { MatchEngine } from '../match/match.engine';
+import { levelForXp, levelInfo } from './level';
 
 export interface PlayEvent {
   quizId: string;
@@ -82,8 +83,28 @@ export class GamificationService {
       perfect: ev.total > 0 && ev.correct >= ev.total,
       categorySlug: quiz?.category?.slug ?? null,
     });
+    // Read before the badge job is queued: a badge reward that landed first
+    // would pass for XP the player already had and hide a level-up.
+    const level = await this.levelAfter(
+      userId,
+      ev.xp + missions.reduce((sum, m) => sum + m.rewardXp, 0),
+    );
     if (!isGuest) await this.badges.enqueue(userId, 'play');
-    return { streak, missions };
+    return { streak, missions, level };
+  }
+
+  /**
+   * The level now and the level before `gained`, the XP a play has just
+   * credited: its own (written with the play row, before the hooks run) plus
+   * the rewards of the missions it completed.
+   */
+  private async levelAfter(userId: string, gained: number) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { xp: true },
+    });
+    const xp = user?.xp ?? 0;
+    return { ...levelInfo(xp), previousLevel: levelForXp(xp - gained) };
   }
 
   async onPublish(userId: string) {
@@ -107,8 +128,10 @@ export class GamificationService {
         select: { xp: true, coins: true },
       }),
     ]);
+    const xp = user?.xp ?? 0;
     return {
-      xp: user?.xp ?? 0,
+      xp,
+      ...levelInfo(xp),
       coins: user?.coins ?? 0,
       streak,
       league,

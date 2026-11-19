@@ -7,6 +7,7 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { searchTerm } from '../common/utils/search-term';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
+import { CATEGORY_REF_SELECT } from '../quiz/quiz-card';
 import { CreateCommentDto, RateDto } from './dto/community.dto';
 import { GamificationService } from '../gamification/gamification.service';
 import { coded } from '../i18n';
@@ -222,6 +223,8 @@ export class CommunityService {
             ratingSum: true,
             ratingCount: true,
             coverMediaId: true,
+            categoryId: true,
+            category: { select: CATEGORY_REF_SELECT },
             author: { select: { id: true, name: true, username: true } },
           },
         },

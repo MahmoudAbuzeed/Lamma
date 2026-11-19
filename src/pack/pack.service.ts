@@ -17,6 +17,7 @@ import { QueueService } from '../queue/queue.service';
 import { QUEUES } from '../queue/queue.constants';
 import { AuditService } from '../audit/audit.service';
 import { CurationService } from '../curation/curation.service';
+import { CATEGORY_REF_SELECT } from '../quiz/quiz-card';
 import { PackLimitsService } from './pack-limits.service';
 import { PackGeneratorService, themeTitle } from './pack-generator.service';
 import { PackFeedbackDto, RequestPackDto } from './dto/pack.dto';
@@ -48,6 +49,7 @@ const PACK_QUIZ_CARD = {
   ratingSum: true,
   ratingCount: true,
   author: { select: { id: true, name: true, username: true, avatarUrl: true } },
+  category: { select: CATEGORY_REF_SELECT },
 } satisfies Prisma.QuizSelect;
 
 const PACK_INCLUDE = {

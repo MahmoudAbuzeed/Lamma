@@ -2,13 +2,14 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma, QuizFormat } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
+import { CATEGORY_REF_SQL, type CategoryRef } from '../quiz/quiz-card';
 import { coded } from '../i18n';
 import {
   contentDifficultiesFor,
   type DifficultyLevel,
 } from '../mode/difficulty';
 
-const CARD = Prisma.sql`q."id", q."title", q."description", q."lang", q."format", q."categoryId", q."subcategoryId", q."tags", q."difficulty", q."status", q."itemCount", q."estimatedSeconds", q."coverMediaId", q."plays", q."avgScorePct", q."ratingSum", q."ratingCount", q."favoritesCount", q."publishedAt", u."id" AS "authorId", u."name" AS "authorName", u."username" AS "authorUsername", u."avatarUrl" AS "authorAvatarUrl"`;
+const CARD = Prisma.sql`q."id", q."title", q."description", q."lang", q."format", q."categoryId", q."subcategoryId", q."tags", q."difficulty", q."status", q."itemCount", q."estimatedSeconds", q."coverMediaId", q."plays", q."avgScorePct", q."ratingSum", q."ratingCount", q."favoritesCount", q."publishedAt", u."id" AS "authorId", u."name" AS "authorName", u."username" AS "authorUsername", u."avatarUrl" AS "authorAvatarUrl", ${CATEGORY_REF_SQL}`;
 
 export interface QuizCardRow {
   id: string;
@@ -34,6 +35,7 @@ export interface QuizCardRow {
   authorName: string;
   authorUsername: string | null;
   authorAvatarUrl: string | null;
+  category: CategoryRef | null;
   score?: number;
 }
 

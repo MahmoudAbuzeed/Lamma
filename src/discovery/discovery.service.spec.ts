@@ -28,9 +28,18 @@ function row(id: string, over: Record<string, unknown> = {}) {
     authorName: 'Author',
     authorUsername: 'author',
     authorAvatarUrl: null,
+    category: null,
     ...over,
   };
 }
+
+const GEOGRAPHY = {
+  id: 'c1',
+  slug: 'geography',
+  nameAr: 'جغرافيا',
+  nameEn: 'Geography',
+  icon: '🌍',
+};
 
 /** The full SQL text of a tagged-template $queryRaw call, nested fragments included. */
 function sqlOf(call: unknown[]): { text: string; values: unknown[] } {
@@ -119,6 +128,39 @@ describe('DiscoveryService', () => {
       expect(r.items[0]).not.toHaveProperty('authorId');
       expect(r.items[0]).not.toHaveProperty('authorName');
     });
+
+    it('passes the category object through, null included', async () => {
+      const { service, prisma } = setup();
+      prisma.$queryRaw.mockResolvedValue([
+        row('q1', { categoryId: 'c1', category: GEOGRAPHY }),
+        row('q2'),
+      ]);
+      const r = await service.search('quiz', {});
+      expect(r.items[0]).toMatchObject({
+        categoryId: 'c1',
+        category: GEOGRAPHY,
+      });
+      expect(r.items[1]).toMatchObject({ categoryId: null, category: null });
+    });
+  });
+
+  it('every card query selects the category object', async () => {
+    const { service, prisma } = setup();
+    prisma.user.findUnique.mockResolvedValue({ id: 'a1' });
+    prisma.quiz.aggregate.mockResolvedValue({ _count: 0, _sum: {} });
+    prisma.$queryRaw.mockResolvedValue([row('q1')]);
+    await service.search('quiz', {});
+    await service.discover('en', 'EG', 'u1');
+    await service.random('en');
+    await service.creator('author');
+    const texts = prisma.$queryRaw.mock.calls.map(
+      (c: unknown[]) => sqlOf(c).text,
+    );
+    expect(texts).toHaveLength(8);
+    for (const text of texts)
+      expect(text).toContain(
+        'FROM "Category" c WHERE c."id" = q."categoryId") AS "category"',
+      );
   });
 
   describe('discover', () => {

@@ -12,7 +12,7 @@ This repo is the backend only. The Flutter app is in a separate repo and is buil
 | **Stack** | Node 20 · NestJS 11 · TypeScript 5 · PostgreSQL 16 (Prisma 5.22) · Redis 7 · BullMQ · Socket.IO 4 · LiveKit |
 | **AI / speech** | Anthropic (Sonnet 5.5, Haiku 5.5) · Azure Speech TTS/STT |
 | **API** | REST under `/api` (≈140 paths), Swagger at `/api/docs`, sockets on namespace `/game` |
-| **Contracts** | `contracts/VERSION` **0.8.0** |
+| **Contracts** | `contracts/VERSION` **0.11.0** |
 | **Locales** | `ar-EG` (default), `ar` (Modern Standard Arabic), `en` |
 
 ## Contents

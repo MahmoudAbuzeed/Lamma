@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.10.0
+# Lamma mobile handoff (Flutter) — v0.11.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.9.1**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.11.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -237,6 +237,15 @@ picture by position. A quiz that was never published (only its author sees it) c
 `GET /api/quizzes?lang=&format=&categoryId=&subcategoryId=&authorId=&difficulty=&sort=new|popular|rating|featured&cursor=&limit=`
 (`limit` 20 by default, at most 50) → `{ items, nextCursor }` of cards in the same shape.
 
+**Category on a card.** Every quiz card the API returns, full or light, carries `categoryId` and
+`category: { id, slug, nameAr, nameEn, icon } | null`: these cards, the studio's, search,
+discover, random and creator cards, the Daily quiz, and the `quiz` nested in pack items, playlist
+items, favorites and play history. `category` is `null` exactly when `categoryId` is (a quiz
+without a category), `category.id` equals `categoryId`, and `icon` is the category's emoji or
+`null`. Show `nameAr` for both Arabic locales and `nameEn` for `en` (section 4.1); a card needs no
+lookup in `GET /api/categories` to draw its category chip. Only the full card also carries the
+`subcategory` object.
+
 ### 5.2 Item anatomy
 
 Every item has a `prompt` and an `input`:
@@ -308,7 +317,7 @@ abandoned play. An `itemId` sent twice is 400 `DUPLICATE_ANSWER`, one that is no
 "Difficulty levels"); omit it for `MEDIUM`. Draw `RANDOM` in the app before playing and send the
 drawn level: the server scores with the effective rules of that level and refuses `RANDOM`.
 
-Response: `{ playId, score, maxScore, correct, total, bestStreak, xpAwarded, rank, perItem: [{ itemId, points, isCorrect, closeness, streak, reveal, explanation }], progress: { streak, missions }, bingo }`.
+Response: `{ playId, score, maxScore, correct, total, bestStreak, xpAwarded, rank, perItem: [{ itemId, points, isCorrect, closeness, streak, reveal, explanation }], progress: { streak, missions, level: { level, xpIntoLevel, xpForNextLevel, previousLevel } }, bingo }`.
 `explanation` is a string or `null`. `rank` is your place on the (quiz, mode) leaderboard from
 your best entry, with the leaderboard's own order (score, then time, then whoever set it first),
 so a play below your best still shows your best's place; `null` when the play does not rank.
@@ -316,7 +325,11 @@ In wager modes each answer's `wager` is clamped server-side as described in sect
 `score` can go negative. `perItem[]` lists every item; answered ones also echo the `payload` you
 sent, while unanswered ones carry no `reveal` and no `closeness` (use the check call if you want
 to show their answer). `progress` is `null` for an unfinished play, `bingo` is `null` outside
-Bingo modes.
+Bingo modes. `progress.level` is the player's level once this play's XP and the rewards of the
+missions it completed are in (the same three fields as `GET /api/me/progress`, section 13);
+`previousLevel` is the level before them, so `level > previousLevel` is the moment to celebrate a
+level-up. An unfinished play still earns its `xpAwarded` but has no `progress`: read the level
+from `GET /api/me/progress`.
 
 Rules the server applies: duplicate `itemId` → 400; unanswered items count as wrong; after a
 minefield (`lives`) or sudden-death stop the remaining answers are ignored; guests and
@@ -345,7 +358,7 @@ Leaderboards: `GET /api/quizzes/:id/leaderboard?modeId=&scope=global|country&lim
 a country (guests included).
 History: `GET /api/me/plays?cursor=&q=` (20 per page, newest first) → `{ items: [{ id, score,
 maxScore, correct, total, durationMs, finished, gaveUp, context, difficulty, createdAt, modeId, quiz: { id,
-title, format, lang, coverMediaId } }], nextCursor }`. Only `modeId` is returned: resolve the mode
+title, format, lang, coverMediaId, categoryId, category } }], nextCursor }`. Only `modeId` is returned: resolve the mode
 name from `GET /api/modes` when you show it. `q` filters by quiz title (trimmed, case-insensitive
 substring, at most 100 characters; blank means no filter) and combines with `cursor`.
 
@@ -672,7 +685,7 @@ images are png, jpeg or webp up to 2 MB, audio up to 1.5 MB. With the `handwriti
   `PUT /api/quizzes/:id/rating { stars }` (1–5, not on your own quiz) → `{ stars, average, count }`.
   `POST/DELETE /api/quizzes/:id/favorite` → `{ favorited }`. `GET /api/me/favorites?cursor=&q=` →
   `{ items: [{ id, createdAt, quiz: { id, title, format, lang, itemCount, plays, ratingSum,
-  ratingCount, coverMediaId, author: { id, name, username } } }], nextCursor }` (newest first; the
+  ratingCount, coverMediaId, categoryId, category, author: { id, name, username } } }], nextCursor }` (newest first; the
   card is nested under `quiz`, and `id` is the favorite's id, used as the cursor; `q` filters by
   quiz title, case-insensitive substring). Reports: `POST /api/reports { targetType: QUIZ|COMMENT|USER|ROOM|MODE, targetId, reason, details? }`
 → `{ id, duplicate }`; `reason` is one of `wrong_answer`, `offensive`, `copyright`, `spam`,
@@ -686,13 +699,17 @@ images are png, jpeg or webp up to 2 MB, audio up to 1.5 MB. With the `handwriti
   `GET /api/discover/random?lang=&format=&difficulty=` → one card (the level is a preference:
   any quiz when none is tagged with it), or 404 `NO_QUIZZES_YET` when nothing
   matches. Search, discover, random and creator cards are lighter than `GET /api/quizzes` cards:
-  `author { id, name, username, avatarUrl }`, `categoryId`/`subcategoryId` without the objects,
-  `ratingSum`/`ratingCount`, `favoritesCount`, no `commentsCount`.
+  `author { id, name, username, avatarUrl }`, `categoryId` with its `category` object (section
+  5.1), `subcategoryId` without the `subcategory` object, `ratingSum`/`ratingCount`,
+  `favoritesCount`, no `commentsCount`.
   `GET /api/creators/:username`, `GET /api/categories` (categories with subcategories, Arabic
   and English names), playlists (`GET /api/playlists?authorId=&cursor=`, `POST /api/playlists`,
   `GET /api/playlists/mine`, `GET/PATCH/DELETE /api/playlists/:id`; create and update take
-  `{ title (2–80 characters), description?, isPublic?, quizIds? (at most 200) }`; 403
-  `FEATURE_UNAVAILABLE` when the `playlists` flag is off).
+  `{ title (2–80 characters), description?, isPublic?, quizIds? (at most 200) }`; a playlist is
+  `{ id, title, description, isPublic, author, itemsCount, createdAt, items: [{ order, played,
+  quiz: { id, title, format, lang, itemCount, difficulty, plays, ratingSum, ratingCount,
+  coverMediaId, status, categoryId, category, author: { id, name, username } } }],
+  progress: { played, total } }`; 403 `FEATURE_UNAVAILABLE` when the `playlists` flag is off).
 
 ### 11.5 AI packs ("surprise me")
 
@@ -713,7 +730,10 @@ nothing is left to put in it: poll a `PENDING` pack with `GET /api/packs/ai/:id`
   played, playedAt, reaction, quiz: card }], progress: { played, total }, reaction,
   degradedReason, failReason, expiresAt, createdAt }`. `source: GENERATED` (and `SHELF`, a quiz
   written for another player's pack) have `quiz.isAiGenerated: true` and author `lamma_ai`:
-  label them "written by Lamma AI". `degradedReason` explains a pack with fewer or no generated
+  label them "written by Lamma AI". The item's `quiz` card is `{ id, title, description, lang,
+  format, categoryId, subcategoryId, tags, difficulty, status, publishedVersion, itemCount,
+  estimatedSeconds, coverMediaId, isAiGenerated, plays, avgScorePct, ratingSum, ratingCount,
+  author, category }` with `category` as in section 5.1. `degradedReason` explains a pack with fewer or no generated
   quizzes (`quota`, `guest`, `ai_unavailable`, `global_cap`, `rejected: …`); it is informational.
 - Play an item with the normal flow: `GET /api/quizzes/:id` (generated quizzes open only for
   the player who received them), then `POST /api/quizzes/:id/plays` with `context: "PACK"` and
@@ -766,18 +786,34 @@ arrive as the `notify` socket event instead of a push. `data.kind` is one of `in
 
 ## 13. Gamification
 
-`GET /api/me/progress` (xp, coins, streak, league, unlocked badges), `GET /api/me/streak`
+`GET /api/me/progress` (`xp`, `level`, `xpIntoLevel`, `xpForNextLevel`, `coins`, `streak`,
+`league`, unlocked `badges`, `badgeCount`, `badgeTotal`), `GET /api/me/streak`
 (`atRisk` means play today or lose it; freezes cover one missed day), `GET /api/me/badges`
 (a flat list of every definition, sorted by `category`, each with `category`, `level`, `value`,
 `nextThreshold`, `unlockedAt`; categories PLAY, CREATE, STREAK, SOCIAL, LIVE, SHOWDOWN, DATE,
 SPECIAL; 140 today), `GET /api/leagues/me`,
-`POST /api/leagues/preference { enabled }`, `GET /api/daily?lang=` (defaults to your locale; today's quiz, `modeId`, three
+`POST /api/leagues/preference { enabled }`, `GET /api/daily?lang=` (defaults to your locale; today's `quiz`
+card `{ id, title, format, lang, itemCount, difficulty, estimatedSeconds, coverMediaId, plays,
+categoryId, category, author: { id, name, username } }` with `category` as in section 5.1 (`quiz` is
+`null` when that language has nothing to play yet), `modeId`, three
 missions with progress; play it with `context: "DAILY"`). The Daily quiz rolls over at UTC
 midnight; streak days follow the user's `timezone` (Cairo by default). Every finished play
-response carries `progress.streak` and `progress.missions`; the socket event `badge:unlocked`
+response carries `progress.streak`, `progress.missions` and `progress.level`; the socket event `badge:unlocked`
 arrives asynchronously after plays and matches, and `progress` after live matches only, so
 refresh the relevant screens on them. Date badges
 use Cairo local time and the Umm al-Qura Hijri calendar (Ramadan, both Eids, national days).
+
+**Player level.** The server turns lifetime `xp` into a level. The app shows the fields it is
+sent and must never derive a level from `xp`: the curve belongs to the server and can change
+without an app release. `GET /api/me/progress` carries `level` (1 for a new account),
+`xpIntoLevel` (XP earned since that level started) and `xpForNextLevel` (the size of the current
+level), so the bar is `xpIntoLevel / xpForNextLevel` and `xpForNextLevel − xpIntoLevel` is what
+is left to the next level. A finished play's `progress.level` holds the same three fields plus
+`previousLevel` (section 5.4). XP also arrives outside solo plays (live matches, badge rewards):
+after the socket `progress` or `badge:unlocked` event, read `GET /api/me/progress` again for the
+level. For orientation only, today's curve: leaving level L costs 50 × L XP, so level 2 starts at
+50 XP, 3 at 150, 4 at 300, 5 at 500 and 10 at 2,250. The `level` on a badge is that badge's own
+tier and has nothing to do with the player level.
 
 ## 14. Monetization plumbing (flag-off)
 
@@ -830,7 +866,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.7 | Refresh rotation, logout, age gate (`test/e2e/auth.e2e-spec.ts`); entitlements and flag-off checkout (`subscription.e2e-spec.ts`); promote mid-match, auto-rematch, offline invite push (`socket-room`, `socket-match`); Trivia Bingo solo and live, team mode (`quiz`, `socket-match`); creator helpers, collaborators, versions, analytics, AI referee (`studio-helpers`, `studio-quizzes`); 140 badges. |
 | v0.8 | AI packs: request, poll or `pack_ready`, play with `context: "PACK"`, feedback (`test/e2e/packs.e2e-spec.ts`). |
 | v0.9 | Party: host referees, confidence picks, `match:next` / `match:override`, voted and wagered finale, `match_starting` push to offline members, lobby preview `nextQuizId` / `nextModeId` (`test/e2e/socket-party.e2e-spec.ts`, `rooms`). |
-| v0.10 (current) | Difficulty levels: an EASY / MEDIUM / HARD / RANDOM picker on every mode, `difficulty` on plays and `room:start`, lobby `nextDifficulty`, `match:started.difficulty`, content preference on `discover/random`, the quiz list and AI packs (`test/e2e/quiz.e2e-spec.ts`, `socket-room`, `discovery-taxonomy`). |
+| v0.10 | Difficulty levels: an EASY / MEDIUM / HARD / RANDOM picker on every mode, `difficulty` on plays and `room:start`, lobby `nextDifficulty`, `match:started.difficulty`, content preference on `discover/random`, the quiz list and AI packs (`test/e2e/quiz.e2e-spec.ts`, `socket-room`, `discovery-taxonomy`). |
+| v0.11 (current) | A category chip on every quiz card from the card's own `category` object; the player level and its bar from `GET me/progress`, a level-up from a play result's `progress.level` (`test/e2e/discovery-taxonomy.e2e-spec.ts`, `gamification`, `quiz`, `playlists`, `packs`, `community`). |
 
 Running the suites: `npm run test:e2e` (or one file: `npx jest --config test/jest-e2e.json
 --runInBand test/e2e/socket-match`) with Postgres and Redis from `docker compose`; no API process

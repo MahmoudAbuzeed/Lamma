@@ -1,7 +1,13 @@
 import { randomBytes } from 'crypto';
 import { createTestApp, resetThrottles, TestApp } from '../kit/app';
 import { Actor, client, signUp } from '../kit/actors';
-import { expectCode, publishQuiz, taxonomy, Taxonomy } from '../kit/content';
+import {
+  expectCategoryRef,
+  expectCode,
+  publishQuiz,
+  taxonomy,
+  Taxonomy,
+} from '../kit/content';
 import { MAP_ASSETS } from '../../prisma/seed-media';
 
 export const COVERS = [
@@ -35,6 +41,7 @@ const CARD_KEYS = [
   'favoritesCount',
   'publishedAt',
   'author',
+  'category',
 ];
 const PUBLIC = ['LAB', 'CURATOR_PICK', 'EDITOR_PICK', 'FEATURED'];
 
@@ -48,6 +55,7 @@ function expectCard(card: Record<string, any>) {
     ['avatarUrl', 'id', 'name', 'username'].sort(),
   );
   expect(PUBLIC).toContain(card.status);
+  expectCategoryRef(card);
 }
 
 const hex = (n = 4) => randomBytes(n).toString('hex');
@@ -99,6 +107,33 @@ describe('discovery and taxonomy (e2e)', () => {
       expectCard(hit);
       expect(typeof hit.score).toBe('number');
       expect(hit.author).toMatchObject({ id: author.id, name: author.name });
+      const geo = tax.category('geography');
+      expect(hit.categoryId).toBe(geo.id);
+      expect(hit.category).toEqual({
+        id: geo.id,
+        slug: 'geography',
+        nameAr: geo.nameAr,
+        nameEn: geo.nameEn,
+        icon: geo.icon,
+      });
+    });
+
+    it('a quiz without a category has a null category', async () => {
+      const loose = await publishQuiz(t, await signUp(t), {
+        title: `بلا تصنيف ${hex()}`,
+      });
+      await t.prisma.quiz.update({
+        where: { id: loose.id },
+        data: { categoryId: null, subcategoryId: null },
+      });
+      const res = await client(t).get(
+        `/search?q=${encodeURIComponent(loose.title)}`,
+      );
+      const hit = res.body.items.find((q: any) => q.id === loose.id);
+      expect(hit).toBeDefined();
+      expectCard(hit);
+      expect(hit.categoryId).toBeNull();
+      expect(hit.category).toBeNull();
     });
 
     it('fuzzy-matches English titles', async () => {
@@ -227,6 +262,28 @@ describe('discovery and taxonomy (e2e)', () => {
         true,
       );
       expect(mine.body.forYou.some((c: any) => c.id === local.id)).toBe(false);
+      mine.body.forYou.forEach(expectCard);
+    });
+
+    it('a signed-in ?country= request gets grouped near-you cards with their category', async () => {
+      const local = await publishQuiz(t, await signUp(t));
+      const player = await signUp(t, { country: 'EG' });
+      await play(player, local.id);
+      const res = await client(t, player).get(
+        '/discover?lang=ar-EG&country=EG',
+      );
+      expect(res.status).toBe(200);
+      expect(res.body.nearYou.length).toBeGreaterThan(0);
+      for (const section of ['featured', 'popular', 'new', 'nearYou', 'forYou'])
+        res.body[section].forEach(expectCard);
+      for (const c of res.body.nearYou) {
+        expect(c.score).toBeGreaterThanOrEqual(1);
+        expect(c.lang).toBe('ar-EG');
+      }
+      const geo = tax.category('geography');
+      expect(res.body.forYou.length).toBeGreaterThan(0);
+      for (const c of res.body.forYou)
+        expect(c.category).toMatchObject({ id: geo.id, slug: 'geography' });
     });
   });
 
