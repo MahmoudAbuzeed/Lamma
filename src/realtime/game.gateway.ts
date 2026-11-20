@@ -185,6 +185,7 @@ export class GameGateway
       });
       const matchId = await this.rooms.currentMatchId(roomId);
       if (matchId) await this.engine.onDisconnect(matchId, userId);
+      else await this.rooms.onMemberGoneDuringRematch(roomId, userId);
     }
     await this.showdown.cancel(userId);
     await this.realtime.clearPresence(userId);
@@ -280,18 +281,31 @@ export class GameGateway
     }
   }
 
+  /**
+   * `{ roomId, patch }`; a flat body (`{ roomId, modeId, autoRematch }`) is read
+   * as the patch, and `modeId`/`quizId` as `nextModeId`/`nextQuizId`.
+   */
   @SubscribeMessage('room:settings')
   async settings(
     @ConnectedSocket() client: GameSocket,
-    @MessageBody() body: { roomId: string; patch: Record<string, unknown> },
+    @MessageBody()
+    body: { roomId?: string; patch?: Record<string, unknown> } & Record<
+      string,
+      unknown
+    >,
   ): Promise<Ack> {
     const g = this.guard(client);
     if (g) return g;
+    const roomId = body?.roomId ?? client.data.roomId;
+    if (!roomId)
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['roomId required'],
+      });
     try {
       const settings = await this.rooms.updateSettings(
         client.data.userId,
-        body.roomId,
-        body.patch ?? {},
+        roomId,
+        settingsPatch(body),
       );
       return { ok: true, settings };
     } catch (err) {
@@ -370,6 +384,15 @@ export class GameGateway
     } catch (err) {
       return fromError(err, client.data.locale);
     }
+  }
+
+  /** Alias of `room:ping`. */
+  @SubscribeMessage('match:ping')
+  matchPing(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { t?: number; rtt?: number },
+  ): Ack {
+    return this.ping(client, body);
   }
 
   @SubscribeMessage('room:ping')
@@ -572,6 +595,15 @@ export class GameGateway
     }
   }
 
+  /** Alias of `match:resync`. */
+  @SubscribeMessage('match:sync')
+  sync(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; lastSeq?: number },
+  ): Promise<Ack> {
+    return this.resync(client, body);
+  }
+
   @SubscribeMessage('match:resync')
   async resync(
     @ConnectedSocket() client: GameSocket,
@@ -640,4 +672,21 @@ export class GameGateway
       return fromError(err, client.data.locale);
     }
   }
+}
+
+/** The `room:settings` patch, from `{ patch }` or a flat body. */
+export function settingsPatch(
+  body: { patch?: Record<string, unknown> } & Record<string, unknown>,
+): Record<string, unknown> {
+  const raw: Record<string, unknown> =
+    body?.patch ??
+    Object.fromEntries(
+      Object.entries(body ?? {}).filter(([k]) => k !== 'roomId'),
+    );
+  const { modeId, quizId, ...rest } = raw;
+  return {
+    ...rest,
+    ...(modeId !== undefined && { nextModeId: modeId }),
+    ...(quizId !== undefined && { nextQuizId: quizId }),
+  };
 }

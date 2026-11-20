@@ -1,6 +1,6 @@
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { GameGateway } from './game.gateway';
+import { GameGateway, settingsPatch } from './game.gateway';
 import { coded } from '../i18n';
 import { makePrisma, makeRealtime, makeRedis } from '../../test/kit/mocks';
 
@@ -82,6 +82,7 @@ function setup() {
     promote: jest.fn().mockResolvedValue({ role: 'PLAYER' }),
     currentMatchId: jest.fn().mockResolvedValue(null),
     markConnected: jest.fn().mockResolvedValue(undefined),
+    onMemberGoneDuringRematch: jest.fn().mockResolvedValue(null),
   };
   const engine = {
     start: jest.fn().mockResolvedValue({ matchId: 'm1' }),
@@ -341,6 +342,18 @@ describe('GameGateway disconnect, init and shutdown', () => {
     expect(k.realtime.clearPresence).toHaveBeenCalledWith('u1');
   });
 
+  it('checks a rematch countdown when no match is running', async () => {
+    const k = setup();
+    const s = await connect(k, 'u1');
+    s.data.roomId = 'room-1';
+    await k.gw.handleDisconnect(s as any);
+    expect(k.engine.onDisconnect).not.toHaveBeenCalled();
+    expect(k.rooms.onMemberGoneDuringRematch).toHaveBeenCalledWith(
+      'room-1',
+      'u1',
+    );
+  });
+
   it('does nothing for a socket that never authenticated', async () => {
     const k = setup();
     await k.gw.handleDisconnect(makeSocket() as any);
@@ -457,6 +470,17 @@ describe('GameGateway room:ping', () => {
       payload: { optionId: 'x' },
     });
     expect(k.engine.answer.mock.calls[0][3]).toBe(stored);
+  });
+
+  it('match:ping answers like room:ping', async () => {
+    const k = setup();
+    const s = await connect(k);
+    expect(k.gw.matchPing(s as any, { t: 7, rtt: 90 })).toEqual({
+      ok: true,
+      t: 7,
+      serverNow: expect.any(Number),
+    });
+    expect(s.data.rtt).toBe(90);
   });
 
   it('ignores a non-numeric rtt and a missing body', async () => {
@@ -596,11 +620,43 @@ describe('GameGateway room handlers', () => {
         patch: { lang: 'en' },
       }),
     ).toEqual({ ok: true, settings: { lang: 'en' } });
-    await k.gw.settings(s as any, { roomId: 'room-1' } as any);
+    await k.gw.settings(s as any, { roomId: 'room-1' });
     expect(k.rooms.updateSettings).toHaveBeenLastCalledWith('u1', 'room-1', {});
     expect(errCode(await k.gw.settings(s as any, undefined as any))).toBe(
-      'ERROR',
+      'BAD_REQUEST',
     );
+  });
+
+  it('room:settings reads a flat body and falls back to the joined room', async () => {
+    const k = setup();
+    const s = await connect(k);
+    await k.gw.settings(s as any, {
+      roomId: 'room-1',
+      modeId: 'buzzer',
+      autoRematch: true,
+    });
+    expect(k.rooms.updateSettings).toHaveBeenLastCalledWith('u1', 'room-1', {
+      nextModeId: 'buzzer',
+      autoRematch: true,
+    });
+    s.data.roomId = 'room-2';
+    await k.gw.settings(s as any, { autoRematch: false });
+    expect(k.rooms.updateSettings).toHaveBeenLastCalledWith('u1', 'room-2', {
+      autoRematch: false,
+    });
+  });
+
+  it('settingsPatch maps modeId and quizId inside a patch too', () => {
+    expect(
+      settingsPatch({ roomId: 'r', patch: { modeId: 'm', quizId: 'q' } }),
+    ).toEqual({ nextModeId: 'm', nextQuizId: 'q' });
+    expect(settingsPatch({ patch: { nextModeId: 'm', lang: 'en' } })).toEqual({
+      nextModeId: 'm',
+      lang: 'en',
+    });
+    expect(settingsPatch({ roomId: 'r', modeId: null })).toEqual({
+      nextModeId: null,
+    });
   });
 
   it('room:kick removes every socket of the kicked user from the room', async () => {
@@ -876,6 +932,16 @@ describe('GameGateway match and showdown handlers', () => {
     expect(errCode(await k.gw.resync(s as any, { matchId: 'nope' }))).toBe(
       'MATCH_NOT_FOUND',
     );
+  });
+
+  it('match:sync answers like match:resync', async () => {
+    const k = setup();
+    const s = await connect(k);
+    expect(await k.gw.sync(s as any, { matchId: 'm1', lastSeq: 4 })).toEqual({
+      ok: true,
+      snapshot: { matchId: 'm1', phase: 'QUESTION' },
+    });
+    expect(k.engine.snapshot).toHaveBeenCalledWith('m1', 'u1');
   });
 
   it('match:media_ready forwards to the engine', async () => {

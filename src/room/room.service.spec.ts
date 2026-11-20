@@ -316,6 +316,7 @@ describe('RoomService', () => {
       expect(s.me).toEqual({ role: 'PLAYER' });
       expect(s.room.currentMatchId).toBe('m-1');
       expect(s.room.settings).toEqual(DEFAULT_ROOM_SETTINGS);
+      expect(s.scheduledRematch).toBeNull();
     });
 
     it('omits me for a non-member', async () => {
@@ -594,6 +595,122 @@ describe('RoomService', () => {
       await expect(svc.migrateHost(ROOM)).resolves.toBeNull();
       expect(prisma.room.update.mock.calls[0][0].data.status).toBe('CLOSED');
       expect(realtime.events('room:closed')).toHaveLength(1);
+    });
+  });
+
+  describe('rematch countdown', () => {
+    const PENDING = {
+      afterMatchId: 'm-1',
+      quizId: 'quiz-1',
+      modeId: 'mode-1',
+      difficulty: 'MEDIUM' as const,
+      startsAt: Date.now() + 20_000,
+    };
+    const cancelled = () =>
+      realtime
+        .events('room:rematch_cancelled')
+        .map((e: any) => e.payload.reason);
+    const arrange = (connected: string[], members: string[]) => {
+      prisma.room.findUnique.mockResolvedValue({
+        hostUserId: HOST,
+        status: 'OPEN',
+      });
+      prisma.roomMember.findMany.mockResolvedValue(
+        members.map((userId) => ({ userId })),
+      );
+      for (const u of connected)
+        void redis.client.sadd(`room:${ROOM}:connected`, u);
+    };
+
+    it('shows in the room state until it is claimed', async () => {
+      await svc.setPendingRematch(ROOM, PENDING);
+      prisma.room.findUnique.mockResolvedValue(roomRow());
+      expect((await svc.state(ROOM)).scheduledRematch).toEqual(PENDING);
+      await expect(svc.takePendingRematch(ROOM, 'other')).resolves.toBe(false);
+      await expect(svc.takePendingRematch(ROOM, 'm-1')).resolves.toBe(true);
+      await expect(svc.takePendingRematch(ROOM, 'm-1')).resolves.toBe(false);
+      expect((await svc.state(ROOM)).scheduledRematch).toBeNull();
+    });
+
+    it('cancelling broadcasts once and leaves nothing for the job', async () => {
+      await svc.setPendingRematch(ROOM, PENDING);
+      await expect(svc.cancelPendingRematch(ROOM, 'disabled')).resolves.toBe(
+        true,
+      );
+      await expect(svc.cancelPendingRematch(ROOM, 'disabled')).resolves.toBe(
+        false,
+      );
+      expect(cancelled()).toEqual(['disabled']);
+      await expect(svc.takePendingRematch(ROOM, 'm-1')).resolves.toBe(false);
+    });
+
+    it('turning autoRematch off cancels the countdown at once', async () => {
+      await svc.setPendingRematch(ROOM, PENDING);
+      prisma.room.findUnique.mockResolvedValue({
+        hostUserId: HOST,
+        status: 'OPEN',
+        settings: { autoRematch: true },
+        visibility: 'PRIVATE',
+      });
+      await svc.updateSettings(HOST, ROOM, { autoRematch: false });
+      expect(cancelled()).toEqual(['disabled']);
+      expect(await svc.pendingRematch(ROOM)).toBeNull();
+    });
+
+    it('does nothing without a countdown', async () => {
+      await expect(svc.onMemberGoneDuringRematch(ROOM, HOST)).resolves.toBe(
+        null,
+      );
+      expect(prisma.room.findUnique).not.toHaveBeenCalled();
+    });
+
+    it('a guest leaving keeps it while two players remain', async () => {
+      await svc.setPendingRematch(ROOM, PENDING);
+      arrange([HOST, 'p2'], [HOST, 'p2', 'p3']);
+      await svc.onMemberGoneDuringRematch(ROOM, 'p3');
+      expect(cancelled()).toEqual([]);
+    });
+
+    it('stops it when fewer than two players remain', async () => {
+      await svc.setPendingRematch(ROOM, PENDING);
+      arrange([HOST, 'p2'], [HOST, 'p2']);
+      await svc.onMemberGoneDuringRematch(ROOM, 'p2');
+      expect(cancelled()).toEqual(['not_enough_players']);
+    });
+
+    it('a host who drops hands over and the countdown goes on', async () => {
+      await svc.setPendingRematch(ROOM, PENDING);
+      arrange(['p2', 'p3'], [HOST, 'p2', 'p3']);
+      await expect(svc.onMemberGoneDuringRematch(ROOM, HOST)).resolves.toBe(
+        'p2',
+      );
+      expect(realtime.events('room:host_changed')[0].payload).toMatchObject({
+        hostUserId: 'p2',
+      });
+      expect(cancelled()).toEqual([]);
+      expect(await svc.pendingRematch(ROOM)).toEqual(PENDING);
+    });
+
+    it('stops it as host_away when nobody connected can take over', async () => {
+      await svc.setPendingRematch(ROOM, PENDING);
+      arrange([], [HOST, 'p2']);
+      await expect(svc.onMemberGoneDuringRematch(ROOM, HOST)).resolves.toBe(
+        null,
+      );
+      expect(cancelled()).toEqual(['host_away']);
+      expect(realtime.events('room:host_changed')).toHaveLength(0);
+      expect(prisma.room.update).not.toHaveBeenCalled();
+    });
+
+    it('a host who leaves reports the player who took over', async () => {
+      await svc.setPendingRematch(ROOM, PENDING);
+      arrange([HOST, 'p2', 'p3'], ['p2', 'p3']);
+      await expect(svc.leave(HOST, ROOM)).resolves.toEqual({
+        left: true,
+        newHostUserId: 'p2',
+      });
+      expect(realtime.events('room:host_changed')).toHaveLength(1);
+      expect(cancelled()).toEqual([]);
     });
   });
 

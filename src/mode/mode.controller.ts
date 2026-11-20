@@ -92,3 +92,22 @@ export class ModeController {
     return this.modes.remove(userId, id);
   }
 }
+
+/** `GET /game/modes`: the same catalog as `GET /modes`. */
+@ApiTags('modes')
+@Controller('game')
+export class GameModesController {
+  constructor(private readonly modes: ModeService) {}
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(OptionalJwtAuthGuard)
+  @Get('modes')
+  @ApiOperation({ summary: 'Alias of GET /modes' })
+  @ApiQuery({ name: 'format', required: false, enum: QuizFormat })
+  list(
+    @ReqLocale() locale: Locale,
+    @Query('format', new OptionalEnumPipe(QuizFormat)) format?: QuizFormat,
+  ) {
+    return this.modes.list(format, locale);
+  }
+}

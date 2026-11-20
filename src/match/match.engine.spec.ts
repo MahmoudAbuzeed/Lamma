@@ -1023,11 +1023,13 @@ describe('MatchEngine.answer', () => {
     // Prove invocation order: verify player lockout is persisted in Redis BEFORE releaseBuzz is called
     let lockedOutAtRelease: boolean | undefined;
     const origRelease = k.state.releaseBuzz.bind(k.state);
-    jest.spyOn(k.state, 'releaseBuzz').mockImplementation(async (id, itemIdx) => {
-      const p = await k.state.player(id, 'u1');
-      lockedOutAtRelease = p?.lockedOut;
-      return origRelease(id, itemIdx);
-    });
+    jest
+      .spyOn(k.state, 'releaseBuzz')
+      .mockImplementation(async (id, itemIdx) => {
+        const p = await k.state.player(id, 'u1');
+        lockedOutAtRelease = p?.lockedOut;
+        return origRelease(id, itemIdx);
+      });
 
     await k.engine.answer('m1', 'u1', answerDto(0, 5, wrong(1)));
 
@@ -1088,16 +1090,18 @@ describe('MatchEngine.answer', () => {
     let otherBuzzResult: { status: string } | undefined;
     const origRelease = k.state.releaseBuzz.bind(k.state);
 
-    jest.spyOn(k.state, 'releaseBuzz').mockImplementation(async (id, itemIdx) => {
-      // 1. Release buzzer in Redis
-      await origRelease(id, itemIdx);
+    jest
+      .spyOn(k.state, 'releaseBuzz')
+      .mockImplementation(async (id, itemIdx) => {
+        // 1. Release buzzer in Redis
+        await origRelease(id, itemIdx);
 
-      // 2. Before release operation returns to answer flow, simulate failing player trying to buzz again
-      selfBuzzResult = await k.engine.buzz(id, 'u1', itemIdx);
+        // 2. Before release operation returns to answer flow, simulate failing player trying to buzz again
+        selfBuzzResult = await k.engine.buzz(id, 'u1', itemIdx);
 
-      // 3. Simulate another eligible player buzzing in concurrently
-      otherBuzzResult = await k.engine.buzz(id, 'u2', itemIdx);
-    });
+        // 3. Simulate another eligible player buzzing in concurrently
+        otherBuzzResult = await k.engine.buzz(id, 'u2', itemIdx);
+      });
 
     await k.engine.answer('m1', 'u1', answerDto(0, 5, wrong(1)));
 
@@ -1599,6 +1603,13 @@ describe('MatchEngine podium', () => {
       roomId: 'room-1',
       afterMatchId: 'm1',
     });
+    expect(k.rooms.setPendingRematch).toHaveBeenCalledWith('room-1', {
+      afterMatchId: 'm1',
+      quizId: 'quiz-1',
+      modeId: 'mode-1',
+      difficulty: 'MEDIUM',
+      startsAt: expect.any(Number),
+    });
   });
 
   it.each([
@@ -1671,6 +1682,16 @@ describe('MatchEngine rematch job', () => {
     hostUserId: 'u1',
     settings: { autoRematch: true },
     ...patch,
+  });
+
+  it('does nothing once the countdown was cancelled', async () => {
+    const k = makeEngine();
+    const start = arrange(k, room(), ['u1', 'u2'], ['u1', 'u2']);
+    k.rooms.takePendingRematch.mockResolvedValue(false);
+    await run(k);
+    expect(k.rooms.takePendingRematch).toHaveBeenCalledWith('room-1', 'm1');
+    expect(start).not.toHaveBeenCalled();
+    expect(cancelled(k)).toEqual([]);
   });
 
   it('starts the next match with the same quiz and mode', async () => {

@@ -6,6 +6,7 @@ import { OFFICIAL_MODES } from '../../src/mode/mode-rules';
 
 export const COVERS = [
   'GET /modes',
+  'GET /game/modes',
   'GET /modes/mine',
   'GET /modes/{ref}',
   'POST /modes',
@@ -76,6 +77,15 @@ describe('modes (e2e)', () => {
       if (firstUser >= 0)
         expect(rows.slice(firstUser).every((m) => !m.isOfficial)).toBe(true);
       expect(rows.every((m) => m.status === 'PUBLISHED')).toBe(true);
+    });
+
+    it('GET /game/modes answers the same catalog', async () => {
+      const [canonical, alias] = await Promise.all([
+        client(t).get('/modes?format=CLICKABLE'),
+        client(t).get('/game/modes?format=CLICKABLE'),
+      ]);
+      expect(alias.status).toBe(200);
+      expect(alias.body).toEqual(canonical.body);
     });
 
     it('filters by format', async () => {

@@ -152,6 +152,8 @@ export function makeRooms() {
     connectedSet: jest.fn().mockResolvedValue(new Set<string>()),
     migrateHost: jest.fn().mockResolvedValue(null),
     markConnected: jest.fn().mockResolvedValue(undefined),
+    setPendingRematch: jest.fn().mockResolvedValue(undefined),
+    takePendingRematch: jest.fn().mockResolvedValue(true),
   };
 }
 

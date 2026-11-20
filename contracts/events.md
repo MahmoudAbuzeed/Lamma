@@ -1,4 +1,4 @@
-# Realtime event catalog (v0.10, as implemented)
+# Realtime event catalog (v0.14, as implemented)
 
 Namespace `/game`, WebSocket transport only. Auth: `handshake.auth.token` = access JWT
 (refresh tokens are rejected; banned users are disconnected). On connect the server emits
@@ -24,13 +24,13 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 
 | Event | Payload | Ack data |
 |---|---|---|
-| `room:join` | `{ roomId }` or `{ code }`, plus `inviteCode?` for private rooms | `snapshot: RoomState`, `match: MatchSnapshot \| null` |
+| `room:join` | `{ roomId }` or `{ code }`, plus `inviteCode?` for private rooms | `snapshot: RoomState`, `match: MatchSnapshot \| null` (`RoomState.scheduledRematch` is the auto-rematch countdown in progress, `{ afterMatchId, quizId, modeId, difficulty, startsAt } \| null`: rejoining during it, count down to `startsAt`) |
 | `room:leave` | `{ roomId }` | — |
-| `room:settings` | `{ roomId, patch: Partial<RoomSettings> }` (host; the patch may carry `nextDifficulty: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM' \| null`, and `maxPlayers: null` for no player limit on a plan that allows it) | `settings` |
+| `room:settings` | `{ roomId, patch: Partial<RoomSettings> }` (host; also accepted: the patch keys flat on the body, `roomId` defaulting to the joined room, and `modeId`/`quizId` for `nextModeId`/`nextQuizId`; turning `autoRematch` off during a countdown cancels it at once with `room:rematch_cancelled` `disabled`; the patch may carry `nextDifficulty: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM' \| null`, and `maxPlayers: null` for no player limit on a plan that allows it) | `settings` |
 | `room:kick` | `{ roomId, userId }` (host) | — |
 | `room:promote` | `{ roomId, userId, role: 'PLAYER' \| 'SPECTATOR' }` (host) | `role` |
 | `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM' }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`) | `matchId` |
-| `room:ping` | `{ t?, rtt? }` — send your measured RTT so the server credits up to 150 ms on answers | `t, serverNow` |
+| `room:ping` | `{ t?, rtt? }` — send your measured RTT so the server credits up to 150 ms on answers (`match:ping` is the same event) | `t, serverNow` |
 | `media:state` | `{ roomId, mic, cam }` (UI mirror only) | — |
 | `match:answer` | `{ matchId, itemIdx, seq, answerId: uuid, payload }` — `seq` is the `phaseSeq` of the QUESTION phase | `status: 'accepted' \| 'dup' \| 'late' \| 'wrong_phase' \| 'locked' \| 'not_player' \| 'beaten'`, `serverMs` |
 | `match:buzz` | `{ matchId, itemIdx }` (buzzer modes) | `status: 'won' \| 'lost' \| 'wrong_phase' \| 'locked'` |
@@ -38,7 +38,7 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 | `match:next` | `{ matchId }` (party host) in QUESTION (closes the answers), REVEAL, LEADERBOARD, FINALE_VOTE or FINALE_WAGER | `phase` (the phase entered); `NOT_HOST`, `BAD_REQUEST` (`details: ['wrong phase']` or `['not a party match']`) |
 | `match:override` | `{ matchId, itemIdx, userId, isCorrect }` (party host, during that item's REVEAL) — flips a verdict and rescored ±stake | `points, score` (the player's new values); `NOT_HOST`, `BAD_REQUEST` (`wrong phase`, `no such answer`, `cannot override your own answer`) |
 | `match:vote` | `{ matchId, difficulty: 'EASY' \| 'MEDIUM' \| 'HARD' }` (players, during FINALE_VOTE; a second vote replaces the first) | `accepted` |
-| `match:resync` | `{ matchId, lastSeq? }` | `snapshot: MatchSnapshot` |
+| `match:resync` | `{ matchId, lastSeq? }` (`match:sync` is the same event) | `snapshot: MatchSnapshot` |
 | `match:media_ready` | `{ matchId, itemIdx }` after preloading the item's media | — |
 | `showdown:queue` | `{ lang?: 'ar-EG' \| 'ar' \| 'en', quizId? }` (`lang` defaults to the user's locale; legacy `ar-SA` is read as `ar`) | `queued: true`, `matched?: { roomId, matchId }` |
 | `showdown:cancel` | `{}` | `cancelled` |
@@ -62,7 +62,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `room:kicked` | `{ roomId }` (to the kicked user) |
 | `room:closed` | `{ roomId, serverNow }` |
 | `room:rematch_scheduled` | `{ roomId, afterMatchId, quizId, modeId, difficulty, startsAt, serverNow }` (settings.autoRematch; show a countdown to `startsAt`; `difficulty` is the room's choice, RANDOM is drawn again at the start) |
-| `room:rematch_cancelled` | `{ roomId, reason: 'disabled' \| 'host_away' \| 'not_enough_players' \| 'start_failed', serverNow }` |
+| `room:rematch_cancelled` | `{ roomId, reason: 'disabled' \| 'host_away' \| 'not_enough_players' \| 'start_failed', serverNow }` (sent as soon as the cause happens: the host turns `autoRematch` off, fewer than two connected players remain, or the host goes away with no connected player to take over; a host who goes away during the countdown otherwise hands the room over at once (`room:host_changed`) and the countdown goes on) |
 | `match:pending` | `{ matchId, roomId, serverNow }` (to each player directly; join the room now) |
 | `match:started` | `{ quiz: { id, title, format, itemCount }, mode: { id, slug, name }, rules, difficulty, players: Standing[], itemTimeMs, hostUserId, finale }` (`difficulty` is the resolved level, `EASY \| MEDIUM \| HARD`; `rules` and `itemTimeMs` are the effective ones with the level applied; official mode `name` in the room `lang`; in a party match with `hostPlays` off the host referees and is not in `players`; `finale` says whether a finale question will be played) |
 | `match:phase` | `{ phase, phaseSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount }` |
@@ -125,7 +125,7 @@ format and language): last REVEAL → PODIUM.
 - Minefield: wrong answers cost lives; at 0 the player is eliminated (spectates). Sudden
   death: one wrong answer eliminates. Wager: send `match:wager` before answering.
 - Host migration: if the host socket is gone for 15 s the earliest connected player becomes
-  host (`room:host_changed`).
+  host (`room:host_changed`); during an auto-rematch countdown that happens at once.
 - Party: with `hostPlays` off the host is the referee (match role SPECTATOR, absent from the
   standings, `not_player` on answers) and keeps host control through `match:next` and
   `match:override`; after host migration the new host both plays and referees. Each player

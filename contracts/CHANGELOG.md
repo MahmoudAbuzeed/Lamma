@@ -3,6 +3,31 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.14.0 (2026-11-20)
+The auto-rematch countdown reacts the moment something changes, survives a rejoin, and the host
+can leave during it. Plus a few accepted synonyms for event and route names. Additions only: every
+existing name and payload keeps working.
+
+Countdown:
+- `RoomState` (the `room:join` ack `snapshot`, `GET /rooms/:id`) gains `scheduledRematch`:
+  `{ afterMatchId, quizId, modeId, difficulty, startsAt } | null`, the same values as the
+  `room:rematch_scheduled` that started it, until the rematch starts or is cancelled. A client that
+  rejoins during the countdown counts down to `startsAt` instead of waiting blind.
+- `room:rematch_cancelled` now comes as soon as its cause happens instead of when the countdown
+  ends: `disabled` when the host turns `autoRematch` off, `not_enough_players` when fewer than two
+  connected players remain (a socket drop, `room:leave` or a kick), `host_away` when the host goes
+  away and no connected player can take over.
+- A host who goes away during the countdown hands the room to the earliest-joined connected player
+  at once (`room:host_changed`), and the countdown goes on; the new host can cancel it. Outside a
+  countdown host migration is unchanged (15 s).
+
+Synonyms (the canonical names stay the documented ones):
+- `match:sync` is `match:resync`; `match:ping` is `room:ping`.
+- `room:settings` also takes the patch keys flat on the body (`{ roomId, autoRematch, modeId }`),
+  with `roomId` defaulting to the room the socket joined, and reads `modeId`/`quizId` as
+  `nextModeId`/`nextQuizId` (also inside `patch`). Without a room it answers `BAD_REQUEST`.
+- `GET /game/modes` is `GET /modes` (same query, same response).
+
 ## 0.13.0 (2026-11-19)
 A room can have no player limit. Pro goes from 12 players to no limit; the free plan stays at 8.
 One field changes type, in three places: `maxPlayers` may be `null`.

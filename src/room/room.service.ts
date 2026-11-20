@@ -86,8 +86,22 @@ export interface RoomState {
   };
   players: RoomPlayer[];
   spectators: RoomPlayer[];
+  /** The auto-rematch countdown in progress, so a client that rejoins can show it. */
+  scheduledRematch: ScheduledRematch | null;
   me?: { role: MemberRole };
 }
+
+/** What `room:rematch_scheduled` announced, kept until the rematch starts or is cancelled. */
+export interface ScheduledRematch {
+  afterMatchId: string;
+  quizId: string;
+  modeId: string;
+  difficulty: DifficultyChoice;
+  startsAt: number;
+}
+
+export type RematchCancelReason =
+  'disabled' | 'host_away' | 'not_enough_players' | 'start_failed';
 
 @Injectable()
 export class RoomService {
@@ -188,6 +202,85 @@ export class RoomService {
     } else {
       await this.redis.client.srem(key, userId);
     }
+  }
+
+  async pendingRematch(roomId: string): Promise<ScheduledRematch | null> {
+    const raw = await this.redis.client.get(`room:${roomId}:rematch`);
+    return raw ? (JSON.parse(raw) as ScheduledRematch) : null;
+  }
+
+  async setPendingRematch(roomId: string, rematch: ScheduledRematch) {
+    const ttlMs = Math.max(0, rematch.startsAt - Date.now()) + 30_000;
+    await this.redis.client.set(
+      `room:${roomId}:rematch`,
+      JSON.stringify(rematch),
+      'PX',
+      ttlMs,
+    );
+  }
+
+  /**
+   * Claims the countdown for the job that fires it. False when it was
+   * cancelled meanwhile, so the job does nothing.
+   */
+  async takePendingRematch(
+    roomId: string,
+    afterMatchId: string,
+  ): Promise<boolean> {
+    const pending = await this.pendingRematch(roomId);
+    if (pending?.afterMatchId !== afterMatchId) return false;
+    return (await this.redis.client.del(`room:${roomId}:rematch`)) === 1;
+  }
+
+  /** Stops a countdown in progress; the queued job finds nothing to claim. */
+  async cancelPendingRematch(
+    roomId: string,
+    reason: RematchCancelReason,
+  ): Promise<boolean> {
+    if ((await this.redis.client.del(`room:${roomId}:rematch`)) !== 1)
+      return false;
+    this.realtime.toRoom(roomId, 'room:rematch_cancelled', {
+      roomId,
+      reason,
+      serverNow: Date.now(),
+    });
+    return true;
+  }
+
+  /**
+   * A member went away (socket dropped, left or was kicked) during a rematch
+   * countdown. A host who went away hands the room to the earliest-joined
+   * connected player and the countdown goes on; with nobody to take over, or
+   * fewer than two players still here, the countdown stops at once.
+   * Returns the new host when the room changed hands.
+   */
+  async onMemberGoneDuringRematch(
+    roomId: string,
+    userId: string,
+  ): Promise<string | null> {
+    if (!(await this.pendingRematch(roomId))) return null;
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: { hostUserId: true, status: true },
+    });
+    if (!room || room.status === 'CLOSED') return null;
+    const connected = await this.connectedSet(roomId);
+    connected.delete(userId);
+    let newHost: string | null = null;
+    if (!connected.has(room.hostUserId)) {
+      newHost = await this.migrateHost(roomId, { connectedOnly: true });
+      if (!newHost) {
+        await this.cancelPendingRematch(roomId, 'host_away');
+        return null;
+      }
+    }
+    const members = await this.prisma.roomMember.findMany({
+      where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
+      select: { userId: true },
+    });
+    if (members.filter((m) => connected.has(m.userId)).length < 2)
+      await this.cancelPendingRematch(roomId, 'not_enough_players');
+    return newHost;
   }
 
   async currentMatchId(roomId: string): Promise<string | null> {
@@ -300,6 +393,7 @@ export class RoomService {
       },
       players,
       spectators,
+      scheduledRematch: await this.pendingRematch(roomId),
       ...(me && { me: { role: me.role } }),
     };
   }
@@ -372,6 +466,8 @@ export class RoomService {
       where: { roomId, userId, leftAt: null },
       data: { leftAt: new Date() },
     });
+    const handedTo = await this.onMemberGoneDuringRematch(roomId, userId);
+    if (handedTo) return { left: true, newHostUserId: handedTo };
     if (room.hostUserId === userId) {
       const next = await this.migrateHost(roomId);
       return { left: true, newHostUserId: next ?? undefined };
@@ -379,16 +475,23 @@ export class RoomService {
     return { left: true };
   }
 
-  /** Earliest-joined connected player becomes host; closes the room when nobody is left. */
-  async migrateHost(roomId: string): Promise<string | null> {
+  /**
+   * Earliest-joined connected player becomes host; closes the room when nobody
+   * is left. With `connectedOnly`, nobody connected means no change and null.
+   */
+  async migrateHost(
+    roomId: string,
+    opts: { connectedOnly?: boolean } = {},
+  ): Promise<string | null> {
     const connected = await this.connectedSet(roomId);
     const candidates = await this.prisma.roomMember.findMany({
       where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
       orderBy: { joinedAt: 'asc' },
       select: { userId: true },
     });
-    const next =
-      candidates.find((c) => connected.has(c.userId)) ?? candidates[0];
+    const live = candidates.find((c) => connected.has(c.userId));
+    if (opts.connectedOnly && !live) return null;
+    const next = live ?? candidates[0];
     if (!next) {
       await this.close(roomId);
       return null;
@@ -437,9 +540,10 @@ export class RoomService {
     patch: RoomSettingsDto,
   ): Promise<RoomSettings> {
     const room = await this.assertHost(userId, roomId);
+    const before = this.settingsOf(room);
     const settings = await this.validateSettings(
       patch,
-      this.settingsOf(room),
+      before,
       userId,
       room.visibility,
     );
@@ -454,6 +558,8 @@ export class RoomService {
       settings,
       serverNow: Date.now(),
     });
+    if (before.autoRematch && !settings.autoRematch)
+      await this.cancelPendingRematch(roomId, 'disabled');
     return settings;
   }
 
@@ -472,6 +578,7 @@ export class RoomService {
       serverNow: Date.now(),
     });
     this.realtime.toUser(userId, 'room:kicked', { roomId });
+    await this.onMemberGoneDuringRematch(roomId, userId);
     return { kicked: true };
   }
 

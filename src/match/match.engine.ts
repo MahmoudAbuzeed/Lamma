@@ -1986,19 +1986,24 @@ export class MatchEngine {
       delay,
       `rematch-${ctx.meta.id}`,
     );
-    this.realtime.toRoom(ctx.meta.roomId, 'room:rematch_scheduled', {
-      roomId: ctx.meta.roomId,
+    const pending = {
       afterMatchId: ctx.meta.id,
       quizId: ctx.meta.quizId,
       modeId: ctx.meta.modeId,
       difficulty: settings.nextDifficulty ?? 'MEDIUM',
       startsAt: Date.now() + delay,
+    };
+    await this.rooms.setPendingRematch(ctx.meta.roomId, pending);
+    this.realtime.toRoom(ctx.meta.roomId, 'room:rematch_scheduled', {
+      roomId: ctx.meta.roomId,
+      ...pending,
       serverNow: Date.now(),
     });
   }
 
   /** Runs when the podium is over; re-checks everything so a stale job is a no-op. */
   private async rematch(job: RematchJob) {
+    if (!(await this.rooms.takePendingRematch(job.roomId, job.matchId))) return;
     const cancel = (reason: string) =>
       this.realtime.toRoom(job.roomId, 'room:rematch_cancelled', {
         roomId: job.roomId,

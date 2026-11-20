@@ -1231,6 +1231,61 @@
         ]
       }
     },
+    "/api/game/modes": {
+      "get": {
+        "operationId": "GameModesController_list",
+        "parameters": [
+          {
+            "name": "format",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "CLASSIC",
+                "MULTIPLE_CHOICE",
+                "CLICKABLE",
+                "PICTURE_CLICK",
+                "MAP",
+                "GRID",
+                "ORDER_UP",
+                "SORTABLE",
+                "SLIDESHOW",
+                "PICTURE_BOX"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Alias of GET /modes",
+        "tags": [
+          "modes"
+        ]
+      }
+    },
     "/api/media/presign": {
       "post": {
         "operationId": "MediaController_presign",

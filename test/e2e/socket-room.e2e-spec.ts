@@ -11,6 +11,7 @@ import {
   FixtureQuiz,
   openRoom,
   OpenRoom,
+  playMatch,
   sleep,
   quiesce,
 } from '../kit/live';
@@ -352,6 +353,92 @@ describe('socket rooms (e2e)', () => {
       } finally {
         restore();
       }
+    });
+  });
+
+  describe('auto-rematch countdown', () => {
+    /** Plays one classic match with every client answering, up to the countdown. */
+    const toCountdown = async (r: OpenRoom) => {
+      const st = await r.clients[0].emit('room:start', {
+        roomId: r.roomId,
+        quizId: mcq2.id,
+        modeId: 'classic',
+      });
+      expect(st.ok).toBe(true);
+      await Promise.all(r.clients.map((c) => playMatch(t, c, st.matchId)));
+      const scheduled = await r.clients[1].waitFor(
+        'room:rematch_scheduled',
+        (e) => e.afterMatchId === st.matchId,
+      );
+      return { matchId: st.matchId as string, scheduled };
+    };
+    const rematchRoom = (h: Actor, others: Actor[]) =>
+      room(h, others, { settings: { autoRematch: true } });
+
+    it('the room state carries it and turning it off cancels at once', async () => {
+      const [h, p] = await users(2);
+      const r = await rematchRoom(h, [p]);
+      const { matchId, scheduled } = await toCountdown(r);
+      const rejoin = await r.clients[1].emit('room:join', { roomId: r.roomId });
+      expect(rejoin.snapshot.scheduledRematch).toEqual({
+        afterMatchId: matchId,
+        quizId: mcq2.id,
+        modeId: scheduled.modeId,
+        difficulty: 'MEDIUM',
+        startsAt: scheduled.startsAt,
+      });
+      const ack = await r.clients[0].emit('room:settings', {
+        roomId: r.roomId,
+        autoRematch: false,
+      });
+      expect(ack.ok).toBe(true);
+      const cancelled = await r.clients[1].waitFor(
+        'room:rematch_cancelled',
+        undefined,
+        1000,
+      );
+      expect(cancelled.reason).toBe('disabled');
+      const state = await client(t, p).get(`/rooms/${r.roomId}`);
+      expect(state.body.scheduledRematch).toBeNull();
+      await sleep(scheduled.startsAt - Date.now() + 500);
+      expect(
+        r.clients[1].events.filter((e) => e.event === 'match:started'),
+      ).toHaveLength(1);
+    });
+
+    it('a host who drops hands over and the rematch still starts', async () => {
+      const [h, p1, p2] = await users(3);
+      const r = await rematchRoom(h, [p1, p2]);
+      const { matchId } = await toCountdown(r);
+      r.clients[0].close();
+      const changed = await r.clients[1].waitFor(
+        'room:host_changed',
+        undefined,
+        2000,
+      );
+      expect(changed.hostUserId).toBe(p1.id);
+      expect(
+        r.clients[1].events.some((e) => e.event === 'room:rematch_cancelled'),
+      ).toBe(false);
+      const next = await r.clients[2].waitFor(
+        'match:started',
+        (e) => e.matchId !== matchId,
+        15_000,
+      );
+      expect(next.hostUserId).toBe(p1.id);
+    });
+
+    it('stops as not_enough_players when the last opponent leaves', async () => {
+      const [h, p] = await users(2);
+      const r = await rematchRoom(h, [p]);
+      await toCountdown(r);
+      await r.clients[1].emit('room:leave', { roomId: r.roomId });
+      const cancelled = await r.clients[0].waitFor(
+        'room:rematch_cancelled',
+        undefined,
+        1000,
+      );
+      expect(cancelled.reason).toBe('not_enough_players');
     });
   });
 
