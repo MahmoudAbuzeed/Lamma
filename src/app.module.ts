@@ -18,6 +18,7 @@ import { AuthModule } from './auth/auth.module';
 import { JsonSchemaModule } from './common/schema/json-schema.module';
 import { AnswerMatchModule } from './answer-match/answer-match.module';
 import { ModeModule } from './mode/mode.module';
+import { AppLinkModule } from './app-link/app-link.module';
 import { QuizModule } from './quiz/quiz.module';
 import { QueueModule } from './queue/queue.module';
 import { MediaModule } from './media/media.module';
@@ -91,6 +92,7 @@ import { AppController } from './app.controller';
     JsonSchemaModule,
     AnswerMatchModule,
     ModeModule,
+    AppLinkModule,
     AiModule,
     TtsModule,
     MediaModule,

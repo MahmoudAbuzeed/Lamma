@@ -8,6 +8,7 @@ import type { Request, Response } from 'express';
 import helmet from 'helmet';
 import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module';
+import { APP_LINK_ROUTES } from './app-link/app-link.controller';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { flattenValidationErrors } from './common/validation';
 import { coded, SUPPORTED_LOCALES } from './i18n';
@@ -68,7 +69,8 @@ export function configureApp(app: NestExpressApplication): RedisIoAdapter {
   app.use('/api/livekit/webhook', raw({ type: '*/*', limit: '1mb' }));
 
   const configService = app.get(ConfigService);
-  app.setGlobalPrefix('api');
+  // The link host's files and share pages sit at the root, where the OS and browsers look.
+  app.setGlobalPrefix('api', { exclude: APP_LINK_ROUTES });
 
   const issuer = configService.get<string>(
     'API_PUBLIC_URL',

@@ -635,7 +635,7 @@ placeholders. Adding a secret means adding the key to the JSON secret and to the
 src/            NestJS modules (section 3)
 prisma/         schema.prisma, migrations/, seed*.ts (CommonJS via tsconfig.seed.json)
 contracts/      VERSION, CHANGELOG, openapi.json, schemas/, events.md, answer-match.md, vectors.json, fixtures/
-docs/           TODO.md, ARCHITECTURE.md, MOBILE_HANDOFF.md
+docs/           TODO.md, ARCHITECTURE.md, MOBILE_HANDOFF.md, GO_LIVE.md
 tools/          smoke-real-services.ts, reference-client/, export-contracts.ts, load/k6-live.js
 admin/          React/Vite admin console (own package.json)
 scripts/        gen-jwt-keys.mjs
@@ -669,6 +669,7 @@ test/           kit/ (harness, actors, sockets, mocks, fakes), integration/, e2e
 | [docs/TODO.md](docs/TODO.md) | What is done and what is open |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | The detailed design behind every section above |
 | [docs/MOBILE_HANDOFF.md](docs/MOBILE_HANDOFF.md) | Everything the Flutter app relies on |
+| [docs/GO_LIVE.md](docs/GO_LIVE.md) | What production needs before real players arrive |
 | [contracts/events.md](contracts/events.md) | Socket events and payloads |
 | [contracts/answer-match.md](contracts/answer-match.md) | Answer normalization rules |
 | [contracts/CHANGELOG.md](contracts/CHANGELOG.md) | Contract history |

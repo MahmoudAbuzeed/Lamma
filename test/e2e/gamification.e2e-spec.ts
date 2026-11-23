@@ -39,9 +39,12 @@ describe('gamification (e2e)', () => {
   // One actor drives most of the file; keep the 10/s per-user limit out of the way.
   beforeEach(() => resetThrottles(t));
 
-  const firstBadge = async (who: Actor, slug: string) => {
-    const res = await client(t, who).get('/me/badges');
-    return (res.body as Json[]).find((b) => b.slug === slug);
+  // One evaluation raises badges one at a time, in no fixed order.
+  const unlockedAfterPlay = async () => {
+    const res = await client(t, me).get('/me/badges');
+    const level = (slug: string) =>
+      (res.body as Json[]).find((b) => b.slug === slug)?.level as number;
+    return level('first-play') > 0 && level('perfect') > 0;
   };
 
   describe('auth', () => {
@@ -133,7 +136,7 @@ describe('gamification (e2e)', () => {
     });
 
     it('badge catalogue has at least 120 definitions, and badges unlock after play', async () => {
-      await eventually(async () => (await firstBadge(me, 'perfect'))?.level);
+      await eventually(unlockedAfterPlay);
       const res = await client(t, me).get('/me/badges');
       expect(res.status).toBe(200);
       const badges = res.body as Json[];
@@ -163,7 +166,7 @@ describe('gamification (e2e)', () => {
     });
 
     it('progress summary', async () => {
-      await eventually(async () => (await firstBadge(me, 'perfect'))?.level);
+      await eventually(unlockedAfterPlay);
       const res = await client(t, me).get('/me/progress');
       expect(res.status).toBe(200);
       const p = res.body;

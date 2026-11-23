@@ -81,7 +81,7 @@ describe('envValidationSchema', () => {
     expect(validate(env).error).toBeDefined();
   });
 
-  it.each(['development', 'production', 'test'])('accepts NODE_ENV=%s', (n) => {
+  it.each(['development', 'test'])('accepts NODE_ENV=%s', (n) => {
     expect(validate({ NODE_ENV: n }).error).toBeUndefined();
   });
 
@@ -92,5 +92,70 @@ describe('envValidationSchema', () => {
   it('accepts AI_PACK_TTL_DAYS at its bounds', () => {
     expect(validate({ AI_PACK_TTL_DAYS: 1 }).error).toBeUndefined();
     expect(validate({ AI_PACK_TTL_DAYS: 90 }).error).toBeUndefined();
+  });
+
+  describe('in production', () => {
+    const LIVE = {
+      NODE_ENV: 'production',
+      API_PUBLIC_URL: 'https://api.lamma.game',
+      OAUTH_ISSUER: 'https://api.lamma.game',
+      APP_LINK_BASE: 'https://lamma.game',
+      IDENTITY_HASH_PEPPER: 'p'.repeat(32),
+      SMTP_HOST: 'smtp.resend.com',
+      MAIL_FROM: 'no-reply@lamma.game',
+      S3_BUCKET: 'lamma-media',
+    };
+
+    it('accepts a complete live configuration', () => {
+      expect(validate(LIVE).error).toBeUndefined();
+    });
+
+    it.each(Object.keys(LIVE).filter((k) => k !== 'NODE_ENV'))(
+      'requires %s',
+      (key) => {
+        const env: Record<string, unknown> = { ...LIVE };
+        delete env[key];
+        expect(validate(env).error?.message).toContain(key);
+      },
+    );
+
+    it.each<[string, Record<string, unknown>]>([
+      ['an http API_PUBLIC_URL', { API_PUBLIC_URL: 'http://api.lamma.game' }],
+      ['a localhost API_PUBLIC_URL', { API_PUBLIC_URL: 'https://localhost' }],
+      ['a loopback OAUTH_ISSUER', { OAUTH_ISSUER: 'https://127.0.0.1:3100' }],
+      [
+        'the example APP_LINK_BASE',
+        { APP_LINK_BASE: 'https://app.example.com' },
+      ],
+      [
+        'the infra template APP_LINK_BASE',
+        { APP_LINK_BASE: 'https://CHANGE-ME.example' },
+      ],
+      ['a template MAIL_FROM', { MAIL_FROM: 'no-reply@CHANGE-ME.example' }],
+      ['a MAIL_FROM that is not an address', { MAIL_FROM: 'Lamma' }],
+      ['a short IDENTITY_HASH_PEPPER', { IDENTITY_HASH_PEPPER: 'short' }],
+      ['an empty SMTP_HOST', { SMTP_HOST: '' }],
+      ['an empty S3_BUCKET', { S3_BUCKET: '' }],
+    ])('rejects %s', (_label, env) => {
+      expect(validate({ ...LIVE, ...env }).error).toBeDefined();
+    });
+
+    it('leaves the optional services optional', () => {
+      const { error } = validate({
+        ...LIVE,
+        ANTHROPIC_API_KEY: '',
+        AZURE_SPEECH_KEY: '',
+        LIVEKIT_URL: '',
+        FIREBASE_SERVICE_ACCOUNT_B64: '',
+      });
+      expect(error).toBeUndefined();
+    });
+  });
+
+  it('keeps the development defaults outside production', () => {
+    const { error, value } = validate({ NODE_ENV: 'test' });
+    expect(error).toBeUndefined();
+    expect(value.APP_LINK_BASE).toBe('https://app.example.com');
+    expect(value.OAUTH_ISSUER).toBe('http://localhost:3100');
   });
 });

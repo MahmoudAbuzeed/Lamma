@@ -1,0 +1,78 @@
+# Going live: backend
+
+What has to be true before real players use this API, and what the code already enforces.
+The infrastructure itself (`architecto-infra/live/lamma-prod`) is written but not applied; this
+page covers everything else.
+
+## What the service refuses to start without
+
+With `NODE_ENV=production` (the Docker image sets it), startup fails with the name of the first
+variable that is missing or still a development value (`src/config/env.validation.ts`):
+
+| Variable | Rule in production | Why |
+|---|---|---|
+| `API_PUBLIC_URL`, `OAUTH_ISSUER` | https, a real host | Token issuer and media links; `localhost` would be baked into every token |
+| `APP_LINK_BASE` | https, a real host | Every invite link shared over WhatsApp starts with it |
+| `SMTP_HOST`, `MAIL_FROM` | set; the sender is on a real domain | Without a transport, sign-up codes are written to the log and never arrive |
+| `IDENTITY_HASH_PEPPER` | at least 32 characters | Stored identity hashes depend on it; it cannot be added or changed later |
+| `S3_BUCKET` | set | The local-disk driver is refused in production, so no bucket means no uploads |
+| `DATABASE_URL`, `JWT_PRIVATE_KEY`, `JWT_PUBLIC_KEY` | set (every environment) | |
+
+`localhost`, loopback addresses, `example.com`, `*.example`, `*.test`, `*.local` and anything
+containing `CHANGE-ME` count as development values, so the placeholders in the infra `env.hcl`
+are caught.
+
+S3 needs no access keys on ECS: with a bucket and no `S3_ACCESS_KEY_ID`, the SDK uses the task
+role. Static keys are still honoured for the S3 mock and other hosts.
+
+AI, speech, LiveKit, push and payments stay optional. Without their keys the features answer 503
+or stay hidden, which the apps treat as a normal state.
+
+## Invite links that open the app
+
+The API serves the link host (`APP_LINK_BASE`) at the root of the host, outside `/api`:
+
+| Path | Needs | Serves |
+|---|---|---|
+| `/.well-known/apple-app-site-association` | `APPLE_TEAM_ID`, `APPLE_BUNDLE_ID` (comma-separated for several apps) | iOS universal links for `/r/*` and `/f/*` |
+| `/.well-known/assetlinks.json` | `ANDROID_PACKAGE_NAME`, `ANDROID_CERT_SHA256` (comma-separated) | Android app links |
+| `/r/<code>`, `/f/<code>` | optional `APP_STORE_URL`, `PLAY_STORE_URL` | A page for a browser: opens `lamma://…`, links to the stores |
+
+Each association file is 404 until its variables are set. Point the link host's DNS at the same
+load balancer as the API, with a certificate that covers it. Apple fetches the association file
+through its CDN and caches it, so set it up before the app is submitted.
+
+## Before the first deploy
+
+1. Choose the domain. Fill `env.hcl` in the infra repo (`api_host`, `ws_host`, `app_link_base`,
+   certificate, hosted zone) and add `APPLE_TEAM_ID`, `ANDROID_PACKAGE_NAME`,
+   `ANDROID_CERT_SHA256`, `APP_STORE_URL` and `PLAY_STORE_URL` to the service environment in
+   `ecs/terragrunt.hcl`; set `MAIL_FROM` there to a sender on the domain.
+2. Put the secrets in Secrets Manager (`lamma/prod`): a fresh RS256 key pair
+   (`npm run gen:jwt-keys`), `IDENTITY_HASH_PEPPER` (`openssl rand -hex 32`), `DATABASE_URL`,
+   SMTP credentials with the sending domain verified at the provider, and the provider keys you
+   have (Anthropic, Azure Speech, LiveKit, Firebase, Sentry).
+3. Sign-in: `APPLE_BUNDLE_ID` (and `APPLE_CLIENT_ID` if a web client exists) for Sign in with
+   Apple; the Google client ids for each platform.
+4. Run `tools/smoke-real-services.ts` once with the real provider keys (see `docs/TODO.md` §7):
+   the AI, speech and push paths have only ever run against fakes.
+5. Apply the infra, then run the `Deploy Backend` workflow. The container applies migrations and
+   seeds the catalogue (flags, categories, modes, badges, system users) on start. Dev users and
+   fixture quizzes are never seeded in production.
+6. Check `GET /api/health` (`status: ok`), then the two `/.well-known` files on the link host.
+7. Create the first admin: register through the app, then set `isAdmin` on that row.
+
+## Decide before selling Pro
+
+- The `subscription`, `payment_revenuecat`, `payment_paymob`, `coins_store`, `gifting` and
+  `ai_packs` flags are seeded off. Nothing can be bought until they are turned on.
+- A room with no player limit has never been load-tested at its ceiling (`ROOM_PLAYER_CEILING`,
+  default 100); `tools/load/k6-live.js` stops at 12 players per room.
+
+## Known and accepted for launch
+
+- Node 20 and Prisma 5.22. Both work; Node 20 is past its end of life and the AWS SDK will ask
+  for Node 22 from January 2027. Upgrade on a branch with `npm run test:all` (Prisma 5 → 6 → 7 is
+  described in `docs/ARCHITECTURE.md` §10).
+- `/api/docs` (Swagger) is public. It describes routes, not data.
+- `POST /quizzes/:id/check` reveals the answer to a wrong attempt (`docs/TODO.md` §12).

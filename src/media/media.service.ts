@@ -81,8 +81,11 @@ export class MediaService implements OnModuleInit {
     const bucket = config.get<string>('S3_BUCKET') || '';
     const accessKeyId = config.get<string>('S3_ACCESS_KEY_ID') || '';
     const secretAccessKey = config.get<string>('S3_SECRET_ACCESS_KEY') || '';
-    const s3Ready = !!bucket && !!accessKeyId && !!secretAccessKey;
     const production = config.get<string>('NODE_ENV') === 'production';
+    // Without static keys the SDK takes the task role's credentials, so a bucket
+    // is enough in production or when S3 is asked for by name.
+    const hasKeys = !!accessKeyId && !!secretAccessKey;
+    const s3Ready = !!bucket && (hasKeys || driver === 's3' || production);
     const apiPublicUrl = (
       config.get<string>('API_PUBLIC_URL') || 'http://localhost:3100'
     ).replace(/\/$/, '');
@@ -95,8 +98,7 @@ export class MediaService implements OnModuleInit {
         region: config.get<string>('S3_REGION', 'us-east-1'),
         endpoint,
         forcePathStyle: config.get<boolean>('S3_FORCE_PATH_STYLE', !!endpoint),
-        accessKeyId,
-        secretAccessKey,
+        ...(hasKeys && { accessKeyId, secretAccessKey }),
         publicUrl: config.get<string>('MEDIA_PUBLIC_URL') || undefined,
         createBucket: !production,
       });

@@ -39,8 +39,9 @@ export interface S3Config {
   region: string;
   endpoint?: string;
   forcePathStyle: boolean;
-  accessKeyId: string;
-  secretAccessKey: string;
+  /** Static keys; without them the SDK's default provider chain (task role) is used. */
+  accessKeyId?: string;
+  secretAccessKey?: string;
   publicUrl?: string;
   createBucket: boolean;
 }
@@ -54,10 +55,13 @@ export class S3Driver implements StorageDriver {
       region: cfg.region,
       endpoint: cfg.endpoint,
       forcePathStyle: cfg.forcePathStyle,
-      credentials: {
-        accessKeyId: cfg.accessKeyId,
-        secretAccessKey: cfg.secretAccessKey,
-      },
+      ...(cfg.accessKeyId &&
+        cfg.secretAccessKey && {
+          credentials: {
+            accessKeyId: cfg.accessKeyId,
+            secretAccessKey: cfg.secretAccessKey,
+          },
+        }),
     });
   }
 

@@ -775,6 +775,13 @@ returns `[]`), `GET /api/social/presence?ids=a,b`. Socket events `social:friend_
 `POST /api/social/invite-link/:code/accept` → `{ status, friend }` (404 `INVITE_EXPIRED`, 409
 `OWN_INVITE_LINK`, 403 `USER_BLOCKED`); the link's owner then gets `friend_joined_app`.
 
+Both links are https links on the link host (`APP_LINK_BASE`), which this API serves at the root of
+the host, outside `/api`: `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`
+claim `/r/*` and `/f/*` for the apps (so an installed app opens the link directly: add the host
+as an Associated Domain on iOS and an `autoVerify` intent filter on Android), and `/r/<code>` and
+`/f/<code>` answer a browser with a page whose button opens `lamma://r/<code>?i=…` or
+`lamma://f/<code>`. An app must handle both forms of the link.
+
 Room links are `<APP_LINK_BASE>/r/<roomCode>?i=<inviteCode>`; `POST /api/rooms/:id/invites { toUserId? }`
 returns `{ code, link, whatsapp, expiresAt, delivery }` (`whatsapp` is a ready `wa.me` share
 URL). Only members of the room can create one (403 `JOIN_ROOM_FIRST`); invites last 24 h and

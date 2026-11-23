@@ -92,6 +92,17 @@ describe('MediaService', () => {
     it.each([
       ['auto with S3 credentials', { ...s3 }, S3Driver],
       ['s3 with credentials', { MEDIA_DRIVER: 's3', ...s3 }, S3Driver],
+      [
+        'auto in production with a bucket and the task role',
+        { S3_BUCKET: 'b', NODE_ENV: 'production' },
+        S3Driver,
+      ],
+      ['auto with a bucket and no keys', { S3_BUCKET: 'b' }, LocalDriver],
+      [
+        's3 with a bucket and the task role',
+        { MEDIA_DRIVER: 's3', S3_BUCKET: 'b', NODE_ENV: 'production' },
+        S3Driver,
+      ],
       ['auto without credentials', {}, LocalDriver],
       [
         'local even with credentials',
@@ -103,7 +114,7 @@ describe('MediaService', () => {
     });
 
     it.each([
-      ['s3 without credentials', { MEDIA_DRIVER: 's3' }],
+      ['s3 without a bucket', { MEDIA_DRIVER: 's3' }],
       ['production without S3', { NODE_ENV: 'production' }],
     ])('has no storage for %s', (_label, env) => {
       const m = make(env);

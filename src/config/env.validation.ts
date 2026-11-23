@@ -2,13 +2,42 @@ import * as Joi from 'joi';
 
 const optionalString = Joi.string().optional().allow('');
 
+// Hosts that only exist on a developer machine or in a template.
+const PLACEHOLDER_HOST =
+  /^(localhost|127\.\d+\.\d+\.\d+|0\.0\.0\.0|\[?::1\]?)$|(^|\.)example\.(com|net|org)$|\.(example|test|invalid|localhost|local)$|change-?me/i;
+
+const liveHost = (value: string, helpers: Joi.CustomHelpers) =>
+  PLACEHOLDER_HOST.test(value) ? helpers.error('any.invalid') : value;
+
+/** A value that production cannot run without, with a looser rule everywhere else. */
+const inProduction = (production: Joi.Schema, otherwise: Joi.Schema) =>
+  Joi.when('NODE_ENV', { is: 'production', then: production, otherwise });
+
+const liveUrl = Joi.string()
+  .uri({ scheme: 'https' })
+  .custom((value: string, helpers) =>
+    liveHost(new URL(value).hostname, helpers),
+  )
+  .required();
+
+const liveMailFrom = Joi.string()
+  .email({ tlds: false })
+  .custom((value: string, helpers) => liveHost(value.split('@')[1], helpers))
+  .required();
+
 export const envValidationSchema = Joi.object({
   NODE_ENV: Joi.string()
     .valid('development', 'production', 'test')
     .default('development'),
   PORT: Joi.number().default(3000),
-  API_PUBLIC_URL: Joi.string().uri().default('http://localhost:3100'),
-  APP_LINK_BASE: Joi.string().uri().default('https://app.example.com'),
+  API_PUBLIC_URL: inProduction(
+    liveUrl,
+    Joi.string().uri().default('http://localhost:3100'),
+  ),
+  APP_LINK_BASE: inProduction(
+    liveUrl,
+    Joi.string().uri().default('https://app.example.com'),
+  ),
   CORS_ORIGINS: optionalString,
 
   DATABASE_URL: Joi.string().uri().required(),
@@ -19,7 +48,10 @@ export const envValidationSchema = Joi.object({
   JWT_KEY_ID: Joi.string().default('lamma-default'),
   JWT_EXPIRATION: Joi.string().default('6h'),
   JWT_REFRESH_EXPIRATION: Joi.string().default('30d'),
-  OAUTH_ISSUER: Joi.string().uri().default('http://localhost:3100'),
+  OAUTH_ISSUER: inProduction(
+    liveUrl,
+    Joi.string().uri().default('http://localhost:3100'),
+  ),
 
   GOOGLE_CLIENT_ID: optionalString,
   GOOGLE_IOS_CLIENT_ID: optionalString,
@@ -27,7 +59,19 @@ export const envValidationSchema = Joi.object({
   APPLE_CLIENT_ID: optionalString,
   APPLE_BUNDLE_ID: optionalString,
 
-  IDENTITY_HASH_PEPPER: optionalString,
+  // App links: what the link host serves so a shared invite opens the app.
+  APPLE_TEAM_ID: optionalString,
+  ANDROID_PACKAGE_NAME: optionalString,
+  ANDROID_CERT_SHA256: optionalString,
+  APP_LINK_SCHEME: optionalString,
+  APP_STORE_URL: Joi.string().uri().optional().allow(''),
+  PLAY_STORE_URL: Joi.string().uri().optional().allow(''),
+
+  // Stored identity hashes depend on it, so it cannot be added or rotated later.
+  IDENTITY_HASH_PEPPER: inProduction(
+    Joi.string().min(32).required(),
+    optionalString,
+  ),
   TURNSTILE_SECRET: optionalString,
   SIGNUP_POW_HMAC_SECRET: optionalString,
   SIGNUP_POW_DIFFICULTY: Joi.number().optional(),
@@ -37,12 +81,13 @@ export const envValidationSchema = Joi.object({
     .valid('fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent')
     .optional(),
 
-  SMTP_HOST: optionalString,
+  // Without a transport, one-time codes are written to the log instead of sent.
+  SMTP_HOST: inProduction(Joi.string().required(), optionalString),
   SMTP_PORT: Joi.number().optional(),
   SMTP_SECURE: Joi.boolean().optional(),
   SMTP_USER: optionalString,
   SMTP_PASS: optionalString,
-  MAIL_FROM: optionalString,
+  MAIL_FROM: inProduction(liveMailFrom, optionalString),
   MAIL_FROM_NAME: optionalString,
   CONTACT_EMAIL: optionalString,
 
@@ -65,7 +110,8 @@ export const envValidationSchema = Joi.object({
   LOCAL_MEDIA_DIR: Joi.string().default('.data/media'),
   S3_ENDPOINT: optionalString,
   S3_REGION: Joi.string().default('us-east-1'),
-  S3_BUCKET: optionalString,
+  // The local-disk driver is refused in production, so no bucket means no uploads.
+  S3_BUCKET: inProduction(Joi.string().required(), optionalString),
   S3_ACCESS_KEY_ID: optionalString,
   S3_SECRET_ACCESS_KEY: optionalString,
   S3_FORCE_PATH_STYLE: Joi.boolean().optional(),

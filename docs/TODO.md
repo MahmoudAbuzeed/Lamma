@@ -75,6 +75,13 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [ ] Decide whether a party finale should also draw from the main quiz's `extra` items when no other quiz of the same format and language exists (today the finale is skipped)
 - [ ] The finale item is only in Redis (`Match.itemOrder` keeps the main order; its `Answer` rows sit at `itemIdx = itemCount`); a durable record would need a column
 
+## 14. Going live (2026-11-23)
+- [x] Production refuses to start on development values (`API_PUBLIC_URL`, `OAUTH_ISSUER`, `APP_LINK_BASE`, SMTP, `IDENTITY_HASH_PEPPER`, `S3_BUCKET`); S3 works from the ECS task role without static keys; see `docs/GO_LIVE.md`
+- [x] The link host is served by the API: `/.well-known/apple-app-site-association`, `/.well-known/assetlinks.json`, and the `/r/<code>` and `/f/<code>` pages (`src/app-link`, `test/e2e/app-link.e2e-spec.ts`)
+- [x] CI: the gamification e2e test no longer races the badge worker
+- [ ] Apply the infrastructure and deploy (needs the domain, certificate and secrets; steps in `docs/GO_LIVE.md`)
+- [ ] Node 20 → 22 and Prisma 5 → 7 on a branch
+
 ## Local environment note (2026-11-03, later)
 - Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke passed against it before the smokes were replaced by the e2e suite (section 12). Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
 - Rate limits key by user for a verified access token and by IP otherwise (`UserThrottlerGuard` verifies the bearer itself because it runs before `JwtAuthGuard`).
