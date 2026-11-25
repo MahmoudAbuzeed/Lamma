@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.13.0
+# Lamma mobile handoff (Flutter) — v0.15.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.13.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.15.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -168,7 +168,7 @@ Route index (request bodies in `contracts/openapi.json`, response shapes in the 
 | Catalogue | `GET quizzes`, `quizzes/:id`, `quizzes/:id/leaderboard`, `quizzes/:id/bingo-card`; `GET categories`, `maps`, `maps/:ref`; `GET search`, `discover`, `discover/random`, `creators/:username`; `GET feature-flags` |
 | Play | `POST quizzes/:id/check`, `quizzes/:id/plays`, `quizzes/:id/disputes`; `GET me/plays`; `POST recognition/handwriting`, `recognition/voice` |
 | Community | `GET/POST quizzes/:id/comments`, `DELETE comments/:id`, `PUT quizzes/:id/rating`, `POST/DELETE quizzes/:id/favorite`, `GET me/favorites`, `POST reports` |
-| Modes | `GET/POST modes`, `GET modes/mine`, `GET modes/:ref`, `PATCH/DELETE modes/:id`, `POST modes/:id/publish` |
+| Modes | `GET/POST modes` (`GET game/modes` is the same list), `GET modes/mine`, `GET modes/:ref`, `PATCH/DELETE modes/:id`, `POST modes/:id/publish` |
 | Playlists | `GET/POST playlists`, `GET playlists/mine`, `GET/PATCH/DELETE playlists/:id` |
 | AI packs | `POST packs/ai`, `GET packs/ai/mine`, `GET packs/ai/:id`, `POST packs/ai/:id/feedback` |
 | Studio | `GET/POST studio/quizzes`, `GET/DELETE studio/quizzes/:id`, `PUT …/draft`, `POST …/publish`, `POST …/ai-draft`, `GET …/analytics`, `GET/POST …/collaborators`, `DELETE …/collaborators/:userId`, `GET …/versions`, `GET …/versions/:n`, `POST …/versions/:n/restore`; `POST studio/imports/parse`, `imports/document`, `imports/photo`, `imports/voice`; `POST studio/aliases`, `studio/grid/slots`, `studio/grid/clues`, `studio/images/:mediaId/suggest`; `GET studio/voices`, `POST studio/tts` |
@@ -389,8 +389,10 @@ its id answers 404 `MODE_NOT_FOUND`. Official slugs:
 playing, every player spends the confidence values 1..itemCount once each, the host paces each
 reveal and may flip a verdict, and a voted finale question with a free bet closes the match. Its
 rules block is `party: { enabled, hostPlays, uniquePicks, reviewSeconds, finale: { enabled,
-voteSeconds, wagerSeconds } }`; it needs a per-item timer and excludes wager, buzzer, bingo,
-team, suddenDeath and minefield. The match loop is in section 8 ("Party").
+voteSeconds, wagerSeconds }, flow? }`; it needs a per-item timer and excludes wager, buzzer, bingo,
+team, suddenDeath and minefield. The match loop is in section 8 ("Party"). The optional
+`flow: 'referee' | 'table'` is chosen per match by the host (section 8, "Party, table flow") and
+is missing from the mode itself, which means `referee`.
 
 Mode Builder: `POST /api/modes { name (2–40 characters), description? (≤ 300), rules (partial),
 applicableFormats (at least one), publish? }`,
@@ -465,32 +467,55 @@ Rooms:
   limit), `allowLateJoin`, `lang`, `hostVoice`, `autoRematch`, and the lobby
   preview `nextQuizId` / `nextModeId` / `nextDifficulty` (nullable; what the host intends to start, shown
   to everyone through `room:settings_changed`; `room:start` still names the quiz and mode;
-  `nextDifficulty` is `EASY | MEDIUM | HARD | RANDOM`)
+  `nextDifficulty` is `EASY | MEDIUM | HARD | RANDOM`), and the start options of the next match
+  `nextItemCount` / `nextItemSeconds` / `nextPartyFlow` / `nextHostPlays` (nullable; described with
+  `room:start` below)
   (`contracts/schemas/room-settings.schema.json`).
 - Join with `room:join { roomId }` or `{ code, inviteCode? }` → `{ snapshot: RoomState, match }`.
-  `RoomState` = `{ room, players[], spectators[], me: { role } }`; members beyond `maxPlayers` or
+  `RoomState` = `{ room, players[], spectators[], scheduledRematch, me: { role } }`; members beyond `maxPlayers` or
   arriving during a match with `allowLateJoin` off become spectators. A room with no limit
   (`maxPlayers: null`) still stops seating players at a server ceiling the app is not told
   (100 by default); show such a room as having no limit and expect late arrivals as spectators.
 - Host-only: `room:settings { roomId, patch }`, `room:kick`, `room:promote { userId, role }`
   (works mid-match: the player joins the running match and scores from the current item on;
-  listen for `match:player_joined` or `match:role_changed`), `room:start { roomId, quizId, modeId, kind?, difficulty? }`
+  listen for `match:player_joined` or `match:role_changed`), `room:start { roomId, quizId, modeId, kind?, difficulty?, itemCount?, itemSeconds?, partyFlow?, hostPlays? }`
   (`kind: 'LIVE5'` picks five random items and always plays the `live-5` mode, whatever `modeId`
   says; `difficulty` falls back to `settings.nextDifficulty`, then `MEDIUM`, and `RANDOM` is drawn at
-  the start). Everyone: `room:leave`, `room:ping { rtt }` (the server credits half your RTT, at most
+  the start; the start options are below). Everyone: `room:leave`, `room:ping { rtt }` (the server credits half your RTT, at most
   150 ms, on answers), `media:state { mic, cam }` (UI mirror). Also listen for `room:player_left`
   (`kicked` when removed), `room:kicked` (you were removed), `room:role_changed`,
   `room:presence`, `room:closed` and the `media:state` broadcast of others.
+- Start options, for a host who wants a shorter or slower game, each optional: `itemCount`
+  (1–100) plays that many of the quiz's items, drawn at start in the authored order unless the mode
+  or the quiz shuffles (a count above the quiz plays it whole; Trivia Bingo always plays the whole
+  quiz); `itemSeconds` (5–120) replaces the seconds of a per-item timer and is ignored by the other
+  timers; `partyFlow: 'referee' | 'table'` and `hostPlays` choose how a party mode is paced and
+  whether the host answers, and are ignored by other modes. Send them on `room:start`, or store
+  them in the room settings as `nextItemCount`, `nextItemSeconds`, `nextPartyFlow`, `nextHostPlays`
+  (each nullable; `room:start` without the option reads the setting): the lobby then shows
+  everyone what will be played, and an auto-rematch plays the same game again. The effective
+  values come back in `match:started` (`quiz.itemCount`, `itemTimeMs`, `rules`); read them from
+  there, since the server clamps the count to the quiz. Only `ROOM` matches read them.
 - `autoRematch: true` in settings replays the same quiz and mode after every podium:
   `room:rematch_scheduled` carries `startsAt` for a countdown and the room's `difficulty`, then the
   usual `match:pending` and `match:started`; `room:rematch_cancelled` says why it did not happen (`disabled`, `host_away`,
-  `not_enough_players`, `start_failed`).
+  `not_enough_players`, `start_failed`). It comes as soon as the cause happens, not when the
+  countdown ends: the host turns `autoRematch` off (`disabled`), fewer than two connected players
+  remain after a drop, `room:leave` or a kick (`not_enough_players`), or the host goes away with no
+  connected player to take over (`host_away`). While the countdown runs, `RoomState.scheduledRematch`
+  is `{ afterMatchId, quizId, modeId, difficulty, startsAt }` (otherwise `null`), so a player who
+  rejoins counts down to `startsAt` again.
 - `match:started` and the `MatchSnapshot` carry `difficulty`, the resolved level; their `rules` and
   `itemTimeMs` already have it applied, so render them as they come.
 - Host migration: during a match, if the host socket is gone for 15 s the earliest connected
   player becomes host (`room:host_changed`); in the lobby the host changes only when the host
-  sends `room:leave`. A match with nobody connected goes to `PAUSED` and to `ABORTED` after 60 s;
+  sends `room:leave`. During an auto-rematch countdown a host who drops, leaves or is gone hands
+  the room to the earliest-joined connected player at once (`room:host_changed`) and the countdown
+  goes on; the new host can turn it off. A match with nobody connected goes to `PAUSED` and to `ABORTED` after 60 s;
   when someone returns it resumes at the current item's ROUND_INTRO.
+- Synonyms accepted for other clients (keep sending the names above): `match:sync` =
+  `match:resync`, `match:ping` = `room:ping`, a flat `room:settings { roomId?, …patch keys }` with
+  `modeId` / `quizId` read as `nextModeId` / `nextQuizId`, and `GET /api/game/modes` = `GET /api/modes`.
 - Public lobby: `GET /api/rooms/public?lang=`; mine: `GET /api/rooms/mine`; close: `POST /api/rooms/:id/close`.
 
 Match loop:
@@ -568,6 +593,54 @@ Party (`rules.party.enabled`, official mode `party`):
   PODIUM. Snapshots carry `picksUsed`, `myWager`, `myVote` and `finale` for a resume.
 - The finale item comes from another published quiz of the same format and language (same
   category preferred); when none exists `finale` is false and the last reveal goes to the podium.
+- A value can also travel with the answer: `match:answer { …, wager }` replaces the `match:wager`
+  before it, in either flow. An out-of-range or spent value is acked `bad_wager` with
+  `remaining[]` and nothing is stored, so let the player pick again; an accepted one is acked
+  with `wager` and `remaining[]`. Send `match:next { matchId, phaseSeq }` with the `phaseSeq` of
+  the phase your button belongs to: a second tap that arrives after the phase moved on does
+  nothing and acks the current phase.
+
+Party, table flow (`rules.party.flow === 'table'` in `match:started.rules`; the host asks for it
+with `partyFlow: 'table'`, usually with `hostPlays: true`). The game a group plays around a table:
+everyone answers, the host included, and the host walks the room through each question. Nothing
+below happens in a match without that key.
+- QUESTION: send the answer and the value together (`match:answer.wager`). Everyone gets
+  `match:answer_count { answered, total, userId }`, so each player's row can show "sent". A player
+  who has answered also sees what the others sent: the ack carries `peers[{ userId, payload,
+  wager }]` (the answers already in) and `match:peer_answer { itemIdx, userId, payload, wager }`
+  follows for each later one (it can arrive before your own ack). A player who has not answered
+  gets none of it. In a room of more than 12 players the answers are not fed at all; show who
+  answered and wait for LOCKED.
+- LOCKED is held for the host: `match:answers { itemIdx, answers[{ userId, payload | null,
+  wager | null }], answered, total }` gives everyone the complete list (replace yours), still
+  without verdicts. The host sends `match:next` to show the answer; `endsAt` is the safety
+  timeout (`reviewSeconds`). An answer sent after LOCKED began is acked `late` (one already on
+  its way within 250 ms is taken, and `match:answers` comes again).
+- REVEAL: `match:reveal` as usual. The host may flip any row with `match:override`, their own
+  included, then `match:next`. A silent row cannot be flipped (`no such answer`).
+- LEADERBOARD follows every item, the last one before the finale included: `match:leaderboard
+  { standings }` has the totals, and the points this item moved are the `points` of
+  `match:reveal.perPlayer` (patched by `match:answer_corrected`). Do not add reveal points to
+  your totals yourself: the server already counted an answer when it was sent. The host sends
+  `match:next` for the next question.
+- Finale: `match:finale_vote` names the voter (`userId`, `difficulty`). In FINALE_WAGER each bet
+  is announced as `match:finale_wagers { wagered, total, userId }`; when everyone has bet, or the
+  bet time is up, `match:phase FINALE_WAGER` arrives a second time (new `phaseSeq`, host-paced)
+  with `match:finale_wagers { wagered, total, wagers[{ userId, wager, score }] }`: show the table,
+  bets are closed (`accepted: false`), and the host opens the finale question with `match:next`.
+  The finale question then runs like any other: answers, LOCKED held for the host, REVEAL, PODIUM.
+- Reconnect: the snapshot carries `answeredIds`, `total` (the players the item waits for, as in
+  `match:answer_count`), `peerAnswers` (under the same rule as the live feed), `lastReveal { itemIdx, correct, explanation, perPlayer }` during REVEAL, LEADERBOARD,
+  PODIUM and ENDED, `myPicks[{ itemIdx, pick, isCorrect }]` (`null` for a value spent in silence
+  and for the item not shown yet) and, inside `finale`, `votes`, `wagered` and `wagers`. Before
+  REVEAL `myAnswer` has no `isCorrect` or `points`. Reset your event filter with `seq`.
+- The host can hand over mid-game: `room:host_changed { hostUserId }` reaches the match sockets;
+  the new host gets the controls at once when the old one left with `room:leave`, and after the
+  15 s host check when their socket dropped.
+- A client that does not know the table flow still plays in such a room on the phases it knows: it
+  sees a long LOCKED, a leaderboard after every question and FINALE_WAGER twice, and its two-step
+  `match:wager` then `match:answer` works. If it inherits the host role it has no button for
+  LOCKED, so each hold runs to its `reviewSeconds` timeout.
 
 Showdown: `showdown:queue { lang?, quizId? }` → `{ queued: true, matched? }`; `showdown:matched { roomId, code, quizId, opponent, isBot }`
 arrives within 10 s (a bot when nobody is waiting; its `opponent.id` is `bot`, while in the match
@@ -888,7 +961,9 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.10 | Difficulty levels: an EASY / MEDIUM / HARD / RANDOM picker on every mode, `difficulty` on plays and `room:start`, lobby `nextDifficulty`, `match:started.difficulty`, content preference on `discover/random`, the quiz list and AI packs (`test/e2e/quiz.e2e-spec.ts`, `socket-room`, `discovery-taxonomy`). |
 | v0.11 | A category chip on every quiz card from the card's own `category` object; the player level and its bar from `GET me/progress`, a level-up from a play result's `progress.level` (`test/e2e/discovery-taxonomy.e2e-spec.ts`, `gamification`, `quiz`, `playlists`, `packs`, `community`). |
 | v0.12 | Open the app as a guest with no sign-in screen; a guest signs up by email and keeps the same account (`guest/upgrade`); a profile picture uploaded through media and set with `avatarMediaId` (`test/e2e/auth.e2e-spec.ts`, `media-files.e2e-spec.ts`). |
-| v0.13 (current) | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
+| v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
+| v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
+| v0.15 (current) | A host chooses how many questions a game plays and the seconds per question (`itemCount`, `itemSeconds` on `room:start` or `nextItemCount` / `nextItemSeconds` in the room settings), and a party can be played as a table game (`partyFlow: 'table'`, `hostPlays: true`): the value travels with the answer, players who have answered see the others' answers, the host shows the answer from LOCKED, judges any row, shows the scores after every question, and the finale bets are put on the table before the last question (`test/e2e/socket-party-table.e2e-spec.ts`, `socket-party`, `rooms`). |
 
 Running the suites: `npm run test:e2e` (or one file: `npx jest --config test/jest-e2e.json
 --runInBand test/e2e/socket-match`) with Postgres and Redis from `docker compose`; no API process
@@ -941,10 +1016,20 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
    `progress`, `badge:unlocked`, optionally `match:recap` → `match:phase ENDED`. With
    `autoRematch`, `room:rematch_scheduled { startsAt }` follows and step 3 repeats on its own.
 8. Dropped mid-match: reconnect → `room:join` → apply `match` snapshot → keep applying events with
-   a higher `seq`.
+   a higher `seq`. Dropped during the rematch countdown: the `room:join` snapshot's
+   `scheduledRematch.startsAt` restores it.
 
 Party variant: in step 5 the player sends `match:wager` (the pick) before `match:answer`; after
 `match:reveal` the host reviews, optionally `match:override`, then `match:next`; after the last
 reveal `match:phase FINALE_VOTE` + `match:finale_vote` → `match:vote` → `match:phase FINALE_WAGER`
 + `match:finale` → `match:wager` (the bet) → `match:phase QUESTION { itemIdx: itemCount }` +
 `match:item { finale: true }` → answer → reveal → `match:next` → podium.
+
+Table-flow party variant: in step 5 the player sends one `match:answer { wager }` and, once it is
+acked, shows `peers` and each `match:peer_answer`; `match:phase LOCKED` + `match:answers` → the host
+sends `match:next` → `match:reveal` → host `match:override` if needed, `match:next` →
+`match:phase LEADERBOARD` + `match:leaderboard` → host `match:next` → the next item. After the last
+leaderboard: `FINALE_VOTE` → `match:vote` → `FINALE_WAGER` + `match:finale` → `match:wager` (the bet,
+each announced by `match:finale_wagers`) → `match:phase FINALE_WAGER` again + `match:finale_wagers
+{ wagers }` → host `match:next` → the finale question → `LOCKED` → host `match:next` → reveal →
+host `match:next` → podium.

@@ -116,6 +116,10 @@ export class RoomController {
       modeId: dto.modeId,
       kind: dto.kind,
       difficulty: dto.difficulty,
+      itemCount: dto.itemCount,
+      itemSeconds: dto.itemSeconds,
+      partyFlow: dto.partyFlow,
+      hostPlays: dto.hostPlays,
     });
     runInBackground(
       this.push.notifyMatchStarting(id, res.matchId),

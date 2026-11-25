@@ -3,6 +3,49 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.15.0 (2026-11-25)
+A host can choose how many questions a match plays and how long each one lasts, and a party can be
+played as a table game: the host answers too, everyone sees the answers once they have sent their
+own, and the host shows the answer, judges, and moves on from the scores after every question.
+Additions only, and every one is opt-in per match: a match that sends none of the new options plays
+exactly as in 0.14.0, the `party` mode included.
+
+Start options (`room:start`, `POST /rooms/:id/start`, mirrored in the room settings):
+- `itemCount` (1–100): play that many of the quiz's items, drawn at start; the authored order is
+  kept unless the mode or the quiz shuffles, and a count above the quiz plays it whole.
+  `match:started.quiz.itemCount`, `match:phase.itemCount` and the party values `1..itemCount` follow.
+- `itemSeconds` (5–120): replaces the seconds of a per-item timer; other timers ignore it.
+- `partyFlow: 'referee' | 'table'` and `hostPlays: boolean`: set `rules.party.flow` and
+  `rules.party.hostPlays` for this match; modes that are not a party ignore them.
+- Room settings `nextItemCount`, `nextItemSeconds`, `nextPartyFlow`, `nextHostPlays` (each nullable)
+  are the fallback when `room:start` names none, so the lobby can show them and an auto-rematch
+  plays the same game again. `ROOM` matches only; LIVE5 and Showdown play their mode as written.
+- `mode-rules` schema: optional `party.flow`. It is never written into a stored mode by the server.
+
+For every party match:
+- `match:answer` takes an optional `wager`: the confidence value, sent with the answer instead of a
+  `match:wager` before it (the two-step way still works). New ack status `bad_wager` with
+  `remaining`; an answer that carried `wager` is acked with `wager` and `remaining` too.
+- `match:next` takes an optional `phaseSeq`; a tap meant for a phase that is already over does
+  nothing and acks the current phase.
+- `room:leave` by the host hands a running match to the new room host at once instead of after
+  the 15 s host check (the room already changed host at once; the match now follows).
+
+Only when `rules.party.flow === 'table'`:
+- `match:answer_count` adds `userId`. New `match:peer_answer` (to players who have answered, in
+  rooms of up to 12 players) and `peers` in the `match:answer` ack. New `match:answers` to the room
+  when LOCKED begins.
+- LOCKED is host-paced (`match:next` is accepted there) and stops taking answers 250 ms in.
+- LEADERBOARD follows every item, the last one included, before the finale vote.
+- The host may `match:override` their own row.
+- `match:finale_vote` adds `userId` and `difficulty`. New `match:finale_wagers`: a count after each
+  bet, then every bet beside its player's score; FINALE_WAGER is entered a second time, host-paced,
+  with the bets closed, before the finale question.
+- `match:reveal.perPlayer[].wager` of a silent finale row is the bet (it was 0).
+- Snapshot: `answeredIds`, `total`, `peerAnswers`, `lastReveal`, `myPicks`, `finale.votes`,
+  `finale.wagered`, `finale.wagers`; `myAnswer` has no verdict before REVEAL.
+- A pause taken in LOCKED, REVEAL or LEADERBOARD resumes in that phase.
+
 ## 0.14.0 (2026-11-20)
 The auto-rematch countdown reacts the moment something changes, survives a rejoin, and the host
 can leave during it. Plus a few accepted synonyms for event and route names. Additions only: every

@@ -128,6 +128,7 @@
         "hostPlays": { "type": "boolean" },
         "uniquePicks": { "type": "boolean" },
         "reviewSeconds": { "type": "integer", "minimum": 10, "maximum": 600 },
+        "flow": { "enum": ["referee", "table"], "description": "How the party is paced; missing means referee. table: answers are shown to players who have sent theirs, LOCKED waits for the host's match:next, a LEADERBOARD follows every item, the host may correct their own row, and the finale bets are shown before the last question. Set per match by the start options (room:start partyFlow / settings.nextPartyFlow); see events.md." },
         "finale": {
           "type": "object",
           "additionalProperties": false,

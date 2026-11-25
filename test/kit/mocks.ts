@@ -286,6 +286,9 @@ export function makeRealtime() {
     emitted,
     toRoom: jest.fn(rec('room')),
     toUser: jest.fn(rec('user')),
+    toUsers: jest.fn((ids: string[], event: string, payload?: unknown) => {
+      for (const id of ids) emitted.push({ to: `user:${id}`, event, payload });
+    }),
     attach: jest.fn(),
     socketCount: jest.fn().mockResolvedValue(0),
     setPresence: jest.fn().mockResolvedValue(undefined),

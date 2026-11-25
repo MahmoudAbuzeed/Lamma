@@ -15,6 +15,10 @@
     "autoRematch": { "type": "boolean", "default": false },
     "nextQuizId": { "type": ["string", "null"], "maxLength": 64, "description": "Lobby preview: the quiz the host intends to start; room:start still names the quiz." },
     "nextModeId": { "type": ["string", "null"], "maxLength": 64, "description": "Lobby preview: the mode (id or slug) the host intends to start." },
-    "nextDifficulty": { "enum": ["EASY", "MEDIUM", "HARD", "RANDOM", null], "description": "Lobby preview: the level the host will start at; RANDOM is drawn at room:start. Missing or null means MEDIUM." }
+    "nextDifficulty": { "enum": ["EASY", "MEDIUM", "HARD", "RANDOM", null], "description": "Lobby preview: the level the host will start at; RANDOM is drawn at room:start. Missing or null means MEDIUM." },
+    "nextItemCount": { "type": ["integer", "null"], "minimum": 1, "maximum": 100, "description": "How many of the quiz's items the next match plays, drawn at room:start; more than the quiz has plays them all. Missing or null means all." },
+    "nextItemSeconds": { "type": ["integer", "null"], "minimum": 5, "maximum": 120, "description": "Seconds per item for the next match, replacing the mode's own; only modes with a per-item timer use it. Missing or null means the mode's timer at the chosen level." },
+    "nextPartyFlow": { "enum": ["referee", "table", null], "description": "How the next party match is paced (rules.party.flow); only party modes use it. Missing or null means the mode's own flow (referee)." },
+    "nextHostPlays": { "type": ["boolean", "null"], "description": "Whether the host answers in the next party match (rules.party.hostPlays); only party modes use it. Missing or null means the mode's own value." }
   }
 }

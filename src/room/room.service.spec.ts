@@ -181,6 +181,52 @@ describe('RoomService', () => {
       expect(err.response.errors.join(' ')).toContain('/nextDifficulty');
     });
 
+    it('keeps the start options of the next match, nulls included, and rejects values out of range', async () => {
+      await svc.create(HOST, {
+        settings: {
+          nextItemCount: 10,
+          nextItemSeconds: 45,
+          nextPartyFlow: 'table',
+          nextHostPlays: true,
+        },
+      });
+      expect(prisma.room.create.mock.calls[0][0].data.settings).toMatchObject({
+        nextItemCount: 10,
+        nextItemSeconds: 45,
+        nextPartyFlow: 'table',
+        nextHostPlays: true,
+      });
+      await svc.create(HOST, {
+        settings: {
+          nextItemCount: null,
+          nextItemSeconds: null,
+          nextPartyFlow: null,
+          nextHostPlays: null,
+        },
+      });
+      expect(prisma.room.create.mock.calls[1][0].data.settings).toMatchObject({
+        nextItemCount: null,
+        nextItemSeconds: null,
+        nextPartyFlow: null,
+        nextHostPlays: null,
+      });
+      for (const [key, value] of [
+        ['nextItemCount', 0],
+        ['nextItemCount', 2.5],
+        ['nextItemSeconds', 4],
+        ['nextItemSeconds', 121],
+        ['nextPartyFlow', 'loud'],
+        ['nextHostPlays', 'yes'],
+      ] as const) {
+        const err = await svc
+          .create(HOST, { settings: { [key]: value } })
+          .catch((e) => e);
+        expect(err).toBeInstanceOf(BadRequestException);
+        expect(err.response.code).toBe('INVALID_ROOM_SETTINGS');
+        expect(err.response.errors.join(' ')).toContain(`/${key}`);
+      }
+    });
+
     it('caps the room size at the plan limit', async () => {
       entitlements.limitsFor.mockResolvedValue({ maxPlayers: 4 });
       await expect(

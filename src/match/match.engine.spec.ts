@@ -3049,3 +3049,1096 @@ describe('MatchEngine party', () => {
     });
   });
 });
+
+describe('MatchEngine party table', () => {
+  const PARTY = {
+    timer: { kind: 'perItem' as const, seconds: 30 },
+    party: { enabled: true },
+  };
+  const TABLE = {
+    timer: { kind: 'perItem' as const, seconds: 30 },
+    party: { enabled: true, hostPlays: true, flow: 'table' as const },
+  };
+  const HOST = 'u1';
+  const seedTable = (k: EngineKit, o: Parameters<typeof seedMatch>[1] = {}) =>
+    seedMatch(k, {
+      rules: TABLE,
+      hostUserId: HOST,
+      players: [player('u1'), player('u2'), player('u3')],
+      ...o,
+    });
+  const finaleDoc = mcqDoc(1, { items: [mcqItem(7)] });
+  const candidates = { EASY: { quizId: 'q2', versionId: 'v2', itemIdx: 0 } };
+  const pendingFinale = () => ({
+    candidates,
+    difficulty: null,
+    tally: null,
+    item: null,
+    doc: null,
+  });
+  const readyFinale = () => ({
+    candidates,
+    difficulty: 'EASY' as const,
+    tally: { EASY: 1, MEDIUM: 0, HARD: 0 },
+    item: finaleDoc.items[0],
+    doc: finaleDoc,
+  });
+  const withPick = (
+    itemIdx: number,
+    payload: unknown,
+    wager: number,
+    id = 'a',
+  ) => ({ ...answerDto(itemIdx, 5, payload, id), wager });
+  const sentTo = (k: EngineKit, event: string) =>
+    k.realtime.emitted.filter((e) => e.event === event).map((e) => e.to);
+  const last = (k: EngineKit, event: string) =>
+    k.realtime.events(event).at(-1)?.payload as any;
+  const stored = (
+    patch: Partial<{
+      answerId: string;
+      payload: unknown;
+      isCorrect: boolean;
+      points: number;
+      wager: number;
+    }> = {},
+  ) => ({
+    answerId: 'a',
+    payload: right(1),
+    serverMs: 900,
+    isCorrect: true,
+    closeness: 1,
+    points: 2,
+    streakAfter: 0,
+    wager: 2,
+    ...patch,
+  });
+
+  describe('start options', () => {
+    function arrangeParty(
+      k: EngineKit,
+      o: { settings?: Record<string, unknown>; items?: number } = {},
+    ) {
+      k.modes.mode.rules = PARTY;
+      k.modes.mode.slug = 'party';
+      arrangeStart(k, { doc: mcqDoc(o.items ?? 5) });
+      k.prisma.quiz.findMany.mockResolvedValue([]);
+      k.rooms.assertHost.mockResolvedValue({
+        id: 'room-1',
+        settings: o.settings ?? {},
+      });
+    }
+    const started = (k: EngineKit) =>
+      k.realtime.events('match:started')[0].payload as any;
+
+    it('plays the count, the seconds, the flow and the host seat the caller asks for', async () => {
+      const k = makeEngine();
+      arrangeParty(k);
+      k.engine.rng = () => 0;
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'party',
+        itemCount: 2,
+        itemSeconds: 45,
+        partyFlow: 'table',
+        hostPlays: true,
+      });
+      const payload = started(k);
+      expect(payload.quiz.itemCount).toBe(2);
+      expect(payload.itemTimeMs).toBe(45_000);
+      expect(payload.rules.timer).toEqual({ kind: 'perItem', seconds: 45 });
+      expect(payload.rules.party).toMatchObject({
+        flow: 'table',
+        hostPlays: true,
+      });
+      expect(payload.players.map((p: any) => p.userId)).toEqual(['u1', 'u2']);
+      const create = k.prisma.match.create.mock.calls[0][0].data;
+      expect(create.itemOrder).toHaveLength(2);
+      const authored = ['i1', 'i2', 'i3', 'i4', 'i5'];
+      expect(
+        [...create.itemOrder].sort(
+          (a: string, b: string) => authored.indexOf(a) - authored.indexOf(b),
+        ),
+      ).toEqual(create.itemOrder);
+      expect(create.rules.party.flow).toBe('table');
+      expect((await k.state.meta('m1'))?.itemCount).toBe(2);
+    });
+
+    it('reads them from the room settings when the call names none, as a rematch does', async () => {
+      const k = makeEngine();
+      arrangeParty(k, {
+        settings: {
+          nextItemCount: 3,
+          nextItemSeconds: 20,
+          nextPartyFlow: 'table',
+          nextHostPlays: true,
+        },
+      });
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'party',
+      });
+      const payload = started(k);
+      expect(payload.quiz.itemCount).toBe(3);
+      expect(payload.itemTimeMs).toBe(20_000);
+      expect(payload.rules.party).toMatchObject({
+        flow: 'table',
+        hostPlays: true,
+      });
+    });
+
+    it('the call wins over the settings and a count above the quiz plays it whole', async () => {
+      const k = makeEngine();
+      arrangeParty(k, {
+        settings: { nextItemCount: 2, nextPartyFlow: 'table' },
+        items: 4,
+      });
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'party',
+        itemCount: 20,
+        partyFlow: 'referee',
+      });
+      const payload = started(k);
+      expect(payload.quiz.itemCount).toBe(4);
+      expect(payload.rules.party).not.toHaveProperty('flow');
+    });
+
+    it('a match that opts into nothing plays the mode exactly as written', async () => {
+      const k = makeEngine();
+      arrangeParty(k);
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'party',
+      });
+      const payload = started(k);
+      expect(payload.rules).toEqual(mergeRules(PARTY));
+      expect(payload.quiz.itemCount).toBe(5);
+      expect(payload.players.map((p: any) => p.userId)).toEqual(['u2']);
+    });
+
+    it.each([
+      [{ itemCount: 0 }, 'itemCount must be an integer from 1 to 100'],
+      [{ itemCount: 2.5 }, 'itemCount must be an integer from 1 to 100'],
+      [{ itemSeconds: 500 }, 'itemSeconds must be an integer from 5 to 120'],
+      [{ partyFlow: 'loud' }, 'partyFlow must be referee or table'],
+      [{ hostPlays: 'yes' }, 'hostPlays must be a boolean'],
+    ])('refuses %j', async (opts: any, detail) => {
+      const k = makeEngine();
+      arrangeParty(k);
+      await expect(
+        k.engine.start('u1', 'room-1', {
+          quizId: 'quiz-1',
+          modeId: 'party',
+          ...opts,
+        }),
+      ).rejects.toMatchObject({
+        response: expect.objectContaining({
+          code: 'BAD_REQUEST',
+          details: [detail],
+        }),
+      });
+      expect(k.prisma.match.create).not.toHaveBeenCalled();
+    });
+
+    it('LIVE5 and Showdown never read the room settings', async () => {
+      for (const kind of ['LIVE5', 'SHOWDOWN'] as const) {
+        const k = makeEngine();
+        k.modes.mode.rules = { timer: { kind: 'perItem', seconds: 10 } };
+        arrangeStart(k, { doc: mcqDoc(8) });
+        k.rooms.assertHost.mockResolvedValue({
+          id: 'room-1',
+          settings: { nextItemCount: 2, nextItemSeconds: 60 },
+        });
+        await k.engine.start('u1', 'room-1', {
+          quizId: 'quiz-1',
+          modeId: 'live-5',
+          kind,
+        });
+        const payload = started(k);
+        expect(payload.quiz.itemCount).toBe(kind === 'LIVE5' ? 5 : 8);
+        expect(payload.itemTimeMs).toBe(10_000);
+      }
+    });
+
+    it('a non-party mode takes the count and the seconds but not the party keys', async () => {
+      const k = makeEngine();
+      k.modes.mode.rules = { timer: { kind: 'perItem', seconds: 10 } };
+      arrangeStart(k, { doc: mcqDoc(6) });
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'speed-run',
+        itemCount: 4,
+        itemSeconds: 25,
+        partyFlow: 'table',
+        hostPlays: true,
+      });
+      const payload = started(k);
+      expect(payload.quiz.itemCount).toBe(4);
+      expect(payload.itemTimeMs).toBe(25_000);
+      expect(payload.rules.party).toEqual(mergeRules().party);
+    });
+  });
+
+  describe('answers', () => {
+    it('takes the value with the answer, scores it and says what is left', async () => {
+      const k = makeEngine();
+      await seedTable(k);
+      await expect(
+        k.engine.answer('m1', 'u2', withPick(0, right(1), 3, 'a2')),
+      ).resolves.toEqual({
+        status: 'accepted',
+        serverMs: expect.any(Number),
+        wager: 3,
+        remaining: [1, 2],
+        peers: [],
+      });
+      await k.engine.answer('m1', 'u3', withPick(0, wrong(1), 2, 'a3'));
+      const players = await ctxPlayers(k);
+      expect(players.u2).toMatchObject({ score: 3, picks: { 0: 3 }, wager: 0 });
+      expect(players.u3).toMatchObject({ score: -2, picks: { 0: 2 } });
+      expect((await k.state.answers('m1', 0)).u2).toMatchObject({
+        points: 3,
+        wager: 3,
+      });
+    });
+
+    it.each([
+      ['zero', 0, {}],
+      ['above the item count', 4, {}],
+      ['a fraction', 1.5, {}],
+      ['a value already spent', 2, { picks: { 1: 2 } }],
+    ])('refuses %s and stores nothing', async (_l, value, patch) => {
+      const k = makeEngine();
+      await seedTable(k, {
+        players: [player('u1'), player('u2', patch)],
+      });
+      const res = await k.engine.answer(
+        'm1',
+        'u2',
+        withPick(0, right(1), value),
+      );
+      expect(res.status).toBe('bad_wager');
+      expect(res.remaining).toEqual(
+        value === 2 && 'picks' in patch ? [1, 3] : [1, 2, 3],
+      );
+      expect(await k.state.answers('m1', 0)).toEqual({});
+      expect((await ctxPlayers(k)).u2.score).toBe(0);
+    });
+
+    it('a spent value is fine again when uniquePicks is off', async () => {
+      const k = makeEngine();
+      await seedTable(k, {
+        rules: { ...TABLE, party: { ...TABLE.party, uniquePicks: false } },
+        players: [player('u1'), player('u2', { picks: { 1: 2 } })],
+      });
+      await expect(
+        k.engine.answer('m1', 'u2', withPick(0, right(1), 2)),
+      ).resolves.toMatchObject({ status: 'accepted', wager: 2 });
+    });
+
+    it('a retry is a dup that carries the first answer and what the player may see', async () => {
+      const k = makeEngine();
+      await seedTable(k);
+      await k.engine.answer('m1', 'u3', withPick(0, wrong(1), 1, 'a3'));
+      await k.engine.answer('m1', 'u2', withPick(0, right(1), 3, 'a2'));
+      await expect(
+        k.engine.answer('m1', 'u2', withPick(0, wrong(1), 2, 'a2')),
+      ).resolves.toEqual({
+        status: 'dup',
+        serverMs: expect.any(Number),
+        wager: 3,
+        remaining: [1, 2],
+        peers: [{ userId: 'u3', payload: wrong(1), wager: 1 }],
+      });
+      expect((await ctxPlayers(k)).u2).toMatchObject({
+        score: 3,
+        picks: { 0: 3 },
+      });
+      // Even a retry with a value that could not be played: the answer is in.
+      await expect(
+        k.engine.answer('m1', 'u2', withPick(0, wrong(1), 9, 'a2')),
+      ).resolves.toMatchObject({ status: 'dup', wager: 3 });
+    });
+
+    it('sends each answer to the players who have sent theirs, and names who answered to everyone', async () => {
+      const k = makeEngine();
+      await seedTable(k);
+      await k.engine.answer('m1', 'u2', withPick(0, right(1), 3, 'a2'));
+      expect(sentTo(k, 'match:peer_answer')).toEqual([]);
+      expect(last(k, 'match:answer_count')).toMatchObject({
+        answered: 1,
+        total: 3,
+        userId: 'u2',
+      });
+      const ack = await k.engine.answer(
+        'm1',
+        'u3',
+        withPick(0, wrong(1), 1, 'a3'),
+      );
+      expect(ack.peers).toEqual([
+        { userId: 'u2', payload: right(1), wager: 3 },
+      ]);
+      expect(sentTo(k, 'match:peer_answer')).toEqual(['user:u2']);
+      expect(last(k, 'match:peer_answer')).toMatchObject({
+        matchId: 'm1',
+        itemIdx: 0,
+        userId: 'u3',
+        payload: wrong(1),
+        wager: 1,
+        seq: expect.any(Number),
+      });
+      expect(last(k, 'match:peer_answer')).not.toHaveProperty('isCorrect');
+    });
+
+    it('a host who referees a table sees every answer as it comes', async () => {
+      const k = makeEngine();
+      await seedTable(k, {
+        rules: { ...TABLE, party: { ...TABLE.party, hostPlays: false } },
+        hostUserId: 'host',
+        players: [
+          player('host', { role: 'SPECTATOR' }),
+          player('u2'),
+          player('u3'),
+        ],
+      });
+      await k.engine.answer('m1', 'u2', withPick(0, right(1), 3, 'a2'));
+      expect(sentTo(k, 'match:peer_answer')).toEqual(['user:host']);
+    });
+
+    it('above twelve players only the count goes out before answers close', async () => {
+      const k = makeEngine();
+      await seedTable(k, {
+        doc: mcqDoc(3),
+        players: Array.from({ length: 13 }, (_, i) => player(`u${i + 1}`)),
+      });
+      await k.engine.answer('m1', 'u2', withPick(0, right(1), 3, 'a2'));
+      const ack = await k.engine.answer(
+        'm1',
+        'u3',
+        withPick(0, right(1), 3, 'a3'),
+      );
+      expect(ack).not.toHaveProperty('peers');
+      expect(sentTo(k, 'match:peer_answer')).toEqual([]);
+      expect(last(k, 'match:answer_count')).toMatchObject({ userId: 'u3' });
+      expect((await k.engine.snapshot('m1', 'u3')) as any).toMatchObject({
+        answeredIds: ['u2', 'u3'],
+        peerAnswers: [],
+      });
+    });
+
+    it('a pick placed first with match:wager still counts', async () => {
+      const k = makeEngine();
+      await seedTable(k);
+      await k.engine.wager('m1', 'u2', 0, 2);
+      await expect(
+        k.engine.answer('m1', 'u2', answerDto(0, 5, right(1), 'a2')),
+      ).resolves.toMatchObject({
+        status: 'accepted',
+        wager: 2,
+        remaining: [1, 3],
+      });
+    });
+
+    it('the referee flow takes a value sent with the answer and shows nothing to the others', async () => {
+      const k = makeEngine();
+      await seedMatch(k, {
+        rules: PARTY,
+        hostUserId: 'host',
+        players: [
+          player('host', { role: 'SPECTATOR' }),
+          player('u1'),
+          player('u2'),
+        ],
+      });
+      await expect(
+        k.engine.answer('m1', 'u1', withPick(0, right(1), 3, 'a1')),
+      ).resolves.toEqual({
+        status: 'accepted',
+        serverMs: expect.any(Number),
+        wager: 3,
+        remaining: [1, 2],
+      });
+      expect(last(k, 'match:answer_count')).not.toHaveProperty('userId');
+      expect(sentTo(k, 'match:peer_answer')).toEqual([]);
+      await expect(
+        k.engine.answer('m1', 'u2', answerDto(0, 5, right(1), 'a2')),
+      ).resolves.toEqual({ status: 'accepted', serverMs: expect.any(Number) });
+      expect(k.realtime.events('match:answers')).toHaveLength(0);
+    });
+
+    it('the finale answer carries the bet and no list of values', async () => {
+      const k = makeEngine();
+      await seedTable(k, {
+        itemIdx: 3,
+        players: [
+          player('u1', { wager: 10, score: 20 }),
+          player('u2', { wager: 0 }),
+        ],
+      });
+      await k.state.setFinale('m1', readyFinale());
+      const ack = await k.engine.answer(
+        'm1',
+        'u1',
+        withPick(3, right(7), 2, 'f1'),
+      );
+      expect(ack).toEqual({
+        status: 'accepted',
+        serverMs: expect.any(Number),
+        wager: 10,
+        peers: [],
+      });
+      expect((await ctxPlayers(k)).u1.score).toBe(30);
+    });
+  });
+
+  describe('the hold before the answer', () => {
+    it('waits in LOCKED for the host once everyone has answered, with every answer shown', async () => {
+      const k = makeEngine();
+      await seedTable(k);
+      await k.engine.answer('m1', 'u1', withPick(0, right(1), 1, 'a1'));
+      await k.engine.answer('m1', 'u2', withPick(0, wrong(1), 2, 'a2'));
+      await k.engine.answer('m1', 'u3', withPick(0, right(1), 3, 'a3'));
+      expect(await phaseOf(k)).toMatchObject({ phase: 'LOCKED', seq: 6 });
+      expect(k.queue.add).toHaveBeenCalledWith(
+        'match-phase',
+        'advance',
+        { matchId: 'm1', expectedSeq: 6 },
+        expect.objectContaining({ delay: 120_000 }),
+      );
+      expect(last(k, 'match:answers')).toMatchObject({
+        itemIdx: 0,
+        answered: 3,
+        total: 3,
+        answers: [
+          { userId: 'u1', payload: right(1), wager: 1 },
+          { userId: 'u2', payload: wrong(1), wager: 2 },
+          { userId: 'u3', payload: right(1), wager: 3 },
+        ],
+      });
+      expect(sentTo(k, 'match:answers')).toEqual(['room:room-1']);
+    });
+
+    it('the question timer ends in the same hold, silent players listed without an answer', async () => {
+      const k = makeEngine();
+      await seedTable(k);
+      await k.engine.answer('m1', 'u2', withPick(0, right(1), 2, 'a2'));
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'LOCKED' });
+      expect(last(k, 'match:answers')).toMatchObject({
+        answered: 1,
+        total: 3,
+        answers: [
+          { userId: 'u1', payload: null, wager: null },
+          { userId: 'u2', payload: right(1), wager: 2 },
+          { userId: 'u3', payload: null, wager: null },
+        ],
+      });
+    });
+
+    it('takes an answer that was on its way when answers closed and adds it to the list', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'LOCKED', questionAgoMs: 1000 });
+      await expect(
+        k.engine.answer('m1', 'u2', withPick(0, right(1), 2, 'a2')),
+      ).resolves.toMatchObject({ status: 'accepted' });
+      expect(last(k, 'match:answers')).toMatchObject({
+        answered: 1,
+        answers: expect.arrayContaining([
+          { userId: 'u2', payload: right(1), wager: 2 },
+        ]),
+      });
+      expect(await phaseOf(k)).toMatchObject({ phase: 'LOCKED', seq: 5 });
+    });
+
+    it('refuses an answer once the others are on screen', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'LOCKED', questionAgoMs: 1000 });
+      await k.redis.client.hset(
+        'match:m1',
+        'phaseStartedAt',
+        String(Date.now() - PHASE_MS.LOCKED - 50),
+      );
+      await expect(
+        k.engine.answer('m1', 'u2', withPick(0, right(1), 2, 'a2')),
+      ).resolves.toEqual({ status: 'late' });
+      expect(await k.state.answers('m1', 0)).toEqual({});
+    });
+
+    it('the referee flow keeps accepting through its short LOCKED', async () => {
+      const k = makeEngine();
+      await seedMatch(k, {
+        rules: PARTY,
+        hostUserId: 'host',
+        phase: 'LOCKED',
+        questionAgoMs: 1000,
+        players: [player('host', { role: 'SPECTATOR' }), player('u1')],
+      });
+      await k.redis.client.hset(
+        'match:m1',
+        'phaseStartedAt',
+        String(Date.now() - PHASE_MS.LOCKED - 50),
+      );
+      await expect(
+        k.engine.answer('m1', 'u1', answerDto(0, 5, right(1))),
+      ).resolves.toMatchObject({ status: 'accepted' });
+    });
+
+    it('the host shows the answer from LOCKED; nobody else can', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'LOCKED' });
+      await expect(k.engine.next('m1', 'u2')).rejects.toMatchObject(
+        codeOf('NOT_HOST'),
+      );
+      await expect(k.engine.next('m1', HOST)).resolves.toEqual({
+        phase: 'REVEAL',
+      });
+    });
+
+    it('a second tap meant for the same phase does not skip the next one', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'LOCKED' });
+      await expect(k.engine.next('m1', HOST, 5)).resolves.toEqual({
+        phase: 'REVEAL',
+      });
+      await expect(k.engine.next('m1', HOST, 5)).resolves.toEqual({
+        phase: 'REVEAL',
+      });
+      expect(await phaseOf(k)).toMatchObject({ phase: 'REVEAL', seq: 6 });
+      await expect(k.engine.next('m1', HOST, 6)).resolves.toEqual({
+        phase: 'LEADERBOARD',
+      });
+    });
+
+    it('a stale tap is still refused to a player who is not the host', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'REVEAL' });
+      await expect(k.engine.next('m1', 'u2', 1)).rejects.toMatchObject(
+        codeOf('NOT_HOST'),
+      );
+    });
+  });
+
+  describe('judging', () => {
+    it('the host corrects their own row', async () => {
+      const k = makeEngine();
+      await seedTable(k, {
+        phase: 'REVEAL',
+        players: [player('u1', { score: -2 }), player('u2')],
+      });
+      await k.state.putAnswer(
+        'm1',
+        0,
+        'u1',
+        stored({ payload: wrong(1), isCorrect: false, points: -2 }),
+      );
+      await expect(
+        k.engine.override('m1', HOST, {
+          itemIdx: 0,
+          userId: 'u1',
+          isCorrect: true,
+        }),
+      ).resolves.toEqual({ points: 2, score: 2 });
+      expect(last(k, 'match:answer_corrected')).toMatchObject({
+        userId: 'u1',
+        isCorrect: true,
+        points: 2,
+        score: 2,
+        byUserId: 'u1',
+      });
+    });
+
+    it('a playing host in the referee flow still cannot', async () => {
+      const k = makeEngine();
+      await seedMatch(k, {
+        rules: { ...PARTY, party: { enabled: true, hostPlays: true } },
+        hostUserId: 'u1',
+        phase: 'REVEAL',
+      });
+      await k.state.putAnswer('m1', 0, 'u1', stored());
+      await expect(
+        k.engine.override('m1', 'u1', {
+          itemIdx: 0,
+          userId: 'u1',
+          isCorrect: false,
+        }),
+      ).rejects.toMatchObject({
+        response: expect.objectContaining({
+          details: ['cannot override your own answer'],
+        }),
+      });
+    });
+  });
+
+  describe('scores after every item', () => {
+    it('goes from the reveal to the leaderboard and waits for the host', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'REVEAL', itemIdx: 0 });
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({
+        phase: 'LEADERBOARD',
+        itemIdx: 0,
+      });
+      expect(k.queue.add).toHaveBeenCalledWith(
+        'match-phase',
+        'advance',
+        { matchId: 'm1', expectedSeq: 6 },
+        expect.objectContaining({ delay: 120_000 }),
+      );
+      expect(k.realtime.events('match:leaderboard')).toHaveLength(1);
+      await k.engine.advance('m1', 6);
+      expect(await phaseOf(k)).toMatchObject({
+        phase: 'ROUND_INTRO',
+        itemIdx: 1,
+      });
+    });
+
+    it('shows the last item’s scores before the finale vote', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'REVEAL', itemIdx: 2 });
+      await k.state.setFinale('m1', pendingFinale());
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({
+        phase: 'LEADERBOARD',
+        itemIdx: 2,
+      });
+      await k.engine.advance('m1', 6);
+      expect(await phaseOf(k)).toMatchObject({
+        phase: 'FINALE_VOTE',
+        itemIdx: 2,
+      });
+    });
+
+    it('without a finale the last reveal ends at the podium', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'REVEAL', itemIdx: 2 });
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'PODIUM' });
+    });
+
+    it('a leaderboard with no item after it never asks for one', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'LEADERBOARD', itemIdx: 2 });
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'PODIUM' });
+    });
+
+    it('the referee flow still shows it every five items only', async () => {
+      const k = makeEngine();
+      await seedMatch(k, {
+        rules: PARTY,
+        hostUserId: 'host',
+        doc: mcqDoc(6),
+        phase: 'REVEAL',
+        itemIdx: 0,
+        players: [player('host', { role: 'SPECTATOR' }), player('u1')],
+      });
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({
+        phase: 'ROUND_INTRO',
+        itemIdx: 1,
+      });
+    });
+  });
+
+  describe('finale', () => {
+    it('a vote names who cast it and for what', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'FINALE_VOTE', itemIdx: 2 });
+      await k.state.setFinale('m1', pendingFinale());
+      await k.engine.vote('m1', 'u2', 'HARD');
+      expect(last(k, 'match:finale_vote')).toMatchObject({
+        tally: { EASY: 0, MEDIUM: 0, HARD: 1 },
+        voted: 1,
+        total: 3,
+        userId: 'u2',
+        difficulty: 'HARD',
+      });
+    });
+
+    it('counts the bets as they come, then puts them on the table and waits for the host', async () => {
+      const k = makeEngine();
+      await seedTable(k, {
+        phase: 'FINALE_WAGER',
+        itemIdx: 2,
+        players: [
+          player('u1', { score: 9 }),
+          player('u2', { score: 30 }),
+          player('u3', { score: -4 }),
+        ],
+      });
+      await k.state.setFinale('m1', readyFinale());
+      await k.engine.wager('m1', 'u1', 2, 3);
+      expect(last(k, 'match:finale_wagers')).toEqual(
+        expect.objectContaining({ wagered: 1, total: 3, userId: 'u1' }),
+      );
+      expect(last(k, 'match:finale_wagers')).not.toHaveProperty('wagers');
+      await k.engine.wager('m1', 'u1', 2, 5);
+      expect(last(k, 'match:finale_wagers')).toMatchObject({ wagered: 1 });
+      await k.engine.wager('m1', 'u2', 2, 30);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'FINALE_WAGER', seq: 5 });
+      await expect(k.engine.wager('m1', 'u3', 2, 0)).resolves.toEqual({
+        ok: true,
+        wager: 0,
+      });
+      expect(await phaseOf(k)).toMatchObject({
+        phase: 'FINALE_WAGER',
+        seq: 6,
+        itemIdx: 2,
+      });
+      expect(k.queue.add).toHaveBeenLastCalledWith(
+        'match-phase',
+        'advance',
+        { matchId: 'm1', expectedSeq: 6 },
+        expect.objectContaining({ delay: 120_000 }),
+      );
+      expect(last(k, 'match:finale_wagers')).toMatchObject({
+        wagered: 3,
+        total: 3,
+        wagers: [
+          { userId: 'u2', wager: 30, score: 30 },
+          { userId: 'u1', wager: 5, score: 9 },
+          { userId: 'u3', wager: 0, score: -4 },
+        ],
+      });
+      await expect(k.engine.wager('m1', 'u1', 2, 9)).resolves.toEqual({
+        ok: false,
+      });
+      expect((await ctxPlayers(k)).u1.wager).toBe(5);
+      await expect(k.engine.next('m1', HOST, 6)).resolves.toEqual({
+        phase: 'QUESTION',
+      });
+      expect(await phaseOf(k)).toMatchObject({ phase: 'QUESTION', itemIdx: 3 });
+    });
+
+    it('when the bet timer runs out the table shows what is in, the rest play for nothing', async () => {
+      const k = makeEngine();
+      await seedTable(k, {
+        phase: 'FINALE_WAGER',
+        itemIdx: 2,
+        players: [player('u1', { score: 9 }), player('u2', { score: 30 })],
+      });
+      await k.state.setFinale('m1', readyFinale());
+      await k.engine.wager('m1', 'u1', 2, 4);
+      await k.engine.advance('m1', 5);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'FINALE_WAGER', seq: 6 });
+      expect(last(k, 'match:finale_wagers')).toMatchObject({
+        wagered: 1,
+        total: 2,
+        wagers: [
+          { userId: 'u2', wager: 0, score: 30 },
+          { userId: 'u1', wager: 4, score: 9 },
+        ],
+      });
+      await k.engine.advance('m1', 6);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'QUESTION', itemIdx: 3 });
+    });
+
+    it('a bet that slips in while the table goes out is added to it', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'FINALE_WAGER', itemIdx: 2 });
+      await k.state.setFinale('m1', readyFinale());
+      jest
+        .spyOn(k.state, 'wagersShown')
+        .mockResolvedValueOnce(false)
+        .mockResolvedValueOnce(true);
+      await k.engine.wager('m1', 'u2', 2, 2);
+      const events = k.realtime.events('match:finale_wagers');
+      expect(events).toHaveLength(2);
+      expect((events[1].payload as any).wagers).toEqual(
+        expect.arrayContaining([{ userId: 'u2', wager: 2, score: 0 }]),
+      );
+    });
+
+    it('a new vote round clears the table', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'REVEAL', itemIdx: 2 });
+      await k.state.setFinale('m1', pendingFinale());
+      await k.state.showWagers('m1');
+      await k.state.markWagered('m1', 'u1');
+      await k.engine.advance('m1', 5);
+      await k.engine.advance('m1', 6);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'FINALE_VOTE' });
+      expect(await k.state.wagersShown('m1')).toBe(false);
+      expect(await k.state.wagered('m1')).toEqual([]);
+    });
+
+    it('the referee flow opens the question as soon as the bets are in', async () => {
+      const k = makeEngine();
+      await seedMatch(k, {
+        rules: PARTY,
+        hostUserId: 'host',
+        phase: 'FINALE_WAGER',
+        itemIdx: 2,
+        players: [player('host', { role: 'SPECTATOR' }), player('u1')],
+      });
+      await k.state.setFinale('m1', readyFinale());
+      await k.engine.wager('m1', 'u1', 2, 1);
+      expect(await phaseOf(k)).toMatchObject({ phase: 'QUESTION', itemIdx: 3 });
+      expect(k.realtime.events('match:finale_wagers')).toHaveLength(0);
+    });
+
+    it('a silent finale row shows the bet that was riding on it', async () => {
+      const k = makeEngine();
+      await seedTable(k, {
+        phase: 'LOCKED',
+        itemIdx: 3,
+        players: [player('u1', { wager: 6 }), player('u2', { wager: 0 })],
+      });
+      await k.state.setFinale('m1', readyFinale());
+      await k.engine.advance('m1', 5);
+      expect(last(k, 'match:reveal').perPlayer).toEqual([
+        expect.objectContaining({ userId: 'u1', payload: null, wager: 6 }),
+        expect.objectContaining({ userId: 'u2', payload: null, wager: 0 }),
+      ]);
+    });
+  });
+
+  describe('snapshot', () => {
+    it('before answering a player learns who answered, not what, and never a verdict', async () => {
+      const k = makeEngine();
+      await seedTable(k);
+      await k.engine.answer('m1', 'u2', withPick(0, right(1), 3, 'a2'));
+      const waiting = (await k.engine.snapshot('m1', 'u1')) as any;
+      expect(waiting).toMatchObject({
+        answeredIds: ['u2'],
+        peerAnswers: [],
+        lastReveal: null,
+        myPicks: [],
+        myAnswer: null,
+      });
+      const sent = (await k.engine.snapshot('m1', 'u2')) as any;
+      expect(sent.peerAnswers).toEqual([
+        { userId: 'u2', payload: right(1), wager: 3 },
+      ]);
+      expect(sent.myAnswer).toEqual({
+        answerId: 'a2',
+        payload: right(1),
+        serverMs: expect.any(Number),
+        wager: 3,
+      });
+      expect(sent.myPicks).toEqual([{ itemIdx: 0, pick: 3, isCorrect: null }]);
+      expect(typeof sent.seq).toBe('number');
+    });
+
+    it('counts the players the item waits for, as the live count does', async () => {
+      const k = makeEngine();
+      await seedTable(k, {
+        players: [
+          player('u1'),
+          player('u2'),
+          player('u3', { connected: false }),
+        ],
+      });
+      await k.engine.answer('m1', 'u2', withPick(0, right(1), 3, 'a2'));
+      expect(k.realtime.events('match:answer_count')[0].payload).toMatchObject({
+        total: 2,
+      });
+      expect((await k.engine.snapshot('m1', 'u1')) as any).toMatchObject({
+        answered: 1,
+        total: 2,
+      });
+    });
+
+    it('a snapshot without a user gets no answers while the question is open', async () => {
+      const k = makeEngine();
+      await seedTable(k);
+      await k.engine.answer('m1', 'u2', withPick(0, right(1), 3, 'a2'));
+      expect((await k.engine.snapshot('m1')) as any).toMatchObject({
+        answeredIds: ['u2'],
+        peerAnswers: [],
+        myPicks: [],
+      });
+    });
+
+    it('once answers close everyone gets them', async () => {
+      const k = makeEngine();
+      await seedTable(k, { phase: 'LOCKED' });
+      await k.state.putAnswer('m1', 0, 'u2', stored({ answerId: 'a2' }));
+      expect((await k.engine.snapshot('m1', 'u3')) as any).toMatchObject({
+        peerAnswers: [{ userId: 'u2', payload: right(1), wager: 2 }],
+        lastReveal: null,
+      });
+    });
+
+    it.each(['REVEAL', 'LEADERBOARD', 'PODIUM'] as const)(
+      'in %s it carries the last reveal with every row and the values spent so far',
+      async (phase) => {
+        const k = makeEngine();
+        await seedTable(k, {
+          phase,
+          itemIdx: 1,
+          players: [
+            player('u1', { picks: { 0: 3, 1: 2 }, score: 5 }),
+            player('u2', { picks: { 0: 1, 1: 3 }, score: -2 }),
+            player('u3', { picks: { 0: 2, 1: 1 } }),
+          ],
+        });
+        await k.state.putAnswer(
+          'm1',
+          0,
+          'u1',
+          stored({ answerId: 'p1', points: 3, wager: 3 }),
+        );
+        await k.state.putAnswer(
+          'm1',
+          1,
+          'u1',
+          stored({ answerId: 'a1', payload: right(2), points: 2, wager: 2 }),
+        );
+        await k.state.putAnswer(
+          'm1',
+          1,
+          'u2',
+          stored({
+            answerId: 'a2',
+            payload: wrong(2),
+            isCorrect: false,
+            points: -3,
+            wager: 3,
+          }),
+        );
+        const snap = (await k.engine.snapshot('m1', 'u1')) as any;
+        expect(snap.lastReveal).toEqual({
+          itemIdx: 1,
+          correct: { optionId: 'i2o1' },
+          explanation: null,
+          perPlayer: [
+            expect.objectContaining({
+              userId: 'u1',
+              isCorrect: true,
+              points: 2,
+              wager: 2,
+            }),
+            expect.objectContaining({
+              userId: 'u2',
+              isCorrect: false,
+              points: -3,
+              wager: 3,
+            }),
+            expect.objectContaining({
+              userId: 'u3',
+              payload: null,
+              points: 0,
+              wager: 1,
+            }),
+          ],
+        });
+        expect(snap.myPicks).toEqual([
+          { itemIdx: 0, pick: 3, isCorrect: true },
+          { itemIdx: 1, pick: 2, isCorrect: true },
+        ]);
+        expect(((await k.engine.snapshot('m1', 'u3')) as any).myPicks).toEqual([
+          { itemIdx: 0, pick: 2, isCorrect: null },
+          { itemIdx: 1, pick: 1, isCorrect: null },
+        ]);
+        if (phase === 'REVEAL') expect(snap.myAnswer.isCorrect).toBe(true);
+      },
+    );
+
+    it('a correction shows in the values spent', async () => {
+      const k = makeEngine();
+      await seedTable(k, {
+        phase: 'REVEAL',
+        players: [player('u1'), player('u2', { picks: { 0: 2 }, score: 2 })],
+      });
+      await k.state.putAnswer('m1', 0, 'u2', stored({ answerId: 'a2' }));
+      await k.engine.override('m1', HOST, {
+        itemIdx: 0,
+        userId: 'u2',
+        isCorrect: false,
+      });
+      expect(((await k.engine.snapshot('m1', 'u2')) as any).myPicks).toEqual([
+        { itemIdx: 0, pick: 2, isCorrect: false },
+      ]);
+    });
+
+    it('lists the votes by player and the bets once they are on the table', async () => {
+      const k = makeEngine();
+      await seedTable(k, {
+        phase: 'FINALE_WAGER',
+        itemIdx: 2,
+        players: [
+          player('u1', { score: 9, wager: 4 }),
+          player('u2', { score: 30 }),
+        ],
+      });
+      await k.state.setFinale('m1', readyFinale());
+      await k.state.vote('m1', 'u1', 'EASY');
+      await k.state.markWagered('m1', 'u1');
+      expect(
+        ((await k.engine.snapshot('m1', 'u2')) as any).finale,
+      ).toMatchObject({ votes: { u1: 'EASY' }, wagered: 1, wagers: null });
+      await k.state.showWagers('m1');
+      expect(
+        ((await k.engine.snapshot('m1', 'u2')) as any).finale,
+      ).toMatchObject({
+        wagered: 1,
+        wagers: [
+          { userId: 'u2', wager: 0, score: 30 },
+          { userId: 'u1', wager: 4, score: 9 },
+        ],
+      });
+    });
+
+    it('the referee flow snapshot has none of it and keeps the stored answer whole', async () => {
+      const k = makeEngine();
+      await seedMatch(k, {
+        rules: PARTY,
+        hostUserId: 'host',
+        players: [player('host', { role: 'SPECTATOR' }), player('u1')],
+      });
+      await k.engine.answer('m1', 'u1', answerDto(0, 5, right(1), 'a1'));
+      const snap = (await k.engine.snapshot('m1', 'u1')) as any;
+      for (const key of [
+        'answeredIds',
+        'total',
+        'peerAnswers',
+        'lastReveal',
+        'myPicks',
+      ])
+        expect(snap).not.toHaveProperty(key);
+      expect(snap.myAnswer).toMatchObject({ isCorrect: true, points: 1 });
+    });
+  });
+
+  it.each([
+    ['LOCKED', 1, 'LOCKED', 1],
+    ['REVEAL', 1, 'REVEAL', 1],
+    ['LEADERBOARD', 1, 'LEADERBOARD', 1],
+    ['QUESTION', 1, 'ROUND_INTRO', 1],
+    ['LOCKED', 3, 'LOCKED', 3],
+    ['REVEAL', 3, 'REVEAL', 3],
+    ['FINALE_WAGER', 2, 'FINALE_VOTE', 2],
+  ] as const)(
+    'a pause taken in %s at item %i resumes in %s',
+    async (paused, itemIdx, expected, expectedIdx) => {
+      const k = makeEngine();
+      await seedTable(k, {
+        phase: 'PAUSED',
+        itemIdx,
+        players: [player('u1', { connected: false }), player('u2')],
+      });
+      await k.state.setFinale('m1', readyFinale());
+      await k.redis.client.hset('match:m1', 'pausedPhase', paused);
+      await k.engine.onReconnect('m1', 'u1');
+      expect(await phaseOf(k)).toMatchObject({
+        phase: expected,
+        itemIdx: expectedIdx,
+      });
+    },
+  );
+
+  it('follows the room to its new host at once', async () => {
+    const k = makeEngine();
+    await seedTable(k, { phase: 'LOCKED' });
+    await k.engine.setHost('m1', 'u2');
+    await expect(k.engine.next('m1', 'u1')).rejects.toMatchObject(
+      codeOf('NOT_HOST'),
+    );
+    await expect(k.engine.next('m1', 'u2')).resolves.toEqual({
+      phase: 'REVEAL',
+    });
+    await expect(k.engine.setHost('gone', 'u2')).resolves.toBeUndefined();
+    expect(await k.state.meta('gone')).toBeNull();
+  });
+});

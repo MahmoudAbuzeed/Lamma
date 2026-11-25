@@ -23,6 +23,7 @@ import { sessionsRevokedKey } from '../auth/auth.service';
 import type { AnswerPayload } from '../quiz/quiz-document';
 import type { FinaleDifficulty } from '../match/match.types';
 import type { DifficultyChoice } from '../mode/difficulty';
+import type { PartyFlow } from '../mode/mode-rules';
 import { Locale, resolveLocale, t } from '../i18n';
 import { fail, fromError } from './ack';
 import type { Ack } from './ack';
@@ -267,7 +268,11 @@ export class GameGateway
     try {
       const matchId = await this.rooms.currentMatchId(roomId);
       if (matchId) await this.engine.onDisconnect(matchId, client.data.userId);
-      await this.rooms.leave(client.data.userId, roomId);
+      const left = await this.rooms.leave(client.data.userId, roomId);
+      // The room has a new host already; a running match must not wait for
+      // its own host check to let that player run it.
+      if (matchId && left.newHostUserId)
+        await this.engine.setHost(matchId, left.newHostUserId);
       await client.leave(`room:${roomId}`);
       if (client.data.roomId === roomId) client.data.roomId = undefined;
       this.server.to(`room:${roomId}`).emit('room:player_left', {
@@ -365,6 +370,10 @@ export class GameGateway
       modeId: string;
       kind?: 'ROOM' | 'LIVE5';
       difficulty?: DifficultyChoice;
+      itemCount?: number;
+      itemSeconds?: number;
+      partyFlow?: PartyFlow;
+      hostPlays?: boolean;
     },
   ): Promise<Ack> {
     const g = this.guard(client);
@@ -375,6 +384,10 @@ export class GameGateway
         modeId: body.modeId,
         kind: body.kind,
         difficulty: body.difficulty,
+        itemCount: body.itemCount,
+        itemSeconds: body.itemSeconds,
+        partyFlow: body.partyFlow,
+        hostPlays: body.hostPlays,
       });
       runInBackground(
         this.push.notifyMatchStarting(body.roomId, res.matchId),
@@ -435,6 +448,7 @@ export class GameGateway
       seq: number;
       answerId: string;
       payload: AnswerPayload;
+      wager?: number;
     },
   ): Promise<Ack> {
     const g = this.guard(client, true);
@@ -458,6 +472,7 @@ export class GameGateway
           seq: body.seq,
           answerId: body.answerId.slice(0, 64),
           payload: body.payload,
+          ...(body.wager != null && { wager: Number(body.wager) }),
         },
         client.data.rtt,
       );
@@ -518,7 +533,7 @@ export class GameGateway
   @SubscribeMessage('match:next')
   async next(
     @ConnectedSocket() client: GameSocket,
-    @MessageBody() body: { matchId: string },
+    @MessageBody() body: { matchId: string; phaseSeq?: number },
   ): Promise<Ack> {
     const g = this.guard(client);
     if (g) return g;
@@ -527,10 +542,15 @@ export class GameGateway
         details: ['matchId required'],
       });
     try {
-      return {
-        ok: true,
-        ...(await this.engine.next(body.matchId, client.data.userId)),
-      };
+      const res =
+        typeof body.phaseSeq === 'number'
+          ? await this.engine.next(
+              body.matchId,
+              client.data.userId,
+              body.phaseSeq,
+            )
+          : await this.engine.next(body.matchId, client.data.userId);
+      return { ok: true, ...res };
     } catch (err) {
       return fromError(err, client.data.locale);
     }

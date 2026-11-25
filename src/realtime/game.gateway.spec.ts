@@ -76,7 +76,7 @@ function setup() {
         spectators: [],
       }),
     ),
-    leave: jest.fn().mockResolvedValue(undefined),
+    leave: jest.fn().mockResolvedValue({ left: true }),
     updateSettings: jest.fn().mockResolvedValue({ lang: 'en' }),
     kick: jest.fn().mockResolvedValue(undefined),
     promote: jest.fn().mockResolvedValue({ role: 'PLAYER' }),
@@ -98,6 +98,7 @@ function setup() {
     next: jest.fn().mockResolvedValue({ phase: 'LOCKED' }),
     override: jest.fn().mockResolvedValue({ points: 3, score: 9 }),
     vote: jest.fn().mockResolvedValue({ ok: true }),
+    setHost: jest.fn().mockResolvedValue(undefined),
   };
   const redis = makeRedis();
   const showdown = {
@@ -726,6 +727,53 @@ describe('GameGateway room handlers', () => {
     });
   });
 
+  it('room:start passes the start options through to the engine', async () => {
+    const k = setup();
+    const s = await connect(k);
+    await k.gw.start(s as any, {
+      roomId: 'room-1',
+      quizId: 'q1',
+      modeId: 'party',
+      itemCount: 10,
+      itemSeconds: 45,
+      partyFlow: 'table',
+      hostPlays: true,
+    });
+    expect(k.engine.start).toHaveBeenCalledWith('u1', 'room-1', {
+      quizId: 'q1',
+      modeId: 'party',
+      itemCount: 10,
+      itemSeconds: 45,
+      partyFlow: 'table',
+      hostPlays: true,
+    });
+  });
+
+  it('room:leave hands a running match to the new room host at once', async () => {
+    const k = setup();
+    k.rooms.currentMatchId.mockResolvedValue('m1');
+    k.rooms.leave.mockResolvedValue({ left: true, newHostUserId: 'u2' });
+    const s = await connect(k);
+    s.data.roomId = 'room-1';
+    expect(await k.gw.leave(s as any, {} as any)).toEqual({ ok: true });
+    expect(k.engine.setHost).toHaveBeenCalledWith('m1', 'u2');
+  });
+
+  it('room:leave leaves the match host alone when the room keeps its host or no match runs', async () => {
+    const k = setup();
+    k.rooms.currentMatchId.mockResolvedValue('m1');
+    const s = await connect(k);
+    s.data.roomId = 'room-1';
+    await k.gw.leave(s as any, {} as any);
+    expect(k.engine.setHost).not.toHaveBeenCalled();
+    const idle = setup();
+    idle.rooms.leave.mockResolvedValue({ left: true, newHostUserId: 'u2' });
+    const s2 = await connect(idle);
+    s2.data.roomId = 'room-1';
+    await idle.gw.leave(s2 as any, {} as any);
+    expect(idle.engine.setHost).not.toHaveBeenCalled();
+  });
+
   it('media:state relays only inside the caller’s room and coerces flags', async () => {
     const k = setup();
     const s = await connect(k);
@@ -794,6 +842,35 @@ describe('GameGateway match and showdown handlers', () => {
     );
   });
 
+  it('match:answer carries a party value sent with the answer and returns what the engine adds', async () => {
+    const k = setup();
+    const s = await connect(k);
+    k.engine.answer.mockResolvedValue({
+      status: 'accepted',
+      serverMs: 10,
+      wager: 4,
+      remaining: [1, 2, 3],
+      peers: [{ userId: 'u2', payload: { text: 'x' }, wager: 2 }],
+    });
+    expect(await k.gw.answer(s as any, { ...good, wager: 4 })).toEqual({
+      ok: true,
+      status: 'accepted',
+      serverMs: 10,
+      wager: 4,
+      remaining: [1, 2, 3],
+      peers: [{ userId: 'u2', payload: { text: 'x' }, wager: 2 }],
+    });
+    expect(k.engine.answer.mock.calls[0][2]).toEqual({
+      itemIdx: 0,
+      seq: 3,
+      answerId: good.answerId,
+      payload: { optionId: 'x' },
+      wager: 4,
+    });
+    await k.gw.answer(s as any, { ...good, wager: null } as any);
+    expect(k.engine.answer.mock.calls[1][2]).not.toHaveProperty('wager');
+  });
+
   it('match:answer maps engine errors', async () => {
     const k = setup();
     k.engine.answer.mockRejectedValue(
@@ -853,6 +930,10 @@ describe('GameGateway match and showdown handlers', () => {
       phase: 'LOCKED',
     });
     expect(k.engine.next).toHaveBeenCalledWith('m1', 'u1');
+    await k.gw.next(s as any, { matchId: 'm1', phaseSeq: 7 });
+    expect(k.engine.next).toHaveBeenLastCalledWith('m1', 'u1', 7);
+    await k.gw.next(s as any, { matchId: 'm1', phaseSeq: '7' } as any);
+    expect(k.engine.next).toHaveBeenLastCalledWith('m1', 'u1');
     k.engine.next.mockRejectedValue(new ForbiddenException(coded('NOT_HOST')));
     expect(errCode(await k.gw.next(s as any, { matchId: 'm1' }))).toBe(
       'NOT_HOST',

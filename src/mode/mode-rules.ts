@@ -40,13 +40,29 @@ export interface ModeRules {
   party: PartyRules;
 }
 
+/**
+ * How a party match is paced. `referee` (also what a missing key means) is the
+ * flow described on `ModeRules.party`. `table` is the one a group plays around
+ * a table: answers are
+ * shown to players who have sent theirs, LOCKED waits for the host to show the
+ * answer, a LEADERBOARD follows every item, the host may correct their own
+ * row, and the finale bets are shown before the last question.
+ */
+export type PartyFlow = 'referee' | 'table';
+
 export interface PartyRules {
   enabled: boolean;
   hostPlays: boolean;
   uniquePicks: boolean;
-  /** Safety timeout of the host-paced REVEAL and LEADERBOARD phases. */
+  /** Safety timeout of the host-paced phases. */
   reviewSeconds: number;
   finale: { enabled: boolean; voteSeconds: number; wagerSeconds: number };
+  /** Set per match by the start options; stored modes leave it out. */
+  flow?: PartyFlow;
+}
+
+export function isTable(rules: ModeRules): boolean {
+  return rules.party.enabled && rules.party.flow === 'table';
 }
 
 export const DEFAULT_PARTY: PartyRules = {

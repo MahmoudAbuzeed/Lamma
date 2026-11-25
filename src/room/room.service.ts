@@ -18,6 +18,7 @@ import { CreateRoomDto, RoomSettingsDto } from './dto/room.dto';
 import { coded, DEFAULT_LOCALE, toLocale } from '../i18n';
 import { voiceById } from '../tts/voices';
 import type { DifficultyChoice } from '../mode/difficulty';
+import type { PartyFlow } from '../mode/mode-rules';
 
 export interface RoomSettings {
   /** Player seats; `null` is no limit, which the server ceiling still bounds. */
@@ -33,6 +34,11 @@ export interface RoomSettings {
   nextModeId?: string | null;
   /** The level the host will start at; RANDOM is drawn at `room:start`. */
   nextDifficulty?: DifficultyChoice | null;
+  /** Start options of the next match; a rematch reads them again. */
+  nextItemCount?: number | null;
+  nextItemSeconds?: number | null;
+  nextPartyFlow?: PartyFlow | null;
+  nextHostPlays?: boolean | null;
 }
 
 export const DEFAULT_ROOM_SETTINGS: RoomSettings = {

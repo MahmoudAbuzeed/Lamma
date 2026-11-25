@@ -41,6 +41,12 @@ export class RealtimeService {
     this.server?.to(`user:${userId}`).emit(event, payload);
   }
 
+  /** One publish for several users; a socket in more than one of the rooms gets it once. */
+  toUsers(userIds: string[], event: string, payload: unknown) {
+    if (!userIds.length) return;
+    this.server?.to(userIds.map((id) => `user:${id}`)).emit(event, payload);
+  }
+
   async socketCount(): Promise<number> {
     if (!this.server) return 0;
     try {

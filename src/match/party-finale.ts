@@ -99,19 +99,33 @@ export function buildFinaleCandidates(
 }
 
 export type ResumeTarget =
-  'ROUND_INTRO' | 'FINALE_VOTE' | 'FINALE_QUESTION' | 'FINALE_REVEAL';
+  | 'ROUND_INTRO'
+  | 'LOCKED'
+  | 'REVEAL'
+  | 'LEADERBOARD'
+  | 'FINALE_VOTE'
+  | 'FINALE_QUESTION'
+  | 'FINALE_REVEAL';
 
-/** Where a paused match resumes; only party matches ever reach the finale targets. */
+/**
+ * Where a paused match resumes; only party matches ever reach the finale
+ * targets. The table flow holds LOCKED, REVEAL and LEADERBOARD for the host,
+ * so a pause there resumes in place instead of asking the question again.
+ */
 export function resumeTarget(
   pausedPhase: Phase | undefined,
   itemIdx: number,
   itemCount: number,
+  table = false,
 ): ResumeTarget {
   if (pausedPhase === 'FINALE_VOTE' || pausedPhase === 'FINALE_WAGER')
     return 'FINALE_VOTE';
+  if (table && pausedPhase === 'LOCKED') return 'LOCKED';
   if (itemIdx >= itemCount && itemCount > 0) {
     if (pausedPhase === 'REVEAL') return 'FINALE_REVEAL';
     return 'FINALE_QUESTION';
   }
+  if (table && (pausedPhase === 'REVEAL' || pausedPhase === 'LEADERBOARD'))
+    return pausedPhase;
   return 'ROUND_INTRO';
 }

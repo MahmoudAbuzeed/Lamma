@@ -151,6 +151,26 @@ describe('party-finale helpers', () => {
     'resumeTarget(%s, item %i of %i) is %s',
     (phase, itemIdx, itemCount, expected) => {
       expect(resumeTarget(phase, itemIdx, itemCount)).toBe(expected);
+      expect(resumeTarget(phase, itemIdx, itemCount, false)).toBe(expected);
+    },
+  );
+
+  it.each([
+    ['LOCKED', 1, 3, 'LOCKED'],
+    ['REVEAL', 1, 3, 'REVEAL'],
+    ['LEADERBOARD', 2, 3, 'LEADERBOARD'],
+    ['LOCKED', 3, 3, 'LOCKED'],
+    ['REVEAL', 3, 3, 'FINALE_REVEAL'],
+    ['QUESTION', 3, 3, 'FINALE_QUESTION'],
+    ['QUESTION', 1, 3, 'ROUND_INTRO'],
+    ['ROUND_INTRO', 1, 3, 'ROUND_INTRO'],
+    ['FINALE_VOTE', 2, 3, 'FINALE_VOTE'],
+    ['FINALE_WAGER', 2, 3, 'FINALE_VOTE'],
+    [undefined, 0, 3, 'ROUND_INTRO'],
+  ] as const)(
+    'the table flow resumes %s at item %i of %i in %s',
+    (phase, itemIdx, itemCount, expected) => {
+      expect(resumeTarget(phase, itemIdx, itemCount, true)).toBe(expected);
     },
   );
 });

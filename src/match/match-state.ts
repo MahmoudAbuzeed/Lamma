@@ -229,10 +229,25 @@ export class MatchState {
     return this.r.scard(key);
   }
 
+  /** The players whose finale bet is in. */
+  async wagered(id: string): Promise<string[]> {
+    return this.r.smembers(this.key(id, 'finale:wagered'));
+  }
+
+  /** Table flow: from here on the bets are on the table and closed. */
+  async showWagers(id: string) {
+    await this.r.set(this.key(id, 'finale:shown'), '1', 'EX', TTL);
+  }
+
+  async wagersShown(id: string): Promise<boolean> {
+    return (await this.r.get(this.key(id, 'finale:shown'))) === '1';
+  }
+
   async clearFinaleRound(id: string) {
     await this.r.del(
       this.key(id, 'finale:votes'),
       this.key(id, 'finale:wagered'),
+      this.key(id, 'finale:shown'),
     );
   }
 

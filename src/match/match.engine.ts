@@ -19,7 +19,7 @@ import { MediaService } from '../media/media.service';
 import { TtsService } from '../tts/tts.service';
 import { AiService } from '../ai/ai.service';
 import { RoomService } from '../room/room.service';
-import { ModeRules } from '../mode/mode-rules';
+import { ModeRules, isTable, type PartyFlow } from '../mode/mode-rules';
 import {
   applyDifficulty,
   isDifficultyChoice,
@@ -40,6 +40,12 @@ import {
 } from '../quiz/quiz-document';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
 import { MatchState, tallyVotes } from './match-state';
+import {
+  PEER_FEED_MAX_PLAYERS,
+  sampleItems,
+  startOptionErrors,
+  withStartOptions,
+} from './start-options';
 import {
   buildFinaleCandidates,
   lowestUnused,
@@ -97,6 +103,8 @@ export interface AnswerDto {
   seq: number;
   answerId: string;
   payload: AnswerPayload;
+  /** Party: the confidence value sent with the answer instead of a `match:wager` before it. */
+  wager?: number;
 }
 export type AnswerStatus =
   | 'accepted'
@@ -105,7 +113,33 @@ export type AnswerStatus =
   | 'wrong_phase'
   | 'locked'
   | 'not_player'
-  | 'beaten';
+  | 'beaten'
+  | 'bad_wager';
+
+/** One player's answer as the others see it before the reveal: no verdict. */
+export interface PeerAnswer {
+  userId: string;
+  payload: unknown;
+  wager: number | null;
+}
+
+export interface AnswerResult {
+  status: AnswerStatus;
+  serverMs?: number;
+  wager?: number;
+  remaining?: number[];
+  peers?: PeerAnswer[];
+}
+
+export interface RevealRow {
+  userId: string;
+  payload: unknown;
+  isCorrect: boolean;
+  ms: number;
+  points: number;
+  streak: number;
+  wager?: number;
+}
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
@@ -199,6 +233,14 @@ export class MatchEngine {
 
   private isFinaleItem(ctx: MatchContext, idx: number): boolean {
     return ctx.rules.party.enabled && idx >= ctx.meta.itemCount;
+  }
+
+  private hasFinale(ctx: MatchContext): boolean {
+    return (
+      ctx.rules.party.enabled &&
+      !!ctx.finale &&
+      Object.keys(ctx.finale.candidates).length > 0
+    );
   }
 
   private partyMs(ctx: MatchContext, fixed: number): number {
@@ -299,6 +341,58 @@ export class MatchEngine {
       ...payload,
       seq,
       serverNow: Date.now(),
+    });
+  }
+
+  /** Like `emit`, for the listed users only; they see a gap in `seq`, never a repeat. */
+  private async emitTo(
+    ctx: MatchContext,
+    userIds: string[],
+    event: string,
+    payload: Record<string, unknown>,
+  ) {
+    if (!userIds.length) return;
+    const seq = await this.state.nextSeq(ctx.meta.id);
+    this.realtime.toUsers(userIds, event, {
+      matchId: ctx.meta.id,
+      ...payload,
+      seq,
+      serverNow: Date.now(),
+    });
+  }
+
+  private peerRows(
+    answers: Record<string, StoredAnswer>,
+    exceptUserId?: string,
+  ): PeerAnswer[] {
+    return Object.entries(answers)
+      .filter(([userId]) => userId !== exceptUserId)
+      .map(([userId, a]) => ({
+        userId,
+        payload: a.payload,
+        wager: a.wager ?? null,
+      }));
+  }
+
+  /** Table flow: answers are closed, so everyone sees what everyone sent; no verdicts yet. */
+  private async emitAnswers(ctx: MatchContext) {
+    const idx = ctx.meta.itemIdx;
+    const [answers, players] = await Promise.all([
+      this.state.answers(ctx.meta.id, idx),
+      this.state.players(ctx.meta.id),
+    ]);
+    const alive = this.active(players);
+    await this.emit(ctx, 'match:answers', {
+      itemIdx: idx,
+      answers: players
+        .filter((p) => p.role === 'PLAYER' && !p.eliminated)
+        .map((p) => ({
+          userId: p.userId,
+          payload: answers[p.userId]?.payload ?? null,
+          wager: answers[p.userId]?.wager ?? null,
+        })),
+      answered: alive.filter((p) => answers[p.userId]).length,
+      total: alive.length,
     });
   }
 
@@ -475,6 +569,10 @@ export class MatchEngine {
       startingMs?: number;
       botCount?: number;
       difficulty?: DifficultyChoice;
+      itemCount?: number;
+      itemSeconds?: number;
+      partyFlow?: PartyFlow;
+      hostPlays?: boolean;
     },
   ): Promise<{ matchId: string }> {
     if (!this.flags.isEnabled('rooms'))
@@ -525,6 +623,11 @@ export class MatchEngine {
           details: ['difficulty must be EASY, MEDIUM, HARD or RANDOM'],
         }),
       );
+    const optionErrors = startOptionErrors(opts);
+    if (optionErrors.length)
+      throw new BadRequestException(
+        coded('BAD_REQUEST', undefined, { details: optionErrors }),
+      );
     const roomSettings = this.rooms.settingsOf(room);
     // Showdown pairs strangers, so it always plays the mode as written.
     const difficulty: DifficultyLevel =
@@ -534,7 +637,20 @@ export class MatchEngine {
             opts.difficulty ?? roomSettings.nextDifficulty,
             this.rng,
           );
-    const rules = applyDifficulty(this.modes.rulesOf(mode), difficulty);
+    // What the host chose for this match; a rematch finds it in the settings again.
+    const chosen =
+      kind === 'ROOM'
+        ? {
+            itemCount: opts.itemCount ?? roomSettings.nextItemCount,
+            itemSeconds: opts.itemSeconds ?? roomSettings.nextItemSeconds,
+            partyFlow: opts.partyFlow ?? roomSettings.nextPartyFlow,
+            hostPlays: opts.hostPlays ?? roomSettings.nextHostPlays,
+          }
+        : {};
+    const rules = withStartOptions(
+      applyDifficulty(this.modes.rulesOf(mode), difficulty),
+      chosen,
+    );
     const bingoSz = rules.bingo.enabled
       ? bingoSize((doc.pool ?? []).length, rules.bingo.size)
       : 0;
@@ -542,9 +658,15 @@ export class MatchEngine {
       throw new BadRequestException(coded('BINGO_POOL_TOO_SMALL'));
 
     let itemOrder = doc.items.filter((i) => !i.extra).map((i) => i.id);
-    if (rules.order === 'random' || doc.settings.shuffleItems)
-      itemOrder = shuffle(itemOrder);
+    const shuffled = rules.order === 'random' || !!doc.settings.shuffleItems;
+    if (shuffled) itemOrder = shuffle(itemOrder);
     if (kind === 'LIVE5') itemOrder = shuffle(itemOrder).slice(0, 5);
+    // A Bingo card is dealt from every answer of the quiz, so it plays whole.
+    if (!rules.bingo.enabled)
+      itemOrder = sampleItems(itemOrder, chosen.itemCount, {
+        alreadyRandom: shuffled,
+        rng: this.rng,
+      });
     if (!itemOrder.length)
       throw new BadRequestException(coded('QUIZ_HAS_NO_ITEMS'));
 
@@ -787,28 +909,35 @@ export class MatchEngine {
         if (this.isFinaleItem(ctx, m.itemIdx))
           return this.enterPodium(ctx, expectedSeq);
         const next = m.itemIdx + 1;
+        const table = isTable(ctx.rules);
         if (next >= m.itemCount) {
-          if (
-            ctx.rules.party.enabled &&
-            ctx.finale &&
-            Object.keys(ctx.finale.candidates).length
-          )
-            return this.enterFinaleVote(ctx, expectedSeq);
-          return this.enterPodium(ctx, expectedSeq);
+          if (!this.hasFinale(ctx)) return this.enterPodium(ctx, expectedSeq);
+          // The table flow shows the scores of the last item before the vote.
+          return table
+            ? this.enterLeaderboard(ctx, expectedSeq)
+            : this.enterFinaleVote(ctx, expectedSeq);
         }
         if (await this.redis.client.hget(this.state.key(matchId), 'bingoWon'))
           return this.enterPodium(ctx, expectedSeq);
         const alive = this.active(await this.state.players(matchId));
         if (alive.length === 0) return this.enterPodium(ctx, expectedSeq);
-        if (next % ROUND_SIZE === 0)
+        if (table || next % ROUND_SIZE === 0)
           return this.enterLeaderboard(ctx, expectedSeq);
         return this.enterRoundIntro(ctx, expectedSeq, next);
       }
-      case 'LEADERBOARD':
-        return this.enterRoundIntro(ctx, expectedSeq, m.itemIdx + 1);
+      case 'LEADERBOARD': {
+        const next = m.itemIdx + 1;
+        if (next < m.itemCount)
+          return this.enterRoundIntro(ctx, expectedSeq, next);
+        return this.hasFinale(ctx)
+          ? this.enterFinaleVote(ctx, expectedSeq)
+          : this.enterPodium(ctx, expectedSeq);
+      }
       case 'FINALE_VOTE':
         return this.enterFinaleWager(ctx, expectedSeq);
       case 'FINALE_WAGER':
+        if (isTable(ctx.rules) && !(await this.state.wagersShown(matchId)))
+          return this.enterFinaleWagers(ctx, expectedSeq);
         return this.enterFinaleQuestion(ctx, expectedSeq);
       case 'PODIUM':
         return this.enterEnded(ctx, expectedSeq);
@@ -900,14 +1029,17 @@ export class MatchEngine {
   }
 
   private async enterLocked(ctx: MatchContext, expectedSeq: number) {
-    await this.enter(
+    const table = isTable(ctx.rules);
+    const seq = await this.enter(
       ctx,
       expectedSeq,
       'LOCKED',
-      PHASE_MS.LOCKED,
+      // The table flow waits here for the host to show the answer.
+      table ? this.partyMs(ctx, PHASE_MS.LOCKED) : PHASE_MS.LOCKED,
       ctx.meta.itemIdx,
       ctx.meta.roundIdx,
     );
+    if (seq && table) await this.emitAnswers(ctx);
   }
 
   private async enterReveal(ctx: MatchContext, expectedSeq: number) {
@@ -922,63 +1054,31 @@ export class MatchEngine {
     if (!seq) return;
     const idx = ctx.meta.itemIdx;
     const item = this.itemAt(ctx, idx);
-    const party = ctx.rules.party.enabled;
-    const consumesPick = party && !this.isFinaleItem(ctx, idx);
+    const consumesPick =
+      ctx.rules.party.enabled && !this.isFinaleItem(ctx, idx);
     const [answers, players] = await Promise.all([
       this.state.answers(ctx.meta.id, idx),
       this.state.players(ctx.meta.id),
     ]);
-    const perPlayer: Array<{
-      userId: string;
-      payload: unknown;
-      isCorrect: boolean;
-      ms: number;
-      points: number;
-      streak: number;
-      wager?: number;
-    }> = [];
     for (const p of players) {
-      if (p.role !== 'PLAYER') continue;
-      const a = answers[p.userId];
-      if (a) {
-        perPlayer.push({
-          userId: p.userId,
-          payload: a.payload,
-          isCorrect: a.isCorrect,
-          ms: a.serverMs,
-          points: a.points,
-          streak: a.streakAfter,
-          ...(party && { wager: a.wager ?? 0 }),
+      if (p.role !== 'PLAYER' || p.eliminated || answers[p.userId]) continue;
+      if (p.streak) {
+        await this.state.updatePlayer(ctx.meta.id, p.userId, { streak: 0 });
+        p.streak = 0;
+      }
+      // Silence still spends a value, so every pick is used exactly once;
+      // keyed by item so a replayed reveal cannot spend it twice.
+      if (consumesPick && p.picks?.[idx] === undefined) {
+        const picks = { ...p.picks, [idx]: this.silentStake(ctx, p, idx) };
+        await this.state.updatePlayer(ctx.meta.id, p.userId, {
+          picks,
+          wager: 0,
         });
-      } else if (!p.eliminated) {
-        if (p.streak)
-          await this.state.updatePlayer(ctx.meta.id, p.userId, { streak: 0 });
-        let stake = 0;
-        if (consumesPick) {
-          // Silence still spends a value, so every pick is used exactly once;
-          // keyed by item so a replayed reveal cannot spend it twice.
-          const already = p.picks?.[idx];
-          stake =
-            already ??
-            (p.wager ||
-              lowestUnused(Object.values(p.picks ?? {}), ctx.meta.itemCount));
-          if (already === undefined)
-            await this.state.updatePlayer(ctx.meta.id, p.userId, {
-              picks: { ...p.picks, [idx]: stake },
-              wager: 0,
-            });
-        }
-        perPlayer.push({
-          userId: p.userId,
-          payload: null,
-          isCorrect: false,
-          ms: 0,
-          points: 0,
-          streak: 0,
-          ...(party && { wager: stake }),
-        });
+        p.picks = picks;
+        p.wager = 0;
       }
     }
+    const perPlayer = this.revealRows(ctx, idx, answers, players);
     await this.emit(ctx, 'match:reveal', {
       itemIdx: idx,
       correct: revealFor(item),
@@ -1015,6 +1115,61 @@ export class MatchEngine {
         });
       else if (star) await this.hostSay(ctx, 'correct', { name: star.name });
     }
+  }
+
+  /** The value a player who stays silent on a main item spends. */
+  private silentStake(ctx: MatchContext, p: PlayerState, idx: number): number {
+    return (
+      p.picks?.[idx] ??
+      (p.wager ||
+        lowestUnused(Object.values(p.picks ?? {}), ctx.meta.itemCount))
+    );
+  }
+
+  /** `match:reveal.perPlayer` of an item; reads only, so a snapshot can rebuild it. */
+  private revealRows(
+    ctx: MatchContext,
+    idx: number,
+    answers: Record<string, StoredAnswer>,
+    players: PlayerState[],
+  ): RevealRow[] {
+    const party = ctx.rules.party.enabled;
+    const finaleItem = this.isFinaleItem(ctx, idx);
+    const rows: RevealRow[] = [];
+    for (const p of players) {
+      if (p.role !== 'PLAYER') continue;
+      const a = answers[p.userId];
+      if (a) {
+        rows.push({
+          userId: p.userId,
+          payload: a.payload,
+          isCorrect: a.isCorrect,
+          ms: a.serverMs,
+          points: a.points,
+          streak: a.streakAfter,
+          ...(party && { wager: a.wager ?? 0 }),
+        });
+      } else if (!p.eliminated) {
+        // A silent finale bet moves no points; the table flow still shows it.
+        const stake = !party
+          ? 0
+          : finaleItem
+            ? isTable(ctx.rules)
+              ? p.wager
+              : 0
+            : this.silentStake(ctx, p, idx);
+        rows.push({
+          userId: p.userId,
+          payload: null,
+          isCorrect: false,
+          ms: 0,
+          points: 0,
+          streak: 0,
+          ...(party && { wager: stake }),
+        });
+      }
+    }
+    return rows;
   }
 
   private async enterLeaderboard(ctx: MatchContext, expectedSeq: number) {
@@ -1099,6 +1254,55 @@ export class MatchEngine {
     );
     if (!seq) return;
     await this.emit(ctx, 'match:finale', { difficulty, tally });
+  }
+
+  /**
+   * Table flow: the bets are in or their time is up. FINALE_WAGER is entered
+   * again, this time host-paced, with every bet on the table and closed.
+   */
+  private async enterFinaleWagers(ctx: MatchContext, expectedSeq: number) {
+    const seq = await this.enter(
+      ctx,
+      expectedSeq,
+      'FINALE_WAGER',
+      this.partyMs(ctx, ctx.rules.party.finale.wagerSeconds * 1000),
+      ctx.meta.itemCount - 1,
+      ctx.meta.roundIdx,
+    );
+    if (!seq) return;
+    await this.state.showWagers(ctx.meta.id);
+    await this.emitFinaleWagers(ctx);
+  }
+
+  private async emitFinaleWagers(ctx: MatchContext) {
+    const [players, wagered] = await Promise.all([
+      this.state.players(ctx.meta.id),
+      this.state.wagered(ctx.meta.id),
+    ]);
+    await this.emit(
+      ctx,
+      'match:finale_wagers',
+      this.finaleWagers(ctx, players, wagered),
+    );
+  }
+
+  /** Every ranked player's bet beside their score; a player who placed none plays for 0. */
+  private finaleWagers(
+    ctx: MatchContext,
+    players: PlayerState[],
+    wagered: string[],
+  ) {
+    const placed = new Set(wagered);
+    const byId = new Map(players.map((p) => [p.userId, p]));
+    return {
+      wagered: this.humans(players).filter((p) => placed.has(p.userId)).length,
+      total: this.humans(players).length,
+      wagers: this.standings(players, ctx.rules).standings.map((s) => ({
+        userId: s.userId,
+        wager: placed.has(s.userId) ? (byId.get(s.userId)?.wager ?? 0) : 0,
+        score: s.score,
+      })),
+    };
   }
 
   /** The finale skips ROUND_INTRO so the bets placed in FINALE_WAGER survive. */
@@ -1341,7 +1545,7 @@ export class MatchEngine {
     userId: string,
     dto: AnswerDto,
     rttMs = 0,
-  ): Promise<{ status: AnswerStatus; serverMs?: number }> {
+  ): Promise<AnswerResult> {
     const ctx = await this.state.context(matchId);
     if (!ctx) throw new NotFoundException(coded('MATCH_NOT_FOUND'));
     const m = ctx.meta;
@@ -1373,9 +1577,56 @@ export class MatchEngine {
     if (serverMs > itemTimeMs + PHASE_MS.LOCKED) return { status: 'late' };
 
     const party = ctx.rules.party.enabled;
+    const table = isTable(ctx.rules);
     const finaleItem = this.isFinaleItem(ctx, m.itemIdx);
+    // The table flow holds LOCKED with every answer on screen: only an answer
+    // that was already on its way when the phase began still gets in.
+    if (
+      table &&
+      m.phase === 'LOCKED' &&
+      Date.now() - m.phaseStartedAt > PHASE_MS.LOCKED
+    )
+      return { status: 'late' };
+    const sentPick = party && !finaleItem && dto.wager !== undefined;
+    // What a party ack adds; `remaining` counts this item's value as spent.
+    const extras = (
+      spent: number,
+      picks: Record<string, number> | undefined,
+      peers?: PeerAnswer[],
+    ) => ({
+      ...(party &&
+        (table || sentPick) && {
+          wager: spent,
+          ...(!finaleItem && {
+            remaining: remainingPicks(
+              Object.values(picks ?? {}),
+              0,
+              m.itemCount,
+            ),
+          }),
+        }),
+      ...(peers && { peers }),
+    });
     let stake = 0;
-    if (party) {
+    if (sentPick) {
+      // A retry of the same answer carries the value this item already spent.
+      const used = Object.entries(player.picks ?? {})
+        .filter(([i]) => Number(i) !== m.itemIdx)
+        .map(([, v]) => v);
+      const value = dto.wager as number;
+      const invalid =
+        !Number.isInteger(value) ||
+        value < 1 ||
+        value > m.itemCount ||
+        (ctx.rules.party.uniquePicks && used.includes(value));
+      // An answer already stored makes this a dup below, whatever it carries.
+      if (invalid && !(await this.state.answerRaw(matchId, m.itemIdx, userId)))
+        return {
+          status: 'bad_wager',
+          remaining: remainingPicks(used, 0, m.itemCount),
+        };
+      stake = value;
+    } else if (party) {
       // The pick placed for this item, or the lowest value left when the
       // player answered without choosing; the finale bet is never implied.
       stake =
@@ -1440,7 +1691,16 @@ export class MatchEngine {
       ...(party && { wager: stake }),
     };
     const put = await this.state.putAnswer(matchId, m.itemIdx, userId, stored);
-    if (!put.stored) return { status: 'dup', serverMs: put.existing.serverMs };
+    if (!put.stored)
+      return {
+        status: 'dup',
+        serverMs: put.existing.serverMs,
+        ...extras(
+          put.existing.wager ?? 0,
+          player.picks,
+          table ? await this.peersFor(ctx, userId) : undefined,
+        ),
+      };
 
     const patch: Partial<PlayerState> = {
       score: player.score + points,
@@ -1501,7 +1761,18 @@ export class MatchEngine {
       itemIdx: m.itemIdx,
       answered,
       total: alive.length,
+      ...(table && { userId }),
     });
+    const feed = table && alive.length <= PEER_FEED_MAX_PLAYERS;
+    if (feed)
+      await this.emitTo(
+        ctx,
+        this.feedAudience(ctx, players, answers, userId),
+        'match:peer_answer',
+        { itemIdx: m.itemIdx, userId, payload: dto.payload, wager: stake },
+      );
+    // An answer that made the grace period joins the list everyone holds.
+    if (table && m.phase === 'LOCKED') await this.emitAnswers(ctx);
 
     const everyoneDone = alive.every((p) => answers[p.userId] || p.lockedOut);
     const showdownDone = m.kind === 'SHOWDOWN' && check.isCorrect && !beaten;
@@ -1512,7 +1783,50 @@ export class MatchEngine {
     ) {
       await this.enterLocked(ctx, m.phaseSeq);
     }
-    return { status: beaten ? 'beaten' : 'accepted', serverMs };
+    return {
+      status: beaten ? 'beaten' : 'accepted',
+      serverMs,
+      ...extras(
+        stake,
+        patch.picks ?? player.picks,
+        feed ? this.peerRows(answers, userId) : undefined,
+      ),
+    };
+  }
+
+  /**
+   * Table flow: who learns of an answer before answers close. Players who
+   * have sent their own, and a host who referees without playing.
+   */
+  private feedAudience(
+    ctx: MatchContext,
+    players: PlayerState[],
+    answers: Record<string, StoredAnswer>,
+    exceptUserId: string,
+  ): string[] {
+    return players
+      .filter(
+        (p) =>
+          !p.isBot &&
+          p.userId !== exceptUserId &&
+          (answers[p.userId] ||
+            (p.role !== 'PLAYER' && p.userId === ctx.meta.hostUserId)),
+      )
+      .map((p) => p.userId);
+  }
+
+  /** The answers a player who has sent their own may already see. */
+  private async peersFor(
+    ctx: MatchContext,
+    userId: string,
+  ): Promise<PeerAnswer[] | undefined> {
+    const [players, answers] = await Promise.all([
+      this.state.players(ctx.meta.id),
+      this.state.answers(ctx.meta.id, ctx.meta.itemIdx),
+    ]);
+    return this.active(players).length <= PEER_FEED_MAX_PLAYERS
+      ? this.peerRows(answers, userId)
+      : undefined;
   }
 
   async buzz(
@@ -1591,10 +1905,25 @@ export class MatchEngine {
         return { ok: false };
       if (points < 0 || points > Math.max(player.score, m.itemCount))
         return { ok: false };
+      const table = isTable(ctx.rules);
+      // Once the bets are on the table nobody changes theirs.
+      if (table && (await this.state.wagersShown(m.id))) return { ok: false };
       await this.state.updatePlayer(m.id, userId, { wager: points });
       const count = await this.state.markWagered(m.id, userId);
-      if (count >= this.humans(await this.state.players(m.id)).length)
-        await this.enterFinaleQuestion(ctx, m.phaseSeq);
+      const total = this.humans(await this.state.players(m.id)).length;
+      if (!table) {
+        if (count >= total) await this.enterFinaleQuestion(ctx, m.phaseSeq);
+        return { ok: true, wager: points };
+      }
+      await this.emit(ctx, 'match:finale_wagers', {
+        wagered: count,
+        total,
+        userId,
+      });
+      if (count >= total) await this.enterFinaleWagers(ctx, m.phaseSeq);
+      // A bet that slipped in while the table was going out is added to it.
+      else if (await this.state.wagersShown(m.id))
+        await this.emitFinaleWagers(ctx);
       return { ok: true, wager: points };
     }
     if (
@@ -1629,7 +1958,12 @@ export class MatchEngine {
     if (!player || player.role !== 'PLAYER') return { ok: false };
     const { tally, voted } = await this.state.vote(matchId, userId, difficulty);
     const total = this.humans(await this.state.players(matchId)).length;
-    await this.emit(ctx, 'match:finale_vote', { tally, voted, total });
+    await this.emit(ctx, 'match:finale_vote', {
+      tally,
+      voted,
+      total,
+      ...(isTable(ctx.rules) && { userId, difficulty }),
+    });
     if (voted >= total) await this.enterFinaleWager(ctx, ctx.meta.phaseSeq);
     return { ok: true };
   }
@@ -1651,12 +1985,25 @@ export class MatchEngine {
     'FINALE_WAGER',
   ];
 
-  /** Host: close the answers or move on; the pending timer job turns stale. */
-  async next(matchId: string, userId: string): Promise<{ phase: Phase }> {
+  /**
+   * Host: close the answers or move on; the pending timer job turns stale.
+   * With `expectedSeq`, a tap meant for a phase that is already over does
+   * nothing, so a repeated tap cannot skip the next step.
+   */
+  async next(
+    matchId: string,
+    userId: string,
+    expectedSeq?: number,
+  ): Promise<{ phase: Phase }> {
     const ctx = await this.state.context(matchId);
     if (!ctx) throw new NotFoundException(coded('MATCH_NOT_FOUND'));
     this.assertPartyHost(ctx, userId);
-    if (!MatchEngine.NEXTABLE.includes(ctx.meta.phase))
+    if (expectedSeq !== undefined && expectedSeq !== ctx.meta.phaseSeq)
+      return { phase: ctx.meta.phase };
+    const nextable =
+      MatchEngine.NEXTABLE.includes(ctx.meta.phase) ||
+      (ctx.meta.phase === 'LOCKED' && isTable(ctx.rules));
+    if (!nextable)
       throw new BadRequestException(
         coded('BAD_REQUEST', undefined, { details: ['wrong phase'] }),
       );
@@ -1680,7 +2027,9 @@ export class MatchEngine {
       );
     if (ctx.meta.phase !== 'REVEAL' || dto.itemIdx !== ctx.meta.itemIdx)
       throw bad('wrong phase');
-    if (dto.userId === hostId) throw bad('cannot override your own answer');
+    // A host who plays at the table judges every row, their own included.
+    if (dto.userId === hostId && !isTable(ctx.rules))
+      throw bad('cannot override your own answer');
     const raw = await this.state.answerRaw(matchId, dto.itemIdx, dto.userId);
     const player = await this.state.player(matchId, dto.userId);
     if (!raw || !player) throw bad('no such answer');
@@ -1786,6 +2135,7 @@ export class MatchEngine {
         m.phase === 'FINALE_WAGER' ||
         this.isFinaleItem(ctx, m.itemIdx));
     const votes = inFinale ? await this.state.votes(matchId) : {};
+    const table = isTable(ctx.rules);
     return {
       matchId,
       phase: m.phase,
@@ -1805,8 +2155,10 @@ export class MatchEngine {
       itemTimeMs: this.itemTimeMs(ctx.rules, m.itemCount),
       item: item ? sanitizeDocument({ ...doc, items: [item] }).items[0] : null,
       reveal: item && m.phase === 'REVEAL' ? revealFor(item) : null,
-      myAnswer: userId ? (answers[userId] ?? null) : null,
+      myAnswer: this.ownAnswer(ctx, userId ? answers[userId] : undefined),
       answered: Object.keys(answers).length,
+      ...(table &&
+        (await this.tableSnapshot(ctx, players, answers, inItem, me))),
       picksUsed: Object.values(me?.picks ?? {}),
       myWager: me?.wager ?? 0,
       myLockedOut: me?.lockedOut ?? false,
@@ -1818,6 +2170,7 @@ export class MatchEngine {
             voted: Object.keys(votes).length,
             total: this.humans(players).length,
             difficulty: ctx.finale?.difficulty ?? null,
+            ...(table && (await this.finaleSnapshot(ctx, players, votes))),
           }
         : null,
       standings,
@@ -1848,6 +2201,111 @@ export class MatchEngine {
       mapAssetId: doc.mapAssetId ?? null,
       seq: Number(await this.redis.client.get(this.state.key(matchId, 'seq'))),
       serverNow: Date.now(),
+    };
+  }
+
+  /**
+   * A player's own stored answer. In the table flow the verdict is the host's
+   * to show, so it is left out until REVEAL.
+   */
+  private ownAnswer(ctx: MatchContext, mine?: StoredAnswer) {
+    if (!mine) return null;
+    if (!isTable(ctx.rules) || ctx.meta.phase === 'REVEAL') return mine;
+    return {
+      answerId: mine.answerId,
+      payload: mine.payload,
+      serverMs: mine.serverMs,
+      wager: mine.wager,
+    };
+  }
+
+  /** What the table flow needs to draw any of its screens again after a reconnect. */
+  private async tableSnapshot(
+    ctx: MatchContext,
+    players: PlayerState[],
+    answers: Record<string, StoredAnswer>,
+    inItem: boolean,
+    me: PlayerState | null | undefined,
+  ) {
+    const m = ctx.meta;
+    const referee = !!me && me.role !== 'PLAYER' && me.userId === m.hostUserId;
+    // The same rule as the live feed: answers reach a player who has sent
+    // their own (or a refereeing host), and everyone once answers are closed.
+    const seesAnswers =
+      inItem &&
+      (m.phase === 'LOCKED' ||
+        m.phase === 'REVEAL' ||
+        (m.phase === 'QUESTION' &&
+          ((!!me && !!answers[me.userId]) || referee) &&
+          this.active(players).length <= PEER_FEED_MAX_PLAYERS));
+    const shown =
+      ['REVEAL', 'LEADERBOARD', 'PODIUM', 'ENDED'].includes(m.phase) &&
+      m.itemIdx >= 0;
+    const shownAnswers = !shown
+      ? {}
+      : inItem
+        ? answers
+        : await this.state.answers(m.id, m.itemIdx);
+    const shownItem = shown ? this.itemAt(ctx, m.itemIdx) : null;
+    return {
+      answeredIds: inItem ? Object.keys(answers) : [],
+      // The same number as `match:answer_count.total`: a player who has left
+      // is not waited for.
+      total: this.active(players).length,
+      peerAnswers: seesAnswers ? this.peerRows(answers) : [],
+      lastReveal: shownItem
+        ? {
+            itemIdx: m.itemIdx,
+            correct: revealFor(shownItem),
+            explanation: shownItem.explanation ?? null,
+            perPlayer: this.revealRows(ctx, m.itemIdx, shownAnswers, players),
+          }
+        : null,
+      myPicks: me ? await this.pickHistory(ctx, me) : [],
+    };
+  }
+
+  /**
+   * Every value a player has spent and how it went: `isCorrect` is null for a
+   * value spent in silence and for the item whose answer is not shown yet.
+   * Read from the stored answers, so a host's correction is already in it.
+   */
+  private async pickHistory(ctx: MatchContext, me: PlayerState) {
+    const m = ctx.meta;
+    const phase = m.phase === 'PAUSED' ? m.pausedPhase : m.phase;
+    const open =
+      phase === 'ROUND_INTRO' || phase === 'QUESTION' || phase === 'LOCKED';
+    const spent = Object.entries(me.picks ?? {})
+      .map(([i, pick]) => ({ itemIdx: Number(i), pick }))
+      .sort((a, b) => a.itemIdx - b.itemIdx);
+    const raws = await Promise.all(
+      spent.map((s) => this.state.answerRaw(m.id, s.itemIdx, me.userId)),
+    );
+    return spent.map((s, n) => {
+      const raw = raws[n];
+      const hidden = open && s.itemIdx === m.itemIdx;
+      return {
+        ...s,
+        isCorrect:
+          raw && !hidden ? (JSON.parse(raw) as StoredAnswer).isCorrect : null,
+      };
+    });
+  }
+
+  private async finaleSnapshot(
+    ctx: MatchContext,
+    players: PlayerState[],
+    votes: Record<string, FinaleDifficulty>,
+  ) {
+    const [wagered, shown] = await Promise.all([
+      this.state.wagered(ctx.meta.id),
+      this.state.wagersShown(ctx.meta.id),
+    ]);
+    const table = this.finaleWagers(ctx, players, wagered);
+    return {
+      votes,
+      wagered: table.wagered,
+      wagers: shown ? table.wagers : null,
     };
   }
 
@@ -1896,8 +2354,19 @@ export class MatchEngine {
     await this.state.updatePlayer(matchId, userId, { connected: true });
     if (ctx.meta.phase !== 'PAUSED') return;
     switch (
-      resumeTarget(ctx.meta.pausedPhase, ctx.meta.itemIdx, ctx.meta.itemCount)
+      resumeTarget(
+        ctx.meta.pausedPhase,
+        ctx.meta.itemIdx,
+        ctx.meta.itemCount,
+        isTable(ctx.rules),
+      )
     ) {
+      case 'LOCKED':
+        return this.enterLocked(ctx, ctx.meta.phaseSeq);
+      case 'REVEAL':
+        return this.enterReveal(ctx, ctx.meta.phaseSeq);
+      case 'LEADERBOARD':
+        return this.enterLeaderboard(ctx, ctx.meta.phaseSeq);
       case 'FINALE_VOTE':
         return this.enterFinaleVote(ctx, ctx.meta.phaseSeq);
       case 'FINALE_QUESTION':
@@ -2081,6 +2550,12 @@ export class MatchEngine {
       role,
       joinedAtItem: existing.joinedAtItem,
     });
+  }
+
+  /** The room handed its host role over; the match follows at once. */
+  async setHost(matchId: string, userId: string) {
+    if (await this.state.meta(matchId))
+      await this.state.setHost(matchId, userId);
   }
 
   private async hostCheck(job: CheckJob) {
