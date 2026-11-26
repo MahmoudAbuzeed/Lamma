@@ -1,0 +1,416 @@
+{
+  "title": "رمضان والعيد",
+  "description": "فوانيس وكحك وعيدية: أسئلة عن أحلى أيام السنة.",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "holidays",
+  "subcategory": "ramadan",
+  "tags": [
+    "party",
+    "رمضان",
+    "العيد"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Wikipedia: Ramadan",
+    "Wikipedia: Suhur",
+    "Wikipedia: Mesaharati",
+    "Wikipedia: Tarawih",
+    "Wikipedia: Laylat al-Qadr",
+    "Wikipedia: Eid al-Fitr",
+    "Wikipedia: Eidi",
+    "Wikipedia: Kahk",
+    "Wikipedia: Zakat al-Fitr",
+    "Wikipedia: Eid al-Adha",
+    "Wikipedia: Al-Alaq",
+    "Wikipedia: Fanous",
+    "Wikipedia: Iftar cannon",
+    "Wikipedia: Islamic calendar",
+    "Wikipedia: Qatayef",
+    "Wikipedia: Qamar al-Din",
+    "Wikipedia: Itikaf",
+    "Wikipedia: Eid prayers"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "رمضان ترتيبه كام في الشهور الهجرية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "9",
+          "aliases": [
+            "التاسع",
+            "تسعة",
+            "تسعه",
+            "nine"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "الأكلة اللي بناكلها قبل الفجر في رمضان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "السحور",
+          "aliases": [
+            "سحور",
+            "السحورة"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "الراجل اللي بيلف بالطبلة يصحّي الناس على السحور؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المسحراتي",
+          "aliases": [
+            "مسحراتي"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "الصلاة اللي بنصليها بعد العشا في ليالي رمضان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "التراويح",
+          "aliases": [
+            "صلاة التراويح",
+            "تراويح"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي ليلة في رمضان «خير من ألف شهر»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ليلة القدر",
+          "aliases": [
+            "القدر"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "العيد اللي بييجي بعد رمضان على طول؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عيد الفطر",
+          "aliases": [
+            "الفطر",
+            "العيد الصغير"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "الفلوس اللي الكبار بيدوها للعيال في العيد؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "العيدية",
+          "aliases": [
+            "عيدية"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "الحلويات اللي بنعملها لعيد الفطر وبنرش عليها سكر بودرة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الكحك",
+          "aliases": [
+            "كحك",
+            "الكعك",
+            "كعك"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "الزكاة اللي لازم تطلع قبل صلاة عيد الفطر؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "زكاة الفطر",
+          "aliases": [
+            "الفطرة",
+            "زكاة الفطرة",
+            "صدقة الفطر"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "عيد الأضحى بيبدأ يوم كام في ذي الحجة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "10",
+          "aliases": [
+            "عشرة",
+            "العاشر",
+            "عشره",
+            "ten"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بعد يوم عرفة اللي هو 9 ذي الحجة."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "أول كلمة نزلت من القرآن؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "اقرأ",
+          "aliases": [
+            "إقرأ",
+            "اقرا"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أول سورة العلق: «اقرأ باسم ربك الذي خلق»."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "اللعبة اللي العيال بيلفوا بيها في رمضان ونعلقها في الشوارع؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الفانوس",
+          "aliases": [
+            "فانوس",
+            "فانوس رمضان"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "إيه اللي كان بيضرب يعلن المغرب في رمضان زمان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مدفع الإفطار",
+          "aliases": [
+            "المدفع",
+            "مدفع رمضان",
+            "مدفع الافطار"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "الشهر اللي قبل رمضان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "شعبان",
+          "aliases": []
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "الشهر اللي بعد رمضان وأوله عيد الفطر؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "شوال",
+          "aliases": []
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "المشروب الرمضاني اللي من البلح والزبيب والمكسرات المنقوعة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الخشاف",
+          "aliases": [
+            "خشاف",
+            "الخوشاف",
+            "خوشاف"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "المشروب الرمضاني اللي معمول من المشمش المجفف؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "قمر الدين",
+          "aliases": []
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "الحلو الرمضاني اللي بيتحشي مكسرات أو قشطة ويتقفل زي نص دايرة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "القطايف",
+          "aliases": [
+            "قطايف",
+            "القطائف",
+            "قطائف"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "الاعتكاف في المسجد بيكون عادة في أنهي جزء من رمضان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "العشر الأواخر",
+          "aliases": [
+            "العشر الاواخر",
+            "آخر عشر أيام",
+            "اخر عشر ايام",
+            "آخر عشرة أيام",
+            "العشرة الأواخر"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "صلاة العيد كام ركعة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "2",
+          "aliases": [
+            "ركعتين",
+            "اتنين",
+            "اثنين",
+            "ركعتان",
+            "two"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

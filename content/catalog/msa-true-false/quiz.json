@@ -1,0 +1,223 @@
+{
+  "title": "صح أم خطأ؟",
+  "description": "عبارات في العلوم والجغرافيا والأدب: أيّها صحيح؟",
+  "lang": "ar",
+  "format": "MULTIPLE_CHOICE",
+  "category": "miscellaneous",
+  "subcategory": "general-knowledge",
+  "tags": [
+    "صح أم خطأ",
+    "ثقافة عامة"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "Encyclopaedia Britannica",
+    "NASA",
+    "Nobel Prize (nobelprize.org)"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "true_false",
+      "allowedInputs": [
+        "true_false"
+      ],
+      "timeLimitSec": 150,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "الشمس نجم."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "يتكوّن جزيء الماء من ذرتي هيدروجين وذرة أكسجين واحدة."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "الخفافيش من الثدييات."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "المحيط الأطلسي أكبر محيطات العالم."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "EASY",
+        "explanation": "أكبرها المحيط الهادئ."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "حصل نجيب محفوظ على جائزة نوبل في الأدب."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "EASY",
+        "explanation": "نالها سنة 1988."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة أستراليا سيدني."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عاصمتها كانبرا."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "الحوت من الأسماك."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الحوت من الثدييات، يتنفس الهواء ويرضع صغاره."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "العنكبوت من الحشرات."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "للعنكبوت ثمانية أرجل، وهو من العنكبيات لا الحشرات."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "البطريق طائر."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "طائر لا يطير، لكنه سبّاح ماهر."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "الطماطم في علم النبات ثمرة."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لأنها تنمو من زهرة النبات وتحمل بذوره."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "الزهرة أقرب الكواكب إلى الشمس."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أقربها عطارد."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "نرى البرق قبل أن نسمع الرعد لأن الضوء أسرع من الصوت."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "يمكن رؤية سور الصين العظيم بالعين المجردة من سطح القمر."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "HARD",
+        "explanation": "خرافة شائعة؛ السور ضيق جدًا فلا يُرى من تلك المسافة."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "للأخطبوط ثلاثة قلوب."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "لون الدم في الأوردة أزرق."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "HARD",
+        "explanation": "الدم أحمر دائمًا، وإنما تبدو الأوردة زرقاء من خلال الجلد."
+      }
+    ]
+  }
+}

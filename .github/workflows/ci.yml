@@ -34,6 +34,7 @@ jobs:
       DATABASE_URL: postgresql://lamma:lamma_secret@localhost:5432/lamma
       REDIS_URL: redis://localhost:6379
       SEED_DEV_USERS: 'true'
+      SEED_FIXTURES: 'true'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,6 +69,13 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Build
         run: npm run build
+      - name: The compiled seed runs without the TypeScript sources, as in the image
+        run: |
+          mkdir -p /tmp/runner
+          cp -r dist prisma contracts package.json /tmp/runner/
+          if [ -d content ]; then cp -r content /tmp/runner/; fi
+          ln -s "$PWD/node_modules" /tmp/runner/node_modules
+          cd /tmp/runner && node dist/prisma/seed.js
       # Both layers create and seed their own lamma_test database and use Redis DB 1.
       - name: Integration tests (real Postgres and Redis)
         run: npm run test:int -- --ci

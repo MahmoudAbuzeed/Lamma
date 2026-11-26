@@ -1,0 +1,381 @@
+{
+  "title": "أعلام الدول",
+  "description": "اثنا عشر علمًا من أنحاء العالم: لأي دولة كل منها؟",
+  "lang": "ar",
+  "format": "MULTIPLE_CHOICE",
+  "category": "geography",
+  "subcategory": "flags",
+  "tags": [
+    "أعلام"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "cover": "flag-ma",
+  "sources": [
+    "Wikimedia Commons flag files (public domain)",
+    "CIA World Factbook"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 150,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-ma",
+          "text": "علمُ أيِّ دولة هذا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1o0",
+              "text": "تركيا"
+            },
+            {
+              "id": "q1o1",
+              "text": "المغرب"
+            },
+            {
+              "id": "q1o2",
+              "text": "فيتنام"
+            }
+          ],
+          "correctOptionId": "q1o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-eg",
+          "text": "علمُ أيِّ دولة هذا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2o0",
+              "text": "مصر"
+            },
+            {
+              "id": "q2o1",
+              "text": "سوريا"
+            },
+            {
+              "id": "q2o2",
+              "text": "العراق"
+            },
+            {
+              "id": "q2o3",
+              "text": "اليمن"
+            }
+          ],
+          "correctOptionId": "q2o0"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-dz",
+          "text": "علمُ أيِّ دولة هذا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3o0",
+              "text": "باكستان"
+            },
+            {
+              "id": "q3o1",
+              "text": "موريتانيا"
+            },
+            {
+              "id": "q3o2",
+              "text": "الجزائر"
+            },
+            {
+              "id": "q3o3",
+              "text": "ليبيا"
+            }
+          ],
+          "correctOptionId": "q3o2"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-tr",
+          "text": "علمُ أيِّ دولة هذا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4o0",
+              "text": "تونس"
+            },
+            {
+              "id": "q4o1",
+              "text": "تركيا"
+            },
+            {
+              "id": "q4o2",
+              "text": "المغرب"
+            }
+          ],
+          "correctOptionId": "q4o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-fr",
+          "text": "علمُ أيِّ دولة هذا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5o0",
+              "text": "هولندا"
+            },
+            {
+              "id": "q5o1",
+              "text": "إيطاليا"
+            },
+            {
+              "id": "q5o2",
+              "text": "فرنسا"
+            }
+          ],
+          "correctOptionId": "q5o2"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-kw",
+          "text": "علمُ أيِّ دولة هذا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6o0",
+              "text": "الإمارات"
+            },
+            {
+              "id": "q6o1",
+              "text": "الأردن"
+            },
+            {
+              "id": "q6o2",
+              "text": "السودان"
+            },
+            {
+              "id": "q6o3",
+              "text": "الكويت"
+            }
+          ],
+          "correctOptionId": "q6o3"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-mx",
+          "text": "علمُ أيِّ دولة هذا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7o0",
+              "text": "المكسيك"
+            },
+            {
+              "id": "q7o1",
+              "text": "إيطاليا"
+            },
+            {
+              "id": "q7o2",
+              "text": "أيرلندا"
+            }
+          ],
+          "correctOptionId": "q7o0"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-gr",
+          "text": "علمُ أيِّ دولة هذا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8o0",
+              "text": "فنلندا"
+            },
+            {
+              "id": "q8o1",
+              "text": "اليونان"
+            },
+            {
+              "id": "q8o2",
+              "text": "الأوروغواي"
+            }
+          ],
+          "correctOptionId": "q8o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-se",
+          "text": "علمُ أيِّ دولة هذا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9o0",
+              "text": "النرويج"
+            },
+            {
+              "id": "q9o1",
+              "text": "الدنمارك"
+            },
+            {
+              "id": "q9o2",
+              "text": "فنلندا"
+            },
+            {
+              "id": "q9o3",
+              "text": "السويد"
+            }
+          ],
+          "correctOptionId": "q9o3"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-ar",
+          "text": "علمُ أيِّ دولة هذا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10o0",
+              "text": "الأرجنتين"
+            },
+            {
+              "id": "q10o1",
+              "text": "الأوروغواي"
+            },
+            {
+              "id": "q10o2",
+              "text": "اليونان"
+            }
+          ],
+          "correctOptionId": "q10o0"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-jo",
+          "text": "علمُ أيِّ دولة هذا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11o0",
+              "text": "فلسطين"
+            },
+            {
+              "id": "q11o1",
+              "text": "السودان"
+            },
+            {
+              "id": "q11o2",
+              "text": "الأردن"
+            },
+            {
+              "id": "q11o3",
+              "text": "الكويت"
+            }
+          ],
+          "correctOptionId": "q11o2"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-ke",
+          "text": "علمُ أيِّ دولة هذا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12o0",
+              "text": "جنوب أفريقيا"
+            },
+            {
+              "id": "q12o1",
+              "text": "كينيا"
+            },
+            {
+              "id": "q12o2",
+              "text": "نيجيريا"
+            },
+            {
+              "id": "q12o3",
+              "text": "غانا"
+            }
+          ],
+          "correctOptionId": "q12o1"
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

@@ -125,6 +125,16 @@ export class DailyService {
       WHERE q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang} AND q."itemCount" BETWEEN 3 AND 30
         AND q."id" NOT IN (SELECT "quizId" FROM "DailyDose" WHERE "lang" = ${lang} AND "date" > NOW() - INTERVAL '30 days')
       ORDER BY CASE q."status" WHEN 'FEATURED' THEN 0 WHEN 'EDITOR_PICK' THEN 1 WHEN 'CURATOR_PICK' THEN 2 ELSE 3 END, random() LIMIT 1`;
+    // A language with fewer than a month of quizzes repeats the one shown
+    // longest ago rather than going without a daily quiz.
+    if (!rows.length)
+      rows.push(
+        ...(await this.prisma.$queryRaw<Array<{ id: string }>>`
+          SELECT q."id" FROM "Quiz" q
+          WHERE q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang} AND q."itemCount" BETWEEN 3 AND 30
+          ORDER BY (SELECT MAX(d."date") FROM "DailyDose" d WHERE d."quizId" = q."id" AND d."lang" = ${lang}) ASC NULLS FIRST, random()
+          LIMIT 1`),
+      );
     if (!rows.length || !classic) return null;
     const dose = await this.prisma.dailyDose.create({
       data: { date, lang, quizId: rows[0].id, modeId: classic.id },

@@ -1,0 +1,241 @@
+{
+  "title": "الدولة دي في أنهي قارة؟",
+  "description": "وزّع ١٦ دولة على قاراتهم: أفريقيا وآسيا وأوروبا والأمريكتين.",
+  "category": "geography",
+  "subcategory": "world",
+  "tags": [
+    "قارات",
+    "دول"
+  ],
+  "difficulty": "EASY",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_the_United_Nations_geoscheme"
+  ],
+  "lang": "ar-EG",
+  "format": "SORTABLE",
+  "doc": {
+    "version": 1,
+    "format": "SORTABLE",
+    "settings": {
+      "defaultInput": "drag_bucket",
+      "allowedInputs": [
+        "drag_bucket"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "buckets": [
+      {
+        "id": "africa",
+        "text": "أفريقيا"
+      },
+      {
+        "id": "asia",
+        "text": "آسيا"
+      },
+      {
+        "id": "europe",
+        "text": "أوروبا"
+      },
+      {
+        "id": "americas",
+        "text": "الأمريكتين"
+      }
+    ],
+    "items": [
+      {
+        "id": "s0",
+        "prompt": {
+          "kind": "text",
+          "text": "نيجيريا"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "africa",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s1",
+        "prompt": {
+          "kind": "text",
+          "text": "كينيا"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "africa",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "s2",
+        "prompt": {
+          "kind": "text",
+          "text": "المغرب"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "africa",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s3",
+        "prompt": {
+          "kind": "text",
+          "text": "السنغال"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "africa",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "s4",
+        "prompt": {
+          "kind": "text",
+          "text": "اليابان"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "asia",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s5",
+        "prompt": {
+          "kind": "text",
+          "text": "الهند"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "asia",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s6",
+        "prompt": {
+          "kind": "text",
+          "text": "السعودية"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "asia",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s7",
+        "prompt": {
+          "kind": "text",
+          "text": "الصين"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "asia",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s8",
+        "prompt": {
+          "kind": "text",
+          "text": "فرنسا"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "europe",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s9",
+        "prompt": {
+          "kind": "text",
+          "text": "ألمانيا"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "europe",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s10",
+        "prompt": {
+          "kind": "text",
+          "text": "إيطاليا"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "europe",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s11",
+        "prompt": {
+          "kind": "text",
+          "text": "السويد"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "europe",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "s12",
+        "prompt": {
+          "kind": "text",
+          "text": "البرازيل"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "americas",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s13",
+        "prompt": {
+          "kind": "text",
+          "text": "المكسيك"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "americas",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "s14",
+        "prompt": {
+          "kind": "text",
+          "text": "الأرجنتين"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "americas",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s15",
+        "prompt": {
+          "kind": "text",
+          "text": "كندا"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "americas",
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

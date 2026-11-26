@@ -1,0 +1,246 @@
+{
+  "title": "دول حوض النيل",
+  "description": "حوض النيل فيه ١١ دولة: دوس عليهم كلهم ومتتلخبطش في الجيران.",
+  "category": "geography",
+  "subcategory": "world",
+  "tags": [
+    "النيل",
+    "أفريقيا"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Nile_Basin_Initiative",
+    "https://en.wikipedia.org/wiki/Nile"
+  ],
+  "lang": "ar-EG",
+  "format": "CLICKABLE",
+  "doc": {
+    "version": 1,
+    "format": "CLICKABLE",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 90,
+      "shuffleOptions": true
+    },
+    "pool": [
+      {
+        "id": "p0",
+        "text": "مصر"
+      },
+      {
+        "id": "p1",
+        "text": "السودان"
+      },
+      {
+        "id": "p2",
+        "text": "إثيوبيا"
+      },
+      {
+        "id": "p3",
+        "text": "جنوب السودان"
+      },
+      {
+        "id": "p4",
+        "text": "أوغندا"
+      },
+      {
+        "id": "p5",
+        "text": "كينيا"
+      },
+      {
+        "id": "p6",
+        "text": "تنزانيا"
+      },
+      {
+        "id": "p7",
+        "text": "رواندا"
+      },
+      {
+        "id": "p8",
+        "text": "بوروندي"
+      },
+      {
+        "id": "p9",
+        "text": "الكونغو الديمقراطية"
+      },
+      {
+        "id": "p10",
+        "text": "إريتريا"
+      },
+      {
+        "id": "p11",
+        "text": "ليبيا"
+      },
+      {
+        "id": "p12",
+        "text": "تشاد"
+      },
+      {
+        "id": "p13",
+        "text": "الصومال"
+      },
+      {
+        "id": "p14",
+        "text": "جيبوتي"
+      },
+      {
+        "id": "p15",
+        "text": "زامبيا"
+      },
+      {
+        "id": "p16",
+        "text": "ملاوي"
+      },
+      {
+        "id": "p17",
+        "text": "نيجيريا"
+      },
+      {
+        "id": "p18",
+        "text": "الكاميرون"
+      },
+      {
+        "id": "p19",
+        "text": "أنجولا"
+      }
+    ],
+    "items": [
+      {
+        "id": "c0",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p0",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c1",
+        "prompt": {
+          "kind": "text",
+          "text": "السودان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p1",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c2",
+        "prompt": {
+          "kind": "text",
+          "text": "إثيوبيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p2",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c3",
+        "prompt": {
+          "kind": "text",
+          "text": "جنوب السودان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p3",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c4",
+        "prompt": {
+          "kind": "text",
+          "text": "أوغندا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p4",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c5",
+        "prompt": {
+          "kind": "text",
+          "text": "كينيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p5",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c6",
+        "prompt": {
+          "kind": "text",
+          "text": "تنزانيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p6",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c7",
+        "prompt": {
+          "kind": "text",
+          "text": "رواندا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p7",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "c8",
+        "prompt": {
+          "kind": "text",
+          "text": "بوروندي"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p8",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "c9",
+        "prompt": {
+          "kind": "text",
+          "text": "الكونغو الديمقراطية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p9",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "c10",
+        "prompt": {
+          "kind": "text",
+          "text": "إريتريا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p10",
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

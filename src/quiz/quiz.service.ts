@@ -56,6 +56,7 @@ import {
   TEXT_INPUTS,
 } from './quiz-document';
 import { CATEGORY_REF_SELECT } from './quiz-card';
+import { estimateSeconds } from './estimate';
 import {
   CheckItemDto,
   CreateQuizDto,
@@ -67,6 +68,7 @@ import {
   AddCollaboratorDto,
   DisputeDto,
   AnalyticsQuery,
+  type QuizVisibility,
 } from './dto/quiz.dto';
 import { coded, DEFAULT_LOCALE, Locale, localeLabel, t } from '../i18n';
 
@@ -94,6 +96,9 @@ export const PUBLIC_STATUSES: QuizStatus[] = [
   'EDITOR_PICK',
   'FEATURED',
 ];
+
+/** How many private packs one player may keep. */
+export const PRIVATE_QUIZ_CAP = 50;
 
 /** First publishes per calendar month by creator trust level. */
 const MONTHLY_PUBLISH_LIMIT: Record<number, number> = {
@@ -146,16 +151,7 @@ export function emptyDocument(format: QuizFormat): QuizDocument {
   };
 }
 
-export function estimateSeconds(doc: QuizDocument): number {
-  if (doc.settings.timeLimitSec) return doc.settings.timeLimitSec;
-  const perItem: Partial<Record<QuizFormat, number>> = {
-    GRID: 25,
-    ORDER_UP: 20,
-    SORTABLE: 15,
-    MAP: 12,
-  };
-  return Math.max(30, doc.items.length * (perItem[doc.format] ?? 10));
-}
+export { estimateSeconds };
 
 @Injectable()
 export class QuizService {
@@ -318,6 +314,7 @@ export class QuizService {
         where: { id: quizId },
         data: {
           ...(dto.title && { title: dto.title }),
+          ...(dto.lang && { lang: dto.lang }),
           ...(dto.description !== undefined && {
             description: dto.description,
           }),
@@ -353,7 +350,7 @@ export class QuizService {
     return this.getDraft(userId, quizId);
   }
 
-  async publish(userId: string, quizId: string) {
+  async publish(userId: string, quizId: string, visibility?: QuizVisibility) {
     const quiz = await this.editable(userId, quizId);
     const version = await this.prisma.quizVersion.findUnique({
       where: { quizId_version: { quizId, version: quiz.draftVersion } },
@@ -365,14 +362,23 @@ export class QuizService {
     if (!doc.items.some((i) => !i.extra))
       throw new BadRequestException(coded('QUIZ_HAS_NO_ITEMS'));
 
-    if (!quiz.publishedAt) await this.assertPublishQuota(userId);
+    // A private pack is published for its author's rooms only: no review, no
+    // quota and no publishedAt (that date marks going public).
+    const goPrivate =
+      quiz.status === 'PRIVATE' ||
+      (visibility === 'private' && quiz.status === 'DRAFT');
+    if (goPrivate && quiz.status === 'DRAFT')
+      await this.assertPrivateRoom(userId);
+    else if (!goPrivate && !quiz.publishedAt)
+      await this.assertPublishQuota(userId);
 
     const keys = computeAnswerKeys(doc);
     const next = quiz.draftVersion + 1;
     // First publish (or a re-publish of a flagged quiz) goes through AI pre-review when
     // available; later re-publishes keep their curation status.
     let status: QuizStatus = quiz.status;
-    if (quiz.status === 'DRAFT' || quiz.status === 'REVIEW') {
+    if (goPrivate) status = 'PRIVATE';
+    else if (quiz.status === 'DRAFT' || quiz.status === 'REVIEW') {
       const review =
         this.flags.isEnabled('ai_pre_review') && this.ai.isAvailable();
       status = review ? 'REVIEW' : 'LAB';
@@ -403,11 +409,12 @@ export class QuizService {
           draftVersion: next,
           itemCount: doc.items.length,
           estimatedSeconds: estimateSeconds(doc),
-          ...(!quiz.publishedAt && { publishedAt: new Date() }),
+          ...(!quiz.publishedAt && !goPrivate && { publishedAt: new Date() }),
         },
       }),
     ]);
-    void this.gamification.onPublish(userId).catch(() => undefined);
+    if (!goPrivate)
+      void this.gamification.onPublish(userId).catch(() => undefined);
     if (status === 'REVIEW') {
       await this.queues.add(
         QUEUES.PRE_REVIEW,
@@ -417,6 +424,66 @@ export class QuizService {
       );
     }
     return this.getPublic(quizId, userId);
+  }
+
+  /**
+   * Private (the author's rooms only) or public (listed after review). Going
+   * public counts against the monthly quota like a first publish; a quiz the
+   * curators picked, or moderation hid, keeps its status.
+   */
+  async setVisibility(
+    userId: string,
+    quizId: string,
+    visibility: QuizVisibility,
+  ) {
+    const quiz = await this.editable(userId, quizId);
+    if (quiz.publishedVersion === 0)
+      throw new BadRequestException(coded('NOTHING_TO_PUBLISH'));
+    if (quiz.status === 'UNLISTED' || quiz.status === 'REMOVED')
+      throw new ForbiddenException(coded('QUIZ_MODERATED'));
+    if (visibility === 'private') {
+      if (quiz.status === 'PRIVATE') return this.getPublic(quizId, userId);
+      if (quiz.status !== 'LAB' && quiz.status !== 'REVIEW')
+        throw new ForbiddenException(coded('QUIZ_CURATED'));
+      await this.assertPrivateRoom(userId);
+      await this.prisma.quiz.update({
+        where: { id: quizId },
+        data: { status: 'PRIVATE' },
+      });
+      return this.getPublic(quizId, userId);
+    }
+    if (quiz.status !== 'PRIVATE') return this.getPublic(quizId, userId);
+    if (!quiz.publishedAt) await this.assertPublishQuota(userId);
+    const review =
+      this.flags.isEnabled('ai_pre_review') && this.ai.isAvailable();
+    const status: QuizStatus = review ? 'REVIEW' : 'LAB';
+    await this.prisma.quiz.update({
+      where: { id: quizId },
+      data: {
+        status,
+        ...(!quiz.publishedAt && { publishedAt: new Date() }),
+      },
+    });
+    void this.gamification.onPublish(userId).catch(() => undefined);
+    if (status === 'REVIEW') {
+      await this.queues.add(
+        QUEUES.PRE_REVIEW,
+        'review',
+        { quizId, version: quiz.publishedVersion },
+        { jobId: `prereview-${quizId}-${quiz.publishedVersion}` },
+      );
+    }
+    return this.getPublic(quizId, userId);
+  }
+
+  private async assertPrivateRoom(userId: string) {
+    const kept = await this.prisma.quiz.count({
+      where: { authorId: userId, status: 'PRIVATE' },
+    });
+    if (kept >= PRIVATE_QUIZ_CAP)
+      throw new ForbiddenException(
+        coded('PRIVATE_QUIZ_CAP', { limit: PRIVATE_QUIZ_CAP }),
+      );
   }
 
   private async assertPublishQuota(userId: string) {
@@ -475,6 +542,8 @@ export class QuizService {
       ...(q.format && { format: q.format }),
       ...(q.categoryId && { categoryId: q.categoryId }),
       ...(q.subcategoryId && { subcategoryId: q.subcategoryId }),
+      ...(q.formats?.length && { format: { in: q.formats } }),
+      ...(q.tag && { tags: { has: q.tag } }),
       ...(q.authorId && { authorId: q.authorId }),
       ...(q.difficulty && {
         difficulty: { in: contentDifficultiesFor(q.difficulty) },
@@ -681,6 +750,8 @@ export class QuizService {
     );
     if (!published && quiz.authorId !== userId)
       throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
+    if (quiz.status === 'PRIVATE' && quiz.authorId !== userId)
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     if (
       quiz.status === 'UNLISTED' &&
       quiz.authorId !== userId &&

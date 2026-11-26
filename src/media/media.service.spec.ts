@@ -535,6 +535,17 @@ describe('MediaService', () => {
       );
     });
 
+    it('points a cover link at the 800 px image, and only for a READY image', async () => {
+      prisma.mediaAsset.findUnique.mockResolvedValue(ready());
+      expect(await svc.coverTarget('a1')).toBe(`${API}/api/files/k/800.webp`);
+      prisma.mediaAsset.findUnique.mockResolvedValue(
+        ready({ variants: { thumb: 'k/thumb.webp' } }),
+      );
+      await expect(svc.coverTarget('a1')).rejects.toBeInstanceOf(
+        NotFoundException,
+      );
+    });
+
     it('has no link target without storage', async () => {
       prisma.mediaAsset.findUnique.mockResolvedValue(ready());
       await expect(
@@ -608,6 +619,38 @@ describe('MediaService', () => {
         ['m2', 'READY', `${API}/api/files/k/a.m4a`],
         ['m3', 'PROCESSING', null],
         ['m4', 'MISSING', null],
+      ]);
+    });
+
+    it('carries the credit a licence asks for, never the generated-audio markers', async () => {
+      prisma.mediaAsset.findMany.mockResolvedValue([
+        asset({
+          id: 'cc',
+          status: 'READY',
+          variants: { '800': 'k/800.webp' },
+          attribution: 'Jane, CC BY-SA 4.0, Wikimedia Commons',
+        }),
+        asset({
+          id: 'tts',
+          kind: 'AUDIO',
+          status: 'READY',
+          attribution: 'tts',
+        }),
+        asset({ id: 'plain', status: 'READY' }),
+      ]);
+      const out = await svc.manifestFor({
+        media: [
+          { id: 'a', assetId: 'cc', kind: 'image' },
+          { id: 'b', assetId: 'tts', kind: 'audio' },
+          { id: 'c', assetId: 'plain', kind: 'image' },
+          { id: 'd', assetId: 'gone', kind: 'image' },
+        ],
+      } as never);
+      expect(out.map((e) => e.attribution)).toEqual([
+        'Jane, CC BY-SA 4.0, Wikimedia Commons',
+        null,
+        null,
+        null,
       ]);
     });
 

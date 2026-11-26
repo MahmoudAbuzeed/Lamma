@@ -1,0 +1,128 @@
+{
+  "title": "الكواكب بالترتيب",
+  "description": "رتّب كواكب المجموعة الشمسية من الأقرب للشمس للأبعد.",
+  "category": "science",
+  "subcategory": "space",
+  "tags": [
+    "الفضاء",
+    "الكواكب"
+  ],
+  "difficulty": "EASY",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Solar_System",
+    "https://science.nasa.gov/solar-system/planets/"
+  ],
+  "lang": "ar-EG",
+  "format": "ORDER_UP",
+  "doc": {
+    "version": 1,
+    "format": "ORDER_UP",
+    "settings": {
+      "defaultInput": "drag_order",
+      "allowedInputs": [
+        "drag_order"
+      ],
+      "timeLimitSec": 75,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "o0",
+        "prompt": {
+          "kind": "text",
+          "text": "عطارد"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 0,
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "o1",
+        "prompt": {
+          "kind": "text",
+          "text": "الزهرة"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 1,
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "o2",
+        "prompt": {
+          "kind": "text",
+          "text": "الأرض"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 2,
+        "difficulty": "EASY"
+      },
+      {
+        "id": "o3",
+        "prompt": {
+          "kind": "text",
+          "text": "المريخ"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 3,
+        "difficulty": "EASY"
+      },
+      {
+        "id": "o4",
+        "prompt": {
+          "kind": "text",
+          "text": "المشتري"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 4,
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "o5",
+        "prompt": {
+          "kind": "text",
+          "text": "زحل"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 5,
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "o6",
+        "prompt": {
+          "kind": "text",
+          "text": "أورانوس"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 6,
+        "difficulty": "HARD"
+      },
+      {
+        "id": "o7",
+        "prompt": {
+          "kind": "text",
+          "text": "نبتون"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 7,
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

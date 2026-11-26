@@ -1,0 +1,200 @@
+{
+  "title": "أعضاء الجهاز الهضمي",
+  "description": "رسمة للجهاز الهضمي من غير أسماء: دوس على العضو المطلوب.",
+  "lang": "ar-EG",
+  "format": "PICTURE_CLICK",
+  "category": "science",
+  "subcategory": "biology",
+  "tags": [
+    "جسم الإنسان",
+    "أحياء"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "cover": "diagram",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Human_digestive_system",
+    "https://commons.wikimedia.org/wiki/File:Digestive_appareil_virgin.svg"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "PICTURE_CLICK",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "image": {
+      "mediaId": "diagram",
+      "width": 1600,
+      "height": 1437
+    },
+    "regions": [
+      {
+        "id": "liver",
+        "shape": {
+          "type": "rect",
+          "x": 470,
+          "y": 340,
+          "w": 296,
+          "h": 250
+        },
+        "label": "الكبد"
+      },
+      {
+        "id": "stomach",
+        "shape": {
+          "type": "rect",
+          "x": 820,
+          "y": 380,
+          "w": 240,
+          "h": 200
+        },
+        "label": "المعدة"
+      },
+      {
+        "id": "esophagus",
+        "shape": {
+          "type": "rect",
+          "x": 776,
+          "y": 130,
+          "w": 84,
+          "h": 220
+        },
+        "label": "المريء"
+      },
+      {
+        "id": "small-intestine",
+        "shape": {
+          "type": "rect",
+          "x": 620,
+          "y": 780,
+          "w": 360,
+          "h": 260
+        },
+        "label": "الأمعاء الدقيقة"
+      },
+      {
+        "id": "large-intestine",
+        "shape": {
+          "type": "rect",
+          "x": 460,
+          "y": 700,
+          "w": 120,
+          "h": 330
+        },
+        "label": "الأمعاء الغليظة"
+      },
+      {
+        "id": "rectum",
+        "shape": {
+          "type": "rect",
+          "x": 760,
+          "y": 1150,
+          "w": 110,
+          "h": 200
+        },
+        "label": "المستقيم"
+      },
+      {
+        "id": "appendix",
+        "shape": {
+          "type": "circle",
+          "x": 617,
+          "y": 1102,
+          "r": 44
+        },
+        "label": "الزائدة الدودية"
+      }
+    ],
+    "items": [
+      {
+        "id": "o1",
+        "prompt": {
+          "kind": "text",
+          "text": "الكبد"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "liver",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "o2",
+        "prompt": {
+          "kind": "text",
+          "text": "المعدة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "stomach",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "o3",
+        "prompt": {
+          "kind": "text",
+          "text": "المريء"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "esophagus",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "o4",
+        "prompt": {
+          "kind": "text",
+          "text": "الأمعاء الدقيقة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "small-intestine",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "o5",
+        "prompt": {
+          "kind": "text",
+          "text": "الأمعاء الغليظة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "large-intestine",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "o6",
+        "prompt": {
+          "kind": "text",
+          "text": "المستقيم"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "rectum",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "o7",
+        "prompt": {
+          "kind": "text",
+          "text": "الزائدة الدودية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "appendix",
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

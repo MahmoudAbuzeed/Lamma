@@ -1,0 +1,409 @@
+{
+  "title": "خريطة الوطن العربي",
+  "description": "حدّد موقع كل دولة من الدول الأعضاء في جامعة الدول العربية.",
+  "lang": "ar",
+  "format": "MAP",
+  "category": "geography",
+  "subcategory": "arab-world",
+  "tags": [
+    "خريطة",
+    "الوطن العربي"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "League of Arab States member list",
+    "CIA World Factbook"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MAP",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 240,
+      "shuffleItems": true
+    },
+    "mapAssetId": "map-arab-world",
+    "regions": [
+      {
+        "id": "EG",
+        "svgId": "EG",
+        "label": "مصر"
+      },
+      {
+        "id": "SA",
+        "svgId": "SA",
+        "label": "السعودية"
+      },
+      {
+        "id": "DZ",
+        "svgId": "DZ",
+        "label": "الجزائر"
+      },
+      {
+        "id": "SD",
+        "svgId": "SD",
+        "label": "السودان"
+      },
+      {
+        "id": "LY",
+        "svgId": "LY",
+        "label": "ليبيا"
+      },
+      {
+        "id": "MA",
+        "svgId": "MA",
+        "label": "المغرب"
+      },
+      {
+        "id": "IQ",
+        "svgId": "IQ",
+        "label": "العراق"
+      },
+      {
+        "id": "YE",
+        "svgId": "YE",
+        "label": "اليمن"
+      },
+      {
+        "id": "OM",
+        "svgId": "OM",
+        "label": "عُمان"
+      },
+      {
+        "id": "SY",
+        "svgId": "SY",
+        "label": "سوريا"
+      },
+      {
+        "id": "JO",
+        "svgId": "JO",
+        "label": "الأردن"
+      },
+      {
+        "id": "TN",
+        "svgId": "TN",
+        "label": "تونس"
+      },
+      {
+        "id": "MR",
+        "svgId": "MR",
+        "label": "موريتانيا"
+      },
+      {
+        "id": "SO",
+        "svgId": "SO",
+        "label": "الصومال"
+      },
+      {
+        "id": "AE",
+        "svgId": "AE",
+        "label": "الإمارات العربية المتحدة"
+      },
+      {
+        "id": "KW",
+        "svgId": "KW",
+        "label": "الكويت"
+      },
+      {
+        "id": "QA",
+        "svgId": "QA",
+        "label": "قطر"
+      },
+      {
+        "id": "LB",
+        "svgId": "LB",
+        "label": "لبنان"
+      },
+      {
+        "id": "PS",
+        "svgId": "PS",
+        "label": "فلسطين"
+      },
+      {
+        "id": "DJ",
+        "svgId": "DJ",
+        "label": "جيبوتي"
+      },
+      {
+        "id": "BH",
+        "svgId": "BH",
+        "label": "البحرين"
+      },
+      {
+        "id": "KM",
+        "svgId": "KM",
+        "label": "جزر القمر"
+      }
+    ],
+    "items": [
+      {
+        "id": "m-eg",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-sa",
+        "prompt": {
+          "kind": "text",
+          "text": "السعودية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SA",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-dz",
+        "prompt": {
+          "kind": "text",
+          "text": "الجزائر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "DZ",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-sd",
+        "prompt": {
+          "kind": "text",
+          "text": "السودان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SD",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-ly",
+        "prompt": {
+          "kind": "text",
+          "text": "ليبيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "LY",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-ma",
+        "prompt": {
+          "kind": "text",
+          "text": "المغرب"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "MA",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-iq",
+        "prompt": {
+          "kind": "text",
+          "text": "العراق"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "IQ",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-ye",
+        "prompt": {
+          "kind": "text",
+          "text": "اليمن"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "YE",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-om",
+        "prompt": {
+          "kind": "text",
+          "text": "عُمان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "OM",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-sy",
+        "prompt": {
+          "kind": "text",
+          "text": "سوريا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SY",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-jo",
+        "prompt": {
+          "kind": "text",
+          "text": "الأردن"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "JO",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-tn",
+        "prompt": {
+          "kind": "text",
+          "text": "تونس"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "TN",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-mr",
+        "prompt": {
+          "kind": "text",
+          "text": "موريتانيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "MR",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-so",
+        "prompt": {
+          "kind": "text",
+          "text": "الصومال"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SO",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-ae",
+        "prompt": {
+          "kind": "text",
+          "text": "الإمارات العربية المتحدة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "AE",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-kw",
+        "prompt": {
+          "kind": "text",
+          "text": "الكويت"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "KW",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "m-qa",
+        "prompt": {
+          "kind": "text",
+          "text": "قطر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "QA",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "m-lb",
+        "prompt": {
+          "kind": "text",
+          "text": "لبنان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "LB",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "m-ps",
+        "prompt": {
+          "kind": "text",
+          "text": "فلسطين"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "PS",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "m-dj",
+        "prompt": {
+          "kind": "text",
+          "text": "جيبوتي"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "DJ",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "m-bh",
+        "prompt": {
+          "kind": "text",
+          "text": "البحرين"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "BH",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "m-km",
+        "prompt": {
+          "kind": "text",
+          "text": "جزر القمر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "KM",
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

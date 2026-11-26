@@ -1,4 +1,4 @@
-# Realtime event catalog (v0.15, as implemented)
+# Realtime event catalog (v0.16, as implemented)
 
 Namespace `/game`, WebSocket transport only. Auth: `handshake.auth.token` = access JWT
 (refresh tokens are rejected; banned users are disconnected). On connect the server emits
@@ -66,7 +66,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `match:pending` | `{ matchId, roomId, serverNow }` (to each player directly; join the room now) |
 | `match:started` | `{ quiz: { id, title, format, itemCount }, mode: { id, slug, name }, rules, difficulty, players: Standing[], itemTimeMs, hostUserId, finale }` (`difficulty` is the resolved level, `EASY \| MEDIUM \| HARD`; `rules` and `itemTimeMs` are the effective ones with the level applied; official mode `name` in the room `lang`; in a party match with `hostPlays` off the host referees and is not in `players`; `finale` says whether a finale question will be played) |
 | `match:phase` | `{ phase, phaseSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount }` |
-| `match:item` | `{ itemIdx, item: SanitizedItem, timeLimitMs, preload: PreloadEntry[], pool?, buckets?, regions?, image?, mapAssetId?, finale?, difficulty? }` (sent in ROUND_INTRO; the party finale item is sent with its QUESTION phase instead, with `itemIdx = itemCount`, `finale: true` and the voted `difficulty`) |
+| `match:item` | `{ itemIdx, item: SanitizedItem, timeLimitMs, preload: PreloadEntry[], pool?, buckets?, regions?, image?, mapAssetId?, finale?, difficulty? }` (sent in ROUND_INTRO; the party finale item is sent with its QUESTION phase instead, with `itemIdx = itemCount`, `finale: true` and the voted `difficulty`). Each `PreloadEntry` is `{ id, assetId, kind, status, url, variants, width, height, durationMs, attribution }`; `attribution` is the credit the picture's licence asks for, or null |
 | `match:answer_count` | `{ itemIdx, answered, total }` (table flow: plus `userId`, the player whose answer just came in) |
 | `match:peer_answer` | `{ itemIdx, userId, payload, wager }` (table flow, rooms of up to 12 players: sent only to the players who have already answered this item, and to a host who referees without playing; never carries a verdict. It can arrive before your own `match:answer` ack) |
 | `match:answers` | `{ itemIdx, answers: [{ userId, payload \| null, wager \| null }], answered, total }` (table flow: to the room when LOCKED begins, every ranked player with what they sent, `null` for none; replace your list with it. Sent again if an answer that was already on its way is accepted) |

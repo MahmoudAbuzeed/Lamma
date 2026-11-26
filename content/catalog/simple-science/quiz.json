@@ -1,0 +1,622 @@
+{
+  "title": "علوم ببساطة",
+  "description": "أسئلة علوم من اللي اتعلمناه في المدرسة، تفتكرها؟",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "science",
+  "subcategory": "physics-chemistry",
+  "tags": [
+    "party",
+    "علوم"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Wikipedia: Boiling point",
+    "Wikipedia: Gold",
+    "Wikipedia: Photosynthesis",
+    "Wikipedia: Atmosphere of Earth",
+    "Wikipedia: Human skeleton",
+    "Wikipedia: Skin",
+    "Wikipedia: Stapes",
+    "Wikipedia: Speed of light",
+    "Wikipedia: Properties of water",
+    "Wikipedia: Isaac Newton",
+    "Wikipedia: Newton (unit)",
+    "Wikipedia: Ampere",
+    "Wikipedia: Mercury (element)",
+    "Wikipedia: pH",
+    "Wikipedia: Chlorophyll",
+    "Wikipedia: Blood type",
+    "Wikipedia: Kidney",
+    "Wikipedia: Sound",
+    "Wikipedia: Diamond"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 300,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "ss1",
+        "prompt": {
+          "kind": "text",
+          "text": "الميه بتغلي عند كام درجة مئوية عند مستوى سطح البحر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss1a",
+              "text": "100"
+            },
+            {
+              "id": "ss1b",
+              "text": "90"
+            },
+            {
+              "id": "ss1c",
+              "text": "80"
+            },
+            {
+              "id": "ss1d",
+              "text": "120"
+            }
+          ],
+          "correctOptionId": "ss1a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "ss2",
+        "prompt": {
+          "kind": "text",
+          "text": "الرمز الكيميائي للدهب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss2a",
+              "text": "Ag"
+            },
+            {
+              "id": "ss2b",
+              "text": "Gd"
+            },
+            {
+              "id": "ss2c",
+              "text": "Au"
+            },
+            {
+              "id": "ss2d",
+              "text": "Fe"
+            }
+          ],
+          "correctOptionId": "ss2c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "Au جاي من اسمه اللاتيني aurum."
+      },
+      {
+        "id": "ss3",
+        "prompt": {
+          "kind": "text",
+          "text": "النبات بياخد أنهي غاز من الجو عشان يعمل البناء الضوئي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss3a",
+              "text": "الأكسجين"
+            },
+            {
+              "id": "ss3b",
+              "text": "ثاني أكسيد الكربون"
+            },
+            {
+              "id": "ss3c",
+              "text": "النيتروجين"
+            },
+            {
+              "id": "ss3d",
+              "text": "الهيليوم"
+            }
+          ],
+          "correctOptionId": "ss3b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "ss4",
+        "prompt": {
+          "kind": "text",
+          "text": "أكتر غاز موجود في الهوا اللي بنتنفسه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss4a",
+              "text": "الأكسجين"
+            },
+            {
+              "id": "ss4b",
+              "text": "ثاني أكسيد الكربون"
+            },
+            {
+              "id": "ss4c",
+              "text": "الأرجون"
+            },
+            {
+              "id": "ss4d",
+              "text": "النيتروجين"
+            }
+          ],
+          "correctOptionId": "ss4d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "النيتروجين حوالي 78% من الهوا، والأكسجين حوالي 21% بس."
+      },
+      {
+        "id": "ss5",
+        "prompt": {
+          "kind": "text",
+          "text": "جسم الإنسان البالغ فيه كام عضمة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss5a",
+              "text": "186"
+            },
+            {
+              "id": "ss5b",
+              "text": "206"
+            },
+            {
+              "id": "ss5c",
+              "text": "226"
+            },
+            {
+              "id": "ss5d",
+              "text": "306"
+            }
+          ],
+          "correctOptionId": "ss5b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "ss6",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر عضو في جسم الإنسان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss6a",
+              "text": "الجلد"
+            },
+            {
+              "id": "ss6b",
+              "text": "الكبد"
+            },
+            {
+              "id": "ss6c",
+              "text": "المخ"
+            },
+            {
+              "id": "ss6d",
+              "text": "الرئة"
+            }
+          ],
+          "correctOptionId": "ss6a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "ss7",
+        "prompt": {
+          "kind": "text",
+          "text": "أصغر عضمة في جسم الإنسان موجودة فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss7a",
+              "text": "الإيد"
+            },
+            {
+              "id": "ss7b",
+              "text": "الرجل"
+            },
+            {
+              "id": "ss7c",
+              "text": "الأنف"
+            },
+            {
+              "id": "ss7d",
+              "text": "الودن"
+            }
+          ],
+          "correctOptionId": "ss7d"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمها عضمة الركاب، وموجودة في الودن الوسطى."
+      },
+      {
+        "id": "ss8",
+        "prompt": {
+          "kind": "text",
+          "text": "مين أسرع: الضوء ولا الصوت؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss8a",
+              "text": "الضوء"
+            },
+            {
+              "id": "ss8b",
+              "text": "الصوت"
+            },
+            {
+              "id": "ss8c",
+              "text": "الاتنين بنفس السرعة"
+            }
+          ],
+          "correctOptionId": "ss8a"
+        },
+        "difficulty": "EASY",
+        "explanation": "عشان كده بنشوف البرق قبل ما نسمع صوت الرعد."
+      },
+      {
+        "id": "ss9",
+        "prompt": {
+          "kind": "text",
+          "text": "الصيغة الكيميائية للميه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss9a",
+              "text": "CO2"
+            },
+            {
+              "id": "ss9b",
+              "text": "H2O"
+            },
+            {
+              "id": "ss9c",
+              "text": "O2"
+            },
+            {
+              "id": "ss9d",
+              "text": "H2O2"
+            }
+          ],
+          "correctOptionId": "ss9b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "ss10",
+        "prompt": {
+          "kind": "text",
+          "text": "مين العالم اللي مرتبط اسمه بحكاية التفاحة والجاذبية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss10a",
+              "text": "إسحاق نيوتن"
+            },
+            {
+              "id": "ss10b",
+              "text": "ألبرت أينشتاين"
+            },
+            {
+              "id": "ss10c",
+              "text": "جاليليو جاليلي"
+            },
+            {
+              "id": "ss10d",
+              "text": "أرشميدس"
+            }
+          ],
+          "correctOptionId": "ss10a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "ss11",
+        "prompt": {
+          "kind": "text",
+          "text": "القوة بتتقاس بأنهي وحدة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss11a",
+              "text": "الواط"
+            },
+            {
+              "id": "ss11b",
+              "text": "الجول"
+            },
+            {
+              "id": "ss11c",
+              "text": "الفولت"
+            },
+            {
+              "id": "ss11d",
+              "text": "النيوتن"
+            }
+          ],
+          "correctOptionId": "ss11d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "ss12",
+        "prompt": {
+          "kind": "text",
+          "text": "الأمبير بيقيس إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss12a",
+              "text": "شدة التيار الكهربي"
+            },
+            {
+              "id": "ss12b",
+              "text": "الجهد الكهربي"
+            },
+            {
+              "id": "ss12c",
+              "text": "المقاومة"
+            },
+            {
+              "id": "ss12d",
+              "text": "القدرة"
+            }
+          ],
+          "correctOptionId": "ss12a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "ss13",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي معدن بيبقى سايل في درجة حرارة الأوضة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss13a",
+              "text": "الحديد"
+            },
+            {
+              "id": "ss13b",
+              "text": "الألومنيوم"
+            },
+            {
+              "id": "ss13c",
+              "text": "النحاس"
+            },
+            {
+              "id": "ss13d",
+              "text": "الزئبق"
+            }
+          ],
+          "correctOptionId": "ss13d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "ss14",
+        "prompt": {
+          "kind": "text",
+          "text": "الرقم الهيدروجيني (pH) للميه النقية كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss14a",
+              "text": "7"
+            },
+            {
+              "id": "ss14b",
+              "text": "0"
+            },
+            {
+              "id": "ss14c",
+              "text": "14"
+            },
+            {
+              "id": "ss14d",
+              "text": "10"
+            }
+          ],
+          "correctOptionId": "ss14a"
+        },
+        "difficulty": "HARD",
+        "explanation": "الميه النقية متعادلة، والـpH بتاعها 7 في درجة حرارة 25 مئوية."
+      },
+      {
+        "id": "ss15",
+        "prompt": {
+          "kind": "text",
+          "text": "المادة اللي بتدي ورق الشجر لونه الأخضر اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss15a",
+              "text": "الكلوروفيل"
+            },
+            {
+              "id": "ss15b",
+              "text": "الهيموجلوبين"
+            },
+            {
+              "id": "ss15c",
+              "text": "الميلانين"
+            },
+            {
+              "id": "ss15d",
+              "text": "الكيراتين"
+            }
+          ],
+          "correctOptionId": "ss15a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "ss16",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي فصيلة دم بيتقال عليها \"المعطي العام\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss16a",
+              "text": "O سالب"
+            },
+            {
+              "id": "ss16b",
+              "text": "AB موجب"
+            },
+            {
+              "id": "ss16c",
+              "text": "A موجب"
+            },
+            {
+              "id": "ss16d",
+              "text": "B سالب"
+            }
+          ],
+          "correctOptionId": "ss16a"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "ss17",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي عضو في الجسم بيفلتر الدم وبيطلع البول؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss17a",
+              "text": "الكلى"
+            },
+            {
+              "id": "ss17b",
+              "text": "الكبد"
+            },
+            {
+              "id": "ss17c",
+              "text": "الطحال"
+            },
+            {
+              "id": "ss17d",
+              "text": "المرارة"
+            }
+          ],
+          "correctOptionId": "ss17a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "ss18",
+        "prompt": {
+          "kind": "text",
+          "text": "الصوت مايقدرش يمشي في...؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss18a",
+              "text": "الميه"
+            },
+            {
+              "id": "ss18b",
+              "text": "الفراغ"
+            },
+            {
+              "id": "ss18c",
+              "text": "الهوا"
+            },
+            {
+              "id": "ss18d",
+              "text": "الحديد"
+            }
+          ],
+          "correctOptionId": "ss18b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الصوت محتاج وسط يتنقل فيه، عشان كده الفضاء ساكت."
+      },
+      {
+        "id": "ss19",
+        "prompt": {
+          "kind": "text",
+          "text": "الألماس متكون من ذرات أنهي عنصر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ss19a",
+              "text": "السيليكون"
+            },
+            {
+              "id": "ss19b",
+              "text": "الحديد"
+            },
+            {
+              "id": "ss19c",
+              "text": "الكالسيوم"
+            },
+            {
+              "id": "ss19d",
+              "text": "الكربون"
+            }
+          ],
+          "correctOptionId": "ss19d"
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

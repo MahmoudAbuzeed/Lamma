@@ -22,6 +22,7 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/contracts ./contracts
+COPY --from=builder /app/content ./content
 COPY --from=builder /app/tsconfig.json ./
 COPY --from=builder /app/tsconfig.seed.json ./
 RUN npx prisma generate

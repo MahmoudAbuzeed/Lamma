@@ -1,0 +1,119 @@
+[
+  {
+    "id": "camel",
+    "commons": "File:A proud camel in the desert of Sinai Peninsula.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/7/70/A_proud_camel_in_the_desert_of_Sinai_Peninsula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC0",
+    "alt": "راس جمل في الصحرا",
+    "page": "https://commons.wikimedia.org/wiki/File:A_proud_camel_in_the_desert_of_Sinai_Peninsula.jpg",
+    "author": "Spielvogel"
+  },
+  {
+    "id": "giraffe",
+    "commons": "File:Masai giraffes (Giraffa tippelskirchi) Arusha.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Masai_giraffes_%28Giraffa_tippelskirchi%29_Arusha.jpg/1920px-Masai_giraffes_%28Giraffa_tippelskirchi%29_Arusha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "alt": "اتنين زراف في الغابة",
+    "page": "https://commons.wikimedia.org/wiki/File:Masai_giraffes_(Giraffa_tippelskirchi)_Arusha.jpg",
+    "author": "Charles J. Sharp",
+    "credit": "Charles J. Sharp, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  {
+    "id": "pelican",
+    "commons": "File:Pelecanus onocrotalus - Zoo Karlsruhe 01.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Pelecanus_onocrotalus_-_Zoo_Karlsruhe_01.jpg/1920px-Pelecanus_onocrotalus_-_Zoo_Karlsruhe_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "alt": "طائر بجع أبيض بيعوم في الميه",
+    "page": "https://commons.wikimedia.org/wiki/File:Pelecanus_onocrotalus_-_Zoo_Karlsruhe_01.jpg",
+    "author": "H. Zell",
+    "credit": "H. Zell, CC BY-SA 3.0, Wikimedia Commons"
+  },
+  {
+    "id": "hippo",
+    "commons": "File:Hippopotamus in the Zambezi.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Hippopotamus_in_the_Zambezi.jpg/1920px-Hippopotamus_in_the_Zambezi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "alt": "فرس نهر فاتح بقه في النهر",
+    "page": "https://commons.wikimedia.org/wiki/File:Hippopotamus_in_the_Zambezi.jpg",
+    "author": "Bernard Gagnon",
+    "credit": "Bernard Gagnon, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  {
+    "id": "flamingo",
+    "commons": "File:Greater flamingos (Phoenicopterus roseus) Bahrain.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Greater_flamingos_%28Phoenicopterus_roseus%29_Bahrain.jpg/1920px-Greater_flamingos_%28Phoenicopterus_roseus%29_Bahrain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "alt": "اتنين فلامنجو في الميه",
+    "page": "https://commons.wikimedia.org/wiki/File:Greater_flamingos_(Phoenicopterus_roseus)_Bahrain.jpg",
+    "author": "Charles J. Sharp",
+    "credit": "Charles J. Sharp, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  {
+    "id": "octopus",
+    "commons": "File:Octopus vulgaris 03.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Octopus_vulgaris_03.jpg/1920px-Octopus_vulgaris_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "alt": "أخطبوط في البحر",
+    "page": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_03.jpg",
+    "author": "H. Zell",
+    "credit": "H. Zell, CC BY-SA 3.0, Wikimedia Commons"
+  },
+  {
+    "id": "chameleon",
+    "commons": "File:Panther chameleon (Furcifer pardalis) male Nosy Be.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Panther_chameleon_%28Furcifer_pardalis%29_male_Nosy_Be.jpg/1920px-Panther_chameleon_%28Furcifer_pardalis%29_male_Nosy_Be.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "alt": "حرباء خضرا على فرع",
+    "page": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg",
+    "author": "Charles J. Sharp",
+    "credit": "Charles J. Sharp, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  {
+    "id": "kangaroo",
+    "commons": "File:Eastern Grey Kangaroo Feeding edited.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Eastern_Grey_Kangaroo_Feeding_edited.jpg/1920px-Eastern_Grey_Kangaroo_Feeding_edited.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "alt": "كنغر أم وصغيرها",
+    "page": "https://commons.wikimedia.org/wiki/File:Eastern_Grey_Kangaroo_Feeding_edited.jpg",
+    "author": "Toby Hudson; derivative work: Durova",
+    "credit": "Toby Hudson; derivative work: Durova, CC BY-SA 3.0, Wikimedia Commons"
+  },
+  {
+    "id": "peacock",
+    "commons": "File:Peacock displaying at Manor Farm 02.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Peacock_displaying_at_Manor_Farm_02.jpg/1920px-Peacock_displaying_at_Manor_Farm_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "alt": "طاووس فارد ديله",
+    "page": "https://commons.wikimedia.org/wiki/File:Peacock_displaying_at_Manor_Farm_02.jpg",
+    "author": "Crep171166",
+    "credit": "Crep171166, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  {
+    "id": "red-panda",
+    "commons": "File:Red Panda (24986761703).jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Red_Panda_%2824986761703%29.jpg/1920px-Red_Panda_%2824986761703%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "alt": "باندا حمرا على فرع شجرة",
+    "page": "https://commons.wikimedia.org/wiki/File:Red_Panda_(24986761703).jpg",
+    "author": "Mathias Appel"
+  },
+  {
+    "id": "sloth",
+    "commons": "File:Bradypus.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/18/Bradypus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "Public domain",
+    "alt": "كسلان متشعلق في شجرة",
+    "page": "https://commons.wikimedia.org/wiki/File:Bradypus.jpg",
+    "author": "Stefan Laube (Tauchgurke)"
+  },
+  {
+    "id": "penguin",
+    "commons": "File:Penguin in Antarctica jumping out of the water.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Penguin_in_Antarctica_jumping_out_of_the_water.jpg/1920px-Penguin_in_Antarctica_jumping_out_of_the_water.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "alt": "بطريق إمبراطوري بينط من الميه",
+    "page": "https://commons.wikimedia.org/wiki/File:Penguin_in_Antarctica_jumping_out_of_the_water.jpg",
+    "author": "Christopher Michel",
+    "credit": "Christopher Michel, CC BY 2.0, Wikimedia Commons"
+  }
+]

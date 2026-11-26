@@ -1,0 +1,400 @@
+{
+  "title": "عواصم ودول",
+  "description": "من كانبرا لنواكشوط: عواصم عربية وعالمية، شوف هتعرف كام واحدة.",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "geography",
+  "subcategory": "capitals",
+  "tags": [
+    "party",
+    "عواصم",
+    "جغرافيا"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Wikidata: capital (P36) of each country",
+    "Wikipedia: List of national capitals",
+    "Wikipedia: Algeria",
+    "Wikipedia: Italy"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة أستراليا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "كانبرا",
+          "aliases": [
+            "كانبيرا",
+            "Canberra"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مش سيدني زي ما ناس كتير فاكرة."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة كندا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أوتاوا",
+          "aliases": [
+            "اوتاوا",
+            "أوتوا",
+            "Ottawa"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة تركيا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أنقرة",
+          "aliases": [
+            "انقرة",
+            "Ankara"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "إسطنبول أكبر مدينة، بس العاصمة أنقرة."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة المغرب؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الرباط",
+          "aliases": [
+            "Rabat"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة السعودية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الرياض",
+          "aliases": [
+            "Riyadh"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة الإمارات؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أبوظبي",
+          "aliases": [
+            "أبو ظبي",
+            "ابوظبي",
+            "Abu Dhabi"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة البرازيل؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "برازيليا",
+          "aliases": [
+            "Brasilia",
+            "Brasília"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "اتبنت مخصوص عشان تبقى عاصمة سنة 1960."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة سويسرا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "برن",
+          "aliases": [
+            "بيرن",
+            "Bern",
+            "Berne"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة السودان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الخرطوم",
+          "aliases": [
+            "Khartoum"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة سلطنة عمان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مسقط",
+          "aliases": [
+            "Muscat"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة نيجيريا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أبوجا",
+          "aliases": [
+            "ابوجا",
+            "Abuja"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "لاجوس أكبر مدينة، بس العاصمة أبوجا."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة الأردن؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عمّان",
+          "aliases": [
+            "عمان",
+            "Amman"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر دولة عربية في المساحة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الجزائر",
+          "aliases": [
+            "Algeria"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وهي كمان أكبر دولة في أفريقيا."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي دولة شكلها على الخريطة زي الجزمة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "إيطاليا",
+          "aliases": [
+            "ايطاليا",
+            "Italy"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة نيوزيلندا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ويلينجتون",
+          "aliases": [
+            "ولنجتون",
+            "ويلنجتون",
+            "ويلنغتون",
+            "ولينغتون",
+            "Wellington"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة العراق؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بغداد",
+          "aliases": [
+            "Baghdad"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة موريتانيا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "نواكشوط",
+          "aliases": [
+            "نواكشط",
+            "Nouakchott"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة كوريا الجنوبية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "سول",
+          "aliases": [
+            "سيول",
+            "Seoul"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي دولة عاصمتها لشبونة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "البرتغال",
+          "aliases": [
+            "Portugal"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي دولة عاصمتها نيروبي؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "كينيا",
+          "aliases": [
+            "Kenya"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

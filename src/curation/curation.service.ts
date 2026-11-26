@@ -29,6 +29,7 @@ const STATUS_RANK: Record<QuizStatus, number> = {
   FEATURED: 5,
   UNLISTED: -1,
   REMOVED: -2,
+  PRIVATE: -1,
 };
 const PICK_STATUS: Record<PickType, QuizStatus> = {
   CURATOR: 'CURATOR_PICK',

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "flag-gb",
+    "commons": "File:Flag of the United Kingdom (3-5).svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_the_United_Kingdom_%283-5%29.svg/1920px-Flag_of_the_United_Kingdom_%283-5%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "Flag of the United Kingdom",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg",
+    "author": "Original: Acts of Union 1800 Vector: Yaddah"
+  },
+  {
+    "id": "flag-br",
+    "commons": "File:Flag of Brazil.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Brazil.svg/1920px-Flag_of_Brazil.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "Flag of Brazil",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg",
+    "author": "Raimundo Teixeira Mendes"
+  },
+  {
+    "id": "flag-ca",
+    "commons": "File:Flag of Canada (Pantone).svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Flag_of_Canada_%28Pantone%29.svg/1920px-Flag_of_Canada_%28Pantone%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "Flag of Canada",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Canada_(Pantone).svg",
+    "author": "Original: George F. G. Stanley Modified by: The original uploader was Illegitimate Barrister at Wikimedia Commons. The current SVG encoding is a rewrite performed by MapGrid."
+  },
+  {
+    "id": "flag-jp",
+    "commons": "File:Flag of Japan.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Flag_of_Japan.svg/1920px-Flag_of_Japan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "Flag of Japan",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg",
+    "author": "Various"
+  },
+  {
+    "id": "flag-kr",
+    "commons": "File:Flag of South Korea.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_South_Korea.svg/1920px-Flag_of_South_Korea.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "Flag of South Korea",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg",
+    "author": "Original: Government of the Republic of Korea Vector: Great Brightstar and others"
+  },
+  {
+    "id": "flag-in",
+    "commons": "File:Flag of India.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Flag_of_India.svg/1920px-Flag_of_India.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "Flag of India",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_India.svg",
+    "author": "Government of India"
+  },
+  {
+    "id": "flag-pt",
+    "commons": "File:Flag of Portugal.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_Portugal.svg/1920px-Flag_of_Portugal.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "Flag of Portugal",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal.svg",
+    "author": "Original: Columbano Bordalo Pinheiro (1910; generic design) Vector: Vítor Luís Rodrigues; António Martins-Tuválkin (2004; this specific vector set: see sources)"
+  },
+  {
+    "id": "flag-ng",
+    "commons": "File:Flag of Nigeria.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Flag_of_Nigeria.svg/1920px-Flag_of_Nigeria.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "Flag of Nigeria",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria.svg",
+    "author": "Jon Harald Søby."
+  },
+  {
+    "id": "flag-lb",
+    "commons": "File:Flag of Lebanon.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Flag_of_Lebanon.svg/1920px-Flag_of_Lebanon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "Flag of Lebanon",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Lebanon.svg",
+    "author": "Henri Pharaon"
+  },
+  {
+    "id": "flag-cl",
+    "commons": "File:Flag of Chile.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Flag_of_Chile.svg/1920px-Flag_of_Chile.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "Flag of Chile",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Chile.svg",
+    "author": "See file history below for details."
+  },
+  {
+    "id": "flag-ie",
+    "commons": "File:Flag of Ireland.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Flag_of_Ireland.svg/1920px-Flag_of_Ireland.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "Flag of Ireland",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg",
+    "author": "Éire"
+  },
+  {
+    "id": "flag-au",
+    "commons": "File:Flag of Australia.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Flag_of_Australia.svg/1920px-Flag_of_Australia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "Flag of Australia",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Australia.svg",
+    "author": "Original: Ivor Evans, Leslie John Hawkins, Egbert John Nuttall, Annie Dorrington and William Stevens Vector: Ian Fieggen"
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "title": "رؤساء مصر بالترتيب",
+  "description": "رتّب رؤساء مصر من أول رئيس للجمهورية لحد النهارده.",
+  "category": "history",
+  "subcategory": "modern-arab",
+  "tags": [
+    "مصر",
+    "رؤساء",
+    "تاريخ"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_presidents_of_Egypt"
+  ],
+  "lang": "ar-EG",
+  "format": "ORDER_UP",
+  "doc": {
+    "version": 1,
+    "format": "ORDER_UP",
+    "settings": {
+      "defaultInput": "drag_order",
+      "allowedInputs": [
+        "drag_order"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "o0",
+        "prompt": {
+          "kind": "text",
+          "text": "محمد نجيب"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 0,
+        "difficulty": "HARD",
+        "explanation": "أول رئيس لمصر (1953–1954)."
+      },
+      {
+        "id": "o1",
+        "prompt": {
+          "kind": "text",
+          "text": "جمال عبد الناصر"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 1,
+        "difficulty": "EASY",
+        "explanation": "حكم من 1954 (ورئيس رسميًا من 1956) لحد 1970."
+      },
+      {
+        "id": "o2",
+        "prompt": {
+          "kind": "text",
+          "text": "أنور السادات"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 2,
+        "difficulty": "EASY",
+        "explanation": "من 1970 لحد 1981."
+      },
+      {
+        "id": "o3",
+        "prompt": {
+          "kind": "text",
+          "text": "حسني مبارك"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 3,
+        "difficulty": "EASY",
+        "explanation": "من 1981 لحد 2011."
+      },
+      {
+        "id": "o4",
+        "prompt": {
+          "kind": "text",
+          "text": "محمد مرسي"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 4,
+        "difficulty": "MEDIUM",
+        "explanation": "من 2012 لحد 2013."
+      },
+      {
+        "id": "o5",
+        "prompt": {
+          "kind": "text",
+          "text": "عدلي منصور (رئيس مؤقت)"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 5,
+        "difficulty": "HARD",
+        "explanation": "رئيس مؤقت من 2013 لحد 2014."
+      },
+      {
+        "id": "o6",
+        "prompt": {
+          "kind": "text",
+          "text": "عبد الفتاح السيسي"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 6,
+        "difficulty": "EASY",
+        "explanation": "من 2014."
+      }
+    ]
+  }
+}

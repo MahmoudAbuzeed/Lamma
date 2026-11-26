@@ -1,0 +1,428 @@
+{
+  "title": "تاريخ مصر",
+  "description": "من مينا موحّد القطرين لحد حرب أكتوبر: سبع آلاف سنة في عشرين سؤال.",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "history",
+  "subcategory": "ancient-egypt",
+  "tags": [
+    "party",
+    "تاريخ",
+    "مصر"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Wikipedia: Menes",
+    "Wikipedia: Great Pyramid of Giza",
+    "Wikipedia: Pyramid of Djoser",
+    "Wikipedia: Tutankhamun",
+    "Wikipedia: Hatshepsut",
+    "Wikipedia: Abu Simbel",
+    "Wikipedia: Jean-François Champollion",
+    "Wikipedia: Cleopatra",
+    "Wikipedia: Muslim conquest of Egypt",
+    "Wikipedia: Jawhar al-Siqilli",
+    "Wikipedia: Al-Azhar Mosque",
+    "Wikipedia: Cairo Citadel",
+    "Wikipedia: French campaign in Egypt and Syria",
+    "Wikipedia: Muhammad Ali of Egypt",
+    "Wikipedia: Suez Canal",
+    "Wikipedia: Egyptian Revolution of 1919",
+    "Wikipedia: Mohamed Naguib",
+    "Wikipedia: Suez Crisis",
+    "Wikipedia: Yom Kippur War",
+    "Wikipedia: Battle of Ain Jalut"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "مين الملك اللي وحّد مصر العليا والسفلى وأسس أول أسرة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مينا",
+          "aliases": [
+            "نارمر",
+            "مينا نارمر",
+            "الملك مينا",
+            "Menes",
+            "Narmer"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "الهرم الأكبر في الجيزة اتبنى للملك مين؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "خوفو",
+          "aliases": [
+            "خيوبس",
+            "Khufu",
+            "Cheops"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "هرم سقارة المدرج، أقدم هرم، اتبنى للملك مين؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "زوسر",
+          "aliases": [
+            "جسر",
+            "Djoser",
+            "Zoser"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "المهندس اللي صممه إيمحوتب."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "الملك الصغير اللي مقبرته اتلقت كاملة تقريبًا سنة 1922؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "توت عنخ آمون",
+          "aliases": [
+            "توت عنخ امون",
+            "توت",
+            "Tutankhamun",
+            "Tutankhamen"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "اكتشفها هوارد كارتر في وادي الملوك."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "الملكة اللي حكمت مصر كفرعون ومعبدها في الدير البحري؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "حتشبسوت",
+          "aliases": [
+            "Hatshepsut"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "مين الملك اللي بنى معبد أبو سمبل؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "رمسيس الثاني",
+          "aliases": [
+            "رمسيس التاني",
+            "رمسيس",
+            "Ramesses II",
+            "Ramses II",
+            "Ramses"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "مين فكّ رموز الهيروغليفي بفضل حجر رشيد؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "شامبليون",
+          "aliases": [
+            "جان فرانسوا شامبليون",
+            "شامبوليون",
+            "Champollion"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أعلن ده سنة 1822."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "آخر ملكة حكمت مصر أيام البطالمة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "كليوباترا",
+          "aliases": [
+            "كليوباترا السابعة",
+            "كيلوباترا",
+            "Cleopatra"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "مين القائد اللي فتح مصر في عهد عمر بن الخطاب؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عمرو بن العاص",
+          "aliases": [
+            "عمرو ابن العاص",
+            "Amr ibn al-As"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "مين القائد اللي بنى مدينة القاهرة للفاطميين؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "جوهر الصقلي",
+          "aliases": [
+            "جوهر",
+            "جوهر الصقلى",
+            "Jawhar al-Siqilli"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "سنة 969 ميلادي."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "الجامع الأزهر اتبنى أيام أنهي دولة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الفاطمية",
+          "aliases": [
+            "الدولة الفاطمية",
+            "الفاطميين",
+            "الفاطميون",
+            "Fatimid",
+            "Fatimids"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "مين بنى قلعة الجبل في القاهرة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "صلاح الدين الأيوبي",
+          "aliases": [
+            "صلاح الدين",
+            "صلاح الدين الايوبي",
+            "Saladin"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "الحملة الفرنسية على مصر سنة 1798 كانت بقيادة مين؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "نابليون بونابرت",
+          "aliases": [
+            "نابليون",
+            "بونابرت",
+            "Napoleon",
+            "Napoleon Bonaparte"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي بيسموه «مؤسس مصر الحديثة»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمد علي",
+          "aliases": [
+            "محمد علي باشا",
+            "Muhammad Ali",
+            "Mohamed Ali"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "قناة السويس اتفتحت للملاحة سنة كام؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "1869",
+          "aliases": []
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "مين كان زعيم ثورة 1919؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "سعد زغلول",
+          "aliases": [
+            "سعد باشا زغلول",
+            "Saad Zaghloul"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "مين أول رئيس لجمهورية مصر؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمد نجيب",
+          "aliases": [
+            "Mohamed Naguib"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بقى رئيس لما اتعلنت الجمهورية سنة 1953."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "عبد الناصر أمّم قناة السويس سنة كام؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "1956",
+          "aliases": []
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "حرب أكتوبر وعبور القناة كانوا سنة كام؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "1973",
+          "aliases": []
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "في معركة عين جالوت سنة 1260 المماليك هزموا مين؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المغول",
+          "aliases": [
+            "التتار",
+            "Mongols"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بقيادة السلطان قطز."
+      }
+    ]
+  }
+}

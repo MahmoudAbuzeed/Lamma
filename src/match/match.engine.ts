@@ -5,7 +5,7 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { MatchKind, Prisma, QuizFormat } from '@prisma/client';
+import { MatchKind, Prisma, QuizFormat, QuizStatus } from '@prisma/client';
 import { Job } from 'bullmq';
 import { createHash, randomUUID } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
@@ -513,6 +513,25 @@ export class MatchEngine {
     await this.emit(ctx, 'match:host_line', { text, mood: moment, audioUrl });
   }
 
+  /**
+   * A public quiz plays in any room; a host's own unlisted or in-review quiz in
+   * theirs. A private pack plays while its author is in the room, so a rematch
+   * after the author handed over the host still starts.
+   */
+  private async mayPlayInRoom(
+    quiz: { status: QuizStatus; authorId: string },
+    hostUserId: string,
+    roomId: string,
+  ): Promise<boolean> {
+    if (PUBLIC_STATUSES.includes(quiz.status)) return true;
+    if (quiz.authorId === hostUserId) return true;
+    if (quiz.status !== 'PRIVATE') return false;
+    const member = await this.prisma.roomMember.findFirst({
+      where: { roomId, userId: quiz.authorId, leftAt: null },
+      select: { id: true },
+    });
+    return !!member;
+  }
   /** Cached by text hash; rendered lazily so the first play of a line has text only. */
   private async hostAudio(
     ctx: MatchContext,
@@ -597,9 +616,8 @@ export class MatchEngine {
     });
     if (
       !quiz ||
-      (!PUBLIC_STATUSES.includes(quiz.status) &&
-        quiz.authorId !== hostUserId) ||
-      quiz.publishedVersion === 0
+      quiz.publishedVersion === 0 ||
+      !(await this.mayPlayInRoom(quiz, hostUserId, roomId))
     )
       throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     const version = await this.prisma.quizVersion.findUnique({

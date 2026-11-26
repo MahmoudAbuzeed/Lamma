@@ -20,7 +20,12 @@
         "showHints": { "type": "boolean", "default": true },
         "shuffleItems": { "type": "boolean", "default": false },
         "shuffleOptions": { "type": "boolean", "default": true },
-        "typedMatching": { "$ref": "#/$defs/typedMatching" }
+        "typedMatching": { "$ref": "#/$defs/typedMatching" },
+        "layout": {
+          "description": "CLASSIC: `list` shows every prompt and a typed answer fills whichever row it matches; `paged` asks one question at a time. Other formats ignore it.",
+          "enum": ["list", "paged"],
+          "default": "list"
+        }
       }
     },
     "columns": {

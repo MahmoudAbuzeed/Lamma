@@ -1,6 +1,8 @@
 import { PrismaClient, Prisma } from '@prisma/client';
 import { readdirSync, readFileSync } from 'fs';
 import { resolve } from 'path';
+import { repoRoot } from './paths';
+import { seedFixtureMedia, writeFixtureMediaFiles } from './seed-media';
 import {
   computeAnswerKeys,
   validateDocumentSemantics,
@@ -21,7 +23,7 @@ interface FixtureFile {
   doc: QuizDocument;
 }
 
-const DIR = resolve(__dirname, '../contracts/fixtures');
+const DIR = resolve(repoRoot(), 'contracts/fixtures');
 
 /** Loads contracts/fixtures/*.json as published quizzes authored by `authorId`. Idempotent on the fixture tag. */
 export async function seedFixtures(
@@ -134,4 +136,21 @@ export async function seedFixtures(
     }
   }
   console.log(`Seeded ${files.length} fixture quizzes (${created} new)`);
+}
+
+/** The 50 golden fixtures and their placeholder media, authored by the dev admin. */
+export async function seedFixtureContent(prisma: PrismaClient): Promise<void> {
+  const admin = await prisma.user.findUnique({
+    where: { email: 'admin@dev.local' },
+    select: { id: true },
+  });
+  if (!admin) {
+    console.log(
+      'No admin@dev.local: seed dev users first (SEED_DEV_USERS=true).',
+    );
+    return;
+  }
+  await seedFixtureMedia(prisma, admin.id);
+  await writeFixtureMediaFiles();
+  await seedFixtures(prisma, admin.id);
 }

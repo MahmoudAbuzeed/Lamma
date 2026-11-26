@@ -1,0 +1,632 @@
+{
+  "title": "الفضاء والكواكب",
+  "description": "من الشمس لحد نبتون: قد إيه تعرف عن الفضاء؟",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "science",
+  "subcategory": "space",
+  "tags": [
+    "party",
+    "فضاء"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "NASA: Solar System Exploration (planets)",
+    "Wikipedia: Mercury (planet)",
+    "Wikipedia: Jupiter",
+    "Wikipedia: Mars",
+    "Wikipedia: Apollo 11",
+    "Wikipedia: Yuri Gagarin",
+    "Wikipedia: Venus",
+    "Wikipedia: Sunlight",
+    "Wikipedia: Saturn",
+    "Wikipedia: IAU definition of planet",
+    "Wikipedia: Milky Way",
+    "Wikipedia: Earth's rotation",
+    "Wikipedia: Olympus Mons",
+    "Wikipedia: Uranus",
+    "Wikipedia: NASA",
+    "Wikipedia: Great Red Spot",
+    "Wikipedia: Neptune",
+    "Wikipedia: Sun",
+    "Wikipedia: Sputnik 1",
+    "Wikipedia: Sultan bin Salman Al Saud",
+    "Wikipedia: STS-51-G"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 300,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "sp1",
+        "prompt": {
+          "kind": "text",
+          "text": "أقرب كوكب للشمس؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp1a",
+              "text": "الزهرة"
+            },
+            {
+              "id": "sp1b",
+              "text": "عطارد"
+            },
+            {
+              "id": "sp1c",
+              "text": "المريخ"
+            },
+            {
+              "id": "sp1d",
+              "text": "الأرض"
+            }
+          ],
+          "correctOptionId": "sp1b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "sp2",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر كوكب في المجموعة الشمسية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp2a",
+              "text": "زحل"
+            },
+            {
+              "id": "sp2b",
+              "text": "نبتون"
+            },
+            {
+              "id": "sp2c",
+              "text": "المشتري"
+            },
+            {
+              "id": "sp2d",
+              "text": "أورانوس"
+            }
+          ],
+          "correctOptionId": "sp2c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "sp3",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي كوكب بيتقال عليه \"الكوكب الأحمر\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp3a",
+              "text": "الزهرة"
+            },
+            {
+              "id": "sp3b",
+              "text": "المريخ"
+            },
+            {
+              "id": "sp3c",
+              "text": "المشتري"
+            },
+            {
+              "id": "sp3d",
+              "text": "عطارد"
+            }
+          ],
+          "correctOptionId": "sp3b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "sp4",
+        "prompt": {
+          "kind": "text",
+          "text": "مين أول إنسان مشي على سطح القمر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp4a",
+              "text": "يوري جاجارين"
+            },
+            {
+              "id": "sp4b",
+              "text": "باز ألدرين"
+            },
+            {
+              "id": "sp4c",
+              "text": "نيل أرمسترونج"
+            },
+            {
+              "id": "sp4d",
+              "text": "مايكل كولينز"
+            }
+          ],
+          "correctOptionId": "sp4c"
+        },
+        "difficulty": "EASY",
+        "explanation": "نزل على القمر سنة 1969 في رحلة أبولو 11، ونزل بعده باز ألدرين."
+      },
+      {
+        "id": "sp5",
+        "prompt": {
+          "kind": "text",
+          "text": "مين أول إنسان طلع الفضاء؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp5a",
+              "text": "نيل أرمسترونج"
+            },
+            {
+              "id": "sp5b",
+              "text": "جون جلين"
+            },
+            {
+              "id": "sp5c",
+              "text": "يوري جاجارين"
+            },
+            {
+              "id": "sp5d",
+              "text": "آلان شيبرد"
+            }
+          ],
+          "correctOptionId": "sp5c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "رائد الفضاء السوفيتي يوري جاجارين، سنة 1961."
+      },
+      {
+        "id": "sp6",
+        "prompt": {
+          "kind": "text",
+          "text": "أسخن كوكب في المجموعة الشمسية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp6a",
+              "text": "عطارد"
+            },
+            {
+              "id": "sp6b",
+              "text": "المريخ"
+            },
+            {
+              "id": "sp6c",
+              "text": "الزهرة"
+            },
+            {
+              "id": "sp6d",
+              "text": "المشتري"
+            }
+          ],
+          "correctOptionId": "sp6c"
+        },
+        "difficulty": "HARD",
+        "explanation": "مع إن عطارد أقرب للشمس، الغلاف الجوي التقيل بتاع الزهرة بيحبس الحرارة."
+      },
+      {
+        "id": "sp7",
+        "prompt": {
+          "kind": "text",
+          "text": "نور الشمس بياخد قد إيه تقريبًا عشان يوصل للأرض؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp7a",
+              "text": "8 ثواني"
+            },
+            {
+              "id": "sp7b",
+              "text": "8 ساعات"
+            },
+            {
+              "id": "sp7c",
+              "text": "8 دقايق"
+            },
+            {
+              "id": "sp7d",
+              "text": "يوم كامل"
+            }
+          ],
+          "correctOptionId": "sp7c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "sp8",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي كوكب مشهور بالحلقات الكبيرة اللي حواليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp8a",
+              "text": "المريخ"
+            },
+            {
+              "id": "sp8b",
+              "text": "عطارد"
+            },
+            {
+              "id": "sp8c",
+              "text": "الزهرة"
+            },
+            {
+              "id": "sp8d",
+              "text": "زحل"
+            }
+          ],
+          "correctOptionId": "sp8d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "sp9",
+        "prompt": {
+          "kind": "text",
+          "text": "المجموعة الشمسية فيها كام كوكب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp9a",
+              "text": "8"
+            },
+            {
+              "id": "sp9b",
+              "text": "9"
+            },
+            {
+              "id": "sp9c",
+              "text": "7"
+            },
+            {
+              "id": "sp9d",
+              "text": "10"
+            }
+          ],
+          "correctOptionId": "sp9a"
+        },
+        "difficulty": "EASY",
+        "explanation": "بلوتو اتشال من قايمة الكواكب سنة 2006 وبقى كوكب قزم."
+      },
+      {
+        "id": "sp10",
+        "prompt": {
+          "kind": "text",
+          "text": "المجرة اللي إحنا عايشين فيها اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp10a",
+              "text": "أندروميدا"
+            },
+            {
+              "id": "sp10b",
+              "text": "مجرة السومبريرو"
+            },
+            {
+              "id": "sp10c",
+              "text": "سحابة ماجلان الكبرى"
+            },
+            {
+              "id": "sp10d",
+              "text": "درب التبانة"
+            }
+          ],
+          "correctOptionId": "sp10d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "sp11",
+        "prompt": {
+          "kind": "text",
+          "text": "الأرض بتلف حوالين نفسها لفة كاملة في قد إيه تقريبًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp11a",
+              "text": "12 ساعة"
+            },
+            {
+              "id": "sp11b",
+              "text": "أسبوع"
+            },
+            {
+              "id": "sp11c",
+              "text": "سنة"
+            },
+            {
+              "id": "sp11d",
+              "text": "24 ساعة"
+            }
+          ],
+          "correctOptionId": "sp11d"
+        },
+        "difficulty": "EASY",
+        "explanation": "ودي اللي بتعمل الليل والنهار."
+      },
+      {
+        "id": "sp12",
+        "prompt": {
+          "kind": "text",
+          "text": "أعلى جبل معروف في المجموعة الشمسية \"أوليمبوس مونس\" موجود على أنهي كوكب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp12a",
+              "text": "الزهرة"
+            },
+            {
+              "id": "sp12b",
+              "text": "المريخ"
+            },
+            {
+              "id": "sp12c",
+              "text": "عطارد"
+            },
+            {
+              "id": "sp12d",
+              "text": "المشتري"
+            }
+          ],
+          "correctOptionId": "sp12b"
+        },
+        "difficulty": "HARD",
+        "explanation": "بركان ضخم على المريخ، ارتفاعه حوالي 2.5 مرة قد جبل إفرست."
+      },
+      {
+        "id": "sp13",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي كوكب بيلف وهو نايم على جنبه تقريبًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp13a",
+              "text": "نبتون"
+            },
+            {
+              "id": "sp13b",
+              "text": "زحل"
+            },
+            {
+              "id": "sp13c",
+              "text": "أورانوس"
+            },
+            {
+              "id": "sp13d",
+              "text": "المريخ"
+            }
+          ],
+          "correctOptionId": "sp13c"
+        },
+        "difficulty": "HARD",
+        "explanation": "محور أورانوس مايل حوالي 98 درجة."
+      },
+      {
+        "id": "sp14",
+        "prompt": {
+          "kind": "text",
+          "text": "وكالة الفضاء الأمريكية اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp14a",
+              "text": "إيسا"
+            },
+            {
+              "id": "sp14b",
+              "text": "ناسا"
+            },
+            {
+              "id": "sp14c",
+              "text": "روسكوزموس"
+            },
+            {
+              "id": "sp14d",
+              "text": "جاكسا"
+            }
+          ],
+          "correctOptionId": "sp14b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "sp15",
+        "prompt": {
+          "kind": "text",
+          "text": "\"البقعة الحمرا العظيمة\" عاصفة ضخمة على أنهي كوكب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp15a",
+              "text": "المشتري"
+            },
+            {
+              "id": "sp15b",
+              "text": "زحل"
+            },
+            {
+              "id": "sp15c",
+              "text": "المريخ"
+            },
+            {
+              "id": "sp15d",
+              "text": "نبتون"
+            }
+          ],
+          "correctOptionId": "sp15a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "sp16",
+        "prompt": {
+          "kind": "text",
+          "text": "أبعد كوكب عن الشمس في المجموعة الشمسية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp16a",
+              "text": "أورانوس"
+            },
+            {
+              "id": "sp16b",
+              "text": "نبتون"
+            },
+            {
+              "id": "sp16c",
+              "text": "بلوتو"
+            },
+            {
+              "id": "sp16d",
+              "text": "زحل"
+            }
+          ],
+          "correctOptionId": "sp16b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بلوتو مابقاش يتحسب كوكب من 2006."
+      },
+      {
+        "id": "sp17",
+        "prompt": {
+          "kind": "text",
+          "text": "أكتر غاز موجود في الشمس؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp17a",
+              "text": "الهيليوم"
+            },
+            {
+              "id": "sp17b",
+              "text": "الهيدروجين"
+            },
+            {
+              "id": "sp17c",
+              "text": "الأكسجين"
+            },
+            {
+              "id": "sp17d",
+              "text": "الكربون"
+            }
+          ],
+          "correctOptionId": "sp17b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "sp18",
+        "prompt": {
+          "kind": "text",
+          "text": "إيه اسم أول قمر صناعي اتبعت الفضاء؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp18a",
+              "text": "أبولو 11"
+            },
+            {
+              "id": "sp18b",
+              "text": "هابل"
+            },
+            {
+              "id": "sp18c",
+              "text": "فوياجر 1"
+            },
+            {
+              "id": "sp18d",
+              "text": "سبوتنيك 1"
+            }
+          ],
+          "correctOptionId": "sp18d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أطلقه الاتحاد السوفيتي سنة 1957."
+      },
+      {
+        "id": "sp19",
+        "prompt": {
+          "kind": "text",
+          "text": "مين أول رائد فضاء عربي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "sp19a",
+              "text": "محمد فارس"
+            },
+            {
+              "id": "sp19b",
+              "text": "هزاع المنصوري"
+            },
+            {
+              "id": "sp19c",
+              "text": "سلطان بن سلمان"
+            },
+            {
+              "id": "sp19d",
+              "text": "سلطان النيادي"
+            }
+          ],
+          "correctOptionId": "sp19c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الأمير السعودي سلطان بن سلمان طلع الفضاء سنة 1985 على مكوك الفضاء ديسكفري."
+      }
+    ]
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "title": "أكلات مصرية",
+  "description": "من الكشري للكنافة: تعرف الأكلة من شكلها؟",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "food",
+  "subcategory": "egyptian-food",
+  "tags": [
+    "أكل",
+    "أكلات مصرية"
+  ],
+  "difficulty": "EASY",
+  "status": "FEATURED",
+  "cover": "koshari",
+  "sources": [
+    "Wikipedia: Koshari",
+    "Wikipedia: Mulukhiyah",
+    "Wikipedia: Ful medames",
+    "Wikipedia: Falafel",
+    "Wikipedia: Feteer meshaltet",
+    "Wikipedia: Umm Ali",
+    "Wikipedia: Basbousa",
+    "Wikipedia: Dolma",
+    "Wikipedia: Kanafeh",
+    "Wikipedia: Hamam mahshi"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 180,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "ef1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "koshari",
+          "text": "الأكلة دي اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ef1a",
+              "text": "مكرونة بالبشاميل"
+            },
+            {
+              "id": "ef1b",
+              "text": "كشري"
+            },
+            {
+              "id": "ef1c",
+              "text": "رز معمر"
+            },
+            {
+              "id": "ef1d",
+              "text": "فتة"
+            }
+          ],
+          "correctOptionId": "ef1b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الكشري فيه رز ومكرونة وعدس وحمص وصلصة وبصل محمر."
+      },
+      {
+        "id": "ef2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "molokhia",
+          "text": "الأكلة دي اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ef2a",
+              "text": "ملوخية"
+            },
+            {
+              "id": "ef2b",
+              "text": "شوربة عدس"
+            },
+            {
+              "id": "ef2c",
+              "text": "شوربة لسان عصفور"
+            },
+            {
+              "id": "ef2d",
+              "text": "بامية"
+            }
+          ],
+          "correctOptionId": "ef2a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "ef3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ful",
+          "text": "الطبق ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ef3a",
+              "text": "كشري"
+            },
+            {
+              "id": "ef3b",
+              "text": "فول مدمس"
+            },
+            {
+              "id": "ef3c",
+              "text": "بامية"
+            },
+            {
+              "id": "ef3d",
+              "text": "مسقعة"
+            }
+          ],
+          "correctOptionId": "ef3b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "ef4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "taameya",
+          "text": "الأكلة دي اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ef4a",
+              "text": "كفتة"
+            },
+            {
+              "id": "ef4b",
+              "text": "كبيبة"
+            },
+            {
+              "id": "ef4c",
+              "text": "طعمية"
+            },
+            {
+              "id": "ef4d",
+              "text": "بطاطس محمرة"
+            }
+          ],
+          "correctOptionId": "ef4c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الطعمية المصرية بتتعمل من الفول المدشوش، مش من الحمص زي الفلافل الشامي."
+      },
+      {
+        "id": "ef5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "feteer",
+          "text": "ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ef5a",
+              "text": "رقاق باللحمة"
+            },
+            {
+              "id": "ef5b",
+              "text": "فطير مشلتت"
+            },
+            {
+              "id": "ef5c",
+              "text": "عيش بلدي"
+            },
+            {
+              "id": "ef5d",
+              "text": "بيتزا"
+            }
+          ],
+          "correctOptionId": "ef5b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "ef6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "om-ali",
+          "text": "الحلو ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ef6a",
+              "text": "مهلبية"
+            },
+            {
+              "id": "ef6b",
+              "text": "رز بلبن"
+            },
+            {
+              "id": "ef6c",
+              "text": "أم علي"
+            },
+            {
+              "id": "ef6d",
+              "text": "كنافة"
+            }
+          ],
+          "correctOptionId": "ef6c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بتتعمل من العجين المورق أو الرقاق مع اللبن والمكسرات، وبتدخل الفرن."
+      },
+      {
+        "id": "ef7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "basbousa",
+          "text": "الحلو ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ef7a",
+              "text": "كنافة"
+            },
+            {
+              "id": "ef7b",
+              "text": "بسبوسة"
+            },
+            {
+              "id": "ef7c",
+              "text": "قطايف"
+            },
+            {
+              "id": "ef7d",
+              "text": "بلح الشام"
+            }
+          ],
+          "correctOptionId": "ef7b"
+        },
+        "difficulty": "EASY",
+        "explanation": "البسبوسة بتتعمل من السميد وبتتسقى بالشربات."
+      },
+      {
+        "id": "ef8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "mahshi",
+          "text": "المحشي ده ملفوف في ورق إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ef8a",
+              "text": "ورق عنب"
+            },
+            {
+              "id": "ef8b",
+              "text": "كرنب"
+            },
+            {
+              "id": "ef8c",
+              "text": "خس"
+            },
+            {
+              "id": "ef8d",
+              "text": "سبانخ"
+            }
+          ],
+          "correctOptionId": "ef8b"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "ef9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "kunafa",
+          "text": "الحلو ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ef9a",
+              "text": "بسبوسة"
+            },
+            {
+              "id": "ef9b",
+              "text": "قطايف"
+            },
+            {
+              "id": "ef9c",
+              "text": "أم علي"
+            },
+            {
+              "id": "ef9d",
+              "text": "كنافة"
+            }
+          ],
+          "correctOptionId": "ef9d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "ef10",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hamam",
+          "text": "الأكلة دي اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ef10a",
+              "text": "حمام محشي"
+            },
+            {
+              "id": "ef10b",
+              "text": "فراخ بانيه"
+            },
+            {
+              "id": "ef10c",
+              "text": "سمك مشوي"
+            },
+            {
+              "id": "ef10d",
+              "text": "كفتة"
+            }
+          ],
+          "correctOptionId": "ef10a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الحمام بيتحشي رز أو فريك وبيتسلق وبعدين يتحمر أو يتشوي."
+      }
+    ]
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "title": "صح ولا غلط",
+  "description": "معلومة ورا معلومة، وإنت تقول: صح ولا غلط؟",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "miscellaneous",
+  "subcategory": "general-knowledge",
+  "tags": [
+    "party",
+    "صح ولا غلط",
+    "معلومات عامة"
+  ],
+  "difficulty": "EASY",
+  "status": "FEATURED",
+  "sources": [
+    "Wikipedia: Canberra",
+    "Wikipedia: Whale",
+    "Wikipedia: Tomato",
+    "Wikipedia: Octopus",
+    "Wikipedia: Speed of sound",
+    "Wikipedia: Great Wall of China (visibility from space)",
+    "Wikipedia: Bat",
+    "Wikipedia: Penguin",
+    "Wikipedia: Giza pyramid complex",
+    "Wikipedia: Mohs scale",
+    "Wikipedia: 2022 FIFA World Cup",
+    "Wikipedia: Dolphin",
+    "Wikipedia: Suez Canal",
+    "Wikipedia: Human skeleton",
+    "Wikipedia: Mercury (element)",
+    "Wikipedia: Naguib Mahfouz",
+    "Wikipedia: Mercury (planet)",
+    "Wikipedia: Camel",
+    "Wikipedia: Femur"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "true_false",
+      "allowedInputs": [
+        "true_false"
+      ],
+      "timeLimitSec": 240,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "tf1",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة أستراليا هي سيدني."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عاصمة أستراليا كانبرا، وسيدني أكبر مدينة فيها."
+      },
+      {
+        "id": "tf2",
+        "prompt": {
+          "kind": "text",
+          "text": "الحوت حيوان ثديي."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "EASY",
+        "explanation": "بيتنفس بالرئة وبيرضع صغاره."
+      },
+      {
+        "id": "tf3",
+        "prompt": {
+          "kind": "text",
+          "text": "الطماطم في علم النبات تعتبر فاكهة."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لأنها بتطلع من الزهرة وجواها البذور."
+      },
+      {
+        "id": "tf4",
+        "prompt": {
+          "kind": "text",
+          "text": "الأخطبوط عنده 3 قلوب."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "tf5",
+        "prompt": {
+          "kind": "text",
+          "text": "الصوت بيمشي أسرع من الضوء."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "EASY",
+        "explanation": "الضوء أسرع بكتير، عشان كده بنشوف البرق قبل الرعد."
+      },
+      {
+        "id": "tf6",
+        "prompt": {
+          "kind": "text",
+          "text": "سور الصين العظيم بيبان بالعين المجردة من على سطح القمر."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "HARD",
+        "explanation": "دي خرافة مشهورة؛ السور رفيع جدًا ومايبانش من القمر."
+      },
+      {
+        "id": "tf7",
+        "prompt": {
+          "kind": "text",
+          "text": "الخفاش نوع من الطيور."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "EASY",
+        "explanation": "الخفاش ثديي، وهو الثديي الوحيد اللي بيطير طيران حقيقي."
+      },
+      {
+        "id": "tf8",
+        "prompt": {
+          "kind": "text",
+          "text": "البطريق بيعيش في القطب الشمالي."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البطاريق عايشة تقريبًا كلها في نص الكرة الجنوبي، وأشهرها في القارة القطبية الجنوبية."
+      },
+      {
+        "id": "tf9",
+        "prompt": {
+          "kind": "text",
+          "text": "الأهرامات الثلاثة الكبيرة موجودة في الجيزة."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "tf10",
+        "prompt": {
+          "kind": "text",
+          "text": "الألماس هو أصلب معدن طبيعي على مقياس موس."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "tf11",
+        "prompt": {
+          "kind": "text",
+          "text": "كأس العالم 2022 اتلعب في قطر."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "tf12",
+        "prompt": {
+          "kind": "text",
+          "text": "الدولفين بيتنفس بالخياشيم زي السمك."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "EASY",
+        "explanation": "الدولفين ثديي وبيتنفس بالرئة."
+      },
+      {
+        "id": "tf13",
+        "prompt": {
+          "kind": "text",
+          "text": "قناة السويس بتوصل البحر المتوسط بالبحر الأحمر."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "tf14",
+        "prompt": {
+          "kind": "text",
+          "text": "كيلو الحديد أتقل من كيلو القطن."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "EASY",
+        "explanation": "الاتنين كيلو، يعني نفس الوزن."
+      },
+      {
+        "id": "tf15",
+        "prompt": {
+          "kind": "text",
+          "text": "المولود بيتولد بـ 206 عضمة بالظبط زي الكبير."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "HARD",
+        "explanation": "المولود عنده حوالي 300 عضمة، وبعضها بيلتحم مع بعض لما يكبر."
+      },
+      {
+        "id": "tf16",
+        "prompt": {
+          "kind": "text",
+          "text": "الزئبق معدن بيبقى سايل في درجة حرارة الأوضة."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "tf17",
+        "prompt": {
+          "kind": "text",
+          "text": "نجيب محفوظ أول عربي ياخد جايزة نوبل في الأدب."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "خدها سنة 1988."
+      },
+      {
+        "id": "tf18",
+        "prompt": {
+          "kind": "text",
+          "text": "المريخ أقرب كوكب للشمس."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "EASY",
+        "explanation": "أقرب كوكب للشمس هو عطارد."
+      },
+      {
+        "id": "tf19",
+        "prompt": {
+          "kind": "text",
+          "text": "الجمل بيخزن ميه في سنامه."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "السنام فيه دهون، مش ميه."
+      },
+      {
+        "id": "tf20",
+        "prompt": {
+          "kind": "text",
+          "text": "أطول عضمة في جسم الإنسان هي عضمة الفخد."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

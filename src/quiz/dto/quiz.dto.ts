@@ -74,6 +74,11 @@ export class UpdateDraftDto {
   @MaxLength(1000)
   description?: string | null;
 
+  /** The language the questions are written in. */
+  @IsOptional()
+  @IsLocale()
+  lang?: string;
+
   @IsOptional()
   @IsUUID()
   categoryId?: string | null;
@@ -234,6 +239,26 @@ export class ListQuizzesQuery {
   @IsIn(DIFFICULTY_LEVELS)
   difficulty?: DifficultyLevel;
 
+  /** Several formats at once, comma separated (what a party can play); replaces `format`. */
+  @IsOptional()
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string'
+      ? value
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : value,
+  )
+  @IsArray()
+  @IsEnum(QuizFormat, { each: true })
+  formats?: QuizFormat[];
+
+  /** Only quizzes carrying this tag (`party`: the starter packs for parties). */
+  @IsOptional()
+  @IsString()
+  @MaxLength(60)
+  tag?: string;
+
   @IsOptional()
   @IsString()
   cursor?: string;
@@ -301,4 +326,22 @@ export class AnalyticsQuery {
   @Min(1)
   @Max(90)
   days?: number;
+}
+
+export const QUIZ_VISIBILITIES = ['private', 'public'] as const;
+export type QuizVisibility = (typeof QUIZ_VISIBILITIES)[number];
+
+export class PublishQuizDto {
+  /**
+   * `private`: a pack for the author's own rooms, never listed and not counted
+   * against the monthly publish quota. Omitted: public, as before.
+   */
+  @IsOptional()
+  @IsIn(QUIZ_VISIBILITIES)
+  visibility?: QuizVisibility;
+}
+
+export class QuizVisibilityDto {
+  @IsIn(QUIZ_VISIBILITIES)
+  visibility!: QuizVisibility;
 }

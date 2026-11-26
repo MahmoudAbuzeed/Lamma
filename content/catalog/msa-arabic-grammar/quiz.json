@@ -1,0 +1,477 @@
+{
+  "title": "قواعد اللغة العربية",
+  "description": "إعراب وجموع وأنواع الكلمة في أسئلة سريعة.",
+  "lang": "ar",
+  "format": "MULTIPLE_CHOICE",
+  "category": "language",
+  "subcategory": "fusha",
+  "tags": [
+    "party",
+    "نحو",
+    "لغة عربية"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "جامع الدروس العربية (مصطفى الغلاييني)",
+    "النحو الواضح (علي الجارم ومصطفى أمين)"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 240,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "ما الحكم الإعرابي للفاعل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1o0",
+              "text": "منصوب"
+            },
+            {
+              "id": "q1o1",
+              "text": "مرفوع"
+            },
+            {
+              "id": "q1o2",
+              "text": "مجرور"
+            },
+            {
+              "id": "q1o3",
+              "text": "مجزوم"
+            }
+          ],
+          "correctOptionId": "q1o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "ما جمع كلمة «كتاب»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2o0",
+              "text": "كَتَبة"
+            },
+            {
+              "id": "q2o1",
+              "text": "مكاتب"
+            },
+            {
+              "id": "q2o2",
+              "text": "كُتُب"
+            }
+          ],
+          "correctOptionId": "q2o2"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "ما نوع كلمة «في»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3o0",
+              "text": "حرف"
+            },
+            {
+              "id": "q3o1",
+              "text": "اسم"
+            },
+            {
+              "id": "q3o2",
+              "text": "فعل"
+            }
+          ],
+          "correctOptionId": "q3o0"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "ما نوع جمع كلمة «معلّمات»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4o0",
+              "text": "جمع مذكر سالم"
+            },
+            {
+              "id": "q4o1",
+              "text": "جمع تكسير"
+            },
+            {
+              "id": "q4o2",
+              "text": "مثنى"
+            },
+            {
+              "id": "q4o3",
+              "text": "جمع مؤنث سالم"
+            }
+          ],
+          "correctOptionId": "q4o3"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "في جملة «قرأ الطالبُ الكتابَ»، ما إعراب «الكتابَ»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5o0",
+              "text": "فاعل مرفوع"
+            },
+            {
+              "id": "q5o1",
+              "text": "مفعول به منصوب"
+            },
+            {
+              "id": "q5o2",
+              "text": "خبر مرفوع"
+            },
+            {
+              "id": "q5o3",
+              "text": "نعت منصوب"
+            }
+          ],
+          "correctOptionId": "q5o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "ما نوع الفعل «اكتبْ»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6o0",
+              "text": "فعل ماضٍ"
+            },
+            {
+              "id": "q6o1",
+              "text": "فعل مضارع"
+            },
+            {
+              "id": "q6o2",
+              "text": "فعل أمر"
+            }
+          ],
+          "correctOptionId": "q6o2"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "في جملة «كان الجوُّ جميلًا»، ما إعراب «جميلًا»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7o0",
+              "text": "خبر كان منصوب"
+            },
+            {
+              "id": "q7o1",
+              "text": "اسم كان مرفوع"
+            },
+            {
+              "id": "q7o2",
+              "text": "مفعول به منصوب"
+            },
+            {
+              "id": "q7o3",
+              "text": "حال منصوب"
+            }
+          ],
+          "correctOptionId": "q7o0"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "ما علامة رفع جمع المذكر السالم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8o0",
+              "text": "الضمة"
+            },
+            {
+              "id": "q8o1",
+              "text": "الألف"
+            },
+            {
+              "id": "q8o2",
+              "text": "الواو"
+            },
+            {
+              "id": "q8o3",
+              "text": "الياء"
+            }
+          ],
+          "correctOptionId": "q8o2"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مثل: جاء المعلمون."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "ما علامة نصب المثنى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9o0",
+              "text": "الألف"
+            },
+            {
+              "id": "q9o1",
+              "text": "الياء"
+            },
+            {
+              "id": "q9o2",
+              "text": "الفتحة"
+            },
+            {
+              "id": "q9o3",
+              "text": "الواو"
+            }
+          ],
+          "correctOptionId": "q9o1"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مثل: رأيت الطالبَين."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "في جملة «إنَّ العلمَ نورٌ»، ما إعراب «العلمَ»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10o0",
+              "text": "مبتدأ مرفوع"
+            },
+            {
+              "id": "q10o1",
+              "text": "خبر إنّ مرفوع"
+            },
+            {
+              "id": "q10o2",
+              "text": "مفعول به منصوب"
+            },
+            {
+              "id": "q10o3",
+              "text": "اسم إنّ منصوب"
+            }
+          ],
+          "correctOptionId": "q10o3"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "أيّ هذه الحروف يجزم الفعل المضارع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11o0",
+              "text": "لن"
+            },
+            {
+              "id": "q11o1",
+              "text": "لم"
+            },
+            {
+              "id": "q11o2",
+              "text": "أنْ"
+            },
+            {
+              "id": "q11o3",
+              "text": "كي"
+            }
+          ],
+          "correctOptionId": "q11o1"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "«لن» و«أنْ» و«كي» تنصب المضارع."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "في جملة «الصدقُ منجاةٌ»، ما إعراب «منجاةٌ»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12o0",
+              "text": "مبتدأ مرفوع"
+            },
+            {
+              "id": "q12o1",
+              "text": "فاعل مرفوع"
+            },
+            {
+              "id": "q12o2",
+              "text": "خبر مرفوع"
+            },
+            {
+              "id": "q12o3",
+              "text": "نعت مرفوع"
+            }
+          ],
+          "correctOptionId": "q12o2"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "ما نوع «ما» في قولنا: «ما أجملَ السماءَ!»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13o0",
+              "text": "نافية"
+            },
+            {
+              "id": "q13o1",
+              "text": "تعجبية"
+            },
+            {
+              "id": "q13o2",
+              "text": "استفهامية"
+            },
+            {
+              "id": "q13o3",
+              "text": "موصولة"
+            }
+          ],
+          "correctOptionId": "q13o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "بمَ يُجرّ الاسم الممنوع من الصرف إذا لم يكن مضافًا ولا معرّفًا بـ«ال»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14o0",
+              "text": "بالكسرة"
+            },
+            {
+              "id": "q14o1",
+              "text": "بالياء"
+            },
+            {
+              "id": "q14o2",
+              "text": "بالفتحة"
+            },
+            {
+              "id": "q14o3",
+              "text": "بالضمة"
+            }
+          ],
+          "correctOptionId": "q14o2"
+        },
+        "difficulty": "HARD",
+        "explanation": "مثل: مررتُ بمساجدَ كثيرة."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "بمَ تُنصب الأفعال الخمسة وتُجزم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15o0",
+              "text": "بالفتحة"
+            },
+            {
+              "id": "q15o1",
+              "text": "بالسكون"
+            },
+            {
+              "id": "q15o2",
+              "text": "بثبوت النون"
+            },
+            {
+              "id": "q15o3",
+              "text": "بحذف النون"
+            }
+          ],
+          "correctOptionId": "q15o3"
+        },
+        "difficulty": "HARD",
+        "explanation": "مثل: لن تذهبوا، لم تذهبوا."
+      }
+    ]
+  }
+}

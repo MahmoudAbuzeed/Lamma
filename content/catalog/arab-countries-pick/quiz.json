@@ -1,0 +1,425 @@
+{
+  "title": "اختار الدول العربية",
+  "description": "وسط تلاتين دولة وأكتر: دوس على كل دول الجامعة العربية بس.",
+  "category": "geography",
+  "subcategory": "arab-world",
+  "tags": [
+    "الوطن العربي",
+    "الجامعة العربية"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Member_states_of_the_Arab_League"
+  ],
+  "lang": "ar-EG",
+  "format": "CLICKABLE",
+  "doc": {
+    "version": 1,
+    "format": "CLICKABLE",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 150,
+      "shuffleOptions": true
+    },
+    "pool": [
+      {
+        "id": "p0",
+        "text": "مصر"
+      },
+      {
+        "id": "p1",
+        "text": "السعودية"
+      },
+      {
+        "id": "p2",
+        "text": "العراق"
+      },
+      {
+        "id": "p3",
+        "text": "سوريا"
+      },
+      {
+        "id": "p4",
+        "text": "لبنان"
+      },
+      {
+        "id": "p5",
+        "text": "الأردن"
+      },
+      {
+        "id": "p6",
+        "text": "فلسطين"
+      },
+      {
+        "id": "p7",
+        "text": "الإمارات"
+      },
+      {
+        "id": "p8",
+        "text": "الكويت"
+      },
+      {
+        "id": "p9",
+        "text": "قطر"
+      },
+      {
+        "id": "p10",
+        "text": "البحرين"
+      },
+      {
+        "id": "p11",
+        "text": "عُمان"
+      },
+      {
+        "id": "p12",
+        "text": "اليمن"
+      },
+      {
+        "id": "p13",
+        "text": "السودان"
+      },
+      {
+        "id": "p14",
+        "text": "ليبيا"
+      },
+      {
+        "id": "p15",
+        "text": "تونس"
+      },
+      {
+        "id": "p16",
+        "text": "الجزائر"
+      },
+      {
+        "id": "p17",
+        "text": "المغرب"
+      },
+      {
+        "id": "p18",
+        "text": "موريتانيا"
+      },
+      {
+        "id": "p19",
+        "text": "الصومال"
+      },
+      {
+        "id": "p20",
+        "text": "جيبوتي"
+      },
+      {
+        "id": "p21",
+        "text": "جزر القمر"
+      },
+      {
+        "id": "p22",
+        "text": "إيران"
+      },
+      {
+        "id": "p23",
+        "text": "تركيا"
+      },
+      {
+        "id": "p24",
+        "text": "تشاد"
+      },
+      {
+        "id": "p25",
+        "text": "إريتريا"
+      },
+      {
+        "id": "p26",
+        "text": "إثيوبيا"
+      },
+      {
+        "id": "p27",
+        "text": "باكستان"
+      },
+      {
+        "id": "p28",
+        "text": "أفغانستان"
+      },
+      {
+        "id": "p29",
+        "text": "مالي"
+      },
+      {
+        "id": "p30",
+        "text": "السنغال"
+      },
+      {
+        "id": "p31",
+        "text": "إندونيسيا"
+      }
+    ],
+    "items": [
+      {
+        "id": "c0",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p0",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c1",
+        "prompt": {
+          "kind": "text",
+          "text": "السعودية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p1",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c2",
+        "prompt": {
+          "kind": "text",
+          "text": "العراق"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p2",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c3",
+        "prompt": {
+          "kind": "text",
+          "text": "سوريا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p3",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c4",
+        "prompt": {
+          "kind": "text",
+          "text": "لبنان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p4",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c5",
+        "prompt": {
+          "kind": "text",
+          "text": "الأردن"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p5",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c6",
+        "prompt": {
+          "kind": "text",
+          "text": "فلسطين"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p6",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c7",
+        "prompt": {
+          "kind": "text",
+          "text": "الإمارات"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p7",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c8",
+        "prompt": {
+          "kind": "text",
+          "text": "الكويت"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p8",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c9",
+        "prompt": {
+          "kind": "text",
+          "text": "قطر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p9",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c10",
+        "prompt": {
+          "kind": "text",
+          "text": "البحرين"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p10",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c11",
+        "prompt": {
+          "kind": "text",
+          "text": "عُمان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p11",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c12",
+        "prompt": {
+          "kind": "text",
+          "text": "اليمن"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p12",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c13",
+        "prompt": {
+          "kind": "text",
+          "text": "السودان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p13",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c14",
+        "prompt": {
+          "kind": "text",
+          "text": "ليبيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p14",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c15",
+        "prompt": {
+          "kind": "text",
+          "text": "تونس"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p15",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c16",
+        "prompt": {
+          "kind": "text",
+          "text": "الجزائر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p16",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c17",
+        "prompt": {
+          "kind": "text",
+          "text": "المغرب"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p17",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c18",
+        "prompt": {
+          "kind": "text",
+          "text": "موريتانيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p18",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "c19",
+        "prompt": {
+          "kind": "text",
+          "text": "الصومال"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p19",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "c20",
+        "prompt": {
+          "kind": "text",
+          "text": "جيبوتي"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p20",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "c21",
+        "prompt": {
+          "kind": "text",
+          "text": "جزر القمر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "poolOptionId": "p21",
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

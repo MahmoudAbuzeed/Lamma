@@ -1,0 +1,224 @@
+{
+  "title": "True or False?",
+  "description": "Science, nature and geography statements: true or false?",
+  "lang": "en",
+  "format": "MULTIPLE_CHOICE",
+  "category": "miscellaneous",
+  "subcategory": "general-knowledge",
+  "tags": [
+    "true or false",
+    "general knowledge"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Encyclopaedia Britannica",
+    "NASA",
+    "National Geographic",
+    "NOAA National Weather Service"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "true_false",
+      "allowedInputs": [
+        "true_false"
+      ],
+      "timeLimitSec": 150,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "The Sun is a star."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "Bats are mammals."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "Mount Everest is in the Himalayas."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "The Atlantic is the largest ocean on Earth."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "EASY",
+        "explanation": "The Pacific is the largest."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "Sydney is the capital of Australia."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "The capital is Canberra."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "A whale is a fish."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "Whales are mammals: they breathe air and feed their young milk."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "Spiders are insects."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "Spiders have eight legs; they are arachnids."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "Penguins are birds."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "They cannot fly, but they are excellent swimmers."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "Botanically, a tomato is a fruit."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "It grows from the flower and carries the seeds."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "Venus is the closest planet to the Sun."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "Mercury is the closest."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "Lightning never strikes the same place twice."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "Tall buildings are struck many times a year."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "Sound travels faster in water than in air."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "The Great Wall of China can be seen with the naked eye from the Moon."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "HARD",
+        "explanation": "A popular myth: the wall is far too narrow to see from that distance."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "An octopus has three hearts."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": true
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "The blood in your veins is blue."
+        },
+        "input": {
+          "kind": "true_false",
+          "correct": false
+        },
+        "difficulty": "HARD",
+        "explanation": "Blood is always red; veins only look blue through the skin."
+      }
+    ]
+  }
+}

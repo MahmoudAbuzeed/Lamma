@@ -1,0 +1,646 @@
+{
+  "title": "مسلسلات رمضان",
+  "description": "فاكر مسلسلات رمضان زمان؟ يلا نشوف ذاكرتك الدرامية.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "television",
+  "subcategory": "ramadan-series",
+  "tags": [
+    "party",
+    "رمضان",
+    "مسلسلات"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Wikipedia (ar): ليالي الحلمية",
+    "Wikipedia (ar): رأفت الهجان (مسلسل)",
+    "Wikipedia (ar): رفعت الجمال",
+    "Wikipedia (ar): أرابيسك (مسلسل)",
+    "Wikipedia (ar): لن أعيش في جلباب أبي (مسلسل)",
+    "Wikipedia (ar): عائلة الحاج متولي",
+    "Wikipedia (ar): الكبير أوي",
+    "Wikipedia (ar): يوميات ونيس",
+    "Wikipedia (ar): حديث الصباح والمساء (مسلسل)",
+    "Wikipedia (ar): زيزينيا (مسلسل)",
+    "Wikipedia (ar): بكار",
+    "Wikipedia (ar): بوجي وطمطم",
+    "Wikipedia (ar): فوازير رمضان",
+    "Wikipedia (ar): عمار الشريعي",
+    "Wikipedia (ar): محمد الحلو"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 300,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "rs1",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي كتب مسلسل \"ليالي الحلمية\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs1a",
+              "text": "أسامة أنور عكاشة"
+            },
+            {
+              "id": "rs1b",
+              "text": "وحيد حامد"
+            },
+            {
+              "id": "rs1c",
+              "text": "محفوظ عبد الرحمن"
+            },
+            {
+              "id": "rs1d",
+              "text": "يسري الجندي"
+            }
+          ],
+          "correctOptionId": "rs1a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "rs2",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي عمل دور \"سليم البدري\" في \"ليالي الحلمية\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs2a",
+              "text": "نور الشريف"
+            },
+            {
+              "id": "rs2b",
+              "text": "محمود عبد العزيز"
+            },
+            {
+              "id": "rs2c",
+              "text": "يحيى الفخراني"
+            },
+            {
+              "id": "rs2d",
+              "text": "فاروق الفيشاوي"
+            }
+          ],
+          "correctOptionId": "rs2c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "rs3",
+        "prompt": {
+          "kind": "text",
+          "text": "أول جزء من \"ليالي الحلمية\" اتعرض في أنهي عقد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs3a",
+              "text": "الثمانينات"
+            },
+            {
+              "id": "rs3b",
+              "text": "السبعينات"
+            },
+            {
+              "id": "rs3c",
+              "text": "التسعينات"
+            },
+            {
+              "id": "rs3d",
+              "text": "الألفينات"
+            }
+          ],
+          "correctOptionId": "rs3a"
+        },
+        "difficulty": "HARD",
+        "explanation": "أول جزء اتعرض سنة 1987."
+      },
+      {
+        "id": "rs4",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي غنى تتر \"ليالي الحلمية\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs4a",
+              "text": "علي الحجار"
+            },
+            {
+              "id": "rs4b",
+              "text": "محمد منير"
+            },
+            {
+              "id": "rs4c",
+              "text": "مدحت صالح"
+            },
+            {
+              "id": "rs4d",
+              "text": "محمد الحلو"
+            }
+          ],
+          "correctOptionId": "rs4d"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "rs5",
+        "prompt": {
+          "kind": "text",
+          "text": "مين بطل مسلسل \"رأفت الهجان\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs5a",
+              "text": "عادل إمام"
+            },
+            {
+              "id": "rs5b",
+              "text": "محمود عبد العزيز"
+            },
+            {
+              "id": "rs5c",
+              "text": "أحمد زكي"
+            },
+            {
+              "id": "rs5d",
+              "text": "نور الشريف"
+            }
+          ],
+          "correctOptionId": "rs5b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "rs6",
+        "prompt": {
+          "kind": "text",
+          "text": "شخصية \"رأفت الهجان\" مستوحاة من قصة حقيقية لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs6a",
+              "text": "رفعت الجمال"
+            },
+            {
+              "id": "rs6b",
+              "text": "جمعة الشوان"
+            },
+            {
+              "id": "rs6c",
+              "text": "أشرف مروان"
+            }
+          ],
+          "correctOptionId": "rs6a"
+        },
+        "difficulty": "HARD",
+        "explanation": "القصة الحقيقية لرفعت الجمال، والمسلسل من تأليف صالح مرسي."
+      },
+      {
+        "id": "rs7",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي عمل موسيقى \"رأفت الهجان\" المشهورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs7a",
+              "text": "عمر خيرت"
+            },
+            {
+              "id": "rs7b",
+              "text": "ياسر عبد الرحمن"
+            },
+            {
+              "id": "rs7c",
+              "text": "عمار الشريعي"
+            },
+            {
+              "id": "rs7d",
+              "text": "بليغ حمدي"
+            }
+          ],
+          "correctOptionId": "rs7c"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "rs8",
+        "prompt": {
+          "kind": "text",
+          "text": "مين بطل مسلسل \"أرابيسك\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs8a",
+              "text": "يحيى الفخراني"
+            },
+            {
+              "id": "rs8b",
+              "text": "محمود عبد العزيز"
+            },
+            {
+              "id": "rs8c",
+              "text": "صلاح السعدني"
+            },
+            {
+              "id": "rs8d",
+              "text": "ممدوح عبد العليم"
+            }
+          ],
+          "correctOptionId": "rs8c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "rs9",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي عمل دور \"عبد الغفور البرعي\" في \"لن أعيش في جلباب أبي\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs9a",
+              "text": "نور الشريف"
+            },
+            {
+              "id": "rs9b",
+              "text": "يحيى الفخراني"
+            },
+            {
+              "id": "rs9c",
+              "text": "صلاح السعدني"
+            },
+            {
+              "id": "rs9d",
+              "text": "حسن حسني"
+            }
+          ],
+          "correctOptionId": "rs9a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "rs10",
+        "prompt": {
+          "kind": "text",
+          "text": "مين بطل مسلسل \"عائلة الحاج متولي\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs10a",
+              "text": "محمود عبد العزيز"
+            },
+            {
+              "id": "rs10b",
+              "text": "يحيى الفخراني"
+            },
+            {
+              "id": "rs10c",
+              "text": "نور الشريف"
+            },
+            {
+              "id": "rs10d",
+              "text": "صلاح السعدني"
+            }
+          ],
+          "correctOptionId": "rs10c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "rs11",
+        "prompt": {
+          "kind": "text",
+          "text": "مين بطل مسلسل \"الكبير أوي\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs11a",
+              "text": "محمد سعد"
+            },
+            {
+              "id": "rs11b",
+              "text": "أحمد حلمي"
+            },
+            {
+              "id": "rs11c",
+              "text": "أحمد مكي"
+            },
+            {
+              "id": "rs11d",
+              "text": "هاني رمزي"
+            }
+          ],
+          "correctOptionId": "rs11c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "rs12",
+        "prompt": {
+          "kind": "text",
+          "text": "مين بطل مسلسل \"يوميات ونيس\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs12a",
+              "text": "يحيى الفخراني"
+            },
+            {
+              "id": "rs12b",
+              "text": "عادل إمام"
+            },
+            {
+              "id": "rs12c",
+              "text": "محمد صبحي"
+            },
+            {
+              "id": "rs12d",
+              "text": "سمير غانم"
+            }
+          ],
+          "correctOptionId": "rs12c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "rs13",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي عملت دور \"مايسة\" مرات ونيس في \"يوميات ونيس\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs13a",
+              "text": "عبلة كامل"
+            },
+            {
+              "id": "rs13b",
+              "text": "إسعاد يونس"
+            },
+            {
+              "id": "rs13c",
+              "text": "سعاد نصر"
+            },
+            {
+              "id": "rs13d",
+              "text": "سوسن بدر"
+            }
+          ],
+          "correctOptionId": "rs13c"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "rs14",
+        "prompt": {
+          "kind": "text",
+          "text": "مسلسل \"حديث الصباح والمساء\" مأخوذ عن رواية لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs14a",
+              "text": "نجيب محفوظ"
+            },
+            {
+              "id": "rs14b",
+              "text": "إحسان عبد القدوس"
+            },
+            {
+              "id": "rs14c",
+              "text": "يوسف إدريس"
+            },
+            {
+              "id": "rs14d",
+              "text": "توفيق الحكيم"
+            }
+          ],
+          "correctOptionId": "rs14a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "rs15",
+        "prompt": {
+          "kind": "text",
+          "text": "مسلسل \"زيزينيا\" بيدور في أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs15a",
+              "text": "القاهرة"
+            },
+            {
+              "id": "rs15b",
+              "text": "بورسعيد"
+            },
+            {
+              "id": "rs15c",
+              "text": "المنصورة"
+            },
+            {
+              "id": "rs15d",
+              "text": "الإسكندرية"
+            }
+          ],
+          "correctOptionId": "rs15d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "زيزينيا حي في الإسكندرية."
+      },
+      {
+        "id": "rs16",
+        "prompt": {
+          "kind": "text",
+          "text": "في كرتون \"بكار\"، إيه اسم المعزة صاحبته؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs16a",
+              "text": "زينب"
+            },
+            {
+              "id": "rs16b",
+              "text": "رشيدة"
+            },
+            {
+              "id": "rs16c",
+              "text": "فاطمة"
+            },
+            {
+              "id": "rs16d",
+              "text": "سعدية"
+            }
+          ],
+          "correctOptionId": "rs16b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "rs17",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي غنى أغنية تتر كرتون \"بكار\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs17a",
+              "text": "عمرو دياب"
+            },
+            {
+              "id": "rs17b",
+              "text": "محمد منير"
+            },
+            {
+              "id": "rs17c",
+              "text": "حميد الشاعري"
+            },
+            {
+              "id": "rs17d",
+              "text": "إيهاب توفيق"
+            }
+          ],
+          "correctOptionId": "rs17b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "rs18",
+        "prompt": {
+          "kind": "text",
+          "text": "مين صاحب عرايس \"بوجي وطمطم\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs18a",
+              "text": "محمود رحمي"
+            },
+            {
+              "id": "rs18b",
+              "text": "صلاح جاهين"
+            },
+            {
+              "id": "rs18c",
+              "text": "منى أبو النصر"
+            },
+            {
+              "id": "rs18d",
+              "text": "ناجي شاكر"
+            }
+          ],
+          "correctOptionId": "rs18a"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "rs19",
+        "prompt": {
+          "kind": "text",
+          "text": "مين النجم اللي قدم \"فوازير عمو فؤاد\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs19a",
+              "text": "فؤاد المهندس"
+            },
+            {
+              "id": "rs19b",
+              "text": "فؤاد خليل"
+            },
+            {
+              "id": "rs19c",
+              "text": "عبد المنعم مدبولي"
+            },
+            {
+              "id": "rs19d",
+              "text": "سمير غانم"
+            }
+          ],
+          "correctOptionId": "rs19a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "rs20",
+        "prompt": {
+          "kind": "text",
+          "text": "نيللي وشريهان ارتبط اسمهم في رمضان بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "rs20a",
+              "text": "برامج المقالب"
+            },
+            {
+              "id": "rs20b",
+              "text": "برامج الطبخ"
+            },
+            {
+              "id": "rs20c",
+              "text": "الفوازير"
+            },
+            {
+              "id": "rs20d",
+              "text": "المسلسلات الدينية"
+            }
+          ],
+          "correctOptionId": "rs20c"
+        },
+        "difficulty": "EASY"
+      }
+    ]
+  }
+}

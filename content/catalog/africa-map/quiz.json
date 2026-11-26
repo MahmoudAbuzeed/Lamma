@@ -1,0 +1,408 @@
+{
+  "title": "دول أفريقيا على الخريطة",
+  "description": "اتنين وعشرين دولة أفريقية مشهورة: لاقي كل واحدة على الخريطة.",
+  "lang": "ar-EG",
+  "format": "MAP",
+  "category": "geography",
+  "subcategory": "world",
+  "tags": [
+    "خريطة",
+    "أفريقيا"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_African_countries_by_area"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MAP",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 240,
+      "shuffleItems": true
+    },
+    "mapAssetId": "map-africa",
+    "regions": [
+      {
+        "id": "EG",
+        "svgId": "EG",
+        "label": "مصر"
+      },
+      {
+        "id": "DZ",
+        "svgId": "DZ",
+        "label": "الجزائر"
+      },
+      {
+        "id": "LY",
+        "svgId": "LY",
+        "label": "ليبيا"
+      },
+      {
+        "id": "SD",
+        "svgId": "SD",
+        "label": "السودان"
+      },
+      {
+        "id": "ZA",
+        "svgId": "ZA",
+        "label": "جنوب أفريقيا"
+      },
+      {
+        "id": "MG",
+        "svgId": "MG",
+        "label": "مدغشقر"
+      },
+      {
+        "id": "MA",
+        "svgId": "MA",
+        "label": "المغرب"
+      },
+      {
+        "id": "ET",
+        "svgId": "ET",
+        "label": "إثيوبيا"
+      },
+      {
+        "id": "NG",
+        "svgId": "NG",
+        "label": "نيجيريا"
+      },
+      {
+        "id": "CD",
+        "svgId": "CD",
+        "label": "الكونغو الديمقراطية"
+      },
+      {
+        "id": "KE",
+        "svgId": "KE",
+        "label": "كينيا"
+      },
+      {
+        "id": "TZ",
+        "svgId": "TZ",
+        "label": "تنزانيا"
+      },
+      {
+        "id": "SO",
+        "svgId": "SO",
+        "label": "الصومال"
+      },
+      {
+        "id": "TN",
+        "svgId": "TN",
+        "label": "تونس"
+      },
+      {
+        "id": "AO",
+        "svgId": "AO",
+        "label": "أنجولا"
+      },
+      {
+        "id": "ML",
+        "svgId": "ML",
+        "label": "مالي"
+      },
+      {
+        "id": "GH",
+        "svgId": "GH",
+        "label": "غانا"
+      },
+      {
+        "id": "SN",
+        "svgId": "SN",
+        "label": "السنغال"
+      },
+      {
+        "id": "CM",
+        "svgId": "CM",
+        "label": "الكاميرون"
+      },
+      {
+        "id": "ZW",
+        "svgId": "ZW",
+        "label": "زيمبابوي"
+      },
+      {
+        "id": "CI",
+        "svgId": "CI",
+        "label": "كوت ديفوار"
+      },
+      {
+        "id": "UG",
+        "svgId": "UG",
+        "label": "أوغندا"
+      }
+    ],
+    "items": [
+      {
+        "id": "a-eg",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "a-dz",
+        "prompt": {
+          "kind": "text",
+          "text": "الجزائر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "DZ",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "a-ly",
+        "prompt": {
+          "kind": "text",
+          "text": "ليبيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "LY",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "a-sd",
+        "prompt": {
+          "kind": "text",
+          "text": "السودان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SD",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "a-za",
+        "prompt": {
+          "kind": "text",
+          "text": "جنوب أفريقيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "ZA",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "a-mg",
+        "prompt": {
+          "kind": "text",
+          "text": "مدغشقر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "MG",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "a-ma",
+        "prompt": {
+          "kind": "text",
+          "text": "المغرب"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "MA",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "a-et",
+        "prompt": {
+          "kind": "text",
+          "text": "إثيوبيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "ET",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a-ng",
+        "prompt": {
+          "kind": "text",
+          "text": "نيجيريا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "NG",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a-cd",
+        "prompt": {
+          "kind": "text",
+          "text": "الكونغو الديمقراطية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "CD",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a-ke",
+        "prompt": {
+          "kind": "text",
+          "text": "كينيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "KE",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a-tz",
+        "prompt": {
+          "kind": "text",
+          "text": "تنزانيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "TZ",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a-so",
+        "prompt": {
+          "kind": "text",
+          "text": "الصومال"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SO",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a-tn",
+        "prompt": {
+          "kind": "text",
+          "text": "تونس"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "TN",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a-ao",
+        "prompt": {
+          "kind": "text",
+          "text": "أنجولا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "AO",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a-ml",
+        "prompt": {
+          "kind": "text",
+          "text": "مالي"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "ML",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a-gh",
+        "prompt": {
+          "kind": "text",
+          "text": "غانا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "GH",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "a-sn",
+        "prompt": {
+          "kind": "text",
+          "text": "السنغال"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SN",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "a-cm",
+        "prompt": {
+          "kind": "text",
+          "text": "الكاميرون"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "CM",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "a-zw",
+        "prompt": {
+          "kind": "text",
+          "text": "زيمبابوي"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "ZW",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "a-ci",
+        "prompt": {
+          "kind": "text",
+          "text": "كوت ديفوار"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "CI",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "a-ug",
+        "prompt": {
+          "kind": "text",
+          "text": "أوغندا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "UG",
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

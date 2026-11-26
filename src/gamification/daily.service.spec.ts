@@ -113,6 +113,28 @@ describe('DailyService', () => {
         );
     });
 
+    it('repeats the quiz shown longest ago when a month has used them all', async () => {
+      prisma.dailyDose.findUnique.mockResolvedValue(null);
+      prisma.mode.findUnique.mockResolvedValue({ id: 'classic-id' });
+      prisma.$queryRaw
+        .mockResolvedValueOnce([])
+        .mockResolvedValueOnce([{ id: 'q-old' }]);
+      prisma.dailyDose.create.mockResolvedValue({
+        quizId: 'q-old',
+        modeId: 'classic-id',
+      });
+      prisma.mission.findMany.mockResolvedValue([]);
+      await svc.today('en');
+      const [strings] = prisma.$queryRaw.mock.calls[1];
+      const sql = (strings as string[]).join('?');
+      expect(sql).toContain('MAX(d."date")');
+      expect(sql).toContain('ASC NULLS FIRST');
+      expect(sql).not.toContain("INTERVAL '30 days'");
+      expect(prisma.dailyDose.create).toHaveBeenCalledWith({
+        data: { date: DATE, lang: 'en', quizId: 'q-old', modeId: 'classic-id' },
+      });
+    });
+
     it('returns no dose when no quiz qualifies', async () => {
       prisma.dailyDose.findUnique.mockResolvedValue(null);
       prisma.mode.findUnique.mockResolvedValue({ id: 'classic-id' });

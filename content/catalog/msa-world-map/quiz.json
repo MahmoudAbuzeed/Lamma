@@ -1,0 +1,289 @@
+{
+  "title": "دول على خريطة العالم",
+  "description": "خمس عشرة دولة معروفة: أين تقع كل منها على الخريطة؟",
+  "lang": "ar",
+  "format": "MAP",
+  "category": "geography",
+  "subcategory": "world",
+  "tags": [
+    "خريطة",
+    "العالم"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "CIA World Factbook"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MAP",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 180,
+      "shuffleItems": true
+    },
+    "mapAssetId": "map-world",
+    "regions": [
+      {
+        "id": "US",
+        "svgId": "US",
+        "label": "الولايات المتحدة"
+      },
+      {
+        "id": "BR",
+        "svgId": "BR",
+        "label": "البرازيل"
+      },
+      {
+        "id": "CN",
+        "svgId": "CN",
+        "label": "الصين"
+      },
+      {
+        "id": "RU",
+        "svgId": "RU",
+        "label": "روسيا"
+      },
+      {
+        "id": "AU",
+        "svgId": "AU",
+        "label": "أستراليا"
+      },
+      {
+        "id": "CA",
+        "svgId": "CA",
+        "label": "كندا"
+      },
+      {
+        "id": "IN",
+        "svgId": "IN",
+        "label": "الهند"
+      },
+      {
+        "id": "EG",
+        "svgId": "EG",
+        "label": "مصر"
+      },
+      {
+        "id": "MX",
+        "svgId": "MX",
+        "label": "المكسيك"
+      },
+      {
+        "id": "AR",
+        "svgId": "AR",
+        "label": "الأرجنتين"
+      },
+      {
+        "id": "ZA",
+        "svgId": "ZA",
+        "label": "جنوب أفريقيا"
+      },
+      {
+        "id": "FR",
+        "svgId": "FR",
+        "label": "فرنسا"
+      },
+      {
+        "id": "JP",
+        "svgId": "JP",
+        "label": "اليابان"
+      },
+      {
+        "id": "TR",
+        "svgId": "TR",
+        "label": "تركيا"
+      },
+      {
+        "id": "ID",
+        "svgId": "ID",
+        "label": "إندونيسيا"
+      }
+    ],
+    "items": [
+      {
+        "id": "m-us",
+        "prompt": {
+          "kind": "text",
+          "text": "الولايات المتحدة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "US",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-br",
+        "prompt": {
+          "kind": "text",
+          "text": "البرازيل"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "BR",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-cn",
+        "prompt": {
+          "kind": "text",
+          "text": "الصين"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "CN",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-ru",
+        "prompt": {
+          "kind": "text",
+          "text": "روسيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "RU",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-au",
+        "prompt": {
+          "kind": "text",
+          "text": "أستراليا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "AU",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-ca",
+        "prompt": {
+          "kind": "text",
+          "text": "كندا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "CA",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-in",
+        "prompt": {
+          "kind": "text",
+          "text": "الهند"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "IN",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-eg",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-mx",
+        "prompt": {
+          "kind": "text",
+          "text": "المكسيك"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "MX",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-ar",
+        "prompt": {
+          "kind": "text",
+          "text": "الأرجنتين"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "AR",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-za",
+        "prompt": {
+          "kind": "text",
+          "text": "جنوب أفريقيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "ZA",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-fr",
+        "prompt": {
+          "kind": "text",
+          "text": "فرنسا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "FR",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-jp",
+        "prompt": {
+          "kind": "text",
+          "text": "اليابان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "JP",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "m-tr",
+        "prompt": {
+          "kind": "text",
+          "text": "تركيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "TR",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "m-id",
+        "prompt": {
+          "kind": "text",
+          "text": "إندونيسيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "ID",
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

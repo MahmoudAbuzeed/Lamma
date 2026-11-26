@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.15.0
+# Lamma mobile handoff (Flutter) — v0.16.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.15.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.16.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -14,7 +14,7 @@ What you receive:
 | `contracts/schemas/*.schema.json` | Quiz document, mode rules and room settings (JSON Schema 2020-12); generate Dart models from them. |
 | `contracts/events.md` | The Socket.IO event catalog with payloads, acks, error codes, phases and timing. |
 | `contracts/answer-match.md` + `contracts/vectors.json` | The typed-answer normalizer you port to Dart and the test vectors both sides must pass. |
-| `contracts/fixtures/*.json` | 50 golden quizzes, five per format, covering every prompt medium and answer input. They are seeded locally so you can render and play each one. |
+| `contracts/fixtures/*.json` | 50 golden quizzes, five per format, covering every prompt medium and answer input, with placeholder pictures. `npm run db:seed:fixtures` adds them to a local database when you need them (`npm run db:clean-test-content` removes them); the default seed loads the launch catalogue instead (`content/catalog`), the same quizzes production gets. |
 | `tools/reference-client`, `test/e2e/*.e2e-spec.ts` | Headless TypeScript clients that do everything the app does: the reference client plays every fixture, and the e2e suites (one per area, plus `socket-room`, `socket-match`, `socket-showdown`) show the exact request and event order for every route. |
 
 Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth · 4 REST conventions and
@@ -42,7 +42,7 @@ behind feature flags until the growth phase ends.
 | Room | A persistent social space with a host, players (up to 8 free, no limit on Pro) and spectators (up to 50), one LiveKit audio/video session, and zero or more matches. |
 | Match | One synchronized game inside a room (or a Showdown pair). Server-authoritative phases (section 8). |
 | Showdown | Real-time 1v1 on a quiz; the first correct answer takes the item. A scripted bot steps in when nobody is queued. |
-| Lab, picks | Publishing pipeline: DRAFT → REVIEW (AI pre-review) → LAB → CURATOR_PICK → EDITOR_PICK → FEATURED; side states UNLISTED, REMOVED. |
+| Lab, picks | Publishing pipeline: DRAFT → REVIEW (AI pre-review) → LAB → CURATOR_PICK → EDITOR_PICK → FEATURED; side states UNLISTED, REMOVED, and PRIVATE (a player's own pack, played only in rooms its author is in). |
 | Guest | A user created without an email to play before signing up; upgraded in place on Google or Apple sign-in, or by email through `auth/guest/upgrade`. |
 | Daily Dose | One quiz per day per language plus three missions. |
 
@@ -53,7 +53,7 @@ git clone <backend repo> && cd lamma-backend
 nvm use && npm install                                    # Node 20
 docker compose up -d postgres redis livekit               # Postgres 5434, Redis 6380, LiveKit 7880
 cp .env.example .env && npm run gen:jwt-keys >> .env && echo SEED_DEV_USERS=true >> .env
-npx prisma migrate dev && npm run db:seed                 # taxonomy, modes, badges, 50 golden quizzes, dev users
+npx prisma migrate dev && npm run db:seed                 # taxonomy, modes, badges, the launch catalogue, dev users
 npm run start:dev                                         # http://localhost:3100/api
 ```
 
@@ -225,7 +225,7 @@ format, prompt medium and input: `contracts/fixtures/*.json` (seeded locally; fi
 `GET /api/quizzes/:id` returns the card (title, author, `category` and `subcategory` objects,
 counts, `ratingSum` and `ratingCount`: compute the average yourself), `doc` (the
 **sanitized** published document), `answerKeys` (`{ salt, items: { [itemId]: hashedKey[] } }`),
-`modes` (compatible modes, official first), `preload[]` (resolved media URLs) and `myBest`
+`modes` (compatible modes, official first), `preload[]` (resolved media URLs, with the `attribution` credit to show beside a picture whose licence asks for one, else null) and `myBest`
 (per-mode best when signed in). The sanitized document never contains `answer`,
 `correctOptionId`, `correct`, `correctValue`, `correctPoint`, `correctEmoji`, `regionId`,
 `orderIndex`, `bucketId`, `gridCells`, `poolOptionId`, `explanation` or grid-cell answers.
@@ -235,8 +235,8 @@ are removed and `doc.media[]` is in an order unrelated to the items: never pair 
 picture by position. A quiz that was never published (only its author sees it) comes back with
 `doc`, `answerKeys` and `myBest` set to `null` and no `preload`.
 
-`GET /api/quizzes?lang=&format=&categoryId=&subcategoryId=&authorId=&difficulty=&sort=new|popular|rating|featured&cursor=&limit=`
-(`limit` 20 by default, at most 50) → `{ items, nextCursor }` of cards in the same shape.
+`GET /api/quizzes?lang=&format=&formats=&tag=&categoryId=&subcategoryId=&authorId=&difficulty=&sort=new|popular|rating|featured&cursor=&limit=`
+(`limit` 20 by default, at most 50; `formats` is a comma list that replaces `format`; `tag=party` lists the starter packs for parties) → `{ items, nextCursor }` of cards in the same shape.
 
 **Category on a card.** Every quiz card the API returns, full or light, carries `categoryId` and
 `category: { id, slug, nameAr, nameEn, icon } | null`: these cards, the studio's, search,
@@ -285,7 +285,7 @@ result. A quiz can disable `handwriting`/`voice` per item through `settings.allo
 
 | Format | Layout |
 |---|---|
-| CLASSIC | list; `columns` are extra columns (`item.columns[key]`, `hint` is the usual one); answered rows fill in; typed by default |
+| CLASSIC | list; `columns` are extra columns (`item.columns[key]`, `hint` is the usual one); answered rows fill in; typed by default. With `settings.layout: 'paged'` it is a set of questions instead: one at a time, a typed answer matches only the question shown, and the player may skip to the next open one |
 | MULTIPLE_CHOICE | one item at a time; options grid |
 | CLICKABLE | prompt list plus a shuffled chip pool; tapping the right chip fills the row |
 | PICTURE_CLICK | `image` with pinch-zoom; `regions[].shape` in image pixels (rect, polygon, circle) |
@@ -694,13 +694,17 @@ a new link. Setting a new picture deletes the asset it replaces, and `DELETE /ap
 the asset in use removes the picture, so use a dedicated upload for the avatar. A picture
 rejected by moderation never becomes `READY` and is refused with 400 `MEDIA_NOT_READY`.
 
+Quiz covers: a card's `coverMediaId` (set on catalogue quizzes) is shown through
+`<API>/api/media/<coverMediaId>/cover`, a public link that redirects (302) to the 800 px image and
+never expires, like the avatar link.
+
 ## 11. Studio
 
 ### 11.1 Drafts and publishing
 
 `POST /api/studio/quizzes { title, format, lang?, description?, categoryId?, subcategoryId?, tags?, difficulty?, doc? }`
 → card + `draftVersion` + `doc`. `GET /api/studio/quizzes/:id` → the full draft (answers
-included) plus `problems[]` (semantic validation to show inline). `PUT /api/studio/quizzes/:id/draft { doc?, title?, description?, categoryId?, subcategoryId?, tags?, difficulty?, defaultModeId? }`
+included) plus `problems[]` (semantic validation to show inline). `PUT /api/studio/quizzes/:id/draft { doc?, title?, description?, lang?, categoryId?, subcategoryId?, tags?, difficulty?, defaultModeId? }`
 (schema-validated; incomplete documents are allowed; autosave here; a document whose format does
 not match the quiz is 400 `INVALID_DOCUMENT` with `details[]`). Creating answers 403 `STUDIO_OFF`
 when the `studio` flag is off. `POST /api/studio/quizzes/:id/publish`
@@ -708,7 +712,12 @@ validates fully (400 `INVALID_DOCUMENT` with `errors[]`; 400 `NOTHING_TO_PUBLISH
 equals the live version, `QUIZ_HAS_NO_ITEMS` for a document without items), enforces the monthly
 quota by trust level on a quiz's first publish (403 `PUBLISH_QUOTA`; guests get
 `GUEST_RESTRICTED`), returns the quiz as `GET /api/quizzes/:id` would, and moves it to `REVIEW`
-(AI pre-review, minutes) then `LAB`, or straight to `LAB` without AI. `GET /api/studio/quizzes?q=`
+(AI pre-review, minutes) then `LAB`, or straight to `LAB` without AI. Publishing a draft with
+`{ visibility: 'private' }` makes it a private pack instead (`PRIVATE`): no review, no quota, never
+listed, playable by its author solo and in any room the author is in; at most 50 per player (403
+`PRIVATE_QUIZ_CAP`). `POST /api/studio/quizzes/:id/visibility { visibility: 'private'|'public' }`
+changes it later: going public is reviewed and counted like a first publish; going private works
+from `LAB` or `REVIEW` only (403 `QUIZ_CURATED`, `QUIZ_MODERATED`). `GET /api/studio/quizzes?q=`
 lists mine (author or collaborator, last edited first; `q` filters by title, case-insensitive
 substring); `DELETE /api/studio/quizzes/:id` removes (author only, collaborators get 403
 `NOT_QUIZ_AUTHOR`).
@@ -778,7 +787,7 @@ images are png, jpeg or webp up to 2 MB, audio up to 1.5 MB. With the `handwriti
 - Curation (users with roles): `GET /api/curation/me` (my roles), `GET /api/curation/queue`,
   `POST /api/curation/quizzes/:id/pick { type: CURATOR|EDITOR|FEATURED, note? }`,
   `DELETE …/pick/:type`, `POST /api/curation/apply { subcategoryId, note }`.
-- Discovery: `GET /api/search?q=&lang=&format=&categoryId=&limit=` (ranked, not paginated; `limit`
+- Discovery: `GET /api/search?q=&lang=&format=&formats=&categoryId=&limit=` (ranked, not paginated; `formats` a comma list; `limit`
   20 by default, at most 50; a `q` under two characters returns nothing) → `{ items, query }`,
   `GET /api/discover?lang=&country=` (`featured`, `popular`, `new`, `nearYou`, `forYou`),
   `GET /api/discover/random?lang=&format=&difficulty=` → one card (the level is a preference:
@@ -963,7 +972,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.12 | Open the app as a guest with no sign-in screen; a guest signs up by email and keeps the same account (`guest/upgrade`); a profile picture uploaded through media and set with `avatarMediaId` (`test/e2e/auth.e2e-spec.ts`, `media-files.e2e-spec.ts`). |
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
-| v0.15 (current) | A host chooses how many questions a game plays and the seconds per question (`itemCount`, `itemSeconds` on `room:start` or `nextItemCount` / `nextItemSeconds` in the room settings), and a party can be played as a table game (`partyFlow: 'table'`, `hostPlays: true`): the value travels with the answer, players who have answered see the others' answers, the host shows the answer from LOCKED, judges any row, shows the scores after every question, and the finale bets are put on the table before the last question (`test/e2e/socket-party-table.e2e-spec.ts`, `socket-party`, `rooms`). |
+| v0.16 (current) | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
+| v0.15 | A host chooses how many questions a game plays and the seconds per question (`itemCount`, `itemSeconds` on `room:start` or `nextItemCount` / `nextItemSeconds` in the room settings), and a party can be played as a table game (`partyFlow: 'table'`, `hostPlays: true`): the value travels with the answer, players who have answered see the others' answers, the host shows the answer from LOCKED, judges any row, shows the scores after every question, and the finale bets are put on the table before the last question (`test/e2e/socket-party-table.e2e-spec.ts`, `socket-party`, `rooms`). |
 
 Running the suites: `npm run test:e2e` (or one file: `npx jest --config test/jest-e2e.json
 --runInBand test/e2e/socket-match`) with Postgres and Redis from `docker compose`; no API process
@@ -987,6 +997,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `ROOM_SIZE_PLAN`, `AI_DRAFT_QUOTA`, `PAYMENTS_OFF` | plan | needs Pro, or checkout is not open yet |
 | `CHECKOUT_TARGET_REQUIRED`, `PLAN_NOT_FOUND`, `PASS_NOT_FOUND`, `NO_ACTIVE_SUBSCRIPTION`, `MANAGE_IN_STORE` | subscription | send `planSlug` or `passSlug`; unknown plan; unknown day pass; nothing to cancel; cancel in the store |
 | `GUEST_RESTRICTED`, `PUBLISH_QUOTA`, `INVALID_DOCUMENT`, `INVALID_MODE`, `COLLABORATOR_LIMIT` | studio | sign in to publish; monthly limit; validation `errors[]`; max 10 collaborators |
+| `PRIVATE_QUIZ_CAP`, `QUIZ_CURATED`, `QUIZ_MODERATED` | private packs | 50 private packs kept; a picked quiz cannot go private; a moderated quiz keeps its status |
 | `BINGO_CARD_REQUIRED`, `BINGO_POOL_TOO_SMALL`, `MODE_NOT_BINGO` | Bingo | deal a card first; pool under 2×2; wrong mode |
 | `DISPUTE_LIMIT`, `NOT_TYPED` | referee | 20 per day; only typed items |
 | `AI_UNAVAILABLE`, `SPEECH_UNAVAILABLE` | AI / speech | provider off or down; show the manual path |

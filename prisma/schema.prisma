@@ -470,6 +470,8 @@ enum QuizStatus {
   FEATURED
   UNLISTED
   REMOVED
+  // A player's own pack: playable only in rooms its author is in; never listed.
+  PRIVATE
 }
 
 model Quiz {

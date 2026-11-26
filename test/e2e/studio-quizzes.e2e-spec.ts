@@ -255,6 +255,15 @@ describe('studio quizzes (e2e)', () => {
         title: 'Only the title',
       });
       expect(titleOnly.body.doc.items).toHaveLength(doc.items.length);
+      const lang = await as(author).put(`/studio/quizzes/${d.id}/draft`, {
+        lang: 'en',
+      });
+      expect(lang.body.lang).toBe('en');
+      expectCoded(
+        await as(author).put(`/studio/quizzes/${d.id}/draft`, { lang: 'fr' }),
+        400,
+        'VALIDATION',
+      );
     });
 
     it('PUT rejects bad documents and unknown fields', async () => {

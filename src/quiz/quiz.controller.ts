@@ -26,6 +26,8 @@ import {
   SubmitPlayDto,
   BingoCardQuery,
   UpdateDraftDto,
+  PublishQuizDto,
+  QuizVisibilityDto,
   AddCollaboratorDto,
   DisputeDto,
   AnalyticsQuery,
@@ -173,9 +175,29 @@ export class StudioController {
   }
 
   @Post(':id/publish')
-  @ApiOperation({ summary: 'Validate and publish the draft version' })
-  publish(@CurrentUser('id') userId: string, @Param('id') id: string) {
-    return this.quizzes.publish(userId, id);
+  @ApiOperation({
+    summary:
+      'Validate and publish the draft version; `visibility: private` keeps it for the author’s rooms',
+  })
+  publish(
+    @CurrentUser('id') userId: string,
+    @Param('id') id: string,
+    @Body() dto: PublishQuizDto,
+  ) {
+    return this.quizzes.publish(userId, id, dto.visibility);
+  }
+
+  @Post(':id/visibility')
+  @ApiOperation({
+    summary:
+      'Make a published quiz private (author’s rooms only) or public (goes through review)',
+  })
+  visibility(
+    @CurrentUser('id') userId: string,
+    @Param('id') id: string,
+    @Body() dto: QuizVisibilityDto,
+  ) {
+    return this.quizzes.setVisibility(userId, id, dto.visibility);
   }
 
   @Delete(':id')

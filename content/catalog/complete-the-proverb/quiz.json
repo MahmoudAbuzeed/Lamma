@@ -1,0 +1,396 @@
+{
+  "title": "كمّل المثل",
+  "description": "إحنا نقول أول المثل وإنت تكمّله. أمثال ستك وجدك!",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "literature",
+  "subcategory": "proverbs",
+  "tags": [
+    "party",
+    "أمثال",
+    "أمثال شعبية"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "Wikipedia: الأمثال الشعبية المصرية",
+    "أحمد تيمور باشا: الأمثال العامية (1949)"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "«اللي اختشوا...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ماتوا",
+          "aliases": [
+            "ماتو"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "«القرد في عين أمه...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "غزال",
+          "aliases": []
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "«اللي على راسه بطحة...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بيحسس عليها",
+          "aliases": [
+            "يحسس عليها",
+            "بيحسس عليه"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "«الباب اللي يجيلك منه الريح...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "سده واستريح",
+          "aliases": [
+            "سدو واستريح",
+            "سده وارتاح"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "«اللي يعيش ياما...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "يشوف ياما",
+          "aliases": [
+            "ياما يشوف"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "«يا واخد القرد على ماله...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "يروح المال ويفضل القرد على حاله",
+          "aliases": [
+            "يروح المال ويبقى القرد على حاله",
+            "بكرة يروح المال ويفضل القرد على حاله",
+            "بكرة يروح المال ويبقى القرد على حاله",
+            "بكره يروح المال ويقعد القرد على حاله",
+            "يروح المال ويقعد القرد على حاله"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "«إن جالك الطوفان...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "حط ابنك تحت رجليك",
+          "aliases": [
+            "حط ابنك تحت رجلك",
+            "حط ولدك تحت رجليك"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "«إن كان حبيبك عسل...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ماتلحسوش كله",
+          "aliases": [
+            "ما تلحسوش كله",
+            "متلحسوش كله",
+            "ماتلحسهوش كله",
+            "ما تاكلوش كله"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "«الضرب في الميت...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "حرام",
+          "aliases": []
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "«اقلب القدرة على فمها...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "تطلع البنت لأمها",
+          "aliases": [
+            "تطلع البت لأمها",
+            "تطلع البنت لامها"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "«اللي حضّر العفريت...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "يصرفه",
+          "aliases": [
+            "لازم يصرفه",
+            "هو اللي يصرفه"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "«جت الحزينة تفرح...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ملقتلهاش مطرح",
+          "aliases": [
+            "مالقتلهاش مطرح",
+            "ما لقتلهاش مطرح",
+            "ملقيتلهاش مطرح",
+            "ما لقيتلهاش مطرح",
+            "ملقتش مطرح"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "«ابن الوز...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عوام",
+          "aliases": []
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "«يا بخت من بات مغلوب...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ولا باتش غالب",
+          "aliases": [
+            "وما باتش غالب",
+            "ولا بات غالب",
+            "ومباتش غالب"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "«إن فاتك الميري...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "اتمرمغ في ترابه",
+          "aliases": [
+            "اتمرغ في ترابه",
+            "تمرمغ في ترابه",
+            "اتمرمغ فى ترابه"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "الميري يعني الشغل في الحكومة."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "«طباخ السم...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بيدوقه",
+          "aliases": [
+            "يدوقه",
+            "بيدوقو"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "«اللي بيته من إزاز...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ميحدفش الناس بالطوب",
+          "aliases": [
+            "مايحدفش الناس بالطوب",
+            "ما يحدفش الناس بالطوب",
+            "مايرميش الناس بالطوب",
+            "ميرميش الناس بالطوب",
+            "ما يرميش الناس بالطوب"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "«على قد لحافك...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مد رجليك",
+          "aliases": [
+            "مد رجلك"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "«إيد لوحدها...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ماتسقفش",
+          "aliases": [
+            "ما تسقفش",
+            "متسقفش",
+            "متصقفش",
+            "ماتصقفش"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "«اللي ياكل على ضرسه...»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ينفع نفسه",
+          "aliases": []
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

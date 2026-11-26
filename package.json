@@ -24,6 +24,8 @@
     "db:migrate": "prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
     "db:seed": "prisma db seed",
+    "db:seed:fixtures": "ts-node -P tsconfig.seed.json prisma/tasks/seed-fixtures.ts",
+    "db:clean-test-content": "ts-node -P tsconfig.seed.json prisma/tasks/clean-test-content.ts",
     "db:migrate:seed": "prisma migrate deploy && prisma db seed",
     "db:studio": "prisma studio",
     "db:reset": "prisma migrate reset --force",

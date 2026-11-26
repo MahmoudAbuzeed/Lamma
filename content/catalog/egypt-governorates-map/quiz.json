@@ -1,0 +1,478 @@
+{
+  "title": "محافظات مصر على الخريطة",
+  "description": "محافظات مصر: تعرف تلاقي كل واحدة فين على الخريطة؟",
+  "lang": "ar-EG",
+  "format": "MAP",
+  "category": "geography",
+  "subcategory": "egypt",
+  "tags": [
+    "خريطة",
+    "مصر",
+    "محافظات"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Governorates_of_Egypt",
+    "https://en.wikipedia.org/wiki/ISO_3166-2:EG"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MAP",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 300,
+      "shuffleItems": true
+    },
+    "mapAssetId": "map-egypt-governorates",
+    "regions": [
+      {
+        "id": "EG-C",
+        "svgId": "EG-C",
+        "label": "القاهرة"
+      },
+      {
+        "id": "EG-ALX",
+        "svgId": "EG-ALX",
+        "label": "الإسكندرية"
+      },
+      {
+        "id": "EG-GZ",
+        "svgId": "EG-GZ",
+        "label": "الجيزة"
+      },
+      {
+        "id": "EG-MT",
+        "svgId": "EG-MT",
+        "label": "مطروح"
+      },
+      {
+        "id": "EG-WAD",
+        "svgId": "EG-WAD",
+        "label": "الوادي الجديد"
+      },
+      {
+        "id": "EG-BA",
+        "svgId": "EG-BA",
+        "label": "البحر الأحمر"
+      },
+      {
+        "id": "EG-SIN",
+        "svgId": "EG-SIN",
+        "label": "شمال سيناء"
+      },
+      {
+        "id": "EG-JS",
+        "svgId": "EG-JS",
+        "label": "جنوب سيناء"
+      },
+      {
+        "id": "EG-ASN",
+        "svgId": "EG-ASN",
+        "label": "أسوان"
+      },
+      {
+        "id": "EG-SUZ",
+        "svgId": "EG-SUZ",
+        "label": "السويس"
+      },
+      {
+        "id": "EG-PTS",
+        "svgId": "EG-PTS",
+        "label": "بورسعيد"
+      },
+      {
+        "id": "EG-IS",
+        "svgId": "EG-IS",
+        "label": "الإسماعيلية"
+      },
+      {
+        "id": "EG-FYM",
+        "svgId": "EG-FYM",
+        "label": "الفيوم"
+      },
+      {
+        "id": "EG-MN",
+        "svgId": "EG-MN",
+        "label": "المنيا"
+      },
+      {
+        "id": "EG-AST",
+        "svgId": "EG-AST",
+        "label": "أسيوط"
+      },
+      {
+        "id": "EG-SHG",
+        "svgId": "EG-SHG",
+        "label": "سوهاج"
+      },
+      {
+        "id": "EG-KN",
+        "svgId": "EG-KN",
+        "label": "قنا"
+      },
+      {
+        "id": "EG-DT",
+        "svgId": "EG-DT",
+        "label": "دمياط"
+      },
+      {
+        "id": "EG-BNS",
+        "svgId": "EG-BNS",
+        "label": "بني سويف"
+      },
+      {
+        "id": "EG-DK",
+        "svgId": "EG-DK",
+        "label": "الدقهلية"
+      },
+      {
+        "id": "EG-SHR",
+        "svgId": "EG-SHR",
+        "label": "الشرقية"
+      },
+      {
+        "id": "EG-GH",
+        "svgId": "EG-GH",
+        "label": "الغربية"
+      },
+      {
+        "id": "EG-MNF",
+        "svgId": "EG-MNF",
+        "label": "المنوفية"
+      },
+      {
+        "id": "EG-KB",
+        "svgId": "EG-KB",
+        "label": "القليوبية"
+      },
+      {
+        "id": "EG-KFS",
+        "svgId": "EG-KFS",
+        "label": "كفر الشيخ"
+      },
+      {
+        "id": "EG-BH",
+        "svgId": "EG-BH",
+        "label": "البحيرة"
+      }
+    ],
+    "items": [
+      {
+        "id": "g-c",
+        "prompt": {
+          "kind": "text",
+          "text": "القاهرة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-C",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g-alx",
+        "prompt": {
+          "kind": "text",
+          "text": "الإسكندرية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-ALX",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g-gz",
+        "prompt": {
+          "kind": "text",
+          "text": "الجيزة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-GZ",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g-mt",
+        "prompt": {
+          "kind": "text",
+          "text": "مطروح"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-MT",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g-wad",
+        "prompt": {
+          "kind": "text",
+          "text": "الوادي الجديد"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-WAD",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g-ba",
+        "prompt": {
+          "kind": "text",
+          "text": "البحر الأحمر"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-BA",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g-sin",
+        "prompt": {
+          "kind": "text",
+          "text": "شمال سيناء"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-SIN",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g-js",
+        "prompt": {
+          "kind": "text",
+          "text": "جنوب سيناء"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-JS",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g-asn",
+        "prompt": {
+          "kind": "text",
+          "text": "أسوان"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-ASN",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g-suz",
+        "prompt": {
+          "kind": "text",
+          "text": "السويس"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-SUZ",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g-pts",
+        "prompt": {
+          "kind": "text",
+          "text": "بورسعيد"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-PTS",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g-is",
+        "prompt": {
+          "kind": "text",
+          "text": "الإسماعيلية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-IS",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g-fym",
+        "prompt": {
+          "kind": "text",
+          "text": "الفيوم"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-FYM",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g-mn",
+        "prompt": {
+          "kind": "text",
+          "text": "المنيا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-MN",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g-ast",
+        "prompt": {
+          "kind": "text",
+          "text": "أسيوط"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-AST",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g-shg",
+        "prompt": {
+          "kind": "text",
+          "text": "سوهاج"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-SHG",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g-kn",
+        "prompt": {
+          "kind": "text",
+          "text": "قنا"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-KN",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g-dt",
+        "prompt": {
+          "kind": "text",
+          "text": "دمياط"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-DT",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g-bns",
+        "prompt": {
+          "kind": "text",
+          "text": "بني سويف"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-BNS",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g-dk",
+        "prompt": {
+          "kind": "text",
+          "text": "الدقهلية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-DK",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "g-shr",
+        "prompt": {
+          "kind": "text",
+          "text": "الشرقية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-SHR",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "g-gh",
+        "prompt": {
+          "kind": "text",
+          "text": "الغربية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-GH",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "g-mnf",
+        "prompt": {
+          "kind": "text",
+          "text": "المنوفية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-MNF",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "g-kb",
+        "prompt": {
+          "kind": "text",
+          "text": "القليوبية"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-KB",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "g-kfs",
+        "prompt": {
+          "kind": "text",
+          "text": "كفر الشيخ"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-KFS",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "g-bh",
+        "prompt": {
+          "kind": "text",
+          "text": "البحيرة"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG-BH",
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

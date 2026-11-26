@@ -25,7 +25,12 @@ import {
   type Item,
   type QuizDocument,
 } from './quiz-document';
-import { emptyDocument, estimateSeconds, QuizService } from './quiz.service';
+import {
+  emptyDocument,
+  estimateSeconds,
+  PRIVATE_QUIZ_CAP,
+  QuizService,
+} from './quiz.service';
 
 const FIXTURES = resolve(__dirname, '../../contracts/fixtures');
 const fixture = (id: string): QuizDocument =>
@@ -697,6 +702,149 @@ describe('QuizService', () => {
       expect(
         (flagOff.prisma.quiz.update as jest.Mock).mock.calls[0][0].data.status,
       ).toBe('LAB');
+    });
+  });
+
+  describe('list', () => {
+    it('filters by a tag and by several formats, and never lists a private pack', async () => {
+      const h = harness();
+      (h.prisma.quiz.findMany as jest.Mock).mockResolvedValue([]);
+      await h.service.list({
+        tag: 'party',
+        formats: ['CLASSIC', 'MULTIPLE_CHOICE'],
+        lang: 'ar-EG',
+      } as never);
+      const where = (h.prisma.quiz.findMany as jest.Mock).mock.calls[0][0]
+        .where;
+      expect(where).toMatchObject({
+        tags: { has: 'party' },
+        format: { in: ['CLASSIC', 'MULTIPLE_CHOICE'] },
+        lang: 'ar-EG',
+      });
+      expect(where.status.in).not.toContain('PRIVATE');
+    });
+  });
+
+  describe('private packs', () => {
+    it('a private publish skips review, the quota and the public date', async () => {
+      const h = harness({
+        quiz: { status: 'DRAFT', publishedAt: null },
+        aiAvailable: true,
+      });
+      (h.prisma.quiz.count as jest.Mock).mockResolvedValue(3);
+      await h.service.publish('author', 'q1', 'private');
+      const data = (h.prisma.quiz.update as jest.Mock).mock.calls[0][0].data;
+      expect(data).toMatchObject({
+        status: 'PRIVATE',
+        publishedVersion: 2,
+        draftVersion: 3,
+      });
+      expect(data.publishedAt).toBeUndefined();
+      // The only count is the private cap, never the monthly quota.
+      const where = (h.prisma.quiz.count as jest.Mock).mock.calls[0][0].where;
+      expect(where).toEqual({ authorId: 'author', status: 'PRIVATE' });
+      expect(h.queues.add).not.toHaveBeenCalled();
+      expect(h.gamification.onPublish).not.toHaveBeenCalled();
+    });
+
+    it('a player keeps at most the cap of private packs', async () => {
+      const h = harness({ quiz: { status: 'DRAFT', publishedAt: null } });
+      (h.prisma.quiz.count as jest.Mock).mockResolvedValue(PRIVATE_QUIZ_CAP);
+      const body = await expectCode(
+        h.service.publish('author', 'q1', 'private'),
+        ForbiddenException,
+        'PRIVATE_QUIZ_CAP',
+      );
+      expect(body.params).toEqual({ limit: PRIVATE_QUIZ_CAP });
+    });
+
+    it('re-publishing a private pack keeps it private, whatever is asked', async () => {
+      const h = harness({ quiz: { status: 'PRIVATE', publishedAt: null } });
+      await h.service.publish('author', 'q1');
+      const data = (h.prisma.quiz.update as jest.Mock).mock.calls[0][0].data;
+      expect(data.status).toBe('PRIVATE');
+      expect(h.prisma.quiz.count).not.toHaveBeenCalled();
+    });
+
+    it('going public counts as a first publish and goes through review', async () => {
+      const h = harness({
+        quiz: { status: 'PRIVATE', publishedAt: null },
+        aiAvailable: true,
+      });
+      (h.prisma.quiz.count as jest.Mock).mockResolvedValue(0);
+      await h.service.setVisibility('author', 'q1', 'public');
+      const data = (h.prisma.quiz.update as jest.Mock).mock.calls[0][0].data;
+      expect(data.status).toBe('REVIEW');
+      expect(data.publishedAt).toBeInstanceOf(Date);
+      expect(h.queues.add.mock.calls[0][2]).toEqual({
+        quizId: 'q1',
+        version: 1,
+      });
+      expect(h.gamification.onPublish).toHaveBeenCalledWith('author');
+
+      const full = harness({ quiz: { status: 'PRIVATE', publishedAt: null } });
+      (full.prisma.quiz.count as jest.Mock).mockResolvedValue(5);
+      await expectCode(
+        full.service.setVisibility('author', 'q1', 'public'),
+        ForbiddenException,
+        'PUBLISH_QUOTA',
+      );
+    });
+
+    it('a public quiz goes private from LAB or review, never from a pick or a moderation hide', async () => {
+      const lab = harness({ quiz: { status: 'LAB' } });
+      (lab.prisma.quiz.count as jest.Mock).mockResolvedValue(0);
+      await lab.service.setVisibility('author', 'q1', 'private');
+      expect(
+        (lab.prisma.quiz.update as jest.Mock).mock.calls[0][0].data,
+      ).toEqual({ status: 'PRIVATE' });
+
+      await expectCode(
+        harness({ quiz: { status: 'EDITOR_PICK' } }).service.setVisibility(
+          'author',
+          'q1',
+          'private',
+        ),
+        ForbiddenException,
+        'QUIZ_CURATED',
+      );
+      await expectCode(
+        harness({ quiz: { status: 'UNLISTED' } }).service.setVisibility(
+          'author',
+          'q1',
+          'public',
+        ),
+        ForbiddenException,
+        'QUIZ_MODERATED',
+      );
+      await expectCode(
+        harness({
+          quiz: { status: 'DRAFT', publishedVersion: 0 },
+        }).service.setVisibility('author', 'q1', 'private'),
+        BadRequestException,
+        'NOTHING_TO_PUBLISH',
+      );
+    });
+
+    it('asking for what a quiz already is changes nothing', async () => {
+      const priv = harness({ quiz: { status: 'PRIVATE', publishedAt: null } });
+      await priv.service.setVisibility('author', 'q1', 'private');
+      const pub = harness({ quiz: { status: 'FEATURED' } });
+      await pub.service.setVisibility('author', 'q1', 'public');
+      expect(priv.prisma.quiz.update).not.toHaveBeenCalled();
+      expect(pub.prisma.quiz.update).not.toHaveBeenCalled();
+    });
+
+    it('nobody but the author plays a private pack solo', async () => {
+      const h = harness({ quiz: { status: 'PRIVATE', publishedAt: null } });
+      await expectCode(
+        h.service.submitPlay('someone', 'q1', {
+          modeId: 'classic',
+          answers: [],
+        } as never),
+        NotFoundException,
+        'QUIZ_NOT_FOUND',
+      );
     });
   });
 

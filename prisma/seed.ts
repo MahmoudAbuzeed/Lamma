@@ -3,12 +3,9 @@ import { seedFeatureFlags } from './seed-feature-flags';
 import { seedCategories } from './seed-categories';
 import { seedModes } from './seed-modes';
 import { seedDevUsers } from './seed-dev-users';
-import {
-  seedFixtureMedia,
-  seedMapAssets,
-  writeFixtureMediaFiles,
-} from './seed-media';
-import { seedFixtures } from './seed-fixtures';
+import { seedMapAssets } from './seed-media';
+import { seedFixtureContent } from './seed-fixtures';
+import { seedCatalog } from './seed-catalog';
 import { seedSystemUsers } from './seed-system-users';
 import { seedBadges } from './seed-badges';
 
@@ -22,23 +19,15 @@ async function main() {
   await seedSystemUsers(prisma);
   await seedBadges(prisma);
   await seedDevUsers(prisma);
+  await seedCatalog(prisma);
 
-  // Golden fixtures are local/CI content, never production content.
-  const wantFixtures =
+  // Golden fixtures are contract test data with placeholder pictures: CI and
+  // the app's live tests ask for them; a dev database mirrors launch without.
+  if (
     process.env.NODE_ENV !== 'production' &&
-    (process.env.SEED_DEV_USERS === 'true' ||
-      process.env.SEED_FIXTURES === 'true');
-  if (wantFixtures) {
-    const admin = await prisma.user.findUnique({
-      where: { email: 'admin@dev.local' },
-      select: { id: true },
-    });
-    if (admin) {
-      await seedFixtureMedia(prisma, admin.id);
-      await writeFixtureMediaFiles();
-      await seedFixtures(prisma, admin.id);
-    }
-  }
+    process.env.SEED_FIXTURES === 'true'
+  )
+    await seedFixtureContent(prisma);
 }
 
 main()

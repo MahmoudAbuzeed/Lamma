@@ -1,0 +1,299 @@
+{
+  "title": "أعلام الدول",
+  "description": "تعرف علم كل دولة؟ عشر أعلام من كل القارات.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "geography",
+  "subcategory": "flags",
+  "tags": [
+    "أعلام"
+  ],
+  "difficulty": "EASY",
+  "status": "FEATURED",
+  "cover": "cover",
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 120,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "f1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-jp",
+          "text": "علم أي دولة ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f1b",
+              "text": "بنجلاديش"
+            },
+            {
+              "id": "f1c",
+              "text": "كوريا الجنوبية"
+            },
+            {
+              "id": "f1a",
+              "text": "اليابان"
+            }
+          ],
+          "correctOptionId": "f1a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-br",
+          "text": "علم أي دولة ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f2c",
+              "text": "كولومبيا"
+            },
+            {
+              "id": "f2a",
+              "text": "البرازيل"
+            },
+            {
+              "id": "f2b",
+              "text": "البرتغال"
+            }
+          ],
+          "correctOptionId": "f2a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-ca",
+          "text": "علم أي دولة ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f3a",
+              "text": "كندا"
+            },
+            {
+              "id": "f3b",
+              "text": "بيرو"
+            },
+            {
+              "id": "f3c",
+              "text": "سويسرا"
+            }
+          ],
+          "correctOptionId": "f3a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-it",
+          "text": "علم أي دولة ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f4b",
+              "text": "أيرلندا"
+            },
+            {
+              "id": "f4c",
+              "text": "المكسيك"
+            },
+            {
+              "id": "f4a",
+              "text": "إيطاليا"
+            }
+          ],
+          "correctOptionId": "f4a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-sa",
+          "text": "علم أي دولة ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f5c",
+              "text": "الجزائر"
+            },
+            {
+              "id": "f5a",
+              "text": "السعودية"
+            },
+            {
+              "id": "f5b",
+              "text": "باكستان"
+            }
+          ],
+          "correctOptionId": "f5a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-lb",
+          "text": "علم أي دولة ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f6a",
+              "text": "لبنان"
+            },
+            {
+              "id": "f6b",
+              "text": "سوريا"
+            },
+            {
+              "id": "f6c",
+              "text": "قبرص"
+            }
+          ],
+          "correctOptionId": "f6a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-tn",
+          "text": "علم أي دولة ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f7b",
+              "text": "تركيا"
+            },
+            {
+              "id": "f7c",
+              "text": "الجزائر"
+            },
+            {
+              "id": "f7a",
+              "text": "تونس"
+            }
+          ],
+          "correctOptionId": "f7a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-de",
+          "text": "علم أي دولة ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f8c",
+              "text": "إسبانيا"
+            },
+            {
+              "id": "f8a",
+              "text": "ألمانيا"
+            },
+            {
+              "id": "f8b",
+              "text": "بلجيكا"
+            }
+          ],
+          "correctOptionId": "f8a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-in",
+          "text": "علم أي دولة ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f9a",
+              "text": "الهند"
+            },
+            {
+              "id": "f9b",
+              "text": "النيجر"
+            },
+            {
+              "id": "f9c",
+              "text": "أيرلندا"
+            }
+          ],
+          "correctOptionId": "f9a"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "f10",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-kr",
+          "text": "علم أي دولة ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f10b",
+              "text": "اليابان"
+            },
+            {
+              "id": "f10c",
+              "text": "تايوان"
+            },
+            {
+              "id": "f10a",
+              "text": "كوريا الجنوبية"
+            }
+          ],
+          "correctOptionId": "f10a"
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

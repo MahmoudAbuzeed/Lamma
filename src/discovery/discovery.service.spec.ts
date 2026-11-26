@@ -111,6 +111,20 @@ describe('DiscoveryService', () => {
       expect(values).toContain('%cairo%');
     });
 
+    it('takes several formats at once, or none', async () => {
+      const { service, prisma } = setup();
+      await service.search('cairo', {
+        formats: ['CLASSIC', 'MULTIPLE_CHOICE'],
+      });
+      const { text, values } = sqlOf(prisma.$queryRaw.mock.calls[0]);
+      expect(text).toContain('= ANY(');
+      expect(values).toContainEqual(['CLASSIC', 'MULTIPLE_CHOICE']);
+      await service.search('cairo', { formats: [] });
+      expect(sqlOf(prisma.$queryRaw.mock.calls[1]).values).not.toContainEqual(
+        [],
+      );
+    });
+
     it('nests the author fields into an author object', async () => {
       const { service, prisma } = setup();
       prisma.$queryRaw.mockResolvedValue([row('q1', { score: 0.9 })]);

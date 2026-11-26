@@ -1,0 +1,289 @@
+{
+  "title": "Countries on the World Map",
+  "description": "Find fifteen well-known countries on the world map.",
+  "lang": "en",
+  "format": "MAP",
+  "category": "geography",
+  "subcategory": "world",
+  "tags": [
+    "map",
+    "world"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "CIA World Factbook"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MAP",
+    "settings": {
+      "defaultInput": "tap_region",
+      "allowedInputs": [
+        "tap_region"
+      ],
+      "timeLimitSec": 180,
+      "shuffleItems": true
+    },
+    "mapAssetId": "map-world",
+    "regions": [
+      {
+        "id": "US",
+        "svgId": "US",
+        "label": "United States"
+      },
+      {
+        "id": "BR",
+        "svgId": "BR",
+        "label": "Brazil"
+      },
+      {
+        "id": "CN",
+        "svgId": "CN",
+        "label": "China"
+      },
+      {
+        "id": "RU",
+        "svgId": "RU",
+        "label": "Russia"
+      },
+      {
+        "id": "AU",
+        "svgId": "AU",
+        "label": "Australia"
+      },
+      {
+        "id": "CA",
+        "svgId": "CA",
+        "label": "Canada"
+      },
+      {
+        "id": "IN",
+        "svgId": "IN",
+        "label": "India"
+      },
+      {
+        "id": "EG",
+        "svgId": "EG",
+        "label": "Egypt"
+      },
+      {
+        "id": "MX",
+        "svgId": "MX",
+        "label": "Mexico"
+      },
+      {
+        "id": "AR",
+        "svgId": "AR",
+        "label": "Argentina"
+      },
+      {
+        "id": "ZA",
+        "svgId": "ZA",
+        "label": "South Africa"
+      },
+      {
+        "id": "SA",
+        "svgId": "SA",
+        "label": "Saudi Arabia"
+      },
+      {
+        "id": "GB",
+        "svgId": "GB",
+        "label": "United Kingdom"
+      },
+      {
+        "id": "JP",
+        "svgId": "JP",
+        "label": "Japan"
+      },
+      {
+        "id": "ES",
+        "svgId": "ES",
+        "label": "Spain"
+      }
+    ],
+    "items": [
+      {
+        "id": "m-us",
+        "prompt": {
+          "kind": "text",
+          "text": "United States"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "US",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-br",
+        "prompt": {
+          "kind": "text",
+          "text": "Brazil"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "BR",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-cn",
+        "prompt": {
+          "kind": "text",
+          "text": "China"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "CN",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-ru",
+        "prompt": {
+          "kind": "text",
+          "text": "Russia"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "RU",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-au",
+        "prompt": {
+          "kind": "text",
+          "text": "Australia"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "AU",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-ca",
+        "prompt": {
+          "kind": "text",
+          "text": "Canada"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "CA",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "m-in",
+        "prompt": {
+          "kind": "text",
+          "text": "India"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "IN",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-eg",
+        "prompt": {
+          "kind": "text",
+          "text": "Egypt"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "EG",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-mx",
+        "prompt": {
+          "kind": "text",
+          "text": "Mexico"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "MX",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-ar",
+        "prompt": {
+          "kind": "text",
+          "text": "Argentina"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "AR",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-za",
+        "prompt": {
+          "kind": "text",
+          "text": "South Africa"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "ZA",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-sa",
+        "prompt": {
+          "kind": "text",
+          "text": "Saudi Arabia"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "SA",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "m-gb",
+        "prompt": {
+          "kind": "text",
+          "text": "United Kingdom"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "GB",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "m-jp",
+        "prompt": {
+          "kind": "text",
+          "text": "Japan"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "JP",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "m-es",
+        "prompt": {
+          "kind": "text",
+          "text": "Spain"
+        },
+        "input": {
+          "kind": "tap_region"
+        },
+        "regionId": "ES",
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

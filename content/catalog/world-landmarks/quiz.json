@@ -1,0 +1,395 @@
+{
+  "title": "معالم العالم",
+  "description": "لفة حوالين العالم في صور: تعرف المعلم ده فين؟",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "geography",
+  "subcategory": "world",
+  "tags": [
+    "معالم",
+    "سفر"
+  ],
+  "difficulty": "EASY",
+  "status": "FEATURED",
+  "cover": "taj-mahal",
+  "sources": [
+    "Wikipedia: Eiffel Tower",
+    "Wikipedia: Petra",
+    "Wikipedia: Al-Khazneh",
+    "Wikipedia: Burj Khalifa",
+    "Wikipedia: Taj Mahal",
+    "Wikipedia: Colosseum",
+    "Wikipedia: Great Wall of China",
+    "Wikipedia: Statue of Liberty",
+    "Wikipedia: Big Ben",
+    "Wikipedia: Sydney Opera House",
+    "Wikipedia: Machu Picchu",
+    "Wikipedia: Leaning Tower of Pisa"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 180,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "wl1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "eiffel",
+          "text": "البرج ده في أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "wl1a",
+              "text": "باريس"
+            },
+            {
+              "id": "wl1b",
+              "text": "لندن"
+            },
+            {
+              "id": "wl1c",
+              "text": "روما"
+            },
+            {
+              "id": "wl1d",
+              "text": "مدريد"
+            }
+          ],
+          "correctOptionId": "wl1a"
+        },
+        "difficulty": "EASY",
+        "explanation": "برج إيفل، اتبنى سنة 1889."
+      },
+      {
+        "id": "wl2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "petra",
+          "text": "المكان ده موجود في أنهي دولة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "wl2a",
+              "text": "مصر"
+            },
+            {
+              "id": "wl2b",
+              "text": "الأردن"
+            },
+            {
+              "id": "wl2c",
+              "text": "سوريا"
+            },
+            {
+              "id": "wl2d",
+              "text": "لبنان"
+            }
+          ],
+          "correctOptionId": "wl2b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ده مبنى الخزنة في البتراء، المدينة اللي نحتها الأنباط في الصخر."
+      },
+      {
+        "id": "wl3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "burj-khalifa",
+          "text": "البرج العالي ده في أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "wl3a",
+              "text": "الدوحة"
+            },
+            {
+              "id": "wl3b",
+              "text": "دبي"
+            },
+            {
+              "id": "wl3c",
+              "text": "الرياض"
+            },
+            {
+              "id": "wl3d",
+              "text": "أبوظبي"
+            }
+          ],
+          "correctOptionId": "wl3b"
+        },
+        "difficulty": "EASY",
+        "explanation": "برج خليفة، اتفتح سنة 2010."
+      },
+      {
+        "id": "wl4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "taj-mahal",
+          "text": "المبنى ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "wl4a",
+              "text": "المسجد الأزرق"
+            },
+            {
+              "id": "wl4b",
+              "text": "تاج محل"
+            },
+            {
+              "id": "wl4c",
+              "text": "قصر الحمراء"
+            },
+            {
+              "id": "wl4d",
+              "text": "آيا صوفيا"
+            }
+          ],
+          "correctOptionId": "wl4b"
+        },
+        "difficulty": "EASY",
+        "explanation": "بناه الإمبراطور المغولي شاه جهان في مدينة أجرا بالهند تخليدًا لذكرى زوجته ممتاز محل."
+      },
+      {
+        "id": "wl5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "colosseum",
+          "text": "المعلم ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "wl5a",
+              "text": "الكولوسيوم"
+            },
+            {
+              "id": "wl5b",
+              "text": "البارثينون"
+            },
+            {
+              "id": "wl5c",
+              "text": "البانثيون"
+            },
+            {
+              "id": "wl5d",
+              "text": "قوس النصر"
+            }
+          ],
+          "correctOptionId": "wl5a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مدرج روماني قديم في روما، اتبنى في القرن الأول الميلادي."
+      },
+      {
+        "id": "wl6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "great-wall",
+          "text": "السور ده في أنهي دولة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "wl6a",
+              "text": "اليابان"
+            },
+            {
+              "id": "wl6b",
+              "text": "الهند"
+            },
+            {
+              "id": "wl6c",
+              "text": "الصين"
+            },
+            {
+              "id": "wl6d",
+              "text": "كوريا الجنوبية"
+            }
+          ],
+          "correctOptionId": "wl6c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "wl7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "liberty",
+          "text": "التمثال ده في أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "wl7a",
+              "text": "نيويورك"
+            },
+            {
+              "id": "wl7b",
+              "text": "واشنطن"
+            },
+            {
+              "id": "wl7c",
+              "text": "شيكاغو"
+            },
+            {
+              "id": "wl7d",
+              "text": "لوس أنجلوس"
+            }
+          ],
+          "correctOptionId": "wl7a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "تمثال الحرية، هدية من فرنسا للولايات المتحدة واتفتح سنة 1886."
+      },
+      {
+        "id": "wl8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "big-ben",
+          "text": "البرج ده في أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "wl8a",
+              "text": "باريس"
+            },
+            {
+              "id": "wl8b",
+              "text": "لندن"
+            },
+            {
+              "id": "wl8c",
+              "text": "برلين"
+            },
+            {
+              "id": "wl8d",
+              "text": "فيينا"
+            }
+          ],
+          "correctOptionId": "wl8b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ده برج الساعة اللي جنب مبنى البرلمان البريطاني، ومشهور باسم بيج بن، وهو أصلًا اسم الجرس الكبير اللي جواه."
+      },
+      {
+        "id": "wl9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "sydney-opera",
+          "text": "المبنى ده في أنهي دولة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "wl9a",
+              "text": "أستراليا"
+            },
+            {
+              "id": "wl9b",
+              "text": "نيوزيلندا"
+            },
+            {
+              "id": "wl9c",
+              "text": "كندا"
+            },
+            {
+              "id": "wl9d",
+              "text": "جنوب أفريقيا"
+            }
+          ],
+          "correctOptionId": "wl9a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "دار أوبرا سيدني."
+      },
+      {
+        "id": "wl10",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "machu-picchu",
+          "text": "الآثار دي في أنهي دولة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "wl10a",
+              "text": "المكسيك"
+            },
+            {
+              "id": "wl10b",
+              "text": "البرازيل"
+            },
+            {
+              "id": "wl10c",
+              "text": "تشيلي"
+            },
+            {
+              "id": "wl10d",
+              "text": "بيرو"
+            }
+          ],
+          "correctOptionId": "wl10d"
+        },
+        "difficulty": "HARD",
+        "explanation": "ماتشو بيتشو، مدينة من حضارة الإنكا فوق جبال الأنديز."
+      },
+      {
+        "id": "wl11",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "pisa",
+          "text": "البرج المايل ده في أنهي دولة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "wl11a",
+              "text": "إيطاليا"
+            },
+            {
+              "id": "wl11b",
+              "text": "إسبانيا"
+            },
+            {
+              "id": "wl11c",
+              "text": "اليونان"
+            },
+            {
+              "id": "wl11d",
+              "text": "فرنسا"
+            }
+          ],
+          "correctOptionId": "wl11a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "برج بيزا، وميله بسبب إن الأرض اللي تحته طرية."
+      }
+    ]
+  }
+}

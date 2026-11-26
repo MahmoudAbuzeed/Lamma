@@ -1,0 +1,426 @@
+{
+  "title": "الحيوانات",
+  "description": "من الصحرا للمحيط: تعرف الحيوان ده من صورته؟",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "science",
+  "subcategory": "biology",
+  "tags": [
+    "حيوانات",
+    "طبيعة"
+  ],
+  "difficulty": "EASY",
+  "status": "EDITOR_PICK",
+  "cover": "giraffe",
+  "sources": [
+    "Wikipedia: Dromedary",
+    "Wikipedia: Giraffe",
+    "Wikipedia: Great white pelican",
+    "Wikipedia: Hippopotamus",
+    "Wikipedia: Greater flamingo",
+    "Wikipedia: Common octopus",
+    "Wikipedia: Panther chameleon",
+    "Wikipedia: Eastern grey kangaroo",
+    "Wikipedia: Indian peafowl",
+    "Wikipedia: Red panda",
+    "Wikipedia: Sloth",
+    "Wikipedia: Emperor penguin"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 180,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "an1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "camel",
+          "text": "الحيوان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "an1a",
+              "text": "حصان"
+            },
+            {
+              "id": "an1b",
+              "text": "جمل"
+            },
+            {
+              "id": "an1c",
+              "text": "لاما"
+            },
+            {
+              "id": "an1d",
+              "text": "حمار"
+            }
+          ],
+          "correctOptionId": "an1b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "an2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "giraffe",
+          "text": "الحيوان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "an2a",
+              "text": "زرافة"
+            },
+            {
+              "id": "an2b",
+              "text": "حمار وحشي"
+            },
+            {
+              "id": "an2c",
+              "text": "غزال"
+            },
+            {
+              "id": "an2d",
+              "text": "ظبي"
+            }
+          ],
+          "correctOptionId": "an2a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الزرافة أطول حيوان عايش على الأرض."
+      },
+      {
+        "id": "an3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "pelican",
+          "text": "الطائر ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "an3a",
+              "text": "البط"
+            },
+            {
+              "id": "an3b",
+              "text": "النورس"
+            },
+            {
+              "id": "an3c",
+              "text": "البجع (البليكان)"
+            },
+            {
+              "id": "an3d",
+              "text": "اللقلق"
+            }
+          ],
+          "correctOptionId": "an3c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البجع منقاره طويل وتحته كيس جلد بيلم بيه السمك."
+      },
+      {
+        "id": "an4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hippo",
+          "text": "الحيوان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "an4a",
+              "text": "وحيد القرن"
+            },
+            {
+              "id": "an4b",
+              "text": "الفيل"
+            },
+            {
+              "id": "an4c",
+              "text": "فرس النهر"
+            },
+            {
+              "id": "an4d",
+              "text": "الجاموس"
+            }
+          ],
+          "correctOptionId": "an4c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "an5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flamingo",
+          "text": "الطائر ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "an5a",
+              "text": "الفلامنجو (النحام)"
+            },
+            {
+              "id": "an5b",
+              "text": "اللقلق"
+            },
+            {
+              "id": "an5c",
+              "text": "مالك الحزين"
+            },
+            {
+              "id": "an5d",
+              "text": "الطاووس"
+            }
+          ],
+          "correctOptionId": "an5a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لونه الوردي جاي من الأكل اللي بياكله زي الطحالب والقشريات الصغيرة."
+      },
+      {
+        "id": "an6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "octopus",
+          "text": "الحيوان البحري ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "an6a",
+              "text": "حبار"
+            },
+            {
+              "id": "an6b",
+              "text": "قنديل البحر"
+            },
+            {
+              "id": "an6c",
+              "text": "نجم البحر"
+            },
+            {
+              "id": "an6d",
+              "text": "أخطبوط"
+            }
+          ],
+          "correctOptionId": "an6d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الأخطبوط عنده 8 أذرع و3 قلوب."
+      },
+      {
+        "id": "an7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "chameleon",
+          "text": "الحيوان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "an7a",
+              "text": "سحلية الإغوانة"
+            },
+            {
+              "id": "an7b",
+              "text": "تمساح"
+            },
+            {
+              "id": "an7c",
+              "text": "ضفدع"
+            },
+            {
+              "id": "an7d",
+              "text": "حرباء"
+            }
+          ],
+          "correctOptionId": "an7d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الحرباء بتقدر تغير لونها، وكل عين فيها بتتحرك لوحدها."
+      },
+      {
+        "id": "an8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "kangaroo",
+          "text": "الحيوان ده عايش أصلًا في أنهي قارة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "an8a",
+              "text": "أفريقيا"
+            },
+            {
+              "id": "an8b",
+              "text": "أستراليا"
+            },
+            {
+              "id": "an8c",
+              "text": "أمريكا الجنوبية"
+            },
+            {
+              "id": "an8d",
+              "text": "آسيا"
+            }
+          ],
+          "correctOptionId": "an8b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الكنغر من الجرابيات، والأم بتشيل صغيرها في جراب على بطنها."
+      },
+      {
+        "id": "an9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "peacock",
+          "text": "الطائر ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "an9a",
+              "text": "الطاووس"
+            },
+            {
+              "id": "an9b",
+              "text": "الديك الرومي"
+            },
+            {
+              "id": "an9c",
+              "text": "الببغاء"
+            },
+            {
+              "id": "an9d",
+              "text": "الحبارى"
+            }
+          ],
+          "correctOptionId": "an9a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الديل الملون الطويل ده بيبقى عند الذكر بس."
+      },
+      {
+        "id": "an10",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "red-panda",
+          "text": "الحيوان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "an10a",
+              "text": "الباندا الحمرا"
+            },
+            {
+              "id": "an10b",
+              "text": "الراكون"
+            },
+            {
+              "id": "an10c",
+              "text": "الثعلب"
+            },
+            {
+              "id": "an10d",
+              "text": "القط البري"
+            }
+          ],
+          "correctOptionId": "an10a"
+        },
+        "difficulty": "HARD",
+        "explanation": "مع إن اسمها باندا، ليها فصيلة لوحدها ومش قريبة قوي من الباندا العملاقة."
+      },
+      {
+        "id": "an11",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "sloth",
+          "text": "الحيوان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "an11a",
+              "text": "القرد"
+            },
+            {
+              "id": "an11b",
+              "text": "الكوالا"
+            },
+            {
+              "id": "an11c",
+              "text": "الدب"
+            },
+            {
+              "id": "an11d",
+              "text": "الكسلان"
+            }
+          ],
+          "correctOptionId": "an11d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "من أبطأ الثدييات، وبيقضي أغلب وقته متشعلق في الشجر."
+      },
+      {
+        "id": "an12",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "penguin",
+          "text": "البطريق ده عايش في أنهي مكان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "an12a",
+              "text": "القطب الشمالي"
+            },
+            {
+              "id": "an12b",
+              "text": "جرينلاند"
+            },
+            {
+              "id": "an12c",
+              "text": "سيبيريا"
+            },
+            {
+              "id": "an12d",
+              "text": "القارة القطبية الجنوبية"
+            }
+          ],
+          "correctOptionId": "an12d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ده البطريق الإمبراطوري، أكبر أنواع البطاريق، وعايش في القارة القطبية الجنوبية بس."
+      }
+    ]
+  }
+}

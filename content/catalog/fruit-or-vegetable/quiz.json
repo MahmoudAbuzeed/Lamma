@@ -1,0 +1,235 @@
+{
+  "title": "فاكهة ولا خضار؟",
+  "description": "حط كل حاجة في مكانها: سلة الفاكهة ولا سلة الخضار.",
+  "category": "food",
+  "subcategory": "egyptian-food",
+  "tags": [
+    "أكل",
+    "فاكهة",
+    "خضار"
+  ],
+  "difficulty": "EASY",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_culinary_fruits",
+    "https://en.wikipedia.org/wiki/List_of_vegetables"
+  ],
+  "lang": "ar-EG",
+  "format": "SORTABLE",
+  "doc": {
+    "version": 1,
+    "format": "SORTABLE",
+    "settings": {
+      "defaultInput": "drag_bucket",
+      "allowedInputs": [
+        "drag_bucket"
+      ],
+      "timeLimitSec": 60,
+      "shuffleItems": true
+    },
+    "buckets": [
+      {
+        "id": "fruit",
+        "text": "فاكهة"
+      },
+      {
+        "id": "veg",
+        "text": "خضار"
+      }
+    ],
+    "items": [
+      {
+        "id": "s0",
+        "prompt": {
+          "kind": "text",
+          "text": "تفاح"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "fruit",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s1",
+        "prompt": {
+          "kind": "text",
+          "text": "موز"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "fruit",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s2",
+        "prompt": {
+          "kind": "text",
+          "text": "مانجا"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "fruit",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s3",
+        "prompt": {
+          "kind": "text",
+          "text": "عنب"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "fruit",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s4",
+        "prompt": {
+          "kind": "text",
+          "text": "فراولة"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "fruit",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "s5",
+        "prompt": {
+          "kind": "text",
+          "text": "رمان"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "fruit",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "s6",
+        "prompt": {
+          "kind": "text",
+          "text": "جوافة"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "fruit",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "s7",
+        "prompt": {
+          "kind": "text",
+          "text": "تين"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "fruit",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "s8",
+        "prompt": {
+          "kind": "text",
+          "text": "جزر"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "veg",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s9",
+        "prompt": {
+          "kind": "text",
+          "text": "بطاطس"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "veg",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s10",
+        "prompt": {
+          "kind": "text",
+          "text": "بصل"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "veg",
+        "difficulty": "EASY"
+      },
+      {
+        "id": "s11",
+        "prompt": {
+          "kind": "text",
+          "text": "سبانخ"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "veg",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "s12",
+        "prompt": {
+          "kind": "text",
+          "text": "خس"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "veg",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "s13",
+        "prompt": {
+          "kind": "text",
+          "text": "كرنب"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "veg",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "s14",
+        "prompt": {
+          "kind": "text",
+          "text": "قرنبيط"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "veg",
+        "difficulty": "HARD"
+      },
+      {
+        "id": "s15",
+        "prompt": {
+          "kind": "text",
+          "text": "فجل"
+        },
+        "input": {
+          "kind": "drag_bucket"
+        },
+        "bucketId": "veg",
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

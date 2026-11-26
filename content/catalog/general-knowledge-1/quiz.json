@@ -1,0 +1,367 @@
+{
+  "title": "معلومات عامة 1",
+  "description": "أسئلة سريعة من كل حتة: علوم وجغرافيا وتاريخ. تنفع للحفلة.",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "miscellaneous",
+  "subcategory": "general-knowledge",
+  "tags": [
+    "party",
+    "معلومات عامة"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "أطول نهر في أفريقيا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "النيل",
+          "aliases": [
+            "نهر النيل",
+            "Nile"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "بيعدّي في 11 دولة قبل ما يصب في البحر المتوسط."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة اليابان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "طوكيو",
+          "aliases": [
+            "Tokyo"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "قبل طوكيو كانت عاصمة اليابان كيوتو."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر كوكب في المجموعة الشمسية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المشتري",
+          "aliases": [
+            "Jupiter",
+            "جوبيتر"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "المسدس الهندسي ليه كام ضلع؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "6",
+          "aliases": [
+            "ستة",
+            "ست",
+            "six"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "مين رسم لوحة الموناليزا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ليوناردو دافنشي",
+          "aliases": [
+            "دافنشي",
+            "دا فينشي",
+            "ليوناردو دا فينشي",
+            "Leonardo da Vinci",
+            "da Vinci"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر محيط في العالم؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المحيط الهادي",
+          "aliases": [
+            "الهادي",
+            "المحيط الهادئ",
+            "الهادئ",
+            "Pacific",
+            "Pacific Ocean"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "الرمز الكيميائي للدهب؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Au",
+          "aliases": []
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "من الكلمة اللاتينية aurum."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "أسرع حيوان بري؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الفهد",
+          "aliases": [
+            "الشيتا",
+            "Cheetah"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "الأخطبوط عنده كام قلب؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "3",
+          "aliases": [
+            "تلاتة",
+            "ثلاثة",
+            "three"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "قلب رئيسي بيضخ الدم للجسم وقلبين للخياشيم."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "أصغر دولة في العالم في المساحة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الفاتيكان",
+          "aliases": [
+            "مدينة الفاتيكان",
+            "دولة الفاتيكان",
+            "Vatican"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مساحتها أقل من نص كيلومتر مربع."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "أعلى جبل في العالم؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "إيفرست",
+          "aliases": [
+            "جبل إيفرست",
+            "افرست",
+            "Everest"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "أول إنسان مشي على سطح القمر؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "نيل أرمسترونج",
+          "aliases": [
+            "أرمسترونج",
+            "نيل أرمسترونغ",
+            "أرمسترونغ",
+            "Neil Armstrong",
+            "Armstrong"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في رحلة أبولو 11 سنة 1969."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "أي عضو في جسم الإنسان بيضخ الدم؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "القلب",
+          "aliases": [
+            "Heart"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر صحراء حارة في العالم؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الصحراء الكبرى",
+          "aliases": [
+            "الصحرا الكبرى",
+            "الصحراء الأفريقية الكبرى",
+            "Sahara"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "القارة القطبية الجنوبية أكبر منها، بس صحراء باردة."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "العملة الرسمية في اليابان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الين",
+          "aliases": [
+            "ين الياباني",
+            "Yen"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "مين كتب مسرحية «روميو وجولييت»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "شكسبير",
+          "aliases": [
+            "وليام شكسبير",
+            "Shakespeare",
+            "William Shakespeare"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "جسم الإنسان البالغ فيه كام عظمة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "206",
+          "aliases": []
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "أقرب كوكب للشمس؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عطارد",
+          "aliases": [
+            "Mercury"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

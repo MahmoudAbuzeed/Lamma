@@ -1,0 +1,437 @@
+{
+  "title": "معلومات عامة 2",
+  "description": "جولة تانية من الأسئلة السريعة: علوم وجغرافيا وأدب وفن. مين هيكسب؟",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "miscellaneous",
+  "subcategory": "general-knowledge",
+  "tags": [
+    "party",
+    "معلومات عامة"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Wikipedia: Asia",
+    "Wikipedia: Mars",
+    "Wikipedia: Leap year",
+    "Wikipedia: Blue whale",
+    "Wikipedia: War and Peace",
+    "Wikipedia: Femur",
+    "Wikipedia: Skin",
+    "Wikipedia: Atmosphere of Earth",
+    "Wikipedia: The Starry Night",
+    "Wikipedia: Portuguese language",
+    "Wikipedia: Theory of relativity",
+    "Wikipedia: Russia",
+    "Wikipedia: Diamond",
+    "Wikipedia: Photosynthesis",
+    "Wikipedia: Les Misérables",
+    "Wikipedia: Rainbow"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر قارة في العالم في المساحة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "آسيا",
+          "aliases": [
+            "اسيا",
+            "قارة آسيا",
+            "Asia"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي كوكب بيسموه «الكوكب الأحمر»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المريخ",
+          "aliases": [
+            "Mars",
+            "مارس"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "لونه أحمر بسبب أكسيد الحديد اللي في تربته."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "السنة الكبيسة فيها كام يوم؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "366",
+          "aliases": [
+            "تلتمية ستة وستين",
+            "ثلاثمائة وستة وستون"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "بيتزود يوم 29 فبراير."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "الصيغة الكيميائية للمية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "H2O",
+          "aliases": [
+            "H₂O"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "ذرتين هيدروجين وذرة أكسجين."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر حيوان عايش في العالم؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الحوت الأزرق",
+          "aliases": [
+            "حوت أزرق",
+            "Blue whale"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "فريق كورة القدم بيلعب بكام لاعب جوه الملعب؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "11",
+          "aliases": [
+            "احداشر",
+            "حداشر",
+            "أحد عشر",
+            "eleven"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "مين كتب رواية «الحرب والسلام»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "تولستوي",
+          "aliases": [
+            "ليو تولستوي",
+            "ليف تولستوي",
+            "تولستوى",
+            "Tolstoy",
+            "Leo Tolstoy"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الكاتب الروسي ليو تولستوي."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "أطول عضمة في جسم الإنسان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عظمة الفخذ",
+          "aliases": [
+            "الفخذ",
+            "الفخد",
+            "عضمة الفخد",
+            "عظم الفخذ",
+            "عضمة الفخذ",
+            "Femur"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر عضو في جسم الإنسان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الجلد",
+          "aliases": [
+            "جلد",
+            "Skin"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "أكتر غاز موجود في الهوا اللي حوالينا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "النيتروجين",
+          "aliases": [
+            "نيتروجين",
+            "النتروجين",
+            "Nitrogen"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "حوالي 78% من الغلاف الجوي نيتروجين."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "مين رسم لوحة «ليلة النجوم»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "فان جوخ",
+          "aliases": [
+            "فان غوخ",
+            "فان كوخ",
+            "فينسنت فان جوخ",
+            "Van Gogh",
+            "Vincent van Gogh"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "المية بتغلي عند كام درجة مئوية (عند سطح البحر)؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "100",
+          "aliases": [
+            "مية",
+            "مائة",
+            "مئة"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "اللغة الرسمية في البرازيل؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "البرتغالية",
+          "aliases": [
+            "البرتغالي",
+            "برتغالي",
+            "Portuguese"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البرازيل كانت مستعمرة برتغالية."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "اليوم فيه كام دقيقة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "1440",
+          "aliases": []
+        },
+        "difficulty": "HARD",
+        "explanation": "24 ساعة × 60 دقيقة."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "مين صاحب نظرية النسبية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أينشتاين",
+          "aliases": [
+            "أينشتين",
+            "ألبرت أينشتاين",
+            "ألبرت أينشتين",
+            "اينشتاين",
+            "Einstein",
+            "Albert Einstein"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر دولة في العالم في المساحة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "روسيا",
+          "aliases": [
+            "Russia"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "الألماس بيتكون من أنهي عنصر؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الكربون",
+          "aliases": [
+            "كربون",
+            "Carbon"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "النبات بيمتص أنهي غاز عشان يعمل البناء الضوئي؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ثاني أكسيد الكربون",
+          "aliases": [
+            "تاني أكسيد الكربون",
+            "ثاني اكسيد الكربون",
+            "CO2",
+            "Carbon dioxide"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "مين كتب رواية «البؤساء»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "فيكتور هوجو",
+          "aliases": [
+            "فيكتور هوغو",
+            "فيكتور هيجو",
+            "هوجو",
+            "Victor Hugo",
+            "Hugo"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "الكاتب الفرنسي فيكتور هوجو، سنة 1862."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "قوس قزح فيه كام لون؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "7",
+          "aliases": [
+            "سبعة",
+            "سبع",
+            "seven"
+          ]
+        },
+        "difficulty": "EASY"
+      }
+    ]
+  }
+}

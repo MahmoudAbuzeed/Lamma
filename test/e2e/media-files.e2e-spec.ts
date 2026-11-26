@@ -12,6 +12,7 @@ export const COVERS = [
   'POST /media/{id}/complete',
   'GET /media/{id}',
   'GET /media/{id}/avatar',
+  'GET /media/{id}/cover',
   'DELETE /media/{id}',
   'PUT /files/upload/{token}',
   'GET /files/{*path}',
@@ -548,6 +549,22 @@ describe('media and files (e2e)', () => {
         ),
       );
       expect(hits.map((h) => h.status)).toEqual(Array(25).fill(302));
+    });
+
+    it('a cover redirects to the 800 px image, from one address without a limit', async () => {
+      const u = await signUp(t);
+      const asset = await upload(u);
+      const one = client(t);
+      const hits = await Promise.all(
+        Array.from({ length: 25 }, () =>
+          one.get(`/media/${asset.id}/cover`).redirects(0),
+        ),
+      );
+      expect(hits.map((h) => h.status)).toEqual(Array(25).fill(302));
+      expect(hits[0].headers.location).toMatch(/\/800\.webp/);
+      expect(
+        (await one.get(`/media/no-such-asset/cover`).redirects(0)).status,
+      ).toBe(404);
     });
 
     it('refuses an asset that is not a READY image of the caller', async () => {

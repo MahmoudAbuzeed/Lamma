@@ -1,0 +1,424 @@
+{
+  "title": "عواصم الدول العربية",
+  "description": "التنتين وعشرين دولة عربية: اكتب عاصمة كل دولة.",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "geography",
+  "subcategory": "capitals",
+  "tags": [
+    "عواصم",
+    "الوطن العربي"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Member_states_of_the_Arab_League",
+    "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 240,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "c1",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "القاهرة",
+          "aliases": [
+            "Cairo",
+            "كايرو"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c2",
+        "prompt": {
+          "kind": "text",
+          "text": "السعودية"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الرياض",
+          "aliases": [
+            "Riyadh"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c3",
+        "prompt": {
+          "kind": "text",
+          "text": "العراق"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بغداد",
+          "aliases": [
+            "Baghdad"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c4",
+        "prompt": {
+          "kind": "text",
+          "text": "سوريا"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "دمشق",
+          "aliases": [
+            "الشام",
+            "Damascus"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c5",
+        "prompt": {
+          "kind": "text",
+          "text": "لبنان"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بيروت",
+          "aliases": [
+            "Beirut"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c6",
+        "prompt": {
+          "kind": "text",
+          "text": "الإمارات"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أبوظبي",
+          "aliases": [
+            "أبو ظبي",
+            "Abu Dhabi"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c7",
+        "prompt": {
+          "kind": "text",
+          "text": "الكويت"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الكويت",
+          "aliases": [
+            "مدينة الكويت",
+            "Kuwait City",
+            "Kuwait"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c8",
+        "prompt": {
+          "kind": "text",
+          "text": "تونس"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "تونس",
+          "aliases": [
+            "مدينة تونس",
+            "Tunis"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c9",
+        "prompt": {
+          "kind": "text",
+          "text": "الجزائر"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الجزائر",
+          "aliases": [
+            "مدينة الجزائر",
+            "الجزائر العاصمة",
+            "Algiers"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c10",
+        "prompt": {
+          "kind": "text",
+          "text": "قطر"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الدوحة",
+          "aliases": [
+            "Doha"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "c11",
+        "prompt": {
+          "kind": "text",
+          "text": "الأردن"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عمّان",
+          "aliases": [
+            "Amman"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c12",
+        "prompt": {
+          "kind": "text",
+          "text": "ليبيا"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "طرابلس",
+          "aliases": [
+            "طرابلس الغرب",
+            "Tripoli"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c13",
+        "prompt": {
+          "kind": "text",
+          "text": "اليمن"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "صنعاء",
+          "aliases": [
+            "صنعا",
+            "Sanaa",
+            "Sana'a"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صنعاء هي العاصمة حسب الدستور اليمني."
+      },
+      {
+        "id": "c14",
+        "prompt": {
+          "kind": "text",
+          "text": "السودان"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الخرطوم",
+          "aliases": [
+            "Khartoum"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c15",
+        "prompt": {
+          "kind": "text",
+          "text": "البحرين"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المنامة",
+          "aliases": [
+            "Manama"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c16",
+        "prompt": {
+          "kind": "text",
+          "text": "عُمان"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مسقط",
+          "aliases": [
+            "Muscat"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c17",
+        "prompt": {
+          "kind": "text",
+          "text": "المغرب"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الرباط",
+          "aliases": [
+            "Rabat"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c18",
+        "prompt": {
+          "kind": "text",
+          "text": "فلسطين"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "القدس",
+          "aliases": [
+            "القدس الشريف",
+            "Jerusalem"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "القدس عاصمة دولة فلسطين حسب إعلان الاستقلال سنة 1988."
+      },
+      {
+        "id": "c19",
+        "prompt": {
+          "kind": "text",
+          "text": "الصومال"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مقديشو",
+          "aliases": [
+            "مقديشيو",
+            "Mogadishu"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "c20",
+        "prompt": {
+          "kind": "text",
+          "text": "موريتانيا"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "نواكشوط",
+          "aliases": [
+            "Nouakchott"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "c21",
+        "prompt": {
+          "kind": "text",
+          "text": "جيبوتي"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "جيبوتي",
+          "aliases": [
+            "مدينة جيبوتي",
+            "Djibouti"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "c22",
+        "prompt": {
+          "kind": "text",
+          "text": "جزر القمر"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "موروني",
+          "aliases": [
+            "Moroni"
+          ]
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

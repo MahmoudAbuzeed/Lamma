@@ -1,0 +1,482 @@
+{
+  "title": "Science Basics",
+  "description": "Physics, chemistry and biology questions anyone can play.",
+  "lang": "en",
+  "format": "MULTIPLE_CHOICE",
+  "category": "science",
+  "subcategory": "physics-chemistry",
+  "tags": [
+    "party",
+    "science"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "Encyclopaedia Britannica",
+    "BIPM SI Brochure",
+    "IUPAC periodic table",
+    "NIST (speed of light)"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 240,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "What is the chemical formula for water?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1o0",
+              "text": "CO2"
+            },
+            {
+              "id": "q1o1",
+              "text": "H2O"
+            },
+            {
+              "id": "q1o2",
+              "text": "O2"
+            },
+            {
+              "id": "q1o3",
+              "text": "NaCl"
+            }
+          ],
+          "correctOptionId": "q1o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "At sea level, at what temperature does pure water boil?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2o0",
+              "text": "90 °C"
+            },
+            {
+              "id": "q2o1",
+              "text": "100 °C"
+            },
+            {
+              "id": "q2o2",
+              "text": "120 °C"
+            },
+            {
+              "id": "q2o3",
+              "text": "80 °C"
+            }
+          ],
+          "correctOptionId": "q2o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "Who formulated the three laws of motion?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3o0",
+              "text": "Galileo Galilei"
+            },
+            {
+              "id": "q3o1",
+              "text": "Albert Einstein"
+            },
+            {
+              "id": "q3o2",
+              "text": "Isaac Newton"
+            },
+            {
+              "id": "q3o3",
+              "text": "Nicolaus Copernicus"
+            }
+          ],
+          "correctOptionId": "q3o2"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "Which particle in an atom has a negative charge?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4o0",
+              "text": "Electron"
+            },
+            {
+              "id": "q4o1",
+              "text": "Proton"
+            },
+            {
+              "id": "q4o2",
+              "text": "Neutron"
+            }
+          ],
+          "correctOptionId": "q4o0"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "Which vitamin does your skin make in sunlight?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5o0",
+              "text": "Vitamin A"
+            },
+            {
+              "id": "q5o1",
+              "text": "Vitamin C"
+            },
+            {
+              "id": "q5o2",
+              "text": "Vitamin K"
+            },
+            {
+              "id": "q5o3",
+              "text": "Vitamin D"
+            }
+          ],
+          "correctOptionId": "q5o3"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "What is the SI unit of force?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6o0",
+              "text": "Joule"
+            },
+            {
+              "id": "q6o1",
+              "text": "Watt"
+            },
+            {
+              "id": "q6o2",
+              "text": "Newton"
+            },
+            {
+              "id": "q6o3",
+              "text": "Pascal"
+            }
+          ],
+          "correctOptionId": "q6o2"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "Which part of a cell produces most of its energy?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7o0",
+              "text": "Nucleus"
+            },
+            {
+              "id": "q7o1",
+              "text": "Mitochondria"
+            },
+            {
+              "id": "q7o2",
+              "text": "Ribosome"
+            },
+            {
+              "id": "q7o3",
+              "text": "Golgi apparatus"
+            }
+          ],
+          "correctOptionId": "q7o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "Which gas makes up most of Earth's atmosphere?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8o0",
+              "text": "Oxygen"
+            },
+            {
+              "id": "q8o1",
+              "text": "Carbon dioxide"
+            },
+            {
+              "id": "q8o2",
+              "text": "Argon"
+            },
+            {
+              "id": "q8o3",
+              "text": "Nitrogen"
+            }
+          ],
+          "correctOptionId": "q8o3"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "Which metal is a liquid at room temperature?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9o0",
+              "text": "Mercury"
+            },
+            {
+              "id": "q9o1",
+              "text": "Iron"
+            },
+            {
+              "id": "q9o2",
+              "text": "Aluminium"
+            },
+            {
+              "id": "q9o3",
+              "text": "Copper"
+            }
+          ],
+          "correctOptionId": "q9o0"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "What is the largest organ of the human body?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10o0",
+              "text": "Liver"
+            },
+            {
+              "id": "q10o1",
+              "text": "Brain"
+            },
+            {
+              "id": "q10o2",
+              "text": "Skin"
+            },
+            {
+              "id": "q10o3",
+              "text": "Lungs"
+            }
+          ],
+          "correctOptionId": "q10o2"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "What is the pH of pure water at 25 °C?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11o0",
+              "text": "0"
+            },
+            {
+              "id": "q11o1",
+              "text": "7"
+            },
+            {
+              "id": "q11o2",
+              "text": "10"
+            },
+            {
+              "id": "q11o3",
+              "text": "14"
+            }
+          ],
+          "correctOptionId": "q11o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "Which element has the chemical symbol Na?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12o0",
+              "text": "Neon"
+            },
+            {
+              "id": "q12o1",
+              "text": "Nickel"
+            },
+            {
+              "id": "q12o2",
+              "text": "Nitrogen"
+            },
+            {
+              "id": "q12o3",
+              "text": "Sodium"
+            }
+          ],
+          "correctOptionId": "q12o3"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "How many chromosomes are in a normal human body cell?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13o0",
+              "text": "23"
+            },
+            {
+              "id": "q13o1",
+              "text": "44"
+            },
+            {
+              "id": "q13o2",
+              "text": "46"
+            },
+            {
+              "id": "q13o3",
+              "text": "48"
+            }
+          ],
+          "correctOptionId": "q13o2"
+        },
+        "difficulty": "HARD",
+        "explanation": "23 pairs."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "Roughly how fast does light travel in a vacuum?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14o0",
+              "text": "3,000 km per second"
+            },
+            {
+              "id": "q14o1",
+              "text": "30,000 km per second"
+            },
+            {
+              "id": "q14o2",
+              "text": "300,000 km per second"
+            },
+            {
+              "id": "q14o3",
+              "text": "3,000,000 km per second"
+            }
+          ],
+          "correctOptionId": "q14o2"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "Who discovered penicillin in 1928?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15o0",
+              "text": "Louis Pasteur"
+            },
+            {
+              "id": "q15o1",
+              "text": "Alexander Fleming"
+            },
+            {
+              "id": "q15o2",
+              "text": "Marie Curie"
+            },
+            {
+              "id": "q15o3",
+              "text": "Robert Koch"
+            }
+          ],
+          "correctOptionId": "q15o1"
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

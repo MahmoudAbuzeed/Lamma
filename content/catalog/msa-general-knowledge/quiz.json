@@ -1,0 +1,392 @@
+{
+  "title": "ثقافة عامة",
+  "description": "أسئلة سريعة في العلوم والجغرافيا والفنون تناسب السهرات.",
+  "lang": "ar",
+  "format": "CLASSIC",
+  "category": "miscellaneous",
+  "subcategory": "general-knowledge",
+  "tags": [
+    "party",
+    "ثقافة عامة"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "Encyclopaedia Britannica",
+    "Wikipedia (Arabic and English)",
+    "IUPAC periodic table"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 360,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "ما أكبر محيط في العالم؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المحيط الهادئ",
+          "aliases": [
+            "الهادئ",
+            "المحيط الهادي",
+            "الهادي",
+            "المحيط الباسيفيكي",
+            "الباسيفيكي",
+            "Pacific",
+            "Pacific Ocean"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "كم يومًا في السنة الكبيسة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "366",
+          "aliases": [
+            "ثلاثمئة وستة وستون",
+            "ثلاثمائة وستة وستون"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "من رسم لوحة الموناليزا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ليوناردو دافنشي",
+          "aliases": [
+            "دافنشي",
+            "دا فينشي",
+            "ليوناردو دا فينشي",
+            "ليوناردو دا فنشي",
+            "دافينشي",
+            "Leonardo da Vinci",
+            "da Vinci"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "في أي مدينة يقع برج إيفل؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "باريس",
+          "aliases": [
+            "Paris"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "كم ضلعًا للشكل السداسي؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "6",
+          "aliases": [
+            "ستة",
+            "ست",
+            "ستة أضلاع"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "كم لاعبًا لكل فريق داخل ملعب كرة القدم في أثناء المباراة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "11",
+          "aliases": [
+            "أحد عشر",
+            "احدى عشر",
+            "إحدى عشرة"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "من صاحب نظرية النسبية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ألبرت أينشتاين",
+          "aliases": [
+            "أينشتاين",
+            "آينشتاين",
+            "اينشتين",
+            "أينشتين",
+            "ألبرت آينشتاين",
+            "Einstein",
+            "Albert Einstein"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "ما أعلى جبل في العالم فوق سطح البحر؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "إيفرست",
+          "aliases": [
+            "جبل إيفرست",
+            "قمة إيفرست",
+            "افرست",
+            "جبل افرست",
+            "Everest",
+            "Mount Everest"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "ما الرمز الكيميائي لعنصر الذهب؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Au"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة أستراليا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "كانبرا",
+          "aliases": [
+            "Canberra"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كثيرون يظنونها سيدني، لكن العاصمة كانبرا."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "ما الغاز الذي تمتصه النباتات من الهواء في عملية البناء الضوئي؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ثاني أكسيد الكربون",
+          "aliases": [
+            "CO2",
+            "كربون دايوكسايد",
+            "carbon dioxide"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "من مؤلف رواية «البؤساء»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "فيكتور هوغو",
+          "aliases": [
+            "هوغو",
+            "فيكتور هوجو",
+            "هوجو",
+            "فيكتور هيجو",
+            "هيجو",
+            "Victor Hugo",
+            "Hugo"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "ما العملة الرسمية لليابان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الين",
+          "aliases": [
+            "الين الياباني",
+            "ين ياباني",
+            "yen"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "ما أصغر دولة في العالم مساحةً؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الفاتيكان",
+          "aliases": [
+            "دولة الفاتيكان",
+            "مدينة الفاتيكان",
+            "دولة مدينة الفاتيكان",
+            "Vatican",
+            "Vatican City"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "ما أكبر صحراء حارة في العالم؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الصحراء الكبرى",
+          "aliases": [
+            "الصحراء الكبرى الأفريقية",
+            "الصحراء الكبرى الإفريقية",
+            "Sahara",
+            "Sahara Desert"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "القارة القطبية الجنوبية أكبر منها، لكنها صحراء باردة."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "ما أكثر الغازات وفرةً في الغلاف الجوي للأرض؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "النيتروجين",
+          "aliases": [
+            "نتروجين",
+            "الآزوت",
+            "nitrogen"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "يشكّل نحو 78% من الهواء."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "كم عظمةً في جسم الإنسان البالغ؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "206",
+          "aliases": [
+            "مئتان وست",
+            "مائتان وست",
+            "مئتان وستة"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "ما أطول عظمة في جسم الإنسان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عظمة الفخذ",
+          "aliases": [
+            "الفخذ",
+            "عظم الفخذ",
+            "femur"
+          ]
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

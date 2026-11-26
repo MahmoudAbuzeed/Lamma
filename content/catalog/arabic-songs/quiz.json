@@ -1,0 +1,441 @@
+{
+  "title": "مين بيغني؟",
+  "description": "نقولك اسم الأغنية وإنت تقول مين بيغنيها، من الست لحد المهرجانات.",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "music",
+  "subcategory": "arabic-classics",
+  "tags": [
+    "party",
+    "أغاني",
+    "مزيكا"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Wikipedia: Enta Omri",
+    "Wikipedia: قارئة الفنجان (أغنية)",
+    "Wikipedia: Zahrat al-Mada'en",
+    "Wikipedia: Tamally Maak",
+    "Wikipedia: شيرين عبد الوهاب",
+    "Wikipedia: محمد عبده",
+    "Wikipedia: 3 Daqat",
+    "Wikipedia: Boshret Kheir",
+    "Wikipedia: Lolaki",
+    "Wikipedia: Destiny (1997 film)",
+    "Wikipedia: فريد الأطرش",
+    "Wikipedia: Helwa ya Baladi",
+    "Wikipedia: محمد عبد الوهاب",
+    "Wikipedia: Asmahan",
+    "Wikipedia: Sayed Darwish",
+    "Wikipedia: Bint El Giran",
+    "Wikipedia: Ah W Noss",
+    "Wikipedia: Sabah Fakhri",
+    "Wikipedia: Ahmed Adaweyah",
+    "Wikipedia: شادية"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "«أنت عمري»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أم كلثوم",
+          "aliases": [
+            "ام كلثوم",
+            "الست",
+            "كوكب الشرق",
+            "Umm Kulthum",
+            "Om Kalthoum",
+            "Oum Kalthoum"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "لحن محمد عبد الوهاب سنة 1964."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "«قارئة الفنجان»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عبد الحليم حافظ",
+          "aliases": [
+            "عبدالحليم حافظ",
+            "عبد الحليم",
+            "العندليب",
+            "Abdel Halim Hafez"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كلمات نزار قباني ولحن محمد الموجي."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "«زهرة المدائن»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "فيروز",
+          "aliases": [
+            "Fairuz",
+            "Fairouz",
+            "Fayrouz"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "من تأليف وتلحين الأخوين رحباني."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "«تملي معاك»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عمرو دياب",
+          "aliases": [
+            "Amr Diab",
+            "الهضبة"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "«جرح تاني»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "شيرين",
+          "aliases": [
+            "شيرين عبد الوهاب",
+            "شيرين عبدالوهاب",
+            "Sherine",
+            "Sherine Abdel Wahab"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "«الأماكن»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمد عبده",
+          "aliases": [
+            "Mohammed Abdu",
+            "Mohamed Abdo",
+            "فنان العرب"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "«3 دقات»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أبو",
+          "aliases": [
+            "ابو",
+            "أبو ويسرا",
+            "Abu"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "غناها مع يسرا سنة 2017."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "«بشرة خير»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "حسين الجسمي",
+          "aliases": [
+            "الجسمي",
+            "Hussain Al Jassmi",
+            "Hussein Al Jasmi"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "«لولاكي»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "علي حميدة",
+          "aliases": [
+            "على حميدة",
+            "Ali Hemeida",
+            "Ali Hamida"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سنة 1988."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "«علّي صوتك بالغنا» من فيلم «المصير»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمد منير",
+          "aliases": [
+            "منير",
+            "Mohamed Mounir"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "«الربيع» (أدي الربيع عاد من تاني)"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "فريد الأطرش",
+          "aliases": [
+            "فريد الاطرش",
+            "Farid al-Atrash",
+            "Farid El Atrache"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "«حلوة يا بلدي»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "داليدا",
+          "aliases": [
+            "Dalida"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "«من غير ليه»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمد عبد الوهاب",
+          "aliases": [
+            "عبد الوهاب",
+            "محمد عبدالوهاب",
+            "Mohammed Abdel Wahab",
+            "Mohamed Abdel Wahab"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "غناها ولحنها بنفسه في آخر أيامه."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "«يا طيور»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أسمهان",
+          "aliases": [
+            "اسمهان",
+            "Asmahan"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "لحن محمد القصبجي."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "«الحلوة دي قامت تعجن في البدرية»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "سيد درويش",
+          "aliases": [
+            "Sayed Darwish",
+            "Sayyid Darwish"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "من ألحانه وغناه، وغناها بعده كتير."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "«بنت الجيران»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "حسن شاكوش",
+          "aliases": [
+            "شاكوش",
+            "عمر كمال",
+            "حسن شاكوش وعمر كمال",
+            "Hassan Shakosh"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "غناها مع عمر كمال."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "«آه ونص»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "نانسي عجرم",
+          "aliases": [
+            "نانسي",
+            "Nancy Ajram"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "«قدك المياس»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "صباح فخري",
+          "aliases": [
+            "Sabah Fakhri"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "موشح حلبي قديم اشتهر بصوته."
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "«زحمة يا دنيا زحمة»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أحمد عدوية",
+          "aliases": [
+            "عدوية",
+            "احمد عدويه",
+            "Ahmed Adaweya",
+            "Ahmed Adawiya"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "«يا حبيبتي يا مصر»"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "شادية",
+          "aliases": [
+            "Shadia"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لحن بليغ حمدي."
+      }
+    ]
+  }
+}

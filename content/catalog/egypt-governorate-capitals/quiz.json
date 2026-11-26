@@ -1,0 +1,228 @@
+{
+  "title": "عواصم محافظات مصر",
+  "description": "عارف عاصمة كل محافظة؟ المحافظات اللي عاصمتها مش على اسمها.",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "geography",
+  "subcategory": "egypt",
+  "tags": [
+    "مصر",
+    "محافظات",
+    "عواصم"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Governorates_of_Egypt"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 150,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "g1",
+        "prompt": {
+          "kind": "text",
+          "text": "الدقهلية"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المنصورة",
+          "aliases": [
+            "Mansoura"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g2",
+        "prompt": {
+          "kind": "text",
+          "text": "الغربية"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "طنطا",
+          "aliases": [
+            "Tanta"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g3",
+        "prompt": {
+          "kind": "text",
+          "text": "الشرقية"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الزقازيق",
+          "aliases": [
+            "Zagazig"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g4",
+        "prompt": {
+          "kind": "text",
+          "text": "البحر الأحمر"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الغردقة",
+          "aliases": [
+            "Hurghada"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g5",
+        "prompt": {
+          "kind": "text",
+          "text": "مطروح"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مرسى مطروح",
+          "aliases": [
+            "مطروح",
+            "Marsa Matruh"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "g6",
+        "prompt": {
+          "kind": "text",
+          "text": "البحيرة"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "دمنهور",
+          "aliases": [
+            "Damanhur"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g7",
+        "prompt": {
+          "kind": "text",
+          "text": "المنوفية"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "شبين الكوم",
+          "aliases": [
+            "شبين",
+            "Shibin El Kom"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g8",
+        "prompt": {
+          "kind": "text",
+          "text": "القليوبية"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بنها",
+          "aliases": [
+            "Banha",
+            "Benha"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g9",
+        "prompt": {
+          "kind": "text",
+          "text": "شمال سيناء"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "العريش",
+          "aliases": [
+            "Arish",
+            "El Arish"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "g10",
+        "prompt": {
+          "kind": "text",
+          "text": "الوادي الجديد"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الخارجة",
+          "aliases": [
+            "Kharga",
+            "El Kharga"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "g11",
+        "prompt": {
+          "kind": "text",
+          "text": "جنوب سيناء"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الطور",
+          "aliases": [
+            "طور سيناء",
+            "El Tor"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "عاصمة جنوب سيناء الطور، مش شرم الشيخ."
+      }
+    ]
+  }
+}

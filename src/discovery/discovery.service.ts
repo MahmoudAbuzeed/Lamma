@@ -63,10 +63,13 @@ export class DiscoveryService {
     opts: {
       lang?: string;
       format?: QuizFormat;
+      /** Several formats at once (what a party can play). */
+      formats?: QuizFormat[];
       categoryId?: string;
       limit?: number;
     },
   ) {
+    const formats = opts.formats?.length ? opts.formats : null;
     const term = q.trim().slice(0, 100);
     if (term.length < 2) return { items: [], query: term };
     const requested = Math.trunc(opts.limit ?? 20);
@@ -83,6 +86,7 @@ export class DiscoveryService {
       WHERE q."status"::text = ANY(${PUBLIC_STATUSES})
         AND (${opts.lang ?? null}::text IS NULL OR q."lang" = ${opts.lang ?? null})
         AND (${opts.format ?? null}::text IS NULL OR q."format"::text = ${opts.format ?? null})
+        AND (${formats}::text[] IS NULL OR q."format"::text = ANY(${formats}::text[]))
         AND (${opts.categoryId ?? null}::text IS NULL OR q."categoryId" = ${opts.categoryId ?? null})
         AND (q."title" % ${term} OR q."title" ILIKE ${'%' + term + '%'} OR COALESCE(q."description", '') ILIKE ${'%' + term + '%'} OR ${term} = ANY(q."tags"))
       ORDER BY "score" DESC, q."plays" DESC

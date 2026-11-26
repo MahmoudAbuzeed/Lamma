@@ -238,3 +238,55 @@ export class LocalDriver implements StorageDriver {
     return data;
   }
 }
+
+/** One setting by name: `ConfigService.get` in the API, `process.env` in scripts. */
+export type SettingReader = (key: string) => unknown;
+
+/**
+ * The storage this deployment uses, from its settings. The API and the seed
+ * both take it from here, so a seeded file lands where the API serves it.
+ */
+export function storageFromSettings(get: SettingReader): StorageDriver | null {
+  const str = (key: string, fallback = ''): string => {
+    const v = get(key);
+    if (typeof v === 'string') return v === '' ? fallback : v;
+    return typeof v === 'number' || typeof v === 'boolean'
+      ? String(v)
+      : fallback;
+  };
+  const driver = str('MEDIA_DRIVER', 'auto');
+  const bucket = str('S3_BUCKET');
+  const accessKeyId = str('S3_ACCESS_KEY_ID');
+  const secretAccessKey = str('S3_SECRET_ACCESS_KEY');
+  const production = str('NODE_ENV') === 'production';
+  // Without static keys the SDK takes the task role's credentials, so a bucket
+  // is enough in production or when S3 is asked for by name.
+  const hasKeys = !!accessKeyId && !!secretAccessKey;
+  const s3Ready = !!bucket && (hasKeys || driver === 's3' || production);
+  if ((driver === 's3' || driver === 'auto') && s3Ready) {
+    const endpoint = str('S3_ENDPOINT') || undefined;
+    const pathStyle = get('S3_FORCE_PATH_STYLE');
+    return new S3Driver({
+      bucket,
+      region: str('S3_REGION', 'us-east-1'),
+      endpoint,
+      forcePathStyle:
+        typeof pathStyle === 'boolean'
+          ? pathStyle
+          : pathStyle === undefined || pathStyle === ''
+            ? !!endpoint
+            : pathStyle === 'true',
+      ...(hasKeys && { accessKeyId, secretAccessKey }),
+      publicUrl: str('MEDIA_PUBLIC_URL') || undefined,
+      createBucket: !production,
+    });
+  }
+  if (driver !== 's3' && !production) {
+    return new LocalDriver(
+      str('LOCAL_MEDIA_DIR', '.data/media'),
+      str('API_PUBLIC_URL', 'http://localhost:3100').replace(/\/$/, ''),
+      str('IDENTITY_HASH_PEPPER') || undefined,
+    );
+  }
+  return null;
+}

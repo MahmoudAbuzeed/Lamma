@@ -36,7 +36,8 @@ if [ "$ROLE" != "worker" ]; then
   done
 
   echo "Seeding database..."
-  timeout 120 npx prisma db seed || echo "Seed failed or timed out (non-fatal)."
+  # The compiled seed: the image carries dist/, not the TypeScript sources.
+  timeout 300 node dist/prisma/seed.js || echo "SEED FAILED OR TIMED OUT: the catalogue may be missing or stale (non-fatal)." >&2
 fi
 
 exec node dist/src/main.js

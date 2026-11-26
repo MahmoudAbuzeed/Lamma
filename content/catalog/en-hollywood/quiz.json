@@ -1,0 +1,487 @@
+{
+  "title": "Hollywood Classics",
+  "description": "Directors, stars and Best Picture winners from film history.",
+  "lang": "en",
+  "format": "MULTIPLE_CHOICE",
+  "category": "movies",
+  "subcategory": "hollywood",
+  "tags": [
+    "movies",
+    "Oscars"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Academy of Motion Picture Arts and Sciences awards database (oscars.org)",
+    "AFI Catalog",
+    "Encyclopaedia Britannica"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 240,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "Who directed \"Jaws\" (1975)?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1o0",
+              "text": "George Lucas"
+            },
+            {
+              "id": "q1o1",
+              "text": "Steven Spielberg"
+            },
+            {
+              "id": "q1o2",
+              "text": "Martin Scorsese"
+            },
+            {
+              "id": "q1o3",
+              "text": "Francis Ford Coppola"
+            }
+          ],
+          "correctOptionId": "q1o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "Who directed \"The Godfather\" (1972)?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2o0",
+              "text": "Francis Ford Coppola"
+            },
+            {
+              "id": "q2o1",
+              "text": "Brian De Palma"
+            },
+            {
+              "id": "q2o2",
+              "text": "Sidney Lumet"
+            },
+            {
+              "id": "q2o3",
+              "text": "Robert Altman"
+            }
+          ],
+          "correctOptionId": "q2o0"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "Who directed \"Psycho\" (1960)?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3o0",
+              "text": "Orson Welles"
+            },
+            {
+              "id": "q3o1",
+              "text": "Billy Wilder"
+            },
+            {
+              "id": "q3o2",
+              "text": "Alfred Hitchcock"
+            },
+            {
+              "id": "q3o3",
+              "text": "Stanley Kubrick"
+            }
+          ],
+          "correctOptionId": "q3o2"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "Which 1939 film follows Dorothy down the Yellow Brick Road?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4o0",
+              "text": "Gone with the Wind"
+            },
+            {
+              "id": "q4o1",
+              "text": "Snow White"
+            },
+            {
+              "id": "q4o2",
+              "text": "Mary Poppins"
+            },
+            {
+              "id": "q4o3",
+              "text": "The Wizard of Oz"
+            }
+          ],
+          "correctOptionId": "q4o3"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "Who directed both \"Titanic\" (1997) and \"Avatar\" (2009)?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5o0",
+              "text": "Ridley Scott"
+            },
+            {
+              "id": "q5o1",
+              "text": "James Cameron"
+            },
+            {
+              "id": "q5o2",
+              "text": "Peter Jackson"
+            },
+            {
+              "id": "q5o3",
+              "text": "Steven Spielberg"
+            }
+          ],
+          "correctOptionId": "q5o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "Which film won the Academy Award for Best Picture of 1997?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6o0",
+              "text": "Good Will Hunting"
+            },
+            {
+              "id": "q6o1",
+              "text": "L.A. Confidential"
+            },
+            {
+              "id": "q6o2",
+              "text": "Titanic"
+            },
+            {
+              "id": "q6o3",
+              "text": "As Good as It Gets"
+            }
+          ],
+          "correctOptionId": "q6o2"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "Which film won the Academy Award for Best Picture of 1994?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7o0",
+              "text": "Forrest Gump"
+            },
+            {
+              "id": "q7o1",
+              "text": "Pulp Fiction"
+            },
+            {
+              "id": "q7o2",
+              "text": "The Shawshank Redemption"
+            },
+            {
+              "id": "q7o3",
+              "text": "Quiz Show"
+            }
+          ],
+          "correctOptionId": "q7o0"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "Who played Vito Corleone in the 1972 film \"The Godfather\"?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8o0",
+              "text": "Al Pacino"
+            },
+            {
+              "id": "q8o1",
+              "text": "Robert De Niro"
+            },
+            {
+              "id": "q8o2",
+              "text": "James Caan"
+            },
+            {
+              "id": "q8o3",
+              "text": "Marlon Brando"
+            }
+          ],
+          "correctOptionId": "q8o3"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "Robert De Niro played the young Vito in \"The Godfather Part II\"."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "Which film won Best Picture of 2003 and all 11 Oscars it was nominated for?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9o0",
+              "text": "The Lord of the Rings: The Return of the King"
+            },
+            {
+              "id": "q9o1",
+              "text": "Master and Commander"
+            },
+            {
+              "id": "q9o2",
+              "text": "Mystic River"
+            },
+            {
+              "id": "q9o3",
+              "text": "Lost in Translation"
+            }
+          ],
+          "correctOptionId": "q9o0"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "Who directed \"2001: A Space Odyssey\" (1968)?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10o0",
+              "text": "Stanley Kubrick"
+            },
+            {
+              "id": "q10o1",
+              "text": "George Lucas"
+            },
+            {
+              "id": "q10o2",
+              "text": "Ridley Scott"
+            },
+            {
+              "id": "q10o3",
+              "text": "Steven Spielberg"
+            }
+          ],
+          "correctOptionId": "q10o0"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "Who played Holly Golightly in \"Breakfast at Tiffany's\" (1961)?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11o0",
+              "text": "Grace Kelly"
+            },
+            {
+              "id": "q11o1",
+              "text": "Marilyn Monroe"
+            },
+            {
+              "id": "q11o2",
+              "text": "Audrey Hepburn"
+            },
+            {
+              "id": "q11o3",
+              "text": "Elizabeth Taylor"
+            }
+          ],
+          "correctOptionId": "q11o2"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "Which film, at the 2020 Oscars, became the first non-English-language film to win Best Picture?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12o0",
+              "text": "Roma"
+            },
+            {
+              "id": "q12o1",
+              "text": "Parasite"
+            },
+            {
+              "id": "q12o2",
+              "text": "Amélie"
+            },
+            {
+              "id": "q12o3",
+              "text": "Crouching Tiger, Hidden Dragon"
+            }
+          ],
+          "correctOptionId": "q12o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "In which year was \"Casablanca\" first released?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13o0",
+              "text": "1939"
+            },
+            {
+              "id": "q13o1",
+              "text": "1942"
+            },
+            {
+              "id": "q13o2",
+              "text": "1946"
+            },
+            {
+              "id": "q13o3",
+              "text": "1950"
+            }
+          ],
+          "correctOptionId": "q13o1"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "Which film won the first Academy Award for Best Animated Feature?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14o0",
+              "text": "Monsters, Inc."
+            },
+            {
+              "id": "q14o1",
+              "text": "Toy Story"
+            },
+            {
+              "id": "q14o2",
+              "text": "Shrek"
+            },
+            {
+              "id": "q14o3",
+              "text": "Spirited Away"
+            }
+          ],
+          "correctOptionId": "q14o2"
+        },
+        "difficulty": "HARD",
+        "explanation": "At the 2002 ceremony, ahead of \"Monsters, Inc.\" and \"Jimmy Neutron\"."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "Who was the first actor to win three Academy Awards for Best Actor?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15o0",
+              "text": "Jack Nicholson"
+            },
+            {
+              "id": "q15o1",
+              "text": "Daniel Day-Lewis"
+            },
+            {
+              "id": "q15o2",
+              "text": "Tom Hanks"
+            },
+            {
+              "id": "q15o3",
+              "text": "Marlon Brando"
+            }
+          ],
+          "correctOptionId": "q15o1"
+        },
+        "difficulty": "HARD",
+        "explanation": "For \"My Left Foot\", \"There Will Be Blood\" and \"Lincoln\"."
+      }
+    ]
+  }
+}

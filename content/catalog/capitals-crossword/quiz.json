@@ -1,0 +1,672 @@
+{
+  "title": "كلمات متقاطعة: عواصم ودول",
+  "description": "كلمات متقاطعة صغيرة كلها عواصم ودول من كل حتة في العالم.",
+  "lang": "ar-EG",
+  "format": "GRID",
+  "category": "geography",
+  "subcategory": "capitals",
+  "tags": [
+    "كلمات متقاطعة",
+    "عواصم"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "GRID",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting"
+      ],
+      "timeLimitSec": 300
+    },
+    "grid": {
+      "rows": 7,
+      "cols": 7,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "answer": "د",
+          "number": 1
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "answer": "م",
+          "number": 2
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "answer": "ش"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "answer": "ق",
+          "number": 3
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "block": true
+        },
+        {
+          "row": 0,
+          "col": 5,
+          "block": true
+        },
+        {
+          "row": 0,
+          "col": 6,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "answer": "ص"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "answer": "ط"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "block": true
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "answer": "ب",
+          "number": 4
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "block": true
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "answer": "ر"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "block": true
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "answer": "ر",
+          "number": 5
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "answer": "و",
+          "number": 6
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "answer": "م"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "answer": "ا"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "answer": "ت",
+          "number": 7
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "block": true
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "answer": "ل",
+          "number": 8
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "block": true
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "answer": "ا"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "block": true
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "answer": "ن"
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "answer": "ش"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "block": true
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "answer": "ي"
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "block": true
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "answer": "ر"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "block": true
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "answer": "ك"
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "answer": "ا"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "block": true
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "answer": "م",
+          "number": 9
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "answer": "و"
+        },
+        {
+          "row": 5,
+          "col": 4,
+          "answer": "س"
+        },
+        {
+          "row": 5,
+          "col": 5,
+          "answer": "ك"
+        },
+        {
+          "row": 5,
+          "col": 6,
+          "answer": "و"
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "answer": "د",
+          "number": 10
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "answer": "ك"
+        },
+        {
+          "row": 6,
+          "col": 2,
+          "answer": "ا"
+        },
+        {
+          "row": 6,
+          "col": 3,
+          "block": true
+        },
+        {
+          "row": 6,
+          "col": 4,
+          "answer": "و"
+        },
+        {
+          "row": 6,
+          "col": 5,
+          "block": true
+        },
+        {
+          "row": 6,
+          "col": 6,
+          "answer": "ك"
+        }
+      ],
+      "clues": {
+        "across": [
+          {
+            "number": 1,
+            "text": "عاصمة سوريا",
+            "itemId": "w1"
+          },
+          {
+            "number": 5,
+            "text": "عاصمة إيطاليا",
+            "itemId": "w5"
+          },
+          {
+            "number": 9,
+            "text": "عاصمة روسيا",
+            "itemId": "w9"
+          },
+          {
+            "number": 10,
+            "text": "عاصمة بنجلاديش",
+            "itemId": "w10"
+          }
+        ],
+        "down": [
+          {
+            "number": 2,
+            "text": "دولة عاصمتها القاهرة",
+            "itemId": "w2"
+          },
+          {
+            "number": 3,
+            "text": "دولة خليجية عاصمتها الدوحة",
+            "itemId": "w3"
+          },
+          {
+            "number": 4,
+            "text": "عاصمة تايلاند",
+            "itemId": "w4"
+          },
+          {
+            "number": 6,
+            "text": "عاصمة بولندا",
+            "itemId": "w6"
+          },
+          {
+            "number": 7,
+            "text": "دولة أفريقية عاصمتها إنجامينا",
+            "itemId": "w7"
+          },
+          {
+            "number": 8,
+            "text": "عاصمة بيرو",
+            "itemId": "w8"
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "id": "w1",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة سوريا"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "دمشق"
+        },
+        "gridCells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "difficulty": "EASY"
+      },
+      {
+        "id": "w2",
+        "prompt": {
+          "kind": "text",
+          "text": "دولة عاصمتها القاهرة"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مصر"
+        },
+        "gridCells": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "difficulty": "EASY"
+      },
+      {
+        "id": "w3",
+        "prompt": {
+          "kind": "text",
+          "text": "دولة خليجية عاصمتها الدوحة"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "قطر"
+        },
+        "gridCells": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "difficulty": "EASY"
+      },
+      {
+        "id": "w4",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة تايلاند"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بانكوك"
+        },
+        "gridCells": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "difficulty": "HARD"
+      },
+      {
+        "id": "w5",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة إيطاليا"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "روما"
+        },
+        "gridCells": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "difficulty": "EASY"
+      },
+      {
+        "id": "w6",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة بولندا"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "وارسو"
+        },
+        "gridCells": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "difficulty": "HARD"
+      },
+      {
+        "id": "w7",
+        "prompt": {
+          "kind": "text",
+          "text": "دولة أفريقية عاصمتها إنجامينا"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "تشاد"
+        },
+        "gridCells": [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ],
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "w8",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة بيرو"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ليما"
+        },
+        "gridCells": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "w9",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة روسيا"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "موسكو"
+        },
+        "gridCells": [
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "difficulty": "EASY"
+      },
+      {
+        "id": "w10",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة بنجلاديش"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "دكا"
+        },
+        "gridCells": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

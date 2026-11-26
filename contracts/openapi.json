@@ -1422,6 +1422,44 @@
         ]
       }
     },
+    "/api/media/{id}/cover": {
+      "get": {
+        "operationId": "MediaController_cover",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Redirect to a quiz cover (the 800 px image); the link for coverMediaId",
+        "tags": [
+          "media"
+        ]
+      }
+    },
     "/api/media/{id}": {
       "get": {
         "operationId": "MediaController_get",
@@ -2160,6 +2198,16 @@
             "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishQuizDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -2170,7 +2218,60 @@
             "bearer": []
           }
         ],
-        "summary": "Validate and publish the draft version",
+        "summary": "Validate and publish the draft version; `visibility: private` keeps it for the author’s rooms",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio/quizzes/{id}/visibility": {
+      "post": {
+        "operationId": "StudioController_visibility",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuizVisibilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Make a published quiz private (author’s rooms only) or public (goes through review)",
         "tags": [
           "studio"
         ]
@@ -4160,6 +4261,14 @@
           },
           {
             "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "formats",
             "required": true,
             "in": "query",
             "schema": {
@@ -7057,6 +7166,14 @@
         "properties": {}
       },
       "UpdateDraftDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "PublishQuizDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "QuizVisibilityDto": {
         "type": "object",
         "properties": {}
       },

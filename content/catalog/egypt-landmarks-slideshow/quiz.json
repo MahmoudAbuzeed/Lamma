@@ -1,0 +1,257 @@
+{
+  "title": "معالم مصر بالصور",
+  "description": "عشر صور لأشهر أماكن في مصر: اكتب اسم كل مكان.",
+  "lang": "ar-EG",
+  "format": "SLIDESHOW",
+  "category": "geography",
+  "subcategory": "egypt",
+  "tags": [
+    "مصر",
+    "معالم",
+    "صور"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "cover": "l01",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Egypt",
+    "https://commons.wikimedia.org/"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "SLIDESHOW",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 180,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "s1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "l01",
+          "text": "المكان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "l01",
+        "answer": {
+          "canonical": "الأهرامات",
+          "aliases": [
+            "أهرامات الجيزة",
+            "أهرام الجيزة",
+            "الأهرام",
+            "الهرم",
+            "Pyramids"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "أهرامات الجيزة."
+      },
+      {
+        "id": "s2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "l02",
+          "text": "المكان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "l02",
+        "answer": {
+          "canonical": "أبو الهول",
+          "aliases": [
+            "تمثال أبو الهول",
+            "Sphinx"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "تمثال أبو الهول في الجيزة."
+      },
+      {
+        "id": "s3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "l03",
+          "text": "المكان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "l03",
+        "answer": {
+          "canonical": "برج القاهرة",
+          "aliases": [
+            "برج الجزيرة",
+            "Cairo Tower"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "برج القاهرة في جزيرة الزمالك."
+      },
+      {
+        "id": "s4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "l04",
+          "text": "المكان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "l04",
+        "answer": {
+          "canonical": "قلعة قايتباي",
+          "aliases": [
+            "قايتباي",
+            "Qaitbay"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قلعة قايتباي في الإسكندرية."
+      },
+      {
+        "id": "s5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "l05",
+          "text": "المكان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "l05",
+        "answer": {
+          "canonical": "جامع محمد علي",
+          "aliases": [
+            "مسجد محمد علي",
+            "جامع محمد علي باشا",
+            "قلعة صلاح الدين",
+            "قلعة صلاح الدين الأيوبي",
+            "القلعة",
+            "Muhammad Ali Mosque"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جامع محمد علي جوه قلعة صلاح الدين في القاهرة."
+      },
+      {
+        "id": "s6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "l06",
+          "text": "المكان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "l06",
+        "answer": {
+          "canonical": "معبد أبو سمبل",
+          "aliases": [
+            "أبو سمبل",
+            "أبو سنبل",
+            "معبد أبو سنبل",
+            "Abu Simbel"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "معبد أبو سمبل الكبير في أسوان."
+      },
+      {
+        "id": "s7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "l07",
+          "text": "المكان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "l07",
+        "answer": {
+          "canonical": "معبد الكرنك",
+          "aliases": [
+            "الكرنك",
+            "Karnak"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "صالة الأعمدة الكبيرة في معبد الكرنك بالأقصر."
+      },
+      {
+        "id": "s8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "l08",
+          "text": "المكان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "l08",
+        "answer": {
+          "canonical": "معبد الأقصر",
+          "aliases": [
+            "Luxor Temple"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "مدخل معبد الأقصر والمسلة اللي قدامه."
+      },
+      {
+        "id": "s9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "l09",
+          "text": "المكان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "l09",
+        "answer": {
+          "canonical": "معبد فيلة",
+          "aliases": [
+            "فيلة",
+            "معبد إيزيس",
+            "Philae"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "معبد إيزيس في جزيرة فيلة بأسوان."
+      },
+      {
+        "id": "s10",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "l10",
+          "text": "المكان ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "mediaId": "l10",
+        "answer": {
+          "canonical": "الجامع الأزهر",
+          "aliases": [
+            "الأزهر",
+            "جامع الأزهر",
+            "مسجد الأزهر",
+            "Al-Azhar"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "صحن الجامع الأزهر في القاهرة."
+      }
+    ]
+  }
+}

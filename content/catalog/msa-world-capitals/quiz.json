@@ -1,0 +1,396 @@
+{
+  "title": "عواصم العالم",
+  "description": "عشرون دولة من القارات كلها: ما عاصمة كل منها؟",
+  "lang": "ar",
+  "format": "CLASSIC",
+  "category": "geography",
+  "subcategory": "capitals",
+  "tags": [
+    "party",
+    "عواصم"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "CIA World Factbook",
+    "Encyclopaedia Britannica"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة فرنسا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "باريس",
+          "aliases": [
+            "Paris"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة اليابان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "طوكيو",
+          "aliases": [
+            "Tokyo"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة إيطاليا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "روما",
+          "aliases": [
+            "Rome",
+            "Roma"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة روسيا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "موسكو",
+          "aliases": [
+            "Moscow"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة ألمانيا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "برلين",
+          "aliases": [
+            "Berlin"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة دولة الإمارات العربية المتحدة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أبوظبي",
+          "aliases": [
+            "أبو ظبي",
+            "Abu Dhabi"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة المغرب؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الرباط",
+          "aliases": [
+            "Rabat"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الدار البيضاء أكبر مدنه، لكن العاصمة الرباط."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة تركيا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أنقرة",
+          "aliases": [
+            "Ankara"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "إسطنبول أكبر مدنها، لكن العاصمة أنقرة."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة أستراليا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "كانبرا",
+          "aliases": [
+            "Canberra"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة كندا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أوتاوا",
+          "aliases": [
+            "اوتاوة",
+            "Ottawa"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة البرازيل؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "برازيليا",
+          "aliases": [
+            "Brasilia",
+            "Brasília"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة الأرجنتين؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بوينس آيرس",
+          "aliases": [
+            "بوينس ايرس",
+            "بوينوس آيرس",
+            "بوينس أيرس",
+            "بيونس آيرس",
+            "Buenos Aires"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة باكستان؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "إسلام آباد",
+          "aliases": [
+            "إسلام أباد",
+            "إسلاماباد",
+            "Islamabad"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة فيتنام؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "هانوي",
+          "aliases": [
+            "Hanoi",
+            "Ha Noi"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة كينيا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "نيروبي",
+          "aliases": [
+            "Nairobi"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة كوريا الجنوبية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "سول",
+          "aliases": [
+            "سيول",
+            "Seoul"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة البرتغال؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "لشبونة",
+          "aliases": [
+            "Lisbon",
+            "Lisboa"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة نيجيريا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أبوجا",
+          "aliases": [
+            "Abuja"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "حلّت محل لاغوس عاصمةً سنة 1991."
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة نيوزيلندا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ولينغتون",
+          "aliases": [
+            "ويلينغتون",
+            "ويلنغتون",
+            "ولنغتون",
+            "ولنجتون",
+            "ويلنجتون",
+            "Wellington"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "ما عاصمة فنلندا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "هلسنكي",
+          "aliases": [
+            "هلسينكي",
+            "Helsinki"
+          ]
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

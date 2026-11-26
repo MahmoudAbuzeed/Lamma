@@ -1,0 +1,129 @@
+{
+  "title": "Order the Planets",
+  "description": "Put the eight planets in order from the Sun outward.",
+  "lang": "en",
+  "format": "ORDER_UP",
+  "category": "science",
+  "subcategory": "space",
+  "tags": [
+    "space",
+    "planets",
+    "order"
+  ],
+  "difficulty": "EASY",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "NASA Solar System Exploration",
+    "IAU (2006 planet definition)"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "ORDER_UP",
+    "settings": {
+      "defaultInput": "drag_order",
+      "allowedInputs": [
+        "drag_order"
+      ],
+      "timeLimitSec": 90,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "o0",
+        "prompt": {
+          "kind": "text",
+          "text": "Mercury"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 0,
+        "difficulty": "EASY"
+      },
+      {
+        "id": "o1",
+        "prompt": {
+          "kind": "text",
+          "text": "Venus"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 1,
+        "difficulty": "EASY"
+      },
+      {
+        "id": "o2",
+        "prompt": {
+          "kind": "text",
+          "text": "Earth"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 2,
+        "difficulty": "EASY"
+      },
+      {
+        "id": "o3",
+        "prompt": {
+          "kind": "text",
+          "text": "Mars"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 3,
+        "difficulty": "EASY"
+      },
+      {
+        "id": "o4",
+        "prompt": {
+          "kind": "text",
+          "text": "Jupiter"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 4,
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "o5",
+        "prompt": {
+          "kind": "text",
+          "text": "Saturn"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 5,
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "o6",
+        "prompt": {
+          "kind": "text",
+          "text": "Uranus"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 6,
+        "difficulty": "HARD"
+      },
+      {
+        "id": "o7",
+        "prompt": {
+          "kind": "text",
+          "text": "Neptune"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 7,
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

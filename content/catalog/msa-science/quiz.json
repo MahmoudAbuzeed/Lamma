@@ -1,0 +1,481 @@
+{
+  "title": "أسئلة علمية",
+  "description": "أسئلة في الفيزياء والكيمياء والأحياء.",
+  "lang": "ar",
+  "format": "MULTIPLE_CHOICE",
+  "category": "science",
+  "subcategory": "physics-chemistry",
+  "tags": [
+    "علوم"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Encyclopaedia Britannica",
+    "BIPM SI Brochure",
+    "IUPAC periodic table",
+    "NIST (speed of light)"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 240,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "ما الصيغة الكيميائية للماء؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1o0",
+              "text": "CO2"
+            },
+            {
+              "id": "q1o1",
+              "text": "H2O"
+            },
+            {
+              "id": "q1o2",
+              "text": "O2"
+            },
+            {
+              "id": "q1o3",
+              "text": "NaCl"
+            }
+          ],
+          "correctOptionId": "q1o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "كم درجة غليان الماء النقي عند مستوى سطح البحر بالدرجة المئوية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2o0",
+              "text": "90"
+            },
+            {
+              "id": "q2o1",
+              "text": "100"
+            },
+            {
+              "id": "q2o2",
+              "text": "120"
+            },
+            {
+              "id": "q2o3",
+              "text": "80"
+            }
+          ],
+          "correctOptionId": "q2o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "من صاحب قوانين الحركة الثلاثة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3o0",
+              "text": "غاليليو غاليلي"
+            },
+            {
+              "id": "q3o1",
+              "text": "ألبرت أينشتاين"
+            },
+            {
+              "id": "q3o2",
+              "text": "إسحاق نيوتن"
+            },
+            {
+              "id": "q3o3",
+              "text": "نيكولاس كوبرنيكوس"
+            }
+          ],
+          "correctOptionId": "q3o2"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "ما الجسيم ذو الشحنة السالبة في الذرة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4o0",
+              "text": "الإلكترون"
+            },
+            {
+              "id": "q4o1",
+              "text": "البروتون"
+            },
+            {
+              "id": "q4o2",
+              "text": "النيوترون"
+            }
+          ],
+          "correctOptionId": "q4o0"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "أيّ فيتامين يصنعه الجلد عند التعرض لأشعة الشمس؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5o0",
+              "text": "فيتامين أ"
+            },
+            {
+              "id": "q5o1",
+              "text": "فيتامين ج"
+            },
+            {
+              "id": "q5o2",
+              "text": "فيتامين ك"
+            },
+            {
+              "id": "q5o3",
+              "text": "فيتامين د"
+            }
+          ],
+          "correctOptionId": "q5o3"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "ما وحدة قياس القوة في النظام الدولي للوحدات؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6o0",
+              "text": "الجول"
+            },
+            {
+              "id": "q6o1",
+              "text": "الواط"
+            },
+            {
+              "id": "q6o2",
+              "text": "النيوتن"
+            },
+            {
+              "id": "q6o3",
+              "text": "الباسكال"
+            }
+          ],
+          "correctOptionId": "q6o2"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "ما العُضيّة المسؤولة عن إنتاج معظم طاقة الخلية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7o0",
+              "text": "النواة"
+            },
+            {
+              "id": "q7o1",
+              "text": "الميتوكوندريا"
+            },
+            {
+              "id": "q7o2",
+              "text": "الريبوسوم"
+            },
+            {
+              "id": "q7o3",
+              "text": "جهاز غولجي"
+            }
+          ],
+          "correctOptionId": "q7o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "ما أكثر الغازات وفرةً في الغلاف الجوي للأرض؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8o0",
+              "text": "الأكسجين"
+            },
+            {
+              "id": "q8o1",
+              "text": "ثاني أكسيد الكربون"
+            },
+            {
+              "id": "q8o2",
+              "text": "الأرغون"
+            },
+            {
+              "id": "q8o3",
+              "text": "النيتروجين"
+            }
+          ],
+          "correctOptionId": "q8o3"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "أيّ هذه الفلزات سائل في درجة حرارة الغرفة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9o0",
+              "text": "الزئبق"
+            },
+            {
+              "id": "q9o1",
+              "text": "الحديد"
+            },
+            {
+              "id": "q9o2",
+              "text": "الألومنيوم"
+            },
+            {
+              "id": "q9o3",
+              "text": "النحاس"
+            }
+          ],
+          "correctOptionId": "q9o0"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "ما أكبر عضو في جسم الإنسان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10o0",
+              "text": "الكبد"
+            },
+            {
+              "id": "q10o1",
+              "text": "الدماغ"
+            },
+            {
+              "id": "q10o2",
+              "text": "الجلد"
+            },
+            {
+              "id": "q10o3",
+              "text": "الرئتان"
+            }
+          ],
+          "correctOptionId": "q10o2"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "كم يساوي الرقم الهيدروجيني (pH) للماء النقي عند 25 درجة مئوية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11o0",
+              "text": "0"
+            },
+            {
+              "id": "q11o1",
+              "text": "7"
+            },
+            {
+              "id": "q11o2",
+              "text": "10"
+            },
+            {
+              "id": "q11o3",
+              "text": "14"
+            }
+          ],
+          "correctOptionId": "q11o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "ما العنصر الذي رمزه الكيميائي Na؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12o0",
+              "text": "النيون"
+            },
+            {
+              "id": "q12o1",
+              "text": "النيكل"
+            },
+            {
+              "id": "q12o2",
+              "text": "النيتروجين"
+            },
+            {
+              "id": "q12o3",
+              "text": "الصوديوم"
+            }
+          ],
+          "correctOptionId": "q12o3"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "كم كروموسومًا في الخلية الجسدية للإنسان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13o0",
+              "text": "23"
+            },
+            {
+              "id": "q13o1",
+              "text": "44"
+            },
+            {
+              "id": "q13o2",
+              "text": "46"
+            },
+            {
+              "id": "q13o3",
+              "text": "48"
+            }
+          ],
+          "correctOptionId": "q13o2"
+        },
+        "difficulty": "HARD",
+        "explanation": "أي 23 زوجًا."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "ما سرعة الضوء في الفراغ تقريبًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14o0",
+              "text": "3 آلاف كيلومتر في الثانية"
+            },
+            {
+              "id": "q14o1",
+              "text": "30 ألف كيلومتر في الثانية"
+            },
+            {
+              "id": "q14o2",
+              "text": "300 ألف كيلومتر في الثانية"
+            },
+            {
+              "id": "q14o3",
+              "text": "3 ملايين كيلومتر في الثانية"
+            }
+          ],
+          "correctOptionId": "q14o2"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "من اكتشف البنسلين سنة 1928؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15o0",
+              "text": "لويس باستور"
+            },
+            {
+              "id": "q15o1",
+              "text": "ألكسندر فليمنغ"
+            },
+            {
+              "id": "q15o2",
+              "text": "ماري كوري"
+            },
+            {
+              "id": "q15o3",
+              "text": "روبرت كوخ"
+            }
+          ],
+          "correctOptionId": "q15o1"
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

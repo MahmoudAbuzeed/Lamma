@@ -27,7 +27,7 @@ import {
   PresignDto,
   VIDEO_MIMES,
 } from './dto/media.dto';
-import { LocalDriver, S3Driver, StorageDriver } from './storage';
+import { StorageDriver, storageFromSettings } from './storage';
 import { coded, t } from '../i18n';
 
 const MODERATION_SYSTEM = `You moderate images uploaded to a trivia app used by teens and families in Egypt and the Gulf. Reply with JSON only: {"safe":true|false,"categories":["nudity"|"sexual"|"violence"|"gore"|"hate"|"drugs"|"weapons"|"self_harm"|"other"],"tags":["3-6 short descriptive tags"],"reason":"one line"}. "safe" is false for sexual content or nudity, graphic violence or gore, hateful symbols, drug use or self-harm. Film and series stills, sports, logos, maps, food, animals, places and ordinary people are safe.`;
@@ -63,6 +63,18 @@ export interface PreloadEntry {
   width: number | null;
   height: number | null;
   durationMs: number | null;
+  /** The credit the licence asks for, shown with the picture; null when none. */
+  attribution: string | null;
+}
+
+/**
+ * The asset's credit for players. `tts` and `host` mark generated audio, not a
+ * credit to show.
+ */
+export function creditOf(attribution: string | null): string | null {
+  if (!attribution || attribution === 'tts' || attribution === 'host')
+    return null;
+  return attribution;
 }
 
 @Injectable()
@@ -77,40 +89,10 @@ export class MediaService implements OnModuleInit {
     private readonly ai: AiService,
     config: ConfigService,
   ) {
-    const driver = config.get<string>('MEDIA_DRIVER', 'auto');
-    const bucket = config.get<string>('S3_BUCKET') || '';
-    const accessKeyId = config.get<string>('S3_ACCESS_KEY_ID') || '';
-    const secretAccessKey = config.get<string>('S3_SECRET_ACCESS_KEY') || '';
-    const production = config.get<string>('NODE_ENV') === 'production';
-    // Without static keys the SDK takes the task role's credentials, so a bucket
-    // is enough in production or when S3 is asked for by name.
-    const hasKeys = !!accessKeyId && !!secretAccessKey;
-    const s3Ready = !!bucket && (hasKeys || driver === 's3' || production);
-    const apiPublicUrl = (
+    this.apiPublicUrl = (
       config.get<string>('API_PUBLIC_URL') || 'http://localhost:3100'
     ).replace(/\/$/, '');
-    this.apiPublicUrl = apiPublicUrl;
-
-    if ((driver === 's3' || driver === 'auto') && s3Ready) {
-      const endpoint = config.get<string>('S3_ENDPOINT') || undefined;
-      this.storage = new S3Driver({
-        bucket,
-        region: config.get<string>('S3_REGION', 'us-east-1'),
-        endpoint,
-        forcePathStyle: config.get<boolean>('S3_FORCE_PATH_STYLE', !!endpoint),
-        ...(hasKeys && { accessKeyId, secretAccessKey }),
-        publicUrl: config.get<string>('MEDIA_PUBLIC_URL') || undefined,
-        createBucket: !production,
-      });
-    } else if (driver !== 's3' && !production) {
-      this.storage = new LocalDriver(
-        config.get<string>('LOCAL_MEDIA_DIR', '.data/media'),
-        apiPublicUrl,
-        config.get<string>('IDENTITY_HASH_PEPPER') || undefined,
-      );
-    } else {
-      this.storage = null;
-    }
+    this.storage = storageFromSettings((key) => config.get(key));
   }
 
   async onModuleInit() {
@@ -567,17 +549,26 @@ export class MediaService implements OnModuleInit {
 
   /** Where the avatar route sends the browser, or 404 for anything not shown. */
   async avatarTarget(id: string): Promise<string> {
+    return this.imageTarget(id, 'thumb');
+  }
+
+  /** A quiz cover: the 800 px rendition, behind a link that never expires. */
+  async coverTarget(id: string): Promise<string> {
+    return this.imageTarget(id, '800');
+  }
+
+  private async imageTarget(id: string, variant: string): Promise<string> {
     const asset = await this.prisma.mediaAsset.findUnique({ where: { id } });
-    const thumb = (asset?.variants as Record<string, string> | null)?.thumb;
+    const key = (asset?.variants as Record<string, string> | null)?.[variant];
     if (
       !asset ||
       asset.kind !== 'IMAGE' ||
       asset.status !== 'READY' ||
-      !thumb ||
+      !key ||
       !this.storage
     )
       throw new NotFoundException(coded('MEDIA_NOT_FOUND'));
-    return this.urlFor(thumb);
+    return this.urlFor(key);
   }
 
   async remove(userId: string, id: string) {
@@ -619,6 +610,7 @@ export class MediaService implements OnModuleInit {
           width: null,
           height: null,
           durationMs: null,
+          attribution: null,
         });
         continue;
       }
@@ -636,6 +628,7 @@ export class MediaService implements OnModuleInit {
         width: asset.width,
         height: asset.height,
         durationMs: asset.durationMs,
+        attribution: creditOf(asset.attribution),
       });
     }
     return out;

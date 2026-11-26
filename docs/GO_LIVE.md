@@ -57,8 +57,12 @@ through its CDN and caches it, so set it up before the app is submitted.
 4. Run `tools/smoke-real-services.ts` once with the real provider keys (see `docs/TODO.md` §7):
    the AI, speech and push paths have only ever run against fakes.
 5. Apply the infra, then run the `Deploy Backend` workflow. The container applies migrations and
-   seeds the catalogue (flags, categories, modes, badges, system users) on start. Dev users and
-   fixture quizzes are never seeded in production.
+   runs the compiled seed (`node dist/prisma/seed.js`) on start: flags, categories, modes,
+   badges, system users and the launch catalogue (`content/catalog`, its pictures stored in the
+   S3 bucket under `catalog/`). Dev users and fixture quizzes are never seeded in production. A
+   failed seed is logged as `SEED FAILED` and does not stop the API, so read the first start's log.
+   Re-deploying with edited catalogue files publishes a new version of each changed quiz and never
+   touches a quiz's status, which curators own once it is live.
 6. Check `GET /api/health` (`status: ok`), then the two `/.well-known` files on the link host.
 7. Create the first admin: register through the app, then set `isAdmin` on that row.
 

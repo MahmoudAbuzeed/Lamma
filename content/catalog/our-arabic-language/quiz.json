@@ -1,0 +1,641 @@
+{
+  "title": "لغتنا العربية",
+  "description": "معاني وجموع وأضداد ونحو خفيف: وريني شطارتك في العربي.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "language",
+  "subcategory": "fusha",
+  "tags": [
+    "party",
+    "لغة عربية"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "معجم المعاني الجامع",
+    "المعجم الوسيط",
+    "Wikipedia (ar): كان وأخواتها",
+    "Wikipedia (ar): حروف الجر",
+    "Wikipedia (ar): أسماء الإشارة",
+    "Wikipedia (ar): التعجب",
+    "Wikipedia (ar): المثنى",
+    "Wikipedia (ar): أبجدية عربية"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 300,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "al1",
+        "prompt": {
+          "kind": "text",
+          "text": "جمع كلمة \"كتاب\" إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al1a",
+              "text": "مكاتب"
+            },
+            {
+              "id": "al1b",
+              "text": "كُتُب"
+            },
+            {
+              "id": "al1c",
+              "text": "كُتّاب"
+            },
+            {
+              "id": "al1d",
+              "text": "أكتاب"
+            }
+          ],
+          "correctOptionId": "al1b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "al2",
+        "prompt": {
+          "kind": "text",
+          "text": "مفرد كلمة \"أقلام\" إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al2a",
+              "text": "مقلمة"
+            },
+            {
+              "id": "al2b",
+              "text": "قلامة"
+            },
+            {
+              "id": "al2c",
+              "text": "قلم"
+            },
+            {
+              "id": "al2d",
+              "text": "أقلم"
+            }
+          ],
+          "correctOptionId": "al2c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "al3",
+        "prompt": {
+          "kind": "text",
+          "text": "عكس كلمة \"الصدق\" إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al3a",
+              "text": "الكذب"
+            },
+            {
+              "id": "al3b",
+              "text": "الأمانة"
+            },
+            {
+              "id": "al3c",
+              "text": "الوفاء"
+            },
+            {
+              "id": "al3d",
+              "text": "الخوف"
+            }
+          ],
+          "correctOptionId": "al3a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "al4",
+        "prompt": {
+          "kind": "text",
+          "text": "يعني إيه \"الغيث\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al4a",
+              "text": "الريح"
+            },
+            {
+              "id": "al4b",
+              "text": "الغضب"
+            },
+            {
+              "id": "al4c",
+              "text": "الصحراء"
+            },
+            {
+              "id": "al4d",
+              "text": "المطر"
+            }
+          ],
+          "correctOptionId": "al4d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "al5",
+        "prompt": {
+          "kind": "text",
+          "text": "جمع كلمة \"بحر\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al5a",
+              "text": "بحار"
+            },
+            {
+              "id": "al5b",
+              "text": "بحيرات"
+            },
+            {
+              "id": "al5c",
+              "text": "بحّارة"
+            },
+            {
+              "id": "al5d",
+              "text": "مباحر"
+            }
+          ],
+          "correctOptionId": "al5a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وكمان أبحُر وبحور. أما بحّارة فجمع بحّار."
+      },
+      {
+        "id": "al6",
+        "prompt": {
+          "kind": "text",
+          "text": "في جملة \"ذهب الولدُ إلى المدرسة\"، كلمة \"الولدُ\" إعرابها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al6a",
+              "text": "فاعل"
+            },
+            {
+              "id": "al6b",
+              "text": "مفعول به"
+            },
+            {
+              "id": "al6c",
+              "text": "مبتدأ"
+            },
+            {
+              "id": "al6d",
+              "text": "خبر"
+            }
+          ],
+          "correctOptionId": "al6a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "al7",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي كلمة من دول حرف جر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al7a",
+              "text": "لن"
+            },
+            {
+              "id": "al7b",
+              "text": "لم"
+            },
+            {
+              "id": "al7c",
+              "text": "إنّ"
+            },
+            {
+              "id": "al7d",
+              "text": "في"
+            }
+          ],
+          "correctOptionId": "al7d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "al8",
+        "prompt": {
+          "kind": "text",
+          "text": "\"كان\" وأخواتها بتعمل إيه في الخبر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al8a",
+              "text": "بتنصبه"
+            },
+            {
+              "id": "al8b",
+              "text": "بترفعه"
+            },
+            {
+              "id": "al8c",
+              "text": "بتجره"
+            },
+            {
+              "id": "al8d",
+              "text": "بتجزمه"
+            }
+          ],
+          "correctOptionId": "al8a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان وأخواتها بترفع الاسم وبتنصب الخبر."
+      },
+      {
+        "id": "al9",
+        "prompt": {
+          "kind": "text",
+          "text": "الحروف الأبجدية العربية عددها كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al9a",
+              "text": "26"
+            },
+            {
+              "id": "al9b",
+              "text": "24"
+            },
+            {
+              "id": "al9c",
+              "text": "32"
+            },
+            {
+              "id": "al9d",
+              "text": "28"
+            }
+          ],
+          "correctOptionId": "al9d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "al10",
+        "prompt": {
+          "kind": "text",
+          "text": "يعني إيه \"الليث\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al10a",
+              "text": "الذئب"
+            },
+            {
+              "id": "al10b",
+              "text": "الأسد"
+            },
+            {
+              "id": "al10c",
+              "text": "النمر"
+            },
+            {
+              "id": "al10d",
+              "text": "الصقر"
+            }
+          ],
+          "correctOptionId": "al10b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "al11",
+        "prompt": {
+          "kind": "text",
+          "text": "عكس كلمة \"الشجاعة\" إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al11a",
+              "text": "الكرم"
+            },
+            {
+              "id": "al11b",
+              "text": "الذكاء"
+            },
+            {
+              "id": "al11c",
+              "text": "الجُبن"
+            },
+            {
+              "id": "al11d",
+              "text": "القوة"
+            }
+          ],
+          "correctOptionId": "al11c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "al12",
+        "prompt": {
+          "kind": "text",
+          "text": "جمع كلمة \"امرأة\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al12a",
+              "text": "امرآت"
+            },
+            {
+              "id": "al12b",
+              "text": "مرآة"
+            },
+            {
+              "id": "al12c",
+              "text": "أمراء"
+            },
+            {
+              "id": "al12d",
+              "text": "نساء"
+            }
+          ],
+          "correctOptionId": "al12d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وكمان نِسوة، وجمعها من غير لفظ مفردها."
+      },
+      {
+        "id": "al13",
+        "prompt": {
+          "kind": "text",
+          "text": "مثنى كلمة \"كتاب\" في حالة الرفع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al13a",
+              "text": "كتابان"
+            },
+            {
+              "id": "al13b",
+              "text": "كتابين"
+            },
+            {
+              "id": "al13c",
+              "text": "كتب"
+            },
+            {
+              "id": "al13d",
+              "text": "كتابات"
+            }
+          ],
+          "correctOptionId": "al13a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المثنى بيترفع بالألف وبيتنصب ويتجر بالياء."
+      },
+      {
+        "id": "al14",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي كلمة من دول اسم إشارة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al14a",
+              "text": "الذي"
+            },
+            {
+              "id": "al14b",
+              "text": "هو"
+            },
+            {
+              "id": "al14c",
+              "text": "مَن"
+            },
+            {
+              "id": "al14d",
+              "text": "هذا"
+            }
+          ],
+          "correctOptionId": "al14d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "al15",
+        "prompt": {
+          "kind": "text",
+          "text": "الاسم اللي بييجي بعد حرف الجر بيبقى إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al15a",
+              "text": "مرفوع"
+            },
+            {
+              "id": "al15b",
+              "text": "منصوب"
+            },
+            {
+              "id": "al15c",
+              "text": "مجزوم"
+            },
+            {
+              "id": "al15d",
+              "text": "مجرور"
+            }
+          ],
+          "correctOptionId": "al15d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "al16",
+        "prompt": {
+          "kind": "text",
+          "text": "\"لم\" بتعمل إيه في الفعل المضارع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al16a",
+              "text": "بتجزمه"
+            },
+            {
+              "id": "al16b",
+              "text": "بتنصبه"
+            },
+            {
+              "id": "al16c",
+              "text": "بترفعه"
+            }
+          ],
+          "correctOptionId": "al16a"
+        },
+        "difficulty": "HARD",
+        "explanation": "زي: لم يذهبْ."
+      },
+      {
+        "id": "al17",
+        "prompt": {
+          "kind": "text",
+          "text": "يعني إيه \"السَّغَب\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al17a",
+              "text": "العطش"
+            },
+            {
+              "id": "al17b",
+              "text": "الجوع"
+            },
+            {
+              "id": "al17c",
+              "text": "التعب"
+            },
+            {
+              "id": "al17d",
+              "text": "الخوف"
+            }
+          ],
+          "correctOptionId": "al17b"
+        },
+        "difficulty": "HARD",
+        "explanation": "ومنها \"في يوم ذي مسغبة\" يعني يوم فيه مجاعة."
+      },
+      {
+        "id": "al18",
+        "prompt": {
+          "kind": "text",
+          "text": "جمع كلمة \"صديق\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al18a",
+              "text": "أصدقاء"
+            },
+            {
+              "id": "al18b",
+              "text": "صداقات"
+            },
+            {
+              "id": "al18c",
+              "text": "صديقون"
+            },
+            {
+              "id": "al18d",
+              "text": "مصادق"
+            }
+          ],
+          "correctOptionId": "al18a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "al19",
+        "prompt": {
+          "kind": "text",
+          "text": "اللغة العربية بيتقال عليها لغة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al19a",
+              "text": "الظاء"
+            },
+            {
+              "id": "al19b",
+              "text": "العين"
+            },
+            {
+              "id": "al19c",
+              "text": "الضاد"
+            },
+            {
+              "id": "al19d",
+              "text": "القاف"
+            }
+          ],
+          "correctOptionId": "al19c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "al20",
+        "prompt": {
+          "kind": "text",
+          "text": "جملة \"ما أجملَ السماءَ!\" أسلوبها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "al20a",
+              "text": "استفهام"
+            },
+            {
+              "id": "al20b",
+              "text": "نداء"
+            },
+            {
+              "id": "al20c",
+              "text": "نفي"
+            },
+            {
+              "id": "al20d",
+              "text": "تعجب"
+            }
+          ],
+          "correctOptionId": "al20d"
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

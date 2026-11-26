@@ -1,0 +1,403 @@
+{
+  "title": "خمّن السنة",
+  "description": "أحداث مشهورة من مصر والعالم: حرّك المؤشر على السنة الصح.",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "history",
+  "subcategory": "world-history",
+  "tags": [
+    "تواريخ",
+    "تاريخ"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Yom_Kippur_War",
+    "https://en.wikipedia.org/wiki/Suez_Canal",
+    "https://en.wikipedia.org/wiki/Egyptian_revolution_of_1952",
+    "https://en.wikipedia.org/wiki/Apollo_11",
+    "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+    "https://en.wikipedia.org/wiki/KV62",
+    "https://en.wikipedia.org/wiki/Rosetta_Stone",
+    "https://en.wikipedia.org/wiki/Hijrah",
+    "https://en.wikipedia.org/wiki/Naguib_Mahfouz",
+    "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+    "https://en.wikipedia.org/wiki/Al_Ahly_SC",
+    "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup",
+    "https://en.wikipedia.org/wiki/Battle_of_Ain_Jalut",
+    "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+    "https://en.wikipedia.org/wiki/1957_African_Cup_of_Nations"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "slider",
+      "allowedInputs": [
+        "slider"
+      ],
+      "timeLimitSec": 240,
+      "shuffleItems": true,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "y1",
+        "prompt": {
+          "kind": "text",
+          "text": "حرب أكتوبر وعبور قناة السويس"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1940,
+            "max": 2000,
+            "step": 1
+          },
+          "correctValue": 1973,
+          "tolerance": {
+            "abs": 2
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "سنة 1973."
+      },
+      {
+        "id": "y2",
+        "prompt": {
+          "kind": "text",
+          "text": "افتتاح قناة السويس للملاحة أول مرة"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1820,
+            "max": 1940,
+            "step": 1
+          },
+          "correctValue": 1869,
+          "tolerance": {
+            "abs": 5
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سنة 1869."
+      },
+      {
+        "id": "y3",
+        "prompt": {
+          "kind": "text",
+          "text": "ثورة 23 يوليو في مصر"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1925,
+            "max": 1985,
+            "step": 1
+          },
+          "correctValue": 1952,
+          "tolerance": {
+            "abs": 2
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "سنة 1952."
+      },
+      {
+        "id": "y4",
+        "prompt": {
+          "kind": "text",
+          "text": "أول إنسان ينزل على سطح القمر"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1935,
+            "max": 2005,
+            "step": 1
+          },
+          "correctValue": 1969,
+          "tolerance": {
+            "abs": 2
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "سنة 1969."
+      },
+      {
+        "id": "y5",
+        "prompt": {
+          "kind": "text",
+          "text": "سقوط سور برلين"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1955,
+            "max": 2015,
+            "step": 1
+          },
+          "correctValue": 1989,
+          "tolerance": {
+            "abs": 2
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سنة 1989."
+      },
+      {
+        "id": "y6",
+        "prompt": {
+          "kind": "text",
+          "text": "اكتشاف مقبرة توت عنخ آمون"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1860,
+            "max": 1990,
+            "step": 1
+          },
+          "correctValue": 1922,
+          "tolerance": {
+            "abs": 5
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سنة 1922."
+      },
+      {
+        "id": "y7",
+        "prompt": {
+          "kind": "text",
+          "text": "اكتشاف حجر رشيد"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1700,
+            "max": 1900,
+            "step": 1
+          },
+          "correctValue": 1799,
+          "tolerance": {
+            "abs": 5
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "سنة 1799."
+      },
+      {
+        "id": "y8",
+        "prompt": {
+          "kind": "text",
+          "text": "الهجرة النبوية من مكة للمدينة (بالسنة الميلادية)"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 500,
+            "max": 800,
+            "step": 1
+          },
+          "correctValue": 622,
+          "tolerance": {
+            "abs": 5
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سنة 622."
+      },
+      {
+        "id": "y9",
+        "prompt": {
+          "kind": "text",
+          "text": "نهاية الحرب العالمية التانية"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1910,
+            "max": 1980,
+            "step": 1
+          },
+          "correctValue": 1945,
+          "tolerance": {
+            "abs": 2
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "سنة 1945."
+      },
+      {
+        "id": "y10",
+        "prompt": {
+          "kind": "text",
+          "text": "بداية الحرب العالمية الأولى"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1870,
+            "max": 1950,
+            "step": 1
+          },
+          "correctValue": 1914,
+          "tolerance": {
+            "abs": 2
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سنة 1914."
+      },
+      {
+        "id": "y11",
+        "prompt": {
+          "kind": "text",
+          "text": "نجيب محفوظ ياخد جايزة نوبل في الأدب"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1955,
+            "max": 2015,
+            "step": 1
+          },
+          "correctValue": 1988,
+          "tolerance": {
+            "abs": 3
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سنة 1988."
+      },
+      {
+        "id": "y12",
+        "prompt": {
+          "kind": "text",
+          "text": "نزول أول آيفون"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1985,
+            "max": 2020,
+            "step": 1
+          },
+          "correctValue": 2007,
+          "tolerance": {
+            "abs": 2
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سنة 2007."
+      },
+      {
+        "id": "y13",
+        "prompt": {
+          "kind": "text",
+          "text": "تأسيس النادي الأهلي"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1870,
+            "max": 1960,
+            "step": 1
+          },
+          "correctValue": 1907,
+          "tolerance": {
+            "abs": 3
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "سنة 1907."
+      },
+      {
+        "id": "y14",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر تلعب في كاس العالم لأول مرة"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1920,
+            "max": 2000,
+            "step": 1
+          },
+          "correctValue": 1934,
+          "tolerance": {
+            "abs": 3
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "سنة 1934."
+      },
+      {
+        "id": "y15",
+        "prompt": {
+          "kind": "text",
+          "text": "معركة عين جالوت"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1100,
+            "max": 1450,
+            "step": 1
+          },
+          "correctValue": 1260,
+          "tolerance": {
+            "abs": 10
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "سنة 1260."
+      },
+      {
+        "id": "y16",
+        "prompt": {
+          "kind": "text",
+          "text": "فتح القسطنطينية"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1300,
+            "max": 1600,
+            "step": 1
+          },
+          "correctValue": 1453,
+          "tolerance": {
+            "abs": 10
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "سنة 1453."
+      },
+      {
+        "id": "y17",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر تكسب أول بطولة أمم أفريقيا"
+        },
+        "input": {
+          "kind": "slider",
+          "range": {
+            "min": 1950,
+            "max": 2010,
+            "step": 1
+          },
+          "correctValue": 1957,
+          "tolerance": {
+            "abs": 2
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "سنة 1957."
+      }
+    ]
+  }
+}

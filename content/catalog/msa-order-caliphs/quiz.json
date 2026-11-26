@@ -1,0 +1,80 @@
+{
+  "title": "رتّب الخلفاء الراشدين",
+  "description": "رتّب الخلفاء الراشدين الأربعة حسب تولّيهم الخلافة.",
+  "lang": "ar",
+  "format": "ORDER_UP",
+  "category": "history",
+  "subcategory": "islamic-history",
+  "tags": [
+    "تاريخ إسلامي",
+    "ترتيب"
+  ],
+  "difficulty": "EASY",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Encyclopaedia Britannica (Rashidun caliphate)",
+    "تاريخ الطبري"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "ORDER_UP",
+    "settings": {
+      "defaultInput": "drag_order",
+      "allowedInputs": [
+        "drag_order"
+      ],
+      "timeLimitSec": 60,
+      "shuffleItems": true
+    },
+    "items": [
+      {
+        "id": "o0",
+        "prompt": {
+          "kind": "text",
+          "text": "أبو بكر الصديق"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 0,
+        "difficulty": "EASY"
+      },
+      {
+        "id": "o1",
+        "prompt": {
+          "kind": "text",
+          "text": "عمر بن الخطاب"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 1,
+        "difficulty": "EASY"
+      },
+      {
+        "id": "o2",
+        "prompt": {
+          "kind": "text",
+          "text": "عثمان بن عفان"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 2,
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "o3",
+        "prompt": {
+          "kind": "text",
+          "text": "علي بن أبي طالب"
+        },
+        "input": {
+          "kind": "drag_order"
+        },
+        "orderIndex": 3,
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

@@ -117,6 +117,8 @@ export interface QuizDocument {
     shuffleItems?: boolean;
     shuffleOptions?: boolean;
     typedMatching?: Partial<MatchOptions>;
+    /** CLASSIC only: `paged` asks one question at a time; `list` (the default) shows them all. */
+    layout?: 'list' | 'paged';
   };
   columns?: Array<{ key: string; label: string; hidden?: boolean }>;
   media?: Array<{

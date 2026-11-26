@@ -1,0 +1,260 @@
+{
+  "title": "Space and Planets",
+  "description": "Planets, stars and the people who went to space.",
+  "lang": "en",
+  "format": "CLASSIC",
+  "category": "science",
+  "subcategory": "space",
+  "tags": [
+    "space",
+    "astronomy"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "NASA Solar System Exploration",
+    "IAU (2006 planet definition)",
+    "Encyclopaedia Britannica"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "What is the largest planet in the Solar System?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Jupiter"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "Which planet is known as the Red Planet?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Mars"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "Who was the first person to walk on the Moon?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Neil Armstrong",
+          "aliases": [
+            "Armstrong"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "What is the name of the galaxy that contains our Solar System?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Milky Way",
+          "aliases": [
+            "Milky Way Galaxy"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "Which planet is famous for its bright rings?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Saturn"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "How many planets are in the Solar System?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "8",
+          "aliases": [
+            "eight"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "Pluto has been a dwarf planet since 2006."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "What is the closest star to Earth?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Sun",
+          "aliases": [
+            "the Sun",
+            "Sol"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "In what year did humans first land on the Moon?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "1969"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "Apollo 11."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "Who was the first human in space?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Yuri Gagarin",
+          "aliases": [
+            "Gagarin",
+            "Yury Gagarin"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "In 1961."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "Which famous space telescope was launched in 1990?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Hubble",
+          "aliases": [
+            "Hubble Space Telescope",
+            "Hubble Telescope"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "What is the smallest planet in the Solar System?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Mercury"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "Which is the hottest planet in the Solar System?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Venus"
+        },
+        "difficulty": "HARD",
+        "explanation": "Its thick atmosphere traps heat, so it is hotter than Mercury."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "What is the largest moon of Saturn?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Titan"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "What is the nearest large spiral galaxy to the Milky Way?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Andromeda",
+          "aliases": [
+            "Andromeda Galaxy",
+            "M31"
+          ]
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

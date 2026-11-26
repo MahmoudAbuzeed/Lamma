@@ -1,0 +1,325 @@
+{
+  "title": "محطات من التاريخ الإسلامي",
+  "description": "مدن ومعارك وأعلام من التاريخ الإسلامي.",
+  "lang": "ar",
+  "format": "CLASSIC",
+  "category": "history",
+  "subcategory": "islamic-history",
+  "tags": [
+    "party",
+    "تاريخ إسلامي"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "Encyclopaedia Britannica",
+    "Encyclopaedia of Islam (Brill)",
+    "Wikipedia (Arabic and English)"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 330,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "في أي مدينة وُلد النبي محمد ﷺ؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مكة",
+          "aliases": [
+            "مكة المكرمة",
+            "Mecca",
+            "Makkah"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "إلى أي مدينة هاجر النبي ﷺ من مكة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المدينة المنورة",
+          "aliases": [
+            "المدينة",
+            "يثرب",
+            "طيبة",
+            "Medina"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "كان اسمها قبل الهجرة يثرب."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "في أي عام ميلادي كانت الهجرة النبوية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "622"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بها بدأ التقويم الهجري في عهد عمر بن الخطاب."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "ما الغزوة التي انتصر فيها المسلمون على قريش في السنة الثانية للهجرة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بدر",
+          "aliases": [
+            "غزوة بدر",
+            "معركة بدر",
+            "بدر الكبرى",
+            "غزوة بدر الكبرى"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "من أول الخلفاء الراشدين؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أبو بكر الصديق",
+          "aliases": [
+            "أبو بكر",
+            "ابوبكر",
+            "الصديق",
+            "أبو بكر الصديق رضي الله عنه"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "في عهد أي خليفة دخل المسلمون بيت المقدس وتسلّم الخليفة مفاتيحها؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عمر بن الخطاب",
+          "aliases": [
+            "عمر",
+            "عمر ابن الخطاب",
+            "الفاروق",
+            "عمر الفاروق"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "في عهد أي خليفة جُمع الناس على مصحف واحد أُرسلت نسخه إلى الأمصار؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عثمان بن عفان",
+          "aliases": [
+            "عثمان",
+            "عثمان ابن عفان",
+            "ذو النورين"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "من القائد الذي فتح مصر في عهد عمر بن الخطاب؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عمرو بن العاص",
+          "aliases": [
+            "عمرو",
+            "عمرو ابن العاص",
+            "عمر بن العاص",
+            "عمرو بن العاص السهمي"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "ما المدينة التي اتخذها الأمويون عاصمةً لدولتهم؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "دمشق",
+          "aliases": [
+            "Damascus"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "من الخليفة العباسي الذي بنى مدينة بغداد؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أبو جعفر المنصور",
+          "aliases": [
+            "المنصور",
+            "الخليفة المنصور",
+            "أبو جعفر"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "بدأ بناءها سنة 145 هـ (762 م)."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "من القائد الذي عبر المضيق إلى الأندلس سنة 92 هـ (711 م) فسُمّي المضيق باسمه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "طارق بن زياد",
+          "aliases": [
+            "طارق",
+            "طارق ابن زياد"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "المضيق هو جبل طارق."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "من القائد الذي هزم الصليبيين في معركة حطين سنة 583 هـ (1187 م)؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "صلاح الدين الأيوبي",
+          "aliases": [
+            "صلاح الدين",
+            "صلاح الدين يوسف بن أيوب",
+            "الناصر صلاح الدين",
+            "Saladin"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "استعاد بيت المقدس في العام نفسه."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "من السلطان العثماني الذي فتح القسطنطينية سنة 1453 م؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمد الفاتح",
+          "aliases": [
+            "الفاتح",
+            "السلطان محمد الفاتح",
+            "محمد الثاني",
+            "السلطان محمد الثاني"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "من الخليفة الأموي الذي بنى قبة الصخرة في القدس؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عبد الملك بن مروان",
+          "aliases": [
+            "عبد الملك",
+            "عبدالملك بن مروان",
+            "عبد الملك ابن مروان",
+            "عبدالملك ابن مروان"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "في أي معركة هزم المماليك المغول سنة 658 هـ (1260 م)؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عين جالوت",
+          "aliases": [
+            "معركة عين جالوت",
+            "موقعة عين جالوت"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قادها السلطان سيف الدين قطز."
+      }
+    ]
+  }
+}

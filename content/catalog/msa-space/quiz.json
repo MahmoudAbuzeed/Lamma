@@ -1,0 +1,295 @@
+{
+  "title": "الفضاء والكواكب",
+  "description": "أسئلة عن الكواكب والنجوم ورحلات الفضاء.",
+  "lang": "ar",
+  "format": "CLASSIC",
+  "category": "science",
+  "subcategory": "space",
+  "tags": [
+    "فضاء",
+    "فلك"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "NASA Solar System Exploration",
+    "IAU (2006 planet definition)",
+    "Encyclopaedia Britannica"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "ما أكبر كوكب في المجموعة الشمسية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المشتري",
+          "aliases": [
+            "Jupiter"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "ما الكوكب الملقّب بالكوكب الأحمر؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المريخ",
+          "aliases": [
+            "Mars"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "من أول إنسان مشى على سطح القمر؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "نيل أرمسترونغ",
+          "aliases": [
+            "أرمسترونغ",
+            "آرمسترونغ",
+            "أرمسترونج",
+            "نيل آرمسترونغ",
+            "نيل ارمسترونج",
+            "Neil Armstrong",
+            "Armstrong"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "ما اسم المجرة التي تنتمي إليها مجموعتنا الشمسية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "درب التبانة",
+          "aliases": [
+            "درب اللبانة",
+            "سكة التبانة",
+            "الطريق اللبني",
+            "Milky Way"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "ما الكوكب المشهور بحلقاته الواضحة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "زحل",
+          "aliases": [
+            "Saturn"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "كم كوكبًا في المجموعة الشمسية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "8",
+          "aliases": [
+            "ثمانية",
+            "ثمان",
+            "ثماني",
+            "ثمانية كواكب"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "صار بلوتو كوكبًا قزمًا منذ سنة 2006."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "ما أقرب نجم إلى الأرض؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الشمس",
+          "aliases": [
+            "Sun"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "في أي عام هبط الإنسان على سطح القمر أول مرة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "1969"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في مهمة أبولو 11."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "من أول إنسان صعد إلى الفضاء؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "يوري غاغارين",
+          "aliases": [
+            "غاغارين",
+            "جاجارين",
+            "يوري جاجارين",
+            "Yuri Gagarin",
+            "Gagarin"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان ذلك سنة 1961."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "ما اسم التلسكوب الفضائي الشهير الذي أُطلق سنة 1990؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "هابل",
+          "aliases": [
+            "تلسكوب هابل",
+            "مرصد هابل",
+            "Hubble"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "ما أصغر كواكب المجموعة الشمسية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عطارد",
+          "aliases": [
+            "Mercury"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "ما أسخن كواكب المجموعة الشمسية؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الزهرة",
+          "aliases": [
+            "Venus"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "غلافها الكثيف يحبس الحرارة فتفوق حرارتها حرارة عطارد."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "ما اسم أكبر أقمار كوكب زحل؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "تيتان",
+          "aliases": [
+            "Titan"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "ما اسم أقرب مجرة حلزونية كبيرة إلى درب التبانة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أندروميدا",
+          "aliases": [
+            "المرأة المسلسلة",
+            "مجرة المرأة المسلسلة",
+            "مجرة أندروميدا",
+            "Andromeda"
+          ]
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

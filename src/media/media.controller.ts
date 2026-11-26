@@ -60,6 +60,19 @@ export class MediaController {
     res.redirect(302, target);
   }
 
+  // Cover art loads in lists of quiz cards: unthrottled, like avatars.
+  @SkipThrottle(SKIP_ALL_THROTTLERS)
+  @Get(':id/cover')
+  @ApiOperation({
+    summary:
+      'Redirect to a quiz cover (the 800 px image); the link for coverMediaId',
+  })
+  async cover(@Param('id') id: string, @Res() res: Response) {
+    const target = await this.media.coverTarget(id);
+    res.setHeader('cache-control', 'public, max-age=300');
+    res.redirect(302, target);
+  }
+
   @ApiBearerAuth('bearer')
   @UseGuards(OptionalJwtAuthGuard)
   @Get(':id')

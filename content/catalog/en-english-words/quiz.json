@@ -1,0 +1,484 @@
+{
+  "title": "English Words",
+  "description": "Meanings, synonyms and tricky spellings.",
+  "lang": "en",
+  "format": "MULTIPLE_CHOICE",
+  "category": "language",
+  "subcategory": "english",
+  "tags": [
+    "party",
+    "vocabulary",
+    "spelling"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "Merriam-Webster Dictionary",
+    "Oxford Learner's Dictionaries"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 210,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "Which word is a synonym of \"happy\"?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1o0",
+              "text": "Sad"
+            },
+            {
+              "id": "q1o1",
+              "text": "Joyful"
+            },
+            {
+              "id": "q1o2",
+              "text": "Angry"
+            },
+            {
+              "id": "q1o3",
+              "text": "Tired"
+            }
+          ],
+          "correctOptionId": "q1o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "What is the opposite of \"ancient\"?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2o0",
+              "text": "Old"
+            },
+            {
+              "id": "q2o1",
+              "text": "Historic"
+            },
+            {
+              "id": "q2o2",
+              "text": "Modern"
+            },
+            {
+              "id": "q2o3",
+              "text": "Antique"
+            }
+          ],
+          "correctOptionId": "q2o2"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "Which word is a synonym of \"brave\"?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3o0",
+              "text": "Courageous"
+            },
+            {
+              "id": "q3o1",
+              "text": "Timid"
+            },
+            {
+              "id": "q3o2",
+              "text": "Careless"
+            },
+            {
+              "id": "q3o3",
+              "text": "Fearful"
+            }
+          ],
+          "correctOptionId": "q3o0"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "What is the plural of \"mouse\" (the animal)?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4o0",
+              "text": "Mouses"
+            },
+            {
+              "id": "q4o1",
+              "text": "Meese"
+            },
+            {
+              "id": "q4o2",
+              "text": "Mousen"
+            },
+            {
+              "id": "q4o3",
+              "text": "Mice"
+            }
+          ],
+          "correctOptionId": "q4o3"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "What does \"benevolent\" mean?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5o0",
+              "text": "Cruel"
+            },
+            {
+              "id": "q5o1",
+              "text": "Kind and generous"
+            },
+            {
+              "id": "q5o2",
+              "text": "Lazy"
+            },
+            {
+              "id": "q5o3",
+              "text": "Noisy"
+            }
+          ],
+          "correctOptionId": "q5o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "Which spelling is correct?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6o0",
+              "text": "Neccessary"
+            },
+            {
+              "id": "q6o1",
+              "text": "Necesary"
+            },
+            {
+              "id": "q6o2",
+              "text": "Necessary"
+            },
+            {
+              "id": "q6o3",
+              "text": "Neccesary"
+            }
+          ],
+          "correctOptionId": "q6o2"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "Which spelling is correct?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7o0",
+              "text": "Definitely"
+            },
+            {
+              "id": "q7o1",
+              "text": "Definately"
+            },
+            {
+              "id": "q7o2",
+              "text": "Definitly"
+            },
+            {
+              "id": "q7o3",
+              "text": "Defenitely"
+            }
+          ],
+          "correctOptionId": "q7o0"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "What does \"procrastinate\" mean?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8o0",
+              "text": "To hurry"
+            },
+            {
+              "id": "q8o1",
+              "text": "To argue"
+            },
+            {
+              "id": "q8o2",
+              "text": "To celebrate"
+            },
+            {
+              "id": "q8o3",
+              "text": "To put off doing something"
+            }
+          ],
+          "correctOptionId": "q8o3"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "What does \"candid\" mean?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9o0",
+              "text": "Secretive"
+            },
+            {
+              "id": "q9o1",
+              "text": "Honest and direct"
+            },
+            {
+              "id": "q9o2",
+              "text": "Sweet"
+            },
+            {
+              "id": "q9o3",
+              "text": "Angry"
+            }
+          ],
+          "correctOptionId": "q9o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "Words that sound the same but differ in meaning, like \"pair\" and \"pear\", are called…"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10o0",
+              "text": "Synonyms"
+            },
+            {
+              "id": "q10o1",
+              "text": "Antonyms"
+            },
+            {
+              "id": "q10o2",
+              "text": "Homophones"
+            },
+            {
+              "id": "q10o3",
+              "text": "Acronyms"
+            }
+          ],
+          "correctOptionId": "q10o2"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "Which word is an antonym of \"generous\"?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11o0",
+              "text": "Kind"
+            },
+            {
+              "id": "q11o1",
+              "text": "Stingy"
+            },
+            {
+              "id": "q11o2",
+              "text": "Giving"
+            },
+            {
+              "id": "q11o3",
+              "text": "Wealthy"
+            }
+          ],
+          "correctOptionId": "q11o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "Which spelling is correct?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12o0",
+              "text": "Seperate"
+            },
+            {
+              "id": "q12o1",
+              "text": "Separate"
+            },
+            {
+              "id": "q12o2",
+              "text": "Seperete"
+            },
+            {
+              "id": "q12o3",
+              "text": "Separete"
+            }
+          ],
+          "correctOptionId": "q12o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "Which spelling is correct?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13o0",
+              "text": "Acommodate"
+            },
+            {
+              "id": "q13o1",
+              "text": "Accomodate"
+            },
+            {
+              "id": "q13o2",
+              "text": "Acomodate"
+            },
+            {
+              "id": "q13o3",
+              "text": "Accommodate"
+            }
+          ],
+          "correctOptionId": "q13o3"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "What does \"ubiquitous\" mean?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14o0",
+              "text": "Found everywhere"
+            },
+            {
+              "id": "q14o1",
+              "text": "Very rare"
+            },
+            {
+              "id": "q14o2",
+              "text": "Very large"
+            },
+            {
+              "id": "q14o3",
+              "text": "Invisible"
+            }
+          ],
+          "correctOptionId": "q14o0"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "What does \"ephemeral\" mean?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15o0",
+              "text": "Very old"
+            },
+            {
+              "id": "q15o1",
+              "text": "Lasting a very short time"
+            },
+            {
+              "id": "q15o2",
+              "text": "Extremely loud"
+            },
+            {
+              "id": "q15o3",
+              "text": "Heavenly"
+            }
+          ],
+          "correctOptionId": "q15o1"
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

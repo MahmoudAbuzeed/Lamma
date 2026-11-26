@@ -1,0 +1,653 @@
+{
+  "title": "اختار الإجابة",
+  "description": "معلومات عامة من كل حتة، والإجابة قدامك، بس اختار صح.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "miscellaneous",
+  "subcategory": "general-knowledge",
+  "tags": [
+    "party",
+    "معلومات عامة"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Wikipedia: Pacific Ocean",
+    "Wikipedia: Asia",
+    "Wikipedia: Ottawa",
+    "Wikipedia: Mona Lisa",
+    "Wikipedia: Checkmate",
+    "Wikipedia: Association football",
+    "Wikipedia: Suez Canal",
+    "Wikipedia: Russia",
+    "Wikipedia: Japanese yen",
+    "Wikipedia: Romeo and Juliet",
+    "Wikipedia: Leap year",
+    "Wikipedia: Mount Everest",
+    "Wikipedia: Leaning Tower of Pisa",
+    "Wikipedia: Penicillin",
+    "Wikipedia: Sahara",
+    "Wikipedia: Rainbow",
+    "Wikipedia: Volga",
+    "Wikipedia: Rabat",
+    "Wikipedia: Abu Bakr",
+    "Wikipedia: 1896 Summer Olympics"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 300,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "gm1",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر محيط في العالم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm1a",
+              "text": "المحيط الأطلسي"
+            },
+            {
+              "id": "gm1b",
+              "text": "المحيط الهادي"
+            },
+            {
+              "id": "gm1c",
+              "text": "المحيط الهندي"
+            },
+            {
+              "id": "gm1d",
+              "text": "المحيط المتجمد الشمالي"
+            }
+          ],
+          "correctOptionId": "gm1b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "gm2",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر قارة في المساحة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm2a",
+              "text": "أفريقيا"
+            },
+            {
+              "id": "gm2b",
+              "text": "آسيا"
+            },
+            {
+              "id": "gm2c",
+              "text": "أمريكا الشمالية"
+            },
+            {
+              "id": "gm2d",
+              "text": "أوروبا"
+            }
+          ],
+          "correctOptionId": "gm2b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "gm3",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة كندا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm3a",
+              "text": "تورونتو"
+            },
+            {
+              "id": "gm3b",
+              "text": "مونتريال"
+            },
+            {
+              "id": "gm3c",
+              "text": "أوتاوا"
+            },
+            {
+              "id": "gm3d",
+              "text": "فانكوفر"
+            }
+          ],
+          "correctOptionId": "gm3c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "gm4",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي رسم الموناليزا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm4a",
+              "text": "بابلو بيكاسو"
+            },
+            {
+              "id": "gm4b",
+              "text": "فان جوخ"
+            },
+            {
+              "id": "gm4c",
+              "text": "ليوناردو دافنشي"
+            },
+            {
+              "id": "gm4d",
+              "text": "مايكل أنجلو"
+            }
+          ],
+          "correctOptionId": "gm4c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "gm5",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي لعبة فيها \"كش ملك\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm5a",
+              "text": "الطاولة"
+            },
+            {
+              "id": "gm5b",
+              "text": "الشطرنج"
+            },
+            {
+              "id": "gm5c",
+              "text": "الدومينو"
+            },
+            {
+              "id": "gm5d",
+              "text": "البلياردو"
+            }
+          ],
+          "correctOptionId": "gm5b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "gm6",
+        "prompt": {
+          "kind": "text",
+          "text": "فريق كورة القدم بيلعب بكام لاعب جوه الملعب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm6a",
+              "text": "9"
+            },
+            {
+              "id": "gm6b",
+              "text": "10"
+            },
+            {
+              "id": "gm6c",
+              "text": "12"
+            },
+            {
+              "id": "gm6d",
+              "text": "11"
+            }
+          ],
+          "correctOptionId": "gm6d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "gm7",
+        "prompt": {
+          "kind": "text",
+          "text": "قناة السويس اتفتحت للملاحة سنة كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm7a",
+              "text": "1956"
+            },
+            {
+              "id": "gm7b",
+              "text": "1798"
+            },
+            {
+              "id": "gm7c",
+              "text": "1869"
+            },
+            {
+              "id": "gm7d",
+              "text": "1902"
+            }
+          ],
+          "correctOptionId": "gm7c"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "gm8",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر دولة في العالم في المساحة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm8a",
+              "text": "كندا"
+            },
+            {
+              "id": "gm8b",
+              "text": "روسيا"
+            },
+            {
+              "id": "gm8c",
+              "text": "الصين"
+            },
+            {
+              "id": "gm8d",
+              "text": "الولايات المتحدة"
+            }
+          ],
+          "correctOptionId": "gm8b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "gm9",
+        "prompt": {
+          "kind": "text",
+          "text": "عملة اليابان اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm9a",
+              "text": "الين"
+            },
+            {
+              "id": "gm9b",
+              "text": "اليوان"
+            },
+            {
+              "id": "gm9c",
+              "text": "الوون"
+            },
+            {
+              "id": "gm9d",
+              "text": "الروبية"
+            }
+          ],
+          "correctOptionId": "gm9a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "gm10",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي كتب \"روميو وجولييت\"؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm10a",
+              "text": "تشارلز ديكنز"
+            },
+            {
+              "id": "gm10b",
+              "text": "شكسبير"
+            },
+            {
+              "id": "gm10c",
+              "text": "فيكتور هوجو"
+            },
+            {
+              "id": "gm10d",
+              "text": "تولستوي"
+            }
+          ],
+          "correctOptionId": "gm10b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "gm11",
+        "prompt": {
+          "kind": "text",
+          "text": "السنة الكبيسة فيها كام يوم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm11a",
+              "text": "365"
+            },
+            {
+              "id": "gm11b",
+              "text": "364"
+            },
+            {
+              "id": "gm11c",
+              "text": "366"
+            },
+            {
+              "id": "gm11d",
+              "text": "360"
+            }
+          ],
+          "correctOptionId": "gm11c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "gm12",
+        "prompt": {
+          "kind": "text",
+          "text": "أعلى جبل في العالم فوق سطح البحر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm12a",
+              "text": "كليمنجارو"
+            },
+            {
+              "id": "gm12b",
+              "text": "مون بلان"
+            },
+            {
+              "id": "gm12c",
+              "text": "كي 2"
+            },
+            {
+              "id": "gm12d",
+              "text": "إفرست"
+            }
+          ],
+          "correctOptionId": "gm12d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كي 2 هو تاني أعلى جبل في العالم."
+      },
+      {
+        "id": "gm13",
+        "prompt": {
+          "kind": "text",
+          "text": "برج بيزا المايل في أنهي دولة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm13a",
+              "text": "فرنسا"
+            },
+            {
+              "id": "gm13b",
+              "text": "إسبانيا"
+            },
+            {
+              "id": "gm13c",
+              "text": "إيطاليا"
+            },
+            {
+              "id": "gm13d",
+              "text": "اليونان"
+            }
+          ],
+          "correctOptionId": "gm13c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "gm14",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي اكتشف البنسلين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm14a",
+              "text": "ألكسندر فليمنج"
+            },
+            {
+              "id": "gm14b",
+              "text": "لويس باستير"
+            },
+            {
+              "id": "gm14c",
+              "text": "ماري كوري"
+            },
+            {
+              "id": "gm14d",
+              "text": "إدوارد جينر"
+            }
+          ],
+          "correctOptionId": "gm14a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اكتشفه سنة 1928."
+      },
+      {
+        "id": "gm15",
+        "prompt": {
+          "kind": "text",
+          "text": "أكبر صحرا حارة في العالم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm15a",
+              "text": "الصحراء الكبرى"
+            },
+            {
+              "id": "gm15b",
+              "text": "الربع الخالي"
+            },
+            {
+              "id": "gm15c",
+              "text": "صحراء جوبي"
+            },
+            {
+              "id": "gm15d",
+              "text": "صحراء كالاهاري"
+            }
+          ],
+          "correctOptionId": "gm15a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "gm16",
+        "prompt": {
+          "kind": "text",
+          "text": "قوس قزح فيه كام لون؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm16a",
+              "text": "5"
+            },
+            {
+              "id": "gm16b",
+              "text": "6"
+            },
+            {
+              "id": "gm16c",
+              "text": "7"
+            },
+            {
+              "id": "gm16d",
+              "text": "9"
+            }
+          ],
+          "correctOptionId": "gm16c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "gm17",
+        "prompt": {
+          "kind": "text",
+          "text": "أطول نهر في أوروبا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm17a",
+              "text": "الفولجا"
+            },
+            {
+              "id": "gm17b",
+              "text": "الدانوب"
+            },
+            {
+              "id": "gm17c",
+              "text": "الراين"
+            },
+            {
+              "id": "gm17d",
+              "text": "السين"
+            }
+          ],
+          "correctOptionId": "gm17a"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "gm18",
+        "prompt": {
+          "kind": "text",
+          "text": "عاصمة المغرب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm18a",
+              "text": "الدار البيضاء"
+            },
+            {
+              "id": "gm18b",
+              "text": "الرباط"
+            },
+            {
+              "id": "gm18c",
+              "text": "مراكش"
+            },
+            {
+              "id": "gm18d",
+              "text": "فاس"
+            }
+          ],
+          "correctOptionId": "gm18b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "gm19",
+        "prompt": {
+          "kind": "text",
+          "text": "مين أول خليفة في الإسلام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm19a",
+              "text": "أبو بكر الصديق"
+            },
+            {
+              "id": "gm19b",
+              "text": "عمر بن الخطاب"
+            },
+            {
+              "id": "gm19c",
+              "text": "عثمان بن عفان"
+            },
+            {
+              "id": "gm19d",
+              "text": "علي بن أبي طالب"
+            }
+          ],
+          "correctOptionId": "gm19a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "gm20",
+        "prompt": {
+          "kind": "text",
+          "text": "أول دورة ألعاب أولمبية حديثة سنة 1896 اتعملت في أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "gm20a",
+              "text": "باريس"
+            },
+            {
+              "id": "gm20b",
+              "text": "أثينا"
+            },
+            {
+              "id": "gm20c",
+              "text": "لندن"
+            },
+            {
+              "id": "gm20d",
+              "text": "روما"
+            }
+          ],
+          "correctOptionId": "gm20b"
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

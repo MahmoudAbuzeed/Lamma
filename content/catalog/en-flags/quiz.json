@@ -1,0 +1,361 @@
+{
+  "title": "Flags of the World",
+  "description": "Twelve flags from around the world: whose flag is it?",
+  "lang": "en",
+  "format": "MULTIPLE_CHOICE",
+  "category": "geography",
+  "subcategory": "flags",
+  "tags": [
+    "flags"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "cover": "flag-gb",
+  "sources": [
+    "Wikimedia Commons flag files (public domain)",
+    "CIA World Factbook"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 150,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-gb",
+          "text": "Which country does this flag belong to?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1o0",
+              "text": "Norway"
+            },
+            {
+              "id": "q1o1",
+              "text": "United Kingdom"
+            },
+            {
+              "id": "q1o2",
+              "text": "Australia"
+            }
+          ],
+          "correctOptionId": "q1o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-br",
+          "text": "Which country does this flag belong to?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2o0",
+              "text": "Brazil"
+            },
+            {
+              "id": "q2o1",
+              "text": "Portugal"
+            },
+            {
+              "id": "q2o2",
+              "text": "Colombia"
+            }
+          ],
+          "correctOptionId": "q2o0"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-ca",
+          "text": "Which country does this flag belong to?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3o0",
+              "text": "Peru"
+            },
+            {
+              "id": "q3o1",
+              "text": "Austria"
+            },
+            {
+              "id": "q3o2",
+              "text": "Canada"
+            }
+          ],
+          "correctOptionId": "q3o2"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-jp",
+          "text": "Which country does this flag belong to?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4o0",
+              "text": "Bangladesh"
+            },
+            {
+              "id": "q4o1",
+              "text": "Japan"
+            },
+            {
+              "id": "q4o2",
+              "text": "South Korea"
+            }
+          ],
+          "correctOptionId": "q4o1"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-kr",
+          "text": "Which country does this flag belong to?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5o0",
+              "text": "Japan"
+            },
+            {
+              "id": "q5o1",
+              "text": "Vietnam"
+            },
+            {
+              "id": "q5o2",
+              "text": "China"
+            },
+            {
+              "id": "q5o3",
+              "text": "South Korea"
+            }
+          ],
+          "correctOptionId": "q5o3"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-in",
+          "text": "Which country does this flag belong to?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6o0",
+              "text": "India"
+            },
+            {
+              "id": "q6o1",
+              "text": "Niger"
+            },
+            {
+              "id": "q6o2",
+              "text": "Ireland"
+            }
+          ],
+          "correctOptionId": "q6o0"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-pt",
+          "text": "Which country does this flag belong to?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7o0",
+              "text": "Spain"
+            },
+            {
+              "id": "q7o1",
+              "text": "Portugal"
+            },
+            {
+              "id": "q7o2",
+              "text": "Italy"
+            }
+          ],
+          "correctOptionId": "q7o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-ng",
+          "text": "Which country does this flag belong to?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8o0",
+              "text": "Pakistan"
+            },
+            {
+              "id": "q8o1",
+              "text": "Ireland"
+            },
+            {
+              "id": "q8o2",
+              "text": "Nigeria"
+            }
+          ],
+          "correctOptionId": "q8o2"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-lb",
+          "text": "Which country does this flag belong to?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9o0",
+              "text": "Canada"
+            },
+            {
+              "id": "q9o1",
+              "text": "Lebanon"
+            },
+            {
+              "id": "q9o2",
+              "text": "Austria"
+            }
+          ],
+          "correctOptionId": "q9o1"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-cl",
+          "text": "Which country does this flag belong to?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10o0",
+              "text": "Cuba"
+            },
+            {
+              "id": "q10o1",
+              "text": "Czechia"
+            },
+            {
+              "id": "q10o2",
+              "text": "Chile"
+            }
+          ],
+          "correctOptionId": "q10o2"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-ie",
+          "text": "Which country does this flag belong to?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11o0",
+              "text": "Côte d'Ivoire"
+            },
+            {
+              "id": "q11o1",
+              "text": "Italy"
+            },
+            {
+              "id": "q11o2",
+              "text": "Ireland"
+            }
+          ],
+          "correctOptionId": "q11o2"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "flag-au",
+          "text": "Which country does this flag belong to?"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12o0",
+              "text": "Australia"
+            },
+            {
+              "id": "q12o1",
+              "text": "New Zealand"
+            },
+            {
+              "id": "q12o2",
+              "text": "United Kingdom"
+            }
+          ],
+          "correctOptionId": "q12o0"
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

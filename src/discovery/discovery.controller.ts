@@ -39,10 +39,17 @@ export class DiscoveryController {
     @Query('format') format?: QuizFormat,
     @Query('categoryId') categoryId?: string,
     @Query('limit') limit?: string,
+    @Query('formats') formats?: string,
   ) {
     return this.discovery.search(q, {
       lang,
       format,
+      formats: formats
+        ?.split(',')
+        .map((f) => f.trim())
+        .filter((f): f is QuizFormat =>
+          (Object.values(QuizFormat) as string[]).includes(f),
+        ),
       categoryId,
       limit: limit ? Number(limit) : undefined,
     });

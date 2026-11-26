@@ -1,0 +1,430 @@
+{
+  "title": "كأس العالم",
+  "description": "من أوروجواي 1930 لحد قطر 2022: أبطال وأهداف ولحظات مصر في المونديال.",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "sports",
+  "subcategory": "football-world",
+  "tags": [
+    "party",
+    "كورة",
+    "كأس العالم",
+    "مونديال"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "Wikipedia: 1930 FIFA World Cup",
+    "Wikipedia: Egypt at the FIFA World Cup",
+    "Wikipedia: 1934 FIFA World Cup",
+    "Wikipedia: 1990 FIFA World Cup",
+    "Wikipedia: 2018 FIFA World Cup",
+    "Wikipedia: 2022 FIFA World Cup",
+    "Wikipedia: 2014 FIFA World Cup",
+    "Wikipedia: 2010 FIFA World Cup",
+    "Wikipedia: 1998 FIFA World Cup",
+    "Wikipedia: Hand of God goal",
+    "Wikipedia: Pelé",
+    "Wikipedia: 2026 FIFA World Cup",
+    "Wikipedia: 2006 FIFA World Cup final",
+    "Wikipedia: 1966 FIFA World Cup",
+    "Wikipedia: 2002 FIFA World Cup"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "أول كاس عالم في التاريخ (1930) اتلعب في أنهي بلد؟ والبلد دي هي اللي كسبته كمان."
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الأوروجواي",
+          "aliases": [
+            "أوروجواي",
+            "الأوروغواي",
+            "أوروغواي",
+            "الاوروجواي",
+            "Uruguay"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "مصر كانت أول منتخب أفريقي وعربي يلعب كاس العالم. ده كان سنة كام؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "1934",
+          "aliases": []
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "أول كاس عالم لعبته مصر وكاس عالم 1990 الاتنين اتلعبوا في نفس البلد. أنهي بلد؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "إيطاليا",
+          "aliases": [
+            "ايطاليا",
+            "Italy"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كاس عالم 1934 و1990 الاتنين في إيطاليا."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "مين جاب جون مصر من ضربة جزاء قدام هولندا في كاس عالم 1990؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مجدي عبد الغني",
+          "aliases": [
+            "مجدي عبدالغني",
+            "Magdi Abdelghani",
+            "Magdy Abdelghany"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الماتش خلص 1-1."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "مين كان حارس مرمى مصر في كاس عالم 1990؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أحمد شوبير",
+          "aliases": [
+            "شوبير",
+            "Ahmed Shobair",
+            "Ahmed Shobeir"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "كاس العالم 2018 اللي لعبت فيه مصر اتلعب في أنهي دولة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "روسيا",
+          "aliases": [
+            "Russia"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "مين جاب الجونين بتوع مصر في كاس عالم 2018؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمد صلاح",
+          "aliases": [
+            "صلاح",
+            "Mohamed Salah",
+            "Salah",
+            "مو صلاح"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "جون في روسيا من ضربة جزاء وجون في السعودية."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "أول كاس عالم يتلعب في بلد عربي كان سنة 2022 في أنهي دولة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "قطر",
+          "aliases": [
+            "Qatar"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "مين كسب كاس العالم 2022؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الأرجنتين",
+          "aliases": [
+            "الارجنتين",
+            "Argentina"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "كسبت فرنسا في النهائي بضربات الترجيح."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "مين كسب كاس العالم 2014 في البرازيل؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "ألمانيا",
+          "aliases": [
+            "المانيا",
+            "Germany"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كسبت الأرجنتين 1-0 في النهائي."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "أول كاس عالم في أفريقيا (2010) اتلعب في أنهي دولة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "جنوب أفريقيا",
+          "aliases": [
+            "جنوب افريقيا",
+            "South Africa"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي منتخب نظّم كاس عالم 1998 وكسبه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "فرنسا",
+          "aliases": [
+            "France"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كسبت البرازيل 3-0 في النهائي."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "هدف «يد الرب» في كاس عالم 1986 قدام إنجلترا جابه مين؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مارادونا",
+          "aliases": [
+            "دييجو مارادونا",
+            "دييغو مارادونا",
+            "Maradona",
+            "Diego Maradona"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "أول منتخب عربي وأفريقي يوصل لنص نهائي كاس العالم (2022)؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المغرب",
+          "aliases": [
+            "Morocco"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللاعب الوحيد اللي كسب كاس العالم 3 مرات؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بيليه",
+          "aliases": [
+            "بيلي",
+            "Pele",
+            "Pelé"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سنة 1958 و1962 و1970 مع البرازيل."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "كاس عالم 2026 اتنظم في كام دولة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "3",
+          "aliases": [
+            "تلاتة",
+            "ثلاثة",
+            "تلات",
+            "three"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "أمريكا وكندا والمكسيك، وكان أول كاس عالم بـ48 منتخب."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللاعب اللي نطح ماتيراتسي في نهائي كاس عالم 2006؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "زين الدين زيدان",
+          "aliases": [
+            "زيدان",
+            "Zidane",
+            "Zinedine Zidane"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "خد كارت أحمر في آخر ماتش في مسيرته."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي منتخب كسب كاس عالم 1966 على أرضه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "إنجلترا",
+          "aliases": [
+            "انجلترا",
+            "England"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "كاس عالم 2002 اتلعب في دولتين: اليابان و...؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "كوريا الجنوبية",
+          "aliases": [
+            "كوريا",
+            "South Korea",
+            "Korea"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أول كاس عالم في آسيا وأول مرة تنظمه دولتين."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "مين كان هداف كاس عالم 2002 بـ8 أهداف؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "رونالدو",
+          "aliases": [
+            "رونالدو البرازيلي",
+            "رونالدو نازاريو",
+            "الظاهرة",
+            "Ronaldo",
+            "Ronaldo Nazario"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "جاب الجونين في النهائي قدام ألمانيا."
+      }
+    ]
+  }
+}

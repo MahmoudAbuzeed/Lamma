@@ -1,0 +1,101 @@
+[
+  {
+    "id": "flag-jp",
+    "commons": "File:Flag of Japan.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Flag_of_Japan.svg/1920px-Flag_of_Japan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "علم اليابان",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg",
+    "author": "Various"
+  },
+  {
+    "id": "flag-br",
+    "commons": "File:Flag of Brazil.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Brazil.svg/1920px-Flag_of_Brazil.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "علم البرازيل",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg",
+    "author": "Raimundo Teixeira Mendes"
+  },
+  {
+    "id": "flag-ca",
+    "commons": "File:Flag of Canada (Pantone).svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Flag_of_Canada_%28Pantone%29.svg/1920px-Flag_of_Canada_%28Pantone%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "علم كندا",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Canada_(Pantone).svg",
+    "author": "Original: George F. G. Stanley Modified by: The original uploader was Illegitimate Barrister at Wikimedia Commons. The current SVG encoding is a rewrite performed by MapGrid."
+  },
+  {
+    "id": "flag-it",
+    "commons": "File:Flag of Italy.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Flag_of_Italy.svg/1920px-Flag_of_Italy.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "علم إيطاليا",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg",
+    "author": "See below."
+  },
+  {
+    "id": "flag-sa",
+    "commons": "File:Flag of Saudi Arabia.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/1920px-Flag_of_Saudi_Arabia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "علم السعودية",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Saudi_Arabia.svg",
+    "author": "The Shura Council"
+  },
+  {
+    "id": "flag-lb",
+    "commons": "File:Flag of Lebanon.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Flag_of_Lebanon.svg/1920px-Flag_of_Lebanon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "علم لبنان",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Lebanon.svg",
+    "author": "Henri Pharaon"
+  },
+  {
+    "id": "flag-tn",
+    "commons": "File:Flag of Tunisia.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_Tunisia.svg/1920px-Flag_of_Tunisia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "علم تونس",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia.svg",
+    "author": "Various Wikimedia Commons' contributors"
+  },
+  {
+    "id": "flag-de",
+    "commons": "File:Flag of Germany.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Germany.svg/1920px-Flag_of_Germany.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "علم ألمانيا",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Germany.svg",
+    "author": "User:SKopp, User:Madden, and other users"
+  },
+  {
+    "id": "flag-in",
+    "commons": "File:Flag of India.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Flag_of_India.svg/1920px-Flag_of_India.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "علم الهند",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_India.svg",
+    "author": "Government of India"
+  },
+  {
+    "id": "flag-kr",
+    "commons": "File:Flag of South Korea.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_South_Korea.svg/1920px-Flag_of_South_Korea.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "علم كوريا الجنوبية",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg",
+    "author": "Original: Government of the Republic of Korea Vector: Great Brightstar and others"
+  },
+  {
+    "id": "cover",
+    "commons": "File:Flag of Egypt.svg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Flag_of_Egypt.svg/1920px-Flag_of_Egypt.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "alt": "علم مصر",
+    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt.svg",
+    "author": "See File history below for details."
+  }
+]

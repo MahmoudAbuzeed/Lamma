@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, statSync } from 'fs';
 import { readFile } from 'fs/promises';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { LocalDriver, S3Driver } from './storage';
+import { LocalDriver, S3Driver, storageFromSettings } from './storage';
 
 const API = 'http://api.test';
 
@@ -218,5 +218,45 @@ describe('S3Driver', () => {
   it('init skips bucket creation when disabled', async () => {
     const s3 = new S3Driver(cfg);
     await expect(s3.init()).resolves.toBeUndefined();
+  });
+});
+
+describe('storageFromSettings', () => {
+  const from = (settings: Record<string, unknown>) =>
+    storageFromSettings((key) => settings[key]);
+
+  it('uses the local disk in development', () => {
+    expect(from({ NODE_ENV: 'development' })?.kind).toBe('local');
+  });
+
+  it('uses S3 when a bucket and keys are set', () => {
+    expect(
+      from({ S3_BUCKET: 'b', S3_ACCESS_KEY_ID: 'k', S3_SECRET_ACCESS_KEY: 's' })
+        ?.kind,
+    ).toBe('s3');
+  });
+
+  it('takes the task role in production: a bucket is enough', () => {
+    expect(from({ NODE_ENV: 'production', S3_BUCKET: 'b' })?.kind).toBe('s3');
+  });
+
+  it('has no storage in production without a bucket', () => {
+    expect(from({ NODE_ENV: 'production' })).toBeNull();
+  });
+
+  it('never falls back to disk when S3 is asked for by name', () => {
+    expect(from({ MEDIA_DRIVER: 's3' })).toBeNull();
+  });
+
+  it('reads the path style as a boolean or as text', () => {
+    for (const style of [true, 'true']) {
+      const driver = from({
+        S3_BUCKET: 'b',
+        S3_ACCESS_KEY_ID: 'k',
+        S3_SECRET_ACCESS_KEY: 's',
+        S3_FORCE_PATH_STYLE: style,
+      });
+      expect(driver?.kind).toBe('s3');
+    }
   });
 });

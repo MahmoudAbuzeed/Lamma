@@ -1,0 +1,269 @@
+{
+  "title": "World Cup Football",
+  "description": "Champions, legends and famous moments from World Cup history.",
+  "lang": "en",
+  "format": "CLASSIC",
+  "category": "sports",
+  "subcategory": "football-world",
+  "tags": [
+    "party",
+    "football",
+    "World Cup"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "FIFA (fifa.com tournament archive)",
+    "UEFA (uefa.com)",
+    "Encyclopaedia Britannica"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 330,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "Which country won the 2010 FIFA World Cup in South Africa?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Spain"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "Which country won the 2014 FIFA World Cup in Brazil?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Germany"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "Which country won the 2018 FIFA World Cup in Russia?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "France"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "Which country won the 2022 FIFA World Cup in Qatar?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Argentina"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "Who scored the \"Hand of God\" goal at the 1986 World Cup?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Diego Maradona",
+          "aliases": [
+            "Maradona"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "Which country hosted and won the first FIFA World Cup in 1930?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Uruguay"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "Which Brazilian won the World Cup three times as a player (1958, 1962 and 1970)?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Pelé",
+          "aliases": [
+            "Pele",
+            "Edson Arantes do Nascimento"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "Which country won the 1966 World Cup on home soil?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "England"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "In 2022, which country became the first African team to reach a World Cup semi-final?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Morocco"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "Which French player scored a hat-trick in the 2022 World Cup final?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Kylian Mbappé",
+          "aliases": [
+            "Mbappé",
+            "Mbappe",
+            "Kylian Mbappe"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "Which country co-hosted the 2002 World Cup with South Korea?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Japan"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "Which France captain was sent off in the 2006 World Cup final?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Zinedine Zidane",
+          "aliases": [
+            "Zidane"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "Uruguay beat which host nation in the deciding match of the 1950 World Cup, the \"Maracanazo\"?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Brazil"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "Which French striker scored 13 goals at the 1958 World Cup?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Just Fontaine",
+          "aliases": [
+            "Fontaine"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "Which country won the first European Championship in 1960?"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "Soviet Union",
+          "aliases": [
+            "USSR",
+            "the Soviet Union",
+            "U.S.S.R."
+          ]
+        },
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

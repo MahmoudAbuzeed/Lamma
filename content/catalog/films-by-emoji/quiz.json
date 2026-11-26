@@ -1,0 +1,395 @@
+{
+  "title": "أفلام بالإيموجي",
+  "description": "كل سؤال شوية إيموجي بيحكوا فيلم: عالمي ولا مصري، اكتب اسمه.",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "just-for-fun",
+  "subcategory": "emoji",
+  "tags": [
+    "إيموجي",
+    "أفلام",
+    "سينما"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_Egyptian_films_of_the_1960s",
+    "https://ar.wikipedia.org/wiki/قائمة_أفضل_100_فيلم_في_السينما_المصرية"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "shuffleItems": true,
+      "typedMatching": {
+        "fuzzy": true
+      },
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "e1",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🦁👑"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الأسد الملك",
+          "aliases": [
+            "The Lion King",
+            "Lion King",
+            "ليون كينج"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "e2",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🚢🧊💔"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "تايتانيك",
+          "aliases": [
+            "تيتانيك",
+            "Titanic"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "e3",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🦖🦕🏝️"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "جوراسيك بارك",
+          "aliases": [
+            "الحديقة الجوراسية",
+            "Jurassic Park"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "e4",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🐠🔍"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "البحث عن نيمو",
+          "aliases": [
+            "نيمو",
+            "Finding Nemo"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "e5",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🐼🥋"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "كونغ فو باندا",
+          "aliases": [
+            "كونج فو باندا",
+            "كونغفو باندا",
+            "Kung Fu Panda"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "e6",
+        "prompt": {
+          "kind": "emoji",
+          "text": "❄️👸⛄"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "فروزن",
+          "aliases": [
+            "ملكة الثلج",
+            "ملكة الثلوج",
+            "Frozen"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "e7",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🤠🧸🚀"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "حكاية لعبة",
+          "aliases": [
+            "توي ستوري",
+            "Toy Story"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "e8",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🕷️🕸️🦸"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "سبايدر مان",
+          "aliases": [
+            "سبايدرمان",
+            "الرجل العنكبوت",
+            "Spider-Man",
+            "Spiderman"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "e9",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🧞🐒🏜️"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "علاء الدين",
+          "aliases": [
+            "علاء الدين والمصباح السحري",
+            "Aladdin"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "e10",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🧙⚡👓"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "هاري بوتر",
+          "aliases": [
+            "Harry Potter"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "e11",
+        "prompt": {
+          "kind": "emoji",
+          "text": "☠️⛵🌊"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "قراصنة الكاريبي",
+          "aliases": [
+            "Pirates of the Caribbean"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "e12",
+        "prompt": {
+          "kind": "emoji",
+          "text": "💣🥙"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الإرهاب والكباب",
+          "aliases": [
+            "الإرهاب و الكباب"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "e13",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍯⚫"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عسل إسود",
+          "aliases": [
+            "عسل أسود"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "e14",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🐘🔵"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الفيل الأزرق",
+          "aliases": [
+            "فيل أزرق"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "e15",
+        "prompt": {
+          "kind": "emoji",
+          "text": "😴🍯"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "النوم في العسل",
+          "aliases": [
+            "نوم في العسل"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "e16",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👨⬆️🌳"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أبي فوق الشجرة",
+          "aliases": [
+            "أبويا فوق الشجرة"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "e17",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🦹🐕🐕"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "اللص والكلاب",
+          "aliases": [
+            "اللص و الكلاب"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "e18",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🧶👧👧"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "غزل البنات",
+          "aliases": [
+            "غزل بنات"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "e19",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👰1️⃣3️⃣"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الزوجة 13",
+          "aliases": [
+            "الزوجة رقم 13",
+            "الزوجة تلاتاشر"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "e20",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👳🎓🇺🇸"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "صعيدي في الجامعة الأمريكية",
+          "aliases": [
+            "صعيدي في الجامعه الامريكيه",
+            "صعيدي في الجامعة الأمريكانية"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

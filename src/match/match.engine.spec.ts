@@ -126,6 +126,28 @@ describe('MatchEngine.start', () => {
     await expect(p).rejects.toMatchObject(codeOf('QUIZ_NOT_FOUND'));
   });
 
+  it('plays a private pack while its author is in the room, even after handing over the host', async () => {
+    const k = makeEngine();
+    arrangeStart(k, { quiz: { status: 'PRIVATE', authorId: 'u2' } });
+    k.prisma.roomMember.findFirst.mockResolvedValue({ id: 'rm-2' });
+    await expect(
+      k.engine.start('u1', 'room-1', { quizId: 'quiz-1', modeId: 'classic' }),
+    ).resolves.toEqual({ matchId: 'm1' });
+    expect(k.prisma.roomMember.findFirst).toHaveBeenCalledWith({
+      where: { roomId: 'room-1', userId: 'u2', leftAt: null },
+      select: { id: true },
+    });
+  });
+
+  it('hides a private pack once its author has left the room', async () => {
+    const k = makeEngine();
+    arrangeStart(k, { quiz: { status: 'PRIVATE', authorId: 'u2' } });
+    k.prisma.roomMember.findFirst.mockResolvedValue(null);
+    await expect(
+      k.engine.start('u1', 'room-1', { quizId: 'quiz-1', modeId: 'classic' }),
+    ).rejects.toMatchObject(codeOf('QUIZ_NOT_FOUND'));
+  });
+
   it('lets the author host their own unpublished-status quiz', async () => {
     const k = makeEngine();
     arrangeStart(k, { quiz: { status: 'DRAFT', authorId: 'u1' } });

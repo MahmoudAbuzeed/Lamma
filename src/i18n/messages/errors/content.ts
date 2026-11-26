@@ -37,6 +37,21 @@ export const contentErrors = defineMessages({
     ar: 'يمكنك نشر {limit} اختبارات جديدة شهريًا في مستواك الحالي.',
     en: 'You can publish {limit} new quizzes per month at your current level.',
   },
+  PRIVATE_QUIZ_CAP: {
+    'ar-EG': 'تقدر تحتفظ بـ {limit} باكدج خاص بس. امسح واحد أو انشره للكل.',
+    ar: 'يمكنك الاحتفاظ بـ {limit} حزمة خاصة فقط. احذف واحدة أو انشرها للجميع.',
+    en: 'You can keep {limit} private packs. Delete one or make it public.',
+  },
+  QUIZ_CURATED: {
+    'ar-EG': 'الكويز ده اتختار في المختارات، ومينفعش يبقى خاص.',
+    ar: 'اختير هذا الاختبار ضمن المختارات، ولا يمكن جعله خاصًا.',
+    en: 'This quiz was picked by curators and cannot be made private.',
+  },
+  QUIZ_MODERATED: {
+    'ar-EG': 'الكويز ده متخبي بعد مراجعة، ومينفعش تغيّر مين يشوفه.',
+    ar: 'هذا الاختبار مخفي بعد مراجعة، ولا يمكن تغيير من يراه.',
+    en: 'This quiz was hidden after a review; its visibility cannot change.',
+  },
   BINGO_CARD_REQUIRED: {
     'ar-EG': 'اطلب كارت بينجو الأول وابعت الـ cardSeed مع اللعبة.',
     ar: 'اطلب بطاقة بينجو أولًا وأرسل cardSeed مع اللعبة.',

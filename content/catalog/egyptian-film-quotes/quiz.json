@@ -1,0 +1,355 @@
+{
+  "title": "مين قال الإفيه ده؟",
+  "description": "إفيهات وشخصيات من أفلام ومسرحيات مصرية عاشت معانا. فاكرها كويس؟",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "movies",
+  "subcategory": "quotes",
+  "tags": [
+    "party",
+    "إفيهات",
+    "سينما مصرية"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "Wikipedia: مدرسة المشاغبين",
+    "Wikipedia: الزوجة الثانية (فيلم)",
+    "Wikipedia: شيء من الخوف",
+    "Wikipedia: ابن حميدو",
+    "Wikipedia: يوسف وهبي",
+    "Wikipedia: توفيق الدقن",
+    "Wikipedia: أريد حلا",
+    "Wikipedia: شاهد ما شافش حاجة",
+    "Wikipedia: الناظر (فيلم)",
+    "Wikipedia: الكيت كات",
+    "Wikipedia: بين القصرين (فيلم)",
+    "Wikipedia: صعيدي في الجامعة الأمريكية",
+    "Wikipedia: لا تراجع ولا استسلام"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "«يا للهول!» بقت لزمة مين من عمالقة المسرح والسينما؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "يوسف وهبي",
+          "aliases": [
+            "يوسف بيه وهبي",
+            "Youssef Wahbi",
+            "Yousef Wahbi"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "«أحلى من الشرف مفيش»، مين صاحب الإفيه ده؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "توفيق الدقن",
+          "aliases": [
+            "الدقن",
+            "Tawfik El Deken",
+            "Tawfik El-Deken"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "«مرسي ابن المعلم الزناتي اتهزم يا رجالة!» مين قالها في «مدرسة المشاغبين»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "سعيد صالح",
+          "aliases": [
+            "Said Saleh",
+            "Saeed Saleh"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "سعيد صالح كان بيعمل دور مرسي الزناتي."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "«الدفاتر دفاترنا والورق ورقنا»، مين قالها في دور العمدة في فيلم «الزوجة التانية»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "صلاح منصور",
+          "aliases": [
+            "Salah Mansour"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "الفيلم سنة 1967، والعمدة اسمه عتمان."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "«جواز عتريس من فؤادة باطل»، الجملة دي من أنهي فيلم؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "شيء من الخوف",
+          "aliases": [
+            "شئ من الخوف",
+            "شي من الخوف",
+            "Something of Fear",
+            "A Taste of Fear"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "فيلم سنة 1969 من بطولة شادية ومحمود مرسي."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "«خلاص... تنزل المرة دي!» عن كلمته اللي «ما تنزلش الأرض أبدًا»، مين قالها في فيلم «ابن حميدو»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عبد الفتاح القصري",
+          "aliases": [
+            "القصري",
+            "عبدالفتاح القصري",
+            "Abdel Fattah El Kosary",
+            "Abdel Fattah Al-Qasri"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلم اسمه بقى جملة على كل لسان: «أريد حلًا». مين بطلته؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "فاتن حمامة",
+          "aliases": [
+            "Faten Hamama",
+            "سيدة الشاشة العربية"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفيلم سنة 1975."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "مين عمل دور سرحان عبد البصير في مسرحية «شاهد ما شافش حاجة»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "عادل إمام",
+          "aliases": [
+            "عادل امام",
+            "الزعيم",
+            "Adel Emam",
+            "Adel Imam"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "مين عمل شخصية «اللمبي» اللي ظهرت أول مرة في فيلم «الناظر»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمد سعد",
+          "aliases": [
+            "Mohamed Saad"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "مين لعب دور الناظر عاشور في فيلم «الناظر»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "علاء ولي الدين",
+          "aliases": [
+            "علاء ولى الدين",
+            "Alaa Wali El Din",
+            "Alaa Waly El-Din"
+          ]
+        },
+        "difficulty": "EASY",
+        "explanation": "الفيلم سنة 2000."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "مين عمل دور الشيخ حسني الكفيف في فيلم «الكيت كات»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمود عبد العزيز",
+          "aliases": [
+            "محمود عبدالعزيز",
+            "Mahmoud Abdel Aziz"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفيلم سنة 1991 من إخراج داود عبد السيد."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "مين عمل دور «سي السيد» في فيلم «بين القصرين» سنة 1964؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "يحيى شاهين",
+          "aliases": [
+            "يحيي شاهين",
+            "Yehia Shahin",
+            "Yahya Shahin"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "الفيلم عن رواية نجيب محفوظ."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "مين عمل دور عتريس الكبير في فيلم «شيء من الخوف»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمود مرسي",
+          "aliases": [
+            "محمود مرسى",
+            "Mahmoud Morsi",
+            "Mahmoud Morsy"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "مين عمل دور «خلف الدهشوري خلف» في «صعيدي في الجامعة الأمريكية»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمد هنيدي",
+          "aliases": [
+            "هنيدي",
+            "Mohamed Henedy",
+            "Mohamed Heneidy"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفيلم سنة 1998."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "مين عمل شخصية «حزلقوم» في فيلم «لا تراجع ولا استسلام»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "أحمد مكي",
+          "aliases": [
+            "احمد مكي",
+            "مكي",
+            "Ahmed Mekky",
+            "Ahmed Mekki"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "مين عمل دور منصور ابن الناظر في «مدرسة المشاغبين»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "يونس شلبي",
+          "aliases": [
+            "يونس شلبى",
+            "Younes Shalaby",
+            "Younis Shalaby"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

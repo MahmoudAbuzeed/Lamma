@@ -3,6 +3,40 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.16.0 (2026-11-26)
+A launch catalogue, player-made private packs, and picture credits. Additions only: a client that
+knows 0.15.0 keeps working (it sees one more quiz status it may not name, `PRIVATE`, only on the
+author's own quizzes).
+
+- Quiz status `PRIVATE`: a player's own pack, published for the rooms its author is in and never
+  listed (browse, search, discover, daily, showdown, playlists and packs leave it out). Only its
+  author opens it or plays it solo; a room may start it while the author is a member, so a rematch
+  after the author handed over the host still works.
+- `POST studio/quizzes/:id/publish` takes an optional body `{ visibility: 'private' | 'public' }`.
+  `private` on a draft publishes it as `PRIVATE`: no AI pre-review, no monthly quota, and no
+  `publishedAt` (that date marks going public). A player keeps at most 50 private quizzes (403
+  `PRIVATE_QUIZ_CAP`). Re-publishing a private quiz keeps it private.
+- `POST studio/quizzes/:id/visibility { visibility }`: `public` moves a private quiz into review
+  (or straight to `LAB`), counted against the monthly quota like a first publish; `private` works
+  from `LAB` or `REVIEW` only (403 `QUIZ_CURATED` for picked quizzes, `QUIZ_MODERATED` for
+  `UNLISTED` or `REMOVED`); 400 `NOTHING_TO_PUBLISH` for a quiz never published.
+- Quiz document `settings.layout` (`list` by default, or `paged`): a CLASSIC quiz of questions
+  rather than a list asks them one at a time, and a typed answer matches only the question shown.
+  The catalogue's question quizzes and players' packs are `paged`.
+- `PUT studio/quizzes/:id/draft` takes `lang`, the language the questions are written in.
+- `GET quizzes` takes `tag` (one tag; `party` lists the starter packs for parties) and `formats`
+  (a comma list, replacing `format`); `GET search` takes `formats` too.
+- `GET media/:id/cover`: a public link that redirects (302) to a quiz cover's 800 px image and
+  never expires, like `media/:id/avatar`; build a card's cover from its `coverMediaId` with it.
+- `PreloadEntry.attribution`: the credit a picture's licence asks for (string or null), in quiz
+  reads and `match:item.preload`. Show it with the picture.
+- The daily quiz of a language with under a month of quizzes repeats the one shown longest ago
+  instead of being `null`.
+- Seeding: every database gets the launch catalogue (`content/catalog`, authored by the system
+  account `lamma`). The 50 golden fixtures are seeded only with `SEED_FIXTURES=true` (CI does;
+  `npm run db:seed:fixtures` adds them to a dev database, `npm run db:clean-test-content` takes
+  test quizzes out again).
+
 ## 0.15.0 (2026-11-25)
 A host can choose how many questions a match plays and how long each one lasts, and a party can be
 played as a table game: the host answers too, everyone sees the answers once they have sent their

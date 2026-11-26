@@ -1,0 +1,422 @@
+{
+  "title": "الدوري المصري",
+  "description": "تاريخ وألقاب وأساطير الكورة المصرية. شوف إنت أهلاوي ولا زملكاوي ولا عارف كله!",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "sports",
+  "subcategory": "egyptian-league",
+  "tags": [
+    "party",
+    "كورة",
+    "الدوري المصري"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "EDITOR_PICK",
+  "sources": [
+    "Wikipedia: Al Ahly SC",
+    "Wikipedia: Zamalek SC",
+    "Wikipedia: Egyptian Premier League",
+    "Wikipedia: CAF Club of the Century",
+    "Wikipedia: Cairo International Stadium",
+    "Wikipedia: Ismaily SC",
+    "Wikipedia: Al Masry SC",
+    "Wikipedia: Al Ittihad Alexandria Club",
+    "Wikipedia: Tersana SC",
+    "Wikipedia: Hassan El-Shazly",
+    "Wikipedia: Mokhtar El Tetsh Stadium",
+    "Wikipedia: 1969 African Cup of Champions Clubs",
+    "Wikipedia: 1982 African Cup of Champions Clubs",
+    "Wikipedia: Cairo derby",
+    "Wikipedia: Al Mokawloon Al Arab SC",
+    "Wikipedia: Saleh Selim",
+    "Wikipedia: Mahmoud El Khatib",
+    "Wikipedia: Hassan Shehata"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "typed",
+      "allowedInputs": [
+        "typed",
+        "handwriting",
+        "voice"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "النادي الأهلي اتأسس سنة كام؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "1907",
+          "aliases": []
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اتأسس في أبريل 1907."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "نادي الزمالك اتأسس سنة كام؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "1911",
+          "aliases": []
+        },
+        "difficulty": "HARD",
+        "explanation": "أول اسم ليه كان نادي قصر النيل."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل ما يتسمى الزمالك سنة 1952، النادي كان اسمه نادي إيه على اسم الملك؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "فاروق",
+          "aliases": [
+            "نادي فاروق",
+            "فاروق الأول",
+            "Farouk"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قبلها كان اسمه المختلط، وقبله قصر النيل."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي نادي كسب الدوري المصري أكتر مرة في التاريخ؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الأهلي",
+          "aliases": [
+            "النادي الأهلي",
+            "Al Ahly",
+            "Ahly"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "الكاف اختار أنهي نادي «نادي القرن العشرين» في أفريقيا؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الأهلي",
+          "aliases": [
+            "النادي الأهلي",
+            "Al Ahly",
+            "Ahly"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "استاد القاهرة الدولي اتفتح سنة كام؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "1960",
+          "aliases": []
+        },
+        "difficulty": "HARD",
+        "explanation": "اتفتح في يوليو 1960."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي نادي لقبه «الدراويش»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الإسماعيلي",
+          "aliases": [
+            "الاسماعيلي",
+            "Ismaily"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "النادي المصري مقره في أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "بورسعيد",
+          "aliases": [
+            "بور سعيد",
+            "Port Said"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "«زعيم الثغر» لقب أنهي نادي؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الاتحاد السكندري",
+          "aliases": [
+            "الاتحاد",
+            "اتحاد الإسكندرية",
+            "الاتحاد السكندرى",
+            "Ittihad Alexandria",
+            "Al Ittihad"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الثغر هو الإسكندرية."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "مين الهداف التاريخي للدوري المصري، نجم الترسانة؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "حسن الشاذلي",
+          "aliases": [
+            "الشاذلي",
+            "حسن الشاذلى",
+            "Hassan El Shazly",
+            "Hassan El-Shazly"
+          ]
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "نادي الترسانة لقبه إيه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الشواكيش",
+          "aliases": [
+            "الشاكوش",
+            "Shawakeesh"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي نادي بيلعب بفانلة بيضا عليها خطين حمر؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الزمالك",
+          "aliases": [
+            "نادي الزمالك",
+            "Zamalek"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "ملعب الأهلي التاريخي في الجزيرة متسمي على اسم مين؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "مختار التتش",
+          "aliases": [
+            "التتش",
+            "Mokhtar El Tetsh",
+            "Mokhtar El-Tetsh"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "أول نادي مصري يكسب كاس أفريقيا للأندية الأبطال سنة 1969؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "الإسماعيلي",
+          "aliases": [
+            "الاسماعيلي",
+            "Ismaily"
+          ]
+        },
+        "difficulty": "HARD",
+        "explanation": "كان كمان أول نادي عربي يكسبها."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "الأهلي كسب دوري أبطال أفريقيا أول مرة سنة كام؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "1982",
+          "aliases": []
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "ماتش الأهلي والزمالك بيسموه إيه؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "القمة",
+          "aliases": [
+            "ماتش القمة",
+            "مباراة القمة",
+            "الديربي",
+            "ديربي القاهرة",
+            "Cairo derby",
+            "derby"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "«ذئاب الجبل» لقب أنهي نادي؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "المقاولون العرب",
+          "aliases": [
+            "المقاولون",
+            "المقاولين العرب",
+            "المقاولين",
+            "Arab Contractors",
+            "Al Mokawloon"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "أسطورة الأهلي ورئيسه اللي لقبه «المايسترو»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "صالح سليم",
+          "aliases": [
+            "Saleh Selim"
+          ]
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "«بيبو» دلع مين من أساطير الأهلي؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "محمود الخطيب",
+          "aliases": [
+            "الخطيب",
+            "Mahmoud El Khatib",
+            "El Khatib"
+          ]
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "نجم الزمالك ومدرب منتخب مصر اللي لقبه «المعلم»؟"
+        },
+        "input": {
+          "kind": "typed"
+        },
+        "answer": {
+          "canonical": "حسن شحاتة",
+          "aliases": [
+            "شحاتة",
+            "Hassan Shehata"
+          ]
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كسب مع المنتخب كاس الأمم الأفريقية 3 مرات ورا بعض."
+      }
+    ]
+  }
+}
