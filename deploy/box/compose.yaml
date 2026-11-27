@@ -1,0 +1,99 @@
+# The whole backend on one box: Caddy (TLS, reverse proxy) -> api -> Postgres + Valkey.
+# `.env` is rendered by deploy.sh from the box constants, the lamma/prod secret and the image
+# tag; env.prod holds the non-secret configuration and is committed.
+name: lamma
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL}
+      API_HOST: ${API_HOST}
+      WS_HOST: ${WS_HOST}
+      LINK_HOST: ${LINK_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+  api:
+    image: ${IMAGE}
+    restart: unless-stopped
+    env_file:
+      - env.prod
+      - .env
+    expose:
+      - "3000"
+    # The container runs migrations and the seed before it listens (up to ~5 minutes).
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    stop_grace_period: 20s
+    mem_limit: 1100m
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - max_connections=60
+      - -c
+      - log_min_duration_statement=500
+    environment:
+      POSTGRES_DB: lamma
+      POSTGRES_USER: lamma
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    shm_size: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lamma -d lamma"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  cache:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    # noeviction: BullMQ jobs and match state must never be dropped silently; AOF survives restarts.
+    command:
+      - valkey-server
+      - --appendonly
+      - "yes"
+      - --save
+      - ""
+      - --maxmemory
+      - 192mb
+      - --maxmemory-policy
+      - noeviction
+    volumes:
+      - valkeydata:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  pgdata:
+  valkeydata:
+  caddy_data:
+  caddy_config:

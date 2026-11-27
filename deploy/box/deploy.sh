@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# deploy.sh <image tag> — pull the tagged image and roll the stack on the box.
+# Run by GitHub Actions through SSM, or by hand: `sudo /opt/lamma/deploy.sh latest`.
+set -euo pipefail
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$APP_DIR"
+# shellcheck disable=SC1091
+source "$APP_DIR/.box.env"
+TAG="${1:-latest}"
+IMAGE="$ECR_REGISTRY/$ECR_REPOSITORY:$TAG"
+
+log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
+
+log "login to ECR"
+aws ecr get-login-password --region "$AWS_REGION" \
+  | docker login --username AWS --password-stdin "$ECR_REGISTRY" >/dev/null
+
+log "render .env from .box.env + secret $SECRET_ID"
+# Values are JSON-quoted so multi-line keys (JWT PEMs) survive: Compose expands \n inside
+# double quotes. A literal $ must be doubled or Compose interpolates it.
+{
+  cat "$APP_DIR/.box.env"
+  aws secretsmanager get-secret-value --region "$AWS_REGION" --secret-id "$SECRET_ID" \
+    --query SecretString --output text \
+    | jq -r 'to_entries[] | "\(.key)=\(.value | tostring | @json | gsub("\\$"; "$$"))"'
+  echo "IMAGE=$IMAGE"
+} > "$APP_DIR/.env.new"
+chmod 600 "$APP_DIR/.env.new"
+mv "$APP_DIR/.env.new" "$APP_DIR/.env"
+
+docker compose config -q
+
+log "pull $IMAGE"
+docker compose pull -q api
+
+log "roll the stack"
+docker compose up -d --remove-orphans
+
+log "wait for the api to be healthy (migrations + seed run first)"
+deadline=$((SECONDS + 480))
+while :; do
+  status="$(docker inspect -f '{{.State.Health.Status}}' lamma-api-1 2>/dev/null || echo starting)"
+  if [[ "$status" == "healthy" ]]; then break; fi
+  if (( SECONDS > deadline )); then
+    log "api did not become healthy (status: $status); last log lines:"
+    docker compose logs --tail=80 api || true
+    exit 1
+  fi
+  sleep 5
+done
+
+echo "$TAG" > "$APP_DIR/.deployed"
+docker image prune -f >/dev/null || true
+log "deployed $TAG"
