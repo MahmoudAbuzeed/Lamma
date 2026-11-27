@@ -1,7 +1,7 @@
 # TLS from Let's Encrypt for the three hosts; everything proxies to the API, which also serves
 # the invite-link pages and /.well-known on the link host. WebSocket upgrades pass through.
 {
-	email {$ACME_EMAIL}
+	import acme.caddy
 }
 
 {$API_HOST}, {$WS_HOST}, {$LINK_HOST} {

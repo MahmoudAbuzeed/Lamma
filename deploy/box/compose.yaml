@@ -12,12 +12,12 @@ services:
       - "443:443"
       - "443:443/udp"
     environment:
-      ACME_EMAIL: ${ACME_EMAIL}
       API_HOST: ${API_HOST}
       WS_HOST: ${WS_HOST}
       LINK_HOST: ${LINK_HOST}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./acme.caddy:/etc/caddy/acme.caddy:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:

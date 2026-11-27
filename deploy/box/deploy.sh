@@ -30,6 +30,9 @@ log "render .env from .box.env + secret $SECRET_ID"
 chmod 600 "$APP_DIR/.env.new"
 mv "$APP_DIR/.env.new" "$APP_DIR/.env"
 
+# Let's Encrypt account contact; the account is registered without one while ACME_EMAIL is empty.
+if [[ -n "${ACME_EMAIL:-}" ]]; then echo "email $ACME_EMAIL" > "$APP_DIR/acme.caddy"; else : > "$APP_DIR/acme.caddy"; fi
+
 docker compose config -q
 
 log "pull $IMAGE"
