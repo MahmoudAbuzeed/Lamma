@@ -1,6 +1,5 @@
 import {
   Equals,
-  IsEmail,
   IsOptional,
   IsString,
   Length,
@@ -8,6 +7,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
+import { IsAccountEmail } from './account-email';
 import { IsLocale } from '../../i18n';
 
 export class RegisterDto {
@@ -16,7 +16,7 @@ export class RegisterDto {
   @MaxLength(60)
   name: string;
 
-  @IsEmail()
+  @IsAccountEmail()
   email: string;
 
   @IsString()

@@ -531,6 +531,109 @@ describe('socket match (e2e)', () => {
     });
   });
 
+  describe('leaving the app (match:focus)', () => {
+    let s1: Actor, s2: Actor;
+    let p1: GameClient, p2: GameClient;
+    let matchId: string;
+
+    beforeAll(async () => {
+      [s1, s2] = await Promise.all([signUp(t), signUp(t)]);
+      const room = await openRoom(t, s1, [s2]);
+      [p1, p2] = room.clients;
+      const started = await p1.emit('room:start', {
+        roomId: room.roomId,
+        quizId: mcq2.id,
+        modeId: 'classic',
+      });
+      matchId = started.matchId;
+    });
+    afterAll(() => closeAll(p1, p2));
+
+    it('a player who leaves an open question loses it, and the room is told', async () => {
+      const intro = await waitPhase(p1, matchId, 'ROUND_INTRO');
+      // Before the question opens nothing is lost.
+      expect(await p1.emit('match:focus', { matchId, focused: false })).toEqual(
+        { ok: true, leftApp: false, forfeited: false },
+      );
+
+      const q = await waitPhase(p1, matchId, 'QUESTION');
+      expect(q.phaseSeq).toBeGreaterThan(intro.phaseSeq);
+      expect(await p1.emit('match:focus', { matchId, focused: false })).toEqual(
+        { ok: true, leftApp: true, forfeited: true },
+      );
+      const told = await p2.waitFor(
+        'match:left_app',
+        (e) => e.matchId === matchId,
+      );
+      expect(told).toMatchObject({
+        itemIdx: q.itemIdx,
+        userId: s1.id,
+        forfeited: true,
+      });
+
+      const order = (
+        await t.prisma.match.findUniqueOrThrow({ where: { id: matchId } })
+      ).itemOrder as string[];
+      const item = mcq2.doc.items.find((i) => i.id === order[q.itemIdx])!;
+      expect(
+        await p1.emit('match:answer', {
+          matchId,
+          itemIdx: q.itemIdx,
+          seq: q.phaseSeq,
+          answerId: randomUUID(),
+          payload: correctPayload(mcq2.doc, item),
+        }),
+      ).toEqual({ ok: true, status: 'locked' });
+
+      const snap = await p1.emit('match:resync', { matchId });
+      expect(snap.snapshot.leftApp).toEqual([s1.id]);
+      expect(snap.snapshot.myLockedOut).toBe(true);
+      // Coming back changes nothing, and says it once.
+      expect(
+        await p1.emit('match:focus', { matchId, focused: true, awayMs: 3000 }),
+      ).toEqual({ ok: true, leftApp: true, forfeited: true });
+      expect(eventsOf(p2, 'match:left_app', matchId)).toHaveLength(1);
+
+      // The one player who may still answer closes the question.
+      await p2.emit('match:answer', {
+        matchId,
+        itemIdx: q.itemIdx,
+        seq: q.phaseSeq,
+        answerId: randomUUID(),
+        payload: correctPayload(mcq2.doc, item),
+      });
+      await waitPhase(p1, matchId, 'LOCKED', (p) => p.itemIdx === q.itemIdx);
+      const reveal = await p1.waitFor(
+        'match:reveal',
+        (e) => e.matchId === matchId && e.itemIdx === q.itemIdx,
+      );
+      const mine = reveal.perPlayer.find((r: any) => r.userId === s1.id);
+      expect(mine?.points ?? 0).toBe(0);
+    });
+
+    it('the next question is open to them again, and the match finishes', async () => {
+      const q = await waitPhase(
+        p1,
+        matchId,
+        'QUESTION',
+        (p) => p.itemIdx === 1,
+      );
+      expect(
+        (await p1.emit('match:resync', { matchId })).snapshot.leftApp,
+      ).toEqual([]);
+      await Promise.all([
+        playMatch(t, p1, matchId, { fromItem: q.itemIdx }),
+        playMatch(t, p2, matchId, { fromItem: q.itemIdx, delayMs: 300 }),
+      ]);
+    });
+
+    it('rejects a body without a boolean', async () => {
+      expect(
+        await p1.emit('match:focus', { matchId, focused: 'no' }),
+      ).toMatchObject({ ok: false, error: { code: 'BAD_REQUEST' } });
+    });
+  });
+
   describe('buzzer mode', () => {
     it('first buzz wins, a wrong buzz locks out, a right one locks the item', async () => {
       const [s1, s2] = await Promise.all([signUp(t), signUp(t)]);

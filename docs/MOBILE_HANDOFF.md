@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.16.0
+# Lamma mobile handoff (Flutter) — v0.17.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.16.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.17.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -89,9 +89,12 @@ npm run start:dev                                         # http://localhost:310
   `AI_DRAFTS_OFF`, `ai_packs` → `AI_PACKS_OFF`. `video_rooms` and `ai_host` fail silently: video
   is forced off in new rooms and matches run without the host. Hide the entry point instead of
   showing the error.
-- Local anti-abuse: at most 5 new accounts (email, guest, or first Google/Apple sign-in) per IP
-  per 24 h, then 403 `SIGNUP_VELOCITY`. If you hit it, the backend developer can reset it; it is
-  per client IP in production.
+- Anti-abuse: at most 20 new accounts per IP per 24 h (`MAX_SIGNUPS_PER_IP_24H`), then 403
+  `SIGNUP_VELOCITY`. Accounts are what counts: an email sign-up, a guest's email upgrade and a
+  first Google or Apple sign-in. Guests are not counted, so everyone at a party on one Wi-Fi can
+  open the app; `POST auth/guest` has its own throttle (20 a minute, 100 an hour per client). Keep
+  `signup_captcha` off: the apps send no Turnstile token, so with it on every email sign-up from
+  them is refused (`CAPTCHA_FAILED`). Their anti-bot check is `signup_pow` (section 3).
 
 ## 3. Auth
 
@@ -100,7 +103,7 @@ All routes are under `/api/auth`. Tokens are RS256 JWTs; public keys at `GET /ap
 | Flow | Calls |
 |---|---|
 | Email sign-up | `POST register { name, email, password, ageConfirmed: true, locale?, country?, turnstileToken?, powSolution?, signupSource? }` → `{ requiresVerification: true, email }` → `POST verify-otp { email, otp }` → session. `POST resend-otp { email }`. `ageConfirmed` must be `true` (show a 13+ gate; 400 otherwise). The password needs a letter and a digit. Errors: 409 `EMAIL_ALREADY_REGISTERED`, 400 `DISPOSABLE_EMAIL` (with the `signup_block_disposable` flag), 400 `POW_FAILED` / `CAPTCHA_FAILED`, 400 `OTP_INVALID` for a wrong code. |
-| Email login | `POST login { email, password }` → session, or `{ requiresVerification: true, email, message }` (a new OTP was sent), or 401 `INVALID_CREDENTIALS`. After five failures the account is locked for 15 minutes: 403 `ACCOUNT_LOCKED` with `params.mins`, even with the right password. A banned user gets 403 `ACCOUNT_SUSPENDED` (or `ACCOUNT_SUSPENDED_REASON` with `params.reason`). |
+| Email login | `POST login { email, password }` → session, or `{ requiresVerification: true, email, message }` (a new OTP was sent), or 401 `INVALID_CREDENTIALS`. The server trims and lowercases `email` on every auth route (sign-up, code, login, reset, guest upgrade), so capitals never matter and responses carry the lowercase address. After five failures the account is locked for 15 minutes: 403 `ACCOUNT_LOCKED` with `params.mins`, even with the right password. A banned user gets 403 `ACCOUNT_SUSPENDED` (or `ACCOUNT_SUSPENDED_REASON` with `params.reason`). |
 | Google | Native Google Sign-In → `POST google/mobile { idToken, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Send `ageConfirmed: true` after the age gate on first sign-in. |
 | Apple | Sign in with Apple → `POST apple/mobile { identityToken, fullName?, guestUserId?, ageConfirmed? }` → session + `isNewUser`. |
 | Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in so progress carries over: the guest is upgraded in place when that Google or Apple identity (and its email) has no account yet (`isNewUser: true`); when an account already exists the guest's progress is not merged. 403 `GUEST_PLAY_OFF` when the `guest_play` flag is off. Guests cannot publish, enter leaderboards, request AI drafts, subscribe, comment or send friend requests (`GUEST_RESTRICTED`). |
@@ -335,6 +338,10 @@ from `GET /api/me/progress`.
 Rules the server applies: duplicate `itemId` → 400; unanswered items count as wrong; after a
 minefield (`lives`) or sudden-death stop the remaining answers are ignored; guests and
 unfinished plays never enter the leaderboard; `gaveUp: true` records the play without ranking.
+Send `leftApp: true` when the app went to the background while a question was open (not for
+inactive alone: a call banner or Control Center). Under a per-item timer, take that question away
+in the app as if its time ran out, and the play ranks as usual; under any other timer the play is
+saved and earns XP but is kept off the leaderboard (`rank: null`); say so on the results.
 Timing is clamped server-side: each `latencyMs` counts as at least 250 ms and at most the item
 timer, and the stored `durationMs` is at least the sum of the answer latencies and at most items ×
 the per-item limit. Send the real measurements; the clamps only stop impossible values.
@@ -666,6 +673,15 @@ tells you who joined or left the call. When LiveKit is not configured the token 
 403 `LIVEKIT_OFF`: hide the call UI and play the match without it. Game events never travel
 over LiveKit data channels.
 
+The call follows room membership, and the server enforces it: `room:leave`, a kick from the room
+and the host closing the room disconnect you from LiveKit (`PARTICIPANT_REMOVED`, `ROOM_DELETED`).
+Hang up yourself as you leave, and treat either reason as a normal end, not an error. A role
+change reaches a member already in the call as a LiveKit permission update
+(`ParticipantPermissionsUpdated`): a new spectator's tracks are unpublished, a new player may
+publish without rejoining. A camera can be drawn once its track is subscribed, which comes after
+`TrackPublished`: build video tiles from `TrackSubscribed`, and list participants again after a
+reconnect.
+
 ## 10. Media
 
 Upload: `POST /api/media/presign { kind: IMAGE|AUDIO|VIDEO, mime, bytes, attribution? }` →
@@ -972,7 +988,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.12 | Open the app as a guest with no sign-in screen; a guest signs up by email and keeps the same account (`guest/upgrade`); a profile picture uploaded through media and set with `avatarMediaId` (`test/e2e/auth.e2e-spec.ts`, `media-files.e2e-spec.ts`). |
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
-| v0.16 (current) | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
+| v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
+| v0.17 (current) | Leaving the app during a question: `match:focus` on hide and show, `match:left_app` and the snapshot's `leftApp` (a scored match takes the question, a party marks the player for the host), `leftApp` on solo plays; emails folded to lowercase on every auth route; guests no longer counted per IP (`test/e2e/auth.e2e-spec.ts`, `throttling.e2e-spec.ts`). |
 | v0.15 | A host chooses how many questions a game plays and the seconds per question (`itemCount`, `itemSeconds` on `room:start` or `nextItemCount` / `nextItemSeconds` in the room settings), and a party can be played as a table game (`partyFlow: 'table'`, `hostPlays: true`): the value travels with the answer, players who have answered see the others' answers, the host shows the answer from LOCKED, judges any row, shows the scores after every question, and the finale bets are put on the table before the last question (`test/e2e/socket-party-table.e2e-spec.ts`, `socket-party`, `rooms`). |
 
 Running the suites: `npm run test:e2e` (or one file: `npx jest --config test/jest-e2e.json

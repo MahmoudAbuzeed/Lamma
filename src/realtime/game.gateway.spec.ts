@@ -98,6 +98,7 @@ function setup() {
     next: jest.fn().mockResolvedValue({ phase: 'LOCKED' }),
     override: jest.fn().mockResolvedValue({ points: 3, score: 9 }),
     vote: jest.fn().mockResolvedValue({ ok: true }),
+    focus: jest.fn().mockResolvedValue({ leftApp: true, forfeited: true }),
     setHost: jest.fn().mockResolvedValue(undefined),
   };
   const redis = makeRedis();
@@ -978,6 +979,40 @@ describe('GameGateway match and showdown handlers', () => {
         }),
       ),
     ).toBe('MATCH_NOT_FOUND');
+  });
+
+  it('match:focus needs the match and a boolean, and passes the time away as a number', async () => {
+    const k = setup();
+    const s = await connect(k);
+    for (const body of [
+      undefined,
+      { focused: false },
+      { matchId: 'm1' },
+      { matchId: 'm1', focused: 'no' },
+    ]) {
+      const ack: any = await k.gw.focus(s as any, body as any);
+      expect(errCode(ack)).toBe('BAD_REQUEST');
+      expect(ack.error.details).toEqual([
+        'matchId and focused (boolean) required',
+      ]);
+    }
+    expect(k.engine.focus).not.toHaveBeenCalled();
+    expect(
+      await k.gw.focus(s as any, { matchId: 'm1', focused: false }),
+    ).toEqual({ ok: true, leftApp: true, forfeited: true });
+    expect(k.engine.focus).toHaveBeenLastCalledWith('m1', 'u1', {
+      focused: false,
+      awayMs: 0,
+    });
+    await k.gw.focus(s as any, {
+      matchId: 'm1',
+      focused: true,
+      awayMs: '4200' as any,
+    });
+    expect(k.engine.focus).toHaveBeenLastCalledWith('m1', 'u1', {
+      focused: true,
+      awayMs: 4200,
+    });
   });
 
   it('match:vote accepts only the three difficulties and reports acceptance', async () => {

@@ -81,6 +81,7 @@ describe('RoomService', () => {
   let realtime: ReturnType<typeof makeRealtime>;
   let entitlements: { limitsFor: jest.Mock };
   let push: { send: jest.Mock };
+  let calls: { remove: jest.Mock; close: jest.Mock; setPublish: jest.Mock };
   let svc: RoomService;
 
   beforeEach(() => {
@@ -92,6 +93,11 @@ describe('RoomService', () => {
       limitsFor: jest.fn().mockResolvedValue({ maxPlayers: 8 }),
     };
     push = { send: jest.fn().mockResolvedValue('push') };
+    calls = {
+      remove: jest.fn().mockResolvedValue(undefined),
+      close: jest.fn().mockResolvedValue(undefined),
+      setPublish: jest.fn().mockResolvedValue(undefined),
+    };
     svc = new RoomService(
       prisma as never,
       redis as never,
@@ -100,6 +106,7 @@ describe('RoomService', () => {
       realtime as never,
       entitlements as never,
       push as never,
+      calls as never,
       makeConfig({ APP_LINK_BASE: 'https://lamma.test/' }) as never,
     );
   });
@@ -288,7 +295,7 @@ describe('RoomService', () => {
       expect(
         prisma.room.create.mock.calls[0][0].data.settings.videoEnabled,
       ).toBe(false);
-      flags.set('video_rooms', false);
+      await flags.update('video_rooms', false);
       await svc.create(HOST, { settings: { videoEnabled: true } });
       expect(
         prisma.room.create.mock.calls[1][0].data.settings.videoEnabled,
@@ -598,10 +605,20 @@ describe('RoomService', () => {
       );
     });
 
+    it('takes a leaving member out of the call', async () => {
+      prisma.room.findUnique.mockResolvedValue({
+        hostUserId: HOST,
+        status: 'LOBBY',
+      });
+      await svc.leave('u1', ROOM);
+      expect(calls.remove).toHaveBeenCalledWith(ROOM, 'u1');
+    });
+
     it('is a no-op for an unknown room', async () => {
       prisma.room.findUnique.mockResolvedValue(null);
       await expect(svc.leave('u1', ROOM)).resolves.toEqual({ left: true });
       expect(prisma.roomMember.updateMany).not.toHaveBeenCalled();
+      expect(calls.remove).not.toHaveBeenCalled();
     });
 
     it('hands the host role to the earliest connected player', async () => {
@@ -853,6 +870,8 @@ describe('RoomService', () => {
         to: 'user:u1',
         payload: { roomId: ROOM },
       });
+      expect(calls.remove).toHaveBeenCalledTimes(1);
+      expect(calls.remove).toHaveBeenCalledWith(ROOM, 'u1');
     });
 
     it('promote to player is refused when the room is full', async () => {
@@ -872,6 +891,7 @@ describe('RoomService', () => {
         realtime as never,
         entitlements as never,
         push as never,
+        calls as never,
         makeConfig({ ROOM_PLAYER_CEILING: 20 }) as never,
       );
       hostRoom({ settings: { maxPlayers: null } });
@@ -898,6 +918,30 @@ describe('RoomService', () => {
       ).toEqual(['PLAYER', 'SPECTATOR']);
     });
 
+    it('promote changes what the member may publish in the call', async () => {
+      hostRoom({ settings: { videoEnabled: true } });
+      prisma.roomMember.count.mockResolvedValue(1);
+      await svc.promote(HOST, ROOM, 'u1', 'PLAYER');
+      await svc.promote(HOST, ROOM, 'u1', 'SPECTATOR');
+      expect(calls.setPublish.mock.calls).toEqual([
+        [ROOM, 'u1', { canPublish: true, video: true }],
+        [ROOM, 'u1', { canPublish: false, video: true }],
+      ]);
+    });
+
+    it('promote keeps an audio-only room audio-only', async () => {
+      hostRoom({ settings: { videoEnabled: false } });
+      prisma.roomMember.count.mockResolvedValue(1);
+      await svc.promote(HOST, ROOM, 'u1', 'PLAYER');
+      flags.set('video_rooms', false);
+      hostRoom({ settings: { videoEnabled: true } });
+      await svc.promote(HOST, ROOM, 'u1', 'PLAYER');
+      expect(calls.setPublish.mock.calls.map((c) => c[2].video)).toEqual([
+        false,
+        false,
+      ]);
+    });
+
     it('close marks the room closed and clears its live keys', async () => {
       await redis.client.set(`room:${ROOM}:match`, 'm');
       await expect(svc.close(ROOM)).resolves.toEqual({ closed: true });
@@ -906,6 +950,7 @@ describe('RoomService', () => {
         closedAt: expect.any(Date),
       });
       expect(await svc.currentMatchId(ROOM)).toBeNull();
+      expect(calls.close).toHaveBeenCalledWith(ROOM);
     });
 
     it('setStatus never reopens a closed room', async () => {

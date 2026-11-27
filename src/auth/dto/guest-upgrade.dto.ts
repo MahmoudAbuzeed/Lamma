@@ -1,6 +1,5 @@
 import {
   Equals,
-  IsEmail,
   IsOptional,
   IsString,
   Length,
@@ -8,6 +7,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
+import { IsAccountEmail } from './account-email';
 import { IsLocale } from '../../i18n';
 
 /** Register's fields without the anti-bot ones: the caller already holds a guest session. */
@@ -17,7 +17,7 @@ export class GuestUpgradeDto {
   @MaxLength(60)
   name: string;
 
-  @IsEmail()
+  @IsAccountEmail()
   email: string;
 
   @IsString()

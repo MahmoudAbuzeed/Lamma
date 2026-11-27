@@ -14,6 +14,7 @@ import { JsonSchemaService } from '../common/schema/json-schema.service';
 import { RealtimeService } from '../realtime/realtime.service';
 import { EntitlementService } from '../subscription/entitlement.service';
 import { PushService } from '../push/push.service';
+import { CallRoomsService } from '../livekit/call-rooms.service';
 import { CreateRoomDto, RoomSettingsDto } from './dto/room.dto';
 import { coded, DEFAULT_LOCALE, toLocale } from '../i18n';
 import { voiceById } from '../tts/voices';
@@ -122,6 +123,7 @@ export class RoomService {
     private readonly realtime: RealtimeService,
     private readonly entitlements: EntitlementService,
     private readonly push: PushService,
+    private readonly calls: CallRoomsService,
     config: ConfigService,
   ) {
     this.linkBase = (
@@ -472,6 +474,7 @@ export class RoomService {
       where: { roomId, userId, leftAt: null },
       data: { leftAt: new Date() },
     });
+    void this.calls.remove(roomId, userId);
     const handedTo = await this.onMemberGoneDuringRematch(roomId, userId);
     if (handedTo) return { left: true, newHostUserId: handedTo };
     if (room.hostUserId === userId) {
@@ -578,6 +581,7 @@ export class RoomService {
       data: { leftAt: new Date() },
     });
     await this.markConnected(roomId, userId, false);
+    void this.calls.remove(roomId, userId);
     this.realtime.toRoom(roomId, 'room:player_left', {
       userId,
       kicked: true,
@@ -607,6 +611,10 @@ export class RoomService {
       where: { roomId_userId: { roomId, userId } },
       data: { role },
     });
+    void this.calls.setPublish(roomId, userId, {
+      canPublish: role !== 'SPECTATOR',
+      video: settings.videoEnabled && this.flags.isEnabled('video_rooms'),
+    });
     this.realtime.toRoom(roomId, 'room:role_changed', {
       userId,
       role,
@@ -624,6 +632,7 @@ export class RoomService {
       `room:${roomId}:connected`,
       `room:${roomId}:match`,
     );
+    void this.calls.close(roomId);
     this.realtime.toRoom(roomId, 'room:closed', {
       roomId,
       serverNow: Date.now(),

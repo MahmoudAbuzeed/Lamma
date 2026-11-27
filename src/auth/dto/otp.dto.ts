@@ -1,7 +1,8 @@
-import { IsEmail, IsOptional, IsString, Length } from 'class-validator';
+import { IsOptional, IsString, Length } from 'class-validator';
+import { IsAccountEmail } from './account-email';
 
 export class VerifyOtpDto {
-  @IsEmail()
+  @IsAccountEmail()
   email: string;
 
   @IsString()
@@ -10,12 +11,12 @@ export class VerifyOtpDto {
 }
 
 export class EmailOnlyDto {
-  @IsEmail()
+  @IsAccountEmail()
   email: string;
 }
 
 export class ResetPasswordDto {
-  @IsEmail()
+  @IsAccountEmail()
   email: string;
 
   @IsString()

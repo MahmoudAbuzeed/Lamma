@@ -120,7 +120,7 @@ describe('throttling (e2e)', () => {
       ['POST', '/auth/login', 5],
       ['POST', '/auth/verify-otp', 5],
       ['POST', '/auth/resend-otp', 2],
-      ['POST', '/auth/guest', 3],
+      ['POST', '/auth/guest', 20],
       ['POST', '/auth/google/mobile', 5],
       ['POST', '/auth/apple/mobile', 5],
       ['POST', '/auth/forgot-password', 2],
@@ -220,39 +220,58 @@ describe('throttling (e2e)', () => {
     });
   });
 
-  describe('signup velocity (5 per IP per 24 h)', () => {
-    it('counts registrations, guests and social sign-ups from one IP', async () => {
+  describe('signup velocity (accounts per IP per 24 h)', () => {
+    // Pinned to the small number the cases below count up to.
+    let savedLimit: string | undefined;
+    beforeAll(() => {
+      savedLimit = process.env.MAX_SIGNUPS_PER_IP_24H;
+      process.env.MAX_SIGNUPS_PER_IP_24H = '5';
+    });
+    afterAll(() => {
+      process.env.MAX_SIGNUPS_PER_IP_24H = savedLimit;
+    });
+
+    // The route throttles (three registrations per 10 s from one client) are
+    // not what these cases measure, so they are cleared before each call.
+    const registerFrom = async (c: ReturnType<typeof client>) => {
+      await resetThrottles(t);
+      return c.post('/auth/register', {
+        name: 'Velo',
+        email: uniqueEmail('velo'),
+        password: PASSWORD,
+        ageConfirmed: true,
+      });
+    };
+
+    it('counts registrations and social sign-ups from one IP, never guests', async () => {
       const ip = nextIp();
       const c = client(t, { ip });
-      for (let i = 0; i < 3; i++) {
-        const res = await c.post('/auth/register', {
-          name: 'Velo',
-          email: uniqueEmail('velo'),
-          password: PASSWORD,
-          ageConfirmed: true,
+      for (let i = 0; i < 3; i++)
+        expect((await registerFrom(c)).status).toBe(201);
+      for (let i = 0; i < 2; i++) {
+        const res = await c.post('/auth/google/mobile', {
+          idToken: fakeIdToken({
+            sub: `velo-${i}-${Date.now()}`,
+            email: uniqueEmail(),
+          }),
         });
         expect(res.status).toBe(201);
       }
-      for (let i = 0; i < 2; i++)
-        expect((await c.post('/auth/guest', {})).status).toBe(201);
 
-      const sixth = await c.post('/auth/guest', {});
+      const sixth = await registerFrom(c);
       expect(sixth.status).toBe(403);
       expect(sixth.body.code).toBe('SIGNUP_VELOCITY');
 
-      const social = await c.post('/auth/google/mobile', {
-        idToken: fakeIdToken({
-          sub: `velo-${Date.now()}`,
-          email: uniqueEmail(),
-        }),
-      });
-      expect(social.status).toBe(403);
-      expect(social.body.code).toBe('SIGNUP_VELOCITY');
+      // A table of friends on this Wi-Fi can still all open the app.
+      await resetThrottles(t);
+      for (let i = 0; i < 8; i++)
+        expect((await c.post('/auth/guest', {})).status).toBe(201);
 
       // Another IP is unaffected.
-      expect((await client(t).post('/auth/guest', {})).status).toBe(201);
+      expect((await registerFrom(client(t))).status).toBe(201);
 
       // An existing account can still sign in from the saturated IP.
+      await resetThrottles(t);
       const login = await c.post('/auth/login', {
         email: 'tester2@dev.local',
         password: PASSWORD,
@@ -260,41 +279,51 @@ describe('throttling (e2e)', () => {
       expect(login.status).toBe(201);
     });
 
+    it('holds a guest to the limit when it becomes an account, by email or by Google', async () => {
+      const ip = nextIp();
+      const c = client(t, { ip });
+      for (let i = 0; i < 5; i++)
+        expect((await registerFrom(c)).status).toBe(201);
+      const g = await c.post('/auth/guest', {});
+      expect(g.status).toBe(201);
+      const asGuest = client(t, { ip, accessToken: g.body.accessToken });
+
+      const byEmail = await asGuest.post('/auth/guest/upgrade', {
+        name: 'Velo',
+        email: uniqueEmail('velo-up'),
+        password: PASSWORD,
+        ageConfirmed: true,
+      });
+      expect(byEmail.status).toBe(403);
+      expect(byEmail.body.code).toBe('SIGNUP_VELOCITY');
+
+      await resetThrottles(t);
+      const byGoogle = await c.post('/auth/google/mobile', {
+        idToken: fakeIdToken({
+          sub: `velo-guest-${Date.now()}`,
+          email: uniqueEmail(),
+        }),
+        guestUserId: g.body.user.id,
+      });
+      expect(byGoogle.status).toBe(403);
+      expect(byGoogle.body.code).toBe('SIGNUP_VELOCITY');
+      expect((await asGuest.get('/auth/me')).body.isGuest).toBe(true);
+    });
+
     it('is lifted while signup_ip_velocity is off', async () => {
       const ip = nextIp();
       const c = client(t, { ip });
-      for (let i = 0; i < 5; i++) {
-        const res = await c.post(
-          i < 3 ? '/auth/register' : '/auth/google/mobile',
-          i < 3
-            ? {
-                name: 'Velo',
-                email: uniqueEmail('velo'),
-                password: PASSWORD,
-                ageConfirmed: true,
-              }
-            : {
-                idToken: fakeIdToken({
-                  sub: `velo-off-${i}-${Date.now()}`,
-                  email: uniqueEmail(),
-                }),
-              },
-        );
-        expect(res.status).toBe(201);
-      }
-      expect((await c.post('/auth/guest', {})).body.code).toBe(
-        'SIGNUP_VELOCITY',
-      );
+      for (let i = 0; i < 5; i++)
+        expect((await registerFrom(c)).status).toBe(201);
+      expect((await registerFrom(c)).body.code).toBe('SIGNUP_VELOCITY');
       const admin = await asAdmin(t);
       const restore = await setFlags(t, admin, { signup_ip_velocity: false });
       try {
-        expect((await c.post('/auth/guest', {})).status).toBe(201);
+        expect((await registerFrom(c)).status).toBe(201);
       } finally {
         await restore();
       }
-      expect((await c.post('/auth/guest', {})).body.code).toBe(
-        'SIGNUP_VELOCITY',
-      );
+      expect((await registerFrom(c)).body.code).toBe('SIGNUP_VELOCITY');
     });
   });
 });

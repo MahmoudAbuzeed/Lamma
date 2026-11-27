@@ -1270,6 +1270,58 @@ describe('QuizService', () => {
       }
     });
 
+    it('a play the app was left during is saved and pays XP, but one clock for the quiz keeps it off the leaderboard', async () => {
+      const h = harness();
+      const res = await h.service.submitPlay('p', 'q1', {
+        version: 1,
+        modeId: 'classic',
+        answers: allCorrect(h.doc),
+        durationMs: 9000,
+        leftApp: true,
+      });
+      expect(res.rank).toBeNull();
+      expect(res.xpAwarded).toBeGreaterThan(0);
+      expect(h.prisma.leaderboardEntry.upsert).not.toHaveBeenCalled();
+      expect(h.prisma.quizPlay.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({ leftApp: true, finished: true }),
+        }),
+      );
+    });
+
+    it('under a per-item timer the app has already taken the question, so the play still ranks', async () => {
+      const h = harness();
+      await h.service.submitPlay('p', 'q1', {
+        version: 1,
+        modeId: 'sudden-death',
+        answers: allCorrect(h.doc),
+        durationMs: 9000,
+        leftApp: true,
+      });
+      expect(h.prisma.leaderboardEntry.upsert).toHaveBeenCalled();
+      expect(h.prisma.quizPlay.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({ leftApp: true }),
+        }),
+      );
+    });
+
+    it('a play that stayed in the app is recorded as such', async () => {
+      const h = harness();
+      await h.service.submitPlay('p', 'q1', {
+        version: 1,
+        modeId: 'classic',
+        answers: allCorrect(h.doc),
+        durationMs: 9000,
+      });
+      expect(h.prisma.leaderboardEntry.upsert).toHaveBeenCalled();
+      expect(h.prisma.quizPlay.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({ leftApp: false }),
+        }),
+      );
+    });
+
     it('a leaderboard entry only improves on a higher score or the same score faster', async () => {
       const h = harness();
       const first = await h.service.submitPlay('p', 'q1', {

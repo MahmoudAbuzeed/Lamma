@@ -152,6 +152,16 @@ export class SubmitPlayDto {
   @IsBoolean()
   gaveUp?: boolean;
 
+  /**
+   * The player's app went to the background while a question was open. Under
+   * a per-item timer the app takes that question away and the play still
+   * ranks; under any other timer the play is saved but kept off the
+   * leaderboard.
+   */
+  @IsOptional()
+  @IsBoolean()
+  leftApp?: boolean;
+
   @IsOptional()
   @IsIn(['SOLO', 'DAILY', 'PACK'])
   context?: 'SOLO' | 'DAILY' | 'PACK';

@@ -168,6 +168,17 @@ const REG = {
 const minutesFromNow = (d: Date) => (d.getTime() - Date.now()) / 60_000;
 
 describe('AuthService', () => {
+  // Pinned, so the cases below do not move with the default or a local .env.
+  let savedLimit: string | undefined;
+  beforeAll(() => {
+    savedLimit = process.env.MAX_SIGNUPS_PER_IP_24H;
+    process.env.MAX_SIGNUPS_PER_IP_24H = '5';
+  });
+  afterAll(() => {
+    if (savedLimit === undefined) delete process.env.MAX_SIGNUPS_PER_IP_24H;
+    else process.env.MAX_SIGNUPS_PER_IP_24H = savedLimit;
+  });
+
   describe('getPowChallenge', () => {
     it('reports disabled when no challenge is issued', () => {
       const { service } = setup();
@@ -241,6 +252,25 @@ describe('AuthService', () => {
         }),
       });
       expect(prisma.user.findFirst).not.toHaveBeenCalled();
+    });
+
+    it('allows twenty new accounts per IP when no limit is configured', async () => {
+      const prev = process.env.MAX_SIGNUPS_PER_IP_24H;
+      delete process.env.MAX_SIGNUPS_PER_IP_24H;
+      try {
+        const under = setup();
+        under.prisma.signupAttempt.count.mockResolvedValue(19);
+        await expect(
+          under.service.register(REG as any, ctx),
+        ).resolves.toBeTruthy();
+        const at = setup();
+        at.prisma.signupAttempt.count.mockResolvedValue(20);
+        expect((await failure(at.service.register(REG, ctx))).code).toBe(
+          'SIGNUP_VELOCITY',
+        );
+      } finally {
+        process.env.MAX_SIGNUPS_PER_IP_24H = prev;
+      }
     });
 
     it('reads MAX_SIGNUPS_PER_IP_24H at call time', async () => {
@@ -658,11 +688,13 @@ describe('AuthService', () => {
       expect(err).toMatchObject({ status: 403, code: 'GUEST_PLAY_OFF' });
     });
 
-    it('counts toward the IP velocity limit', async () => {
+    it('is not held back by the IP velocity limit, and is not counted', async () => {
       const { service, prisma } = setup();
-      prisma.signupAttempt.count.mockResolvedValue(5);
-      const err = await failure(service.createGuest({}, { ip: '9.9.9.9' }));
-      expect(err.code).toBe('SIGNUP_VELOCITY');
+      prisma.signupAttempt.count.mockResolvedValue(99);
+      const res = await service.createGuest({}, { ip: '9.9.9.9' });
+      expect(res.user.isGuest).toBe(true);
+      expect(prisma.signupAttempt.count).not.toHaveBeenCalled();
+      expect(prisma.signupAttempt.create).not.toHaveBeenCalled();
     });
 
     it('creates a verified guest with a placeholder email and hides it', async () => {
@@ -682,7 +714,7 @@ describe('AuthService', () => {
       expect(row.email).toBe(`guest+${row.id}@guest.invalid`);
       expect(res.user.email).toBeNull();
       expect(res.user.isGuest).toBe(true);
-      expect(prisma.signupAttempt.create).toHaveBeenCalled();
+      expect(prisma.signupAttempt.create).not.toHaveBeenCalled();
     });
 
     it('names an unnamed guest Guest', async () => {
@@ -760,9 +792,19 @@ describe('AuthService', () => {
       expect(await held(s)).toBeNull();
     });
 
+    it('is refused past the IP velocity limit, and nothing is held or mailed', async () => {
+      const s = guest();
+      s.prisma.signupAttempt.count.mockResolvedValue(5);
+      expect(
+        await failure(s.service.requestGuestUpgrade(ME, UP, { ip: '1.2.3.4' })),
+      ).toMatchObject({ status: 403, code: 'SIGNUP_VELOCITY' });
+      expect(await held(s)).toBeNull();
+      expect(s.mail.sendOtpEmail).not.toHaveBeenCalled();
+    });
+
     it('holds the sign-up in Redis and leaves the guest row alone', async () => {
       const s = guest();
-      s.prisma.signupAttempt.count.mockResolvedValue(99);
+      s.prisma.signupAttempt.count.mockResolvedValue(4);
       const res = await s.service.requestGuestUpgrade(
         ME,
         { ...UP, country: 'eg' },
@@ -801,8 +843,10 @@ describe('AuthService', () => {
         isGuest: true,
         emailVerificationToken: null,
       });
-      // The guest already counted toward the IP limit when it was created.
-      expect(s.prisma.signupAttempt.count).not.toHaveBeenCalled();
+      // The account is counted once it exists: when the code is confirmed.
+      expect(s.prisma.signupAttempt.count).toHaveBeenCalledWith({
+        where: expect.objectContaining({ ipHash: hashIp('1.2.3.4') }),
+      });
       expect(s.prisma.signupAttempt.create).not.toHaveBeenCalled();
     });
 
@@ -895,7 +939,13 @@ describe('AuthService', () => {
         'Omar',
         'en',
       );
-      expect(s.prisma.signupAttempt.create).not.toHaveBeenCalled();
+      expect(s.prisma.signupAttempt.create).toHaveBeenCalledWith({
+        data: {
+          ipHash: hashIp('1.2.3.4'),
+          normalizedEmail: 'omar.up@example.com',
+          succeeded: true,
+        },
+      });
       // The same person can now log in with the password they chose.
       const login = await s.service.login({
         email: UP.email,
@@ -1026,7 +1076,6 @@ describe('AuthService', () => {
         email: 'guest+x@guest.invalid',
         isGuest: true,
       });
-      prisma.signupAttempt.count.mockResolvedValue(99);
       const res = await service.googleLogin(
         google,
         { ip: '1.1.1.1' },
@@ -1042,6 +1091,33 @@ describe('AuthService', () => {
         isGuest: false,
       });
       expect(users.rows[0].ageConfirmedAt).toBeInstanceOf(Date);
+      // Becoming an account is what the IP limit counts, guest or not.
+      expect(prisma.signupAttempt.create).toHaveBeenCalledWith({
+        data: {
+          ipHash: hashIp('1.1.1.1'),
+          normalizedEmail: 'g@test.local',
+          succeeded: true,
+        },
+      });
+    });
+
+    it('holds a guest to the IP velocity limit when it becomes an account', async () => {
+      const { service, users, prisma } = setup();
+      users.insert({
+        id: '11111111-1111-4111-8111-111111111111',
+        email: 'guest+x@guest.invalid',
+        isGuest: true,
+      });
+      prisma.signupAttempt.count.mockResolvedValue(5);
+      const err = await failure(
+        service.googleLogin(
+          google,
+          { ip: '1.1.1.1' },
+          '11111111-1111-4111-8111-111111111111',
+        ),
+      );
+      expect(err.code).toBe('SIGNUP_VELOCITY');
+      expect(users.rows[0].isGuest).toBe(true);
     });
 
     it('ignores a guestUserId that is not a guest', async () => {

@@ -131,6 +131,13 @@ export interface AnswerResult {
   peers?: PeerAnswer[];
 }
 
+/** What the server holds about the caller leaving the app on the current item. */
+export interface FocusResult {
+  leftApp: boolean;
+  /** The caller's question is lost to it (never in a party, where the host judges). */
+  forfeited: boolean;
+}
+
 export interface RevealRow {
   userId: string;
   payload: unknown;
@@ -1847,6 +1854,77 @@ export class MatchEngine {
       : undefined;
   }
 
+  /**
+   * A player's app went to the background, or came back after `awayMs` there.
+   * Leaving while a question is open and unanswered is how an answer gets
+   * looked up: a scored match takes that question away from the player, a
+   * party only tells the table and leaves the verdict to the host.
+   */
+  async focus(
+    matchId: string,
+    userId: string,
+    dto: { focused: boolean; awayMs?: number },
+  ): Promise<FocusResult> {
+    const ctx = await this.state.context(matchId);
+    if (!ctx) throw new NotFoundException(coded('MATCH_NOT_FOUND'));
+    const m = ctx.meta;
+    const party = ctx.rules.party.enabled;
+    const result = (leftApp: boolean): FocusResult => ({
+      leftApp,
+      forfeited: leftApp && !party,
+    });
+    if (m.itemIdx < 0) return result(false);
+    const player = await this.state.player(matchId, userId);
+    if (!player || player.role !== 'PLAYER' || player.eliminated)
+      return result(false);
+    const noted = async () =>
+      (await this.state.leftApp(matchId, m.itemIdx)).includes(userId);
+    if (m.phase !== 'QUESTION') return result(await noted());
+
+    const awayMs = Math.max(0, dto.awayMs ?? 0);
+    // Coming back says nothing new unless the app was away, and a player who
+    // left before the question opened has not seen it.
+    if (dto.focused && !awayMs) return result(await noted());
+    const qStart = Number(
+      await this.redis.client.hget(this.state.key(matchId), 'qStart'),
+    );
+    if (dto.focused && Date.now() - awayMs < qStart)
+      return result(await noted());
+    if (await this.state.answerRaw(matchId, m.itemIdx, userId))
+      return result(await noted());
+    if (!(await this.state.markLeftApp(matchId, m.itemIdx, userId)))
+      return result(true);
+
+    if (!party) {
+      await this.state.updatePlayer(matchId, userId, { lockedOut: true });
+      if (
+        ctx.rules.buzzer.enabled &&
+        (await this.state.buzzWinner(matchId, m.itemIdx)) === userId
+      ) {
+        await this.state.releaseBuzz(matchId, m.itemIdx);
+        await this.emit(ctx, 'match:buzz_released', {
+          itemIdx: m.itemIdx,
+          lockedOutUserId: userId,
+        });
+      }
+    }
+    await this.emit(ctx, 'match:left_app', {
+      itemIdx: m.itemIdx,
+      userId,
+      forfeited: !party,
+    });
+    if (!party) {
+      const [players, answers] = await Promise.all([
+        this.state.players(matchId),
+        this.state.answers(matchId, m.itemIdx),
+      ]);
+      // Nobody is left who may still answer: do not wait out the clock.
+      if (this.active(players).every((p) => answers[p.userId] || p.lockedOut))
+        await this.enterLocked(ctx, m.phaseSeq);
+    }
+    return result(true);
+  }
+
   async buzz(
     matchId: string,
     userId: string,
@@ -2180,6 +2258,7 @@ export class MatchEngine {
       picksUsed: Object.values(me?.picks ?? {}),
       myWager: me?.wager ?? 0,
       myLockedOut: me?.lockedOut ?? false,
+      leftApp: inItem ? await this.state.leftApp(matchId, m.itemIdx) : [],
       buzzWinner,
       myVote: userId ? (votes[userId] ?? null) : null,
       finale: inFinale

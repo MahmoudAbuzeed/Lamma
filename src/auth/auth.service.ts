@@ -26,6 +26,7 @@ import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { GuestDto } from './dto/guest.dto';
+import { accountEmail } from './dto/account-email';
 import { GuestUpgradeDto } from './dto/guest-upgrade.dto';
 import { MediaService } from '../media/media.service';
 
@@ -36,8 +37,13 @@ export interface RequestContext {
   locale?: Locale;
 }
 
+/**
+ * New accounts one IP may make in 24 hours. A home, a campus or a mobile
+ * carrier puts many people behind one address, so the default is generous;
+ * guests are not counted at all (see `createGuest`).
+ */
 const maxSignupsPerIp24h = () =>
-  Number(process.env.MAX_SIGNUPS_PER_IP_24H || 5);
+  Number(process.env.MAX_SIGNUPS_PER_IP_24H || 20);
 const OTP_MAX_ATTEMPTS = 5;
 const OTP_LOCK_MINUTES = 15;
 const OTP_TTL_MS = 10 * 60 * 1000;
@@ -538,7 +544,9 @@ export class AuthService {
     if (!this.featureFlags.isEnabled('guest_play')) {
       throw new ForbiddenException(coded('GUEST_PLAY_OFF'));
     }
-    await this.assertSignupVelocity(ctx.ip);
+    // No IP limit here: a table of friends on one Wi-Fi all start as guests.
+    // The limit applies when a guest becomes an account; the route's own
+    // throttle bounds how fast guests can be made.
     const id = crypto.randomUUID();
     const email = `guest+${id}@guest.invalid`;
     const user = await this.prisma.user.create({
@@ -555,7 +563,6 @@ export class AuthService {
       },
       select: { id: true },
     });
-    await this.recordSignupAttempt(email, true, ctx.ip);
     return this.session(user.id, true);
   }
 
@@ -594,6 +601,7 @@ export class AuthService {
   ) {
     this.assertGuest(user);
     this.assertNotDisposable(dto.email);
+    await this.assertSignupVelocity(ctx.ip);
     const normalizedEmail = normalizeEmail(dto.email);
     const existing = await this.prisma.user.findFirst({
       where: { OR: [{ email: dto.email }, { normalizedEmail }] },
@@ -695,6 +703,7 @@ export class AuthService {
       throw err;
     }
     await this.redis.client.del(guestUpgradeKey(userId));
+    await this.recordSignupAttempt(pending.normalizedEmail, true, ctx.ip);
 
     runInBackground(
       this.mailService.sendWelcomeEmail(
@@ -783,6 +792,7 @@ export class AuthService {
     ageConfirmed?: boolean,
   ) {
     if (!p.email) throw new BadRequestException(coded('SOCIAL_NO_EMAIL'));
+    p = { ...p, email: accountEmail(p.email) };
     const normalizedEmail = normalizeEmail(p.email);
     const providerWhere =
       p.providerField === 'googleId'
@@ -809,6 +819,7 @@ export class AuthService {
           })
         : null;
 
+      await this.assertSignupVelocity(ctx.ip);
       if (guest) {
         this.assertNotBanned(guest);
         user = await this.prisma.user.update({
@@ -826,7 +837,6 @@ export class AuthService {
         });
         isNewUser = true;
       } else {
-        await this.assertSignupVelocity(ctx.ip);
         isNewUser = true;
         user = await this.prisma.user.create({
           data: {
@@ -844,8 +854,8 @@ export class AuthService {
           },
           select: SOCIAL_SELECT,
         });
-        await this.recordSignupAttempt(normalizedEmail, true, ctx.ip);
       }
+      await this.recordSignupAttempt(normalizedEmail, true, ctx.ip);
 
       runInBackground(
         this.mailService.sendWelcomeEmail(

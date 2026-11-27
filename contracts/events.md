@@ -1,4 +1,4 @@
-# Realtime event catalog (v0.16, as implemented)
+# Realtime event catalog (v0.17, as implemented)
 
 Namespace `/game`, WebSocket transport only. Auth: `handshake.auth.token` = access JWT
 (refresh tokens are rejected; banned users are disconnected). On connect the server emits
@@ -33,6 +33,7 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 | `room:ping` | `{ t?, rtt? }` — send your measured RTT so the server credits up to 150 ms on answers (`match:ping` is the same event) | `t, serverNow` |
 | `media:state` | `{ roomId, mic, cam }` (UI mirror only) | — |
 | `match:answer` | `{ matchId, itemIdx, seq, answerId: uuid, payload, wager? }` — `seq` is the `phaseSeq` of the QUESTION phase. Party: `wager` is the confidence value for this item (integer 1..itemCount, not yet spent), sent with the answer instead of a `match:wager` before it; ignored on the finale item | `status: 'accepted' \| 'dup' \| 'late' \| 'wrong_phase' \| 'locked' \| 'not_player' \| 'beaten' \| 'bad_wager'`, `serverMs`. `bad_wager` (the value is out of range or spent; nothing was stored, send again) comes with `remaining: number[]`. A party answer that carried `wager`, and every answer in the table flow, also returns `wager` (the stake it was scored against) and, on a main item, `remaining` (the values still unspent). Table flow: `peers: [{ userId, payload, wager }]`, the answers already in (absent in a room of more than 12 players). A `dup` returns the same extras for the answer that was stored first |
+| `match:focus` | `{ matchId, focused: boolean, awayMs? }`: the app went to the background (`focused: false`; send it on the move to hidden, not on inactive, which a call banner or Control Center also causes) or came back (`focused: true`, `awayMs` = how long it was away). See "Leaving the app" below | `leftApp, forfeited`: what the server holds for the caller on the current item (`forfeited` is never true in a party) |
 | `match:buzz` | `{ matchId, itemIdx }` (buzzer modes) | `status: 'won' \| 'lost' \| 'wrong_phase' \| 'locked'` |
 | `match:wager` | `{ matchId, itemIdx, points }` during ROUND_INTRO/QUESTION before answering | `accepted, wager` (the bet as clamped to `min ≤ wager ≤ min(max, max(score, min))`). Party: during QUESTION the confidence pick, an integer 1..itemCount not yet spent (ack adds `remaining: number[]`); during FINALE_WAGER the finale bet, `0 ≤ points ≤ max(score, itemCount)` |
 | `match:next` | `{ matchId, phaseSeq? }` (party host) in QUESTION (closes the answers), REVEAL, LEADERBOARD, FINALE_VOTE or FINALE_WAGER, and in the table flow also LOCKED (shows the answer). Send the `phaseSeq` of the phase the button belongs to: when that phase is already over the call does nothing and acks the current phase, so a repeated tap cannot skip a step | `phase` (the phase entered, or the current one for a stale `phaseSeq`); `NOT_HOST`, `BAD_REQUEST` (`details: ['wrong phase']` or `['not a party match']`) |
@@ -70,6 +71,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `match:answer_count` | `{ itemIdx, answered, total }` (table flow: plus `userId`, the player whose answer just came in) |
 | `match:peer_answer` | `{ itemIdx, userId, payload, wager }` (table flow, rooms of up to 12 players: sent only to the players who have already answered this item, and to a host who referees without playing; never carries a verdict. It can arrive before your own `match:answer` ack) |
 | `match:answers` | `{ itemIdx, answers: [{ userId, payload \| null, wager \| null }], answered, total }` (table flow: to the room when LOCKED begins, every ranked player with what they sent, `null` for none; replace your list with it. Sent again if an answer that was already on its way is accepted) |
+| `match:left_app` | `{ itemIdx, userId, forfeited }` (a player left the app while this item's question was open and before answering; once per player and item. `forfeited`: the question is lost to them, in every match but a party, where the host judges) |
 | `match:buzz_winner` | `{ itemIdx, userId, serverMs }` |
 | `match:buzz_released` | `{ itemIdx, lockedOutUserId }` (buzzer: winner answered wrong with lockout enabled; buzz is released for remaining players. Identifies `lockedOutUserId` and must not be interpreted by clients as unconditional removal of a different, newer buzzer winner who may have claimed the buzz in an interleaved steal) |
 | `match:player_eliminated` | `{ userId, itemIdx }` (minefield, sudden death) |
@@ -169,13 +171,22 @@ Without a finale item: last REVEAL → PODIUM.
   are counted with `match:finale_wagers`, then shown and closed, and the host opens the finale
   question with `match:next`. A silent finale row in `match:reveal` carries the bet as `wager`
   (0 points). A pause taken in LOCKED, REVEAL or LEADERBOARD resumes in that phase.
+- Leaving the app (`match:focus`): a player whose app goes to the background while the current
+  question is open (QUESTION), and who has not answered it, has left the app on that item. The
+  room hears `match:left_app` once. In every match but a party the question is lost to them: the
+  answer acks `locked`, the snapshot's `myLockedOut` is true, a buzzer they held is released
+  (`match:buzz_released`), and the question closes early when nobody else may still answer. In a
+  party nothing is taken: show the mark beside the player and let the host judge. Leaving during
+  ROUND_INTRO, LOCKED, REVEAL or after answering changes nothing, and coming back changes nothing
+  on its own. When the `focused: false` never arrived (the socket was already down), the
+  `focused: true` with `awayMs` counts if the absence began after the question opened.
 - A host who leaves the room with `room:leave` hands a running match over at once, with the
   room (`room:host_changed`); a host whose socket drops is still replaced after 15 s.
 - `MatchSnapshot` (from `room:join`, `match:resync`, `GET /api/matches/:id`) carries
   `seq, phase, phaseSeq, questionSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount, kind,
   quizId, modeId, difficulty, item, reveal, myAnswer, answered, standings, teams, players, rules,
-  itemTimeMs, hostUserId, bingo, buzzWinner, myLockedOut` plus the format extras (`pool, buckets, regions, image, mapAssetId`), `players[].lives` (persisted integer remaining lives when minefield is enabled, else `null`), and, for party matches, `picksUsed` (the values the caller has spent), `myWager`,
-  `myVote` and `finale: { tally, voted, total, difficulty } | null`; `buzzWinner` is the active winner's user ID during Buzzer `QUESTION` (else `null`); `myLockedOut` indicates whether the requesting user is locked out; when `itemIdx === itemCount`
+  itemTimeMs, hostUserId, bingo, buzzWinner, myLockedOut, leftApp` plus the format extras (`pool, buckets, regions, image, mapAssetId`), `players[].lives` (persisted integer remaining lives when minefield is enabled, else `null`), and, for party matches, `picksUsed` (the values the caller has spent), `myWager`,
+  `myVote` and `finale: { tally, voted, total, difficulty } | null`; `buzzWinner` is the active winner's user ID during Buzzer `QUESTION` (else `null`); `myLockedOut` indicates whether the requesting user is locked out (by a buzzer lockout or by leaving the app); `leftApp` lists the players who left the app during the current item (`[]` outside an item); when `itemIdx === itemCount`
   the snapshot `item` is the finale item.
 - Table flow snapshots add what each screen needs after a reconnect: `answeredIds` (who has
   answered the current item); `total` (how many answers the item waits for, the same number as

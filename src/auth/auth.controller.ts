@@ -107,9 +107,11 @@ export class AuthController {
     return this.authService.refreshToken(dto.refreshToken);
   }
 
+  // Roomy on purpose: everyone at a party opens the app on the same Wi-Fi in
+  // the same minute.
   @Throttle({
-    short: { limit: 3, ttl: 60_000 },
-    long: { limit: 20, ttl: 3_600_000 },
+    short: { limit: 20, ttl: 60_000 },
+    long: { limit: 100, ttl: 3_600_000 },
   })
   @Post('guest')
   @ApiOperation({ summary: 'Create a guest session (play before signing up)' })

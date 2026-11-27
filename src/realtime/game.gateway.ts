@@ -482,6 +482,28 @@ export class GameGateway
     }
   }
 
+  @SubscribeMessage('match:focus')
+  async focus(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; focused: boolean; awayMs?: number },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    if (!body?.matchId || typeof body.focused !== 'boolean')
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['matchId and focused (boolean) required'],
+      });
+    try {
+      const res = await this.engine.focus(body.matchId, client.data.userId, {
+        focused: body.focused,
+        awayMs: Number(body.awayMs) || 0,
+      });
+      return { ok: true, ...res };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
   @SubscribeMessage('match:buzz')
   async buzz(
     @ConnectedSocket() client: GameSocket,

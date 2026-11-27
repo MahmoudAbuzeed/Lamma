@@ -178,8 +178,10 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     enabled: true,
   },
   {
+    // The apps have no Turnstile widget: on, every email sign-up from them is
+    // refused. Their anti-bot check is `signup_pow`.
     key: 'signup_captcha',
-    label: 'Signup CAPTCHA (Turnstile)',
+    label: 'Signup CAPTCHA (Turnstile, web only: blocks sign-up in the apps)',
     category: 'anti_abuse',
     enabled: false,
   },

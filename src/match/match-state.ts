@@ -362,6 +362,26 @@ export class MatchState {
     return this.r.get(this.key(id, `buzz:${itemIdx}`));
   }
 
+  /**
+   * Notes that a player's app went to the background while this item's
+   * question was open; false when it was already noted.
+   */
+  async markLeftApp(
+    id: string,
+    itemIdx: number,
+    userId: string,
+  ): Promise<boolean> {
+    const key = this.key(id, `left:${itemIdx}`);
+    const added = await this.r.sadd(key, userId);
+    await this.r.expire(key, TTL);
+    return added === 1;
+  }
+
+  /** The players who left the app during this item's question. */
+  async leftApp(id: string, itemIdx: number): Promise<string[]> {
+    return this.r.smembers(this.key(id, `left:${itemIdx}`));
+  }
+
   async markReady(
     id: string,
     itemIdx: number,

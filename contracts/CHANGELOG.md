@@ -3,6 +3,35 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.17.0 (2026-11-27)
+Leaving the app during a question, and sign-up that works on a shared network. Additions only: a
+client that knows 0.16.0 keeps working (it never sends `match:focus` or `leftApp`, so nothing
+changes for it, and it may ignore `match:left_app` and the snapshot's `leftApp`).
+
+- Socket `match:focus { matchId, focused, awayMs? }`: the app went to the background
+  (`focused: false`) or came back (`focused: true`, with `awayMs` it was away). Ack
+  `{ leftApp, forfeited }`. A player who leaves while the current question is open and they have
+  not answered it loses that question in a scored match (they are locked out of it, a buzzer they
+  held is released, and the question closes early when nobody else may still answer). In a party
+  nothing is taken: the table is told and the host judges. Leaving at any other moment, or after
+  answering, changes nothing. When only the return reaches the server, the absence counts if it
+  began after the question opened.
+- Server `match:left_app { itemIdx, userId, forfeited }` to the room, once per player and item.
+- `MatchSnapshot.leftApp`: the players who left the app during the current item (`[]` outside an
+  item).
+- `POST quizzes/:id/plays` takes `leftApp?: boolean`: the app went to the background while a
+  question was open. Under a per-item timer the app has already taken that question away and the
+  play ranks as usual; under any other timer the play is saved and earns XP but stays off the
+  leaderboard (`rank: null`).
+- Auth: every `email` (register, verify-otp, resend-otp, login, forgot and reset password, guest
+  upgrade, and the address from Google or Apple) is trimmed and lowercased by the server, so
+  `Ahmed@Example.com` and `ahmed@example.com` are one account. Responses carry the lowercase form.
+- Sign-up limits: guests are no longer counted per IP and `POST auth/guest` allows 20 a minute and
+  100 an hour per client, so a table of friends on one Wi-Fi can all open the app. The per-IP limit
+  (`MAX_SIGNUPS_PER_IP_24H`, now 20 by default) counts accounts: email sign-up, a guest's email
+  upgrade (checked when asked, counted when the code is confirmed) and a first Google or Apple
+  sign-in, a guest's included.
+
 ## 0.16.0 (2026-11-26)
 A launch catalogue, player-made private packs, and picture credits. Additions only: a client that
 knows 0.15.0 keeps working (it sees one more quiz status it may not name, `PRIVATE`, only on the

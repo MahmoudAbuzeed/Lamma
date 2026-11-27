@@ -2,6 +2,7 @@ import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
 import { createHash } from 'crypto';
 import { AccessToken, TokenVerifier, TrackType } from 'livekit-server-sdk';
 import { LivekitService } from './livekit.service';
+import { CallRoomsService } from './call-rooms.service';
 import {
   makeConfig,
   makeFlags,
@@ -51,6 +52,7 @@ describe('LivekitService', () => {
       realtime as never,
       rooms as never,
       entitlements as never,
+      new CallRoomsService(makeConfig(env) as never),
       makeConfig(env) as never,
     );
 
@@ -237,11 +239,6 @@ describe('LivekitService', () => {
       await expect(make({}).kick(HOST, ROOM, 'a')).resolves.toEqual({
         removed: true,
       });
-    });
-
-    it('closeRoom deletes the LiveKit room', async () => {
-      await make().closeRoom(ROOM);
-      expect(mockRoomClient.deleteRoom).toHaveBeenCalledWith('room-r1');
     });
   });
 

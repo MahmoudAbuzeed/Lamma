@@ -8,7 +8,6 @@ import {
 import { ConfigService } from '@nestjs/config';
 import {
   AccessToken,
-  RoomServiceClient,
   TrackSource,
   TrackType,
   WebhookReceiver,
@@ -19,6 +18,7 @@ import { FeatureFlagService } from '../feature-flag/feature-flag.service';
 import { RealtimeService } from '../realtime/realtime.service';
 import { RoomService } from '../room/room.service';
 import { EntitlementService } from '../subscription/entitlement.service';
+import { CallRoomsService } from './call-rooms.service';
 import { coded } from '../i18n';
 
 /**
@@ -32,7 +32,6 @@ export class LivekitService {
   private readonly url: string;
   private readonly apiKey: string;
   private readonly apiSecret: string;
-  private readonly client: RoomServiceClient | null;
   private readonly receiver: WebhookReceiver | null;
 
   constructor(
@@ -41,15 +40,12 @@ export class LivekitService {
     private readonly realtime: RealtimeService,
     private readonly rooms: RoomService,
     private readonly entitlements: EntitlementService,
+    private readonly calls: CallRoomsService,
     config: ConfigService,
   ) {
     this.url = config.get<string>('LIVEKIT_URL') || '';
     this.apiKey = config.get<string>('LIVEKIT_API_KEY') || '';
     this.apiSecret = config.get<string>('LIVEKIT_API_SECRET') || '';
-    const httpUrl = this.url.replace(/^ws/, 'http');
-    this.client = this.isConfigured()
-      ? new RoomServiceClient(httpUrl, this.apiKey, this.apiSecret)
-      : null;
     this.receiver = this.isConfigured()
       ? new WebhookReceiver(this.apiKey, this.apiSecret)
       : null;
@@ -64,7 +60,7 @@ export class LivekitService {
   }
 
   roomName(roomId: string): string {
-    return `room-${roomId}`;
+    return this.calls.roomName(roomId);
   }
 
   async token(userId: string, roomId: string) {
@@ -131,18 +127,17 @@ export class LivekitService {
 
   async mute(hostId: string, roomId: string, userId?: string) {
     await this.rooms.assertHost(hostId, roomId);
-    if (!this.client) return { muted: 0 };
+    const client = this.calls.client;
+    if (!client) return { muted: 0 };
     const room = this.roomName(roomId);
-    const participants = await this.client
-      .listParticipants(room)
-      .catch(() => []);
+    const participants = await client.listParticipants(room).catch(() => []);
     let muted = 0;
     for (const p of participants) {
       if (userId && p.identity !== userId) continue;
       if (p.identity === hostId && !userId) continue;
       for (const t of p.tracks) {
         if (t.type === TrackType.AUDIO && !t.muted) {
-          await this.client
+          await client
             .mutePublishedTrack(room, p.identity, t.sid, true)
             .catch(() => undefined);
           muted += 1;
@@ -159,18 +154,8 @@ export class LivekitService {
 
   async kick(hostId: string, roomId: string, userId: string) {
     await this.rooms.assertHost(hostId, roomId);
-    if (this.client)
-      await this.client
-        .removeParticipant(this.roomName(roomId), userId)
-        .catch(() => undefined);
+    await this.calls.remove(roomId, userId);
     return { removed: true };
-  }
-
-  async closeRoom(roomId: string) {
-    if (this.client)
-      await this.client
-        .deleteRoom(this.roomName(roomId))
-        .catch(() => undefined);
   }
 
   /** Webhooks only mirror media state; Socket.IO is the truth for game membership. */

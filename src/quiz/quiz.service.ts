@@ -887,8 +887,16 @@ export class QuizService {
       where: { id: userId },
       select: { isGuest: true, country: true },
     });
+    // With one clock for the whole quiz, time out of the app is time to look
+    // answers up; a per-item timer has already cost the player the question.
+    const lookedAway = dto.leftApp === true && !perItemTimeMs;
     const countsForLeaderboard =
-      !!user && !user.isGuest && published && finished && !dto.gaveUp;
+      !!user &&
+      !user.isGuest &&
+      published &&
+      finished &&
+      !dto.gaveUp &&
+      !lookedAway;
 
     const play = await this.prisma.$transaction(async (tx) => {
       const created = await tx.quizPlay.create({
@@ -904,6 +912,7 @@ export class QuizService {
           durationMs,
           finished,
           gaveUp: dto.gaveUp ?? false,
+          leftApp: dto.leftApp ?? false,
           answers: results as unknown as Prisma.InputJsonValue,
           context: dto.context ?? 'SOLO',
           difficulty,

@@ -2112,6 +2112,197 @@ describe('MatchEngine buzz, media readiness and bots', () => {
   });
 });
 
+describe('MatchEngine.focus: leaving the app during a question', () => {
+  const PARTY = {
+    timer: { kind: 'perItem' as const, seconds: 30 },
+    party: { enabled: true },
+  };
+  const left = (k: EngineKit) => k.realtime.events('match:left_app');
+
+  it('throws for an unknown match', async () => {
+    const k = makeEngine();
+    await expect(
+      k.engine.focus('nope', 'u1', { focused: false }),
+    ).rejects.toMatchObject(codeOf('MATCH_NOT_FOUND'));
+  });
+
+  it('takes the open question away in a scored match and tells the room', async () => {
+    const k = makeEngine();
+    await seedMatch(k);
+    await expect(
+      k.engine.focus('m1', 'u1', { focused: false }),
+    ).resolves.toEqual({ leftApp: true, forfeited: true });
+    expect((await ctxPlayers(k)).u1.lockedOut).toBe(true);
+    expect(left(k)).toHaveLength(1);
+    expect(left(k)[0].payload).toMatchObject({
+      matchId: 'm1',
+      itemIdx: 0,
+      userId: 'u1',
+      forfeited: true,
+    });
+    await expect(
+      k.engine.answer('m1', 'u1', answerDto(0, 5, right(1))),
+    ).resolves.toEqual({ status: 'locked' });
+    // The other player still has the question.
+    expect(await phaseOf(k)).toMatchObject({ phase: 'QUESTION' });
+    await expect(
+      k.engine.answer('m1', 'u2', answerDto(0, 5, right(1))),
+    ).resolves.toMatchObject({ status: 'accepted' });
+    expect(await phaseOf(k)).toMatchObject({ phase: 'LOCKED' });
+  });
+
+  it('says it once: coming back, or leaving again, changes nothing', async () => {
+    const k = makeEngine();
+    await seedMatch(k);
+    await k.engine.focus('m1', 'u1', { focused: false });
+    await expect(
+      k.engine.focus('m1', 'u1', { focused: true, awayMs: 4000 }),
+    ).resolves.toEqual({ leftApp: true, forfeited: true });
+    await expect(
+      k.engine.focus('m1', 'u1', { focused: false }),
+    ).resolves.toEqual({ leftApp: true, forfeited: true });
+    expect(left(k)).toHaveLength(1);
+  });
+
+  it('closes the question when nobody is left who may answer', async () => {
+    const k = makeEngine();
+    await seedMatch(k);
+    await k.engine.answer('m1', 'u2', answerDto(0, 5, wrong(1)));
+    expect(await phaseOf(k)).toMatchObject({ phase: 'QUESTION' });
+    await k.engine.focus('m1', 'u1', { focused: false });
+    expect(await phaseOf(k)).toMatchObject({ phase: 'LOCKED', seq: 6 });
+  });
+
+  it('leaves a player alone who had already answered', async () => {
+    const k = makeEngine();
+    await seedMatch(k, { players: [player('u1'), player('u2'), player('u3')] });
+    await k.engine.answer('m1', 'u1', answerDto(0, 5, right(1)));
+    await expect(
+      k.engine.focus('m1', 'u1', { focused: false }),
+    ).resolves.toEqual({ leftApp: false, forfeited: false });
+    expect((await ctxPlayers(k)).u1.lockedOut).toBe(false);
+    expect(left(k)).toHaveLength(0);
+  });
+
+  it.each([
+    ['ROUND_INTRO', 'the question is not shown yet'],
+    ['LOCKED', 'answers are closed'],
+    ['REVEAL', 'the answer is on screen'],
+  ] as const)('ignores a player who leaves in %s: %s', async (phase, _why) => {
+    const k = makeEngine();
+    await seedMatch(k, { phase });
+    await expect(
+      k.engine.focus('m1', 'u1', { focused: false }),
+    ).resolves.toEqual({ leftApp: false, forfeited: false });
+    expect((await ctxPlayers(k)).u1.lockedOut).toBe(false);
+    expect(left(k)).toHaveLength(0);
+  });
+
+  it.each([
+    ['unknown', 'ghost'],
+    ['a spectator', 's1'],
+    ['eliminated', 'dead'],
+  ])('ignores a user who is %s', async (_l, userId) => {
+    const k = makeEngine();
+    await seedMatch(k, {
+      players: [
+        player('u1'),
+        player('s1', { role: 'SPECTATOR' }),
+        player('dead', { eliminated: true }),
+      ],
+    });
+    await expect(
+      k.engine.focus('m1', userId, { focused: false }),
+    ).resolves.toEqual({ leftApp: false, forfeited: false });
+    expect(left(k)).toHaveLength(0);
+  });
+
+  describe('when only the return is heard', () => {
+    it('counts an absence that began after the question opened', async () => {
+      const k = makeEngine();
+      await seedMatch(k, { questionAgoMs: 9000 });
+      await expect(
+        k.engine.focus('m1', 'u1', { focused: true, awayMs: 4000 }),
+      ).resolves.toEqual({ leftApp: true, forfeited: true });
+      expect((await ctxPlayers(k)).u1.lockedOut).toBe(true);
+    });
+
+    it('does not count one that began before it: the question was never seen', async () => {
+      const k = makeEngine();
+      await seedMatch(k, { questionAgoMs: 3000 });
+      await expect(
+        k.engine.focus('m1', 'u1', { focused: true, awayMs: 8000 }),
+      ).resolves.toEqual({ leftApp: false, forfeited: false });
+      expect((await ctxPlayers(k)).u1.lockedOut).toBe(false);
+    });
+
+    it('does not count a return that was never away', async () => {
+      const k = makeEngine();
+      await seedMatch(k, { questionAgoMs: 9000 });
+      await expect(
+        k.engine.focus('m1', 'u1', { focused: true }),
+      ).resolves.toEqual({ leftApp: false, forfeited: false });
+      expect(left(k)).toHaveLength(0);
+    });
+  });
+
+  it('buzzer: the winner who leaves gives the buzz back', async () => {
+    const k = makeEngine();
+    await seedMatch(k, { rules: { buzzer: { enabled: true } } });
+    await k.engine.buzz('m1', 'u1', 0);
+    await k.engine.focus('m1', 'u1', { focused: false });
+    expect(await k.state.buzzWinner('m1', 0)).toBeNull();
+    expect(k.realtime.events('match:buzz_released')[0].payload).toMatchObject({
+      itemIdx: 0,
+      lockedOutUserId: 'u1',
+    });
+    await expect(k.engine.buzz('m1', 'u2', 0)).resolves.toEqual({
+      status: 'won',
+    });
+  });
+
+  it('party: tells the table and leaves the verdict to the host', async () => {
+    const k = makeEngine();
+    await seedMatch(k, {
+      rules: PARTY,
+      hostUserId: 'host',
+      players: [
+        player('host', { role: 'SPECTATOR' }),
+        player('u1'),
+        player('u2'),
+      ],
+    });
+    await expect(
+      k.engine.focus('m1', 'u1', { focused: false }),
+    ).resolves.toEqual({ leftApp: true, forfeited: false });
+    expect((await ctxPlayers(k)).u1.lockedOut).toBe(false);
+    expect(left(k)[0].payload).toMatchObject({
+      itemIdx: 0,
+      userId: 'u1',
+      forfeited: false,
+    });
+    await expect(
+      k.engine.answer('m1', 'u1', answerDto(0, 5, right(1))),
+    ).resolves.toMatchObject({ status: 'accepted' });
+    // A referee who is not playing has nothing to look up.
+    await expect(
+      k.engine.focus('m1', 'host', { focused: false }),
+    ).resolves.toEqual({ leftApp: false, forfeited: false });
+    expect(left(k)).toHaveLength(1);
+  });
+
+  it('the snapshot names who left during the current item, and a new item starts clean', async () => {
+    const k = makeEngine();
+    await seedMatch(k);
+    await k.engine.focus('m1', 'u1', { focused: false });
+    const during = await k.engine.snapshot('m1', 'u1');
+    expect(during.leftApp).toEqual(['u1']);
+    expect(during.myLockedOut).toBe(true);
+    await seedMatch(k, { itemIdx: 1 });
+    expect((await k.engine.snapshot('m1', 'u1')).leftApp).toEqual([]);
+  });
+});
+
 describe('MatchEngine recap worker', () => {
   it('stores the recap and broadcasts it', async () => {
     const k = makeEngine();

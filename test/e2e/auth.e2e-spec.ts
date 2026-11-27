@@ -319,6 +319,44 @@ describe('auth (e2e)', () => {
       }
     });
 
+    it('is one account whatever the capitals: sign-up, code, login and reset', async () => {
+      const lower = uniqueEmail('caps');
+      const typed = `  ${lower[0].toUpperCase()}${lower.slice(1).replace('@test.local', '@Test.Local')} `;
+      const r = await register(t, { email: typed });
+      expect(r.res.status).toBe(201);
+      expect(r.res.body.email).toBe(lower);
+      const verified = await anon(t).post('/auth/verify-otp', {
+        email: typed.toUpperCase(),
+        otp: await t.mail.lastCode(lower, 'otp'),
+      });
+      expect(verified.status).toBe(201);
+      expect(verified.body.user.email).toBe(lower);
+
+      for (const email of [lower, typed, lower.toUpperCase()]) {
+        const res = await anon(t).post('/auth/login', {
+          email,
+          password: PASSWORD,
+        });
+        expect([email, res.status]).toEqual([email, 201]);
+        expect(res.body.user.id).toBe(verified.body.user.id);
+      }
+
+      const again = await register(t, { email: lower.toUpperCase() });
+      expect(again.res.status).toBe(409);
+      expect(again.res.body.code).toBe('EMAIL_ALREADY_REGISTERED');
+
+      await anon(t).post('/auth/forgot-password', { email: typed });
+      const reset = await anon(t).post('/auth/reset-password', {
+        email: lower.toUpperCase(),
+        code: await t.mail.lastCode(lower, 'reset'),
+        password: 'NewPassw0rd',
+      });
+      expect(reset.status).toBe(201);
+      await expect(login(t, typed, 'NewPassw0rd')).resolves.toMatchObject({
+        id: verified.body.user.id,
+      });
+    });
+
     it('sends an unverified user back to verification with a new code', async () => {
       const r = await register(t);
       const before = t.mail.count(r.email, 'otp');
@@ -710,7 +748,8 @@ describe('auth (e2e)', () => {
         where: { id: g.id },
       });
       expect(row.ageConfirmedAt).toBeInstanceOf(Date);
-      expect(await signups(g.ip)).toBe(before);
+      // The guest was free; the account it became is what the IP limit counts.
+      expect(await signups(g.ip)).toBe(before + 1);
       expect(t.mail.count(email, 'welcome')).toBe(1);
 
       const old = await client(t, g).get('/auth/me');
