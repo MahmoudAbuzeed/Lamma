@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { PrismaService, CRON_LOCK } from '../prisma/prisma.service';
+import { recordServerEvent } from '../analytics/server-events';
 
 const MAX_FREEZES = 2;
 
@@ -70,6 +71,16 @@ export class StreakService {
       freezeApplied = true;
       freezes -= 1;
       usedThisWeek += 1;
+      recordServerEvent(this.prisma, 'streak_freeze_used', userId, {
+        streak: current,
+        freezesLeft: freezes,
+      });
+    } else if (last && streak.currentStreak >= 2) {
+      recordServerEvent(this.prisma, 'streak_lost', userId, {
+        streak: streak.currentStreak,
+        missedDays: gap - 1,
+        freezesLeft: freezes,
+      });
     }
     const longest = Math.max(streak.longestStreak, current);
     await this.prisma.userStreak.update({

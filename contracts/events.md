@@ -1,4 +1,4 @@
-# Realtime event catalog (v0.17, as implemented)
+# Realtime event catalog (v0.21, as implemented)
 
 Namespace `/game`, WebSocket transport only. Auth: `handshake.auth.token` = access JWT
 (refresh tokens are rejected; banned users are disconnected). On connect the server emits
@@ -35,9 +35,9 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 | `match:answer` | `{ matchId, itemIdx, seq, answerId: uuid, payload, wager? }` — `seq` is the `phaseSeq` of the QUESTION phase. Party: `wager` is the confidence value for this item (integer 1..itemCount, not yet spent), sent with the answer instead of a `match:wager` before it; ignored on the finale item | `status: 'accepted' \| 'dup' \| 'late' \| 'wrong_phase' \| 'locked' \| 'not_player' \| 'beaten' \| 'bad_wager'`, `serverMs`. `bad_wager` (the value is out of range or spent; nothing was stored, send again) comes with `remaining: number[]`. A party answer that carried `wager`, and every answer in the table flow, also returns `wager` (the stake it was scored against) and, on a main item, `remaining` (the values still unspent). Table flow: `peers: [{ userId, payload, wager }]`, the answers already in (absent in a room of more than 12 players). A `dup` returns the same extras for the answer that was stored first |
 | `match:focus` | `{ matchId, focused: boolean, awayMs? }`: the app went to the background (`focused: false`; send it on the move to hidden, not on inactive, which a call banner or Control Center also causes) or came back (`focused: true`, `awayMs` = how long it was away). See "Leaving the app" below | `leftApp, forfeited`: what the server holds for the caller on the current item (`forfeited` is never true in a party) |
 | `match:buzz` | `{ matchId, itemIdx }` (buzzer modes) | `status: 'won' \| 'lost' \| 'wrong_phase' \| 'locked'` |
-| `match:wager` | `{ matchId, itemIdx, points }` during ROUND_INTRO/QUESTION before answering | `accepted, wager` (the bet as clamped to `min ≤ wager ≤ min(max, max(score, min))`). Party: during QUESTION the confidence pick, an integer 1..itemCount not yet spent (ack adds `remaining: number[]`); during FINALE_WAGER the finale bet, `0 ≤ points ≤ max(score, itemCount)` |
+| `match:wager` | `{ matchId, itemIdx, points }` during ROUND_INTRO/QUESTION before answering (party table flow: also after answering, while QUESTION is open) | `accepted, wager` (the bet as clamped to `min ≤ wager ≤ min(max, max(score, min))`). Party: during QUESTION the confidence pick, an integer 1..itemCount not yet spent (ack adds `remaining: number[]`); during FINALE_WAGER the finale bet, `0 ≤ points ≤ max(score, itemCount)`. Table flow: after answering, while QUESTION is open, a new unspent value replaces the one sent with the answer; the answer keeps its verdict and is rescored, `remaining` counts the new value as spent, and `match:peer_answer` is sent again with the new `wager`. The value the answer already carries is accepted and changes nothing. From LOCKED on, on the finale item, and for a spent or out-of-range value it is `accepted: false` and the answer keeps its value |
 | `match:next` | `{ matchId, phaseSeq? }` (party host) in QUESTION (closes the answers), REVEAL, LEADERBOARD, FINALE_VOTE or FINALE_WAGER, and in the table flow also LOCKED (shows the answer). Send the `phaseSeq` of the phase the button belongs to: when that phase is already over the call does nothing and acks the current phase, so a repeated tap cannot skip a step | `phase` (the phase entered, or the current one for a stale `phaseSeq`); `NOT_HOST`, `BAD_REQUEST` (`details: ['wrong phase']` or `['not a party match']`) |
-| `match:override` | `{ matchId, itemIdx, userId, isCorrect }` (party host, during that item's REVEAL) — flips a verdict and rescored ±stake. In the table flow the host may flip their own row | `points, score` (the player's new values); `NOT_HOST`, `BAD_REQUEST` (`wrong phase`, `no such answer`, and outside the table flow `cannot override your own answer`) |
+| `match:override` | `{ matchId, itemIdx, userId, isCorrect }` (party host, during that item's REVEAL) — flips a verdict and rescores it: the stake when correct, 0 when wrong, `±bet` on the finale item. In the table flow the host may flip their own row | `points, score` (the player's new values); `NOT_HOST`, `BAD_REQUEST` (`wrong phase`, `no such answer`, and outside the table flow `cannot override your own answer`) |
 | `match:vote` | `{ matchId, difficulty: 'EASY' \| 'MEDIUM' \| 'HARD' }` (players, during FINALE_VOTE; a second vote replaces the first) | `accepted` |
 | `match:resync` | `{ matchId, lastSeq? }` (`match:sync` is the same event) | `snapshot: MatchSnapshot` |
 | `match:media_ready` | `{ matchId, itemIdx }` after preloading the item's media | — |
@@ -69,9 +69,9 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `match:phase` | `{ phase, phaseSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount }` |
 | `match:item` | `{ itemIdx, item: SanitizedItem, timeLimitMs, preload: PreloadEntry[], pool?, buckets?, regions?, image?, mapAssetId?, finale?, difficulty? }` (sent in ROUND_INTRO; the party finale item is sent with its QUESTION phase instead, with `itemIdx = itemCount`, `finale: true` and the voted `difficulty`). Each `PreloadEntry` is `{ id, assetId, kind, status, url, variants, width, height, durationMs, attribution }`; `attribution` is the credit the picture's licence asks for, or null |
 | `match:answer_count` | `{ itemIdx, answered, total }` (table flow: plus `userId`, the player whose answer just came in) |
-| `match:peer_answer` | `{ itemIdx, userId, payload, wager }` (table flow, rooms of up to 12 players: sent only to the players who have already answered this item, and to a host who referees without playing; never carries a verdict. It can arrive before your own `match:answer` ack) |
+| `match:peer_answer` | `{ itemIdx, userId, payload, wager }` (table flow, rooms of up to 12 players: sent only to the players who have already answered this item, and to a host who referees without playing; never carries a verdict. It can arrive before your own `match:answer` ack, and again for the same player with a new `wager` when they change their value with `match:wager`: replace that player's row by `userId`) |
 | `match:answers` | `{ itemIdx, answers: [{ userId, payload \| null, wager \| null }], answered, total }` (table flow: to the room when LOCKED begins, every ranked player with what they sent, `null` for none; replace your list with it. Sent again if an answer that was already on its way is accepted) |
-| `match:left_app` | `{ itemIdx, userId, forfeited }` (a player left the app while this item's question was open and before answering; once per player and item. `forfeited`: the question is lost to them, in every match but a party, where the host judges) |
+| `match:left_app` | `{ itemIdx, userId, forfeited }` (to the whole room: a player left the app while this item's question was open and before answering; once per player and item. `forfeited`: the question is lost to them, in every match but a party, where the host judges. Show the mark to everyone) |
 | `match:buzz_winner` | `{ itemIdx, userId, serverMs }` |
 | `match:buzz_released` | `{ itemIdx, lockedOutUserId }` (buzzer: winner answered wrong with lockout enabled; buzz is released for remaining players. Identifies `lockedOutUserId` and must not be interpreted by clients as unconditional removal of a different, newer buzzer winner who may have claimed the buzz in an interleaved steal) |
 | `match:player_eliminated` | `{ userId, itemIdx }` (minefield, sudden death) |
@@ -95,8 +95,9 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `social:invite` | `{ invite: { code, roomId, roomCode, title, fromUser }, serverNow }` |
 | `social:friend_request` | `{ from: { id, name }, serverNow }` |
 | `social:friend_accepted` | `{ friend, serverNow }` |
+| `subscription:changed` | `{ planSlug, status, until?, serverNow }` to the user whose plan changed: a purchase, a renewal, auto-renew turned off or on, a failed payment, expiry, a transfer to or from another account, granted or refunded pass days. `status` is `ACTIVE`, `CANCELLED`, `PAST_DUE` or `EXPIRED`; `until` is when paid access ends, absent when there is none. Read `GET /subscription/me` again: this event says that something changed, not what the user may do. |
 | `showdown:matched` | `{ roomId, code, quizId, opponent, isBot, serverNow }` |
-| `notify` | `{ kind, title, body, data, serverNow }` (`title`/`body` in the recipient's locale; push delivered over the socket while online; `kind` is one of `invite`, `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`, `friend_joined_app`, `pack_ready`, `pack_failed`, `generic`) |
+| `notify` | `{ kind, title, body, data, serverNow }` (`title`/`body` in the recipient's locale; push delivered over the socket while online; `kind` is one of `invite`, `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`, `friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `generic`) |
 | `badge:unlocked` | `{ badges: [{ slug, level, name, description, nameAr, nameEn, icon, xpReward }], xpGain, serverNow }` (`name`/`description` in the user's locale) |
 | `progress` | `{ streak, missions, xp, serverNow }` after a live match |
 | `server:restart` | `{ inSeconds, serverNow }` — reconnect with backoff |
@@ -144,10 +145,10 @@ Without a finale item: last REVEAL → PODIUM.
   standings, `not_player` on answers) and keeps host control through `match:next` and
   `match:override`; after host migration the new host both plays and referees. Each player
   spends the confidence values 1..itemCount once each: pick with `match:wager` during QUESTION,
-  then answer. Correct `+pick`, wrong `−pick`; a player who never answers still spends the
-  current pick (or the lowest unused value) for 0 points, and an answer without a pick uses the
-  lowest unused value. Streaks stay 0. In FINALE_WAGER the bet is `0..max(score, itemCount)`;
-  the finale answer scores `±bet`. Scores may be negative.
+  then answer. Correct `+pick`; wrong scores 0 and the value stays spent. A player who never
+  answers still spends the current pick (or the lowest unused value) for 0 points, and an answer
+  without a pick uses the lowest unused value. Streaks stay 0. In FINALE_WAGER the bet is
+  `0..max(score, itemCount)`; the finale answer scores `±bet`, so scores may still go negative.
 - Start options (`room:start`, or the room settings `nextItemCount`, `nextItemSeconds`,
   `nextPartyFlow`, `nextHostPlays`, which an auto-rematch reads again; `ROOM` matches only):
   `itemCount` plays that many of the quiz's items, drawn at start (the authored order is kept
@@ -159,9 +160,12 @@ Without a finale item: last REVEAL → PODIUM.
   The result is in `match:started.rules` and the snapshot `rules`: read the flow from there. A
   match that opts into nothing plays the mode exactly as written (no `flow` key).
 - Party, table flow (`rules.party.flow === 'table'`; everything in this bullet is absent from
-  any other match): send the value with the answer (`match:answer.wager`). While the question
-  is open everyone learns who has answered (`match:answer_count.userId`), and a player who has
-  answered also sees what the others sent (`peers` in the ack, then `match:peer_answer`).
+  any other match): send the value with the answer (`match:answer.wager`). Until answers close
+  the player may move it to another unspent value with `match:wager` (same `itemIdx`): the answer
+  keeps its verdict, its points follow the new value, and the players who see answers get
+  `match:peer_answer` again. While the question is open everyone learns who has answered
+  (`match:answer_count.userId`), and a player who has answered also sees what the others sent
+  (`peers` in the ack, then `match:peer_answer`).
   LOCKED waits for the host: `match:answers` gives everyone the full list, and from 250 ms into
   it a late answer is acked `late`. The host shows the answer with `match:next` (REVEAL), may
   flip any row including their own, moves to the scores with `match:next` (LEADERBOARD after
@@ -176,7 +180,8 @@ Without a finale item: last REVEAL → PODIUM.
   room hears `match:left_app` once. In every match but a party the question is lost to them: the
   answer acks `locked`, the snapshot's `myLockedOut` is true, a buzzer they held is released
   (`match:buzz_released`), and the question closes early when nobody else may still answer. In a
-  party nothing is taken: show the mark beside the player and let the host judge. Leaving during
+  party nothing is taken: the event still goes to the whole room, so show the mark beside the
+  player to everyone at the table, not only the host, and let the host judge. Leaving during
   ROUND_INTRO, LOCKED, REVEAL or after answering changes nothing, and coming back changes nothing
   on its own. When the `focused: false` never arrived (the socket was already down), the
   `focused: true` with `awayMs` counts if the absence began after the question opened.

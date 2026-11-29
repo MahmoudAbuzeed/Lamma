@@ -20,7 +20,7 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
-import { SkipThrottle } from '@nestjs/throttler';
+import { SkipThrottle, Throttle } from '@nestjs/throttler';
 import { SKIP_ALL_THROTTLERS } from '../common/throttlers';
 import type { Request } from 'express';
 import { IsIn, IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
@@ -38,7 +38,7 @@ import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { AdminGuard } from '../common/guards/admin.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { coded, ReqLocale } from '../i18n';
-import { SetCapabilityDto } from './dto/subscription.dto';
+import { PaymentsPreviewDto, SetCapabilityDto } from './dto/subscription.dto';
 import type { Locale } from '../i18n';
 
 class CheckoutDto {
@@ -112,6 +112,19 @@ export class SubscriptionController {
     return this.subscriptions.cancel(userId);
   }
 
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Throttle({ medium: { limit: 6, ttl: 60_000 } })
+  @Post('sync')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary:
+      'Read my subscription from the store and answer as subscription/me: after a purchase, and for "Restore purchases"',
+  })
+  sync(@CurrentUser('id') userId: string) {
+    return this.subscriptions.sync(userId);
+  }
+
   // Webhooks are never flag-gated: in-flight payments must settle even if a
   // provider was just turned off in the admin console.
   @ApiExcludeEndpoint()
@@ -151,8 +164,8 @@ export class SubscriptionController {
       throw new BadRequestException(coded('WEBHOOK_SIGNATURE_INVALID'));
     }
     const event = provider.parseWebhookEvent(body, headers);
-    await this.subscriptions.handleProviderWebhook(event);
-    return { received: true, type: event.type };
+    const outcome = await this.subscriptions.handleProviderWebhook(event);
+    return { received: true, type: event.type, outcome };
   }
 }
 
@@ -175,7 +188,37 @@ export class AdminBillingController {
     @Param('id') userId: string,
     @Body() dto: GrantDaysDto,
   ) {
-    return this.subscriptions.adminGrantDays(adminId, userId, dto.days);
+    return this.subscriptions.adminGrantDays(
+      adminId,
+      userId,
+      dto.days,
+      dto.reason,
+    );
+  }
+
+  @Put('users/:id/preview')
+  @ApiOperation({
+    summary:
+      'Let one account buy through the store while payments are off for everyone else (testers, the store review account)',
+  })
+  preview(
+    @CurrentUser('id') adminId: string,
+    @Param('id') userId: string,
+    @Body() dto: PaymentsPreviewDto,
+  ) {
+    return this.subscriptions.setPaymentsPreview(adminId, userId, dto.enabled);
+  }
+
+  @Get('events')
+  @ApiOperation({
+    summary:
+      'Payment events as they arrived and what was done with each, newest first; ?userId narrows to one user',
+  })
+  events(@Query('userId') userId?: string, @Query('limit') limit = '50') {
+    return this.subscriptions.paymentEvents(
+      userId || undefined,
+      Math.min(200, Math.max(1, Number(limit) || 50)),
+    );
   }
 
   @Get('capabilities')

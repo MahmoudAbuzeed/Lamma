@@ -27,7 +27,7 @@ import {
   type DifficultyChoice,
   type DifficultyLevel,
 } from '../mode/difficulty';
-import { clampWager, scoreItem } from '../scoring/scoring';
+import { clampWager, partyPoints, scoreItem } from '../scoring/scoring';
 import { bingoSize, buildCard, countLines, lineBonus } from '../mode/bingo';
 import {
   AnswerPayload,
@@ -522,8 +522,9 @@ export class MatchEngine {
 
   /**
    * A public quiz plays in any room; a host's own unlisted or in-review quiz in
-   * theirs. A private pack plays while its author is in the room, so a rematch
-   * after the author handed over the host still starts.
+   * theirs. A private pack, or one waiting for the admins, plays while its
+   * author is in the room, so a rematch after the author handed over the host
+   * still starts.
    */
   private async mayPlayInRoom(
     quiz: { status: QuizStatus; authorId: string },
@@ -532,7 +533,7 @@ export class MatchEngine {
   ): Promise<boolean> {
     if (PUBLIC_STATUSES.includes(quiz.status)) return true;
     if (quiz.authorId === hostUserId) return true;
-    if (quiz.status !== 'PRIVATE') return false;
+    if (quiz.status !== 'PRIVATE' && quiz.status !== 'REVIEW') return false;
     const member = await this.prisma.roomMember.findFirst({
       where: { roomId, userId: quiz.authorId, leftAt: null },
       select: { id: true },
@@ -1688,6 +1689,7 @@ export class MatchEngine {
         difficulty: itemDifficulty(item, 'MEDIUM'),
         streak: player.streak,
         wager: party ? stake : player.wager,
+        finale: finaleItem,
       },
       ctx.rules,
     );
@@ -1983,8 +1985,9 @@ export class MatchEngine {
 
   /**
    * Party: during QUESTION the bet is a confidence value 1..N (each spent once
-   * when `uniquePicks`); during FINALE_WAGER it is a free bet up to the
-   * player's score (or N, so a trailing player still has something to play).
+   * when `uniquePicks`), which the table flow lets a player change after
+   * answering; during FINALE_WAGER it is a free bet up to the player's score
+   * (or N, so a trailing player still has something to play).
    */
   private async partyWager(
     ctx: MatchContext,
@@ -2028,9 +2031,12 @@ export class MatchEngine {
       itemIdx >= m.itemCount
     )
       return { ok: false };
-    const answers = await this.state.answers(m.id, itemIdx);
-    if (answers[userId]) return { ok: false };
     if (points < 1 || points > m.itemCount) return { ok: false };
+    const raw = await this.state.answerRaw(m.id, itemIdx, userId);
+    if (raw)
+      return isTable(ctx.rules)
+        ? this.restake(ctx, player, itemIdx, points, raw)
+        : { ok: false };
     const used = Object.values(player.picks ?? {});
     if (ctx.rules.party.uniquePicks && used.includes(points))
       return { ok: false };
@@ -2040,6 +2046,75 @@ export class MatchEngine {
       wager: points,
       remaining: remainingPicks(used, points, m.itemCount),
     };
+  }
+
+  /**
+   * Table flow: a player who has answered may move the answer to another
+   * unspent value while the question is open. The verdict stays and the
+   * points follow the new value; the stored answer is swapped by
+   * compare-and-set, so a change racing another one never applies twice.
+   */
+  private async restake(
+    ctx: MatchContext,
+    player: PlayerState,
+    itemIdx: number,
+    points: number,
+    raw: string,
+  ): Promise<{ ok: boolean; wager?: number; remaining?: number[] }> {
+    const m = ctx.meta;
+    const userId = player.userId;
+    const used = Object.entries(player.picks ?? {})
+      .filter(([i]) => Number(i) !== itemIdx)
+      .map(([, v]) => v);
+    if (ctx.rules.party.uniquePicks && used.includes(points))
+      return { ok: false };
+    const remaining = remainingPicks(used, points, m.itemCount);
+    let current: string | null = raw;
+    for (let attempt = 0; current && attempt < 2; attempt++) {
+      const a = JSON.parse(current) as StoredAnswer;
+      if (a.wager === points) return { ok: true, wager: points, remaining };
+      const next: StoredAnswer = {
+        ...a,
+        wager: points,
+        points: partyPoints(a.isCorrect, points),
+      };
+      const won = await this.state.casAnswer(
+        m.id,
+        itemIdx,
+        userId,
+        current,
+        JSON.stringify(next),
+      );
+      if (!won) {
+        current = await this.state.answerRaw(m.id, itemIdx, userId);
+        continue;
+      }
+      // Read again rather than reuse `player`: on a retry, the change that
+      // won the first swap has already moved the score.
+      const fresh = (await this.state.player(m.id, userId)) ?? player;
+      await this.state.savePlayer(m.id, {
+        ...fresh,
+        picks: { ...fresh.picks, [itemIdx]: points },
+        score: fresh.score + next.points - a.points,
+      });
+      const [players, answers, meta] = await Promise.all([
+        this.state.players(m.id),
+        this.state.answers(m.id, itemIdx),
+        this.state.meta(m.id),
+      ]);
+      if (this.active(players).length <= PEER_FEED_MAX_PLAYERS)
+        await this.emitTo(
+          ctx,
+          this.feedAudience(ctx, players, answers, userId),
+          'match:peer_answer',
+          { itemIdx, userId, payload: a.payload, wager: points },
+        );
+      // Answers closed while the value moved: the list everyone holds is sent again.
+      if (meta?.phase === 'LOCKED' && meta.itemIdx === itemIdx)
+        await this.emitAnswers(ctx);
+      return { ok: true, wager: points, remaining };
+    }
+    return { ok: false };
   }
 
   async vote(
@@ -2132,8 +2207,11 @@ export class MatchEngine {
     const a = JSON.parse(raw) as StoredAnswer;
     if (a.isCorrect === dto.isCorrect)
       return { points: a.points, score: player.score };
-    const stake = a.wager ?? 0;
-    const points = dto.isCorrect ? stake : -stake;
+    const points = partyPoints(
+      dto.isCorrect,
+      a.wager ?? 0,
+      this.isFinaleItem(ctx, dto.itemIdx),
+    );
     const next: StoredAnswer = {
       ...a,
       isCorrect: dto.isCorrect,
@@ -2825,6 +2903,7 @@ export class MatchEngine {
         recap: string;
         awards: Array<{ userId?: string; name: string; title: string }>;
       }>({
+        purpose: 'match_recap',
         system:
           'You are a witty trivia show host. Write a short, warm recap (2 sentences) of a finished match in the given locale and give each player a playful one-word-ish award title. Output JSON only: {"recap":"...","awards":[{"name":"...","title":"..."}]}.',
         user: `Locale: ${localeLabel(match.room?.lang ?? match.quiz.lang)}\nQuiz: ${match.quiz.title}\nResults:\n${summary}`,

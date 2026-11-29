@@ -7,6 +7,7 @@ import {
 import { EntitlementService } from './entitlement.service';
 import { PaymentProviderRegistry } from './providers/payment-provider.registry';
 import { RevenueCatProvider } from './providers/revenuecat.provider';
+import { RevenueCatClient } from './providers/revenuecat.client';
 import { PaymobProvider } from './providers/paymob.provider';
 
 @Global()
@@ -17,6 +18,7 @@ import { PaymobProvider } from './providers/paymob.provider';
     EntitlementService,
     PaymentProviderRegistry,
     RevenueCatProvider,
+    RevenueCatClient,
     PaymobProvider,
   ],
   exports: [SubscriptionService, EntitlementService],

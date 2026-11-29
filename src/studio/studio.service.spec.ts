@@ -476,6 +476,15 @@ describe('StudioService', () => {
       )!;
       expect(h.redis.store.kv.get(key)).toBe('3');
       expect(h.redis.client.expire).toHaveBeenCalledWith(key, 36 * 3600);
+      expect(h.prisma.clientEvent.create).toHaveBeenCalledTimes(1);
+      expect(h.prisma.clientEvent.create).toHaveBeenCalledWith({
+        data: {
+          userId: 'u1',
+          name: 'srv.ai_draft_quota',
+          props: { limit: 3 },
+          ts: expect.any(Date),
+        },
+      });
 
       const trusted = harness({
         user: { trustLevel: 2, isAdmin: false, isGuest: false },
@@ -635,7 +644,7 @@ describe('StudioService', () => {
       expect(h.prisma.quiz.update).not.toHaveBeenCalled();
     });
 
-    it('a pass moves the quiz to LAB with the content hash and notes', async () => {
+    it('a pass leaves notes for the admins and the quiz in REVIEW', async () => {
       const h = harness();
       (h.prisma.quizVersion.findUnique as jest.Mock).mockResolvedValue(row());
       h.ai.generateJson.mockResolvedValueOnce({
@@ -644,12 +653,13 @@ describe('StudioService', () => {
       });
       await h.service.runPreReview(job);
       const data = (h.prisma.quiz.update as jest.Mock).mock.calls[0][0].data;
-      expect(data.status).toBe('LAB');
+      expect(data.status).toBeUndefined();
       expect(data.contentHash).toBe(contentHash(classicDoc()));
       expect(data.reviewNotes.ai.verdict).toBe('pass');
+      expect(data.reviewNotes.verdict).toBe('pass');
     });
 
-    it('a flag, or a live duplicate, keeps it in REVIEW', async () => {
+    it('a flag, or a live duplicate, is noted for the admins', async () => {
       const flagged = harness();
       (flagged.prisma.quizVersion.findUnique as jest.Mock).mockResolvedValue(
         row(),
@@ -659,9 +669,10 @@ describe('StudioService', () => {
         usage,
       });
       await flagged.service.runPreReview(job);
-      expect(
-        (flagged.prisma.quiz.update as jest.Mock).mock.calls[0][0].data.status,
-      ).toBe('REVIEW');
+      const flaggedData = (flagged.prisma.quiz.update as jest.Mock).mock
+        .calls[0][0].data;
+      expect(flaggedData.status).toBeUndefined();
+      expect(flaggedData.reviewNotes.verdict).toBe('flag');
 
       const dup = harness();
       (dup.prisma.quizVersion.findUnique as jest.Mock).mockResolvedValue(row());
@@ -675,20 +686,21 @@ describe('StudioService', () => {
       });
       await dup.service.runPreReview(job);
       const data = (dup.prisma.quiz.update as jest.Mock).mock.calls[0][0].data;
-      expect(data.status).toBe('REVIEW');
+      expect(data.status).toBeUndefined();
+      expect(data.reviewNotes.verdict).toBe('flag');
       expect(data.reviewNotes.duplicateOf).toEqual({
         id: 'q0',
         title: 'Original',
       });
     });
 
-    it('an AI failure never blocks the creator', async () => {
+    it('an AI failure is noted and leaves the decision to the admins', async () => {
       const h = harness();
       (h.prisma.quizVersion.findUnique as jest.Mock).mockResolvedValue(row());
       h.ai.generateJson.mockRejectedValueOnce(new Error('overloaded'));
       await h.service.runPreReview(job);
       const data = (h.prisma.quiz.update as jest.Mock).mock.calls[0][0].data;
-      expect(data.status).toBe('LAB');
+      expect(data.status).toBeUndefined();
       expect(data.reviewNotes.aiError).toBe('overloaded');
     });
   });

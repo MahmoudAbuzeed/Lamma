@@ -34,8 +34,20 @@ import {
   VerifyOtpDto,
 } from './dto/otp.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
+import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { localeOf } from '../i18n';
+
+// User ids are public, so a guestUserId in the body proves nothing: the guest
+// is carried over only when the request also carries that guest's bearer.
+function provenGuestId(
+  user: AuthUser | undefined,
+  guestUserId: string | undefined,
+): string | undefined {
+  return guestUserId && user?.isGuest && user.id === guestUserId
+    ? guestUserId
+    : undefined;
+}
 
 function ctxOf(req: Request) {
   return {
@@ -171,13 +183,18 @@ export class AuthController {
     long: { limit: 30, ttl: 3_600_000 },
   })
   @Post('google/mobile')
+  @UseGuards(OptionalJwtAuthGuard)
   @ApiOperation({ summary: 'Native Google Sign-In with an ID token' })
-  async googleMobile(@Body() dto: GoogleMobileDto, @Req() req: Request) {
+  async googleMobile(
+    @Body() dto: GoogleMobileDto,
+    @Req() req: Request,
+    @CurrentUser() user?: AuthUser,
+  ) {
     const profile = await this.googleIdTokenVerifier.verify(dto.idToken);
     return this.authService.googleLogin(
       profile,
       ctxOf(req),
-      dto.guestUserId,
+      provenGuestId(user, dto.guestUserId),
       dto.ageConfirmed,
     );
   }
@@ -187,8 +204,13 @@ export class AuthController {
     long: { limit: 30, ttl: 3_600_000 },
   })
   @Post('apple/mobile')
+  @UseGuards(OptionalJwtAuthGuard)
   @ApiOperation({ summary: 'Sign in with Apple identity token' })
-  async appleMobile(@Body() dto: AppleMobileDto, @Req() req: Request) {
+  async appleMobile(
+    @Body() dto: AppleMobileDto,
+    @Req() req: Request,
+    @CurrentUser() user?: AuthUser,
+  ) {
     const profile = await this.appleIdTokenVerifier.verify(
       dto.identityToken,
       dto.fullName,
@@ -196,7 +218,7 @@ export class AuthController {
     return this.authService.appleLogin(
       profile,
       ctxOf(req),
-      dto.guestUserId,
+      provenGuestId(user, dto.guestUserId),
       dto.ageConfirmed,
     );
   }

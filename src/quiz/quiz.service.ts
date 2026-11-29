@@ -28,7 +28,7 @@ import { JsonSchemaService } from '../common/schema/json-schema.service';
 import { ModeService } from '../mode/mode.service';
 import { MediaService } from '../media/media.service';
 import { AiService } from '../ai/ai.service';
-import { LAMMA_AI_USERNAME } from '../pack/pack.constants';
+import { HOUSE_USERNAMES, LAMMA_AI_USERNAME } from '../pack/pack.constants';
 import { QueueService } from '../queue/queue.service';
 import { QUEUES } from '../queue/queue.constants';
 import { GamificationService } from '../gamification/gamification.service';
@@ -71,6 +71,7 @@ import {
   type QuizVisibility,
 } from './dto/quiz.dto';
 import { coded, DEFAULT_LOCALE, Locale, localeLabel, t } from '../i18n';
+import { recordServerEvent } from '../analytics/server-events';
 
 const DISPUTES_PER_DAY = 20;
 
@@ -374,15 +375,17 @@ export class QuizService {
 
     const keys = computeAnswerKeys(doc);
     const next = quiz.draftVersion + 1;
-    // First publish (or a re-publish of a flagged quiz) goes through AI pre-review when
-    // available; later re-publishes keep their curation status.
+    // A player's quiz is listed only once an admin approves it: a first public
+    // publish waits in REVIEW, and so does a new version of a LAB quiz, whose
+    // approval covered the old questions. Curated quizzes keep their status.
     let status: QuizStatus = quiz.status;
     if (goPrivate) status = 'PRIVATE';
-    else if (quiz.status === 'DRAFT' || quiz.status === 'REVIEW') {
-      const review =
-        this.flags.isEnabled('ai_pre_review') && this.ai.isAvailable();
-      status = review ? 'REVIEW' : 'LAB';
-    }
+    else if (
+      quiz.status === 'DRAFT' ||
+      quiz.status === 'REVIEW' ||
+      quiz.status === 'LAB'
+    )
+      status = (await this.listsWithoutReview(userId)) ? 'LAB' : 'REVIEW';
 
     await this.prisma.$transaction([
       this.prisma.quizVersion.update({
@@ -415,21 +418,36 @@ export class QuizService {
     ]);
     if (!goPrivate)
       void this.gamification.onPublish(userId).catch(() => undefined);
-    if (status === 'REVIEW') {
-      await this.queues.add(
-        QUEUES.PRE_REVIEW,
-        'review',
-        { quizId, version: quiz.draftVersion },
-        { jobId: `prereview-${quizId}-${quiz.draftVersion}` },
-      );
-    }
+    if (status === 'REVIEW')
+      await this.queuePreReview(quizId, quiz.draftVersion);
     return this.getPublic(quizId, userId);
   }
 
+  /** Only an admin's own quizzes skip the admins' review. */
+  private async listsWithoutReview(userId: string): Promise<boolean> {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { isAdmin: true },
+    });
+    return user?.isAdmin === true;
+  }
+
+  /** The AI reads a quiz waiting for the admins and leaves them notes. */
+  private async queuePreReview(quizId: string, version: number) {
+    if (!this.flags.isEnabled('ai_pre_review') || !this.ai.isAvailable())
+      return;
+    await this.queues.add(
+      QUEUES.PRE_REVIEW,
+      'review',
+      { quizId, version },
+      { jobId: `prereview-${quizId}-${version}` },
+    );
+  }
+
   /**
-   * Private (the author's rooms only) or public (listed after review). Going
-   * public counts against the monthly quota like a first publish; a quiz the
-   * curators picked, or moderation hid, keeps its status.
+   * Private (the author's rooms only) or public (listed once an admin
+   * approves it). Going public counts against the monthly quota like a first
+   * publish; a quiz the curators picked, or moderation hid, keeps its status.
    */
   async setVisibility(
     userId: string,
@@ -454,9 +472,9 @@ export class QuizService {
     }
     if (quiz.status !== 'PRIVATE') return this.getPublic(quizId, userId);
     if (!quiz.publishedAt) await this.assertPublishQuota(userId);
-    const review =
-      this.flags.isEnabled('ai_pre_review') && this.ai.isAvailable();
-    const status: QuizStatus = review ? 'REVIEW' : 'LAB';
+    const status: QuizStatus = (await this.listsWithoutReview(userId))
+      ? 'LAB'
+      : 'REVIEW';
     await this.prisma.quiz.update({
       where: { id: quizId },
       data: {
@@ -465,14 +483,8 @@ export class QuizService {
       },
     });
     void this.gamification.onPublish(userId).catch(() => undefined);
-    if (status === 'REVIEW') {
-      await this.queues.add(
-        QUEUES.PRE_REVIEW,
-        'review',
-        { quizId, version: quiz.publishedVersion },
-        { jobId: `prereview-${quizId}-${quiz.publishedVersion}` },
-      );
-    }
+    if (status === 'REVIEW')
+      await this.queuePreReview(quizId, quiz.publishedVersion);
     return this.getPublic(quizId, userId);
   }
 
@@ -480,10 +492,14 @@ export class QuizService {
     const kept = await this.prisma.quiz.count({
       where: { authorId: userId, status: 'PRIVATE' },
     });
-    if (kept >= PRIVATE_QUIZ_CAP)
+    if (kept >= PRIVATE_QUIZ_CAP) {
+      recordServerEvent(this.prisma, 'private_pack_cap', userId, {
+        limit: PRIVATE_QUIZ_CAP,
+      });
       throw new ForbiddenException(
         coded('PRIVATE_QUIZ_CAP', { limit: PRIVATE_QUIZ_CAP }),
       );
+    }
   }
 
   private async assertPublishQuota(userId: string) {
@@ -545,6 +561,9 @@ export class QuizService {
       ...(q.formats?.length && { format: { in: q.formats } }),
       ...(q.tag && { tags: { has: q.tag } }),
       ...(q.authorId && { authorId: q.authorId }),
+      ...(q.source === 'community' && {
+        author: { username: { notIn: HOUSE_USERNAMES } },
+      }),
       ...(q.difficulty && {
         difficulty: { in: contentDifficultiesFor(q.difficulty) },
       }),
@@ -1153,7 +1172,7 @@ export class QuizService {
     const days = q.days ?? 30;
     const since = new Date(Date.now() - days * 86_400_000);
     const detailed =
-      !this.flags.isEnabled('subscription') ||
+      !this.flags.isExplicitlyEnabled('subscription') ||
       (await this.entitlements.has(userId, 'creatorAnalytics'));
     const [card, totals, byContext, series, matches] = await Promise.all([
       this.prisma.quiz.findUnique({
@@ -1383,6 +1402,7 @@ export class QuizService {
           alias?: string;
         }>({
           system: REFEREE_SYSTEM,
+          purpose: 'referee',
           user: JSON.stringify({
             quizLang: localeLabel(meta.lang),
             replyLang: localeLabel(locale),

@@ -8,11 +8,13 @@ import { seedFixtureContent } from './seed-fixtures';
 import { seedCatalog } from './seed-catalog';
 import { seedSystemUsers } from './seed-system-users';
 import { seedBadges } from './seed-badges';
+import { seedLaunchPerks } from './seed-launch-perks';
 
 const prisma = new PrismaClient();
 
 async function main() {
   await seedFeatureFlags(prisma);
+  await seedLaunchPerks(prisma);
   await seedCategories(prisma);
   await seedModes(prisma);
   await seedMapAssets(prisma);

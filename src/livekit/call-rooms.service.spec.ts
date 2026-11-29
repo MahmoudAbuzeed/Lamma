@@ -32,7 +32,9 @@ describe('CallRoomsService', () => {
 
   it('has a client only with url, key and secret', () => {
     expect(make().client).not.toBeNull();
+    expect(make().isConfigured()).toBe(true);
     expect(make({ ...ENV, LIVEKIT_API_SECRET: '' }).client).toBeNull();
+    expect(make({ ...ENV, LIVEKIT_API_SECRET: '' }).isConfigured()).toBe(false);
     expect(make({}).client).toBeNull();
   });
 

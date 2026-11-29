@@ -2,6 +2,8 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Anthropic from '@anthropic-ai/sdk';
 import { FeatureFlagService } from '../feature-flag/feature-flag.service';
+import { PrismaService } from '../prisma/prisma.service';
+import { recordServerEvent } from '../analytics/server-events';
 import { AiUnavailableException } from '../common/exceptions/ai-unavailable.exception';
 import { extractJsonObject } from '../common/parsers/extract-json-object';
 
@@ -21,6 +23,10 @@ export interface GenerateOptions {
   /** Cache the system block for an hour (same prompt reused across users). */
   cacheSystem?: boolean;
   temperature?: number;
+  /** What the call is for (`draft`, `pack_generate`, …): cost is reported per purpose. */
+  purpose?: string;
+  /** The player the call is made for, when there is one. */
+  userId?: string;
 }
 
 export interface AiUsage {
@@ -47,6 +53,7 @@ export class AiService {
   constructor(
     config: ConfigService,
     private readonly flags: FeatureFlagService,
+    private readonly prisma: PrismaService,
   ) {
     const key = config.get<string>('ANTHROPIC_API_KEY') || '';
     this.client = key
@@ -137,6 +144,10 @@ export class AiService {
       this.usageTotals.push(usage);
       if (this.usageTotals.length > 1000)
         this.usageTotals = this.usageTotals.slice(-500);
+      recordServerEvent(this.prisma, 'ai_call', opts.userId ?? null, {
+        purpose: opts.purpose ?? 'other',
+        ...usage,
+      });
       return { text, usage };
     } catch (err) {
       this.trip(err);

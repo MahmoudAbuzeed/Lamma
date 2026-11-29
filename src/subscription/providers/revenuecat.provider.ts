@@ -12,6 +12,8 @@ import { coded } from '../../i18n';
 const ANON_PREFIX = '$RCAnonymousID';
 const str = (v: unknown): string =>
   typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '';
+const num = (v: unknown): number | undefined =>
+  typeof v === 'number' && Number.isFinite(v) ? v : undefined;
 
 /**
  * RevenueCat (App Store + Google Play). Purchases happen in the app; RevenueCat
@@ -56,33 +58,54 @@ export class RevenueCatProvider implements PaymentProvider {
   parseWebhookEvent(body: unknown): NormalizedSubscriptionEvent {
     const e = ((body ?? {}) as Record<string, unknown>).event as
       Record<string, unknown> | undefined;
-    const base = { provider: this.id, raw: body };
-    if (!e) return { ...base, type: 'unhandled' };
+    if (!e) return { provider: this.id, raw: body, type: 'unhandled' };
     const type = str(e.type);
     const productId = str(e.product_id);
-    const originalTxId =
-      str(e.original_transaction_id) || str(e.transaction_id);
+    const txId = str(e.transaction_id);
+    const originalTxId = str(e.original_transaction_id) || txId;
     const match = productId
       ? getByProviderProductId(this.id, productId, (k) =>
           this.config.get<string>(k),
         )
       : undefined;
     const expiresAt = this.toDate(e.expiration_at_ms);
+    const paid = num(e.price_in_purchased_currency);
+    const base = {
+      provider: this.id,
+      raw: body,
+      eventId: str(e.id) || undefined,
+      rawType: type || undefined,
+      productId: productId || undefined,
+      environment: str(e.environment) || undefined,
+      price: paid ?? num(e.price),
+      currency: paid === undefined ? undefined : str(e.currency) || undefined,
+    };
+    if (type === 'TRANSFER')
+      return {
+        ...base,
+        type: 'subscription_transferred',
+        transferredFrom: this.userIds(e.transferred_from),
+        transferredTo: this.userIds(e.transferred_to),
+      };
     const common = {
       ...base,
       userId: this.resolveUserId(e),
       providerSubscriptionId: originalTxId || undefined,
       currentPeriodEnd: expiresAt,
     };
+    const reason = type === 'CANCELLATION' ? str(e.cancel_reason) : '';
+    const refunded = reason === 'CUSTOMER_SUPPORT';
 
     if (match?.pass) {
+      // Every purchase of a pass is a store transaction of its own.
+      const order = {
+        ...common,
+        passSlug: match.pass.slug,
+        providerOrderId: txId || originalTxId,
+      };
       if (type === 'NON_RENEWING_PURCHASE' || type === 'INITIAL_PURCHASE')
-        return {
-          ...common,
-          type: 'daypass_paid',
-          passSlug: match.pass.slug,
-          providerOrderId: originalTxId,
-        };
+        return { ...order, type: 'daypass_paid' };
+      if (refunded) return { ...order, type: 'daypass_refunded' };
       return { ...base, type: 'unhandled' };
     }
     const withPlan = {
@@ -102,19 +125,55 @@ export class RevenueCatProvider implements PaymentProvider {
         return { ...withPlan, type: 'subscription_renewed', status: 'active' };
       case 'PRODUCT_CHANGE':
       case 'UNCANCELLATION':
+      case 'SUBSCRIPTION_EXTENDED':
         return { ...withPlan, type: 'subscription_updated', status: 'active' };
       case 'EXPIRATION':
         return { ...withPlan, type: 'subscription_expired', status: 'expired' };
+      case 'BILLING_ISSUE':
+        // The store keeps trying the card. With a billing grace period the
+        // subscriber keeps access until it ends; without one, access ended
+        // with the period.
+        return {
+          ...withPlan,
+          type: 'subscription_payment_failed',
+          status: 'past_due',
+          currentPeriodEnd:
+            this.toDate(e.grace_period_expiration_at_ms) ?? expiresAt,
+        };
       case 'CANCELLATION': {
-        const refunded = str(e.cancel_reason) === 'CUSTOMER_SUPPORT';
+        if (refunded)
+          return {
+            ...withPlan,
+            type: 'subscription_expired',
+            status: 'expired',
+          };
+        // Sent beside BILLING_ISSUE, which carries the grace period's end.
+        if (reason === 'BILLING_ERROR')
+          return {
+            ...withPlan,
+            type: 'subscription_payment_failed',
+            status: 'past_due',
+            currentPeriodEnd: undefined,
+          };
         const alreadyExpired = !!expiresAt && expiresAt.getTime() <= Date.now();
-        return refunded || alreadyExpired
+        // Auto-renew was turned off: access holds until the period ends.
+        return alreadyExpired
           ? { ...withPlan, type: 'subscription_expired', status: 'expired' }
-          : { ...withPlan, type: 'subscription_updated', status: 'active' };
+          : {
+              ...withPlan,
+              type: 'subscription_cancelled',
+              status: 'cancelled',
+            };
       }
       default:
         return { ...base, type: 'unhandled' };
     }
+  }
+
+  private userIds(v: unknown): string[] {
+    return (Array.isArray(v) ? (v as unknown[]) : [])
+      .map((id) => str(id))
+      .filter((id) => id && !id.startsWith(ANON_PREFIX));
   }
 
   private resolveUserId(e: Record<string, unknown>): string | undefined {

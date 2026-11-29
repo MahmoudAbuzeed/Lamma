@@ -12,7 +12,8 @@ export class GoogleMobileDto {
   idToken: string;
 
   // When a guest signs in, their guest account is upgraded instead of creating
-  // a second user, so progress and friendships carry over.
+  // a second user, so progress and friendships carry over. Honoured only with
+  // that guest's bearer on the request.
   @IsOptional()
   @IsUUID()
   guestUserId?: string;

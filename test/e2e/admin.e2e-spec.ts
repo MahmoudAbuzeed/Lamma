@@ -8,6 +8,7 @@ export const COVERS = [
   'GET /admin/feature-flags',
   'PUT /admin/feature-flags/{key}',
   'GET /admin/review-queue',
+  'GET /admin/review-queue/{id}',
   'GET /admin/stats',
   'GET /admin/users',
   'GET /admin/users/{id}',
@@ -40,6 +41,7 @@ describe('admin (e2e)', () => {
     ['put', '/admin/feature-flags/gifting', { enabled: true }],
     ['get', '/admin/ai-usage'],
     ['get', '/admin/review-queue'],
+    ['get', `/admin/review-queue/${randomUUID()}`],
     ['get', '/admin/audit'],
   ];
 

@@ -717,10 +717,20 @@ describe('AuthService', () => {
       expect(prisma.signupAttempt.create).not.toHaveBeenCalled();
     });
 
-    it('names an unnamed guest Guest', async () => {
+    it('numbers an unnamed guest in the guest’s language', async () => {
       const { service, users } = setup();
-      await service.createGuest({ name: '   ' });
-      expect(users.rows[0].name).toBe('Guest');
+      await service.createGuest({ name: '   ', locale: 'en' });
+      await service.createGuest({ locale: 'ar' });
+      await service.createGuest({ locale: 'ar-EG' });
+      await service.createGuest({}, { locale: 'en' });
+      await service.createGuest({});
+      const names = users.rows.map((r) => r.name as string);
+      expect(names[0]).toMatch(/^Guest [1-9]\d{3}$/);
+      expect(names[1]).toMatch(/^ضيف [1-9]\d{3}$/);
+      expect(names[2]).toMatch(/^ضيف [1-9]\d{3}$/);
+      expect(names[3]).toMatch(/^Guest [1-9]\d{3}$/);
+      // No locale anywhere: the default one, Egyptian Arabic.
+      expect(names[4]).toMatch(/^ضيف [1-9]\d{3}$/);
     });
   });
 
@@ -1055,6 +1065,27 @@ describe('AuthService', () => {
         isEmailVerified: true,
       });
       expect(mail.sendWelcomeEmail).not.toHaveBeenCalled();
+    });
+
+    it('drops the password of an unconfirmed sign-up the provider now verifies', async () => {
+      const { service, users } = setup();
+      users.insert({ id: 'u1', email: 'g@test.local', isEmailVerified: false });
+      await service.googleLogin(google);
+      expect(users.rows[0].isEmailVerified).toBe(true);
+      expect(users.rows[0].password).not.toBe('hashed:Passw0rd!');
+      await expect(
+        service.login({ email: 'g@test.local', password: 'Passw0rd!' }),
+      ).rejects.toMatchObject({ status: 401 });
+    });
+
+    it('keeps the password of a confirmed account it links', async () => {
+      const { service, users } = setup();
+      users.insert({ id: 'u1', email: 'g@test.local' });
+      await service.googleLogin(google);
+      expect(users.rows[0]).toMatchObject({
+        googleId: 'gid-1',
+        password: 'hashed:Passw0rd!',
+      });
     });
 
     it('finds a user by provider id even after an email change', async () => {

@@ -27,6 +27,11 @@ export class CallRoomsService {
         : null;
   }
 
+  /** Whether this server has a LiveKit to send calls to. */
+  isConfigured(): boolean {
+    return this.client !== null;
+  }
+
   roomName(roomId: string): string {
     return `room-${roomId}`;
   }

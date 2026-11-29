@@ -19,6 +19,8 @@ import { PrismaService } from '../prisma/prisma.service';
 import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { AdminGuard } from '../common/guards/admin.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { MonetizationReportService } from './monetization-report.service';
+import { SERVER_EVENT_PREFIX } from './server-events';
 
 class ClientEventDto {
   @Matches(/^[a-z][a-z0-9_.]{1,60}$/) name: string;
@@ -39,7 +41,10 @@ class BatchDto {
 @ApiTags('analytics')
 @Controller()
 export class AnalyticsController {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly report: MonetizationReportService,
+  ) {}
 
   @ApiBearerAuth('bearer')
   @UseGuards(OptionalJwtAuthGuard)
@@ -51,8 +56,12 @@ export class AnalyticsController {
   })
   async ingest(@Body() dto: BatchDto, @CurrentUser('id') userId?: string) {
     const now = Date.now();
+    // The `srv.` names are the server's own; one sent by a client is dropped.
+    const events = dto.events.filter(
+      (e) => !e.name.startsWith(SERVER_EVENT_PREFIX),
+    );
     await this.prisma.clientEvent.createMany({
-      data: dto.events.map((e) => ({
+      data: events.map((e) => ({
         userId: userId ?? null,
         name: e.name,
         props: (e.props ?? {}) as Prisma.InputJsonValue,
@@ -60,7 +69,18 @@ export class AnalyticsController {
         ts: new Date(Math.min(e.ts, now + 60_000)),
       })),
     });
-    return { accepted: dto.events.length };
+    return { accepted: events.length };
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(AdminGuard)
+  @Get('admin/analytics/monetization')
+  @ApiOperation({
+    summary:
+      'What hosts and players use that a plan could sell: table sizes, hosting habits, AI, packs, calls, streaks, countries',
+  })
+  monetization(@Query('days') days = '28') {
+    return this.report.report(Math.min(90, Math.max(1, Number(days) || 28)));
   }
 
   @ApiBearerAuth('bearer')

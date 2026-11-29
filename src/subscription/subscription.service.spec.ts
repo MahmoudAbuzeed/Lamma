@@ -29,6 +29,12 @@ function makeRegistry(enabled: Record<string, boolean> = {}) {
         .filter(([, on]) => on)
         .map(([id]) => ({ id, supportsAutoRenew: id === 'REVENUECAT' })),
     ),
+    providersFor: jest.fn((preview: boolean) => [
+      ...(preview ? [{ id: 'REVENUECAT', supportsAutoRenew: true }] : []),
+      ...Object.entries(enabled)
+        .filter(([, on]) => on)
+        .map(([id]) => ({ id, supportsAutoRenew: id === 'REVENUECAT' })),
+    ]),
   };
 }
 
@@ -62,6 +68,7 @@ describe('SubscriptionService', () => {
   let entitlements: ReturnType<typeof makeEntitlements>;
   let audit: ReturnType<typeof makeAudit>;
   let realtime: ReturnType<typeof makeRealtime>;
+  let store: { subscriptions: jest.Mock };
   let svc: SubscriptionService;
 
   const build = (enabled: Record<string, boolean> = {}, linkBase?: string) => {
@@ -70,19 +77,50 @@ describe('SubscriptionService', () => {
     entitlements = makeEntitlements();
     audit = makeAudit();
     realtime = makeRealtime();
+    store = { subscriptions: jest.fn().mockResolvedValue(null) };
     prisma.subscription.upsert.mockImplementation(
       ({ create }: { create: Record<string, unknown> }) =>
         Promise.resolve({ id: 'sub-1', ...create }),
     );
+    // A row as the database would hand it back after the write.
+    prisma.subscription.update.mockImplementation(
+      ({ where, data }: { where: { id: string }; data: object }) =>
+        Promise.resolve({
+          id: where.id,
+          userId: 'u1',
+          planSlug: 'pro',
+          status: 'ACTIVE',
+          billingCycle: 'MONTHLY',
+          currentPeriodEnd: new Date(Date.now() + DAY),
+          passUntil: null,
+          ...data,
+        }),
+    );
+    prisma.user.findUnique.mockResolvedValue({
+      id: 'u1',
+      paymentsPreview: false,
+    });
     svc = new SubscriptionService(
       prisma as any,
       registry as any,
       entitlements as any,
       audit as any,
       realtime as any,
-      makeConfig({ APP_LINK_BASE: linkBase }) as any,
+      makeConfig({
+        APP_LINK_BASE: linkBase,
+        RC_PRO_MONTHLY_PRODUCT_ID: 'pro_monthly',
+        RC_PRO_ANNUAL_PRODUCT_ID: 'pro_annual',
+        RC_PASS_3D_PRODUCT_ID: 'pass_3d',
+      }) as any,
+      store as any,
     );
   };
+
+  /** What the payment log was told about each event, in order. */
+  const logged = () =>
+    prisma.paymentEventLog.create.mock.calls.map(
+      (c: [{ data: Record<string, unknown> }]) => c[0].data,
+    );
 
   beforeEach(() => build());
 
@@ -118,6 +156,23 @@ describe('SubscriptionService', () => {
         providers: [{ id: 'PAYMOB', supportsAutoRenew: false }],
       });
       expect(me.subscription).not.toHaveProperty('providerSubscriptionId');
+      expect(me.subscription).toMatchObject({
+        accessUntil: end,
+        passUntil: undefined,
+      });
+    });
+
+    it('an account on the payments preview is offered the store while the flags are off', async () => {
+      entitlements.limitsFor.mockResolvedValue({
+        planSlug: 'free',
+        capabilities: {},
+        subscription: null,
+      });
+      prisma.user.findUnique.mockResolvedValue({ paymentsPreview: true });
+      expect((await svc.me('u1')).providers).toEqual([
+        { id: 'REVENUECAT', supportsAutoRenew: true },
+      ]);
+      expect(registry.providersFor).toHaveBeenCalledWith(true);
     });
 
     it('returns a null subscription for a free user', async () => {
@@ -460,7 +515,9 @@ describe('SubscriptionService', () => {
       );
       expect(prisma.subscription.update.mock.calls[0][0].data).toEqual({
         status: 'ACTIVE',
+        cancelledAt: null,
       });
+      expect(realtime.events('subscription:changed')).toHaveLength(1);
       const end = new Date(Date.now() + DAY);
       await svc.handleProviderWebhook(
         ev({
@@ -627,6 +684,689 @@ describe('SubscriptionService', () => {
     });
   });
 
+  describe('payment events: once each, and all of them logged', () => {
+    const ev = (
+      e: Partial<NormalizedSubscriptionEvent>,
+    ): NormalizedSubscriptionEvent => ({
+      type: 'unhandled',
+      provider: 'REVENUECAT',
+      raw: { event: { id: 'e-1' } },
+      ...e,
+    });
+    const activation = (over: Partial<NormalizedSubscriptionEvent> = {}) =>
+      ev({
+        type: 'subscription_activated',
+        userId: 'u1',
+        planSlug: 'pro',
+        providerSubscriptionId: 'tx-1',
+        eventId: 'e-1',
+        rawType: 'INITIAL_PURCHASE',
+        productId: 'pro_monthly',
+        environment: 'SANDBOX',
+        price: 79,
+        currency: 'EGP',
+        ...over,
+      });
+
+    it('claims an event by its id, so a provider retry changes nothing', async () => {
+      prisma.processedPaymentEvent.create
+        .mockResolvedValueOnce({})
+        .mockRejectedValueOnce(dupError());
+      expect(await svc.handleProviderWebhook(activation())).toBe('applied');
+      expect(await svc.handleProviderWebhook(activation())).toBe('duplicate');
+      expect(prisma.processedPaymentEvent.create).toHaveBeenCalledWith({
+        data: { provider: 'REVENUECAT', eventKey: 'evt-e-1' },
+      });
+      expect(prisma.subscription.upsert).toHaveBeenCalledTimes(1);
+      expect(logged().map((l) => l.outcome)).toEqual(['applied', 'duplicate']);
+    });
+
+    it('logs what arrived: who, what, where it was bought and for how much', async () => {
+      await svc.handleProviderWebhook(activation());
+      expect(logged()[0]).toEqual({
+        provider: 'REVENUECAT',
+        eventId: 'e-1',
+        rawType: 'INITIAL_PURCHASE',
+        type: 'subscription_activated',
+        userId: 'u1',
+        productId: 'pro_monthly',
+        environment: 'SANDBOX',
+        price: 79,
+        currency: 'EGP',
+        outcome: 'applied',
+        payload: { event: { id: 'e-1' } },
+      });
+    });
+
+    it('a purchase is claimed by its order too, so it is never granted as two events', async () => {
+      prisma.subscription.findUnique.mockResolvedValue(null);
+      await svc.handleProviderWebhook(
+        ev({
+          type: 'daypass_paid',
+          userId: 'u1',
+          passSlug: 'pass-3d',
+          providerOrderId: 'tx-9',
+          eventId: 'e-9',
+        }),
+      );
+      expect(
+        prisma.processedPaymentEvent.create.mock.calls.map(
+          (c: [{ data: { eventKey: string } }]) => c[0].data.eventKey,
+        ),
+      ).toEqual(['evt-e-9', 'order-tx-9']);
+    });
+
+    it('releases the event claim when the order was already applied', async () => {
+      prisma.processedPaymentEvent.create
+        .mockResolvedValueOnce({})
+        .mockRejectedValueOnce(dupError());
+      const outcome = await svc.handleProviderWebhook(
+        ev({
+          type: 'daypass_paid',
+          userId: 'u1',
+          passSlug: 'pass-3d',
+          providerOrderId: 'tx-9',
+          eventId: 'e-10',
+        }),
+      );
+      expect(outcome).toBe('duplicate');
+      expect(prisma.processedPaymentEvent.delete).toHaveBeenCalledWith({
+        where: {
+          provider_eventKey: { provider: 'REVENUECAT', eventKey: 'evt-e-10' },
+        },
+      });
+      expect(prisma.subscription.upsert).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      [
+        'a user this database has never had',
+        { userId: 'ghost' },
+        'skipped:unknown_user',
+      ],
+      ['no user at all', { userId: undefined }, 'skipped:unknown_user'],
+      [
+        'a product no plan is configured for',
+        { planSlug: undefined, productId: 'pro_weekly' },
+        'skipped:unknown_product',
+      ],
+    ])(
+      'an activation for %s is skipped, logged, and can be applied later',
+      async (_label, over, outcome) => {
+        prisma.user.findUnique.mockImplementation(
+          ({ where }: { where: { id: string } }) =>
+            Promise.resolve(where.id === 'u1' ? { id: 'u1' } : null),
+        );
+        expect(await svc.handleProviderWebhook(activation(over))).toBe(outcome);
+        expect(prisma.subscription.upsert).not.toHaveBeenCalled();
+        expect(logged()[0]).toMatchObject({ outcome, eventId: 'e-1' });
+        // The claim is given back: a resend once the cause is fixed applies.
+        expect(prisma.processedPaymentEvent.delete).toHaveBeenCalledWith({
+          where: {
+            provider_eventKey: { provider: 'REVENUECAT', eventKey: 'evt-e-1' },
+          },
+        });
+      },
+    );
+
+    it('a day pass for an unknown user is skipped, never a database error', async () => {
+      prisma.user.findUnique.mockResolvedValue(null);
+      const outcome = await svc.handleProviderWebhook(
+        ev({
+          type: 'daypass_paid',
+          userId: 'ghost',
+          passSlug: 'pass-3d',
+          providerOrderId: 'tx-1',
+        }),
+      );
+      expect(outcome).toBe('skipped:unknown_user');
+      expect(prisma.subscription.upsert).not.toHaveBeenCalled();
+    });
+
+    it('logs an ignored event and a failed one, and a failure still reaches the provider', async () => {
+      expect(await svc.handleProviderWebhook(ev({ rawType: 'TEST' }))).toBe(
+        'ignored',
+      );
+      prisma.subscription.upsert.mockRejectedValueOnce(new Error('db down'));
+      await expect(svc.handleProviderWebhook(activation())).rejects.toThrow(
+        'db down',
+      );
+      expect(logged().map((l) => l.outcome)).toEqual([
+        'ignored',
+        'failed:db down',
+      ]);
+    });
+
+    it('a log that cannot be written never fails the event', async () => {
+      prisma.paymentEventLog.create.mockRejectedValue(new Error('disk full'));
+      expect(await svc.handleProviderWebhook(activation())).toBe('applied');
+    });
+  });
+
+  describe('a store subscription belongs to one account', () => {
+    const ev = (
+      e: Partial<NormalizedSubscriptionEvent>,
+    ): NormalizedSubscriptionEvent => ({
+      type: 'unhandled',
+      provider: 'REVENUECAT',
+      raw: {},
+      ...e,
+    });
+    const future = (days: number) => new Date(Date.now() + days * DAY);
+    const storeRow = (over: Record<string, unknown> = {}) => ({
+      id: 'sub-a',
+      userId: 'a',
+      planSlug: 'pro',
+      status: 'ACTIVE',
+      provider: 'REVENUECAT',
+      providerSubscriptionId: 'tx-1',
+      providerCustomerId: null,
+      providerOrderId: null,
+      billingCycle: 'MONTHLY',
+      currentPeriodStart: new Date(),
+      currentPeriodEnd: future(20),
+      cancelledAt: null,
+      passUntil: null,
+      ...over,
+    });
+    /** Rows by `userId` and by store id, as two accounts would have them; a write changes the row. */
+    const rows = (list: Array<ReturnType<typeof storeRow>>) => {
+      prisma.subscription.findUnique.mockImplementation(
+        ({ where }: { where: Record<string, any> }) =>
+          Promise.resolve(
+            list.find((r) =>
+              where.userId
+                ? r.userId === where.userId
+                : r.providerSubscriptionId ===
+                  where.provider_providerSubscriptionId?.providerSubscriptionId,
+            ) ?? null,
+          ),
+      );
+      prisma.subscription.update.mockImplementation(
+        ({ where, data }: { where: { id: string }; data: object }) =>
+          Promise.resolve(
+            Object.assign(
+              list.find((r) => r.id === where.id)!,
+              data,
+            ),
+          ),
+      );
+    };
+    beforeEach(() =>
+      prisma.user.findUnique.mockImplementation(
+        ({ where }: { where: { id: string } }) =>
+          Promise.resolve({ id: where.id }),
+      ),
+    );
+
+    it('a purchase under a second account takes the subscription from the first', async () => {
+      rows([storeRow()]);
+      await svc.handleProviderWebhook(
+        ev({
+          type: 'subscription_activated',
+          userId: 'b',
+          planSlug: 'pro',
+          providerSubscriptionId: 'tx-1',
+        }),
+      );
+      const released = prisma.subscription.update.mock.calls[0][0];
+      expect(released.where).toEqual({ id: 'sub-a' });
+      expect(released.data.status).toBe('EXPIRED');
+      expect(released.data.providerSubscriptionId).toMatch(/^tx-1#moved-\d+$/);
+      expect(prisma.subscription.upsert.mock.calls[0][0].create).toMatchObject({
+        userId: 'b',
+        providerSubscriptionId: 'tx-1',
+        status: 'ACTIVE',
+      });
+    });
+
+    it('a renewal that names another account moves the subscription there', async () => {
+      rows([storeRow()]);
+      await svc.handleProviderWebhook(
+        ev({
+          type: 'subscription_renewed',
+          userId: 'b',
+          planSlug: 'pro',
+          providerSubscriptionId: 'tx-1',
+          currentPeriodEnd: future(30),
+        }),
+      );
+      expect(prisma.subscription.update.mock.calls[0][0].data.status).toBe(
+        'EXPIRED',
+      );
+      expect(prisma.subscription.upsert.mock.calls[0][0].create).toMatchObject({
+        userId: 'b',
+        currentPeriodEnd: expect.any(Date),
+      });
+    });
+
+    it('a transfer moves the live subscription to the account that holds it now', async () => {
+      const end = future(12);
+      rows([storeRow({ currentPeriodEnd: end, billingCycle: 'ANNUAL' })]);
+      prisma.user.findMany.mockResolvedValue([{ id: 'b' }]);
+      const outcome = await svc.handleProviderWebhook(
+        ev({
+          type: 'subscription_transferred',
+          transferredFrom: ['a'],
+          transferredTo: ['b'],
+        }),
+      );
+      expect(outcome).toBe('applied');
+      expect(prisma.subscription.update.mock.calls[0][0]).toMatchObject({
+        where: { id: 'sub-a' },
+        data: { status: 'EXPIRED' },
+      });
+      expect(prisma.subscription.upsert.mock.calls[0][0].create).toMatchObject({
+        userId: 'b',
+        planSlug: 'pro',
+        providerSubscriptionId: 'tx-1',
+        billingCycle: 'ANNUAL',
+        currentPeriodEnd: end,
+      });
+      expect(realtime.events('subscription:changed').map((e) => e.to)).toEqual([
+        'user:a',
+        'user:b',
+      ]);
+      expect(logged()[0]).toMatchObject({
+        type: 'subscription_transferred',
+        userId: 'b',
+        outcome: 'applied',
+      });
+    });
+
+    it('a transfer to an account this server does not know still ends it for the one that lost it', async () => {
+      rows([storeRow()]);
+      prisma.user.findMany.mockResolvedValue([]);
+      const outcome = await svc.handleProviderWebhook(
+        ev({
+          type: 'subscription_transferred',
+          transferredFrom: ['a'],
+          transferredTo: ['ghost'],
+        }),
+      );
+      expect(outcome).toBe('applied');
+      expect(prisma.subscription.update).toHaveBeenCalledTimes(1);
+      expect(prisma.subscription.upsert).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['a pass', { billingCycle: 'DAYS' }],
+      ['a web purchase', { provider: 'PAYMOB' }],
+    ])(
+      'a transfer never touches %s: its days were spent by who bought them',
+      async (_l, over) => {
+        rows([storeRow(over)]);
+        prisma.user.findMany.mockResolvedValue([{ id: 'b' }]);
+        const outcome = await svc.handleProviderWebhook(
+          ev({
+            type: 'subscription_transferred',
+            transferredFrom: ['a'],
+            transferredTo: ['b'],
+          }),
+        );
+        expect(outcome).toBe('skipped:no_subscription');
+        expect(prisma.subscription.update).not.toHaveBeenCalled();
+        expect(prisma.subscription.upsert).not.toHaveBeenCalled();
+      },
+    );
+
+    it('an ended subscription is released but gives the new account nothing', async () => {
+      rows([storeRow({ status: 'EXPIRED', currentPeriodEnd: future(-3) })]);
+      prisma.user.findMany.mockResolvedValue([{ id: 'b' }]);
+      await svc.handleProviderWebhook(
+        ev({
+          type: 'subscription_transferred',
+          transferredFrom: ['a'],
+          transferredTo: ['b'],
+        }),
+      );
+      expect(prisma.subscription.upsert).not.toHaveBeenCalled();
+    });
+
+    it('subscribing while a pass is running keeps the days the pass still had', async () => {
+      const pass = future(6);
+      rows([
+        storeRow({
+          id: 'sub-b',
+          userId: 'b',
+          provider: 'PAYMOB',
+          providerSubscriptionId: 'daypass-1',
+          billingCycle: 'DAYS',
+          currentPeriodEnd: pass,
+        }),
+      ]);
+      await svc.handleProviderWebhook(
+        ev({
+          type: 'subscription_activated',
+          userId: 'b',
+          planSlug: 'pro',
+          providerSubscriptionId: 'tx-2',
+          currentPeriodEnd: future(30),
+        }),
+      );
+      const { update } = prisma.subscription.upsert.mock.calls[0][0];
+      expect(update).toMatchObject({
+        billingCycle: 'MONTHLY',
+        providerSubscriptionId: 'tx-2',
+        passUntil: pass,
+      });
+    });
+
+    it('a renewal keeps the pass days held beside the subscription', async () => {
+      rows([storeRow({ passUntil: future(50) })]);
+      await svc.handleProviderWebhook(
+        ev({
+          type: 'subscription_renewed',
+          userId: 'a',
+          providerSubscriptionId: 'tx-1',
+          currentPeriodEnd: future(31),
+        }),
+      );
+      expect(
+        prisma.subscription.update.mock.calls[0][0].data,
+      ).not.toHaveProperty('passUntil');
+    });
+  });
+
+  describe('a refunded pass gives its days back', () => {
+    const refund = (over: Partial<NormalizedSubscriptionEvent> = {}) =>
+      svc.handleProviderWebhook({
+        type: 'daypass_refunded',
+        provider: 'REVENUECAT',
+        raw: {},
+        userId: 'u1',
+        passSlug: 'pass-3d',
+        providerOrderId: 'tx-7',
+        ...over,
+      });
+    const future = (days: number) => new Date(Date.now() + days * DAY);
+
+    it('takes the days off a running pass', async () => {
+      const end = future(5);
+      prisma.subscription.findUnique.mockResolvedValue({
+        id: 'sub-1',
+        status: 'ACTIVE',
+        billingCycle: 'DAYS',
+        currentPeriodEnd: end,
+        passUntil: null,
+      });
+      expect(await refund()).toBe('applied');
+      expect(prisma.subscription.update.mock.calls[0][0].data).toEqual({
+        currentPeriodEnd: new Date(end.getTime() - 3 * DAY),
+      });
+      expect(prisma.processedPaymentEvent.create).toHaveBeenCalledWith({
+        data: { provider: 'REVENUECAT', eventKey: 'refund-tx-7' },
+      });
+      expect(audit.log).toHaveBeenCalledWith(
+        expect.objectContaining({ action: 'subscription.pass_refunded' }),
+      );
+    });
+
+    it('ends the pass when nothing is left', async () => {
+      prisma.subscription.findUnique.mockResolvedValue({
+        id: 'sub-1',
+        status: 'ACTIVE',
+        billingCycle: 'DAYS',
+        currentPeriodEnd: future(2),
+        passUntil: null,
+      });
+      await refund();
+      const { data } = prisma.subscription.update.mock.calls[0][0];
+      expect(data.status).toBe('EXPIRED');
+      expect(
+        Math.abs(data.currentPeriodEnd.getTime() - Date.now()),
+      ).toBeLessThan(1000);
+    });
+
+    it('takes them off the days held beside a store subscription, never off the subscription', async () => {
+      const pass = future(10);
+      prisma.subscription.findUnique.mockResolvedValue({
+        id: 'sub-1',
+        status: 'ACTIVE',
+        billingCycle: 'MONTHLY',
+        currentPeriodEnd: future(20),
+        passUntil: pass,
+      });
+      await refund();
+      expect(prisma.subscription.update.mock.calls[0][0].data).toEqual({
+        passUntil: new Date(pass.getTime() - 3 * DAY),
+      });
+    });
+
+    it.each([
+      ['no row', null, 'skipped:no_subscription'],
+      [
+        'a subscription with no pass days',
+        {
+          id: 'sub-1',
+          status: 'ACTIVE',
+          billingCycle: 'MONTHLY',
+          currentPeriodEnd: new Date(Date.now() + DAY),
+          passUntil: null,
+        },
+        'skipped:no_pass_days',
+      ],
+    ])('with %s there is nothing to take', async (_l, row, outcome) => {
+      prisma.subscription.findUnique.mockResolvedValue(row);
+      expect(await refund()).toBe(outcome);
+      expect(prisma.subscription.update).not.toHaveBeenCalled();
+    });
+
+    it('an unknown pass or user is skipped', async () => {
+      expect(await refund({ passSlug: 'pass-1y' })).toBe(
+        'skipped:unknown_product',
+      );
+      expect(await refund({ userId: undefined })).toBe('skipped:unknown_user');
+    });
+  });
+
+  describe("sync: the store's own record", () => {
+    const future = (days: number) => new Date(Date.now() + days * DAY);
+    const held = (over: Record<string, unknown> = {}) => ({
+      productId: 'pro_monthly',
+      expiresAt: future(20),
+      graceUntil: null,
+      unsubscribedAt: null,
+      billingIssueAt: null,
+      refundedAt: null,
+      storeTransactionId: 'store-tx',
+      sandbox: false,
+      ...over,
+    });
+    beforeEach(() =>
+      entitlements.limitsFor.mockResolvedValue({
+        planSlug: 'pro',
+        capabilities: {},
+        subscription: null,
+      }),
+    );
+
+    it('answers as me and writes nothing when the store cannot be read', async () => {
+      store.subscriptions.mockResolvedValue(null);
+      expect(await svc.sync('u1')).toMatchObject({ planSlug: 'pro' });
+      expect(prisma.subscription.upsert).not.toHaveBeenCalled();
+      expect(prisma.paymentEventLog.create).not.toHaveBeenCalled();
+    });
+
+    it('writes the live subscription the store holds: a purchase whose webhook is late', async () => {
+      const end = future(20);
+      store.subscriptions.mockResolvedValue([
+        held({ productId: 'pro_annual', expiresAt: end, sandbox: true }),
+        held({ productId: 'pass_3d' }),
+        held({ productId: 'something_else' }),
+      ]);
+      prisma.subscription.findUnique.mockResolvedValue(null);
+      await svc.sync('u1');
+      expect(prisma.subscription.upsert.mock.calls[0][0].create).toMatchObject({
+        userId: 'u1',
+        planSlug: 'pro',
+        status: 'ACTIVE',
+        provider: 'REVENUECAT',
+        providerSubscriptionId: 'store-tx',
+        billingCycle: 'ANNUAL',
+        currentPeriodEnd: end,
+        cancelledAt: null,
+      });
+      expect(realtime.events('subscription:changed')).toHaveLength(1);
+      expect(logged()[0]).toMatchObject({
+        type: 'store_sync',
+        userId: 'u1',
+        environment: 'SANDBOX',
+        outcome: 'applied',
+      });
+    });
+
+    it.each([
+      ['auto-renew off', { unsubscribedAt: new Date() }, 'CANCELLED'],
+      [
+        'a failed payment in its grace period',
+        { billingIssueAt: new Date() },
+        'PAST_DUE',
+      ],
+    ])('reads %s as %s', async (_l, over, status) => {
+      const grace = future(3);
+      store.subscriptions.mockResolvedValue([
+        held({ ...over, expiresAt: future(-1), graceUntil: grace }),
+      ]);
+      prisma.subscription.findUnique.mockResolvedValue(null);
+      await svc.sync('u1');
+      const { create } = prisma.subscription.upsert.mock.calls[0][0];
+      expect(create.status).toBe(status);
+      expect(create.currentPeriodEnd).toEqual(grace);
+      expect(create.cancelledAt === null).toBe(status !== 'CANCELLED');
+    });
+
+    it('keeps the id the webhooks know the subscription by', async () => {
+      store.subscriptions.mockResolvedValue([held()]);
+      prisma.subscription.findUnique.mockResolvedValue({
+        id: 'sub-1',
+        userId: 'u1',
+        provider: 'REVENUECAT',
+        billingCycle: 'MONTHLY',
+        status: 'ACTIVE',
+        providerSubscriptionId: 'original-tx',
+        currentPeriodStart: new Date(0),
+        currentPeriodEnd: future(1),
+        passUntil: null,
+      });
+      await svc.sync('u1');
+      expect(prisma.subscription.upsert.mock.calls[0][0].update).toMatchObject({
+        providerSubscriptionId: 'original-tx',
+        currentPeriodStart: new Date(0),
+      });
+    });
+
+    it('ends a subscription only when the store shows it ended', async () => {
+      const row = {
+        id: 'sub-1',
+        userId: 'u1',
+        provider: 'REVENUECAT',
+        billingCycle: 'MONTHLY',
+        status: 'ACTIVE',
+        providerSubscriptionId: 'tx',
+        currentPeriodEnd: future(-1),
+        passUntil: null,
+      };
+      prisma.subscription.findUnique.mockResolvedValue(row);
+      store.subscriptions.mockResolvedValue([
+        held({ expiresAt: future(-1) }),
+        held({ productId: 'pro_annual', refundedAt: new Date() }),
+      ]);
+      await svc.sync('u1');
+      expect(prisma.subscription.update).toHaveBeenCalledWith({
+        where: { id: 'sub-1' },
+        data: { status: 'EXPIRED' },
+      });
+      expect(logged()[0].outcome).toBe('applied');
+    });
+
+    it.each([
+      [
+        'a customer the store does not know',
+        [],
+        { provider: 'REVENUECAT', billingCycle: 'MONTHLY' },
+      ],
+      [
+        'a pass row',
+        [{ productId: 'pro_monthly', expired: true }],
+        { provider: 'REVENUECAT', billingCycle: 'DAYS' },
+      ],
+      [
+        'a web purchase',
+        [{ productId: 'pro_monthly', expired: true }],
+        { provider: 'PAYMOB', billingCycle: 'MONTHLY' },
+      ],
+    ])('changes nothing for %s', async (_l, list, over) => {
+      prisma.subscription.findUnique.mockResolvedValue({
+        id: 'sub-1',
+        userId: 'u1',
+        status: 'ACTIVE',
+        currentPeriodEnd: future(5),
+        passUntil: null,
+        ...over,
+      });
+      store.subscriptions.mockResolvedValue(
+        list.map((l) =>
+          held({ productId: l.productId, expiresAt: future(-1) }),
+        ),
+      );
+      await svc.sync('u1');
+      expect(prisma.subscription.update).not.toHaveBeenCalled();
+      expect(prisma.subscription.upsert).not.toHaveBeenCalled();
+      expect(logged()[0].outcome).toBe('ignored');
+    });
+  });
+
+  describe('admin: preview and the event log', () => {
+    it('turns the payments preview on for one account, and records who did', async () => {
+      prisma.user.update.mockResolvedValue({ id: 'u1', paymentsPreview: true });
+      expect(await svc.setPaymentsPreview('admin', 'u1', true)).toEqual({
+        id: 'u1',
+        paymentsPreview: true,
+      });
+      expect(prisma.user.update).toHaveBeenCalledWith({
+        where: { id: 'u1' },
+        data: { paymentsPreview: true },
+        select: { id: true, paymentsPreview: true },
+      });
+      expect(audit.log).toHaveBeenCalledWith(
+        expect.objectContaining({
+          userId: 'admin',
+          action: 'billing.payments_preview',
+          resourceId: 'u1',
+          metadata: { enabled: true },
+        }),
+      );
+    });
+
+    it('404s for an unknown user and passes other errors on', async () => {
+      prisma.user.update.mockRejectedValueOnce(
+        new Prisma.PrismaClientKnownRequestError('missing', {
+          code: 'P2025',
+          clientVersion: 'test',
+        }),
+      );
+      await expect(
+        svc.setPaymentsPreview('admin', 'nope', true),
+      ).rejects.toMatchObject({ response: { code: 'USER_NOT_FOUND' } });
+      prisma.user.update.mockRejectedValueOnce(new Error('db down'));
+      await expect(svc.setPaymentsPreview('admin', 'u1', true)).rejects.toThrow(
+        'db down',
+      );
+    });
+
+    it('lists payment events newest first, for one user or for everyone', async () => {
+      await svc.paymentEvents('u1', 20);
+      await svc.paymentEvents(undefined, 50);
+      expect(
+        prisma.paymentEventLog.findMany.mock.calls.map((c: [unknown]) => c[0]),
+      ).toEqual([
+        { where: { userId: 'u1' }, orderBy: { createdAt: 'desc' }, take: 20 },
+        { where: undefined, orderBy: { createdAt: 'desc' }, take: 50 },
+      ]);
+    });
+  });
+
   describe('grantProDays', () => {
     const endOf = () =>
       prisma.subscription.upsert.mock.calls[0][0].create
@@ -701,18 +1441,77 @@ describe('SubscriptionService', () => {
       expect((endOf().getTime() - Date.now()) / DAY).toBeCloseTo(3, 2);
     });
 
-    it('only extends the period of an active store subscription', async () => {
+    it('keeps the days beside an active store subscription, whose renewals rewrite the period', async () => {
       const current = new Date(Date.now() + 20 * DAY);
       prisma.subscription.findUnique.mockResolvedValue({
         status: 'ACTIVE',
         provider: 'REVENUECAT',
+        billingCycle: 'MONTHLY',
         currentPeriodEnd: current,
+        passUntil: null,
       });
       await svc.grantProDays('u1', 5, 'r');
       const { update } = prisma.subscription.upsert.mock.calls[0][0];
       expect(update).toEqual({
-        currentPeriodEnd: new Date(current.getTime() + 5 * DAY),
+        passUntil: new Date(current.getTime() + 5 * DAY),
       });
+    });
+
+    it('stacks on pass days already held beside a store subscription', async () => {
+      const pass = new Date(Date.now() + 40 * DAY);
+      prisma.subscription.findUnique.mockResolvedValue({
+        status: 'ACTIVE',
+        provider: 'REVENUECAT',
+        billingCycle: 'ANNUAL',
+        currentPeriodEnd: new Date(Date.now() + 20 * DAY),
+        passUntil: pass,
+      });
+      await svc.grantProDays('u1', 3, 'r');
+      expect(prisma.subscription.upsert.mock.calls[0][0].update).toEqual({
+        passUntil: new Date(pass.getTime() + 3 * DAY),
+      });
+    });
+
+    it('a pass bought from the store is a pass row, not a store subscription', async () => {
+      const current = new Date(Date.now() + 2 * DAY);
+      prisma.subscription.findUnique.mockResolvedValue({
+        status: 'ACTIVE',
+        provider: 'REVENUECAT',
+        billingCycle: 'DAYS',
+        currentPeriodEnd: current,
+        passUntil: null,
+      });
+      await svc.grantProDays('u1', 3, 'r', 'REVENUECAT');
+      expect(prisma.subscription.upsert.mock.calls[0][0].update).toMatchObject({
+        billingCycle: 'DAYS',
+        currentPeriodEnd: new Date(current.getTime() + 3 * DAY),
+        passUntil: null,
+      });
+    });
+
+    it('a pass that has ended grants nothing to stack on, even before the cron marks it', async () => {
+      prisma.subscription.findUnique.mockResolvedValue({
+        status: 'ACTIVE',
+        provider: 'PAYMOB',
+        billingCycle: 'DAYS',
+        currentPeriodEnd: new Date(Date.now() - 3600_000),
+        passUntil: null,
+      });
+      await svc.grantProDays('u1', 3, 'r');
+      expect((endOf().getTime() - Date.now()) / DAY).toBeCloseTo(3, 2);
+    });
+
+    it('records why an admin granted the days', async () => {
+      prisma.subscription.findUnique.mockResolvedValue(null);
+      await svc.adminGrantDays('admin', 'u1', 30, 'early player');
+      expect(audit.log).toHaveBeenCalledWith(
+        expect.objectContaining({
+          metadata: expect.objectContaining({
+            days: 30,
+            reason: 'early player',
+          }),
+        }),
+      );
     });
   });
 
@@ -740,12 +1539,24 @@ describe('SubscriptionService', () => {
   });
 
   describe('reconcile', () => {
-    it('expires periods that ended more than six hours ago, under the cron lock', async () => {
-      (prisma as any).withAdvisoryLock = jest.fn(
+    const locked = () =>
+      ((prisma as any).withAdvisoryLock = jest.fn(
         (_a: number, _b: number, fn: () => Promise<void>) =>
           fn().then(() => true),
-      );
-      prisma.subscription.updateMany.mockResolvedValue({ count: 2 });
+      ));
+
+    it('expires a pass that ended and periods that ended six hours ago, under the cron lock, and tells each user', async () => {
+      locked();
+      prisma.subscription.findMany.mockResolvedValue([
+        { id: 's1', userId: 'u1', planSlug: 'pro', status: 'ACTIVE' },
+        {
+          id: 's2',
+          userId: 'u2',
+          planSlug: 'pro',
+          status: 'CANCELLED',
+          passUntil: new Date(Date.now() + DAY),
+        },
+      ]);
       const before = Date.now();
       await svc.reconcile();
       expect((prisma as any).withAdvisoryLock).toHaveBeenCalledWith(
@@ -753,19 +1564,38 @@ describe('SubscriptionService', () => {
         7,
         expect.any(Function),
       );
-      const arg = prisma.subscription.updateMany.mock.calls[0][0];
-      expect(arg.where.status).toEqual({
-        in: ['ACTIVE', 'CANCELLED', 'PAST_DUE'],
-      });
-      const cutoff = arg.where.currentPeriodEnd.lt.getTime();
+      const { where } = prisma.subscription.findMany.mock.calls[0][0];
+      expect(where.status).toEqual({ in: ['ACTIVE', 'CANCELLED', 'PAST_DUE'] });
+      const [late, pass] = where.OR;
+      const cutoff = late.currentPeriodEnd.lt.getTime();
       expect(before - cutoff).toBeGreaterThanOrEqual(6 * 3600 * 1000 - 5);
       expect(before - cutoff).toBeLessThan(6 * 3600 * 1000 + 1000);
-      expect(arg.data).toEqual({ status: 'EXPIRED' });
+      expect(pass.billingCycle).toBe('DAYS');
+      expect(
+        Math.abs(pass.currentPeriodEnd.lt.getTime() - before),
+      ).toBeLessThan(1000);
+      expect(prisma.subscription.updateMany).toHaveBeenCalledWith({
+        where: { id: { in: ['s1', 's2'] } },
+        data: { status: 'EXPIRED' },
+      });
+      const told = realtime.events('subscription:changed');
+      expect(told.map((e) => e.to)).toEqual(['user:u1', 'user:u2']);
+      expect(told[0].payload).toMatchObject({ status: 'EXPIRED' });
+      // Pass days held beside the ended subscription still grant access.
+      expect(told[1].payload.until).toBeInstanceOf(Date);
+    });
+
+    it('writes nothing when nothing is due', async () => {
+      locked();
+      prisma.subscription.findMany.mockResolvedValue([]);
+      await svc.reconcile();
+      expect(prisma.subscription.updateMany).not.toHaveBeenCalled();
     });
 
     it('does nothing when another instance holds the lock', async () => {
       (prisma as any).withAdvisoryLock = jest.fn().mockResolvedValue(false);
       await svc.reconcile();
+      expect(prisma.subscription.findMany).not.toHaveBeenCalled();
       expect(prisma.subscription.updateMany).not.toHaveBeenCalled();
     });
   });

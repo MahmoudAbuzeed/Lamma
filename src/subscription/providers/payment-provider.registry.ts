@@ -7,6 +7,7 @@ import { PaymobProvider } from './paymob.provider';
 import { coded } from '../../i18n';
 
 const MASTER_FLAG = 'subscription';
+const PREVIEW_PROVIDER: PaymentProviderId = 'REVENUECAT';
 
 @Injectable()
 export class PaymentProviderRegistry {
@@ -39,5 +40,23 @@ export class PaymentProviderRegistry {
     return PAYMENT_PROVIDER_IDS.filter((id) => this.isProviderEnabled(id)).map(
       (id) => ({ id, supportsAutoRenew: this.byId[id]!.supportsAutoRenew }),
     );
+  }
+
+  /**
+   * What one account may buy through. An account on the payments preview gets
+   * the store purchase while the flags are off for everyone else; the hosted
+   * checkout stays behind its flags.
+   */
+  providersFor(preview: boolean) {
+    const enabled = this.enabledProviders();
+    if (!preview || enabled.some((p) => p.id === PREVIEW_PROVIDER))
+      return enabled;
+    return [
+      {
+        id: PREVIEW_PROVIDER,
+        supportsAutoRenew: this.byId[PREVIEW_PROVIDER]!.supportsAutoRenew,
+      },
+      ...enabled,
+    ];
   }
 }

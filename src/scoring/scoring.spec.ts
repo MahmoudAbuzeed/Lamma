@@ -3,6 +3,7 @@ import {
   clampWager,
   closenessFromDistance,
   maxItemPoints,
+  partyPoints,
   scoreItem,
   scorePlay,
   speedMultiplier,
@@ -306,16 +307,17 @@ describe('scoring edge cases', () => {
       timer: { kind: 'perItem', seconds: 30 },
       party: { enabled: true },
     });
-    const input = (isCorrect: boolean, wager?: number) => ({
+    const input = (isCorrect: boolean, wager?: number, finale?: boolean) => ({
       isCorrect,
       latencyMs: 100,
       timeLimitMs: 30_000,
       difficulty: 'HARD' as const,
       streak: 4,
       wager,
+      finale,
     });
 
-    it('pays or charges the stake, ignoring speed, difficulty and streak', () => {
+    it('pays the stake on a main item and charges nothing for a miss, ignoring speed, difficulty and streak', () => {
       expect(scoreItem(input(true, 7), party)).toEqual({
         points: 7,
         speedMult: 1,
@@ -323,11 +325,28 @@ describe('scoring edge cases', () => {
         streakAfter: 0,
       });
       expect(scoreItem(input(false, 7), party)).toEqual({
-        points: -7,
+        points: 0,
         speedMult: 1,
         streakMult: 0,
         streakAfter: 0,
       });
+      expect(Object.is(scoreItem(input(false, 7), party).points, 0)).toBe(true);
+    });
+
+    it('the finale pays or charges its bet', () => {
+      expect(scoreItem(input(true, 9, true), party).points).toBe(9);
+      expect(scoreItem(input(false, 9, true), party).points).toBe(-9);
+      expect(Object.is(scoreItem(input(false, 0, true), party).points, 0)).toBe(
+        true,
+      );
+    });
+
+    it('partyPoints is the same rule', () => {
+      expect(partyPoints(true, 4)).toBe(4);
+      expect(partyPoints(false, 4)).toBe(0);
+      expect(partyPoints(true, 4, true)).toBe(4);
+      expect(partyPoints(false, 4, true)).toBe(-4);
+      expect(partyPoints(false, -3, true)).toBe(0);
     });
 
     it('scores 0 without a stake and never clamps to the wager range', () => {
@@ -338,7 +357,7 @@ describe('scoring edge cases', () => {
       expect(maxItemPoints('HARD', party)).toBe(0);
     });
 
-    it('scorePlay keeps a negative party total', () => {
+    it('scorePlay charges nothing for a missed party item', () => {
       const r = scorePlay(
         [
           {
@@ -358,7 +377,7 @@ describe('scoring edge cases', () => {
         ],
         party,
       );
-      expect(r.score).toBe(-2);
+      expect(r.score).toBe(1);
       expect(r.maxScore).toBe(0);
       expect(r.bestStreak).toBe(0);
     });

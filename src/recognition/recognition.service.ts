@@ -37,6 +37,8 @@ export class RecognitionService {
       candidates: Array<{ text: string; confidence: number }>;
     }>({
       system: HANDWRITING_SYSTEM,
+      purpose: 'handwriting',
+      userId,
       user: `Language hint: ${localeLabel(dto.lang)}. Transcribe the handwriting.`,
       tier: 'light',
       maxTokens: 300,

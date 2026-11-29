@@ -9,6 +9,7 @@ import {
   quizDocumentErrors,
 } from '../kit/quiz-studio';
 import type { QuizDocument } from '../../src/quiz/quiz-document';
+import { approveQuiz } from '../kit/content';
 
 export const COVERS = [
   'GET /studio/quizzes',
@@ -65,12 +66,19 @@ describe('studio quizzes (e2e)', () => {
       throw new Error(`create ${res.status} ${JSON.stringify(res.body)}`);
     return res.body;
   };
-  const published = async (who: Actor, doc: QuizDocument = classicDoc()) => {
+  /** Published and, unless `inReview`, approved by an admin (LAB). */
+  const published = async (
+    who: Actor,
+    doc: QuizDocument = classicDoc(),
+    { inReview = false } = {},
+  ) => {
     const d = await newDraft(who, { doc, format: doc.format });
     const res = await as(who).post(`/studio/quizzes/${d.id}/publish`);
     if (res.status !== 201)
       throw new Error(`publish ${res.status} ${JSON.stringify(res.body)}`);
-    return res.body as Json;
+    if (inReview) return res.body as Json;
+    await approveQuiz(t, d.id);
+    return { ...res.body, status: 'LAB' } as Json;
   };
 
   beforeAll(async () => {
@@ -376,12 +384,19 @@ describe('studio quizzes (e2e)', () => {
       const pub = await as(author).post(`/studio/quizzes/${draft.id}/publish`);
       expect(pub.status).toBe(201);
       expect(pub.body).toMatchObject({
-        status: 'LAB',
+        status: 'REVIEW',
         publishedVersion: 1,
         itemCount: src.items.length,
         estimatedSeconds: 120,
       });
       expect(leaksOf(pub.body.doc)).toEqual([]);
+      // Waiting for the admins: nobody else can open it yet.
+      expectCoded(
+        await as(other).get(`/quizzes/${draft.id}`),
+        404,
+        'QUIZ_NOT_FOUND',
+      );
+      await approveQuiz(t, draft.id);
       const read = await as(other).get(`/quizzes/${draft.id}`);
       expect(read.status).toBe(200);
       expect(leaksOf(read.body.doc)).toEqual([]);
@@ -469,12 +484,14 @@ describe('studio quizzes (e2e)', () => {
 
     let reviewedDoc: QuizDocument;
 
-    it('with the AI on, a first publish goes to REVIEW and the pre-review moves it to LAB', async () => {
+    it('with the AI on, the pre-review leaves notes and an admin lists the quiz', async () => {
       t.ai.respondWith(() => ({ verdict: 'pass', issues: [], summary: 'ok' }));
       reviewedDoc = classicDoc();
       for (const i of reviewedDoc.items)
         i.prompt.text = `${i.prompt.text} ${pid()}`;
-      const pub = await published(await signUp(t), reviewedDoc);
+      const pub = await published(await signUp(t), reviewedDoc, {
+        inReview: true,
+      });
       expect(pub.status).toBe('REVIEW');
       const row = await waitFor(
         () =>
@@ -482,17 +499,31 @@ describe('studio quizzes (e2e)', () => {
             where: { id: pub.id },
             select: { status: true, reviewNotes: true, contentHash: true },
           }),
-        (q) => q.status === 'LAB',
+        (q) => !!q.reviewNotes,
       );
-      expect(row.status).toBe('LAB');
+      expect(row.status).toBe('REVIEW');
       expect(row.contentHash).toMatch(/^[0-9a-f]{64}$/);
       expect((row.reviewNotes as Json).ai.verdict).toBe('pass');
+      expect((row.reviewNotes as Json).verdict).toBe('pass');
       expect((row.reviewNotes as Json).duplicateOf).toBeUndefined();
+
+      const admin = await asAdmin(t);
+      const queue = await as(admin).get('/admin/review-queue');
+      expect(queue.body.items.map((q: Json) => q.id)).toContain(pub.id);
+      const item = await as(admin).get(`/admin/review-queue/${pub.id}`);
+      expect(item.status).toBe(200);
+      expect(item.body.doc.items[0].answer.canonical).toBe(
+        reviewedDoc.items[0].answer!.canonical,
+      );
+      await approveQuiz(t, pub.id);
+      expect((await as(other).get(`/quizzes/${pub.id}`)).status).toBe(200);
     });
 
     it('a pre-review flags a duplicate of a live quiz even when the AI passes it', async () => {
       t.ai.respondWith(() => ({ verdict: 'pass', issues: [] }));
-      const pub = await published(await signUp(t), reviewedDoc);
+      const pub = await published(await signUp(t), reviewedDoc, {
+        inReview: true,
+      });
       const row = await waitFor(
         () =>
           t.prisma.quiz.findUniqueOrThrow({
@@ -502,6 +533,7 @@ describe('studio quizzes (e2e)', () => {
         (q) => !!q.reviewNotes,
       );
       expect(row.status).toBe('REVIEW');
+      expect((row.reviewNotes as Json).verdict).toBe('flag');
       expect((row.reviewNotes as Json).duplicateOf.id).toEqual(
         expect.any(String),
       );
@@ -512,7 +544,9 @@ describe('studio quizzes (e2e)', () => {
         verdict: 'flag',
         issues: [{ itemId: 'i1', kind: 'factual', note: 'wrong' }],
       }));
-      const pub = await published(await signUp(t), classicDoc(5));
+      const pub = await published(await signUp(t), classicDoc(5), {
+        inReview: true,
+      });
       const row = await waitFor(
         () =>
           t.prisma.quiz.findUniqueOrThrow({

@@ -29,7 +29,11 @@ export type NormalizedEventType =
   | 'subscription_updated'
   | 'subscription_cancelled'
   | 'subscription_expired'
+  | 'subscription_transferred'
   | 'daypass_paid'
+  | 'daypass_refunded'
+  // Not a provider event: the server read the store's record itself.
+  | 'store_sync'
   | 'unhandled';
 
 export interface NormalizedSubscriptionEvent {
@@ -45,6 +49,18 @@ export interface NormalizedSubscriptionEvent {
   status?: string;
   currentPeriodEnd?: Date | null;
   isInitialPayment?: boolean;
+  /** The provider's id for this event, the same on every retry of it. */
+  eventId?: string;
+  /** The provider's own name for the event, kept for the log. */
+  rawType?: string;
+  productId?: string;
+  /** `SANDBOX` or `PRODUCTION`, where the provider says. */
+  environment?: string;
+  price?: number;
+  currency?: string;
+  /** A transfer names only who lost the purchases and who holds them now. */
+  transferredFrom?: string[];
+  transferredTo?: string[];
   raw: unknown;
 }
 

@@ -45,6 +45,9 @@ model User {
   trustLevel              Int       @default(0)
   xp                      Int       @default(0)
   coins                   Int       @default(0)
+  // Sees and may use the store purchase while the payment flags are off for
+  // everyone else: testers and the store's review account.
+  paymentsPreview         Boolean   @default(false)
   pushEnabled             Boolean   @default(true)
   leaguesEnabled          Boolean   @default(true)
   signupSource            String?
@@ -102,10 +105,40 @@ model Subscription {
   currentPeriodStart     DateTime
   currentPeriodEnd       DateTime
   cancelledAt            DateTime?
+  // Pass or granted days held beside a store subscription, whose renewals and
+  // expiry rewrite the period above. Paid while either lies in the future.
+  passUntil              DateTime?
   createdAt              DateTime           @default(now())
   updatedAt              DateTime           @updatedAt
 
   @@unique([provider, providerSubscriptionId])
+}
+
+/// Every payment webhook as it arrived and what was done with it. Append-only:
+/// the only purchase history (Subscription holds the current state), and where
+/// an event that matched no user or product is found again.
+model PaymentEventLog {
+  id          String          @id @default(uuid())
+  provider    PaymentProvider
+  // The provider's own id for the event, when it sends one.
+  eventId     String?
+  // The provider's event name, then what it was read as.
+  rawType     String?
+  type        String
+  // No relation: an event may name a user this database has never had.
+  userId      String?
+  productId   String?
+  environment String?
+  price       Float?
+  currency    String?
+  // applied | duplicate | ignored | skipped:<why> | failed:<message>
+  outcome     String
+  payload     Json
+  createdAt   DateTime        @default(now())
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([provider, eventId])
+  @@index([createdAt(sort: Desc)])
 }
 
 /// One-time purchases a webhook has already applied, so a provider retry or a

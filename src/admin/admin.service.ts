@@ -253,6 +253,8 @@ export class AdminService {
         lang: true,
         reviewNotes: true,
         publishedVersion: true,
+        itemCount: true,
+        coverMediaId: true,
         updatedAt: true,
         author: {
           select: { id: true, name: true, username: true, trustLevel: true },
@@ -265,6 +267,41 @@ export class AdminService {
       items: page,
       nextCursor: hasMore ? page[page.length - 1].id : null,
     };
+  }
+
+  /**
+   * A quiz waiting for review as the admins read it: the published document
+   * with its answers, and the AI's notes.
+   */
+  async reviewItem(quizId: string) {
+    const quiz = await this.prisma.quiz.findUnique({
+      where: { id: quizId },
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        format: true,
+        lang: true,
+        status: true,
+        reviewNotes: true,
+        publishedVersion: true,
+        itemCount: true,
+        coverMediaId: true,
+        updatedAt: true,
+        author: {
+          select: { id: true, name: true, username: true, trustLevel: true },
+        },
+      },
+    });
+    if (!quiz || quiz.status === 'REMOVED')
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
+    const version = await this.prisma.quizVersion.findUnique({
+      where: {
+        quizId_version: { quizId, version: quiz.publishedVersion },
+      },
+      select: { doc: true },
+    });
+    return { ...quiz, doc: version?.doc ?? null };
   }
 
   async audits(action?: string, userId?: string, cursor?: string, limit = 50) {

@@ -549,14 +549,17 @@ export class AuthService {
     // throttle bounds how fast guests can be made.
     const id = crypto.randomUUID();
     const email = `guest+${id}@guest.invalid`;
+    const locale = dto.locale ?? ctx.locale ?? DEFAULT_LOCALE;
+    // A number keeps two unnamed guests at one table apart.
+    const unnamed = `${locale.startsWith('ar') ? 'ضيف' : 'Guest'} ${crypto.randomInt(1000, 10000)}`;
     const user = await this.prisma.user.create({
       data: {
         id,
         email,
         normalizedEmail: email,
         password: await bcrypt.hash(crypto.randomBytes(32).toString('hex'), 10),
-        name: dto.name?.trim() || 'Guest',
-        locale: dto.locale ?? ctx.locale ?? DEFAULT_LOCALE,
+        name: dto.name?.trim() || unnamed,
+        locale,
         country: dto.country?.toUpperCase(),
         isGuest: true,
         isEmailVerified: true,
@@ -875,18 +878,26 @@ export class AuthService {
       );
     } else {
       this.assertNotBanned(user);
-      const patch: {
-        isEmailVerified?: boolean;
-        googleId?: string;
-        appleId?: string;
-      } = {};
-      if (!user.isEmailVerified) patch.isEmailVerified = true;
-      if (!user[p.providerField]) Object.assign(patch, providerWhere);
-      if (Object.keys(patch).length > 0) {
+      // An unconfirmed email sign-up may have been made by someone else with
+      // this address. The provider has just proven who owns it, so the
+      // password typed at that sign-up must stop working.
+      if (!user.isEmailVerified) {
+        await this.prisma.user.update({
+          where: { id: user.id },
+          data: {
+            isEmailVerified: true,
+            password: await bcrypt.hash(
+              crypto.randomBytes(32).toString('hex'),
+              10,
+            ),
+          },
+        });
+      }
+      if (!user[p.providerField]) {
         try {
           await this.prisma.user.update({
             where: { id: user.id },
-            data: patch,
+            data: providerWhere,
           });
         } catch {
           // A provider-id clash is not expected; proceed with login.

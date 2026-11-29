@@ -19,9 +19,14 @@ export class PickDto {
 }
 
 export class ModerateStatusDto {
-  @IsIn(['LAB', 'UNLISTED', 'REMOVED'])
-  status: Extract<QuizStatus, 'LAB' | 'UNLISTED' | 'REMOVED'>;
+  /**
+   * `LAB` approves (listed); `PRIVATE` declines a player's quiz back to its
+   * author's own rooms; `UNLISTED` and `REMOVED` hide it.
+   */
+  @IsIn(['LAB', 'PRIVATE', 'UNLISTED', 'REMOVED'])
+  status: Extract<QuizStatus, 'LAB' | 'PRIVATE' | 'UNLISTED' | 'REMOVED'>;
 
+  /** Shown to the author when a quiz waiting for review is declined. */
   @IsOptional()
   @IsString()
   @MaxLength(300)

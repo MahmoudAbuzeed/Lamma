@@ -45,6 +45,7 @@ import {
   ImageSuggestDto,
 } from './dto/studio.dto';
 import { coded, localeLabel, toLocale } from '../i18n';
+import { recordServerEvent } from '../analytics/server-events';
 
 export { contentHash } from './draft-coerce';
 
@@ -109,6 +110,7 @@ export class StudioService {
           items: Array<{ id: string; aliases: string[] }>;
         }>({
           system: ALIASES_SYSTEM,
+          purpose: 'aliases',
           user: JSON.stringify({
             lang,
             items: byId.map((it) => ({
@@ -158,6 +160,7 @@ export class StudioService {
       clues: Array<{ id: string; clue: string }>;
     }>({
       system: CLUES_SYSTEM,
+      purpose: 'clues',
       user: JSON.stringify({
         lang: toLocale(dto.lang),
         theme: dto.theme ?? null,
@@ -194,6 +197,7 @@ export class StudioService {
       notes?: string;
     }>({
       system: IMAGE_SUGGEST_SYSTEM,
+      purpose: 'image_suggest',
       user: JSON.stringify({
         lang: toLocale(dto.lang),
         context: dto.context ?? null,
@@ -241,6 +245,7 @@ export class StudioService {
   async importPhoto(dto: PhotoImportDto): Promise<{ items: ParsedItem[] }> {
     const { data } = await this.ai.generateJson<{ items: ParsedItem[] }>({
       system: PHOTO_SYSTEM,
+      purpose: 'photo_import',
       user: `Language hint: ${localeLabel(dto.lang)}. Extract the list.`,
       tier: 'standard',
       maxTokens: 4000,
@@ -352,6 +357,7 @@ export class StudioService {
     const { data, usage } = await this.ai
       .generateJson<QuizDocument>({
         system: DRAFT_SYSTEM,
+        purpose: 'draft',
         user: draftUserPrompt({
           format: quiz.format,
           topic: dto.topic,
@@ -435,6 +441,7 @@ export class StudioService {
     if (used === 1) await this.redis.client.expire(key, 36 * 3600);
     if (used > limit) {
       await this.redis.client.decr(key);
+      recordServerEvent(this.prisma, 'ai_draft_quota', userId, { limit });
       throw new ForbiddenException(coded('AI_DRAFT_QUOTA', { limit }));
     }
     return key;
@@ -516,6 +523,7 @@ export class StudioService {
         summary?: string;
       }>({
         system: PRE_REVIEW_SYSTEM,
+        purpose: 'pre_review',
         user: `Title: ${row.quiz.title}\nLocale: ${row.quiz.lang}\nDocument:\n${JSON.stringify(doc).slice(0, 60_000)}`,
         tier: 'standard',
         maxTokens: 2000,
@@ -527,12 +535,13 @@ export class StudioService {
       // AI trouble never blocks a creator: publish and leave a note.
       notes.aiError = (err as Error).message;
     }
+    // Notes for the admins only: listing a quiz is their decision.
+    notes.verdict = verdict;
     await this.prisma.quiz.update({
       where: { id: quizId },
       data: {
         contentHash: hash,
         reviewNotes: notes as Prisma.InputJsonValue,
-        status: verdict === 'pass' ? 'LAB' : 'REVIEW',
       },
     });
     this.logger.log(`pre-review ${quizId} v${version}: ${verdict}`);

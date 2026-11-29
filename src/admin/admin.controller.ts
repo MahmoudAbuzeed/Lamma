@@ -69,6 +69,11 @@ export class AdminController {
     return this.admin.reviewQueue(cursor);
   }
 
+  @Get('review-queue/:id')
+  reviewItem(@Param('id') id: string) {
+    return this.admin.reviewItem(id);
+  }
+
   @Get('audit')
   audits(
     @Query('action') action?: string,

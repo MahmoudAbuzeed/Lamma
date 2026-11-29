@@ -1,7 +1,12 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { AiService } from './ai.service';
 import { AiUnavailableException } from '../common/exceptions/ai-unavailable.exception';
-import { makeConfig, makeFlags } from '../../test/kit/mocks';
+import {
+  makeConfig,
+  makeFlags,
+  makePrisma,
+  PrismaMock,
+} from '../../test/kit/mocks';
 
 const mockCreate = jest.fn();
 jest.mock('@anthropic-ai/sdk', () => ({
@@ -23,14 +28,16 @@ const opts = { system: 'sys', user: 'hello' };
 
 describe('AiService', () => {
   let flags: ReturnType<typeof makeFlags>;
+  let prisma: PrismaMock;
   let nowSpy: jest.SpyInstance<number, []>;
   let now: number;
   const make = (env: Record<string, unknown> = { ANTHROPIC_API_KEY: 'k' }) =>
-    new AiService(makeConfig(env) as never, flags as never);
+    new AiService(makeConfig(env) as never, flags as never, prisma as never);
 
   beforeEach(() => {
     jest.clearAllMocks();
     flags = makeFlags();
+    prisma = makePrisma();
     now = 1_800_000_000_000;
     nowSpy = jest.spyOn(Date, 'now').mockImplementation(() => now);
     mockCreate.mockResolvedValue(reply('ok'));
@@ -137,6 +144,44 @@ describe('AiService', () => {
         cacheWrite: 3,
       });
       expect(ai.recentUsage()).toEqual([usage]);
+    });
+
+    it('records each call as a server event with its purpose and tokens', async () => {
+      mockCreate.mockResolvedValueOnce(
+        reply('ok', { cache_read_input_tokens: 7 }),
+      );
+      const ai = make();
+      await ai.generateText({ ...opts, purpose: 'draft', userId: 'u1' });
+      await ai.generateText(opts);
+      const rows = prisma.clientEvent.create.mock.calls.map(
+        (c: [{ data: Record<string, unknown> }]) => c[0].data,
+      );
+      expect(rows).toEqual([
+        {
+          userId: 'u1',
+          name: 'srv.ai_call',
+          props: {
+            purpose: 'draft',
+            model: 'claude-sonnet-5-5',
+            inputTokens: 10,
+            outputTokens: 5,
+            cacheRead: 7,
+            cacheWrite: 0,
+          },
+          ts: expect.any(Date),
+        },
+        expect.objectContaining({
+          userId: null,
+          props: expect.objectContaining({ purpose: 'other' }),
+        }),
+      ]);
+    });
+
+    it('a failed event write never fails the call', async () => {
+      prisma.clientEvent.create.mockRejectedValue(new Error('db down'));
+      await expect(make().generateText(opts)).resolves.toMatchObject({
+        text: 'ok',
+      });
     });
 
     it('keeps a bounded usage history', async () => {

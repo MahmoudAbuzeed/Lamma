@@ -19,7 +19,8 @@ describe('SubscriptionController', () => {
     const provider = makeProvider(valid);
     const registry = { get: jest.fn(() => provider) };
     const subscriptions = {
-      handleProviderWebhook: jest.fn().mockResolvedValue(undefined),
+      handleProviderWebhook: jest.fn().mockResolvedValue('applied'),
+      sync: jest.fn().mockResolvedValue({ planSlug: 'pro' }),
       checkout: jest.fn().mockResolvedValue({ checkoutUrl: 'u' }),
       checkoutDayPass: jest.fn().mockResolvedValue({ checkoutUrl: 'p' }),
     };
@@ -91,7 +92,11 @@ describe('SubscriptionController', () => {
       const body = { event: { type: 'X' } };
       await expect(
         ctl.webhook('revenuecat', req({ authorization: 's' }, raw), body),
-      ).resolves.toEqual({ received: true, type: 'daypass_paid' });
+      ).resolves.toEqual({
+        received: true,
+        type: 'daypass_paid',
+        outcome: 'applied',
+      });
       expect(provider.verifyWebhookSignature).toHaveBeenCalledWith(
         raw,
         { authorization: 's' },
@@ -155,10 +160,25 @@ describe('SubscriptionController', () => {
   });
 });
 
+describe('SubscriptionController sync', () => {
+  it("reads the caller's own subscription from the store", async () => {
+    const subscriptions = {
+      sync: jest.fn().mockResolvedValue({ planSlug: 'pro' }),
+    };
+    const ctl = new SubscriptionController(subscriptions as any, {} as any);
+    await expect(ctl.sync('u1')).resolves.toEqual({ planSlug: 'pro' });
+    expect(subscriptions.sync).toHaveBeenCalledWith('u1');
+  });
+});
+
 describe('AdminBillingController', () => {
   const build = () => {
     const subscriptions = {
       adminGrantDays: jest.fn().mockResolvedValue({ status: 'ACTIVE' }),
+      setPaymentsPreview: jest
+        .fn()
+        .mockResolvedValue({ id: 'u1', paymentsPreview: true }),
+      paymentEvents: jest.fn().mockResolvedValue([]),
     };
     const entitlements = {
       setCapability: jest.fn().mockResolvedValue({ enabled: true }),
@@ -181,8 +201,48 @@ describe('AdminBillingController', () => {
       'admin-1',
       'u1',
       7,
+      undefined,
+    );
+    await ctl.grant('admin-1', 'u1', { days: 30, reason: 'early player' });
+    expect(subscriptions.adminGrantDays).toHaveBeenLastCalledWith(
+      'admin-1',
+      'u1',
+      30,
+      'early player',
     );
   });
+
+  it('sets the payments preview of one account as the calling admin', async () => {
+    const { ctl, subscriptions } = build();
+    await expect(
+      ctl.preview('admin-1', 'u1', { enabled: true }),
+    ).resolves.toEqual({ id: 'u1', paymentsPreview: true });
+    expect(subscriptions.setPaymentsPreview).toHaveBeenCalledWith(
+      'admin-1',
+      'u1',
+      true,
+    );
+  });
+
+  it.each([
+    [undefined, undefined, undefined, 50],
+    ['u1', '20', 'u1', 20],
+    ['', '9999', undefined, 200],
+    ['u1', '-4', 'u1', 1],
+    ['u1', 'abc', 'u1', 50],
+  ])(
+    'lists payment events (userId %p, limit %p)',
+    async (userId, limit, wantUser, wantLimit) => {
+      const { ctl, subscriptions } = build();
+      await (limit === undefined
+        ? ctl.events(userId)
+        : ctl.events(userId, limit));
+      expect(subscriptions.paymentEvents).toHaveBeenCalledWith(
+        wantUser,
+        wantLimit,
+      );
+    },
+  );
 
   it('rejects unknown capabilities and plans', () => {
     const { ctl, entitlements } = build();

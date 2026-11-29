@@ -107,6 +107,14 @@ describe('StreakService', () => {
           freezesUsedThisWeek: 2,
         }),
       );
+      expect(prisma.clientEvent.create).toHaveBeenCalledWith({
+        data: {
+          userId: 'u1',
+          name: 'srv.streak_freeze_used',
+          props: { streak: 6, freezesLeft: 0 },
+          ts: expect.any(Date),
+        },
+      });
     });
 
     it('one missed day without a freeze resets to 1', async () => {
@@ -115,6 +123,23 @@ describe('StreakService', () => {
       );
       expect(r.currentStreak).toBe(1);
       expect(r.freezeApplied).toBe(false);
+      expect(prisma.clientEvent.create).toHaveBeenCalledWith({
+        data: {
+          userId: 'u1',
+          name: 'srv.streak_lost',
+          props: { streak: 5, missedDays: 1, freezesLeft: 0 },
+          ts: expect.any(Date),
+        },
+      });
+    });
+
+    it('records no event for a kept streak, a first day or a streak of one', async () => {
+      await tick(streakRow({ lastActiveDay: day('2026-11-02') }));
+      await tick(streakRow({ currentStreak: 0, longestStreak: 0 }));
+      await tick(
+        streakRow({ currentStreak: 1, lastActiveDay: day('2026-10-20') }),
+      );
+      expect(prisma.clientEvent.create).not.toHaveBeenCalled();
     });
 
     it('two missed days reset even with freezes banked', async () => {

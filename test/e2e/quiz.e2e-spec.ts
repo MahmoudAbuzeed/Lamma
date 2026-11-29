@@ -11,7 +11,7 @@ import {
   quizDocumentErrors,
   wrongPayload,
 } from '../kit/quiz-studio';
-import { expectCategoryRef } from '../kit/content';
+import { approveQuiz, expectCategoryRef } from '../kit/content';
 import {
   computeAnswerKeys,
   sanitizeDocument,
@@ -1122,6 +1122,7 @@ describe('quiz (e2e)', () => {
         `/studio/quizzes/${quizId}/publish`,
       );
       expect(pub.status).toBe(201);
+      await approveQuiz(t, quizId);
     });
 
     afterEach(() => t.ai.respondWith(null));

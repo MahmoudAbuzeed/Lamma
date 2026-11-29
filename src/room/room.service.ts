@@ -17,6 +17,7 @@ import { PushService } from '../push/push.service';
 import { CallRoomsService } from '../livekit/call-rooms.service';
 import { CreateRoomDto, RoomSettingsDto } from './dto/room.dto';
 import { coded, DEFAULT_LOCALE, toLocale } from '../i18n';
+import { recordServerEvent } from '../analytics/server-events';
 import { voiceById } from '../tts/voices';
 import type { DifficultyChoice } from '../mode/difficulty';
 import type { PartyFlow } from '../mode/mode-rules';
@@ -439,10 +440,14 @@ export class RoomService {
       ).length;
       const matchRunning = room.status === 'IN_MATCH';
       let role: MemberRole = 'PLAYER';
-      if (
-        players >= this.playerSeats(settings) ||
-        (matchRunning && !settings.allowLateJoin)
-      )
+      const seats = this.playerSeats(settings);
+      if (players >= seats)
+        recordServerEvent(this.prisma, 'room_seats_full', room.hostUserId, {
+          roomId,
+          seats,
+          noLimit: settings.maxPlayers === null,
+        });
+      if (players >= seats || (matchRunning && !settings.allowLateJoin))
         role = 'SPECTATOR';
       if (role === 'SPECTATOR' && spectators >= settings.maxSpectators)
         throw new ForbiddenException(coded('ROOM_FULL'));

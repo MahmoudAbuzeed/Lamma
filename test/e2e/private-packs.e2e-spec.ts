@@ -3,6 +3,7 @@ import { Actor, client, signUp } from '../kit/actors';
 import { GameClient } from '../kit/socket';
 import { fastPhases, openRoom, quiesce } from '../kit/live';
 import { classicDoc } from '../kit/quiz-studio';
+import { approveQuiz } from '../kit/content';
 
 export const COVERS = ['POST /studio/quizzes/{id}/visibility'];
 
@@ -108,17 +109,31 @@ describe('private packs (e2e)', () => {
     expect(refused.body.code).toBe('QUIZ_NOT_FOUND');
   });
 
-  it('goes public through review, and back to private from LAB', async () => {
+  it('goes public once an admin approves it, and back to private from LAB', async () => {
     const quiz = await pack('private');
     const pub = await as(maker).post(`/studio/quizzes/${quiz.id}/visibility`, {
       visibility: 'public',
     });
     expect(pub.status).toBe(201);
-    expect(['REVIEW', 'LAB']).toContain(pub.body.status);
+    expect(pub.body.status).toBe('REVIEW');
     expect(pub.body.publishedAt).not.toBeNull();
+    expect((await as(stranger).get(`/quizzes/${quiz.id}`)).status).toBe(404);
+    const waiting = await as(stranger).get(
+      '/quizzes?source=community&limit=50',
+    );
+    expect(waiting.body.items.map((q: Json) => q.id)).not.toContain(quiz.id);
 
-    const listed = await as(stranger).get(`/quizzes/${quiz.id}`);
-    if (pub.body.status === 'LAB') expect(listed.status).toBe(200);
+    await approveQuiz(t, quiz.id);
+    expect((await as(stranger).get(`/quizzes/${quiz.id}`)).status).toBe(200);
+    const listed = await as(stranger).get(
+      '/quizzes?source=community&sort=new&limit=50',
+    );
+    const card = listed.body.items.find((q: Json) => q.id === quiz.id);
+    expect(card).toMatchObject({ plays: 0, author: { id: maker.id } });
+    // Lamma's own catalogue is never among the players' packs.
+    expect(
+      listed.body.items.some((q: Json) => q.author.username === 'lamma'),
+    ).toBe(false);
 
     const priv = await as(maker).post(`/studio/quizzes/${quiz.id}/visibility`, {
       visibility: 'private',

@@ -230,6 +230,7 @@ function harness(
     redis,
     audit,
     media,
+    entitlements,
     doc,
     meta,
   };
@@ -658,15 +659,17 @@ describe('QuizService', () => {
       expect(h.queues.add).not.toHaveBeenCalled();
     });
 
-    it('a first publish goes to LAB without AI and to REVIEW with a pre-review job when AI is on', async () => {
+    it('a first publish waits for the admins; the AI only reads it when it is on', async () => {
       const lab = harness({ quiz: { status: 'DRAFT', publishedAt: null } });
       await lab.service.publish('author', 'q1');
       const labData = (lab.prisma.quiz.update as jest.Mock).mock.calls[0][0]
         .data;
-      expect(labData.status).toBe('LAB');
+      expect(labData.status).toBe('REVIEW');
       expect(labData.publishedAt).toBeInstanceOf(Date);
       expect(labData.estimatedSeconds).toBe(120);
       expect(lab.gamification.onPublish).toHaveBeenCalledWith('author');
+      // AI off: still REVIEW, and no job.
+      expect(lab.queues.add).not.toHaveBeenCalled();
       const created = (lab.prisma.quizVersion.create as jest.Mock).mock
         .calls[0][0].data;
       expect(created).toMatchObject({ quizId: 'q1', version: 3 });
@@ -701,6 +704,26 @@ describe('QuizService', () => {
       await flagOff.service.publish('author', 'q1');
       expect(
         (flagOff.prisma.quiz.update as jest.Mock).mock.calls[0][0].data.status,
+      ).toBe('REVIEW');
+      expect(flagOff.queues.add).not.toHaveBeenCalled();
+    });
+
+    it('new questions on an approved quiz wait for the admins again', async () => {
+      const h = harness({ quiz: { status: 'LAB' } });
+      await h.service.publish('author', 'q1');
+      expect(
+        (h.prisma.quiz.update as jest.Mock).mock.calls[0][0].data.status,
+      ).toBe('REVIEW');
+    });
+
+    it("an admin's own quiz is listed at once", async () => {
+      const h = harness({
+        quiz: { status: 'DRAFT', publishedAt: null },
+        user: { isGuest: false, country: 'EG', trustLevel: 3, isAdmin: true },
+      });
+      await h.service.publish('author', 'q1');
+      expect(
+        (h.prisma.quiz.update as jest.Mock).mock.calls[0][0].data.status,
       ).toBe('LAB');
     });
   });
@@ -722,6 +745,18 @@ describe('QuizService', () => {
         lang: 'ar-EG',
       });
       expect(where.status.in).not.toContain('PRIVATE');
+    });
+
+    it("lists only players' packs for the community, most played first", async () => {
+      const h = harness();
+      (h.prisma.quiz.findMany as jest.Mock).mockResolvedValue([]);
+      await h.service.list({ source: 'community', sort: 'popular' } as never);
+      const args = (h.prisma.quiz.findMany as jest.Mock).mock.calls[0][0];
+      expect(args.where.author).toEqual({
+        username: { notIn: ['lamma', 'lamma_ai'] },
+      });
+      expect(args.where.status.in).not.toContain('PRIVATE');
+      expect(args.orderBy[0]).toEqual({ plays: 'desc' });
     });
   });
 
@@ -756,6 +791,14 @@ describe('QuizService', () => {
         'PRIVATE_QUIZ_CAP',
       );
       expect(body.params).toEqual({ limit: PRIVATE_QUIZ_CAP });
+      expect(h.prisma.clientEvent.create).toHaveBeenCalledWith({
+        data: {
+          userId: 'author',
+          name: 'srv.private_pack_cap',
+          props: { limit: PRIVATE_QUIZ_CAP },
+          ts: expect.any(Date),
+        },
+      });
     });
 
     it('re-publishing a private pack keeps it private, whatever is asked', async () => {
@@ -781,6 +824,14 @@ describe('QuizService', () => {
         version: 1,
       });
       expect(h.gamification.onPublish).toHaveBeenCalledWith('author');
+
+      // Without the AI it still waits for the admins.
+      const noAi = harness({ quiz: { status: 'PRIVATE', publishedAt: null } });
+      await noAi.service.setVisibility('author', 'q1', 'public');
+      expect(
+        (noAi.prisma.quiz.update as jest.Mock).mock.calls[0][0].data.status,
+      ).toBe('REVIEW');
+      expect(noAi.queues.add).not.toHaveBeenCalled();
 
       const full = harness({ quiz: { status: 'PRIVATE', publishedAt: null } });
       (full.prisma.quiz.count as jest.Mock).mockResolvedValue(5);
@@ -1589,6 +1640,36 @@ describe('QuizService', () => {
         locked: 'creatorAnalytics',
         days: 30,
       });
+    });
+
+    it('keeps the detail for an author whose plan grants it, and for everyone while nothing is sold', async () => {
+      const stub = (h: ReturnType<typeof harness>) => {
+        h.prisma.quizPlay.aggregate = jest.fn().mockResolvedValue({
+          _count: { _all: 0 },
+          _avg: { durationMs: null, score: null },
+        });
+        h.prisma.quizPlay.groupBy = jest.fn().mockResolvedValue([]);
+        h.prisma.match.count = jest.fn().mockResolvedValue(0);
+        h.prisma.quizPlay.findMany = jest.fn().mockResolvedValue([]);
+      };
+      const granted = harness({ flags: { subscription: true } });
+      stub(granted);
+      granted.entitlements.has.mockResolvedValue(true);
+      expect(
+        (await granted.service.analytics('author', 'q1', {})).locked,
+      ).toBeNull();
+      expect(granted.entitlements.has).toHaveBeenCalledWith(
+        'author',
+        'creatorAnalytics',
+      );
+
+      // No flag row at all is "nothing is sold", never a lock.
+      const unsold = harness();
+      stub(unsold);
+      unsold.entitlements.has.mockResolvedValue(false);
+      expect(
+        (await unsold.service.analytics('author', 'q1', {})).locked,
+      ).toBeNull();
     });
   });
 });

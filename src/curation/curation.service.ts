@@ -8,6 +8,7 @@ import { PickType, Prisma, QuizStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
 import { AiService } from '../ai/ai.service';
+import { PushService } from '../push/push.service';
 import { runInBackground } from '../common/utils/run-in-background';
 import {
   ApplyCuratorDto,
@@ -45,6 +46,7 @@ export class CurationService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly ai: AiService,
+    private readonly push: PushService,
   ) {}
 
   // ─── Roles ────────────────────────────────────────────────────────
@@ -92,6 +94,7 @@ export class CurationService {
       where: { id: quizId },
       select: {
         id: true,
+        title: true,
         status: true,
         categoryId: true,
         subcategoryId: true,
@@ -256,7 +259,14 @@ export class CurationService {
   // ─── Moderation and assignments (admin) ───────────────────────────
 
   async moderate(adminId: string, quizId: string, dto: ModerateStatusDto) {
-    await this.quizForCuration(quizId);
+    const quiz = await this.quizForCuration(quizId);
+    // Back to private is for a player's quiz the curators never picked.
+    if (
+      dto.status === 'PRIVATE' &&
+      quiz.status !== 'REVIEW' &&
+      quiz.status !== 'LAB'
+    )
+      throw new BadRequestException(coded('QUIZ_CURATED'));
     await this.prisma.quiz.update({
       where: { id: quizId },
       data: {
@@ -274,7 +284,33 @@ export class CurationService {
       }),
       'audit.moderate',
     );
+    if (quiz.status === 'REVIEW')
+      runInBackground(
+        this.tellAuthor(quiz.authorId, quizId, quiz.title, dto),
+        'push.moderate',
+      );
     return { status: dto.status };
+  }
+
+  /** The admins' decision on a quiz that waited for them. */
+  private async tellAuthor(
+    authorId: string,
+    quizId: string,
+    title: string,
+    dto: ModerateStatusDto,
+  ) {
+    const approved = dto.status === 'LAB';
+    const reason = dto.reason?.trim();
+    await this.push.send(authorId, {
+      kind: approved ? 'quiz_approved' : 'quiz_declined',
+      vars: { title },
+      ...(!approved && reason && { bodyOverride: reason }),
+      data: {
+        quizId,
+        status: dto.status,
+        ...(!approved && reason && { reason }),
+      },
+    });
   }
 
   private async assertUser(userId: string) {
@@ -447,6 +483,7 @@ export class CurationService {
     if (!quiz) return;
     const { data } = await this.ai.generateJson<Record<string, unknown>>({
       system: REPORT_SYSTEM,
+      purpose: 'report_triage',
       user: `Reason: ${report.reason}\nDetails: ${report.details ?? ''}\nQuiz: ${quiz.title}\n${JSON.stringify(quiz.versions[0]?.doc ?? {}).slice(0, 20_000)}`,
       tier: 'light',
       maxTokens: 300,

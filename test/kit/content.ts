@@ -1,7 +1,7 @@
 import { randomBytes } from 'crypto';
 import type { Response } from 'supertest';
 import type { TestApp } from './app';
-import { Actor, client } from './actors';
+import { Actor, asAdmin, client } from './actors';
 
 export interface Taxonomy {
   categories: Array<Record<string, any>>;
@@ -57,6 +57,8 @@ export function classicDoc(n = 3) {
 }
 
 export interface PublishOptions {
+  /** Leave it waiting for the admins instead of approving it. */
+  inReview?: boolean;
   title?: string;
   lang?: string;
   subcategory?: string;
@@ -64,9 +66,20 @@ export interface PublishOptions {
   description?: string;
 }
 
+/** An admin approves a quiz waiting for review, as the admin app does. */
+export async function approveQuiz(t: TestApp, quizId: string): Promise<void> {
+  const admin = await asAdmin(t);
+  const res = await client(t, admin).post(
+    `/admin/curation/quizzes/${quizId}/status`,
+    { status: 'LAB' },
+  );
+  if (res.status !== 201)
+    throw new Error(`approve ${res.status} ${JSON.stringify(res.body)}`);
+}
+
 /**
  * Creates, fills and publishes a CLASSIC quiz through the studio API, the way
- * a creator does. Without an AI provider the first publish lands in LAB.
+ * a creator does, and has an admin approve it (LAB) unless `inReview`.
  */
 export async function publishQuiz(
   t: TestApp,
@@ -96,7 +109,9 @@ export async function publishQuiz(
   const pub = await c.post(`/studio/quizzes/${draft.body.id}/publish`);
   if (pub.status !== 201)
     throw new Error(`publish ${pub.status} ${JSON.stringify(pub.body)}`);
-  return { ...pub.body, id: draft.body.id, title };
+  if (opts.inReview) return { ...pub.body, id: draft.body.id, title };
+  await approveQuiz(t, draft.body.id);
+  return { ...pub.body, status: 'LAB', id: draft.body.id, title };
 }
 
 /** A fixture quiz seeded from contracts/fixtures, by its fixture id (e.g. `classic-1`). */

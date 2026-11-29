@@ -3,6 +3,10 @@ import type { QuizFormat } from '@prisma/client';
 /** Author of every AI-pack quiz; its UNLISTED quizzes are readable only through a pack grant. */
 export const LAMMA_AI_EMAIL = 'lamma-ai@system.invalid';
 export const LAMMA_AI_USERNAME = 'lamma_ai';
+/** Author of the launch catalogue (prisma/seed-system-users.ts). */
+export const LAMMA_USERNAME = 'lamma';
+/** Lamma's own accounts: what they author is never a player's pack. */
+export const HOUSE_USERNAMES = [LAMMA_USERNAME, LAMMA_AI_USERNAME];
 
 /** Bump when the prompts change so verifier notes and audits can be compared across versions. */
 export const PACK_PROMPT_VERSION = 1;

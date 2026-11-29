@@ -1,7 +1,9 @@
 /**
- * Plans, day passes and the capability matrix. Prices in minor units. Everything
- * paid stays behind the `subscription` flag until monetization phase 1; the
- * free plan is the full product (ad-free, stats, creation).
+ * Plans, day passes and the capability matrix. `price` is in EGP, and equals
+ * what Paymob charges (its amounts are in piasters; a spec holds the two
+ * together). A store sets its own price per country: the app shows the store's
+ * figure, never this one. Everything paid stays behind the `subscription` flag;
+ * the free plan is the full product (ad-free, stats, creation).
  */
 export type PaymentProviderId = 'REVENUECAT' | 'PAYMOB' | 'MANUAL';
 export const PAYMENT_PROVIDER_IDS: PaymentProviderId[] = [
@@ -76,6 +78,12 @@ export const CAPABILITY_CATALOG: CapabilityDef[] = [
 export const CAPABILITY_KEYS: CapabilityKey[] = CAPABILITY_CATALOG.map(
   (c) => c.key,
 );
+
+/** The numeric limits a capability lifts; the number follows the capability. */
+export const LIMIT_CAPABILITY = {
+  maxPlayers: 'biggerRooms',
+  maxVideoHeight: 'videoHd',
+} as const satisfies Record<string, CapabilityKey>;
 
 export interface ProviderPriceKeys {
   monthlyEnvKey?: string;
@@ -160,23 +168,20 @@ export const PLANS: PlanConfig[] = [
       'Bigger rooms, HD video, unlimited AI drafts, creator analytics.',
     descriptionAr:
       'غرف أكبر، فيديو HD، مسودات ذكاء اصطناعي بلا حدود، وتحليلات للمبدعين.',
-    price: 160,
-    annualPrice: 1600,
+    price: 79,
+    annualPrice: 790,
+    // Only what is enforced today: a capability joins the list when it does something.
     features: [
       'Rooms with no player limit',
       'HD video',
       'Unlimited AI drafts',
       'Creator analytics',
-      'Custom host voice',
-      'Early event access',
     ],
     featuresAr: [
       'غرف بلا حد لعدد اللاعبين',
       'فيديو HD',
       'مسودات ذكاء اصطناعي بلا حدود',
       'تحليلات المبدعين',
-      'صوت مضيف مخصص',
-      'وصول مبكر للفعاليات',
     ],
     limits: {
       maxPlayers: null,
@@ -209,7 +214,7 @@ export const DAY_PASSES: DayPassConfig[] = [
     slug: 'pass-3d',
     name: '3-day pass',
     nameAr: 'تذكرة ٣ أيام',
-    price: 99,
+    price: 25,
     days: 3,
     providerKeys: {
       PAYMOB: {
@@ -224,7 +229,7 @@ export const DAY_PASSES: DayPassConfig[] = [
     slug: 'pass-7d',
     name: '7-day pass',
     nameAr: 'تذكرة أسبوع',
-    price: 199,
+    price: 45,
     days: 7,
     providerKeys: {
       PAYMOB: {
@@ -239,7 +244,7 @@ export const DAY_PASSES: DayPassConfig[] = [
     slug: 'pass-14d',
     name: '14-day pass',
     nameAr: 'تذكرة أسبوعين',
-    price: 349,
+    price: 79,
     days: 14,
     providerKeys: {
       PAYMOB: {
@@ -258,6 +263,33 @@ export function getPlanBySlug(slug: string): PlanConfig | undefined {
 
 export function getDayPassBySlug(slug: string): DayPassConfig | undefined {
   return DAY_PASSES.find((p) => p.slug === slug);
+}
+
+/** The currency of `price`. */
+export const PRICE_CURRENCY = 'EGP';
+
+/**
+ * The App Store product ids of a plan or pass, for the app to ask the store
+ * about; a product that is not configured is left out.
+ */
+export function storeProductIds(
+  item: PlanConfig | DayPassConfig,
+  env: (k: string) => string | undefined,
+): { monthly?: string; annual?: string; oneTime?: string } {
+  const keys: {
+    monthlyEnvKey?: string;
+    annualEnvKey?: string;
+    oneTimeEnvKey?: string;
+  } = item.providerKeys?.REVENUECAT ?? {};
+  const read = (k?: string) => (k ? env(k) || undefined : undefined);
+  const ids = {
+    monthly: read(keys.monthlyEnvKey),
+    annual: read(keys.annualEnvKey),
+    oneTime: read(keys.oneTimeEnvKey),
+  };
+  return Object.fromEntries(
+    Object.entries(ids).filter(([, v]) => v !== undefined),
+  );
 }
 
 /** Resolve a provider product id (from env) back to a plan or pass. */

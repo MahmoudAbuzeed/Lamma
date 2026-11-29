@@ -42,7 +42,7 @@ behind feature flags until the growth phase ends.
 | Room | A persistent social space with a host, players (up to 8 free, no limit on Pro) and spectators (up to 50), one LiveKit audio/video session, and zero or more matches. |
 | Match | One synchronized game inside a room (or a Showdown pair). Server-authoritative phases (section 8). |
 | Showdown | Real-time 1v1 on a quiz; the first correct answer takes the item. A scripted bot steps in when nobody is queued. |
-| Lab, picks | Publishing pipeline: DRAFT → REVIEW (AI pre-review) → LAB → CURATOR_PICK → EDITOR_PICK → FEATURED; side states UNLISTED, REMOVED, and PRIVATE (a player's own pack, played only in rooms its author is in). |
+| Lab, picks | Publishing pipeline: DRAFT → REVIEW (an admin approves; the AI pre-review only leaves notes) → LAB → CURATOR_PICK → EDITOR_PICK → FEATURED; side states UNLISTED, REMOVED, and PRIVATE (a player's own pack, played only in rooms its author is in). |
 | Guest | A user created without an email to play before signing up; upgraded in place on Google or Apple sign-in, or by email through `auth/guest/upgrade`. |
 | Daily Dose | One quiz per day per language plus three missions. |
 
@@ -64,8 +64,8 @@ npm run start:dev                                         # http://localhost:310
   `contracts/openapi.json`). Health: `GET /api/health` → `{ status: ok|degraded, timestamp, database, redis, sockets }`, always HTTP 200.
 - Dev users (password `Passw0rd!`): `admin@dev.local`, `tester1@dev.local`, `tester2@dev.local`,
   `tester3@dev.local`.
-- OTP and password-reset codes are printed in the server log when SMTP is not configured:
-  `[MAIL-DRY] … code is: 123456`.
+- OTP and password-reset codes are printed in the server log when no mail transport
+  (`RESEND_API_KEY` or `SMTP_HOST`) is configured: `[MAIL-DRY] … code=123456`.
 - Media is stored on local disk and served from `/api/files/*` (no S3 needed); uploads use the
   same presigned flow as production (section 10).
 - AI (Claude), speech (Azure) and push (Firebase) are off without keys: the related endpoints
@@ -77,8 +77,11 @@ npm run start:dev                                         # http://localhost:310
   `coins_store`, `gifting` and `ai_packs`, which are **off** unless explicitly `true`. Flags you will switch UI
   on: `rooms`, `video_rooms`, `public_rooms`, `showdown`, `studio`, `mode_builder`, `playlists`,
   `daily_dose`, `leagues`, `badges`, `push`, `guest_play`, `ai_drafts`, `ai_packs`, `ai_host`,
-  `ai_referee`, `handwriting_input`, `voice_input`, `audio_prompts`, `video_prompts`; sign-up
-  also reads `signup_captcha` and `signup_pow` (section 3).
+  `ai_referee`, `handwriting_input`, `voice_input`, `audio_prompts`, `video_prompts`,
+  `voice_calls`; sign-up also reads `signup_captcha` and `signup_pow` (section 3).
+  `voice_calls` is not a stored switch: the server works it out on every read, and it is `false`
+  when the server has no LiveKit. With it `false`, hide the call UI (section 9) instead of asking
+  for a token.
   The server enforces them too: with the flag off, `playlists/*` (`playlists`), `me/badges`
   (`badges`), `leagues/me` and `leagues/preference` (`leagues`), `daily` (`daily_dose`) and the
   recognition fallbacks (`handwriting_input`, `voice_input`) answer 403 `FEATURE_UNAVAILABLE`;
@@ -104,9 +107,9 @@ All routes are under `/api/auth`. Tokens are RS256 JWTs; public keys at `GET /ap
 |---|---|
 | Email sign-up | `POST register { name, email, password, ageConfirmed: true, locale?, country?, turnstileToken?, powSolution?, signupSource? }` → `{ requiresVerification: true, email }` → `POST verify-otp { email, otp }` → session. `POST resend-otp { email }`. `ageConfirmed` must be `true` (show a 13+ gate; 400 otherwise). The password needs a letter and a digit. Errors: 409 `EMAIL_ALREADY_REGISTERED`, 400 `DISPOSABLE_EMAIL` (with the `signup_block_disposable` flag), 400 `POW_FAILED` / `CAPTCHA_FAILED`, 400 `OTP_INVALID` for a wrong code. |
 | Email login | `POST login { email, password }` → session, or `{ requiresVerification: true, email, message }` (a new OTP was sent), or 401 `INVALID_CREDENTIALS`. The server trims and lowercases `email` on every auth route (sign-up, code, login, reset, guest upgrade), so capitals never matter and responses carry the lowercase address. After five failures the account is locked for 15 minutes: 403 `ACCOUNT_LOCKED` with `params.mins`, even with the right password. A banned user gets 403 `ACCOUNT_SUSPENDED` (or `ACCOUNT_SUSPENDED_REASON` with `params.reason`). |
-| Google | Native Google Sign-In → `POST google/mobile { idToken, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Send `ageConfirmed: true` after the age gate on first sign-in. |
-| Apple | Sign in with Apple → `POST apple/mobile { identityToken, fullName?, guestUserId?, ageConfirmed? }` → session + `isNewUser`. |
-| Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in so progress carries over: the guest is upgraded in place when that Google or Apple identity (and its email) has no account yet (`isNewUser: true`); when an account already exists the guest's progress is not merged. 403 `GUEST_PLAY_OFF` when the `guest_play` flag is off. Guests cannot publish, enter leaderboards, request AI drafts, subscribe, comment or send friend requests (`GUEST_RESTRICTED`). |
+| Google | Native Google Sign-In → `POST google/mobile { idToken, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Send `ageConfirmed: true` after the age gate on first sign-in. The token's audience must be one of the server's `GOOGLE_CLIENT_ID`, `GOOGLE_IOS_CLIENT_ID`, `GOOGLE_ANDROID_CLIENT_ID` (401 `GOOGLE_NOT_CONFIGURED` when none is set). When the email belongs to an email sign-up whose code was never confirmed, that account is signed in, marked verified, and its password is replaced, so only Google (or a password reset) opens it. |
+| Apple | Sign in with Apple → `POST apple/mobile { identityToken, fullName?, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Same rule for an unconfirmed email sign-up. |
+| Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Without a `name` (or with a blank one) the guest is called `ضيف 4821` when their locale (`locale`, else `Accept-Language`, else `ar-EG`) is Arabic and `Guest 4821` otherwise, with four random digits, so two unnamed guests at one table differ; ask the player for a name and send it, or let them set it later with `PATCH me { name }`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in, **with the guest's access token as the bearer**, so progress carries over: the guest is upgraded in place when that Google or Apple identity (and its email) has no account yet (`isNewUser: true`); when an account already exists the guest's progress is not merged. Without that bearer (none, expired, or another user's) `guestUserId` is ignored and a new account is made; user ids are public, so the id alone proves nothing. Refresh first if the guest's access token has expired. 403 `GUEST_PLAY_OFF` when the `guest_play` flag is off. Guests cannot publish, enter leaderboards, request AI drafts, subscribe, comment or send friend requests (`GUEST_RESTRICTED`). |
 | Guest → email | With the guest's bearer: `POST guest/upgrade { name, email, password, ageConfirmed: true, locale?, country?, signupSource? }` → `{ requiresVerification: true, email }` and a code by email → `POST guest/upgrade/verify { otp }` → a session for the **same `user.id`** with `isGuest: false` (XP, plays, rooms and friends are kept; the guest's tokens stay valid). `POST guest/upgrade/resend` mails a new code. Nothing exists under the email until the code is confirmed, the guest keeps playing meanwhile, and a second `guest/upgrade` replaces the first. Errors: 403 `NOT_A_GUEST`, 409 `EMAIL_ALREADY_REGISTERED` (at the request, or at the code when the email was registered meanwhile), 400 `DISPOSABLE_EMAIL`, 400 `OTP_INVALID`, 403 `OTP_LOCKED`. `register` from a guest still creates a separate empty account: use this flow instead. |
 | Refresh | `POST refresh { refreshToken }` → a full session (`{ user, accessToken, refreshToken }`). Access lasts 6 h, refresh 30 d. **Each refresh token is single-use**: store the new one immediately. Reusing an old one, or one revoked by logout, returns 401 (`REFRESH_INVALID`, `REFRESH_REVOKED`, `REFRESH_NOT_REFRESH`, `SESSION_SIGNED_OUT`) → go to sign-in. A refresh token used as a bearer is 401 `REFRESH_AS_ACCESS`. |
 | Logout | `POST logout { refreshToken?, everywhere? }` (bearer required). With `refreshToken` that token is revoked; with `everywhere: true` every refresh and access token issued before now is revoked (401 `SESSION_SIGNED_OUT` on REST, `reason: session signed out` at the socket handshake). Clear local tokens afterwards. |
@@ -238,8 +241,8 @@ are removed and `doc.media[]` is in an order unrelated to the items: never pair 
 picture by position. A quiz that was never published (only its author sees it) comes back with
 `doc`, `answerKeys` and `myBest` set to `null` and no `preload`.
 
-`GET /api/quizzes?lang=&format=&formats=&tag=&categoryId=&subcategoryId=&authorId=&difficulty=&sort=new|popular|rating|featured&cursor=&limit=`
-(`limit` 20 by default, at most 50; `formats` is a comma list that replaces `format`; `tag=party` lists the starter packs for parties) → `{ items, nextCursor }` of cards in the same shape.
+`GET /api/quizzes?lang=&format=&formats=&tag=&categoryId=&subcategoryId=&authorId=&source=community&difficulty=&sort=new|popular|rating|featured&cursor=&limit=`
+(`limit` 20 by default, at most 50; `formats` is a comma list that replaces `format`; `tag=party` lists the starter packs for parties; `source=community` lists only what players made and shared, never Lamma's own catalogue or AI quizzes, and with `sort=popular` the most played first) → `{ items, nextCursor }` of cards in the same shape.
 
 **Category on a card.** Every quiz card the API returns, full or light, carries `categoryId` and
 `category: { id, slug, nameAr, nameEn, icon } | null`: these cards, the studio's, search,
@@ -581,12 +584,14 @@ Party (`rules.party.enabled`, official mode `party`):
 - Each QUESTION: the player picks an unused confidence value with `match:wager { matchId, itemIdx,
   points }` (integer 1..itemCount; the ack returns `remaining[]`, a spent value is refused), then
   answers. Answering without a pick spends the lowest unused value; never answering spends the
-  pick (or the lowest unused value) for 0 points. `match:reveal.perPlayer[].wager` shows the stake,
-  `points` is `±stake`. Streaks stay 0 and scores can go negative. The host may close the answers
-  early with `match:next`.
+  pick (or the lowest unused value) for 0 points. `match:reveal.perPlayer[].wager` shows the stake;
+  `points` is the stake for a right answer and 0 for a wrong one, whose value is spent all the
+  same. Streaks stay 0. Only the finale (below) can take points away, so a score can still go
+  negative there. The host may close the answers early with `match:next`.
 - REVEAL and LEADERBOARD wait for the host: `match:next { matchId }` → `{ phase }` moves on, and
   `endsAt` is the safety timeout (`reviewSeconds`). During REVEAL the host may flip a verdict with
-  `match:override { matchId, itemIdx, userId, isCorrect }` → `{ points, score }`; everyone receives
+  `match:override { matchId, itemIdx, userId, isCorrect }` → `{ points, score }` (the row is
+  scored again by the same rule: the stake or 0, `±bet` on the finale); everyone receives
   `match:answer_corrected { itemIdx, userId, isCorrect, points, score, byUserId }` and should patch
   that player's row and total (`score` is absolute).
 - After the last reveal (when `match:started.finale` is true): `FINALE_VOTE` opens with
@@ -596,8 +601,9 @@ Party (`rules.party.enabled`, official mode `party`):
   bets with `match:wager { points }` (`0..max(score, itemCount)`), the phase ends when everyone bet,
   on `match:next`, or after `wagerSeconds`. Then `match:phase QUESTION` with `itemIdx = itemCount`
   and `match:item { …, finale: true, difficulty }` (no ROUND_INTRO: the item arrives with the
-  question, so there is no preload window); answer as usual, the reveal is host-paced again, then
-  PODIUM. Snapshots carry `picksUsed`, `myWager`, `myVote` and `finale` for a resume.
+  question, so there is no preload window); answer as usual (right `+bet`, wrong `−bet`), the
+  reveal is host-paced again, then PODIUM. Snapshots carry `picksUsed`, `myWager`, `myVote` and
+  `finale` for a resume.
 - The finale item comes from another published quiz of the same format and language (same
   category preferred); when none exists `finale` is false and the last reveal goes to the podium.
 - A value can also travel with the answer: `match:answer { …, wager }` replaces the `match:wager`
@@ -618,6 +624,15 @@ below happens in a match without that key.
   follows for each later one (it can arrive before your own ack). A player who has not answered
   gets none of it. In a room of more than 12 players the answers are not fed at all; show who
   answered and wait for LOCKED.
+- Changing the value after answering: while QUESTION is open, `match:wager { matchId, itemIdx,
+  points }` with another unspent value moves the answer to it. The ack is `{ ok: true, accepted:
+  true, wager, remaining }` (`remaining` counts the new value as spent); the answer keeps its
+  verdict, its points follow the new value, and every player who holds that answer (those who
+  have answered, and a refereeing host) gets `match:peer_answer` again with the new `wager`:
+  replace the row by `userId`. Sending the value the answer already carries is accepted and
+  changes nothing. A spent or out-of-range value, the finale item, and anything from LOCKED on
+  are `accepted: false` and the answer keeps its value. A client that never sends it plays as
+  before.
 - LOCKED is held for the host: `match:answers { itemIdx, answers[{ userId, payload | null,
   wager | null }], answered, total }` gives everyone the complete list (replace yours), still
   without verdicts. The host sends `match:next` to show the answer; `endsAt` is the safety
@@ -670,8 +685,9 @@ rooms with no player limit (`maxPlayers: null`) are audio-only. Host controls: `
 and `POST /api/rooms/:id/livekit/kick { userId }`; the socket event `media:muted` tells the
 muted side. Mirror mic and camera toggles with `media:state`; `media:participant { userId, joined }`
 tells you who joined or left the call. When LiveKit is not configured the token call returns
-403 `LIVEKIT_OFF`: hide the call UI and play the match without it. Game events never travel
-over LiveKit data channels.
+403 `LIVEKIT_OFF`: hide the call UI and play the match without it. `GET feature-flags` says so
+beforehand: `voice_calls` is `false` on such a server, so check it before showing any call
+button. Game events never travel over LiveKit data channels.
 
 The call follows room membership, and the server enforces it: `room:leave`, a kick from the room
 and the host closing the room disconnect you from LiveKit (`PARTICIPANT_REMOVED`, `ROOM_DELETED`).
@@ -728,11 +744,16 @@ validates fully (400 `INVALID_DOCUMENT` with `errors[]`; 400 `NOTHING_TO_PUBLISH
 equals the live version, `QUIZ_HAS_NO_ITEMS` for a document without items), enforces the monthly
 quota by trust level on a quiz's first publish (403 `PUBLISH_QUOTA`; guests get
 `GUEST_RESTRICTED`), returns the quiz as `GET /api/quizzes/:id` would, and moves it to `REVIEW`
-(AI pre-review, minutes) then `LAB`, or straight to `LAB` without AI. Publishing a draft with
+until an admin approves it (`LAB`, listed) or declines it (`PRIVATE`, with a `reason`); the AI
+pre-review, when on, only leaves notes for the admin. A new version of a `LAB` quiz waits in
+`REVIEW` again; curated statuses stay; an admin's own quiz goes straight to `LAB`. While in
+`REVIEW` the author plays it solo and in any room they are in. The author hears the decision as
+the `notify` / push `quiz_approved` or `quiz_declined` (`data.quizId`, `data.status`, and
+`data.reason` on a decline, which is also the body). Publishing a draft with
 `{ visibility: 'private' }` makes it a private pack instead (`PRIVATE`): no review, no quota, never
 listed, playable by its author solo and in any room the author is in; at most 50 per player (403
 `PRIVATE_QUIZ_CAP`). `POST /api/studio/quizzes/:id/visibility { visibility: 'private'|'public' }`
-changes it later: going public is reviewed and counted like a first publish; going private works
+changes it later: going public waits for an admin and is counted like a first publish; going private works
 from `LAB` or `REVIEW` only (403 `QUIZ_CURATED`, `QUIZ_MODERATED`). `GET /api/studio/quizzes?q=`
 lists mine (author or collaborator, last edited first; `q` filters by title, case-insensitive
 substring); `DELETE /api/studio/quizzes/:id` removes (author only, collaborators get 403
@@ -895,10 +916,10 @@ Push: register the FCM token with `POST /api/push/devices { token, platform: IOS
 remove it with `DELETE /api/push/devices/:token` (only removes your own device). While the socket is connected notifications
 arrive as the `notify` socket event instead of a push. `data.kind` is one of `invite`,
 `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`,
-`friend_joined_app`, `pack_ready`, `pack_failed`, `generic`. Data keys: `invite` → `roomId`,
+`friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `generic`. Data keys: `invite` → `roomId`,
 `roomCode`, `inviteCode`; `room_opened_by_friend` → `roomId`, `roomCode`; `match_starting` →
 `roomId`, `roomCode`, `matchId`; `friend_request`, `friend_accepted`, `friend_joined_app` →
-`userId`; `pack_ready`, `pack_failed` → `packId`, `status`. Deep-link on `data.roomCode` /
+`userId`; `pack_ready`, `pack_failed` → `packId`, `status`; `quiz_approved`, `quiz_declined` → `quizId`, `status`, `reason?`. Deep-link on `data.roomCode` /
 `data.inviteCode` when present and open the pack on `data.packId`.
 
 ## 13. Gamification
@@ -941,14 +962,29 @@ later without a migration. Read entitlements from the server, never from a hard-
 
 | Call | Returns |
 |---|---|
-| `GET /api/subscription/me` | `{ planSlug, capabilities, maxPlayers, aiDraftsPerDay, maxVideoHeight, subscription }`; `subscription` is `null` or `{ planSlug, status, provider, billingCycle, currentPeriodEnd, cancelledAt, paidAccess }`. Use `maxPlayers` to cap the room-size picker: a number is the largest room the plan allows, `null` means the plan has no limit, so offer 2–12 and "no limit" (sent as `maxPlayers: null`); `capabilities` says which of `videoHd`, `biggerRooms`, `unlimitedAiDrafts`, `creatorAnalytics`, `customHostVoice`, `earlyEvents` the user holds. |
-| `GET /api/subscription/plans` | Catalogue for the future paywall (public, bearer optional): `{ plans: [{ slug, name, nameEn, nameAr, description, descriptionAr, price, annualPrice?, features, featuresAr, limits }], dayPasses: [{ slug, name, nameEn, nameAr, price, days }] }`. `name`, `description` and `features` are already in your locale; `limits` holds `maxPlayers` (`null` = no limit), `aiDraftsPerDay`, `maxVideoHeight` and one boolean per capability key. Prices are EGP. |
+| `GET /api/subscription/me` | `{ planSlug, capabilities, maxPlayers, aiDraftsPerDay, maxVideoHeight, launchPerks, subscription, providers }`; `launchPerks` lists the capability keys a free user holds only because they are open to everyone for now (already counted in `capabilities` and the numbers; use it for a "free for now" line, never to decide access; empty for a subscriber); `providers` lists the payment providers that are on (`REVENUECAT`, `PAYMOB`), empty until something is sold; `subscription` is `null` or `{ planSlug, status, provider, billingCycle, currentPeriodEnd, cancelledAt, passUntil, paidAccess, accessUntil }` (`passUntil`: pass or granted days held beside a store subscription; `accessUntil`: when paid access ends as far as the server knows). Use `maxPlayers` to cap the room-size picker: a number is the largest room the plan allows, `null` means the plan has no limit, so offer 2–12 and "no limit" (sent as `maxPlayers: null`); `capabilities` says which of `videoHd`, `biggerRooms`, `unlimitedAiDrafts`, `creatorAnalytics`, `customHostVoice`, `earlyEvents` the user holds. |
+| `GET /api/subscription/plans` | Catalogue for the future paywall (public, bearer optional): `{ currency, plans: [{ slug, name, nameEn, nameAr, description, descriptionAr, price, annualPrice?, features, featuresAr, limits, store }], dayPasses: [{ slug, name, nameEn, nameAr, price, days, store }] }`. `store.ios` holds the App Store product ids the item is sold as (`monthly`, `annual` for a plan, `oneTime` for a pass; a product that is not configured is left out): ask the store for these products and show the store's own price. `name`, `description` and `features` are already in your locale; `limits` holds `maxPlayers` (`null` = no limit), `aiDraftsPerDay`, `maxVideoHeight` and one boolean per capability key. `price` is in `currency` (EGP) and is what the web checkout charges; it is never the price a store shows. |
 | `POST /api/subscription/checkout { provider: 'REVENUECAT'\|'PAYMOB', planSlug?, billing?: 'monthly'\|'annual', passSlug? }` | `{ checkoutUrl, checkoutId }`. Send `planSlug` (with `billing`, default `monthly`) for a subscription or `passSlug` for a day pass; neither is 400 `CHECKOUT_TARGET_REQUIRED`, an unknown or free plan 400 `PLAN_NOT_FOUND`, an unknown pass 400 `PASS_NOT_FOUND`. 403 `PAYMENTS_OFF` unless both `subscription` and the provider's flag (`payment_revenuecat`, `payment_paymob`) are explicitly on. Paymob: open `checkoutUrl` in a web view. RevenueCat: the app runs the store purchase and the backend learns about it from the RevenueCat webhook. |
+| `POST /api/subscription/sync` | The `subscription/me` body, after the server read the caller's subscription from the store (6 a minute). Call it when the store says a purchase went through, so access does not wait for the webhook, and for "Restore purchases". It changes nothing when the store cannot be read; a pass is applied by its webhook alone, so after buying a pass wait for `subscription:changed` or read `subscription/me` again. |
 | `POST /api/subscription/cancel` | `{ status: 'CANCELLED', accessUntil }`; Paymob subscriptions cancel at period end. Store subscriptions answer 400 `MANAGE_IN_STORE` (open the OS subscription screen); nothing to cancel is 404 `NO_ACTIVE_SUBSCRIPTION`. |
 
 Errors that mean "upgrade": `ROOM_SIZE_PLAN` (room bigger than the plan allows, or no limit asked on a plan that has one; `params.max` is the plan's limit),
 `AI_DRAFT_QUOTA` (daily AI drafts used). `PAYMENTS_OFF` means checkout is not open yet. Paid access holds while `subscription.status` is
 `ACTIVE`, or `CANCELLED` / `PAST_DUE` with `currentPeriodEnd` in the future.
+
+Buying in the app (iOS): only through the App Store. Tell the store SDK the Lamma user id as
+its customer id before any purchase (`Purchases.logIn(user.id)` with RevenueCat; a guest has a
+real id and keeps it when they sign up), and reset it on sign-out: the webhook finds the user by
+that id. Never unlock from what the SDK reports: after a purchase call `subscription/sync`, then
+wait for `subscription/me` to show the plan (or for `subscription:changed` on the socket). Offer
+the store only when `subscription/me` lists `REVENUECAT` in `providers`; the hosted checkout
+(`PAYMOB`) must never be opened from an iOS build. A store subscription moves with the Apple ID:
+restoring under a second Lamma account transfers it there and ends it for the first.
+
+The numbers follow the capabilities: a plan that holds `biggerRooms` answers `maxPlayers: null`,
+one that holds `videoHd` answers `maxVideoHeight: 720`. During launch an admin opens some paid
+capabilities to the free plan (`launchPerks`); when selling starts they are closed again, so read
+`subscription/me` when the app comes to the front, not once per sign-in.
 
 ## 15. Observability
 
@@ -956,7 +992,8 @@ Send batched product events: `POST /api/analytics/events { events: [{ name, prop
 → `{ accepted }` (`ts` is epoch milliseconds, an integer, clamped to at most a minute ahead; max 50
 per call, 20 calls per 10 s; `name` matches `^[a-z][a-z0-9_.]{1,60}$`, like `screen_view`,
 `room_open`, `quiz_start`, `quiz_finish`, `invite_share`; `props` is an object; `sessionId` at most
-64 characters). You may send an `X-Request-Id` per request and log it on your side; the server
+64 characters). Names that start with `srv.` belong to the server: one sent by a client is dropped
+and left out of `accepted`. You may send an `X-Request-Id` per request and log it on your side; the server
 records it among the logged request headers but does not echo it or use it as its own log id.
 `/api/health` is not logged. `GET /api/health`
 reports database, redis and the task's socket count.
@@ -989,7 +1026,11 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
-| v0.17 (current) | Leaving the app during a question: `match:focus` on hide and show, `match:left_app` and the snapshot's `leftApp` (a scored match takes the question, a party marks the player for the host), `leftApp` on solo plays; emails folded to lowercase on every auth route; guests no longer counted per IP (`test/e2e/auth.e2e-spec.ts`, `throttling.e2e-spec.ts`). |
+| v0.21 (current) | A party around a table: a wrong answer on a question scores 0 and the value stays spent (the finale keeps `±bet`); a player who has answered may move the answer to another unspent value with `match:wager` until answers close, and the others see `match:peer_answer` again; `voice_calls` in `feature-flags` hides the call UI on a server without LiveKit; an unnamed guest is `ضيف NNNN` or `Guest NNNN` (`test/e2e/socket-party-table.e2e-spec.ts`, `socket-party`, `auth`). |
+| v0.20 | Buying through the store, behind the flags: product ids from `subscription/plans` (`store.ios`), the store offered only when `subscription/me` lists `REVENUECAT` (a per-account preview while the flags are off), `subscription/sync` after a purchase and for restore, `passUntil` / `accessUntil`, and `subscription:changed` on every change (`test/e2e/subscription.e2e-spec.ts`). |
+| v0.19 | `launchPerks` on `subscription/me`: a free host is offered "no limit" in the room-size picker while `biggerRooms` is open to everyone, with a "free for now" line and no plan wording; the picker returns to 8 when the perk is closed (`test/e2e/subscription.e2e-spec.ts`, `analytics.e2e-spec.ts`). |
+| v0.18 | Players' packs: `GET /quizzes?source=community` lists what players made and an admin approved, with `plays`, `itemCount` and `author`; every player's public quiz waits in `REVIEW` for an admin (`GET /admin/review-queue`, `GET /admin/review-queue/:id` with the answers, `POST /admin/curation/quizzes/:id/status` `LAB` or `PRIVATE`), and the author gets `quiz_approved` / `quiz_declined` (`test/e2e/private-packs.e2e-spec.ts`, `studio-quizzes`, `curation`). |
+| v0.17 | Leaving the app during a question: `match:focus` on hide and show, `match:left_app` and the snapshot's `leftApp` (a scored match takes the question; a party shows the mark to the whole room and the host judges), `leftApp` on solo plays; emails folded to lowercase on every auth route; guests no longer counted per IP (`test/e2e/auth.e2e-spec.ts`, `throttling.e2e-spec.ts`). |
 | v0.15 | A host chooses how many questions a game plays and the seconds per question (`itemCount`, `itemSeconds` on `room:start` or `nextItemCount` / `nextItemSeconds` in the room settings), and a party can be played as a table game (`partyFlow: 'table'`, `hostPlays: true`): the value travels with the answer, players who have answered see the others' answers, the host shows the answer from LOCKED, judges any row, shows the scores after every question, and the finale bets are put on the table before the last question (`test/e2e/socket-party-table.e2e-spec.ts`, `socket-party`, `rooms`). |
 
 Running the suites: `npm run test:e2e` (or one file: `npx jest --config test/jest-e2e.json
@@ -1054,7 +1095,8 @@ reveal `match:phase FINALE_VOTE` + `match:finale_vote` → `match:vote` → `mat
 `match:item { finale: true }` → answer → reveal → `match:next` → podium.
 
 Table-flow party variant: in step 5 the player sends one `match:answer { wager }` and, once it is
-acked, shows `peers` and each `match:peer_answer`; `match:phase LOCKED` + `match:answers` → the host
+acked, shows `peers` and each `match:peer_answer` (and may send `match:wager` to change the value
+until LOCKED); `match:phase LOCKED` + `match:answers` → the host
 sends `match:next` → `match:reveal` → host `match:override` if needed, `match:next` →
 `match:phase LEADERBOARD` + `match:leaderboard` → host `match:next` → the next item. After the last
 leaderboard: `FINALE_VOTE` → `match:vote` → `FINALE_WAGER` + `match:finale` → `match:wager` (the bet,

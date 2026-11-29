@@ -74,4 +74,40 @@ describe('PaymentProviderRegistry', () => {
     const { registry } = build({ payment_paymob: true });
     expect(registry.enabledProviders()).toEqual([]);
   });
+
+  describe('providersFor', () => {
+    it('gives an account on the preview the store purchase while every flag is off', () => {
+      const { registry } = build({});
+      expect(registry.providersFor(false)).toEqual([]);
+      expect(registry.providersFor(true)).toEqual([
+        { id: 'REVENUECAT', supportsAutoRenew: true },
+      ]);
+    });
+
+    it('never opens the hosted checkout through the preview', () => {
+      const { registry } = build({ payment_paymob: true });
+      expect(registry.providersFor(true).map((p) => p.id)).toEqual([
+        'REVENUECAT',
+      ]);
+      expect(registry.isProviderEnabled('PAYMOB')).toBe(false);
+    });
+
+    it('adds nothing once the flags offer the store to everyone', () => {
+      const { registry } = build({
+        subscription: true,
+        payment_revenuecat: true,
+        payment_paymob: true,
+      });
+      expect(registry.providersFor(true)).toEqual(registry.enabledProviders());
+      expect(registry.providersFor(false)).toEqual(registry.enabledProviders());
+    });
+
+    it('lists the store first beside a web checkout that is on', () => {
+      const { registry } = build({ subscription: true, payment_paymob: true });
+      expect(registry.providersFor(true).map((p) => p.id)).toEqual([
+        'REVENUECAT',
+        'PAYMOB',
+      ]);
+    });
+  });
 });

@@ -679,6 +679,14 @@ describe('auth (e2e)', () => {
       expect(me.body).toMatchObject({ isGuest: true, email: null });
     });
 
+    it('numbers a guest who sends no name, in the guest’s language', async () => {
+      const en = await anon(t).post('/auth/guest', { locale: 'en' });
+      expect(en.status).toBe(201);
+      expect(en.body.user.name).toMatch(/^Guest [1-9]\d{3}$/);
+      const ar = await anon(t).post('/auth/guest', { locale: 'ar' });
+      expect(ar.body.user.name).toMatch(/^ضيف [1-9]\d{3}$/);
+    });
+
     it('rejects an unknown field', async () => {
       const res = await anon(t).post('/auth/guest', { name: 'g', admin: 1 });
       expect(res.status).toBe(400);
@@ -906,7 +914,7 @@ describe('auth (e2e)', () => {
       const g = await guest(t);
       const email = uniqueEmail('abandon');
       await client(t, g).post('/auth/guest/upgrade', body(email));
-      const res = await anon(t).post('/auth/google/mobile', {
+      const res = await client(t, g).post('/auth/google/mobile', {
         idToken: fakeIdToken({ sub: `g-ab-${Date.now()}`, email }),
         guestUserId: g.id,
       });
@@ -1123,12 +1131,38 @@ describe('auth (e2e)', () => {
       });
       expect(res.status).toBe(201);
       expect(res.body).toMatchObject({ isNewUser: false, user: { id: a.id } });
+      const relogin = await anon(t).post('/auth/login', {
+        email: a.email,
+        password: PASSWORD,
+      });
+      expect(relogin.status).toBe(201);
     });
 
-    it('upgrades a guest in place so its id is kept', async () => {
+    it('voids the password of an unconfirmed sign-up with the same email', async () => {
+      const r = await register(t);
+      expect(r.res.status).toBe(201);
+      const res = await anon(t).post('/auth/google/mobile', {
+        idToken: idToken({ sub: `g-pre-${Date.now()}`, email: r.email }),
+      });
+      expect(res.status).toBe(201);
+      expect(res.body).toMatchObject({
+        isNewUser: false,
+        user: { email: r.email, isEmailVerified: true },
+      });
+      const byPassword = await anon(t).post('/auth/login', {
+        email: r.email,
+        password: r.password,
+      });
+      expect([byPassword.status, byPassword.body.code]).toEqual([
+        401,
+        'INVALID_CREDENTIALS',
+      ]);
+    });
+
+    it("upgrades a guest in place, with the guest's bearer, so its id is kept", async () => {
       const g = await guest(t);
       const email = uniqueEmail('upgrade');
-      const res = await anon(t).post('/auth/google/mobile', {
+      const res = await client(t, g).post('/auth/google/mobile', {
         idToken: idToken({ sub: `g-up-${Date.now()}`, email }),
         guestUserId: g.id,
       });
@@ -1138,6 +1172,26 @@ describe('auth (e2e)', () => {
         email,
         isGuest: false,
       });
+    });
+
+    it('does not take over a guest whose bearer is not on the request', async () => {
+      const g = await guest(t);
+      const other = await guest(t);
+      for (const who of [{}, other, { accessToken: 'not-a-jwt' }]) {
+        const email = uniqueEmail('steal');
+        const res = await client(t, who).post('/auth/google/mobile', {
+          idToken: idToken({ sub: `g-st-${Date.now()}-${email}`, email }),
+          guestUserId: g.id,
+        });
+        expect(res.status).toBe(201);
+        expect(res.body).toMatchObject({ isNewUser: true });
+        expect(res.body.user.id).not.toBe(g.id);
+      }
+      const row = await t.prisma.user.findUniqueOrThrow({
+        where: { id: g.id },
+      });
+      expect([row.isGuest, row.googleId]).toEqual([true, null]);
+      expect((await client(t, other).get('/auth/me')).body.isGuest).toBe(true);
     });
 
     it('rejects an invalid or unverified token', async () => {
@@ -1219,6 +1273,28 @@ describe('auth (e2e)', () => {
         isNewUser: false,
         user: { id: first.body.user.id },
       });
+    });
+
+    it("upgrades a guest in place only with the guest's bearer", async () => {
+      const g = await guest(t);
+      const stranger = await anon(t).post('/auth/apple/mobile', {
+        identityToken: fakeIdToken({
+          sub: `a-st-${Date.now()}`,
+          email: uniqueEmail('apple-steal'),
+        }),
+        guestUserId: g.id,
+      });
+      expect(stranger.status).toBe(201);
+      expect(stranger.body.user.id).not.toBe(g.id);
+      const own = await client(t, g).post('/auth/apple/mobile', {
+        identityToken: fakeIdToken({
+          sub: `a-up-${Date.now()}`,
+          email: uniqueEmail('apple-up'),
+        }),
+        guestUserId: g.id,
+      });
+      expect(own.status).toBe(201);
+      expect(own.body.user).toMatchObject({ id: g.id, isGuest: false });
     });
 
     it('names a user from the email when Apple gives no name', async () => {
@@ -1306,6 +1382,15 @@ describe('auth (e2e)', () => {
       expect(res.body.find((f: any) => f.key === 'guest_play')).toMatchObject({
         enabled: true,
       });
+      // Computed: the test app has a LiveKit configured.
+      expect(res.body.filter((f: any) => f.key === 'voice_calls')).toEqual([
+        {
+          key: 'voice_calls',
+          enabled: true,
+          label: 'Voice and video calls (LiveKit configured)',
+          category: 'modules',
+        },
+      ]);
     });
   });
 

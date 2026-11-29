@@ -49,7 +49,7 @@ describe('socket party, table flow (e2e)', () => {
     await t.close();
   });
 
-  it('the host plays and paces every step: answers shown to those who sent, held reveal, own-row judging, scores after each item, bets on the table', async () => {
+  it('the host plays and paces every step: answers shown to those who sent, a value moved after answering, held reveal, own-row judging, scores after each item, bets on the table', async () => {
     const [host, p2, p3] = await Promise.all([signUp(t), signUp(t), signUp(t)]);
     const room = await openRoom(t, host, [p2, p3]);
     const [hc, c2, c3] = room.clients;
@@ -261,7 +261,8 @@ describe('socket party, table flow (e2e)', () => {
         expect.arrayContaining([
           expect.objectContaining({ userId: host.id, points: 2, wager: 2 }),
           expect.objectContaining({ userId: p2.id, points: 3, wager: 3 }),
-          expect.objectContaining({ userId: p3.id, points: -1, wager: 1 }),
+          // A miss costs nothing; the value is spent all the same.
+          expect.objectContaining({ userId: p3.id, points: 0, wager: 1 }),
         ]),
       );
       await sleep(300);
@@ -283,7 +284,7 @@ describe('socket party, table flow (e2e)', () => {
           userId: host.id,
           isCorrect: false,
         }),
-      ).toEqual({ ok: true, points: -2, score: -2 });
+      ).toEqual({ ok: true, points: 0, score: 0 });
       expect(
         await c2.emit('match:override', {
           matchId,
@@ -299,7 +300,7 @@ describe('socket party, table flow (e2e)', () => {
           expect.objectContaining({
             userId: host.id,
             isCorrect: false,
-            points: -2,
+            points: 0,
           }),
           expect.objectContaining({
             userId: p3.id,
@@ -325,7 +326,7 @@ describe('socket party, table flow (e2e)', () => {
       expect(board0.standings.map((s: any) => [s.userId, s.score])).toEqual([
         [p2.id, 3],
         [p3.id, 1],
-        [host.id, -2],
+        [host.id, 0],
       ]);
       const inBoard = await c3.emit('match:resync', { matchId });
       expect(inBoard.snapshot).toMatchObject({
@@ -351,6 +352,40 @@ describe('socket party, table flow (e2e)', () => {
         wager: 2,
         remaining: [1],
       });
+      // Until answers close, an answer may move to another unspent value.
+      const restake = (c: GameClient, idx: number, points: number) =>
+        c.emit('match:wager', { matchId, itemIdx: idx, points });
+      expect(await restake(c2, 1, 3)).toEqual({
+        ok: true,
+        accepted: false,
+        wager: null,
+      });
+      expect(await restake(c2, 1, 2)).toEqual({
+        ok: true,
+        accepted: true,
+        wager: 2,
+        remaining: [1],
+      });
+      expect(await restake(c2, 1, 1)).toEqual({
+        ok: true,
+        accepted: true,
+        wager: 1,
+        remaining: [2],
+      });
+      // The host, who has answered, holds p2's answer and hears the new value.
+      const moved = await hc.waitFor(
+        'match:peer_answer',
+        (p) => p.matchId === matchId && p.itemIdx === 1 && p.userId === p2.id,
+      );
+      expect(moved).toMatchObject({ payload: right(1), wager: 1 });
+      expect(
+        eventsOf(c3, 'match:peer_answer', matchId).filter(
+          (p: any) => p.itemIdx === 1,
+        ),
+      ).toEqual([]);
+      const movedSnap = await c2.emit('match:resync', { matchId });
+      expect(movedSnap.snapshot.myAnswer).toMatchObject({ wager: 1 });
+      expect(movedSnap.snapshot.picksUsed).toEqual([3, 1]);
       expect(await next(hc, q1.phaseSeq)).toEqual({
         ok: true,
         phase: 'LOCKED',
@@ -361,8 +396,17 @@ describe('socket party, table flow (e2e)', () => {
       );
       expect(all1).toMatchObject({ answered: 2, total: 3 });
       expect(all1.answers).toEqual(
-        expect.arrayContaining([{ userId: p3.id, payload: null, wager: null }]),
+        expect.arrayContaining([
+          { userId: p3.id, payload: null, wager: null },
+          { userId: p2.id, payload: right(1), wager: 1 },
+        ]),
       );
+      // Answers are closed: the value stays.
+      expect(await restake(c2, 1, 2)).toEqual({
+        ok: true,
+        accepted: false,
+        wager: null,
+      });
       await sleep(400);
       // The answers are on screen: a late one is refused.
       expect(await answer(c3, 1, q1.phaseSeq, right(1), 3)).toEqual({
@@ -388,7 +432,7 @@ describe('socket party, table flow (e2e)', () => {
         (p) => p.itemIdx === 2,
       );
       await sleep(150);
-      await answer(c2, 2, q2.phaseSeq, right(2), 1);
+      await answer(c2, 2, q2.phaseSeq, right(2), 2);
       await answer(hc, 2, q2.phaseSeq, right(2), 1);
       expect(await answer(c3, 2, q2.phaseSeq, wrong(2), 3)).toMatchObject({
         status: 'accepted',
@@ -404,8 +448,8 @@ describe('socket party, table flow (e2e)', () => {
         boards.at(-1).standings.map((s: any) => [s.userId, s.score]),
       ).toEqual([
         [p2.id, 6],
-        [host.id, 2],
-        [p3.id, -2],
+        [host.id, 4],
+        [p3.id, 1],
       ]);
       expect(await next(hc)).toEqual({ ok: true, phase: 'FINALE_VOTE' });
 
@@ -447,7 +491,7 @@ describe('socket party, table flow (e2e)', () => {
         wagered: 1,
         wagers: null,
       });
-      expect(await bet(hc, 3)).toMatchObject({ accepted: true, wager: 3 });
+      expect(await bet(hc, 2)).toMatchObject({ accepted: true, wager: 2 });
       expect(await bet(c3, 0)).toMatchObject({ accepted: true, wager: 0 });
       const table = await c3.waitFor(
         'match:finale_wagers',
@@ -458,8 +502,8 @@ describe('socket party, table flow (e2e)', () => {
         total: 3,
         wagers: [
           { userId: p2.id, wager: 6, score: 6 },
-          { userId: host.id, wager: 3, score: 2 },
-          { userId: p3.id, wager: 0, score: -2 },
+          { userId: host.id, wager: 2, score: 4 },
+          { userId: p3.id, wager: 0, score: 1 },
         ],
       });
       const held = await waitPhase(
@@ -518,7 +562,8 @@ describe('socket party, table flow (e2e)', () => {
       expect(finaleReveal.perPlayer).toEqual(
         expect.arrayContaining([
           expect.objectContaining({ userId: p2.id, points: 6, wager: 6 }),
-          expect.objectContaining({ userId: host.id, points: -3, wager: 3 }),
+          // The finale still charges a miss its bet.
+          expect.objectContaining({ userId: host.id, points: -2, wager: 2 }),
           expect.objectContaining({
             userId: p3.id,
             payload: null,
@@ -534,8 +579,8 @@ describe('socket party, table flow (e2e)', () => {
       );
       expect(podium.standings).toEqual([
         expect.objectContaining({ userId: p2.id, rank: 1, score: 12 }),
-        expect.objectContaining({ userId: host.id, rank: 2, score: -1 }),
-        expect.objectContaining({ userId: p3.id, rank: 3, score: -2 }),
+        expect.objectContaining({ userId: host.id, rank: 2, score: 2 }),
+        expect.objectContaining({ userId: p3.id, rank: 3, score: 1 }),
       ]);
       const atPodium = await client(t, p3).get(`/matches/${matchId}`);
       expect(atPodium.body.lastReveal).toMatchObject({ itemIdx: N });
@@ -553,8 +598,8 @@ describe('socket party, table flow (e2e)', () => {
           .sort((a, b) => Number(b[1]) - Number(a[1])),
       ).toEqual([
         [p2.id, 12],
-        [host.id, -1],
-        [p3.id, -2],
+        [host.id, 2],
+        [p3.id, 1],
       ]);
       expect(match.rules).toMatchObject({ party: { flow: 'table' } });
       await waitPhase(hc, matchId, 'ENDED');

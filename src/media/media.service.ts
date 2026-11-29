@@ -326,6 +326,7 @@ export class MediaService implements OnModuleInit {
         reason?: string;
       }>({
         system: MODERATION_SYSTEM,
+        purpose: 'image_moderation',
         user: 'Moderate this image.',
         tier: 'light',
         maxTokens: 300,

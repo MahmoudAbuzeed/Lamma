@@ -7,9 +7,11 @@ import {
   DAY_PASSES,
   PAYMENT_PROVIDER_IDS,
   PLANS,
+  PRICE_CURRENCY,
   getByProviderProductId,
   getDayPassBySlug,
   getPlanBySlug,
+  storeProductIds,
 } from './plans.config';
 
 const ARABIC = /[؀-ۿ]/;
@@ -64,6 +66,45 @@ describe('plans config', () => {
       free.limits.maxVideoHeight,
     );
     expect(pro.annualPrice).toBeLessThan(pro.price * 12);
+  });
+
+  it('has one price table: Paymob charges, in piasters, exactly the EGP price', () => {
+    expect(PRICE_CURRENCY).toBe('EGP');
+    const pro = getPlanBySlug('pro')!;
+    const paymob = pro.providerKeys!.PAYMOB!;
+    expect(paymob.currency).toBe(PRICE_CURRENCY);
+    expect(paymob.monthlyAmount).toBe(pro.price * 100);
+    expect(paymob.annualAmount).toBe(pro.annualPrice! * 100);
+    for (const pass of DAY_PASSES) {
+      const keys = pass.providerKeys!.PAYMOB!;
+      expect(keys.currency).toBe(PRICE_CURRENCY);
+      expect(keys.amount).toBe(pass.price * 100);
+    }
+  });
+
+  it('promises in Pro only what a capability enforces today', () => {
+    const pro = getPlanBySlug('pro')!;
+    const text = [...pro.features, ...pro.featuresAr].join(' | ');
+    expect(pro.features).toHaveLength(4);
+    expect(text).not.toMatch(/host voice|event/i);
+    expect(text).not.toMatch(/صوت مضيف|الفعاليات/);
+  });
+
+  it('names the store products a plan or pass is sold as, leaving out what is not configured', () => {
+    const env = (k: string) =>
+      ({
+        RC_PRO_MONTHLY_PRODUCT_ID: 'pro_monthly',
+        RC_PRO_ANNUAL_PRODUCT_ID: '',
+        RC_PASS_3D_PRODUCT_ID: 'pass_3d',
+      })[k];
+    expect(storeProductIds(getPlanBySlug('pro')!, env)).toEqual({
+      monthly: 'pro_monthly',
+    });
+    expect(storeProductIds(getDayPassBySlug('pass-3d')!, env)).toEqual({
+      oneTime: 'pass_3d',
+    });
+    expect(storeProductIds(getDayPassBySlug('pass-7d')!, env)).toEqual({});
+    expect(storeProductIds(getPlanBySlug('free')!, env)).toEqual({});
   });
 
   it('has unique slugs, positive durations and prices rising with days', () => {

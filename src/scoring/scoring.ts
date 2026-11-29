@@ -13,6 +13,8 @@ export interface ItemScoreInput {
   streak: number;
   /** Wager placed for this item (wager modes). */
   wager?: number;
+  /** Party: the finale question, where a wrong answer costs its bet. */
+  finale?: boolean;
 }
 
 export interface ItemScoreResult {
@@ -69,6 +71,20 @@ export function clampWager(
   return Math.min(Math.max(Math.round(points), cfg.min), hi);
 }
 
+/**
+ * Party: a correct answer earns its stake. A wrong one costs nothing on a
+ * main item (the value is spent all the same) and its bet on the finale.
+ */
+export function partyPoints(
+  isCorrect: boolean,
+  stake: number,
+  finale = false,
+): number {
+  const s = Math.max(0, Math.round(stake));
+  if (isCorrect) return s;
+  return finale ? -s || 0 : 0;
+}
+
 export function scoreItem(
   input: ItemScoreInput,
   rules: ModeRules,
@@ -78,9 +94,8 @@ export function scoreItem(
     // The engine validates the stake (a confidence pick or the finale bet);
     // streaks never count, so the standings tie-break stays stable after a
     // host override.
-    const stake = Math.max(0, Math.round(input.wager ?? 0));
     return {
-      points: input.isCorrect ? stake : -stake || 0,
+      points: partyPoints(input.isCorrect, input.wager ?? 0, input.finale),
       speedMult: 1,
       streakMult: 0,
       streakAfter: 0,

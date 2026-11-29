@@ -166,7 +166,7 @@ describe('socket party mode (e2e)', () => {
           expect.objectContaining({
             userId: p3.id,
             isCorrect: false,
-            points: -1,
+            points: 0,
             wager: 1,
           }),
         ]),
@@ -252,9 +252,10 @@ describe('socket party mode (e2e)', () => {
         expect(
           reveal.perPlayer.find((x: any) => x.userId === p2.id).points,
         ).toBe(pick);
+        // A miss costs nothing; the value is spent all the same.
         expect(
-          reveal.perPlayer.find((x: any) => x.userId === p3.id).points,
-        ).toBe(-(idx + 1));
+          reveal.perPlayer.find((x: any) => x.userId === p3.id),
+        ).toMatchObject({ points: 0, wager: idx + 1 });
         const next = await hc.emit('match:next', { matchId });
         expect(next.ok).toBe(true);
         expect(next.phase).toBe(idx === N - 1 ? 'FINALE_VOTE' : 'ROUND_INTRO');
@@ -306,7 +307,7 @@ describe('socket party mode (e2e)', () => {
       expect(['EASY', 'MEDIUM', 'HARD']).toContain(finale.difficulty);
       expect(finale.tally).toEqual({ EASY: 1, MEDIUM: 0, HARD: 1 });
 
-      // Finale bets: up to the score, or N for a player in the red.
+      // Finale bets: up to the score, or N for a player below it.
       const wagerPhase = eventsOf(c2, 'match:phase', matchId).at(-1);
       expect(
         await c2.emit('match:wager', {
@@ -376,7 +377,7 @@ describe('socket party mode (e2e)', () => {
       );
       expect(podium.standings).toEqual([
         expect.objectContaining({ userId: p2.id, rank: 1, score: 30 }),
-        expect.objectContaining({ userId: p3.id, rank: 2, score: -13 }),
+        expect.objectContaining({ userId: p3.id, rank: 2, score: 1 }),
       ]);
       expect(Object.keys(podium.xp).sort()).toEqual([p2.id, p3.id].sort());
 
@@ -391,7 +392,7 @@ describe('socket party mode (e2e)', () => {
         finalRank: 1,
       });
       expect(players.find((p) => p.userId === p3.id)).toMatchObject({
-        finalScore: -13,
+        finalScore: 1,
         finalRank: 2,
       });
       const finaleRows = await t.prisma.answer.findMany({

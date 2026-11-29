@@ -1,7 +1,9 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import * as nodemailer from 'nodemailer';
 import { baseLayout as renderBaseLayout } from './mail-layout';
+import type { MailTransport } from './transports/mail-transport';
+import { ResendTransport } from './transports/resend.transport';
+import { SmtpTransport } from './transports/smtp.transport';
 import { Locale, toLocale } from '../i18n';
 import type { BuiltTemplate } from './templates/types';
 import { otpTemplate } from './templates/otp.template';
@@ -25,10 +27,41 @@ interface SendMailOptions {
   code?: string;
 }
 
+/** Resend when its key is set, else SMTP when a host is set, else none (dry run). */
+function pickTransport(config: ConfigService): MailTransport | null {
+  const resendKey = config.get<string>('RESEND_API_KEY');
+  if (resendKey) return new ResendTransport(resendKey);
+  const host = config.get<string>('SMTP_HOST');
+  if (!host) return null;
+  return new SmtpTransport({
+    host,
+    port: Number(config.get<number | string>('SMTP_PORT')) || 587,
+    secure: asFlag(config.get<boolean | string>('SMTP_SECURE')),
+    user: config.get<string>('SMTP_USER'),
+    pass: config.get<string>('SMTP_PASS'),
+  });
+}
+
+/** Validated config hands over a boolean; a raw env value is still a string. */
+function asFlag(value: boolean | string | undefined): boolean | undefined {
+  if (value === undefined || value === '') return undefined;
+  return value === true || String(value).toLowerCase() === 'true';
+}
+
+// Reserved names (RFC 2606, RFC 6761) and mDNS `.local`: mail there can only bounce,
+// and bounces count against the sending domain.
+const UNDELIVERABLE_DOMAIN =
+  /(^|\.)(test|example|invalid|localhost|local)$|(^|\.)example\.(com|net|org)$/i;
+
+export function canReceiveMail(to: string): boolean {
+  const domain = to.slice(to.lastIndexOf('@') + 1);
+  return !UNDELIVERABLE_DOMAIN.test(domain);
+}
+
 @Injectable()
 export class MailService {
   private readonly logger = new Logger(MailService.name);
-  private transporter: nodemailer.Transporter | null = null;
+  private readonly transport: MailTransport | null;
   private readonly fromEmail: string;
   private readonly fromName: string;
   private readonly contactEmail: string;
@@ -44,44 +77,39 @@ export class MailService {
       'https://app.example.com',
     );
 
-    const host = config.get<string>('SMTP_HOST');
-    if (host) {
-      this.transporter = nodemailer.createTransport({
-        host,
-        port: Number(config.get<string>('SMTP_PORT', '587')),
-        secure: config.get<string>('SMTP_SECURE', 'false') === 'true',
-        auth: {
-          user: config.get<string>('SMTP_USER'),
-          pass: config.get<string>('SMTP_PASS'),
-        },
-      });
-      this.logger.log(`Mail transport configured: ${host}`);
+    this.transport = pickTransport(config);
+    if (this.transport) {
+      this.logger.log(`Mail goes out via ${this.transport.name}`);
     } else {
-      this.logger.warn('SMTP_HOST not set: emails are logged, not sent');
+      this.logger.warn(
+        'Neither RESEND_API_KEY nor SMTP_HOST is set: emails are logged, not sent',
+      );
     }
   }
 
+  /**
+   * Rejects when the provider refuses or cannot be reached. Callers run this through
+   * `runInBackground`, which logs the failure with its context and reports it to Sentry.
+   */
   private async send(options: SendMailOptions): Promise<void> {
-    if (!this.transporter) {
+    if (!this.transport || !canReceiveMail(options.to)) {
       // `code=` keeps the one-time code machine-readable in every locale.
       this.logger.log(
         `[MAIL-DRY] To: ${options.to} | Subject: ${options.subject} | code=${options.code ?? '-'} | ${options.text ?? ''}`,
       );
       return;
     }
-    try {
-      await this.transporter.sendMail({
-        from: `"${this.fromName}" <${this.fromEmail}>`,
-        to: options.to,
-        subject: options.subject,
-        html: options.html,
-        ...(options.text && { text: options.text }),
-        ...(options.replyTo && { replyTo: options.replyTo }),
-      });
-      this.logger.log(`Email sent to ${options.to}: ${options.subject}`);
-    } catch (err) {
-      this.logger.error(`Failed to send email to ${options.to}`, err);
-    }
+    await this.transport.deliver({
+      from: `"${this.fromName}" <${this.fromEmail}>`,
+      to: options.to,
+      subject: options.subject,
+      html: options.html,
+      ...(options.text && { text: options.text }),
+      ...(options.replyTo && { replyTo: options.replyTo }),
+    });
+    this.logger.log(
+      `Email sent via ${this.transport.name} to ${options.to}: ${options.subject}`,
+    );
   }
 
   private async sendTemplated(

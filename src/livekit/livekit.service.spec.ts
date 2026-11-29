@@ -142,6 +142,14 @@ describe('LivekitService', () => {
         where: { id: ROOM, livekitRoom: null },
         data: { livekitRoom: 'room-r1' },
       });
+      expect(prisma.clientEvent.create).toHaveBeenCalledWith({
+        data: {
+          userId: 'u1',
+          name: 'srv.call_join',
+          props: { roomId: ROOM, video: true },
+          ts: expect.any(Date),
+        },
+      });
     });
 
     // Audio-only grants pass the string 'microphone' where the SDK needs

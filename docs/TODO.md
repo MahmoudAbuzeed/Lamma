@@ -6,6 +6,9 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [x] Port provider registry + RevenueCat (store IAP) + Paymob (EGP) providers from Architecto, trimmed
 - [x] Plans config (free / pro) + entitlements service (`PlanCapabilityService`) + `GET /subscription/me`
 - [x] Webhooks → `Subscription` upsert; all checkout surfaces behind `subscription` + `payment_*` flags
+- [x] Launch perks (2026-11-28, contracts 0.19.0): numbers follow capabilities, `launchPerks` on `subscription/me`, `LAUNCH_PERKS` seed, server events (`srv.*`) and `GET /admin/analytics/monetization`
+- [x] Before selling (2026-11-28, contracts 0.20.0): one price table in EGP, RevenueCat `BILLING_ISSUE` / `TRANSFER` / refund / auto-renew handling, events applied once by id, `PaymentEventLog`, `subscription/sync`, pass days kept apart from the subscription period (`passUntil`), a per-account payments preview
+- [ ] Owed with real keys: a sandbox purchase end to end on a phone (buy a pass, buy Pro, renew, failed renewal, expiry, restore on a second account, refund); the fields RevenueCat really sends for a repeated pass purchase and for a pass refund
 
 ## 2. Auth hardening
 - [x] Refresh-token rotation with a Redis denylist (`jti`) + `POST /auth/logout` (single token or `everywhere`)
@@ -74,6 +77,8 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [x] Official `party` mode: referee host (match role SPECTATOR, no `MatchPlayer` row), confidence picks 1..N spent once each (`match:wager` + `remaining`), host-paced REVEAL/LEADERBOARD (`match:next`, `reviewSeconds` timeout), host override during REVEAL (`match:override` → `match:answer_corrected`, Lua CAS on the stored answer + `Answer` upsert), finale vote (`match:vote`, `match:finale_vote`, majority with MEDIUM/HARD tie rules) and bet (`0..max(score, N)`), finale item from another published quiz of the same format and language, resume targets for pauses inside the finale, room settings `nextQuizId`/`nextModeId`, `match_starting` push to members who are not connected, solo plays refuse party modes (`MODE_LIVE_ONLY`); unit, integration and e2e (`socket-party.e2e-spec.ts`) coverage
 - [ ] Decide whether a party finale should also draw from the main quiz's `extra` items when no other quiz of the same format and language exists (today the finale is skipped)
 - [ ] The finale item is only in Redis (`Match.itemOrder` keeps the main order; its `Answer` rows sit at `itemIdx = itemCount`); a durable record would need a column
+- [x] After testers played around a table (2026-11-29, contracts 0.21.0): a wrong answer on a main item scores 0 (the finale keeps `±bet`, overrides follow the same rule); table flow `match:wager` after answering moves the answer to another unspent value while QUESTION is open (CAS on the stored answer, `match:peer_answer` again); computed `voice_calls` flag; unnamed guests are `ضيف NNNN` / `Guest NNNN`
+- [ ] Run the e2e suites changed for 0.21.0 (`socket-party-table`, `socket-party`, `auth`): written but not run, Docker was not responding
 
 ## 14. Going live (2026-11-23)
 - [x] Production refuses to start on development values (`API_PUBLIC_URL`, `OAUTH_ISSUER`, `APP_LINK_BASE`, SMTP, `IDENTITY_HASH_PEPPER`, `S3_BUCKET`); S3 works from the ECS task role without static keys; see `docs/GO_LIVE.md`

@@ -70,6 +70,26 @@ export const push = defineMessages({
     ar: 'حاول مرة أخرى بعد قليل',
     en: 'Try again in a little while',
   },
+  'quiz_approved.title': {
+    'ar-EG': 'الباكدج بتاعك اتنشر',
+    ar: 'نُشرت حزمتك',
+    en: 'Your pack is public',
+  },
+  'quiz_approved.body': {
+    'ar-EG': '«{title}» بقت ظاهرة لكل لاعيبة لمّة',
+    ar: '«{title}» أصبحت متاحة لكل لاعبي لمّة',
+    en: 'Every Lamma player can now play “{title}”',
+  },
+  'quiz_declined.title': {
+    'ar-EG': 'الباكدج متنشرش',
+    ar: 'لم تُنشر حزمتك',
+    en: 'Your pack was not made public',
+  },
+  'quiz_declined.body': {
+    'ar-EG': '«{title}» لسه بتاعتك تلعبها مع صحابك',
+    ar: '«{title}» ما زالت لك تلعبها مع أصدقائك',
+    en: '“{title}” is still yours to play with friends',
+  },
   'match_starting.title': {
     'ar-EG': 'المباراة هتبدأ',
     ar: 'المباراة على وشك البدء',

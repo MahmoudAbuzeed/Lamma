@@ -82,7 +82,16 @@ export const envValidationSchema = Joi.object({
     .optional(),
 
   // Without a transport, one-time codes are written to the log instead of sent.
-  SMTP_HOST: inProduction(Joi.string().required(), optionalString),
+  // Production needs one: Resend (wins when both are set) or SMTP.
+  RESEND_API_KEY: optionalString,
+  SMTP_HOST: inProduction(
+    Joi.when('RESEND_API_KEY', {
+      is: Joi.string().min(1).required(),
+      then: optionalString,
+      otherwise: Joi.string().required(),
+    }),
+    optionalString,
+  ),
   SMTP_PORT: Joi.number().optional(),
   SMTP_SECURE: Joi.boolean().optional(),
   SMTP_USER: optionalString,
@@ -120,6 +129,12 @@ export const envValidationSchema = Joi.object({
   FIREBASE_SERVICE_ACCOUNT_B64: optionalString,
 
   REVENUECAT_WEBHOOK_SECRET: optionalString,
+  REVENUECAT_SECRET_API_KEY: optionalString,
+  RC_PRO_MONTHLY_PRODUCT_ID: optionalString,
+  RC_PRO_ANNUAL_PRODUCT_ID: optionalString,
+  RC_PASS_3D_PRODUCT_ID: optionalString,
+  RC_PASS_7D_PRODUCT_ID: optionalString,
+  RC_PASS_14D_PRODUCT_ID: optionalString,
   PAYMOB_SECRET_KEY: optionalString,
   PAYMOB_PUBLIC_KEY: optionalString,
   PAYMOB_HMAC_SECRET: optionalString,

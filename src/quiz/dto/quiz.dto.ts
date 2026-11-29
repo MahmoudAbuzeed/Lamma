@@ -219,6 +219,9 @@ export class CheckItemDto {
   modeId?: string;
 }
 
+export const QUIZ_SOURCES = ['community'] as const;
+export type QuizSource = (typeof QUIZ_SOURCES)[number];
+
 export class ListQuizzesQuery {
   @IsOptional()
   @IsLocale()
@@ -268,6 +271,11 @@ export class ListQuizzesQuery {
   @IsString()
   @MaxLength(60)
   tag?: string;
+
+  /** `community`: only what players made and shared, never Lamma's own catalogue. */
+  @IsOptional()
+  @IsIn(QUIZ_SOURCES)
+  source?: QuizSource;
 
   @IsOptional()
   @IsString()

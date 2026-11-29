@@ -34,7 +34,8 @@ npx nest start                                   # http://localhost:3100/api, Sw
 ```
 
 Dev users (password `Passw0rd!`): `admin@dev.local`, `tester1@dev.local`, `tester2@dev.local`,
-`tester3@dev.local`. OTP and reset codes are logged (`[MAIL-DRY]`) when SMTP is unset.
+`tester3@dev.local`. OTP and reset codes are logged (`[MAIL-DRY]`) when neither `RESEND_API_KEY`
+nor `SMTP_HOST` is set, and always for addresses that cannot receive mail (`*.local`, `*.test`, …).
 
 Checks before handing anything over (all green as of 2026-11-03):
 
@@ -92,6 +93,21 @@ admin/          React/Vite admin console (own package.json; excluded from the ro
   `contracts:check`. New endpoints also go into `docs/MOBILE_HANDOFF.md`.
 - **Feature flags.** `isEnabled(key)` treats a missing flag as on; anything that charges money or
   calls a paid provider uses `isExplicitlyEnabled` (fail-closed). Flags cache for 30 s per task.
+- **Payments.** A store event is applied once: by the provider's event id, and a purchase by its
+  order too (`ProcessedPaymentEvent`); the claim is given back unless the outcome is `applied`.
+  Every event is written to `PaymentEventLog` with its outcome, and an event that names an unknown
+  user or product is answered 200 as `skipped:<why>`, never thrown. A store subscription belongs
+  to one account: `putStoreSubscription` releases the row that held its id, so a transfer or a
+  purchase under a second account moves it. Pass and granted days beside a store subscription
+  live in `Subscription.passUntil` (renewals rewrite `currentPeriodEnd`); paid access is
+  `EntitlementService.subscriptionEntitlesPaid`, and a pass (`DAYS`) ends on its end. A failed
+  renewal is `PAST_DUE` until the store's grace period ends. `subscription/sync` reads RevenueCat
+  itself and only ends what the store shows ended. The numeric limits follow the capabilities
+  (`numberFor`): a perk opened to the free plan (`LAUNCH_PERKS`, `launchPerks`) moves the number.
+  `price` in `plans.config.ts` is EGP and equals the Paymob amount (a spec holds them together).
+- **Server events.** `recordServerEvent(prisma, name, userId, props)` writes a `srv.` row to
+  `ClientEvent` for what no table keeps (a refused quota, a freeze spent, an AI call and its
+  tokens); the client ingest drops that prefix. `GET /admin/analytics/monetization` reads them.
 - **Pure logic stays pure.** Document validation, the normalizer, scoring, mode rules, Bingo cards,
   grid numbering and alias rules have no I/O and Jest tests; the Dart port mirrors them, so keep
   the shared vectors and fixtures authoritative.

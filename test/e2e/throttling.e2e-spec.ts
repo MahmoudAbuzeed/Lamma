@@ -298,7 +298,7 @@ describe('throttling (e2e)', () => {
       expect(byEmail.body.code).toBe('SIGNUP_VELOCITY');
 
       await resetThrottles(t);
-      const byGoogle = await c.post('/auth/google/mobile', {
+      const byGoogle = await asGuest.post('/auth/google/mobile', {
         idToken: fakeIdToken({
           sub: `velo-guest-${Date.now()}`,
           email: uniqueEmail(),

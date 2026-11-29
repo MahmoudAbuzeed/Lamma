@@ -120,12 +120,15 @@ describe('RevenueCatProvider', () => {
       expect(e.currentPeriodEnd).toBeNull();
     });
 
-    it.each(['PRODUCT_CHANGE', 'UNCANCELLATION'])('%s is an update', (type) => {
-      expect(parse({ type, product_id: 'pro_monthly' })).toMatchObject({
-        type: 'subscription_updated',
-        status: 'active',
-      });
-    });
+    it.each(['PRODUCT_CHANGE', 'UNCANCELLATION', 'SUBSCRIPTION_EXTENDED'])(
+      '%s is an update',
+      (type) => {
+        expect(parse({ type, product_id: 'pro_monthly' })).toMatchObject({
+          type: 'subscription_updated',
+          status: 'active',
+        });
+      },
+    );
 
     it('EXPIRATION expires', () => {
       expect(parse({ type: 'EXPIRATION' })).toMatchObject({
@@ -134,14 +137,122 @@ describe('RevenueCatProvider', () => {
       });
     });
 
-    it('CANCELLATION keeps access until the period ends', () => {
+    it('CANCELLATION is auto-renew turned off: cancelled, with access until the period ends', () => {
+      const exp = Date.now() + DAY;
       expect(
         parse({
           type: 'CANCELLATION',
           cancel_reason: 'UNSUBSCRIBE',
-          expiration_at_ms: Date.now() + DAY,
+          product_id: 'pro_monthly',
+          expiration_at_ms: exp,
         }),
-      ).toMatchObject({ type: 'subscription_updated', status: 'active' });
+      ).toMatchObject({
+        type: 'subscription_cancelled',
+        status: 'cancelled',
+        planSlug: 'pro',
+        currentPeriodEnd: new Date(exp),
+      });
+    });
+
+    it('BILLING_ISSUE is a failed payment: access runs to the end of the grace period', () => {
+      const grace = Date.now() + 3 * DAY;
+      expect(
+        parse({
+          type: 'BILLING_ISSUE',
+          product_id: 'pro_monthly',
+          original_transaction_id: 'otx-1',
+          expiration_at_ms: Date.now() - 1000,
+          grace_period_expiration_at_ms: grace,
+        }),
+      ).toMatchObject({
+        type: 'subscription_payment_failed',
+        status: 'past_due',
+        providerSubscriptionId: 'otx-1',
+        currentPeriodEnd: new Date(grace),
+      });
+    });
+
+    it('BILLING_ISSUE without a grace period ends access with the period', () => {
+      const exp = Date.now() - 1000;
+      expect(
+        parse({
+          type: 'BILLING_ISSUE',
+          product_id: 'pro_monthly',
+          expiration_at_ms: exp,
+          grace_period_expiration_at_ms: null,
+        }),
+      ).toMatchObject({
+        type: 'subscription_payment_failed',
+        currentPeriodEnd: new Date(exp),
+      });
+    });
+
+    it('the CANCELLATION sent beside a billing issue never ends access and leaves the period alone', () => {
+      const e = parse({
+        type: 'CANCELLATION',
+        cancel_reason: 'BILLING_ERROR',
+        product_id: 'pro_monthly',
+        expiration_at_ms: Date.now() - 1000,
+      });
+      expect(e.type).toBe('subscription_payment_failed');
+      expect(e.currentPeriodEnd).toBeUndefined();
+    });
+
+    it('TRANSFER names who lost the purchases and who holds them now, without anonymous ids', () => {
+      expect(
+        p.parseWebhookEvent({
+          event: {
+            id: 'evt-t',
+            type: 'TRANSFER',
+            environment: 'PRODUCTION',
+            transferred_from: ['a', '$RCAnonymousID:x'],
+            transferred_to: ['b'],
+          },
+        }),
+      ).toMatchObject({
+        type: 'subscription_transferred',
+        eventId: 'evt-t',
+        rawType: 'TRANSFER',
+        environment: 'PRODUCTION',
+        transferredFrom: ['a'],
+        transferredTo: ['b'],
+      });
+      expect(
+        p.parseWebhookEvent({ event: { type: 'TRANSFER' } }),
+      ).toMatchObject({ transferredFrom: [], transferredTo: [] });
+    });
+
+    it('carries what the payment log needs: the event id, the store name, the product, where and how much', () => {
+      const e = parse({
+        id: 'evt-1',
+        type: 'RENEWAL',
+        product_id: 'pro_monthly',
+        environment: 'SANDBOX',
+        price: 1.61,
+        price_in_purchased_currency: 79.99,
+        currency: 'EGP',
+      });
+      expect(e).toMatchObject({
+        eventId: 'evt-1',
+        rawType: 'RENEWAL',
+        productId: 'pro_monthly',
+        environment: 'SANDBOX',
+        price: 79.99,
+        currency: 'EGP',
+      });
+      // Only the price in dollars is known: no currency is claimed for it.
+      const usd = parse({
+        type: 'RENEWAL',
+        product_id: 'pro_monthly',
+        price: 1.61,
+        currency: 'EGP',
+      });
+      expect(usd.price).toBe(1.61);
+      expect(usd.currency).toBeUndefined();
+      const bare = parse({ type: 'TEST' });
+      expect(bare).toMatchObject({ type: 'unhandled', rawType: 'TEST' });
+      expect(bare.eventId).toBeUndefined();
+      expect(bare.price).toBeUndefined();
     });
 
     it('CANCELLATION after the period or by refund expires at once', () => {
@@ -161,7 +272,7 @@ describe('RevenueCatProvider', () => {
       ).toMatchObject({ type: 'subscription_expired' });
     });
 
-    it.each(['TEST', 'BILLING_ISSUE', 'TRANSFER', ''])(
+    it.each(['TEST', 'SUBSCRIPTION_PAUSED', 'REFUND_REVERSED', ''])(
       'type %p is unhandled',
       (type) => {
         expect(parse({ type, product_id: 'pro_monthly' }).type).toBe(
@@ -187,6 +298,40 @@ describe('RevenueCatProvider', () => {
         });
       },
     );
+
+    it('each purchase of a pass is claimed by its own store transaction', () => {
+      expect(
+        parse({
+          type: 'NON_RENEWING_PURCHASE',
+          product_id: 'pass_3d',
+          transaction_id: 'tx-2',
+          original_transaction_id: 'tx-1',
+        }),
+      ).toMatchObject({ type: 'daypass_paid', providerOrderId: 'tx-2' });
+    });
+
+    it('a refunded pass is told apart from a refunded subscription', () => {
+      expect(
+        parse({
+          type: 'CANCELLATION',
+          cancel_reason: 'CUSTOMER_SUPPORT',
+          product_id: 'pass_3d',
+          transaction_id: 'tx-2',
+        }),
+      ).toMatchObject({
+        type: 'daypass_refunded',
+        passSlug: 'pass-3d',
+        providerOrderId: 'tx-2',
+        userId: 'u1',
+      });
+      expect(
+        parse({
+          type: 'CANCELLATION',
+          cancel_reason: 'UNSUBSCRIBE',
+          product_id: 'pass_3d',
+        }).type,
+      ).toBe('unhandled');
+    });
 
     it('other events for a pass product are unhandled', () => {
       expect(parse({ type: 'EXPIRATION', product_id: 'pass_3d' }).type).toBe(

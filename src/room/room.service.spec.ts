@@ -549,6 +549,19 @@ describe('RoomService', () => {
       expect(prisma.roomMember.upsert.mock.calls[1][0].create.role).toBe(
         'SPECTATOR',
       );
+      expect(prisma.clientEvent.create).toHaveBeenCalledTimes(1);
+      expect(prisma.clientEvent.create).toHaveBeenCalledWith({
+        data: {
+          userId: HOST,
+          name: 'srv.room_seats_full',
+          props: {
+            roomId: ROOM,
+            seats: DEFAULT_ROOM_PLAYER_CEILING,
+            noLimit: true,
+          },
+          ts: expect.any(Date),
+        },
+      });
     });
 
     it('seats a joiner as spectator during a match without late join', async () => {

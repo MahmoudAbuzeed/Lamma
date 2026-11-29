@@ -13,6 +13,7 @@ export const MONEY_ENV: Record<string, string> = {
   RC_PASS_3D_PRODUCT_ID: 'pass_3d',
   RC_PASS_7D_PRODUCT_ID: '',
   RC_PASS_14D_PRODUCT_ID: '',
+  REVENUECAT_SECRET_API_KEY: 'sk_test_e2e',
   PAYMOB_SECRET_KEY: 'sk_test_e2e',
   PAYMOB_PUBLIC_KEY: 'pk_test_e2e',
   PAYMOB_PRO_INTEGRATION_ID: '4242',

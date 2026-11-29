@@ -20,6 +20,7 @@ import { RoomService } from '../room/room.service';
 import { EntitlementService } from '../subscription/entitlement.service';
 import { CallRoomsService } from './call-rooms.service';
 import { coded } from '../i18n';
+import { recordServerEvent } from '../analytics/server-events';
 
 /**
  * Audio/video rooms. The backend only mints tokens and controls rooms; media
@@ -104,6 +105,7 @@ export class LivekitService {
       canPublishSources: video ? undefined : [TrackSource.MICROPHONE],
     });
     const token = await at.toJwt();
+    recordServerEvent(this.prisma, 'call_join', userId, { roomId, video });
     const limits = await this.entitlements.limitsFor(userId);
     await this.prisma.room.updateMany({
       where: { id: roomId, livekitRoom: null },

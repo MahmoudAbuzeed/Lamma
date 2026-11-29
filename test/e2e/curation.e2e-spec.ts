@@ -450,6 +450,38 @@ describe('curation (e2e)', () => {
       );
     });
 
+    it('declines a quiz waiting for review back to its author, never a curated one', async () => {
+      const quiz = await publishQuiz(t, author, { inReview: true });
+      expect(quiz.status).toBe('REVIEW');
+      const path = `/admin/curation/quizzes/${quiz.id}/status`;
+      expect(
+        (
+          await client(t, admin).post(path, {
+            status: 'PRIVATE',
+            reason: 'Two answers are wrong',
+          })
+        ).body,
+      ).toEqual({ status: 'PRIVATE' });
+      expect((await client(t).get(`/quizzes/${quiz.id}`)).status).toBe(404);
+      expect(
+        (await client(t, author).get(`/quizzes/${quiz.id}`)).body.status,
+      ).toBe('PRIVATE');
+
+      const picked = await quizBy();
+      await t.prisma.quiz.update({
+        where: { id: picked.id },
+        data: { status: 'FEATURED' },
+      });
+      expectCode(
+        await client(t, admin).post(
+          `/admin/curation/quizzes/${picked.id}/status`,
+          { status: 'PRIVATE' },
+        ),
+        400,
+        'QUIZ_CURATED',
+      );
+    });
+
     it('400 for a status admins cannot set and for unknown fields; 404 for an unknown quiz', async () => {
       const quiz = await quizBy();
       const path = `/admin/curation/quizzes/${quiz.id}/status`;

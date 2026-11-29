@@ -320,6 +320,8 @@ export class PackGeneratorService {
       try {
         const { data, usage: u } = await this.ai.generateJson<unknown>({
           system: THEME_SYSTEM,
+          purpose: 'pack_theme',
+          userId: pack.userId,
           user: themeUserPrompt({
             lang: pack.lang,
             candidates: prep.candidates.map((c) => ({
@@ -503,6 +505,8 @@ export class PackGeneratorService {
       try {
         const r = await this.ai.generateJson<QuizDocument>({
           system: DRAFT_SYSTEM,
+          purpose: 'pack_generate',
+          userId: pack.userId,
           user: draftUserPrompt({
             format,
             topic: `${theme.nameEn} (${theme.nameAr})`,
@@ -550,6 +554,8 @@ export class PackGeneratorService {
     try {
       const r = await this.ai.generateJson<VerifierVerdict>({
         system: VERIFY_SYSTEM,
+        purpose: 'pack_verify',
+        userId: pack.userId,
         user: `Title: ${title}\nLocale: ${pack.lang}\nDocument:\n${JSON.stringify(doc)}`,
         tier: 'standard',
         maxTokens: PACK_TOKENS.verify,

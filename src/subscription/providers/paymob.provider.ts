@@ -106,8 +106,8 @@ export class PaymobProvider implements PaymentProvider {
     const keys = plan.providerKeys?.[this.id];
     const amount =
       params.billing === 'annual'
-        ? (keys?.annualAmount ?? plan.annualPrice ?? plan.price * 12)
-        : (keys?.monthlyAmount ?? plan.price);
+        ? (keys?.annualAmount ?? (plan.annualPrice ?? plan.price * 12) * 100)
+        : (keys?.monthlyAmount ?? plan.price * 100);
     return this.intention({
       amount,
       currency: keys?.currency ?? 'EGP',
@@ -130,7 +130,7 @@ export class PaymobProvider implements PaymentProvider {
     if (!pass) throw new BadRequestException(coded('PASS_NOT_FOUND'));
     const keys = pass.providerKeys?.[this.id];
     return this.intention({
-      amount: keys?.amount ?? pass.price,
+      amount: keys?.amount ?? pass.price * 100,
       currency: keys?.currency ?? 'EGP',
       integrationId: this.integrationId(keys?.oneTimeEnvKey),
       email: params.email,

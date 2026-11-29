@@ -72,6 +72,80 @@ describe('EntitlementService', () => {
     });
   });
 
+  describe('passes and pass days', () => {
+    const paid = (sub: Record<string, unknown>) =>
+      EntitlementService.subscriptionEntitlesPaid(sub as any);
+
+    it('a pass ends on its end, while a renewing subscription waits for its provider', () => {
+      expect(
+        paid({
+          status: 'ACTIVE',
+          billingCycle: 'DAYS',
+          currentPeriodEnd: past(),
+        }),
+      ).toBe(false);
+      expect(
+        paid({
+          status: 'ACTIVE',
+          billingCycle: 'DAYS',
+          currentPeriodEnd: future(),
+        }),
+      ).toBe(true);
+      expect(
+        paid({
+          status: 'ACTIVE',
+          billingCycle: 'MONTHLY',
+          currentPeriodEnd: past(),
+        }),
+      ).toBe(true);
+    });
+
+    it('pass days held beside a subscription outlive it', () => {
+      const ended = { status: 'EXPIRED', currentPeriodEnd: past() };
+      expect(paid({ ...ended, passUntil: future() })).toBe(true);
+      expect(paid({ ...ended, passUntil: past() })).toBe(false);
+      expect(paid({ ...ended, passUntil: null })).toBe(false);
+      expect(
+        EntitlementService.periodEntitlesPaid({
+          ...ended,
+          passUntil: future(),
+        } as any),
+      ).toBe(false);
+    });
+
+    it('accessUntil is the later of the period and the pass days, or null without access', () => {
+      const until = (sub: Record<string, unknown> | null) =>
+        EntitlementService.accessUntil(sub as any);
+      const soon = new Date(Date.now() + DAY);
+      const later = new Date(Date.now() + 5 * DAY);
+      expect(until(null)).toBeNull();
+      expect(until({ status: 'EXPIRED', currentPeriodEnd: past() })).toBeNull();
+      expect(until({ status: 'CANCELLED', currentPeriodEnd: soon })).toEqual(
+        soon,
+      );
+      expect(
+        until({ status: 'ACTIVE', currentPeriodEnd: soon, passUntil: later }),
+      ).toEqual(later);
+      expect(
+        until({ status: 'ACTIVE', currentPeriodEnd: later, passUntil: soon }),
+      ).toEqual(later);
+      expect(
+        until({ status: 'EXPIRED', currentPeriodEnd: past(), passUntil: soon }),
+      ).toEqual(soon);
+    });
+
+    it('keeps the plan of the row while only its pass days are left', async () => {
+      prisma.subscription.findUnique.mockResolvedValue({
+        planSlug: 'pro',
+        status: 'EXPIRED',
+        billingCycle: 'MONTHLY',
+        currentPeriodEnd: past(),
+        passUntil: future(),
+      });
+      expect((await svc.planOf('u1')).plan.slug).toBe('pro');
+    });
+  });
+
   describe('planOf / limitsFor', () => {
     it('is free without a paid subscription', async () => {
       prisma.subscription.findUnique.mockResolvedValue({
@@ -154,6 +228,80 @@ describe('EntitlementService', () => {
         videoHd: false,
         biggerRooms: true,
       });
+    });
+
+    it('a number follows the capability that lifts it', async () => {
+      await build([
+        { planSlug: 'free', capabilityKey: 'biggerRooms', enabled: true },
+        { planSlug: 'pro', capabilityKey: 'videoHd', enabled: false },
+      ]);
+      prisma.subscription.findUnique.mockResolvedValue(null);
+      expect(await svc.limitsFor('u1')).toMatchObject({
+        planSlug: 'free',
+        maxPlayers: null,
+        maxVideoHeight: 360,
+        aiDraftsPerDay: 3,
+      });
+      prisma.subscription.findUnique.mockResolvedValue({
+        planSlug: 'pro',
+        status: 'ACTIVE',
+        currentPeriodEnd: future(),
+      });
+      expect(await svc.limitsFor('u1')).toMatchObject({
+        planSlug: 'pro',
+        maxPlayers: null,
+        maxVideoHeight: 360,
+      });
+      const plans = svc.effectivePlans();
+      expect(plans.find((p) => p.slug === 'free')!.limits.maxPlayers).toBe(
+        null,
+      );
+      expect(plans.find((p) => p.slug === 'pro')!.limits.maxVideoHeight).toBe(
+        360,
+      );
+    });
+
+    it('a number keeps the plan figure while a flag only hides the feature', async () => {
+      await build([], { video_rooms: false });
+      prisma.subscription.findUnique.mockResolvedValue({
+        planSlug: 'pro',
+        status: 'ACTIVE',
+        currentPeriodEnd: future(),
+      });
+      expect((await svc.limitsFor('u1')).maxVideoHeight).toBe(720);
+    });
+
+    it('launch perks are what the free plan has by override only', async () => {
+      prisma.subscription.findUnique.mockResolvedValue(null);
+      expect(svc.launchPerks()).toEqual([]);
+      expect((await svc.limitsFor('u1')).launchPerks).toEqual([]);
+
+      await build(
+        [
+          { planSlug: 'free', capabilityKey: 'biggerRooms', enabled: true },
+          {
+            planSlug: 'free',
+            capabilityKey: 'creatorAnalytics',
+            enabled: true,
+          },
+          { planSlug: 'free', capabilityKey: 'videoHd', enabled: true },
+          { planSlug: 'free', capabilityKey: 'earlyEvents', enabled: false },
+        ],
+        { video_rooms: false },
+      );
+      prisma.subscription.findUnique.mockResolvedValue(null);
+      expect(svc.launchPerks()).toEqual(['biggerRooms', 'creatorAnalytics']);
+      expect((await svc.limitsFor('u1')).launchPerks).toEqual([
+        'biggerRooms',
+        'creatorAnalytics',
+      ]);
+
+      prisma.subscription.findUnique.mockResolvedValue({
+        planSlug: 'pro',
+        status: 'ACTIVE',
+        currentPeriodEnd: future(),
+      });
+      expect((await svc.limitsFor('u1')).launchPerks).toEqual([]);
     });
 
     it('setCapability stores the override and updates the cache at once', async () => {

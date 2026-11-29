@@ -9,6 +9,8 @@ export type PushKind =
   | 'friend_joined_app'
   | 'pack_ready'
   | 'pack_failed'
+  | 'quiz_approved'
+  | 'quiz_declined'
   | 'generic';
 
 export type PushVars = Record<string, string | number | null | undefined>;

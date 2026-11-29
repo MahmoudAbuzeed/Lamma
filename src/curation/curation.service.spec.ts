@@ -15,8 +15,14 @@ function setup(opts: { aiAvailable?: boolean } = {}) {
       data: { likely: 'valid', severity: 'low', note: 'n' },
     }),
   };
-  const service = new CurationService(prisma as any, audit as any, ai as any);
-  return { service, prisma, audit, ai };
+  const push = { send: jest.fn().mockResolvedValue('push') };
+  const service = new CurationService(
+    prisma as any,
+    audit as any,
+    ai as any,
+    push as any,
+  );
+  return { service, prisma, audit, ai, push };
 }
 
 function roles(
@@ -294,6 +300,61 @@ describe('CurationService admin', () => {
         metadata: { status: 'REMOVED', reason: 'x' },
       }),
     );
+  });
+
+  it('approving a quiz that waited for review lists it and tells its author', async () => {
+    const { service, prisma, push } = setup();
+    prisma.quiz.findUnique.mockResolvedValue({
+      ...QUIZ,
+      status: 'REVIEW',
+      title: 'Family night',
+    });
+    await service.moderate('a', 'q1', { status: 'LAB' });
+    expect(prisma.quiz.update.mock.calls[0][0].data).toEqual({ status: 'LAB' });
+    await flush();
+    expect(push.send).toHaveBeenCalledWith(QUIZ.authorId, {
+      kind: 'quiz_approved',
+      vars: { title: 'Family night' },
+      data: { quizId: 'q1', status: 'LAB' },
+    });
+  });
+
+  it('declining gives the pack back to its author, with the reason', async () => {
+    const { service, prisma, push } = setup();
+    prisma.quiz.findUnique.mockResolvedValue({
+      ...QUIZ,
+      status: 'REVIEW',
+      title: 'Family night',
+    });
+    await service.moderate('a', 'q1', {
+      status: 'PRIVATE',
+      reason: 'Two answers are wrong',
+    });
+    expect(prisma.quiz.update.mock.calls[0][0].data).toEqual({
+      status: 'PRIVATE',
+    });
+    await flush();
+    expect(push.send).toHaveBeenCalledWith(QUIZ.authorId, {
+      kind: 'quiz_declined',
+      vars: { title: 'Family night' },
+      bodyOverride: 'Two answers are wrong',
+      data: {
+        quizId: 'q1',
+        status: 'PRIVATE',
+        reason: 'Two answers are wrong',
+      },
+    });
+  });
+
+  it('a curated quiz never goes back to private, and moderation outside review tells nobody', async () => {
+    const { service, prisma, push } = setup();
+    prisma.quiz.findUnique.mockResolvedValue({ ...QUIZ, status: 'FEATURED' });
+    expect(await code(service.moderate('a', 'q1', { status: 'PRIVATE' }))).toBe(
+      'QUIZ_CURATED',
+    );
+    await service.moderate('a', 'q1', { status: 'UNLISTED' });
+    await flush();
+    expect(push.send).not.toHaveBeenCalled();
   });
 
   it('moderate 404s for a removed quiz', async () => {

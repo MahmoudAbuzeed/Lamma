@@ -150,6 +150,19 @@ describe('envValidationSchema', () => {
       });
       expect(error).toBeUndefined();
     });
+
+    it('accepts Resend in place of SMTP', () => {
+      const env: Record<string, unknown> = { ...LIVE, RESEND_API_KEY: 're_x' };
+      delete env.SMTP_HOST;
+      expect(validate(env).error).toBeUndefined();
+      expect(validate({ ...env, SMTP_HOST: '' }).error).toBeUndefined();
+    });
+
+    it('refuses to start with no mail transport at all', () => {
+      const env: Record<string, unknown> = { ...LIVE, RESEND_API_KEY: '' };
+      delete env.SMTP_HOST;
+      expect(validate(env).error?.message).toContain('SMTP_HOST');
+    });
   });
 
   it('keeps the development defaults outside production', () => {

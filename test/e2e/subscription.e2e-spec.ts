@@ -9,7 +9,10 @@ export const COVERS = [
   'GET /subscription/plans',
   'POST /subscription/cancel',
   'POST /subscription/checkout',
+  'POST /subscription/sync',
   'POST /subscription/webhook/{provider}',
+  'GET /admin/billing/events',
+  'PUT /admin/billing/users/{id}/preview',
   'GET /admin/billing/capabilities',
   'POST /admin/billing/users/{id}/grant-days',
   'PUT /admin/billing/capabilities/{planSlug}/{key}',
@@ -23,6 +26,9 @@ describe('subscription and billing', () => {
   let admin: Actor;
   let fetchSpy: jest.SpyInstance;
   const paymobCalls: Array<{ url: string; body: any }> = [];
+  /** What RevenueCat holds per customer; a missing customer answers 500. */
+  const storeRecord = new Map<string, Record<string, unknown>>();
+  const storeCalls: Array<{ url: string; auth?: string }> = [];
 
   const anon = () => client(t);
   const rcWebhook = (event: Record<string, unknown>, secret = RC_SECRET) =>
@@ -53,6 +59,23 @@ describe('subscription and billing', () => {
       .spyOn(global, 'fetch')
       .mockImplementation(async (input, init) => {
         const url = String(input instanceof Request ? input.url : input);
+        if (url.startsWith('https://api.revenuecat.com/')) {
+          storeCalls.push({
+            url,
+            auth: (init?.headers as Record<string, string>)?.Authorization,
+          });
+          const id = decodeURIComponent(url.split('/').pop()!);
+          const subscriptions = storeRecord.get(id);
+          return new Response(
+            JSON.stringify(
+              subscriptions ? { subscriber: { subscriptions } } : {},
+            ),
+            {
+              status: subscriptions ? 200 : 500,
+              headers: { 'content-type': 'application/json' },
+            },
+          );
+        }
         if (!url.startsWith('https://accept.paymob.com/'))
           return realFetch(input, init);
         paymobCalls.push({
@@ -97,6 +120,25 @@ describe('subscription and billing', () => {
       ]);
     });
 
+    it('prices are in EGP, and each item names the store product it is sold as', async () => {
+      const res = await anon().get('/subscription/plans');
+      expect(res.body.currency).toBe('EGP');
+      const [free, pro] = res.body.plans;
+      expect([free.price, pro.price, pro.annualPrice]).toEqual([0, 79, 790]);
+      expect(free.store).toEqual({ ios: {} });
+      expect(pro.store).toEqual({
+        ios: { monthly: 'pro_monthly', annual: 'pro_annual' },
+      });
+      expect(
+        res.body.dayPasses.map((d: any) => [d.slug, d.price, d.store.ios]),
+      ).toEqual([
+        ['pass-3d', 25, { oneTime: 'pass_3d' }],
+        ['pass-7d', 45, {}],
+        ['pass-14d', 79, {}],
+      ]);
+      expect(pro.features).toHaveLength(4);
+    });
+
     it('answers in English for Accept-Language: en', async () => {
       const res = await anon()
         .get('/subscription/plans')
@@ -127,6 +169,7 @@ describe('subscription and billing', () => {
         maxPlayers: 8,
         aiDraftsPerDay: 3,
         maxVideoHeight: 360,
+        launchPerks: [],
         subscription: null,
         providers: [],
       });
@@ -347,7 +390,11 @@ describe('subscription and billing', () => {
         .post('/subscription/webhook/paymob', { type: 'TRANSACTION', obj })
         .set('hmac', paymobHmac(obj));
       expect(res.status).toBe(200);
-      expect(res.body).toEqual({ received: true, type: 'unhandled' });
+      expect(res.body).toEqual({
+        received: true,
+        type: 'unhandled',
+        outcome: 'ignored',
+      });
     });
 
     it('RevenueCat lifecycle: activate, renew, expire (flags off)', async () => {
@@ -364,6 +411,7 @@ describe('subscription and billing', () => {
       expect(ok.body).toEqual({
         received: true,
         type: 'subscription_activated',
+        outcome: 'applied',
       });
       let body = await me(u);
       expect(body).toMatchObject({
@@ -429,7 +477,11 @@ describe('subscription and billing', () => {
     it('unhandled RevenueCat events are acknowledged', async () => {
       const res = await rcWebhook({ type: 'TEST', app_user_id: 'x' });
       expect(res.status).toBe(200);
-      expect(res.body).toEqual({ received: true, type: 'unhandled' });
+      expect(res.body).toEqual({
+        received: true,
+        type: 'unhandled',
+        outcome: 'ignored',
+      });
     });
 
     it('a Paymob day pass grants ~3 days of Pro, and a replay grants nothing more', async () => {
@@ -441,7 +493,11 @@ describe('subscription and billing', () => {
       });
       const pm = await paymobWebhook(obj);
       expect(pm.status).toBe(200);
-      expect(pm.body).toEqual({ received: true, type: 'daypass_paid' });
+      expect(pm.body).toEqual({
+        received: true,
+        type: 'daypass_paid',
+        outcome: 'applied',
+      });
       const body = await me(u);
       expect(body.planSlug).toBe('pro');
       expect(body.subscription).toMatchObject({
@@ -531,6 +587,517 @@ describe('subscription and billing', () => {
       });
       expect(after.currentPeriodStart).toEqual(sub.currentPeriodStart);
       expect(after.currentPeriodEnd).toEqual(sub.currentPeriodEnd);
+    });
+  });
+
+  describe('RevenueCat events that change access', () => {
+    const buy = async (over: Record<string, unknown> = {}) => {
+      const u = await signUp(t);
+      const tx = `tx-${uid()}`;
+      const res = await rcWebhook({
+        id: `evt-${uid()}`,
+        type: 'INITIAL_PURCHASE',
+        app_user_id: u.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: tx,
+        expiration_at_ms: Date.now() + 30 * DAY,
+        environment: 'SANDBOX',
+        price_in_purchased_currency: 79.99,
+        currency: 'EGP',
+        ...over,
+      });
+      expect(res.body.outcome).toBe('applied');
+      return { u, tx };
+    };
+    const sub = async (a: Actor) => (await me(a)).subscription;
+
+    it('a retried event is applied once: its id is the same on every delivery', async () => {
+      const u = await signUp(t);
+      const event = {
+        id: `evt-${uid()}`,
+        type: 'NON_RENEWING_PURCHASE',
+        app_user_id: u.id,
+        product_id: 'pass_3d',
+        transaction_id: `tx-${uid()}`,
+      };
+      expect((await rcWebhook(event)).body.outcome).toBe('applied');
+      const end = await periodEnd(u);
+      const again = await rcWebhook(event);
+      expect(again.status).toBe(200);
+      expect(again.body.outcome).toBe('duplicate');
+      expect(await periodEnd(u)).toBe(end);
+    });
+
+    it('turning auto-renew off keeps access to the period end, and turning it on again clears it', async () => {
+      const { u, tx } = await buy();
+      const end = Date.now() + 20 * DAY;
+      const off = await rcWebhook({
+        type: 'CANCELLATION',
+        cancel_reason: 'UNSUBSCRIBE',
+        app_user_id: u.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: tx,
+        expiration_at_ms: end,
+      });
+      expect(off.body.type).toBe('subscription_cancelled');
+      let s = await sub(u);
+      expect(s).toMatchObject({ status: 'CANCELLED', paidAccess: true });
+      expect(s.cancelledAt).toEqual(expect.any(String));
+      expect(new Date(s.accessUntil).getTime()).toBe(end);
+      expect((await me(u)).planSlug).toBe('pro');
+
+      await rcWebhook({
+        type: 'UNCANCELLATION',
+        app_user_id: u.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: tx,
+        expiration_at_ms: end,
+      });
+      s = await sub(u);
+      expect(s).toMatchObject({ status: 'ACTIVE', cancelledAt: null });
+    });
+
+    it('a failed renewal keeps Pro through the billing grace period, then expiry ends it', async () => {
+      const { u, tx } = await buy();
+      const grace = Date.now() + 3 * DAY;
+      const common = {
+        app_user_id: u.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: tx,
+        expiration_at_ms: Date.now() - 60_000,
+      };
+      const issue = await rcWebhook({
+        ...common,
+        type: 'BILLING_ISSUE',
+        grace_period_expiration_at_ms: grace,
+      });
+      expect(issue.body.type).toBe('subscription_payment_failed');
+      // RevenueCat sends this beside the billing issue; it must not end access.
+      await rcWebhook({
+        ...common,
+        type: 'CANCELLATION',
+        cancel_reason: 'BILLING_ERROR',
+      });
+      const s = await sub(u);
+      expect(s).toMatchObject({ status: 'PAST_DUE', paidAccess: true });
+      expect(new Date(s.currentPeriodEnd).getTime()).toBe(grace);
+      expect((await me(u)).planSlug).toBe('pro');
+
+      await rcWebhook({ ...common, type: 'EXPIRATION' });
+      expect((await me(u)).planSlug).toBe('free');
+    });
+
+    it('without a grace period a failed renewal ends access with the period', async () => {
+      const { u, tx } = await buy();
+      await rcWebhook({
+        type: 'BILLING_ISSUE',
+        app_user_id: u.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: tx,
+        expiration_at_ms: Date.now() - 60_000,
+        grace_period_expiration_at_ms: null,
+      });
+      expect(await me(u)).toMatchObject({
+        planSlug: 'free',
+        subscription: { status: 'PAST_DUE', paidAccess: false },
+      });
+    });
+
+    it('a transfer moves the subscription from one account to the other', async () => {
+      const { u: a, tx } = await buy();
+      const b = await signUp(t);
+      const res = await rcWebhook({
+        id: `evt-${uid()}`,
+        type: 'TRANSFER',
+        transferred_from: [a.id],
+        transferred_to: [b.id],
+      });
+      expect(res.body).toMatchObject({
+        type: 'subscription_transferred',
+        outcome: 'applied',
+      });
+      expect(await me(a)).toMatchObject({
+        planSlug: 'free',
+        subscription: { status: 'EXPIRED', paidAccess: false },
+      });
+      expect(await me(b)).toMatchObject({
+        planSlug: 'pro',
+        subscription: { status: 'ACTIVE', provider: 'REVENUECAT' },
+      });
+      // The renewal that follows finds the subscription on its new account.
+      const renewEnd = Date.now() + 61 * DAY;
+      await rcWebhook({
+        type: 'RENEWAL',
+        app_user_id: b.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: tx,
+        expiration_at_ms: renewEnd,
+      });
+      expect(await periodEnd(b)).toBe(renewEnd);
+      expect((await me(a)).planSlug).toBe('free');
+    });
+
+    it('a renewal that names a second account moves the subscription there, with no error', async () => {
+      const { u: a, tx } = await buy();
+      const b = await signUp(t);
+      const res = await rcWebhook({
+        type: 'RENEWAL',
+        app_user_id: b.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: tx,
+        expiration_at_ms: Date.now() + 30 * DAY,
+      });
+      expect(res.status).toBe(200);
+      expect((await me(b)).planSlug).toBe('pro');
+      expect((await me(a)).planSlug).toBe('free');
+    });
+
+    it('pass days bought beside a subscription outlive it, and a renewal does not erase them', async () => {
+      const { u, tx } = await buy();
+      const subEnd = await periodEnd(u);
+      await rcWebhook({
+        type: 'NON_RENEWING_PURCHASE',
+        app_user_id: u.id,
+        product_id: 'pass_3d',
+        transaction_id: `tx-${uid()}`,
+      });
+      let s = await sub(u);
+      expect(s).toMatchObject({ billingCycle: 'MONTHLY', status: 'ACTIVE' });
+      expect(new Date(s.currentPeriodEnd).getTime()).toBe(subEnd);
+      expect(new Date(s.passUntil).getTime()).toBe(subEnd + 3 * DAY);
+
+      const renewEnd = Date.now() + 10 * DAY;
+      await rcWebhook({
+        type: 'RENEWAL',
+        app_user_id: u.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: tx,
+        expiration_at_ms: renewEnd,
+      });
+      s = await sub(u);
+      expect(new Date(s.passUntil).getTime()).toBe(subEnd + 3 * DAY);
+
+      await rcWebhook({
+        type: 'EXPIRATION',
+        app_user_id: u.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: tx,
+        expiration_at_ms: Date.now() - 1000,
+      });
+      const after = await me(u);
+      expect(after.planSlug).toBe('pro');
+      expect(after.subscription).toMatchObject({
+        status: 'EXPIRED',
+        paidAccess: true,
+      });
+      expect(new Date(after.subscription.accessUntil).getTime()).toBe(
+        subEnd + 3 * DAY,
+      );
+    });
+
+    it('subscribing while a pass runs keeps the days the pass still had', async () => {
+      const u = await signUp(t);
+      await rcWebhook({
+        type: 'NON_RENEWING_PURCHASE',
+        app_user_id: u.id,
+        product_id: 'pass_3d',
+        transaction_id: `tx-${uid()}`,
+      });
+      const passEnd = await periodEnd(u);
+      await rcWebhook({
+        type: 'INITIAL_PURCHASE',
+        app_user_id: u.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: `tx-${uid()}`,
+        expiration_at_ms: Date.now() + DAY,
+      });
+      const s = await sub(u);
+      expect(s.billingCycle).toBe('MONTHLY');
+      expect(new Date(s.passUntil).getTime()).toBe(passEnd);
+    });
+
+    it('a refunded pass gives its days back, once', async () => {
+      const u = await signUp(t);
+      const tx = `tx-${uid()}`;
+      await rcWebhook({
+        type: 'NON_RENEWING_PURCHASE',
+        app_user_id: u.id,
+        product_id: 'pass_3d',
+        transaction_id: tx,
+      });
+      expect((await me(u)).planSlug).toBe('pro');
+      const refund = {
+        type: 'CANCELLATION',
+        cancel_reason: 'CUSTOMER_SUPPORT',
+        app_user_id: u.id,
+        product_id: 'pass_3d',
+        transaction_id: tx,
+      };
+      const first = await rcWebhook(refund);
+      expect(first.body).toMatchObject({
+        type: 'daypass_refunded',
+        outcome: 'applied',
+      });
+      expect(await me(u)).toMatchObject({
+        planSlug: 'free',
+        subscription: { status: 'EXPIRED', paidAccess: false },
+      });
+      expect((await rcWebhook(refund)).body.outcome).toBe('duplicate');
+    });
+
+    it('an event for a user or product this server does not know is acknowledged, skipped and kept in the log', async () => {
+      const ghost = `ghost-${uid()}`;
+      const unknownUser = await rcWebhook({
+        id: `evt-${uid()}`,
+        type: 'INITIAL_PURCHASE',
+        app_user_id: ghost,
+        product_id: 'pro_monthly',
+        original_transaction_id: `tx-${uid()}`,
+        expiration_at_ms: Date.now() + 30 * DAY,
+      });
+      expect(unknownUser.status).toBe(200);
+      expect(unknownUser.body.outcome).toBe('skipped:unknown_user');
+      const u = await signUp(t);
+      const unknownProduct = await rcWebhook({
+        type: 'INITIAL_PURCHASE',
+        app_user_id: u.id,
+        product_id: 'pro_weekly',
+        original_transaction_id: `tx-${uid()}`,
+        expiration_at_ms: Date.now() + 30 * DAY,
+      });
+      expect(unknownProduct.body.outcome).toBe('skipped:unknown_product');
+      expect((await me(u)).planSlug).toBe('free');
+
+      const log = await client(t, admin).get(
+        `/admin/billing/events?userId=${ghost}`,
+      );
+      expect(log.status).toBe(200);
+      expect(log.body).toEqual([
+        expect.objectContaining({
+          provider: 'REVENUECAT',
+          rawType: 'INITIAL_PURCHASE',
+          type: 'subscription_activated',
+          userId: ghost,
+          productId: 'pro_monthly',
+          outcome: 'skipped:unknown_user',
+          payload: expect.objectContaining({
+            event: expect.objectContaining({ app_user_id: ghost }),
+          }),
+        }),
+      ]);
+    });
+  });
+
+  describe('GET /admin/billing/events', () => {
+    it('401 without a token, 403 for a non-admin', async () => {
+      expect((await anon().get('/admin/billing/events')).status).toBe(401);
+      const u = await signUp(t);
+      const res = await client(t, u).get('/admin/billing/events');
+      expect(res.status).toBe(403);
+      expect(res.body.code).toBe('ADMIN_REQUIRED');
+    });
+
+    it("lists one user's events newest first, with where and for how much", async () => {
+      const u = await signUp(t);
+      const tx = `tx-${uid()}`;
+      const purchase = {
+        id: `evt-${uid()}`,
+        type: 'INITIAL_PURCHASE',
+        app_user_id: u.id,
+        product_id: 'pro_annual',
+        original_transaction_id: tx,
+        expiration_at_ms: Date.now() + 365 * DAY,
+        environment: 'SANDBOX',
+        price: 16.1,
+        price_in_purchased_currency: 799.99,
+        currency: 'EGP',
+      };
+      await rcWebhook(purchase);
+      await rcWebhook(purchase);
+      await rcWebhook({ type: 'TEST', app_user_id: u.id });
+      const res = await client(t, admin).get(
+        `/admin/billing/events?userId=${u.id}`,
+      );
+      expect(res.status).toBe(200);
+      expect(res.body.map((e: any) => [e.rawType, e.outcome])).toEqual([
+        ['TEST', 'ignored'],
+        ['INITIAL_PURCHASE', 'duplicate'],
+        ['INITIAL_PURCHASE', 'applied'],
+      ]);
+      expect(res.body[2]).toMatchObject({
+        eventId: purchase.id,
+        type: 'subscription_activated',
+        productId: 'pro_annual',
+        environment: 'SANDBOX',
+        price: 799.99,
+        currency: 'EGP',
+      });
+      const one = await client(t, admin).get(
+        `/admin/billing/events?userId=${u.id}&limit=1`,
+      );
+      expect(one.body).toHaveLength(1);
+      const all = await client(t, admin).get('/admin/billing/events?limit=3');
+      expect(all.body).toHaveLength(3);
+    });
+  });
+
+  describe('PUT /admin/billing/users/{id}/preview', () => {
+    const preview = (who: Actor | undefined, id: string, body: unknown) =>
+      (who ? client(t, who) : anon()).put(
+        `/admin/billing/users/${id}/preview`,
+        body as Record<string, unknown>,
+      );
+
+    it('401 without a token, 403 for a non-admin, 404 for an unknown user, 400 for a bad body', async () => {
+      const u = await signUp(t);
+      expect((await preview(undefined, u.id, { enabled: true })).status).toBe(
+        401,
+      );
+      expect((await preview(u, u.id, { enabled: true })).status).toBe(403);
+      const missing = await preview(
+        admin,
+        '00000000-0000-4000-8000-000000000000',
+        { enabled: true },
+      );
+      expect(missing.status).toBe(404);
+      expect(missing.body.code).toBe('USER_NOT_FOUND');
+      const bad = await preview(admin, u.id, { enabled: 'yes' });
+      expect(bad.status).toBe(400);
+      expect(bad.body.code).toBe('VALIDATION');
+    });
+
+    it('offers the store to that account only, while payments are off for everyone', async () => {
+      const u = await signUp(t);
+      const other = await signUp(t);
+      expect((await me(u)).providers).toEqual([]);
+      const on = await preview(admin, u.id, { enabled: true });
+      expect(on.status).toBe(200);
+      expect(on.body).toEqual({ id: u.id, paymentsPreview: true });
+      expect((await me(u)).providers).toEqual([
+        { id: 'REVENUECAT', supportsAutoRenew: true },
+      ]);
+      expect((await me(other)).providers).toEqual([]);
+      // The hosted checkout stays behind its flags.
+      const paymob = await client(t, u).post('/subscription/checkout', {
+        provider: 'PAYMOB',
+        planSlug: 'pro',
+      });
+      expect(paymob.status).toBe(403);
+      expect(paymob.body.code).toBe('PAYMENTS_OFF');
+
+      await preview(admin, u.id, { enabled: false });
+      expect((await me(u)).providers).toEqual([]);
+    });
+  });
+
+  describe('POST /subscription/sync', () => {
+    const sync = (a: Actor) => client(t, a).post('/subscription/sync');
+    const iso = (ms: number) => new Date(ms).toISOString();
+
+    it('401 without a token', async () => {
+      expect((await anon().post('/subscription/sync')).status).toBe(401);
+    });
+
+    it('answers as subscription/me and changes nothing when the store cannot be read', async () => {
+      const u = await signUp(t);
+      const res = await sync(u);
+      expect(res.status).toBe(200);
+      expect(res.body).toMatchObject({ planSlug: 'free', subscription: null });
+      expect(storeCalls.at(-1)).toEqual({
+        url: `https://api.revenuecat.com/v1/subscribers/${u.id}`,
+        auth: 'Bearer sk_test_e2e',
+      });
+    });
+
+    it('applies a purchase whose webhook never arrived: what "Restore purchases" does', async () => {
+      const u = await signUp(t);
+      const end = Date.now() + 30 * DAY;
+      storeRecord.set(u.id, {
+        pro_annual: {
+          expires_date: iso(end),
+          store_transaction_id: `store-${uid()}`,
+          is_sandbox: true,
+        },
+        pass_3d: { expires_date: iso(end) },
+      });
+      const res = await sync(u);
+      expect(res.status).toBe(200);
+      expect(res.body).toMatchObject({
+        planSlug: 'pro',
+        maxPlayers: null,
+        subscription: {
+          status: 'ACTIVE',
+          provider: 'REVENUECAT',
+          billingCycle: 'ANNUAL',
+          paidAccess: true,
+        },
+      });
+      expect(new Date(res.body.subscription.currentPeriodEnd).getTime()).toBe(
+        end,
+      );
+      // Asking again writes the same thing.
+      expect((await sync(u)).body.subscription.status).toBe('ACTIVE');
+      const log = await client(t, admin).get(
+        `/admin/billing/events?userId=${u.id}`,
+      );
+      expect(log.body[0]).toMatchObject({
+        type: 'store_sync',
+        environment: 'SANDBOX',
+        outcome: 'applied',
+      });
+    });
+
+    it('ends a subscription only when the store shows it ended', async () => {
+      const u = await signUp(t);
+      await rcWebhook({
+        type: 'INITIAL_PURCHASE',
+        app_user_id: u.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: `tx-${uid()}`,
+        expiration_at_ms: Date.now() + 30 * DAY,
+      });
+      // A customer the store does not know changes nothing.
+      storeRecord.set(u.id, {});
+      expect((await sync(u)).body.planSlug).toBe('pro');
+      storeRecord.set(u.id, {
+        pro_monthly: {
+          expires_date: iso(Date.now() - DAY),
+          refunded_at: iso(Date.now() - 3600_000),
+        },
+      });
+      const res = await sync(u);
+      expect(res.body).toMatchObject({
+        planSlug: 'free',
+        subscription: { status: 'EXPIRED', paidAccess: false },
+      });
+    });
+
+    it('never touches a pass: the store keeps no period for it', async () => {
+      const u = await signUp(t);
+      await rcWebhook({
+        type: 'NON_RENEWING_PURCHASE',
+        app_user_id: u.id,
+        product_id: 'pass_3d',
+        transaction_id: `tx-${uid()}`,
+      });
+      const end = await periodEnd(u);
+      storeRecord.set(u.id, {
+        pro_monthly: { expires_date: iso(Date.now() - DAY) },
+      });
+      const res = await sync(u);
+      expect(res.body.planSlug).toBe('pro');
+      expect(new Date(res.body.subscription.currentPeriodEnd).getTime()).toBe(
+        end,
+      );
+    });
+
+    it('is throttled at 6 a minute per user', async () => {
+      const u = await signUp(t);
+      const statuses: number[] = [];
+      for (let i = 0; i < 7; i += 1) statuses.push((await sync(u)).status);
+      expect(statuses.slice(0, 6).every((s) => s === 200)).toBe(true);
+      expect(statuses[6]).toBe(429);
+      await resetThrottles(t);
     });
   });
 
@@ -833,6 +1400,79 @@ describe('subscription and billing', () => {
         expect(state.body.room.settings.maxPlayers).toBeNull();
       } finally {
         await c.post(`/rooms/${room.body.room.id}/close`);
+      }
+    });
+
+    it('a launch perk opens rooms with no player limit to a free host, and closing it restores the limit', async () => {
+      const u = await signUp(t);
+      const c = client(t, u);
+      const perk = (enabled: boolean) =>
+        client(t, admin).put('/admin/billing/capabilities/free/biggerRooms', {
+          enabled,
+        });
+      let roomId: string | undefined;
+      try {
+        expect((await perk(true)).status).toBe(200);
+        expect(await me(u)).toMatchObject({
+          planSlug: 'free',
+          maxPlayers: null,
+          maxVideoHeight: 360,
+          aiDraftsPerDay: 3,
+          launchPerks: ['biggerRooms'],
+          subscription: null,
+        });
+        const plans = await anon().get('/subscription/plans');
+        expect(
+          plans.body.plans.find((p: any) => p.slug === 'free').limits,
+        ).toMatchObject({ maxPlayers: null, biggerRooms: true });
+
+        const room = await c.post('/rooms', {
+          settings: { maxPlayers: null, videoEnabled: true },
+        });
+        expect(room.status).toBe(201);
+        roomId = room.body.room.id;
+        expect(room.body.room.settings).toMatchObject({
+          maxPlayers: null,
+          videoEnabled: false,
+        });
+        const twelve = await c.post('/rooms', { settings: { maxPlayers: 12 } });
+        expect(twelve.status).toBe(201);
+        await c.post(`/rooms/${twelve.body.room.id}/close`);
+      } finally {
+        await perk(false);
+        if (roomId) await c.post(`/rooms/${roomId}/close`);
+      }
+      expect(await me(u)).toMatchObject({ maxPlayers: 8, launchPerks: [] });
+      const refused = await c.post('/rooms', { settings: { maxPlayers: 12 } });
+      expect(refused.status).toBe(400);
+      expect(refused.body).toMatchObject({
+        code: 'ROOM_SIZE_PLAN',
+        params: { max: 8 },
+      });
+    });
+
+    it('a subscriber is never told about launch perks', async () => {
+      const u = await signUp(t);
+      await rcWebhook({
+        type: 'INITIAL_PURCHASE',
+        app_user_id: u.id,
+        product_id: 'pro_monthly',
+        original_transaction_id: `tx-${uid()}`,
+        expiration_at_ms: Date.now() + 30 * DAY,
+      });
+      const perk = (enabled: boolean) =>
+        client(t, admin).put('/admin/billing/capabilities/free/biggerRooms', {
+          enabled,
+        });
+      try {
+        await perk(true);
+        expect(await me(u)).toMatchObject({
+          planSlug: 'pro',
+          maxPlayers: null,
+          launchPerks: [],
+        });
+      } finally {
+        await perk(false);
       }
     });
   });

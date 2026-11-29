@@ -4804,6 +4804,48 @@
         ]
       }
     },
+    "/api/admin/review-queue/{id}": {
+      "get": {
+        "operationId": "AdminController_reviewItem",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/admin/audit": {
       "get": {
         "operationId": "AdminController_audits",
@@ -6713,6 +6755,41 @@
         ]
       }
     },
+    "/api/admin/analytics/monetization": {
+      "get": {
+        "operationId": "AnalyticsController_monetization",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "What hosts and players use that a plan could sell: table sizes, hosting habits, AI, packs, calls, streaks, countries",
+        "tags": [
+          "analytics"
+        ]
+      }
+    },
     "/api/admin/analytics/summary": {
       "get": {
         "operationId": "AnalyticsController_summary",
@@ -6895,6 +6972,41 @@
         ]
       }
     },
+    "/api/subscription/sync": {
+      "post": {
+        "operationId": "SubscriptionController_sync",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read my subscription from the store and answer as subscription/me: after a purchase, and for \"Restore purchases\"",
+        "tags": [
+          "subscription"
+        ]
+      }
+    },
     "/api/admin/billing/users/{id}/grant-days": {
       "post": {
         "operationId": "AdminBillingController_grant",
@@ -6943,6 +7055,102 @@
           }
         ],
         "summary": "Grant Pro days (manual, referral rewards, support)",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/admin/billing/users/{id}/preview": {
+      "put": {
+        "operationId": "AdminBillingController_preview",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentsPreviewDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Let one account buy through the store while payments are off for everyone else (testers, the store review account)",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/admin/billing/events": {
+      "get": {
+        "operationId": "AdminBillingController_events",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Payment events as they arrived and what was done with each, newest first; ?userId narrows to one user",
         "tags": [
           "admin"
         ]
@@ -7318,6 +7526,10 @@
         "properties": {}
       },
       "GrantDaysDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "PaymentsPreviewDto": {
         "type": "object",
         "properties": {}
       },

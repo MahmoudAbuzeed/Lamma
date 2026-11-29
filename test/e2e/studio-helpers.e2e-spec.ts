@@ -435,7 +435,7 @@ describe('studio helpers (e2e)', () => {
       const pub = await as(creator).post(
         `/studio/quizzes/${draft.body.id}/publish`,
       );
-      expect(pub.body).toMatchObject({ status: 'LAB', publishedVersion: 1 });
+      expect(pub.body).toMatchObject({ status: 'REVIEW', publishedVersion: 1 });
       expectCoded(
         await as(creator).post(`/studio/quizzes/${draft.body.id}/ai-draft`, {
           topic: 'أفلام عادل إمام',

@@ -96,7 +96,7 @@ flowchart LR
         AZURE["Azure Speech"]
         FCM["Firebase FCM"]
         PAY["RevenueCat · Paymob"]
-        SMTP["SMTP mail"]
+        SMTP["Resend mail (SMTP fallback)"]
     end
 
     APP -- HTTPS --> REST
@@ -183,8 +183,8 @@ Then:
 - Full test suite: `npm run test:all` (unit, integration, e2e; see §15)
 
 **Dev users** (password `Passw0rd!`): `admin@dev.local`, `tester1@dev.local`,
-`tester2@dev.local`, `tester3@dev.local`. Without SMTP, OTP and reset codes are printed in the
-API log with the `[MAIL-DRY]` prefix.
+`tester2@dev.local`, `tester3@dev.local`. Without a mail transport (`RESEND_API_KEY` or SMTP), OTP
+and reset codes are printed in the API log with the `[MAIL-DRY]` prefix.
 
 **Optional pieces:**
 
@@ -598,7 +598,7 @@ only the database, Redis and JWT keys are required locally.
 | JWT | `JWT_PRIVATE_KEY`, `JWT_PUBLIC_KEY`, `JWT_KEY_ID`, `JWT_EXPIRATION`, `JWT_REFRESH_EXPIRATION`, `OAUTH_ISSUER` | Required (`npm run gen:jwt-keys`) |
 | Social sign-in | `GOOGLE_*_CLIENT_ID`, `APPLE_CLIENT_ID`, `APPLE_BUNDLE_ID` | Google/Apple sign-in refused |
 | Anti-abuse | `IDENTITY_HASH_PEPPER`, `TURNSTILE_SECRET`, `SIGNUP_POW_*` | Checks off |
-| Mail | `SMTP_*`, `MAIL_FROM`, `MAIL_FROM_NAME`, `CONTACT_EMAIL` | Mail logged as `[MAIL-DRY]` |
+| Mail | `RESEND_API_KEY` (wins) or `SMTP_*`, `MAIL_FROM`, `MAIL_FROM_NAME`, `CONTACT_EMAIL` | Mail logged as `[MAIL-DRY]` |
 | AI | `ANTHROPIC_API_KEY`, `AI_MODEL_STANDARD`, `AI_MODEL_LIGHT`, `AI_PACK_*` | 503 or skipped |
 | Speech | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | No host voice, no voice answers |
 | LiveKit | `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `LIVEKIT_WEBHOOK_SECRET` | Rooms without audio/video |
