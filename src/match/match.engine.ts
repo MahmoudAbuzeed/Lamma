@@ -5,7 +5,13 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { MatchKind, Prisma, QuizFormat, QuizStatus } from '@prisma/client';
+import {
+  Difficulty,
+  MatchKind,
+  Prisma,
+  QuizFormat,
+  QuizStatus,
+} from '@prisma/client';
 import { Job } from 'bullmq';
 import { createHash, randomUUID } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
@@ -59,6 +65,7 @@ import { coded, localeLabel, t, toLocale } from '../i18n';
 import { localizeMode } from '../mode/mode-i18n';
 import {
   BOT_MIN_DELAY_MS,
+  FinaleCandidate,
   FinaleDifficulty,
   FinaleState,
   HOST_CHECK_MS,
@@ -279,18 +286,51 @@ export class MatchEngine {
     );
   }
 
-  private async pickFinaleCandidates(quiz: {
-    id: string;
-    format: QuizFormat;
-    lang: string;
-    categoryId: string | null;
-  }): Promise<FinaleState | null> {
+  /**
+   * The finale stays on the played quiz's subject: its own items the match
+   * did not draw first, then other published quizzes of the same category
+   * (same format and language). Nothing else, so a quiz played whole with no
+   * neighbour in its category has no finale.
+   */
+  private async pickFinaleCandidates(
+    quiz: {
+      id: string;
+      format: QuizFormat;
+      lang: string;
+      difficulty: Difficulty;
+      categoryId: string | null;
+    },
+    own: { versionId: string; doc: QuizDocument; played: string[] },
+  ): Promise<FinaleState | null> {
+    const state = (
+      candidates: Partial<Record<FinaleDifficulty, FinaleCandidate>>,
+    ): FinaleState | null =>
+      Object.keys(candidates).length
+        ? { candidates, difficulty: null, tally: null, item: null, doc: null }
+        : null;
+    const fromOwn = state(
+      buildFinaleCandidates(
+        [
+          {
+            quizId: quiz.id,
+            versionId: own.versionId,
+            quizDifficulty: quiz.difficulty,
+            categoryId: quiz.categoryId,
+            items: own.doc.items ?? [],
+            skip: new Set(own.played),
+          },
+        ],
+        quiz.categoryId,
+      ),
+    );
+    if (fromOwn || !quiz.categoryId) return fromOwn;
     const quizzes = await this.prisma.quiz.findMany({
       where: {
         id: { not: quiz.id },
         status: { in: PUBLIC_STATUSES },
         format: quiz.format,
         lang: quiz.lang,
+        categoryId: quiz.categoryId,
         publishedVersion: { gt: 0 },
       },
       select: {
@@ -303,13 +343,7 @@ export class MatchEngine {
       take: 60,
     });
     if (!quizzes.length) return null;
-    const same = shuffle(
-      quizzes.filter((q) => q.categoryId === quiz.categoryId),
-    );
-    const other = shuffle(
-      quizzes.filter((q) => q.categoryId !== quiz.categoryId),
-    );
-    const picked = [...same, ...other].slice(0, 12);
+    const picked = shuffle(quizzes).slice(0, 12);
     const versions = await this.prisma.quizVersion.findMany({
       where: {
         OR: picked.map((q) => ({ quizId: q.id, version: q.publishedVersion })),
@@ -317,24 +351,24 @@ export class MatchEngine {
       select: { id: true, quizId: true, doc: true },
     });
     const byQuiz = new Map(picked.map((q) => [q.id, q]));
-    const candidates = buildFinaleCandidates(
-      versions.flatMap((v) => {
-        const q = byQuiz.get(v.quizId);
-        if (!q) return [];
-        return [
-          {
-            quizId: v.quizId,
-            versionId: v.id,
-            quizDifficulty: q.difficulty,
-            categoryId: q.categoryId,
-            items: (v.doc as unknown as QuizDocument).items ?? [],
-          },
-        ];
-      }),
-      quiz.categoryId,
+    return state(
+      buildFinaleCandidates(
+        versions.flatMap((v) => {
+          const q = byQuiz.get(v.quizId);
+          if (!q) return [];
+          return [
+            {
+              quizId: v.quizId,
+              versionId: v.id,
+              quizDifficulty: q.difficulty,
+              categoryId: q.categoryId,
+              items: (v.doc as unknown as QuizDocument).items ?? [],
+            },
+          ];
+        }),
+        quiz.categoryId,
+      ),
     );
-    if (!Object.keys(candidates).length) return null;
-    return { candidates, difficulty: null, tally: null, item: null, doc: null };
   }
 
   private async emit(
@@ -515,7 +549,12 @@ export class MatchEngine {
     vars: Record<string, string | number> = {},
   ) {
     if (!this.flags.isEnabled('ai_host')) return;
-    const text = hostLine(ctx.meta.lang, moment, vars);
+    const rules = ctx.rules;
+    const speedScores =
+      !rules.party.enabled &&
+      !rules.wager.enabled &&
+      rules.scoring.speed.minFraction < 1;
+    const text = hostLine(ctx.meta.lang, moment, vars, speedScores);
     const audioUrl = await this.hostAudio(ctx, text);
     await this.emit(ctx, 'match:host_line', { text, mood: moment, audioUrl });
   }
@@ -632,7 +671,7 @@ export class MatchEngine {
       where: {
         quizId_version: { quizId: quiz.id, version: quiz.publishedVersion },
       },
-      select: { doc: true },
+      select: { id: true, doc: true },
     });
     if (!version) throw new NotFoundException(coded('QUIZ_VERSION_MISSING'));
     const doc = version.doc as unknown as QuizDocument;
@@ -755,7 +794,11 @@ export class MatchEngine {
       throw new BadRequestException(coded('NO_PLAYERS'));
     const finale =
       party && rules.party.finale.enabled
-        ? await this.pickFinaleCandidates(quiz)
+        ? await this.pickFinaleCandidates(quiz, {
+            versionId: version.id,
+            doc,
+            played: itemOrder,
+          })
         : null;
 
     const match = await this.prisma.match.create({

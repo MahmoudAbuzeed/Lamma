@@ -1,7 +1,12 @@
 import { makePrisma, makeRedis, PrismaMock } from '../../test/kit/mocks';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
-import { DailyService, MissionTemplate } from './daily.service';
+import {
+  DailyService,
+  MISSION_SET,
+  MissionTemplate,
+  missionsForDay,
+} from './daily.service';
 
 const NOW = new Date('2026-11-03T10:00:00Z');
 const DATE = new Date('2026-11-03T00:00:00Z');
@@ -14,7 +19,7 @@ function mission(
   return {
     id: `m-${slug}`,
     date: DATE,
-    lang: 'en',
+    lang: MISSION_SET,
     slug,
     titleAr: `${slug}-ar`,
     titleEn: `${slug}-en`,
@@ -103,7 +108,7 @@ describe('DailyService', () => {
         expect(m).toEqual(
           expect.objectContaining({
             date: DATE,
-            lang: 'en',
+            lang: MISSION_SET,
             titleAr: expect.any(String),
             titleEn: expect.any(String),
             rule: expect.objectContaining({ target: expect.any(Number) }),
@@ -144,7 +149,26 @@ describe('DailyService', () => {
       expect(r.quiz).toBeNull();
       expect(r.modeId).toBeNull();
       expect(prisma.dailyDose.create).not.toHaveBeenCalled();
+      // Missions do not depend on a quiz.
+      expect(prisma.mission.createMany).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps the missions made earlier today', async () => {
+      prisma.dailyDose.findUnique.mockResolvedValue({
+        quizId: 'q1',
+        modeId: 'classic-id',
+      });
+      prisma.mission.findMany.mockResolvedValue(ALL.slice(0, 3));
+      const r = await svc.today('ar');
+      expect(prisma.mission.findMany).toHaveBeenCalledWith({
+        where: { date: DATE, lang: MISSION_SET },
+      });
       expect(prisma.mission.createMany).not.toHaveBeenCalled();
+      expect(r.missions.map((m) => m.slug)).toEqual([
+        'play-3',
+        'perfect-1',
+        'live-1',
+      ]);
     });
 
     it('a request that loses the lock waits and reads what the winner wrote', async () => {
@@ -183,9 +207,9 @@ describe('DailyService', () => {
           {
             id: 'm-play-3',
             slug: 'play-3',
-            title: 'play-3-en',
-            titleAr: 'play-3-ar',
-            titleEn: 'play-3-en',
+            title: 'Finish 3 quizzes',
+            titleAr: 'خلّص 3 كويزات',
+            titleEn: 'Finish 3 quizzes',
             rule: { metric: 'plays', target: 3 },
             rewardXp: 50,
             rewardCoins: 10,
@@ -210,18 +234,19 @@ describe('DailyService', () => {
         { missionId: 'm-perfect-1', progress: 1, completedAt },
       ]);
       const r = await svc.today('en', 'u1', 'ar-EG');
+      // Whichever language's dose was played today counts.
       expect(prisma.quizPlay.findFirst).toHaveBeenCalledWith({
-        where: {
-          userId: 'u1',
-          quizId: 'q1',
-          context: 'DAILY',
-          createdAt: { gte: DATE },
-        },
+        where: { userId: 'u1', context: 'DAILY', createdAt: { gte: DATE } },
+        orderBy: { createdAt: 'asc' },
         select: { score: true, correct: true, total: true },
+      });
+      expect(prisma.missionProgress.findMany).toHaveBeenCalledWith({
+        where: { userId: 'u1', mission: { date: DATE, lang: MISSION_SET } },
+        select: { missionId: true, progress: true, completedAt: true },
       });
       expect(r.played).toEqual({ score: 900, correct: 5, total: 5 });
       expect(r.missions[0]).toEqual(
-        expect.objectContaining({ title: 'play-3-ar', progress: 0 }),
+        expect.objectContaining({ title: 'خلّص 3 كويزات', progress: 0 }),
       );
       expect(r.missions[1]).toEqual(
         expect.objectContaining({ progress: 1, completedAt }),
@@ -262,15 +287,13 @@ describe('DailyService', () => {
       expect(advanced()).toEqual(ids);
     });
 
-    it("uses today's missions in the user's locale and rolls the day first", async () => {
-      prisma.user.findUnique.mockResolvedValue({ locale: 'xx-unknown' });
+    it("uses the day's one mission set, whatever the user's language", async () => {
+      prisma.user.findUnique.mockResolvedValue({ locale: 'en' });
       await svc.record('u1', { kind: 'play' });
-      expect(prisma.dailyDose.findUnique).toHaveBeenCalledWith({
-        where: { date_lang: { date: DATE, lang: 'ar-EG' } },
-      });
       expect(prisma.mission.findMany).toHaveBeenCalledWith({
-        where: { date: DATE, lang: 'ar-EG' },
+        where: { date: DATE, lang: MISSION_SET },
       });
+      expect(prisma.user.findUnique).not.toHaveBeenCalled();
       expect(prisma.missionProgress.upsert.mock.calls[0][0]).toEqual({
         where: { userId_missionId: { userId: 'u1', missionId: 'm-play-3' } },
         update: { progress: { increment: 1 } },
@@ -324,6 +347,67 @@ describe('DailyService', () => {
       prisma.mission.findMany.mockResolvedValue([]);
       expect(await svc.record('u1', { kind: 'play' })).toEqual([]);
       expect(prisma.missionProgress.upsert).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('mission titles', () => {
+    beforeEach(() => {
+      prisma.dailyDose.findUnique.mockResolvedValue({
+        quizId: 'q1',
+        modeId: 'classic-id',
+      });
+    });
+
+    it('read in each locale, fusha for ar, whatever a stored row says', async () => {
+      prisma.mission.findMany.mockResolvedValue([
+        mission(
+          'play-3',
+          { metric: 'plays', target: 3 },
+          { titleAr: 'العب ٣ كويزات', titleEn: 'Play 3 quizzes' },
+        ),
+      ]);
+      const ar = await svc.today('ar', undefined, 'ar');
+      expect(ar.missions[0]).toMatchObject({
+        title: 'أكمل 3 اختبارات',
+        titleAr: 'أكمل 3 اختبارات',
+        titleEn: 'Finish 3 quizzes',
+      });
+    });
+
+    it('fall back to the stored titles for a slug with no message', async () => {
+      prisma.mission.findMany.mockResolvedValue([
+        mission('retired', { metric: 'plays', target: 1 }),
+      ]);
+      const r = await svc.today('en', undefined, 'en');
+      expect(r.missions[0].title).toBe('retired-en');
+    });
+
+    it('say finish for every mission that counts finished plays only', () => {
+      const counted = ['plays', 'perfect', 'category_plays'];
+      const slugs = new Set<string>();
+      for (let d = 1; d <= 28; d++)
+        for (const m of missionsForDay(`2026-02-${String(d).padStart(2, '0')}`))
+          if (counted.includes(m.rule.metric)) {
+            slugs.add(m.slug);
+            expect(m.titleEn).toMatch(/^Finish /);
+            expect(m.titleAr).toMatch(/^خلّص /);
+            expect(m.titleAr).not.toMatch(/[٠-٩]/);
+          }
+      expect(slugs.size).toBeGreaterThan(0);
+    });
+  });
+
+  describe('missionsForDay', () => {
+    it('is the same three distinct missions for a day, and changes with the day', () => {
+      const a = missionsForDay('2026-11-03').map((m) => m.slug);
+      expect(missionsForDay('2026-11-03').map((m) => m.slug)).toEqual(a);
+      expect(new Set(a).size).toBe(3);
+      const week = Array.from({ length: 7 }, (_, i) =>
+        missionsForDay(`2026-11-1${i}`)
+          .map((m) => m.slug)
+          .join(),
+      );
+      expect(new Set(week).size).toBeGreaterThan(1);
     });
   });
 });

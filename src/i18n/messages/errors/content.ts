@@ -78,8 +78,8 @@ export const contentErrors = defineMessages({
     en: 'This mode is played live in a room.',
   },
   COLLABORATOR_LIMIT: {
-    'ar-EG': 'أقصى عدد مشاركين ١٠.',
-    ar: 'الحد الأقصى للمتعاونين ١٠.',
+    'ar-EG': 'أقصى عدد مشاركين 10.',
+    ar: 'الحد الأقصى للمتعاونين 10.',
     en: 'At most 10 collaborators.',
   },
   DISPUTE_LIMIT: {

@@ -59,6 +59,8 @@ export interface FinaleSource {
   quizDifficulty: Difficulty;
   categoryId: string | null;
   items: Item[];
+  /** Item ids already played in this match. */
+  skip?: ReadonlySet<string>;
 }
 
 /**
@@ -79,7 +81,7 @@ export function buildFinaleCandidates(
     const sameCategory =
       !!mainCategoryId && src.categoryId === mainCategoryId ? 0 : 1;
     src.items.forEach((item, itemIdx) => {
-      if (item.extra) return;
+      if (item.extra || src.skip?.has(item.id)) return;
       const hasMedia = !!(item.prompt?.mediaId || item.mediaId);
       pools[bucketOf(item.difficulty ?? src.quizDifficulty)].push({
         rank: sameCategory * 2 + (hasMedia ? 1 : 0),

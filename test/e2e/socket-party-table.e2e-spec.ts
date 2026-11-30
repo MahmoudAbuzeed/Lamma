@@ -535,6 +535,16 @@ describe('socket party, table flow (e2e)', () => {
       const ctx = await t.app.get(MatchState).context(matchId);
       const fdoc = ctx!.finale!.doc as QuizDocument;
       const fitem = fdoc.items[0];
+      // Three of mcq-1's five items were played; the finale is one of the other two.
+      expect(
+        Object.values(ctx!.finale!.candidates).every(
+          (c) => c.quizId === mcq1.id,
+        ),
+      ).toBe(true);
+      const played = (
+        await t.prisma.match.findUniqueOrThrow({ where: { id: matchId } })
+      ).itemOrder as string[];
+      expect(played).not.toContain(fitem.id);
       await sleep(150);
       const finaleAck = await answer(
         c2,

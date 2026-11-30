@@ -21,10 +21,13 @@ export class AppleIdTokenVerifier {
   private readonly audiences: string[];
 
   constructor(configService: ConfigService) {
+    // APPLE_BUNDLE_ID may list several apps (the link host claims links for each).
     this.audiences = [
-      configService.get<string>('APPLE_CLIENT_ID', ''),
-      configService.get<string>('APPLE_BUNDLE_ID', ''),
-    ].filter(Boolean);
+      configService.get<string>('APPLE_CLIENT_ID') || '',
+      ...(configService.get<string>('APPLE_BUNDLE_ID') || '').split(','),
+    ]
+      .map((id) => id.trim())
+      .filter(Boolean);
   }
 
   async verify(

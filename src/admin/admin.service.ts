@@ -310,9 +310,11 @@ export class AdminService {
         ...(action && { action: { startsWith: action } }),
         ...(userId && { userId }),
       },
-      orderBy: { createdAt: 'desc' },
+      // The id breaks ties, or a page boundary between rows of one timestamp skips some.
+      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       take: limit + 1,
       ...(cursor && { cursor: { id: cursor }, skip: 1 }),
+      include: { user: { select: { name: true, email: true } } },
     });
     const hasMore = rows.length > limit;
     const page = hasMore ? rows.slice(0, limit) : rows;

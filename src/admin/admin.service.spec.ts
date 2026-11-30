@@ -264,10 +264,11 @@ describe('AdminService', () => {
     await svc.audits('admin.', 'u1', 'c1', 10);
     expect(prisma.auditLog.findMany.mock.calls[0][0]).toEqual({
       where: { action: { startsWith: 'admin.' }, userId: 'u1' },
-      orderBy: { createdAt: 'desc' },
+      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       take: 11,
       cursor: { id: 'c1' },
       skip: 1,
+      include: { user: { select: { name: true, email: true } } },
     });
     await svc.audits();
     expect(prisma.auditLog.findMany.mock.calls[1][0].where).toEqual({});

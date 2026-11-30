@@ -15,7 +15,8 @@ function run(
   user?: { locale?: string },
 ) {
   const json = jest.fn();
-  const status = jest.fn().mockReturnValue({ json });
+  const type = jest.fn().mockReturnValue({ json });
+  const status = jest.fn().mockReturnValue({ type });
   const host = {
     switchToHttp: () => ({
       getResponse: () => ({ status }),
@@ -25,11 +26,16 @@ function run(
   new AllExceptionsFilter().catch(exception, host);
   return {
     status: status.mock.calls[0][0] as number,
+    type: type.mock.calls[0][0] as string,
     body: json.mock.calls[0][0] as Record<string, unknown>,
   };
 }
 
 describe('AllExceptionsFilter', () => {
+  it('answers JSON even when the handler had set another content type', () => {
+    expect(run(new NotFoundException()).type).toBe('application/json');
+  });
+
   it('translates a coded exception into the saved locale', () => {
     const { status, body } = run(
       new BadRequestException(coded('ROOM_SIZE_PLAN', { max: 8 })),
@@ -63,9 +69,9 @@ describe('AllExceptionsFilter', () => {
       { locale: 'ar' },
     );
     expect(body.code).toBe('VALIDATION');
-    expect(body.message).toBe('يجب أن تتكون كلمة المرور من ٨ أحرف على الأقل.');
+    expect(body.message).toBe('يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.');
     expect(body.details).toEqual([
-      'يجب أن تتكون كلمة المرور من ٨ أحرف على الأقل.',
+      'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.',
       'email must be an email',
     ]);
   });

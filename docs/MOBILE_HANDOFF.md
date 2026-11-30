@@ -214,8 +214,9 @@ Admin routes (`/api/admin/*`) exist for the web console and are not part of the 
   rows keep their `*Ar`/`*En` pairs; the resolved field is the Arabic text for both Arabic locales
   and the English text for `en`.
 - Content language is separate from the UI locale: a quiz, room or Daily Dose has its own `lang`.
-  `GET /api/daily` without `?lang=` uses the user's locale, and mission progress always lands on
-  the user's own locale. Search, `discover/random` and the public lobby treat a missing `lang` as
+  `GET /api/daily` without `?lang=` uses the user's locale. Only the quiz follows `lang`: the
+  three missions, their progress and rewards are one set a day for everyone, and `played` is the
+  player's Daily Dose of the day in any language. Search, `discover/random` and the public lobby treat a missing `lang` as
 "all"; `GET /api/discover` without `lang` uses your locale for every section.
 - `settings.hostVoice` must be an id from `GET /api/studio/voices` for the room `lang`; anything
   else is `INVALID_ROOM_SETTINGS` with `errors[]`.
@@ -604,8 +605,10 @@ Party (`rules.party.enabled`, official mode `party`):
   question, so there is no preload window); answer as usual (right `+bet`, wrong `−bet`), the
   reveal is host-paced again, then PODIUM. Snapshots carry `picksUsed`, `myWager`, `myVote` and
   `finale` for a resume.
-- The finale item comes from another published quiz of the same format and language (same
-  category preferred); when none exists `finale` is false and the last reveal goes to the podium.
+- The finale item is one of the played quiz's items the match did not draw (a party of 10 from a
+  pack of 20 keeps 10 for it); when the match played them all, it comes from another published
+  quiz of the same category, format and language. When none exists `finale` is false and the
+  last reveal goes to the podium. Its `item.id` is never one already played in the match.
 - A value can also travel with the answer: `match:answer { …, wager }` replaces the `match:wager`
   before it, in either flow. An out-of-range or spent value is acked `bad_wager` with
   `remaining[]` and nothing is stored, so let the player pick again; an accepted one is acked
@@ -933,8 +936,13 @@ SPECIAL; 140 today), `GET /api/leagues/me`,
 `POST /api/leagues/preference { enabled }`, `GET /api/daily?lang=` (defaults to your locale; today's `quiz`
 card `{ id, title, format, lang, itemCount, difficulty, estimatedSeconds, coverMediaId, plays,
 categoryId, category, author: { id, name, username } }` with `category` as in section 5.1 (`quiz` is
-`null` when that language has nothing to play yet), `modeId`, three
-missions with progress; play it with `context: "DAILY"`). The Daily quiz rolls over at UTC
+`null` when that language has nothing to play yet), `modeId`, `played` (`{ score, correct, total }`
+of today's Daily Dose play, in whichever language it was, or `null`), three missions with
+progress, the same whatever `lang` is; play it with `context: "DAILY"`: only the first Daily
+play of a UTC day counts as one, a later one is stored as `SOLO`). Missions count finished plays
+only: a play sent with `finished: false` (given up) moves no mission, streak or progress. Each
+mission's `rule.metric` says what it counts (`plays`, `perfect`, `category_plays`, `comments`,
+and the party-side `live_matches` and `showdown_wins`). The Daily quiz rolls over at UTC
 midnight; streak days follow the user's `timezone` (Cairo by default). Every finished play
 response carries `progress.streak`, `progress.missions` and `progress.level`; the socket event `badge:unlocked`
 arrives asynchronously after plays and matches, and `progress` after live matches only, so

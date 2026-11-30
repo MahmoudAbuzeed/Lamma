@@ -2,8 +2,10 @@ import { namespace } from '../translator';
 import { auth } from './auth';
 import { errors } from './errors';
 import { host } from './host';
+import { link } from './link';
 import { mail } from './mail';
 import { media } from './media';
+import { missions } from './missions';
 import { modes } from './modes';
 import { push } from './push';
 import { referee } from './referee';
@@ -17,6 +19,8 @@ export const MESSAGES = {
   ...namespace('modes', modes),
   ...namespace('referee', referee),
   ...namespace('media', media),
+  ...namespace('link', link),
+  ...namespace('missions', missions),
 };
 
 export type MessageKey = keyof typeof MESSAGES;

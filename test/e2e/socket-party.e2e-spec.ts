@@ -16,6 +16,8 @@ import {
 } from '../kit/live';
 import { MatchState } from '../../src/match/match-state';
 import type { QuizDocument } from '../../src/quiz/quiz-document';
+import { approveQuiz, taxonomy } from '../kit/content';
+import { mcqDoc } from '../kit/engine';
 
 /** Socket-only suite: the REST routes it touches are declared by rooms/modes/quiz files. */
 export const COVERS: string[] = [];
@@ -37,11 +39,36 @@ describe('socket party mode (e2e)', () => {
   let t: TestApp;
   let restorePhases: () => void;
   let mcq1: FixtureQuiz;
+  let neighbourId: string;
 
   beforeAll(async () => {
     t = await createTestApp();
     restorePhases = fastPhases();
     mcq1 = await fixtureQuiz(t, 'mcq-1');
+    // mcq-1 is played whole below, so its finale comes from another quiz of its category.
+    const author = await signUp(t);
+    const sub = (await taxonomy(t)).subcategory('general-knowledge');
+    const draft = await client(t, author).post('/studio/quizzes', {
+      title: `Party finale neighbour ${randomUUID().slice(0, 8)}`,
+      format: 'MULTIPLE_CHOICE',
+      lang: 'ar-EG',
+      doc: mcqDoc(3),
+    });
+    expect(draft.status).toBe(201);
+    neighbourId = draft.body.id;
+    expect(
+      (
+        await client(t, author).put(`/studio/quizzes/${neighbourId}/draft`, {
+          categoryId: sub.categoryId,
+          subcategoryId: sub.id,
+        })
+      ).status,
+    ).toBe(200);
+    expect(
+      (await client(t, author).post(`/studio/quizzes/${neighbourId}/publish`))
+        .status,
+    ).toBe(201);
+    await approveQuiz(t, neighbourId);
   });
   afterAll(async () => {
     await quiesce(t);
@@ -347,6 +374,9 @@ describe('socket party mode (e2e)', () => {
       expect(finaleItem.item.input.correctOptionId).toBeUndefined();
       expect(order).not.toContain(finaleItem.item.id);
       const ctx = await t.app.get(MatchState).context(matchId);
+      expect(
+        Object.values(ctx!.finale!.candidates).map((c) => c.quizId),
+      ).toEqual(expect.arrayContaining([neighbourId]));
       const fdoc = ctx!.finale!.doc as QuizDocument;
       const fitem = fdoc.items[0];
       expect(fitem.id).toBe(finaleItem.item.id);

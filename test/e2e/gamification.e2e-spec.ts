@@ -263,6 +263,29 @@ describe('gamification (e2e)', () => {
           ['live_matches', 'showdown_wins', 'comments'].includes(m.rule.metric)
         )
           expect(m.progress).toBe(0);
+
+      // Another language: the same missions with the same progress, and the
+      // Daily Dose already played today.
+      const en = (await client(t, me).get('/daily?lang=en')).body;
+      expect(en.lang).toBe('en');
+      expect(en.missions.map((m: Json) => [m.id, m.progress])).toEqual(
+        after.missions.map((m: Json) => [m.id, m.progress]),
+      );
+      expect(en.played).toEqual(after.played);
+      // A second Daily play that day is an ordinary one.
+      const again = await client(t, me).post(`/quizzes/${d.quiz.id}/plays`, {
+        version: quiz.publishedVersion,
+        modeId: d.modeId,
+        durationMs: 15000,
+        context: 'DAILY',
+        answers: perfectAnswers(fx.doc, 1200),
+      });
+      expect(again.status).toBe(201);
+      const row = await t.prisma.quizPlay.findUniqueOrThrow({
+        where: { id: again.body.playId },
+        select: { context: true },
+      });
+      expect(row.context).toBe('SOLO');
     });
 
     it('league membership with weekly xp', async () => {

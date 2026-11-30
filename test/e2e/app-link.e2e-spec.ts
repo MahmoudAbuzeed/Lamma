@@ -1,31 +1,60 @@
+import { ConfigService } from '@nestjs/config';
 import { createTestApp, TestApp } from '../kit/app';
+import { Actor, client, signUp } from '../kit/actors';
 import { AppLinkService } from '../../src/app-link/app-link.service';
+import { PrismaService } from '../../src/prisma/prisma.service';
 
 // Served at the root of the host, outside `/api`, so none of these is an API route.
 export const COVERS: string[] = [];
 
-const LINK_ENV = {
+const LINK_ENV: Record<string, string> = {
   APPLE_TEAM_ID: 'TEAM123456',
   APPLE_BUNDLE_ID: 'app.lamma.lamma',
   ANDROID_PACKAGE_NAME: 'app.lamma.lamma',
   ANDROID_CERT_SHA256: 'AA:BB:CC',
-  APP_STORE_URL: 'https://apps.apple.com/app/id0000000000',
+  APP_STORE_URL: 'https://apps.apple.com/app/id0000000042',
+  APP_LINK_BASE: 'https://link.lamma.test',
 };
 
 describe('app links (e2e)', () => {
   let t: TestApp;
+  let host: Actor;
 
   beforeAll(async () => {
     t = await createTestApp({
       overrides: (builder) =>
-        builder.overrideProvider(AppLinkService).useValue(
-          new AppLinkService({
-            get: (key: keyof typeof LINK_ENV) => LINK_ENV[key],
-          } as never),
-        ),
+        builder.overrideProvider(AppLinkService).useFactory({
+          factory: (config: ConfigService, prisma: PrismaService) =>
+            new AppLinkService(
+              {
+                get: (key: string) => LINK_ENV[key] ?? config.get(key),
+              } as never,
+              prisma,
+            ),
+          inject: [ConfigService, PrismaService],
+        }),
     });
+    host = await signUp(t, { name: 'Salma' });
   });
   afterAll(() => t.close());
+
+  async function room(title?: string) {
+    const res = await client(t, host).post('/rooms', {
+      lang: 'ar-EG',
+      ...(title && { title }),
+    });
+    expect(res.status).toBe(201);
+    const invite = await client(t, host).post(
+      `/rooms/${res.body.room.id}/invites`,
+      {},
+    );
+    expect(invite.status).toBe(201);
+    return {
+      id: res.body.room.id as string,
+      code: res.body.room.code as string,
+      invite: invite.body.code as string,
+    };
+  }
 
   it('serves the Apple association file as JSON at the root', async () => {
     const res = await t.http.get('/.well-known/apple-app-site-association');
@@ -50,25 +79,88 @@ describe('app links (e2e)', () => {
     });
   });
 
-  it('a room link opens a page that hands the invite to the app', async () => {
-    const res = await t.http.get('/r/AbC123?i=inv_9');
+  it('a room link names who invited, keeps the code and hands the invite to the app', async () => {
+    const r = await room('Thursday night');
+    const res = await t.http
+      .get(`/r/${r.code}?i=${r.invite}`)
+      .set('Accept-Language', 'ar-EG');
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toMatch(/^text\/html/);
-    expect(res.text).toContain('href="lamma://r/AbC123?i=inv_9"');
+    expect(res.text).toContain(`href="lamma://r/${r.code}?i=${r.invite}"`);
     expect(res.text).toContain('dir="rtl"');
+    expect(res.text).toContain('Salma عزمك على لمّة');
+    expect(res.text).toContain('الروم: Thursday night');
+    expect(res.text).toContain(`<output>${r.code}</output>`);
     expect(res.text).toContain(LINK_ENV.APP_STORE_URL);
+    expect(res.text).toContain('content="app-id=0000000042, app-argument=');
+    expect(res.text).toContain('<meta property="og:title"');
   });
 
-  it('a friend link follows the browser language', async () => {
-    const res = await t.http.get('/f/XyZ').set('Accept-Language', 'en');
+  it('reads fusha for a Gulf browser and English for others', async () => {
+    const r = await room();
+    const msa = await t.http
+      .get(`/r/${r.code}?i=${r.invite}`)
+      .set('Accept-Language', 'ar-SA,ar;q=0.9');
+    expect(msa.text).toContain('Salma يدعوك إلى لمّة');
+    const en = await t.http
+      .get(`/r/${r.code}?i=${r.invite}`)
+      .set('Accept-Language', 'de-DE');
+    expect(en.text).toContain('Salma invited you to a Lamma room');
+    expect(en.text).toContain('dir="ltr"');
+  });
+
+  it('a made-up or closed room says the invite has ended, with the store still there', async () => {
+    const made = await t.http.get('/r/ZZZZZZ').set('Accept-Language', 'en');
+    expect(made.status).toBe(404);
+    expect(made.headers['content-type']).toMatch(/^text\/html/);
+    expect(made.text).toContain('This invite has ended');
+    expect(made.text).toContain(LINK_ENV.APP_STORE_URL);
+
+    const r = await room();
+    await t.prisma.room.update({
+      where: { id: r.id },
+      data: { status: 'CLOSED', closedAt: new Date() },
+    });
+    const closed = await t.http
+      .get(`/r/${r.code}?i=${r.invite}`)
+      .set('Accept-Language', 'en');
+    expect(closed.status).toBe(404);
+    expect(closed.text).toContain('This invite has ended');
+  });
+
+  it('a friend link names the friend, and an unknown one has ended', async () => {
+    const link = await client(t, host).post('/social/invite-link');
+    expect(link.status).toBe(201);
+    const res = await t.http
+      .get(`/f/${link.body.code}`)
+      .set('Accept-Language', 'en');
     expect(res.status).toBe(200);
-    expect(res.text).toContain('href="lamma://f/XyZ"');
-    expect(res.text).toContain('dir="ltr"');
+    expect(res.text).toContain(`href="lamma://f/${link.body.code}"`);
+    expect(res.text).toContain('Salma wants to add you on Lamma');
+
+    const gone = await t.http.get('/f/NOPE00').set('Accept-Language', 'en');
+    expect(gone.status).toBe(404);
+    expect(gone.text).toContain('This link has expired');
   });
 
-  it('a link that cannot be a code is 404', async () => {
-    const res = await t.http.get('/r/' + encodeURIComponent('<script>'));
-    expect(res.status).toBe(404);
+  it.each(['/r/ab.cd', '/r/' + encodeURIComponent('<script>x</script>')])(
+    '%s is an HTML bad-link page that echoes nothing',
+    async (path) => {
+      const res = await t.http.get(path).set('Accept-Language', 'en');
+      expect(res.status).toBe(404);
+      expect(res.headers['content-type']).toMatch(/^text\/html/);
+      expect(res.text).toContain('This link is not valid');
+      expect(res.text).not.toContain('ab.cd');
+      expect(res.text).not.toContain('<script>x');
+    },
+  );
+
+  it('the root of the host is a branded page', async () => {
+    const res = await t.http.get('/').set('Accept-Language', 'en');
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toMatch(/^text\/html/);
+    expect(res.text).toContain('<title>Lamma</title>');
+    expect(res.text).toContain('rel="icon"');
   });
 
   it('the same paths do not exist under /api', async () => {
@@ -78,7 +170,13 @@ describe('app links (e2e)', () => {
     ).toBe(404);
   });
 
-  it('the API itself still answers under /api', async () => {
+  it('the API itself still answers under /api, and its errors are JSON', async () => {
     expect((await t.http.get('/api/health')).status).toBe(200);
+    expect((await t.http.get('/api')).body).toMatchObject({
+      name: 'lamma-api',
+    });
+    const missing = await t.http.get('/api/nope');
+    expect(missing.status).toBe(404);
+    expect(missing.headers['content-type']).toMatch(/^application\/json/);
   });
 });

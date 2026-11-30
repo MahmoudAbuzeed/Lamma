@@ -1,0 +1,293 @@
+import { isRtl, Locale, t, Vars } from '../i18n';
+import { link } from '../i18n/messages/link';
+
+export const escapeHtml = (s: string) =>
+  s.replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[
+        c
+      ]!,
+  );
+
+type LinkKey = keyof typeof link;
+
+/** Copy from the `link` namespace, escaped as a whole after the names are placed. */
+const say = (locale: Locale, key: LinkKey, vars?: Vars): string =>
+  escapeHtml(t(locale, `link.${key}`, vars));
+
+export interface Store {
+  href: string;
+  kind: 'app_store' | 'testflight' | 'play';
+}
+
+/** What every page shares: the stores, the iOS banner and the host's own address. */
+export interface PageEnv {
+  stores: Store[];
+  /** Numeric App Store id for Safari's smart app banner, when the store link names one. */
+  appStoreId?: string;
+  /** `https://link.host` without a trailing slash, for absolute share metadata. */
+  linkBase?: string;
+}
+
+export type InvitePage =
+  | {
+      kind: 'r';
+      state: 'open';
+      code: string;
+      appUrl: string;
+      path: string;
+      inviter?: string;
+      host?: string;
+      title?: string;
+      quiz?: string;
+    }
+  | {
+      kind: 'f';
+      state: 'open';
+      appUrl: string;
+      path: string;
+      inviter?: string;
+    }
+  | { kind: 'r' | 'f'; state: 'ended'; path: string };
+
+const BRAND = { teal: '#16756B', amber: '#EDA445' };
+
+const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="${BRAND.teal}"/><g fill="${BRAND.amber}" transform="translate(32 32)"><rect x="-12" y="-12" width="24" height="24"/><rect x="-12" y="-12" width="24" height="24" transform="rotate(45)"/></g><circle cx="32" cy="32" r="5" fill="#FFF6E5"/></svg>`;
+
+const FAVICON = `data:image/svg+xml,${encodeURIComponent(MARK.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))}`;
+
+const STYLE = `
+:root {
+  color-scheme: light dark;
+  --canvas: #EFF4F3; --surface: #FFFFFF; --text: #13201E; --muted: #4E5E5B;
+  --brand: #16756B; --brand-text: #16756B; --on-brand: #FFF6E5;
+  --accent: #EDA445; --on-accent: #3A2400; --hairline: rgba(19, 32, 30, .1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #0D1514; --surface: #142120; --text: #E6EFED; --muted: #9DB0AC;
+    --brand: #3BA893; --brand-text: #5FD3BF; --on-brand: #06231F;
+    --accent: #F9C877; --on-accent: #2B1A00; --hairline: rgba(255, 255, 255, .14);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+  padding: 24px 16px; background: var(--canvas); color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif;
+  letter-spacing: 0;
+}
+main {
+  width: 100%; max-width: 26rem; text-align: center; background: var(--surface);
+  border: 1px solid var(--hairline); border-radius: 28px; padding: 28px 20px 24px;
+  box-shadow: 0 12px 32px -18px rgba(13, 21, 20, .35);
+}
+.mark { display: inline-flex; align-items: center; gap: 10px; color: var(--brand-text); text-decoration: none; }
+.mark svg { width: 44px; height: 44px; }
+.mark b { font-size: 2rem; line-height: 1.2; font-weight: 800; }
+h1 { margin: 20px 0 6px; font-size: 1.45rem; line-height: 1.4; }
+.sub { margin: 0; color: var(--muted); }
+.sub + .sub { margin-top: 2px; }
+.btn {
+  display: block; margin-top: 22px; padding: 14px 18px; border-radius: 999px;
+  font-weight: 700; text-decoration: none; text-align: center;
+}
+.btn.open { background: var(--brand); color: var(--on-brand); }
+.btn.store { margin-top: 10px; background: var(--accent); color: var(--on-accent); }
+.code {
+  margin-top: 22px; padding: 14px 16px; border-radius: 20px; border: 1px dashed var(--hairline);
+  display: grid; gap: 6px; justify-items: center;
+}
+.code span { color: var(--muted); font-size: .9rem; }
+.code output {
+  font: 800 2.1rem/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .12em;
+  color: var(--text); -webkit-user-select: all; user-select: all; direction: ltr; unicode-bidi: isolate;
+}
+.code button {
+  font: inherit; font-size: .9rem; font-weight: 700; padding: 6px 18px; border-radius: 999px;
+  border: 1px solid var(--brand); background: transparent; color: var(--brand-text); cursor: pointer;
+}
+.desktop { display: none; margin: 18px 0 0; padding: 10px 14px; border-radius: 14px; background: var(--canvas); }
+@media (hover: hover) and (pointer: fine) { .desktop { display: block; } }
+.get { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.get p { margin: 0; color: var(--muted); font-size: .95rem; }
+.get .after { margin-top: 12px; font-size: .9rem; }
+`;
+
+const COPY_SCRIPT = `<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () {
+      b.textContent = b.getAttribute('data-done');
+    }, function () {});
+  });
+});
+</script>`;
+
+function storeButtons(locale: Locale, env: PageEnv): string {
+  return env.stores
+    .map(
+      (s) =>
+        `<a class="btn store" href="${escapeHtml(s.href)}">${say(locale, `store.${s.kind}`)}</a>`,
+    )
+    .join('\n');
+}
+
+function getSection(
+  locale: Locale,
+  env: PageEnv,
+  after?: LinkKey,
+  lead = true,
+): string {
+  if (!env.stores.length) return '';
+  return `<section class="get">
+${lead ? `<p>${say(locale, 'get')}</p>` : ''}
+${storeButtons(locale, env)}
+${after ? `<p class="after">${say(locale, after)}</p>` : ''}
+</section>`;
+}
+
+interface Shell {
+  title: string;
+  description: string;
+  path: string;
+  body: string;
+  /** The share pages stay out of search results; the home page does not. */
+  index?: boolean;
+  script?: boolean;
+}
+
+function shell(locale: Locale, env: PageEnv, page: Shell): string {
+  const brand = say(locale, 'brand');
+  const url = env.linkBase ? `${env.linkBase}${page.path}` : undefined;
+  const banner = env.appStoreId
+    ? `<meta name="apple-itunes-app" content="app-id=${escapeHtml(env.appStoreId)}${url ? `, app-argument=${escapeHtml(url)}` : ''}">`
+    : '';
+  return `<!doctype html>
+<html lang="${locale}" dir="${isRtl(locale) ? 'rtl' : 'ltr'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${page.index ? '' : '<meta name="robots" content="noindex">'}
+<title>${page.title}</title>
+<meta name="description" content="${page.description}">
+<meta name="theme-color" content="${BRAND.teal}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${brand}">
+<meta property="og:title" content="${page.title}">
+<meta property="og:description" content="${page.description}">
+<meta property="og:locale" content="${locale.replace('-', '_')}">
+${url ? `<meta property="og:url" content="${escapeHtml(url)}">` : ''}
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${page.title}">
+<meta name="twitter:description" content="${page.description}">
+${banner}
+<link rel="icon" type="image/svg+xml" href="${FAVICON}">
+<style>${STYLE}</style>
+</head>
+<body>
+<main>
+<a class="mark" href="/" aria-label="${brand}">${MARK}<b>${brand}</b></a>
+${page.body}
+</main>
+${page.script ? COPY_SCRIPT : ''}
+</body>
+</html>
+`;
+}
+
+/** The page behind a share link opened in a browser. */
+export function invitePage(
+  locale: Locale,
+  env: PageEnv,
+  page: InvitePage,
+): string {
+  if (page.state === 'ended') {
+    const title = say(locale, 'ended.title');
+    const body = say(locale, page.kind === 'r' ? 'ended.room' : 'ended.friend');
+    return shell(locale, env, {
+      title,
+      description: body,
+      path: page.path,
+      body: `<h1>${title}</h1>
+<p class="sub">${body}</p>
+${getSection(locale, env, undefined, false)}`,
+    });
+  }
+  const open = `<a class="btn open" href="${escapeHtml(page.appUrl)}">${say(locale, 'open')}</a>`;
+  const desktop = `<p class="desktop">${say(locale, 'desktop')}</p>`;
+  if (page.kind === 'f') {
+    const headline = page.inviter
+      ? say(locale, 'friend.invited_by', { name: page.inviter })
+      : say(locale, 'friend.invited');
+    return shell(locale, env, {
+      title: headline,
+      description: say(locale, 'tagline'),
+      path: page.path,
+      body: `<h1>${headline}</h1>
+${desktop}
+${open}
+${getSection(locale, env, 'friend.after_install')}`,
+    });
+  }
+  const headline = page.inviter
+    ? say(locale, 'room.invited_by', { name: page.inviter })
+    : say(locale, 'room.invited');
+  const lines = [
+    page.title
+      ? say(locale, 'room.titled', { title: page.title })
+      : page.host
+        ? say(locale, 'room.hosted_by', { name: page.host })
+        : '',
+    page.quiz ? say(locale, 'room.quiz', { title: page.quiz }) : '',
+  ].filter(Boolean);
+  const code = escapeHtml(page.code);
+  return shell(locale, env, {
+    title: headline,
+    description: [...lines, say(locale, 'tagline')].join(' · '),
+    path: page.path,
+    script: true,
+    body: `<h1>${headline}</h1>
+${lines.map((l) => `<p class="sub">${l}</p>`).join('\n')}
+${desktop}
+${open}
+<div class="code">
+<span>${say(locale, 'room.code')}</span>
+<output>${code}</output>
+<button type="button" data-copy="${code}" data-done="${say(locale, 'copied')}">${say(locale, 'copy')}</button>
+</div>
+${getSection(locale, env, 'room.after_install')}`,
+  });
+}
+
+/** A share path that cannot be one of ours. Nothing from the request is shown. */
+export function badLinkPage(locale: Locale, env: PageEnv): string {
+  const title = say(locale, 'bad.title');
+  const body = say(locale, 'bad.body');
+  return shell(locale, env, {
+    title,
+    description: body,
+    path: '/',
+    body: `<h1>${title}</h1>
+<p class="sub">${body}</p>
+${getSection(locale, env, undefined, false)}`,
+  });
+}
+
+/** The link host's root. */
+export function homePage(locale: Locale, env: PageEnv): string {
+  const brand = say(locale, 'brand');
+  const tagline = say(locale, 'tagline');
+  return shell(locale, env, {
+    title: brand,
+    description: tagline,
+    path: '/',
+    index: true,
+    body: `<h1>${tagline}</h1>
+<p class="sub">${say(locale, 'home.body')}</p>
+${getSection(locale, env, undefined, false)}`,
+  });
+}

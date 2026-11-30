@@ -230,6 +230,73 @@ describe('catalogue', () => {
     ]);
   });
 
+  it('refuses a slot whose prompt is the answer picked on screen', () => {
+    const slot = (id: string, text: string, poolOptionId: string) => ({
+      id,
+      prompt: { kind: 'text', text },
+      input: { kind: 'tap_region' },
+      poolOptionId,
+    });
+    write(
+      'key',
+      quiz({
+        format: 'CLICKABLE',
+        tags: [],
+        doc: {
+          version: 1,
+          format: 'CLICKABLE',
+          settings: {
+            defaultInput: 'tap_region',
+            allowedInputs: ['tap_region'],
+          },
+          pool: [
+            { id: 'p1', text: 'مصر' },
+            { id: 'p2', text: 'السودان' },
+          ],
+          items: [
+            slot('c1', 'مَصر', 'p1'),
+            slot('c2', 'عاصمتها الخرطوم', 'p2'),
+          ],
+        },
+      }),
+    );
+    expect(problems()).toEqual([
+      'key: item c1 shows its own answer as its prompt; give a clue instead',
+    ]);
+  });
+
+  it('refuses a multiple-choice question that asks its own right option', () => {
+    write(
+      'mcq',
+      quiz({
+        format: 'MULTIPLE_CHOICE',
+        tags: [],
+        doc: {
+          version: 1,
+          format: 'MULTIPLE_CHOICE',
+          settings: { defaultInput: 'mcq', allowedInputs: ['mcq'] },
+          items: [
+            {
+              id: 'q1',
+              prompt: { kind: 'text', text: 'Paris' },
+              input: {
+                kind: 'mcq',
+                options: [
+                  { id: 'a', text: 'Paris' },
+                  { id: 'b', text: 'Rome' },
+                ],
+                correctOptionId: 'a',
+              },
+            },
+          ],
+        },
+      }),
+    );
+    expect(problems()).toEqual([
+      'mcq: item q1 shows its own answer as its prompt; give a clue instead',
+    ]);
+  });
+
   it('runs the schema and the semantic checks, and keeps media out of quiz.json', () => {
     write(
       'bad',
@@ -299,8 +366,8 @@ describe('the launch catalogue in content/catalog', () => {
 
   it('fills every listing at launch in each language', () => {
     // The daily quiz wants a month of quizzes per language (it repeats the oldest
-    // when short); discover shows ten FEATURED; a party finale draws from
-    // other party packs of the same format and language.
+    // when short); discover shows ten FEATURED; a party played whole draws its
+    // finale from other quizzes of its category, format and language.
     const minimum: Record<
       string,
       { quizzes: number; featured: number; party: number }

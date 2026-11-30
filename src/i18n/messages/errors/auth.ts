@@ -33,8 +33,8 @@ export const authErrors = defineMessages({
     en: 'You already have an account.',
   },
   PASSWORD_TOO_SHORT: {
-    'ar-EG': 'الباسورد لازم يكون ٨ حروف على الأقل.',
-    ar: 'يجب أن تتكون كلمة المرور من ٨ أحرف على الأقل.',
+    'ar-EG': 'الباسورد لازم يكون 8 حروف على الأقل.',
+    ar: 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.',
     en: 'Password must be at least 8 characters.',
   },
   PASSWORD_NEEDS_LETTER: {
@@ -48,8 +48,8 @@ export const authErrors = defineMessages({
     en: 'Password must contain a number.',
   },
   AGE_CONFIRMATION_REQUIRED: {
-    'ar-EG': 'لازم تأكد إن عندك ١٣ سنة أو أكتر.',
-    ar: 'يجب تأكيد أن عمرك ١٣ عامًا أو أكثر.',
+    'ar-EG': 'لازم تأكد إن عندك 13 سنة أو أكتر.',
+    ar: 'يجب تأكيد أن عمرك 13 عامًا أو أكثر.',
     en: 'You must confirm you are 13 or older.',
   },
   LOCALE_UNSUPPORTED: {

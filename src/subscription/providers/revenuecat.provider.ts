@@ -93,6 +93,8 @@ export class RevenueCatProvider implements PaymentProvider {
       providerSubscriptionId: originalTxId || undefined,
       currentPeriodEnd: expiresAt,
     };
+    // Kept with its user, so the admin's billing log for that user shows it.
+    const ignored = { ...base, userId: common.userId };
     const reason = type === 'CANCELLATION' ? str(e.cancel_reason) : '';
     const refunded = reason === 'CUSTOMER_SUPPORT';
 
@@ -106,7 +108,7 @@ export class RevenueCatProvider implements PaymentProvider {
       if (type === 'NON_RENEWING_PURCHASE' || type === 'INITIAL_PURCHASE')
         return { ...order, type: 'daypass_paid' };
       if (refunded) return { ...order, type: 'daypass_refunded' };
-      return { ...base, type: 'unhandled' };
+      return { ...ignored, type: 'unhandled' };
     }
     const withPlan = {
       ...common,
@@ -166,7 +168,7 @@ export class RevenueCatProvider implements PaymentProvider {
             };
       }
       default:
-        return { ...base, type: 'unhandled' };
+        return { ...ignored, type: 'unhandled' };
     }
   }
 

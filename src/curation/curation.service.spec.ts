@@ -564,6 +564,7 @@ describe('CurationService reports', () => {
     await service.reports('DISMISSED', 'c');
     expect(prisma.report.findMany.mock.calls[1][0]).toMatchObject({
       where: { status: 'DISMISSED' },
+      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       cursor: { id: 'c' },
     });
   });

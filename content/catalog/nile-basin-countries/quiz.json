@@ -1,6 +1,6 @@
 {
   "title": "دول حوض النيل",
-  "description": "حوض النيل فيه ١١ دولة: دوس عليهم كلهم ومتتلخبطش في الجيران.",
+  "description": "حوض النيل فيه ١١ دولة، وكل سطر فيه دليل على واحدة منهم: دوس على الدولة الصح ومتتلخبطش في الجيران.",
   "category": "geography",
   "subcategory": "world",
   "tags": [
@@ -113,7 +113,7 @@
         "id": "c0",
         "prompt": {
           "kind": "text",
-          "text": "مصر"
+          "text": "عاصمتها القاهرة"
         },
         "input": {
           "kind": "tap_region"
@@ -125,7 +125,7 @@
         "id": "c1",
         "prompt": {
           "kind": "text",
-          "text": "السودان"
+          "text": "عاصمتها الخرطوم"
         },
         "input": {
           "kind": "tap_region"
@@ -137,7 +137,7 @@
         "id": "c2",
         "prompt": {
           "kind": "text",
-          "text": "إثيوبيا"
+          "text": "عاصمتها أديس أبابا"
         },
         "input": {
           "kind": "tap_region"
@@ -149,7 +149,7 @@
         "id": "c3",
         "prompt": {
           "kind": "text",
-          "text": "جنوب السودان"
+          "text": "عاصمتها جوبا"
         },
         "input": {
           "kind": "tap_region"
@@ -161,7 +161,7 @@
         "id": "c4",
         "prompt": {
           "kind": "text",
-          "text": "أوغندا"
+          "text": "عاصمتها كمبالا"
         },
         "input": {
           "kind": "tap_region"
@@ -173,7 +173,7 @@
         "id": "c5",
         "prompt": {
           "kind": "text",
-          "text": "كينيا"
+          "text": "عاصمتها نيروبي"
         },
         "input": {
           "kind": "tap_region"
@@ -185,7 +185,7 @@
         "id": "c6",
         "prompt": {
           "kind": "text",
-          "text": "تنزانيا"
+          "text": "عاصمتها دودوما، وأكبر مدنها دار السلام"
         },
         "input": {
           "kind": "tap_region"
@@ -197,7 +197,7 @@
         "id": "c7",
         "prompt": {
           "kind": "text",
-          "text": "رواندا"
+          "text": "عاصمتها كيجالي"
         },
         "input": {
           "kind": "tap_region"
@@ -209,7 +209,7 @@
         "id": "c8",
         "prompt": {
           "kind": "text",
-          "text": "بوروندي"
+          "text": "أكبر مدنها بوجمبورا"
         },
         "input": {
           "kind": "tap_region"
@@ -221,7 +221,7 @@
         "id": "c9",
         "prompt": {
           "kind": "text",
-          "text": "الكونغو الديمقراطية"
+          "text": "عاصمتها كينشاسا"
         },
         "input": {
           "kind": "tap_region"
@@ -233,7 +233,7 @@
         "id": "c10",
         "prompt": {
           "kind": "text",
-          "text": "إريتريا"
+          "text": "عاصمتها أسمرة"
         },
         "input": {
           "kind": "tap_region"

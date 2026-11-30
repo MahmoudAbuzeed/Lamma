@@ -281,6 +281,16 @@ describe('RevenueCatProvider', () => {
       },
     );
 
+    it('an unhandled event keeps the user it names', () => {
+      expect(parse({ type: 'TEST', app_user_id: 'u1' })).toMatchObject({
+        type: 'unhandled',
+        userId: 'u1',
+      });
+      expect(
+        parse({ type: 'EXPIRATION', product_id: 'pass_3d', app_user_id: 'u1' }),
+      ).toMatchObject({ type: 'unhandled', userId: 'u1' });
+    });
+
     it.each(['NON_RENEWING_PURCHASE', 'INITIAL_PURCHASE'])(
       '%s of a pass product is a paid day pass keyed by the transaction',
       (type) => {

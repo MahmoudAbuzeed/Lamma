@@ -773,4 +773,44 @@ describe('curation (e2e)', () => {
       );
     });
   });
+
+  describe('GET /admin/curation/reports paging', () => {
+    it('walks every report once, even reports that share a timestamp', async () => {
+      const reporter = await signUp(t);
+      // Seven reports a second, so ties straddle the page boundary.
+      const at = Date.parse('2020-01-01T00:00:00Z');
+      await t.prisma.report.createMany({
+        data: Array.from({ length: 120 }, (_, i) => ({
+          targetType: 'USER' as const,
+          targetId: `tie-${i}`,
+          reporterId: reporter.id,
+          reason: 'spam',
+          status: 'ACTIONED' as const,
+          createdAt: new Date(at + Math.floor(i / 7) * 1000),
+        })),
+      });
+      try {
+        const seen: string[] = [];
+        let cursor: string | null = null;
+        do {
+          const page: any = await client(t, admin).get(
+            `/admin/curation/reports?status=ACTIONED${cursor ? `&cursor=${cursor}` : ''}`,
+          );
+          expect(page.status).toBe(200);
+          seen.push(
+            ...page.body.items
+              .filter((r: any) => r.reporterId === reporter.id)
+              .map((r: any) => r.id),
+          );
+          cursor = page.body.nextCursor;
+        } while (cursor);
+        expect(seen).toHaveLength(120);
+        expect(new Set(seen).size).toBe(120);
+      } finally {
+        await t.prisma.report.deleteMany({
+          where: { reporterId: reporter.id },
+        });
+      }
+    });
+  });
 });

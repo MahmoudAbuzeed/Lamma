@@ -126,6 +126,22 @@ describe('party-finale helpers', () => {
       expect(noCategory.EASY?.quizId).toBe('b');
     });
 
+    it('skips the items the match already played', () => {
+      const out = buildFinaleCandidates(
+        [
+          {
+            ...src('own', 'c1', 'EASY', [mcqItem(1), mcqItem(2), mcqItem(3)]),
+            skip: new Set(['i1', 'i3']),
+          },
+        ],
+        'c1',
+        () => 0,
+      );
+      expect(out).toEqual({
+        EASY: { quizId: 'own', versionId: 'v-own', itemIdx: 1 },
+      });
+    });
+
     it('picks at random inside the best tier', () => {
       const sources = [src('a', 'c1', 'EASY', [mcqItem(1), mcqItem(2)])];
       expect(buildFinaleCandidates(sources, 'c1', () => 0).EASY?.itemIdx).toBe(

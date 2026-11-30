@@ -1,7 +1,50 @@
+import { makePrisma } from '../../test/kit/mocks';
 import { AppLinkService } from './app-link.service';
 
-const make = (env: Record<string, string> = {}) =>
-  new AppLinkService({ get: (key: string) => env[key] } as never);
+const HOUR = 3600 * 1000;
+
+const ROOM = {
+  id: 'room-1',
+  code: 'ABC123',
+  title: null as string | null,
+  lang: 'ar-EG',
+  status: 'OPEN',
+  visibility: 'PRIVATE',
+  settings: {} as Record<string, unknown>,
+  host: { name: 'Host' },
+};
+
+const INVITE = {
+  roomId: 'room-1',
+  expiresAt: new Date(Date.now() + HOUR),
+  uses: 0,
+  maxUses: 50,
+  fromUser: { name: 'سارة' },
+};
+
+function make(
+  env: Record<string, string> = {},
+  db: {
+    room?: unknown;
+    invite?: unknown;
+    quiz?: unknown;
+    fail?: boolean;
+  } = {},
+) {
+  const lookup = (v: unknown) =>
+    db.fail
+      ? jest.fn().mockRejectedValue(new Error('db down'))
+      : jest.fn().mockResolvedValue(v ?? null);
+  const prisma = makePrisma({
+    room: { findUnique: lookup(db.room) },
+    invite: { findUnique: lookup(db.invite) },
+    quiz: { findUnique: lookup(db.quiz) },
+  });
+  return new AppLinkService(
+    { get: (key: string) => env[key] } as never,
+    prisma as never,
+  );
+}
 
 describe('AppLinkService', () => {
   describe('apple-app-site-association', () => {
@@ -32,11 +75,11 @@ describe('AppLinkService', () => {
   });
 
   describe('assetlinks.json', () => {
-    it('is absent until the package and a fingerprint are set', () => {
-      expect(make().androidAssociation()).toBeNull();
+    it('is an empty statement list until the package and a fingerprint are set', () => {
+      expect(make().androidAssociation()).toEqual([]);
       expect(
         make({ ANDROID_PACKAGE_NAME: 'app.lamma.lamma' }).androidAssociation(),
-      ).toBeNull();
+      ).toEqual([]);
     });
 
     it('lists the package with its signing fingerprints', () => {
@@ -58,50 +101,276 @@ describe('AppLinkService', () => {
     });
   });
 
-  describe('landing page', () => {
-    it('opens the room in the app, keeping the invite', () => {
-      const html = make().landingPage('r', 'Ab_c-9', 'inv123', 'ar-EG')!;
-      expect(html).toContain('href="lamma://r/Ab_c-9?i=inv123"');
-      expect(html).toContain('dir="rtl"');
-      expect(html).toContain('افتح في لمّة');
+  describe('page language', () => {
+    const links = make();
+    it.each([
+      ['ar-EG,ar;q=0.9', undefined, 'ar-EG'],
+      ['ar-SA', undefined, 'ar'],
+      ['ar-AE,en;q=0.5', undefined, 'ar'],
+      ['en-GB', undefined, 'en'],
+      ['fr-FR,fr;q=0.9', undefined, 'en'],
+      ['de, ar-EG;q=0.2', undefined, 'ar-EG'],
+      [undefined, 'ar', 'ar'],
+      ['', 'en', 'en'],
+      [undefined, undefined, 'ar-EG'],
+    ])('%p with room language %p reads %p', (header, fallback, locale) => {
+      expect(links.pageLocale(header, fallback)).toBe(locale);
     });
+  });
 
-    it('opens a friend link and reads left to right in English', () => {
-      const html = make().landingPage('f', 'XYZ', undefined, 'en')!;
-      expect(html).toContain('href="lamma://f/XYZ"');
-      expect(html).toContain('dir="ltr"');
-      expect(html).toContain('Open in Lamma');
-    });
-
-    it('uses the configured scheme and offers the stores that exist', () => {
-      const html = make({
-        APP_LINK_SCHEME: 'lammadev',
-        APP_STORE_URL: 'https://apps.apple.com/app/id1?a=1&b=2',
-      }).landingPage('r', 'ROOM', undefined, 'en')!;
-      expect(html).toContain('href="lammadev://r/ROOM"');
-      expect(html).toContain(
-        'href="https://apps.apple.com/app/id1?a=1&amp;b=2"',
+  describe('room page', () => {
+    it('names the inviter, the room and the quiz, and keeps the code visible', async () => {
+      const page = await make(
+        { APP_STORE_URL: 'https://apps.apple.com/eg/app/lamma/id6700000001' },
+        {
+          room: {
+            ...ROOM,
+            title: 'سهرة الخميس',
+            settings: { nextQuizId: 'q1' },
+          },
+          invite: INVITE,
+          quiz: { title: 'عواصم العالم', status: 'LAB' },
+        },
+      ).invitePage('r', 'abc123', 'inv_9', 'ar-EG');
+      expect(page.status).toBe(200);
+      expect(page.html).toContain('dir="rtl"');
+      expect(page.html).toContain('سارة عزمك على لمّة');
+      expect(page.html).toContain('الروم: سهرة الخميس');
+      expect(page.html).toContain('الكويز: عواصم العالم');
+      expect(page.html).toContain('<output>ABC123</output>');
+      expect(page.html).toContain('href="lamma://r/abc123?i=inv_9"');
+      expect(page.html).toContain('نزّلها من App Store');
+      expect(page.html).toContain(
+        '<meta name="apple-itunes-app" content="app-id=6700000001">',
       );
-      expect(html).not.toContain('Google Play');
     });
 
-    it('shows no store links when none are configured', () => {
-      expect(make().landingPage('r', 'ROOM', undefined, 'en')).not.toContain(
-        'App Store',
+    it('reads fusha for a Gulf browser and English for any other language', async () => {
+      const db = { room: ROOM, invite: INVITE };
+      const msa = await make({}, db).invitePage('r', 'ABC123', 'inv', 'ar-SA');
+      expect(msa.html).toContain('سارة يدعوك إلى لمّة');
+      expect(msa.html).toContain('رمز الغرفة');
+      const en = await make({}, db).invitePage('r', 'ABC123', 'inv', 'fr');
+      expect(en.html).toContain('dir="ltr"');
+      expect(en.html).toContain('سارة invited you to a Lamma room');
+      expect(en.html).toContain('Room code');
+    });
+
+    it('shares a preview: title, description, url and the banner argument', async () => {
+      const page = await make(
+        {
+          APP_LINK_BASE: 'https://lamma.example/',
+          APP_STORE_URL: 'https://apps.apple.com/app/id42',
+        },
+        { room: { ...ROOM, title: 'Friday' }, invite: INVITE },
+      ).invitePage('r', 'ABC123', 'inv', 'en');
+      expect(page.html).toContain(
+        '<meta property="og:title" content="سارة invited you to a Lamma room">',
       );
+      expect(page.html).toContain(
+        '<meta property="og:description" content="Room: Friday · Trivia and challenges to play with friends, ad-free.">',
+      );
+      expect(page.html).toContain('<meta name="description" content="Room:');
+      expect(page.html).toContain(
+        '<meta property="og:url" content="https://lamma.example/r/ABC123?i=inv">',
+      );
+      expect(page.html).toContain(
+        '<meta name="twitter:card" content="summary">',
+      );
+      expect(page.html).toContain(
+        'content="app-id=42, app-argument=https://lamma.example/r/ABC123?i=inv"',
+      );
+      expect(page.html).not.toContain('og:image');
     });
 
-    it.each(['<script>', 'a b', 'a/b', '', 'x'.repeat(65), '"onload="'])(
-      'refuses the code %p',
-      (code) => {
-        expect(make().landingPage('r', code, undefined, 'en')).toBeNull();
+    it('falls back to the host when the room has no title, and to the room language without a header', async () => {
+      const page = await make({}, { room: { ...ROOM, lang: 'ar' } }).invitePage(
+        'r',
+        'ABC123',
+        undefined,
+        undefined,
+      );
+      expect(page.html).toContain('أنت مدعوّ إلى لمّة');
+      expect(page.html).toContain('غرفة Host');
+    });
+
+    it('keeps a private pack’s title off the page', async () => {
+      const page = await make(
+        {},
+        {
+          room: { ...ROOM, settings: { nextQuizId: 'q1' } },
+          quiz: { title: 'My secret pack', status: 'PRIVATE' },
+        },
+      ).invitePage('r', 'ABC123', undefined, 'en');
+      expect(page.html).not.toContain('My secret pack');
+    });
+
+    it('escapes every name it shows', async () => {
+      const page = await make(
+        {},
+        {
+          room: { ...ROOM, title: '"><script>alert(1)</script>' },
+          invite: {
+            ...INVITE,
+            fromUser: { name: '<img src=x onerror=alert(1)>' },
+          },
+        },
+      ).invitePage('r', 'ABC123', 'inv', 'en');
+      expect(page.html).not.toContain('<script>alert');
+      expect(page.html).not.toContain('<img');
+      expect(page.html).toContain('&lt;img src=x onerror=alert(1)&gt;');
+    });
+
+    it.each([
+      ['an unknown room', { room: null }],
+      ['a closed room', { room: { ...ROOM, status: 'CLOSED' } }],
+      [
+        'an expired invite to a private room',
+        {
+          room: ROOM,
+          invite: { ...INVITE, expiresAt: new Date(Date.now() - HOUR) },
+        },
+      ],
+      [
+        'a used-up invite to a private room',
+        { room: ROOM, invite: { ...INVITE, uses: 50 } },
+      ],
+      [
+        'an invite to another private room',
+        { room: ROOM, invite: { ...INVITE, roomId: 'room-2' } },
+      ],
+    ])(
+      'says the invite has ended for %s, and still offers the store',
+      async (_, db) => {
+        const page = await make(
+          { APP_STORE_URL: 'https://testflight.apple.com/join/AbCdEf' },
+          db,
+        ).invitePage('r', 'ABC123', 'inv', 'en');
+        expect(page.status).toBe(404);
+        expect(page.html).toContain('This invite has ended');
+        expect(page.html).toContain(
+          'href="https://testflight.apple.com/join/AbCdEf"',
+        );
+        expect(page.html).toContain('Try it on TestFlight');
+        expect(page.html).not.toContain('apple-itunes-app');
+        expect(page.html).not.toContain('lamma://');
       },
     );
 
-    it('drops an invite that is not a code', () => {
-      const html = make().landingPage('r', 'ROOM', '"><script>', 'en')!;
-      expect(html).toContain('href="lamma://r/ROOM"');
-      expect(html).not.toContain('<script>');
+    it('a public room still opens with an expired invite, without naming anyone', async () => {
+      const page = await make(
+        {},
+        {
+          room: { ...ROOM, visibility: 'PUBLIC' },
+          invite: { ...INVITE, expiresAt: new Date(Date.now() - HOUR) },
+        },
+      ).invitePage('r', 'ABC123', 'inv', 'en');
+      expect(page.status).toBe(200);
+      expect(page.html).toContain('You are invited to a Lamma room');
+    });
+
+    it('the room code itself counts as an invite to its private room', async () => {
+      const page = await make({}, { room: ROOM }).invitePage(
+        'r',
+        'ABC123',
+        'abc123',
+        'en',
+      );
+      expect(page.status).toBe(200);
+    });
+
+    it('still opens the app when the lookup fails', async () => {
+      const page = await make({}, { fail: true }).invitePage(
+        'r',
+        'ABC123',
+        'inv',
+        'en',
+      );
+      expect(page.status).toBe(200);
+      expect(page.html).toContain('href="lamma://r/ABC123?i=inv"');
+    });
+
+    it('uses the configured scheme and shows no store section without stores', async () => {
+      const page = await make(
+        { APP_LINK_SCHEME: 'lammadev' },
+        { room: ROOM },
+      ).invitePage('r', 'ROOM', undefined, 'en');
+      expect(page.html).toContain('href="lammadev://r/ROOM"');
+      expect(page.html).not.toContain('class="get"');
+    });
+  });
+
+  describe('friend page', () => {
+    it('names the friend while the link is live', async () => {
+      const page = await make(
+        {
+          PLAY_STORE_URL: 'https://play.google.com/store/apps/details?id=a&b=c',
+        },
+        { invite: { ...INVITE, kind: 'FRIEND', roomId: null } },
+      ).invitePage('f', 'XYZ', undefined, 'ar-EG');
+      expect(page.status).toBe(200);
+      expect(page.html).toContain('سارة عايز يضيفك على لمّة');
+      expect(page.html).toContain('href="lamma://f/XYZ"');
+      expect(page.html).toContain(
+        'href="https://play.google.com/store/apps/details?id=a&amp;b=c"',
+      );
+      expect(page.html).not.toContain('<output>');
+    });
+
+    it.each([
+      ['unknown', null],
+      ['a room invite', { ...INVITE, kind: 'ROOM' }],
+      ['expired', { ...INVITE, kind: 'FRIEND', expiresAt: new Date(0) }],
+      ['used up', { ...INVITE, kind: 'FRIEND', uses: 50 }],
+    ])('has ended when %s', async (_, invite) => {
+      const page = await make({}, { invite }).invitePage(
+        'f',
+        'XYZ',
+        undefined,
+        'en',
+      );
+      expect(page.status).toBe(404);
+      expect(page.html).toContain('This link has expired');
+    });
+  });
+
+  describe('a link that cannot be ours', () => {
+    it.each([
+      '<script>',
+      'a b',
+      'a/b',
+      'ab.cd',
+      '',
+      'x'.repeat(65),
+      '"onload="',
+    ])('answers a bad-link page for %p without echoing it', async (code) => {
+      const page = await make().invitePage('r', code, undefined, 'en');
+      expect(page.status).toBe(404);
+      expect(page.html).toContain('This link is not valid');
+      if (code) expect(page.html).not.toContain(code);
+    });
+
+    it('drops an invite that is not a code', async () => {
+      const page = await make(
+        {},
+        { room: { ...ROOM, visibility: 'PUBLIC' } },
+      ).invitePage('r', 'ROOM', '"><script>', 'en');
+      expect(page.html).toContain('href="lamma://r/ROOM"');
+      expect(page.html).not.toContain('"><script>');
+    });
+  });
+
+  describe('home page', () => {
+    it('is the brand, what Lamma is, and the stores', () => {
+      const html = make({
+        APP_STORE_URL: 'https://apps.apple.com/app/id42',
+      }).homePage('en');
+      expect(html).toContain('<title>Lamma</title>');
+      expect(html).toContain('Trivia and challenges to play with friends');
+      expect(html).toContain('Download on the App Store');
+      expect(html).not.toContain('noindex');
+      expect(html).toContain('rel="icon"');
+      expect(html).toContain('prefers-color-scheme: dark');
     });
   });
 });

@@ -1,6 +1,6 @@
 {
   "title": "اختار الدول العربية",
-  "description": "وسط تلاتين دولة وأكتر: دوس على كل دول الجامعة العربية بس.",
+  "description": "وسط تلاتين دولة وأكتر: كل سطر فيه دليل على دولة من الجامعة العربية، دوس عليها.",
   "category": "geography",
   "subcategory": "arab-world",
   "tags": [
@@ -160,7 +160,7 @@
         "id": "c0",
         "prompt": {
           "kind": "text",
-          "text": "مصر"
+          "text": "عاصمتها القاهرة"
         },
         "input": {
           "kind": "tap_region"
@@ -172,7 +172,7 @@
         "id": "c1",
         "prompt": {
           "kind": "text",
-          "text": "السعودية"
+          "text": "عاصمتها الرياض"
         },
         "input": {
           "kind": "tap_region"
@@ -184,7 +184,7 @@
         "id": "c2",
         "prompt": {
           "kind": "text",
-          "text": "العراق"
+          "text": "عاصمتها بغداد"
         },
         "input": {
           "kind": "tap_region"
@@ -196,7 +196,7 @@
         "id": "c3",
         "prompt": {
           "kind": "text",
-          "text": "سوريا"
+          "text": "عاصمتها دمشق"
         },
         "input": {
           "kind": "tap_region"
@@ -208,7 +208,7 @@
         "id": "c4",
         "prompt": {
           "kind": "text",
-          "text": "لبنان"
+          "text": "عاصمتها بيروت"
         },
         "input": {
           "kind": "tap_region"
@@ -220,7 +220,7 @@
         "id": "c5",
         "prompt": {
           "kind": "text",
-          "text": "الأردن"
+          "text": "عاصمتها عمّان"
         },
         "input": {
           "kind": "tap_region"
@@ -232,7 +232,7 @@
         "id": "c6",
         "prompt": {
           "kind": "text",
-          "text": "فلسطين"
+          "text": "عاصمتها القدس"
         },
         "input": {
           "kind": "tap_region"
@@ -244,7 +244,7 @@
         "id": "c7",
         "prompt": {
           "kind": "text",
-          "text": "الإمارات"
+          "text": "عاصمتها أبوظبي"
         },
         "input": {
           "kind": "tap_region"
@@ -256,7 +256,7 @@
         "id": "c8",
         "prompt": {
           "kind": "text",
-          "text": "الكويت"
+          "text": "على راس الخليج، بين العراق والسعودية"
         },
         "input": {
           "kind": "tap_region"
@@ -268,7 +268,7 @@
         "id": "c9",
         "prompt": {
           "kind": "text",
-          "text": "قطر"
+          "text": "عاصمتها الدوحة"
         },
         "input": {
           "kind": "tap_region"
@@ -280,7 +280,7 @@
         "id": "c10",
         "prompt": {
           "kind": "text",
-          "text": "البحرين"
+          "text": "عاصمتها المنامة"
         },
         "input": {
           "kind": "tap_region"
@@ -292,7 +292,7 @@
         "id": "c11",
         "prompt": {
           "kind": "text",
-          "text": "عُمان"
+          "text": "عاصمتها مسقط"
         },
         "input": {
           "kind": "tap_region"
@@ -304,7 +304,7 @@
         "id": "c12",
         "prompt": {
           "kind": "text",
-          "text": "اليمن"
+          "text": "عاصمتها صنعاء"
         },
         "input": {
           "kind": "tap_region"
@@ -316,7 +316,7 @@
         "id": "c13",
         "prompt": {
           "kind": "text",
-          "text": "السودان"
+          "text": "عاصمتها الخرطوم"
         },
         "input": {
           "kind": "tap_region"
@@ -328,7 +328,7 @@
         "id": "c14",
         "prompt": {
           "kind": "text",
-          "text": "ليبيا"
+          "text": "عاصمتها طرابلس"
         },
         "input": {
           "kind": "tap_region"
@@ -340,7 +340,7 @@
         "id": "c15",
         "prompt": {
           "kind": "text",
-          "text": "تونس"
+          "text": "فيها القيروان وآثار قرطاج"
         },
         "input": {
           "kind": "tap_region"
@@ -352,7 +352,7 @@
         "id": "c16",
         "prompt": {
           "kind": "text",
-          "text": "الجزائر"
+          "text": "أكبر دولة عربية في المساحة"
         },
         "input": {
           "kind": "tap_region"
@@ -364,7 +364,7 @@
         "id": "c17",
         "prompt": {
           "kind": "text",
-          "text": "المغرب"
+          "text": "عاصمتها الرباط"
         },
         "input": {
           "kind": "tap_region"
@@ -376,7 +376,7 @@
         "id": "c18",
         "prompt": {
           "kind": "text",
-          "text": "موريتانيا"
+          "text": "عاصمتها نواكشوط"
         },
         "input": {
           "kind": "tap_region"
@@ -388,7 +388,7 @@
         "id": "c19",
         "prompt": {
           "kind": "text",
-          "text": "الصومال"
+          "text": "عاصمتها مقديشو"
         },
         "input": {
           "kind": "tap_region"
@@ -400,7 +400,7 @@
         "id": "c20",
         "prompt": {
           "kind": "text",
-          "text": "جيبوتي"
+          "text": "على باب المندب، بين إريتريا والصومال"
         },
         "input": {
           "kind": "tap_region"
@@ -412,7 +412,7 @@
         "id": "c21",
         "prompt": {
           "kind": "text",
-          "text": "جزر القمر"
+          "text": "عاصمتها موروني"
         },
         "input": {
           "kind": "tap_region"

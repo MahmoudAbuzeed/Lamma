@@ -301,6 +301,7 @@ describe('admin (e2e)', () => {
         resourceId: 'gifting',
         userId: admin.id,
         metadata: { enabled: false },
+        user: { name: admin.name, email: admin.email },
       });
     });
 
@@ -397,6 +398,36 @@ describe('admin (e2e)', () => {
     it('is empty for an action nobody performed', async () => {
       const res = await client(t, admin).get('/admin/audit?action=nothing.');
       expect(res.body).toEqual({ items: [], nextCursor: null });
+    });
+  });
+
+  describe('GET /admin/audit paging', () => {
+    it('walks every row once, even rows that share a timestamp', async () => {
+      const action = `e2e.tie.${randomUUID().slice(0, 8)}`;
+      // Seven rows a second, so ties straddle the page boundary.
+      const at = Date.parse('2020-01-01T00:00:00Z');
+      await t.prisma.auditLog.createMany({
+        data: Array.from({ length: 120 }, (_, i) => ({
+          action,
+          createdAt: new Date(at + Math.floor(i / 7) * 1000),
+        })),
+      });
+      try {
+        const seen: string[] = [];
+        let cursor: string | null = null;
+        do {
+          const page: any = await client(t, admin).get(
+            `/admin/audit?action=${action}${cursor ? `&cursor=${cursor}` : ''}`,
+          );
+          expect(page.status).toBe(200);
+          seen.push(...page.body.items.map((r: any) => r.id));
+          cursor = page.body.nextCursor;
+        } while (cursor);
+        expect(seen).toHaveLength(120);
+        expect(new Set(seen).size).toBe(120);
+      } finally {
+        await t.prisma.auditLog.deleteMany({ where: { action } });
+      }
     });
   });
 });

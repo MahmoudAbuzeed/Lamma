@@ -2,16 +2,18 @@ import {
   Controller,
   Get,
   Header,
+  Headers,
   NotFoundException,
   Param,
   Query,
+  Res,
 } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
-import { coded, ReqLocale } from '../i18n';
-import type { Locale } from '../i18n';
+import type { Response } from 'express';
+import { coded } from '../i18n';
 import { AppLinkService } from './app-link.service';
 
-/** Mounted at the root of the host, outside the `/api` prefix (see `APP_LINK_ROUTES`). */
+/** Mounted at the root of the host, outside the `/api` prefix; `main.ts` serves `/`. */
 export const APP_LINK_ROUTES = [
   '.well-known/apple-app-site-association',
   '.well-known/assetlinks.json',
@@ -34,42 +36,49 @@ export class AppLinkController {
   }
 
   @Get('.well-known/assetlinks.json')
+  @Header('Content-Type', 'application/json')
   @Header('Cache-Control', 'public, max-age=3600')
   android() {
-    const body = this.links.androidAssociation();
-    if (!body) throw new NotFoundException(coded('NOT_FOUND'));
-    return body;
+    return this.links.androidAssociation();
   }
 
   @Get('r/:code')
   @Header('Content-Type', 'text/html; charset=utf-8')
+  @Header('Cache-Control', 'no-store')
   room(
     @Param('code') code: string,
-    @Query('i') invite: string | undefined,
-    @ReqLocale() locale: Locale,
+    @Query('i') invite: unknown,
+    @Headers('accept-language') acceptLanguage: string | undefined,
+    @Res({ passthrough: true }) res: Response,
   ) {
-    return this.page('r', code, invite, locale);
+    return this.page(res, 'r', code, invite, acceptLanguage);
   }
 
   @Get('f/:code')
   @Header('Content-Type', 'text/html; charset=utf-8')
-  friend(@Param('code') code: string, @ReqLocale() locale: Locale) {
-    return this.page('f', code, undefined, locale);
+  @Header('Cache-Control', 'no-store')
+  friend(
+    @Param('code') code: string,
+    @Headers('accept-language') acceptLanguage: string | undefined,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    return this.page(res, 'f', code, undefined, acceptLanguage);
   }
 
-  private page(
+  private async page(
+    res: Response,
     kind: 'r' | 'f',
     code: string,
-    invite: string | undefined,
-    locale: Locale,
+    invite: unknown,
+    acceptLanguage: string | undefined,
   ) {
-    const html = this.links.landingPage(
+    const page = await this.links.invitePage(
       kind,
       code,
-      typeof invite === 'string' ? invite : undefined,
-      locale,
+      invite,
+      acceptLanguage,
     );
-    if (!html) throw new NotFoundException(coded('NOT_FOUND'));
-    return html;
+    res.status(page.status);
+    return page.html;
   }
 }

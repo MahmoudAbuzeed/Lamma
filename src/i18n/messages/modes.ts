@@ -77,7 +77,7 @@ export const modes = defineMessages({
     ar: 'أول من يضغط الجرس يجيب، والخطأ يُقصيك من السؤال.',
     en: 'First to buzz answers; a wrong answer locks you out.',
   },
-  'live-5.name': { 'ar-EG': 'لايف ٥', ar: 'لايف ٥', en: 'Live 5' },
+  'live-5.name': { 'ar-EG': 'لايف 5', ar: 'لايف 5', en: 'Live 5' },
   'live-5.description': {
     'ar-EG': 'خمس أسئلة اختيارات سريعة، عشر ثواني لكل سؤال.',
     ar: 'خمسة أسئلة اختيار من متعدد سريعة، عشر ثوانٍ لكل سؤال.',
@@ -95,15 +95,15 @@ export const modes = defineMessages({
     en: 'Trivia Bingo',
   },
   'trivia-bingo.description': {
-    'ar-EG': 'املا كارت ٥×٥، وأول خط كامل يكسب.',
-    ar: 'املأ بطاقة ٥×٥، وأول خط مكتمل يفوز.',
+    'ar-EG': 'املا كارت 5×5، وأول خط كامل يكسب.',
+    ar: 'املأ بطاقة 5×5، وأول خط مكتمل يفوز.',
     en: 'Fill a 5×5 card; the first full line wins.',
   },
   'party.name': { 'ar-EG': 'حفلة لمّة', ar: 'حفلة لمّة', en: 'Party' },
   'party.description': {
     'ar-EG':
-      'نقط ثقة من ١ لحد عدد الأسئلة، المضيف هو الحكم، وسؤال حسم بالرهان في الآخر.',
-    ar: 'نقاط ثقة من ١ إلى عدد الأسئلة، والمضيف هو الحكم، وسؤال حسم بالرهان في النهاية.',
+      'نقط ثقة من 1 لحد عدد الأسئلة، المضيف هو الحكم، وسؤال حسم بالرهان في الآخر.',
+    ar: 'نقاط ثقة من 1 إلى عدد الأسئلة، والمضيف هو الحكم، وسؤال حسم بالرهان في النهاية.',
     en: 'Confidence points 1..N, a referee host and a wagered finale.',
   },
 });

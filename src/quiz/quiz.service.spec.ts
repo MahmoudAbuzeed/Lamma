@@ -753,7 +753,10 @@ describe('QuizService', () => {
       await h.service.list({ source: 'community', sort: 'popular' } as never);
       const args = (h.prisma.quiz.findMany as jest.Mock).mock.calls[0][0];
       expect(args.where.author).toEqual({
-        username: { notIn: ['lamma', 'lamma_ai'] },
+        OR: [
+          { username: null },
+          { username: { notIn: ['lamma', 'lamma_ai'] } },
+        ],
       });
       expect(args.where.status.in).not.toContain('PRIVATE');
       expect(args.orderBy[0]).toEqual({ plays: 'desc' });
@@ -1083,6 +1086,35 @@ describe('QuizService', () => {
         false,
         expect.objectContaining({ quizId: 'q1', context: 'SOLO' }),
       );
+    });
+
+    it('keeps the Daily Dose to one play a day, whatever language it came in', async () => {
+      const h = harness();
+      const daily = () =>
+        h.service.submitPlay('player', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: allCorrect(h.doc),
+          durationMs: 30_000,
+          context: 'DAILY',
+        });
+      await daily();
+      (h.prisma.quizPlay.findFirst as jest.Mock).mockResolvedValue({
+        id: 'earlier',
+      });
+      await daily();
+      expect(h.prisma.quizPlay.findFirst).toHaveBeenCalledWith({
+        where: {
+          userId: 'player',
+          context: 'DAILY',
+          createdAt: { gte: expect.any(Date) },
+        },
+        select: { id: true },
+      });
+      const contexts = h.gamification.onPlay.mock.calls.map(
+        (c) => c[2].context,
+      );
+      expect(contexts).toEqual(['DAILY', 'SOLO']);
     });
 
     it('rejects duplicate and unknown items', async () => {

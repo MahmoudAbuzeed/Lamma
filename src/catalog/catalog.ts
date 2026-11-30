@@ -2,6 +2,7 @@ import { createHash } from 'crypto';
 import { existsSync, readdirSync, readFileSync } from 'fs';
 import { resolve } from 'path';
 import type { Difficulty, QuizFormat } from '@prisma/client';
+import { normalize } from '../answer-match/normalize';
 import { QuizDocument, validateDocumentSemantics } from '../quiz/quiz-document';
 
 /**
@@ -197,6 +198,27 @@ function textOnly(item: QuizDocument['items'][number]): boolean {
  * when it can be seeded. `schemaErrors` runs the JSON schema (the seed and the
  * spec pass `JsonSchemaService.validate`).
  */
+/**
+ * Items whose prompt reads as the answer a player picks on screen (its
+ * CLICKABLE chip or its right multiple-choice option): the list becomes the key.
+ */
+export function promptsThatAreAnswers(doc: QuizDocument): string[] {
+  const pool = new Map((doc.pool ?? []).map((o) => [o.id, o.text]));
+  const out: string[] = [];
+  for (const item of doc.items ?? []) {
+    const prompt = item.prompt?.text ? normalize(item.prompt.text) : '';
+    if (!prompt) continue;
+    const picked = [
+      item.poolOptionId ? pool.get(item.poolOptionId) : undefined,
+      item.input?.options?.find((o) => o.id === item.input.correctOptionId)
+        ?.text,
+    ];
+    if (picked.some((text) => text && normalize(text) === prompt))
+      out.push(item.id);
+  }
+  return out;
+}
+
 export function catalogProblems(
   entry: CatalogEntry,
   root: string,
@@ -219,6 +241,8 @@ export function catalogProblems(
 
   for (const e of schemaErrors(doc)) add(`schema ${e}`);
   for (const e of validateDocumentSemantics(doc)) add(e);
+  for (const id of promptsThatAreAnswers(doc))
+    add(`item ${id} shows its own answer as its prompt; give a clue instead`);
 
   const ids = new Set<string>();
   for (const m of media) {

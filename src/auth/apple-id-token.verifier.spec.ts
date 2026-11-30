@@ -59,6 +59,17 @@ describe('AppleIdTokenVerifier', () => {
     );
   });
 
+  it('accepts each app of a comma-separated bundle id list', async () => {
+    jwtVerify.mockResolvedValue({ payload: { sub: 's', email: 'e@x.y' } });
+    await make({
+      APPLE_BUNDLE_ID: 'app.lamma.lamma, app.lamma.partner',
+    }).verify('tok');
+    expect(jwtVerify).toHaveBeenLastCalledWith('tok', expect.anything(), {
+      issuer: 'https://appleid.apple.com',
+      audience: ['app.lamma.lamma', 'app.lamma.partner'],
+    });
+  });
+
   it('gives an empty name when Apple sends none', async () => {
     jwtVerify.mockResolvedValue({ payload: { sub: 's', email: 'e@x.y' } });
     expect((await make().verify('tok')).name).toBe('');

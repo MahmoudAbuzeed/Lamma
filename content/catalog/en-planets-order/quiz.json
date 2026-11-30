@@ -1,6 +1,6 @@
 {
-  "title": "Order the Planets",
-  "description": "Put the eight planets in order from the Sun outward.",
+  "title": "Planets in Order from the Sun",
+  "description": "Order the eight planets by distance from the Sun: the nearest at the top.",
   "lang": "en",
   "format": "ORDER_UP",
   "category": "science",

@@ -3,6 +3,19 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.21.2 (2026-11-30)
+Where the party finale question comes from. No shape changes.
+
+- The finale item is one of the played quiz's own items that the match did not draw. Only when
+  the match played them all does it come from another published quiz, and then only one of the
+  same category, format and language (before, any quiz of the same format and language, so a
+  party on a TV series could end on a grammar question). With neither, `match:started.finale`
+  is false and the last reveal goes to the podium.
+- `GET /daily` (no shape change): the three missions, their progress and their rewards are one
+  set a day whatever `lang` is asked for, and `played` is the player's Daily Dose of the day in
+  any language. Only the first `context: "DAILY"` play of a UTC day is stored as Daily; a later
+  one is stored as `SOLO`.
+
 ## 0.21.1 (2026-11-29)
 Google and Apple sign-in. No shape changes; two behaviours change.
 

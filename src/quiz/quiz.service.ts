@@ -561,8 +561,11 @@ export class QuizService {
       ...(q.formats?.length && { format: { in: q.formats } }),
       ...(q.tag && { tags: { has: q.tag } }),
       ...(q.authorId && { authorId: q.authorId }),
+      // NOT IN drops a NULL username, and most players never pick one.
       ...(q.source === 'community' && {
-        author: { username: { notIn: HOUSE_USERNAMES } },
+        author: {
+          OR: [{ username: null }, { username: { notIn: HOUSE_USERNAMES } }],
+        },
       }),
       ...(q.difficulty && {
         difficulty: { in: contentDifficultiesFor(q.difficulty) },
@@ -917,6 +920,19 @@ export class QuizService {
       !dto.gaveUp &&
       !lookedAway;
 
+    // The Daily Dose counts once a day, in whichever language it was played;
+    // a later Daily play that day is an ordinary one.
+    let context = dto.context ?? 'SOLO';
+    if (context === 'DAILY') {
+      const dayStart = new Date();
+      dayStart.setUTCHours(0, 0, 0, 0);
+      const earlier = await this.prisma.quizPlay.findFirst({
+        where: { userId, context: 'DAILY', createdAt: { gte: dayStart } },
+        select: { id: true },
+      });
+      if (earlier) context = 'SOLO';
+    }
+
     const play = await this.prisma.$transaction(async (tx) => {
       const created = await tx.quizPlay.create({
         data: {
@@ -933,7 +949,7 @@ export class QuizService {
           gaveUp: dto.gaveUp ?? false,
           leftApp: dto.leftApp ?? false,
           answers: results as unknown as Prisma.InputJsonValue,
-          context: dto.context ?? 'SOLO',
+          context,
           difficulty,
         },
         select: { id: true },
@@ -1019,7 +1035,7 @@ export class QuizService {
         total: score.total,
         finished,
         xp,
-        context: dto.context ?? 'SOLO',
+        context,
       })
       .catch(() => null);
 

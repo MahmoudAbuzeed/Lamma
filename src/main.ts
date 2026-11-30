@@ -4,11 +4,12 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { json, raw, urlencoded } from 'express';
-import type { Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import helmet from 'helmet';
 import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module';
 import { APP_LINK_ROUTES } from './app-link/app-link.controller';
+import { AppLinkService } from './app-link/app-link.service';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { flattenValidationErrors } from './common/validation';
 import { coded, SUPPORTED_LOCALES } from './i18n';
@@ -71,6 +72,17 @@ export function configureApp(app: NestExpressApplication): RedisIoAdapter {
   const configService = app.get(ConfigService);
   // The link host's files and share pages sit at the root, where the OS and browsers look.
   app.setGlobalPrefix('api', { exclude: APP_LINK_ROUTES });
+  // The link host's home page. Excluding '/' from the prefix would also move
+  // the API's own root (`GET /api`), so it is answered before the router.
+  const links = app.get(AppLinkService);
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.path !== '/' || (req.method !== 'GET' && req.method !== 'HEAD'))
+      return next();
+    res
+      .type('html')
+      .setHeader('Cache-Control', 'public, max-age=300')
+      .send(links.homePage(req.headers['accept-language']));
+  });
 
   const issuer = configService.get<string>(
     'API_PUBLIC_URL',

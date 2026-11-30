@@ -55,6 +55,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       );
     }
 
-    response.status(status).json(errorResponse);
+    // A handler may have set its own Content-Type (an HTML page) before it threw.
+    response.status(status).type('application/json').json(errorResponse);
   }
 }

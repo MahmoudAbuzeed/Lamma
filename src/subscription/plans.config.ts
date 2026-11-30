@@ -42,7 +42,7 @@ export const CAPABILITY_CATALOG: CapabilityDef[] = [
     label: 'Bigger rooms',
     labelAr: 'غرف أكبر',
     description: 'No player limit instead of 8.',
-    descriptionAr: 'بلا حد لعدد اللاعبين بدلًا من ٨.',
+    descriptionAr: 'بلا حد لعدد اللاعبين بدلًا من 8.',
   },
   {
     key: 'unlimitedAiDrafts',
@@ -213,7 +213,7 @@ export const DAY_PASSES: DayPassConfig[] = [
   {
     slug: 'pass-3d',
     name: '3-day pass',
-    nameAr: 'تذكرة ٣ أيام',
+    nameAr: 'تذكرة 3 أيام',
     price: 25,
     days: 3,
     providerKeys: {

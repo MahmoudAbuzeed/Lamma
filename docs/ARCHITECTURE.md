@@ -118,7 +118,8 @@ side states: PAUSED (everyone gone ≤ 60 s), ABORTED
   `PlayerState.picks` (keyed by item index, so a replayed reveal cannot spend twice). REVEAL and
   LEADERBOARD are ordinary timed phases whose length is `reviewSeconds`; `match:next` simply runs
   `advance()` for the current `phaseSeq`, so the pending timer job turns stale. Finale candidates
-  (one per difficulty, from published quizzes of the same format and language) are chosen at start
+  (one per difficulty: the played quiz's undrawn items, else published quizzes of the same
+  category, format and language) are chosen at start
   and kept in `match:{id}:finale`; votes and bets are a hash and a set under the same prefix; the
   chosen item and its trimmed document are loaded when FINALE_WAGER begins and the finale QUESTION
   skips ROUND_INTRO so the bets survive the wager reset. A host override swaps the stored answer

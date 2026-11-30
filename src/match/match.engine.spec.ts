@@ -2499,12 +2499,42 @@ describe('MatchEngine party', () => {
       expect((await ctxPlayers(k)).u1.role).toBe('PLAYER');
     });
 
-    it('picks one finale candidate per difficulty from published quizzes of the same format and language', async () => {
+    it('takes the finale from the played quiz’s own items the match did not draw', async () => {
       const k = makeEngine();
       arrangeParty(k);
+      k.prisma.quiz.findUnique.mockResolvedValue({ ...QUIZ, categoryId: 'c1' });
+      k.prisma.quizVersion.findUnique.mockResolvedValue({
+        id: 'v1',
+        doc: mcqDoc(5, {
+          items: [1, 2, 3, 4, 5].map((n) =>
+            mcqItem(n, { difficulty: n > 3 ? 'HARD' : 'EASY' }),
+          ),
+        }),
+      });
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'party',
+        itemCount: 3,
+      });
+      const played = k.prisma.match.create.mock.calls[0][0].data
+        .itemOrder as string[];
+      const finale = (await k.state.context('m1'))?.finale;
+      const own = Object.values(finale?.candidates ?? {});
+      expect(own.length).toBeGreaterThan(0);
+      for (const c of own) {
+        expect(c).toMatchObject({ quizId: 'quiz-1', versionId: 'v1' });
+        expect(played).not.toContain(`i${c.itemIdx + 1}`);
+      }
+      expect(k.prisma.quiz.findMany).not.toHaveBeenCalled();
+    });
+
+    it('then looks only in the same category, format and language', async () => {
+      const k = makeEngine();
+      arrangeParty(k);
+      k.prisma.quiz.findUnique.mockResolvedValue({ ...QUIZ, categoryId: 'c1' });
       k.prisma.quiz.findMany.mockResolvedValue([
         { id: 'q2', difficulty: 'EASY', categoryId: 'c1', publishedVersion: 1 },
-        { id: 'q3', difficulty: 'HARD', categoryId: 'c2', publishedVersion: 2 },
+        { id: 'q3', difficulty: 'HARD', categoryId: 'c1', publishedVersion: 2 },
       ]);
       k.prisma.quizVersion.findMany.mockResolvedValue([
         { id: 'v2', quizId: 'q2', doc: mcqDoc(2) },
@@ -2520,6 +2550,7 @@ describe('MatchEngine party', () => {
             id: { not: 'quiz-1' },
             format: 'MULTIPLE_CHOICE',
             lang: 'ar',
+            categoryId: 'c1',
             publishedVersion: { gt: 0 },
           }),
         }),
@@ -2533,6 +2564,19 @@ describe('MatchEngine party', () => {
       expect(
         (k.realtime.events('match:started')[0].payload as any).finale,
       ).toBe(true);
+    });
+
+    it('has no finale when the quiz is played whole and has no neighbour in its category', async () => {
+      const k = makeEngine();
+      arrangeParty(k);
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'party',
+      });
+      expect(k.prisma.quiz.findMany).not.toHaveBeenCalled();
+      expect(
+        (k.realtime.events('match:started')[0].payload as any).finale,
+      ).toBe(false);
     });
   });
 

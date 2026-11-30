@@ -1,6 +1,21 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { Locale } from '../i18n';
+import { PrismaService } from '../prisma/prisma.service';
+import { PUBLIC_STATUSES } from '../quiz/quiz.service';
+import {
+  DEFAULT_LOCALE,
+  Locale,
+  normalizeLocale,
+  parseAcceptLanguage,
+} from '../i18n';
+import {
+  badLinkPage,
+  homePage,
+  InvitePage,
+  invitePage,
+  PageEnv,
+  Store,
+} from './app-link.pages';
 
 /** Paths the apps claim on the link host; the share links the API hands out. */
 export const APP_LINK_PATHS = ['/r/*', '/f/*'] as const;
@@ -9,49 +24,37 @@ export type AppLinkKind = 'r' | 'f';
 
 const CODE = /^[A-Za-z0-9_-]{1,64}$/;
 
-const COPY = {
-  ar: {
-    r: 'اتعزمت على لمّة',
-    f: 'صاحبك عايز يضيفك على لمّة',
-    open: 'افتح في لمّة',
-    get: 'لسه ما نزّلتش لمّة؟',
-    ios: 'App Store',
-    android: 'Google Play',
-  },
-  en: {
-    r: 'You are invited to a Lamma room',
-    f: 'A friend wants to add you on Lamma',
-    open: 'Open in Lamma',
-    get: 'No Lamma yet?',
-    ios: 'App Store',
-    android: 'Google Play',
-  },
+const NAME_MAX = 60;
+
+const clip = (s: string | null | undefined): string | undefined => {
+  const v = s?.trim();
+  if (!v) return undefined;
+  return v.length > NAME_MAX ? `${v.slice(0, NAME_MAX - 1)}…` : v;
 };
 
-const escapeHtml = (s: string) =>
-  s.replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[
-        c
-      ]!,
-  );
+export interface RenderedPage {
+  status: number;
+  html: string;
+}
 
 /**
  * What the link host serves so a shared invite opens the app: the two
- * association files the operating systems fetch, and a page for a browser
- * that got the link instead of the app.
+ * association files the operating systems fetch, and pages for a browser that
+ * got the link instead of the app.
  */
 @Injectable()
 export class AppLinkService {
+  private readonly logger = new Logger(AppLinkService.name);
   private readonly appleAppIds: string[];
   private readonly androidPackage: string;
   private readonly androidFingerprints: string[];
   private readonly scheme: string;
-  private readonly appStoreUrl: string;
-  private readonly playStoreUrl: string;
+  private readonly env: PageEnv;
 
-  constructor(config: ConfigService) {
+  constructor(
+    config: ConfigService,
+    private readonly prisma: PrismaService,
+  ) {
     const list = (key: string) =>
       (config.get<string>(key) || '')
         .split(',')
@@ -64,8 +67,28 @@ export class AppLinkService {
     this.androidPackage = config.get<string>('ANDROID_PACKAGE_NAME') || '';
     this.androidFingerprints = list('ANDROID_CERT_SHA256');
     this.scheme = config.get<string>('APP_LINK_SCHEME') || 'lamma';
-    this.appStoreUrl = config.get<string>('APP_STORE_URL') || '';
-    this.playStoreUrl = config.get<string>('PLAY_STORE_URL') || '';
+    const appStoreUrl = config.get<string>('APP_STORE_URL') || '';
+    const playStoreUrl = config.get<string>('PLAY_STORE_URL') || '';
+    const stores: Store[] = [];
+    if (appStoreUrl)
+      stores.push({
+        href: appStoreUrl,
+        kind: /^https:\/\/testflight\.apple\.com\//i.test(appStoreUrl)
+          ? 'testflight'
+          : 'app_store',
+      });
+    if (playStoreUrl) stores.push({ href: playStoreUrl, kind: 'play' });
+    const linkBase = (config.get<string>('APP_LINK_BASE') || '').replace(
+      /\/+$/,
+      '',
+    );
+    this.env = {
+      stores,
+      appStoreId: /^https:\/\/(?:apps|itunes)\.apple\.com\/.*\/id(\d+)/i.exec(
+        appStoreUrl,
+      )?.[1],
+      linkBase: linkBase || undefined,
+    };
   }
 
   /** `apple-app-site-association`, or null until the team and bundle ids are set. */
@@ -83,9 +106,12 @@ export class AppLinkService {
     };
   }
 
-  /** `assetlinks.json`, or null until the package and its signing fingerprints are set. */
-  androidAssociation(): object[] | null {
-    if (!this.androidPackage || !this.androidFingerprints.length) return null;
+  /**
+   * `assetlinks.json`: the package with its signing fingerprints, or an empty
+   * statement list (valid, and claims nothing) until both are set.
+   */
+  androidAssociation(): object[] {
+    if (!this.androidPackage || !this.androidFingerprints.length) return [];
     return [
       {
         relation: ['delegate_permission/common.handle_all_urls'],
@@ -98,54 +124,159 @@ export class AppLinkService {
     ];
   }
 
-  /** The page behind a share link, or null for a code that cannot be one of ours. */
-  landingPage(
+  /**
+   * The page's language: an Arabic or English choice in Accept-Language, any
+   * other language reads English, and no header at all (a link preview
+   * crawler) falls back to the room's own language.
+   */
+  pageLocale(acceptLanguage: string | string[] | undefined, fallback?: string) {
+    const header = Array.isArray(acceptLanguage)
+      ? acceptLanguage.join(',')
+      : acceptLanguage;
+    if (!header?.trim()) return normalizeLocale(fallback) ?? DEFAULT_LOCALE;
+    return parseAcceptLanguage(header) ?? 'en';
+  }
+
+  homePage(acceptLanguage?: string | string[]): string {
+    return homePage(this.pageLocale(acceptLanguage), this.env);
+  }
+
+  /** The page behind `/r/<code>?i=<invite>` or `/f/<code>`. */
+  async invitePage(
     kind: AppLinkKind,
     code: string,
-    invite: string | undefined,
-    locale: Locale,
-  ): string | null {
-    if (!CODE.test(code)) return null;
-    const query = invite && CODE.test(invite) ? `?i=${invite}` : '';
-    const appUrl = `${this.scheme}://${kind}/${code}${query}`;
-    const arabic = locale !== 'en';
-    const copy = arabic ? COPY.ar : COPY.en;
-    const stores = [
-      this.appStoreUrl && { href: this.appStoreUrl, label: copy.ios },
-      this.playStoreUrl && { href: this.playStoreUrl, label: copy.android },
-    ].filter((s): s is { href: string; label: string } => !!s);
-    const storeLinks = stores.length
-      ? `<p class="get">${copy.get}</p><p class="stores">${stores
-          .map((s) => `<a href="${escapeHtml(s.href)}">${s.label}</a>`)
-          .join('')}</p>`
-      : '';
-    return `<!doctype html>
-<html lang="${arabic ? 'ar' : 'en'}" dir="${arabic ? 'rtl' : 'ltr'}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>${arabic ? 'لمّة' : 'Lamma'}</title>
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f6f4ee; color: #12302c; font: 17px/1.6 -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; }
-  main { width: min(22rem, calc(100vw - 3rem)); text-align: center; }
-  h1 { margin: 0 0 .25rem; font-size: 2.25rem; color: #16756b; }
-  p { margin: 0 0 1.5rem; }
-  .open { display: block; padding: .9rem 1rem; border-radius: 999px; background: #16756b; color: #fff; font-weight: 700; text-decoration: none; }
-  .get { margin: 2rem 0 .5rem; font-size: .9rem; opacity: .7; }
-  .stores { display: flex; gap: .75rem; justify-content: center; margin: 0; }
-  .stores a { color: #16756b; font-weight: 600; }
-</style>
-</head>
-<body>
-<main>
-<h1>${arabic ? 'لمّة' : 'Lamma'}</h1>
-<p>${copy[kind]}</p>
-<a class="open" href="${escapeHtml(appUrl)}">${copy.open}</a>
-${storeLinks}
-</main>
-</body>
-</html>
-`;
+    invite: unknown,
+    acceptLanguage?: string | string[],
+  ): Promise<RenderedPage> {
+    if (!CODE.test(code))
+      return {
+        status: 404,
+        html: badLinkPage(this.pageLocale(acceptLanguage), this.env),
+      };
+    const inviteCode =
+      kind === 'r' && typeof invite === 'string' && CODE.test(invite)
+        ? invite
+        : undefined;
+    const query = inviteCode ? `?i=${inviteCode}` : '';
+    const path = `/${kind}/${code}${query}`;
+    const appUrl = `${this.scheme}://${kind}${path.slice(2)}`;
+    let page: InvitePage;
+    let lang: string | undefined;
+    try {
+      if (kind === 'r') {
+        const found = await this.room(code, inviteCode);
+        lang = found?.lang;
+        page = found
+          ? {
+              kind,
+              state: 'open',
+              code: code.toUpperCase(),
+              appUrl,
+              path,
+              ...found.view,
+            }
+          : { kind, state: 'ended', path };
+      } else {
+        const found = await this.friend(code);
+        page = found
+          ? { kind, state: 'open', appUrl, path, inviter: found.inviter }
+          : { kind, state: 'ended', path };
+      }
+    } catch (err) {
+      // The page still opens the app when the lookup fails.
+      this.logger.warn(`invite page lookup failed: ${(err as Error).message}`);
+      page =
+        kind === 'r'
+          ? { kind, state: 'open', code: code.toUpperCase(), appUrl, path }
+          : { kind, state: 'open', appUrl, path };
+    }
+    const locale: Locale = this.pageLocale(acceptLanguage, lang);
+    return {
+      status: page.state === 'ended' ? 404 : 200,
+      html: invitePage(locale, this.env, page),
+    };
+  }
+
+  /** An open room and what the page can say about it, or null when it is gone or the invite cannot let anyone in. */
+  private async room(code: string, inviteCode?: string) {
+    const room = await this.prisma.room.findUnique({
+      where: { code: code.toUpperCase() },
+      select: {
+        id: true,
+        code: true,
+        title: true,
+        lang: true,
+        status: true,
+        visibility: true,
+        settings: true,
+        host: { select: { name: true } },
+      },
+    });
+    if (!room || room.status === 'CLOSED') return null;
+    let inviter: string | undefined;
+    if (inviteCode && inviteCode.toUpperCase() !== room.code) {
+      const invite = await this.prisma.invite.findUnique({
+        where: { code: inviteCode.toUpperCase() },
+        select: {
+          roomId: true,
+          expiresAt: true,
+          uses: true,
+          maxUses: true,
+          fromUser: { select: { name: true } },
+        },
+      });
+      const usable =
+        !!invite &&
+        invite.roomId === room.id &&
+        invite.expiresAt > new Date() &&
+        invite.uses < invite.maxUses;
+      // A private room lets in only a live invite (or its own code).
+      if (!usable && room.visibility === 'PRIVATE') return null;
+      if (usable) inviter = clip(invite.fromUser.name);
+    }
+    const nextQuizId = (room.settings as { nextQuizId?: unknown } | null)
+      ?.nextQuizId;
+    const quiz =
+      typeof nextQuizId === 'string'
+        ? await this.prisma.quiz.findUnique({
+            where: { id: nextQuizId },
+            select: { title: true, status: true },
+          })
+        : null;
+    return {
+      lang: room.lang,
+      view: {
+        inviter,
+        host: clip(room.host.name),
+        title: clip(room.title),
+        // A private pack's title stays private.
+        quiz:
+          quiz && PUBLIC_STATUSES.includes(quiz.status)
+            ? clip(quiz.title)
+            : undefined,
+      },
+    };
+  }
+
+  /** The inviter of a live friend link, or null when it has ended. */
+  private async friend(code: string) {
+    const invite = await this.prisma.invite.findUnique({
+      where: { code: code.toUpperCase() },
+      select: {
+        kind: true,
+        expiresAt: true,
+        uses: true,
+        maxUses: true,
+        fromUser: { select: { name: true } },
+      },
+    });
+    if (
+      !invite ||
+      invite.kind !== 'FRIEND' ||
+      invite.expiresAt <= new Date() ||
+      invite.uses >= invite.maxUses
+    )
+      return null;
+    return { inviter: clip(invite.fromUser.name) };
   }
 }

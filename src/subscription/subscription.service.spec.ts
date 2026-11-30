@@ -202,7 +202,7 @@ describe('SubscriptionService', () => {
         features: ['ف'],
       });
       expect(ar.dayPasses).toHaveLength(3);
-      expect(ar.dayPasses[0].name).toBe('تذكرة ٣ أيام');
+      expect(ar.dayPasses[0].name).toBe('تذكرة 3 أيام');
       const en = svc.plans('en');
       expect(en.plans[0]).toMatchObject({ name: 'Free', features: ['f'] });
       expect(en.dayPasses[0]).toMatchObject({

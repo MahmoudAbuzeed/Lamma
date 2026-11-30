@@ -1,9 +1,11 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { createHash } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
 import { CATEGORY_REF_SELECT } from '../quiz/quiz-card';
-import { localizedField, toLocale } from '../i18n';
+import { DEFAULT_LOCALE, isRtl, localizedField, t, tryT } from '../i18n';
+import { missions as MISSION_TITLES } from '../i18n/messages/missions';
 
 export interface MissionTemplate {
   slug: string;
@@ -24,70 +26,95 @@ export interface MissionTemplate {
   rewardCoins: number;
 }
 
-const MISSIONS: MissionTemplate[] = [
+type MissionRule = Omit<MissionTemplate, 'titleAr' | 'titleEn'> & {
+  slug: keyof typeof MISSION_TITLES;
+};
+
+const RULES: MissionRule[] = [
   {
     slug: 'play-3',
-    titleAr: 'العب ٣ كويزات',
-    titleEn: 'Play 3 quizzes',
     rule: { metric: 'plays', target: 3 },
     rewardXp: 60,
     rewardCoins: 10,
   },
   {
     slug: 'perfect-1',
-    titleAr: 'كويز كامل بدون أي خطأ',
-    titleEn: 'One perfect quiz',
     rule: { metric: 'perfect', target: 1 },
     rewardXp: 80,
     rewardCoins: 15,
   },
   {
     slug: 'live-1',
-    titleAr: 'العب مباراة مباشرة مع أصدقائك',
-    titleEn: 'Play one live match',
     rule: { metric: 'live_matches', target: 1 },
     rewardXp: 100,
     rewardCoins: 20,
   },
   {
     slug: 'showdown-win',
-    titleAr: 'اكسب شو داون',
-    titleEn: 'Win a Showdown',
     rule: { metric: 'showdown_wins', target: 1 },
     rewardXp: 90,
     rewardCoins: 15,
   },
   {
     slug: 'geo-2',
-    titleAr: 'العب كويزين جغرافيا',
-    titleEn: 'Play 2 geography quizzes',
     rule: { metric: 'category_plays', target: 2, category: 'geography' },
     rewardXp: 50,
     rewardCoins: 10,
   },
   {
     slug: 'sports-2',
-    titleAr: 'العب كويزين رياضة',
-    titleEn: 'Play 2 sports quizzes',
     rule: { metric: 'category_plays', target: 2, category: 'sports' },
     rewardXp: 50,
     rewardCoins: 10,
   },
   {
     slug: 'comment-1',
-    titleAr: 'اكتب تعليقًا على كويز',
-    titleEn: 'Comment on a quiz',
     rule: { metric: 'comments', target: 1 },
     rewardXp: 30,
     rewardCoins: 5,
   },
 ];
 
+/** Titles come from the `missions` messages, so every locale reads its own. */
+const MISSIONS: MissionTemplate[] = RULES.map((m) => ({
+  ...m,
+  titleAr: t('ar-EG', `missions.${m.slug}`),
+  titleEn: t('en', `missions.${m.slug}`),
+}));
+
+/** A stored mission's title in `locale`, read again from the messages so rows made before a rewording follow it. */
+function missionTitle(
+  locale: unknown,
+  m: { slug: string; titleAr: string; titleEn: string },
+): string {
+  return (
+    tryT(locale, `missions.${m.slug}`) ??
+    localizedField(locale, m.titleAr, m.titleEn)
+  );
+}
+
 function utcDay(d = new Date()): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** Daily Dose (one featured quiz per language per day) and three daily missions. */
+/**
+ * Missions are one set a day for everyone, whatever language the app shows,
+ * so progress and rewards never split across languages. The rows keep their
+ * `lang` column under the default locale, the set most players already had.
+ */
+export const MISSION_SET = DEFAULT_LOCALE;
+const MISSIONS_PER_DAY = 3;
+
+/** The day's missions, the same for every caller, so concurrent rolls write the same rows. */
+export function missionsForDay(day: string): MissionTemplate[] {
+  const rank = (slug: string) =>
+    createHash('sha256').update(`${day}:${slug}`).digest('hex');
+  return [...MISSIONS]
+    .sort((a, b) => rank(a.slug).localeCompare(rank(b.slug)))
+    .slice(0, MISSIONS_PER_DAY);
+}
+
+/** Daily Dose (one featured quiz per language per day) and three daily missions for everyone. */
 @Injectable()
 export class DailyService {
   private readonly logger = new Logger(DailyService.name);
@@ -139,11 +166,21 @@ export class DailyService {
     const dose = await this.prisma.dailyDose.create({
       data: { date, lang, quizId: rows[0].id, modeId: classic.id },
     });
-    const picks = [...MISSIONS].sort(() => Math.random() - 0.5).slice(0, 3);
+    this.logger.log(`daily dose ${lang} ${day}: quiz ${rows[0].id}`);
+    return dose;
+  }
+
+  /** Today's missions, made on first use. */
+  private async missions(day: string) {
+    const date = new Date(`${day}T00:00:00Z`);
+    const existing = await this.prisma.mission.findMany({
+      where: { date, lang: MISSION_SET },
+    });
+    if (existing.length) return existing;
     await this.prisma.mission.createMany({
-      data: picks.map((m) => ({
+      data: missionsForDay(day).map((m) => ({
         date,
-        lang,
+        lang: MISSION_SET,
         slug: m.slug,
         titleAr: m.titleAr,
         titleEn: m.titleEn,
@@ -153,8 +190,7 @@ export class DailyService {
       })),
       skipDuplicates: true,
     });
-    this.logger.log(`daily dose ${lang} ${day}: quiz ${rows[0].id}`);
-    return dose;
+    return this.prisma.mission.findMany({ where: { date, lang: MISSION_SET } });
   }
 
   async today(lang: string, userId?: string, locale: unknown = lang) {
@@ -181,15 +217,12 @@ export class DailyService {
             },
           })
         : null,
-      this.prisma.mission.findMany({ where: { date, lang } }),
-      userId && dose
+      this.missions(day),
+      // Today's Daily Dose counts once, whichever language's quiz was played.
+      userId
         ? this.prisma.quizPlay.findFirst({
-            where: {
-              userId,
-              quizId: dose.quizId,
-              context: 'DAILY',
-              createdAt: { gte: date },
-            },
+            where: { userId, context: 'DAILY', createdAt: { gte: date } },
+            orderBy: { createdAt: 'asc' },
             select: { score: true, correct: true, total: true },
           })
         : null,
@@ -200,7 +233,7 @@ export class DailyService {
       completedAt: Date | null;
     }> = userId
       ? await this.prisma.missionProgress.findMany({
-          where: { userId, mission: { date, lang } },
+          where: { userId, mission: { date, lang: MISSION_SET } },
           select: { missionId: true, progress: true, completedAt: true },
         })
       : [];
@@ -214,9 +247,10 @@ export class DailyService {
       missions: missions.map((m) => ({
         id: m.id,
         slug: m.slug,
-        title: localizedField(locale, m.titleAr, m.titleEn),
-        titleAr: m.titleAr,
-        titleEn: m.titleEn,
+        title: missionTitle(locale, m),
+        // Both Arabic locales resolve to their own Arabic text, as catalogue rows do.
+        titleAr: missionTitle(isRtl(locale) ? locale : 'ar-EG', m),
+        titleEn: missionTitle('en', m),
         rule: m.rule,
         rewardXp: m.rewardXp,
         rewardCoins: m.rewardCoins,
@@ -226,10 +260,7 @@ export class DailyService {
     };
   }
 
-  /**
-   * Called from the gamification hooks with what just happened. Progress lands
-   * on the missions of the user's own locale, the set they see in Daily Dose.
-   */
+  /** Called from the gamification hooks with what just happened. */
   async record(
     userId: string,
     event: {
@@ -238,18 +269,8 @@ export class DailyService {
       categorySlug?: string | null;
     },
   ) {
-    const day = utcDay();
-    const date = new Date(`${day}T00:00:00Z`);
-    const user = await this.prisma.user.findUnique({
-      where: { id: userId },
-      select: { locale: true },
-    });
-    const lang = toLocale(user?.locale);
     // A play before anyone opened Daily Dose today must still count.
-    await this.ensureDay(lang, day);
-    const missions = await this.prisma.mission.findMany({
-      where: { date, lang },
-    });
+    const missions = await this.missions(utcDay());
     const completed: Array<{
       slug: string;
       rewardXp: number;

@@ -1,7 +1,10 @@
 import type { Job } from 'bullmq';
 import { createTestApp, TestApp } from '../kit/app';
 import { eventFor, hits, makeUser, utcDay } from '../kit/gamification';
-import { DailyService } from '../../src/gamification/daily.service';
+import {
+  DailyService,
+  MISSION_SET,
+} from '../../src/gamification/daily.service';
 import type { MissionTemplate } from '../../src/gamification/daily.service';
 import { BadgeService, BadgeRule } from '../../src/gamification/badge.service';
 
@@ -23,8 +26,9 @@ describe('gamification awards under concurrency (integration)', () => {
     const user = await makeUser(t.prisma, { locale: 'en' });
     await daily.today('en');
     const date = new Date(`${utcDay()}T00:00:00Z`);
+    // One set a day for every language.
     const missions = await t.prisma.mission.findMany({
-      where: { date, lang: 'en' },
+      where: { date, lang: MISSION_SET },
     });
     expect(missions.length).toBeGreaterThan(0);
     const target = missions[0];

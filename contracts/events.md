@@ -119,8 +119,10 @@ STARTING → ROUND_INTRO → QUESTION(itemTimeMs; ends early when every player a
   → FINALE_WAGER(wagerSeconds, or until everyone bet / match:next)
   → QUESTION(the finale item, itemIdx = itemCount, no ROUND_INTRO) → LOCKED → REVEAL(host-paced)
   → PODIUM → ENDED
-Without a finale item (rules.party.finale.enabled false, or no other published quiz of the same
-format and language): last REVEAL → PODIUM.
+The finale item is one of the played quiz's own items the match did not draw; when it played
+them all, an item of another published quiz of the same category, format and language.
+Without a finale item (rules.party.finale.enabled false, or none of those exists): last REVEAL →
+PODIUM.
 
 Party, table flow (rules.party.flow === 'table'): every step after the question waits for the host.
 STARTING → ROUND_INTRO → QUESTION(itemTimeMs; ends early when every player answered or on match:next)
