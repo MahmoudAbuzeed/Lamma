@@ -27,6 +27,11 @@ export const mail = defineMessages({
     ar: 'افتح التطبيق',
     en: 'Open the app',
   },
+  'common.copy_hint': {
+    'ar-EG': 'دوس على الكود مطوّل عشان تنسخه',
+    ar: 'اضغط مطوّلًا على الرمز لنسخه',
+    en: 'Press and hold the code to copy it',
+  },
   'common.reset_password': {
     'ar-EG': '🔒 إعادة تعيين كلمة المرور',
     ar: '🔒 إعادة تعيين كلمة المرور',
@@ -53,10 +58,12 @@ export const mail = defineMessages({
     ar: 'تأكيد بريدك الإلكتروني',
     en: 'Verify Your Email',
   },
+  // The code leads the subject so it shows in the notification, and mail apps that spot
+  // one-time codes (Gmail's copy chip, iOS AutoFill from Mail) find it there.
   'otp.subject': {
-    'ar-EG': '🔐 كود التفعيل بتاعك في لمّة',
-    ar: '🔐 رمز التحقق الخاص بك في لمّة',
-    en: '🔐 Your Lamma verification code',
+    'ar-EG': '🔐 {otp} هو كود التفعيل بتاعك في لمّة',
+    ar: '🔐 {otp} هو رمز التحقق الخاص بك في لمّة',
+    en: '🔐 {otp} is your Lamma verification code',
   },
   'otp.preheader': {
     'ar-EG': 'أهلًا {name}! استخدم الكود ده لتفعيل إيميلك.',
@@ -120,9 +127,9 @@ export const mail = defineMessages({
     en: 'Reset Your Password',
   },
   'reset.subject': {
-    'ar-EG': '🔑 كود إعادة تعيين كلمة المرور',
-    ar: '🔑 رمز إعادة تعيين كلمة المرور',
-    en: '🔑 Your password reset code',
+    'ar-EG': '🔑 {code} هو كود إعادة تعيين كلمة المرور في لمّة',
+    ar: '🔑 {code} هو رمز إعادة تعيين كلمة المرور في لمّة',
+    en: '🔑 {code} is your Lamma password reset code',
   },
   'reset.preheader': {
     'ar-EG': 'أهلًا {name}! استخدم الكود ده لإعادة تعيين كلمة المرور.',

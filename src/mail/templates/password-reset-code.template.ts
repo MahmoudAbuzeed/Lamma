@@ -30,7 +30,8 @@ export function passwordResetCodeTemplate(
         </p>
         <div style="background:linear-gradient(135deg,#ffedd5,#fef3c7);border-radius:12px;padding:24px;text-align:center;margin:0 0 20px">
           <p style="margin:0 0 8px;font-size:13px;color:#f97316;font-weight:600;text-transform:uppercase;letter-spacing:1px">${html('mail.reset.code_label')}</p>
-          <p dir="ltr" style="margin:0;font-size:36px;font-weight:800;color:#7c2d12;letter-spacing:8px;font-family:monospace">${code}</p>
+          <p dir="ltr" style="margin:0;font-size:36px;font-weight:800;color:#7c2d12;letter-spacing:8px;font-family:monospace;-webkit-user-select:all;user-select:all">${code}</p>
+          <p style="margin:10px 0 0;font-size:12px;color:#71717a">${html('mail.common.copy_hint')}</p>
         </div>
         <p style="margin:0;font-size:12px;color:#a1a1aa;text-align:center" class="text-sub">
           ${html('mail.reset.expires')}

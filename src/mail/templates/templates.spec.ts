@@ -51,6 +51,26 @@ describe('mail templates', () => {
     expect(tpl.text).toContain('123456');
   });
 
+  describe.each([
+    ['otp', (l: Locale) => otpTemplate(l, NAME, '123456'), '123456'],
+    [
+      'reset',
+      (l: Locale) => passwordResetCodeTemplate(l, NAME, '654321'),
+      '654321',
+    ],
+  ])('the %s code', (_name, build, code) => {
+    it.each(SUPPORTED_LOCALES)(
+      'leads the subject and copies as one piece (%s)',
+      (locale) => {
+        const tpl = build(locale);
+        // The digits right after the emoji: what a notification shows first.
+        expect(tpl.subject).toMatch(new RegExp(`^\\S+ ${code} `));
+        expect(tpl.body).toMatch(new RegExp(`user-select:all">${code}</p>`));
+        expect(tpl.body).not.toMatch(/mail\.common\.copy_hint/);
+      },
+    );
+  });
+
   it('carries the lockout numbers', () => {
     const tpl = accountLockedTemplate('ar', 'Omar', URL, {
       attempts: 5,

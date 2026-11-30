@@ -28,7 +28,8 @@ export function otpTemplate(
 
         <div style="background:linear-gradient(135deg,#ede9fe,#e0e7ff);border-radius:12px;padding:24px;text-align:center;margin:0 0 20px">
           <p style="margin:0 0 8px;font-size:13px;color:#6366f1;font-weight:600;text-transform:uppercase;letter-spacing:1px">${html('mail.otp.code_label')}</p>
-          <p dir="ltr" style="margin:0;font-size:36px;font-weight:800;color:#4c1d95;letter-spacing:8px;font-family:monospace">${otp}</p>
+          <p dir="ltr" style="margin:0;font-size:36px;font-weight:800;color:#4c1d95;letter-spacing:8px;font-family:monospace;-webkit-user-select:all;user-select:all">${otp}</p>
+          <p style="margin:10px 0 0;font-size:12px;color:#71717a">${html('mail.common.copy_hint')}</p>
         </div>
 
         <p style="margin:0;font-size:12px;color:#a1a1aa;text-align:center" class="text-sub">
