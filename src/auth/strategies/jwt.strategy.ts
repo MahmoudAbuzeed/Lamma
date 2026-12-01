@@ -9,6 +9,7 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PrismaService } from '../../prisma/prisma.service';
 import { RedisService } from '../../redis/redis.service';
 import { decodePem } from '../jwt-keys.util';
+import { acceptedIssuers } from '../jwt-issuer';
 import { sessionsRevokedKey } from '../auth.service';
 import { coded } from '../../i18n';
 
@@ -46,7 +47,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       ignoreExpiration: false,
       secretOrKey: publicPem,
       algorithms: ['RS256'],
-      issuer,
+      issuer: acceptedIssuers(issuer),
     });
   }
 

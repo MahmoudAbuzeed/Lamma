@@ -110,6 +110,16 @@ describe('envValidationSchema', () => {
       expect(validate(LIVE).error).toBeUndefined();
     });
 
+    it('keeps the checked URLs and sender address as written', () => {
+      const { value } = validate(LIVE);
+      expect(value).toMatchObject({
+        API_PUBLIC_URL: 'https://api.lamma.game',
+        OAUTH_ISSUER: 'https://api.lamma.game',
+        APP_LINK_BASE: 'https://lamma.game',
+        MAIL_FROM: 'no-reply@lamma.game',
+      });
+    });
+
     it.each(Object.keys(LIVE).filter((k) => k !== 'NODE_ENV'))(
       'requires %s',
       (key) => {

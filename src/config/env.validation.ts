@@ -6,8 +6,13 @@ const optionalString = Joi.string().optional().allow('');
 const PLACEHOLDER_HOST =
   /^(localhost|127\.\d+\.\d+\.\d+|0\.0\.0\.0|\[?::1\]?)$|(^|\.)example\.(com|net|org)$|\.(example|test|invalid|localhost|local)$|change-?me/i;
 
-const liveHost = (value: string, helpers: Joi.CustomHelpers) =>
-  PLACEHOLDER_HOST.test(value) ? helpers.error('any.invalid') : value;
+/** Refuses a placeholder host. A custom rule's return value replaces the setting, so it hands back the whole value. */
+const liveHost = (
+  host: string,
+  value: string,
+  helpers: Joi.CustomHelpers,
+): string | Joi.ErrorReport =>
+  PLACEHOLDER_HOST.test(host) ? helpers.error('any.invalid') : value;
 
 /** A value that production cannot run without, with a looser rule everywhere else. */
 const inProduction = (production: Joi.Schema, otherwise: Joi.Schema) =>
@@ -16,13 +21,15 @@ const inProduction = (production: Joi.Schema, otherwise: Joi.Schema) =>
 const liveUrl = Joi.string()
   .uri({ scheme: 'https' })
   .custom((value: string, helpers) =>
-    liveHost(new URL(value).hostname, helpers),
+    liveHost(new URL(value).hostname, value, helpers),
   )
   .required();
 
 const liveMailFrom = Joi.string()
   .email({ tlds: false })
-  .custom((value: string, helpers) => liveHost(value.split('@')[1], helpers))
+  .custom((value: string, helpers) =>
+    liveHost(value.split('@')[1], value, helpers),
+  )
   .required();
 
 export const envValidationSchema = Joi.object({

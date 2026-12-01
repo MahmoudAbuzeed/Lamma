@@ -12,6 +12,7 @@ import { TurnstileService } from '../common/captcha/turnstile.service';
 import { PowService } from '../common/captcha/pow.service';
 import { AntiAbuseCronService } from './anti-abuse-cron.service';
 import { decodePem } from './jwt-keys.util';
+import { acceptedIssuers } from './jwt-issuer';
 
 @Module({
   imports: [
@@ -38,7 +39,10 @@ import { decodePem } from './jwt-keys.util';
             issuer,
             keyid,
           },
-          verifyOptions: { algorithms: ['RS256'], issuer },
+          verifyOptions: {
+            algorithms: ['RS256'],
+            issuer: acceptedIssuers(issuer),
+          },
         };
       },
     }),
