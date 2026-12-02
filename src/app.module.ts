@@ -31,6 +31,9 @@ import { CurationModule } from './curation/curation.module';
 import { CommunityModule } from './community/community.module';
 import { DiscoveryModule } from './discovery/discovery.module';
 import { AdminModule } from './admin/admin.module';
+import { StaffModule } from './admin/staff/staff.module';
+import { AdminContentModule } from './admin/content/admin-content.module';
+import { AdminOpsModule } from './admin/ops/admin-ops.module';
 import { RealtimeModule } from './realtime/realtime.module';
 import { GameModule } from './realtime/game.module';
 import { RoomModule } from './room/room.module';
@@ -103,7 +106,10 @@ import { AppController } from './app.controller';
     CurationModule,
     CommunityModule,
     DiscoveryModule,
+    StaffModule,
     AdminModule,
+    AdminContentModule,
+    AdminOpsModule,
     RoomModule,
     LivekitModule,
     ShowdownModule,

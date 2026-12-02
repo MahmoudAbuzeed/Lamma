@@ -208,8 +208,13 @@ export class QuizService {
 
   // ─── Studio: drafts and publishing ────────────────────────────────
 
-  async createDraft(userId: string, dto: CreateQuizDto) {
-    if (!this.flags.isEnabled('studio'))
+  /** `asAdmin`: an admin making a house pack, which no studio flag holds back. */
+  async createDraft(
+    userId: string,
+    dto: CreateQuizDto,
+    opts: { asAdmin?: boolean } = {},
+  ) {
+    if (!opts.asAdmin && !this.flags.isEnabled('studio'))
       throw new ForbiddenException(coded('STUDIO_OFF'));
     const doc = dto.doc
       ? this.validateDocumentLoose(dto.doc, dto.format)
@@ -351,10 +356,16 @@ export class QuizService {
     return this.getDraft(userId, quizId);
   }
 
-  async publish(userId: string, quizId: string, visibility?: QuizVisibility) {
-    const quiz = await this.editable(userId, quizId);
+  /** The draft a publish freezes, checked in full. */
+  private async publishableDraft(quiz: {
+    id: string;
+    format: QuizFormat;
+    draftVersion: number;
+  }) {
     const version = await this.prisma.quizVersion.findUnique({
-      where: { quizId_version: { quizId, version: quiz.draftVersion } },
+      where: {
+        quizId_version: { quizId: quiz.id, version: quiz.draftVersion },
+      },
     });
     if (!version) throw new BadRequestException(coded('NOTHING_TO_PUBLISH'));
     const doc = this.validateDocument(version.doc, quiz.format);
@@ -362,6 +373,53 @@ export class QuizService {
     // score and a live match refuses them with the same code.
     if (!doc.items.some((i) => !i.extra))
       throw new BadRequestException(coded('QUIZ_HAS_NO_ITEMS'));
+    return { version, doc };
+  }
+
+  /** Freezes the draft as the published version and opens the next draft. */
+  private async commitPublish(
+    quiz: { id: string; draftVersion: number; publishedAt: Date | null },
+    versionId: string,
+    doc: QuizDocument,
+    status: QuizStatus,
+    goesPublic: boolean,
+  ) {
+    const keys = computeAnswerKeys(doc);
+    const next = quiz.draftVersion + 1;
+    await this.prisma.$transaction([
+      this.prisma.quizVersion.update({
+        where: { id: versionId },
+        data: {
+          answerKeys: keys as unknown as Prisma.InputJsonValue,
+          publishedAt: new Date(),
+          itemCount: doc.items.length,
+        },
+      }),
+      this.prisma.quizVersion.create({
+        data: {
+          quizId: quiz.id,
+          version: next,
+          doc: doc as unknown as Prisma.InputJsonValue,
+          itemCount: doc.items.length,
+        },
+      }),
+      this.prisma.quiz.update({
+        where: { id: quiz.id },
+        data: {
+          status,
+          publishedVersion: quiz.draftVersion,
+          draftVersion: next,
+          itemCount: doc.items.length,
+          estimatedSeconds: estimateSeconds(doc),
+          ...(!quiz.publishedAt && goesPublic && { publishedAt: new Date() }),
+        },
+      }),
+    ]);
+  }
+
+  async publish(userId: string, quizId: string, visibility?: QuizVisibility) {
+    const quiz = await this.editable(userId, quizId);
+    const { version, doc } = await this.publishableDraft(quiz);
 
     // A private pack is published for its author's rooms only: no review, no
     // quota and no publishedAt (that date marks going public).
@@ -373,8 +431,6 @@ export class QuizService {
     else if (!goPrivate && !quiz.publishedAt)
       await this.assertPublishQuota(userId);
 
-    const keys = computeAnswerKeys(doc);
-    const next = quiz.draftVersion + 1;
     // A player's quiz is listed only once an admin approves it: a first public
     // publish waits in REVIEW, and so does a new version of a LAB quiz, whose
     // approval covered the old questions. Curated quizzes keep their status.
@@ -387,40 +443,48 @@ export class QuizService {
     )
       status = (await this.listsWithoutReview(userId)) ? 'LAB' : 'REVIEW';
 
-    await this.prisma.$transaction([
-      this.prisma.quizVersion.update({
-        where: { id: version.id },
-        data: {
-          answerKeys: keys as unknown as Prisma.InputJsonValue,
-          publishedAt: new Date(),
-          itemCount: doc.items.length,
-        },
-      }),
-      this.prisma.quizVersion.create({
-        data: {
-          quizId,
-          version: next,
-          doc: doc as unknown as Prisma.InputJsonValue,
-          itemCount: doc.items.length,
-        },
-      }),
-      this.prisma.quiz.update({
-        where: { id: quizId },
-        data: {
-          status,
-          publishedVersion: quiz.draftVersion,
-          draftVersion: next,
-          itemCount: doc.items.length,
-          estimatedSeconds: estimateSeconds(doc),
-          ...(!quiz.publishedAt && !goPrivate && { publishedAt: new Date() }),
-        },
-      }),
-    ]);
+    await this.commitPublish(quiz, version.id, doc, status, !goPrivate);
     if (!goPrivate)
       void this.gamification.onPublish(userId).catch(() => undefined);
     if (status === 'REVIEW')
       await this.queuePreReview(quizId, quiz.draftVersion);
     return this.getPublic(quizId, userId);
+  }
+
+  /**
+   * An admin publishes any quiz's draft with the status they chose: no
+   * review, no quota, the author kept. Publishing as LAB keeps a pick the
+   * quiz already has; picks are added and taken away by curation.
+   */
+  async publishAsAdmin(
+    quizId: string,
+    status: Extract<QuizStatus, 'LAB' | 'UNLISTED' | 'PRIVATE'>,
+  ) {
+    const quiz = await this.prisma.quiz.findUnique({
+      where: { id: quizId },
+      select: {
+        id: true,
+        format: true,
+        status: true,
+        draftVersion: true,
+        publishedAt: true,
+      },
+    });
+    if (!quiz || quiz.status === 'REMOVED')
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
+    const { version, doc } = await this.publishableDraft(quiz);
+    const picked =
+      quiz.status === 'CURATOR_PICK' ||
+      quiz.status === 'EDITOR_PICK' ||
+      quiz.status === 'FEATURED';
+    const next: QuizStatus = status === 'LAB' && picked ? quiz.status : status;
+    await this.commitPublish(quiz, version.id, doc, next, next !== 'PRIVATE');
+    return {
+      id: quiz.id,
+      previousStatus: quiz.status,
+      status: next,
+      publishedVersion: quiz.draftVersion,
+    };
   }
 
   /** Only an admin's own quizzes skip the admins' review. */

@@ -263,18 +263,32 @@ export function catalogProblems(
   if (file.cover && !ids.has(file.cover))
     add(`cover ${file.cover} is not in media.json`);
 
-  if (entry.tags.includes(PARTY_TAG)) {
-    if (!PARTY_FORMATS.includes(file.format))
-      add(`a party pack must be ${PARTY_FORMATS.join(' or ')}`);
-    if (file.format === 'CLASSIC' && doc.settings?.layout !== 'paged')
-      add(
-        "a CLASSIC party pack asks its questions one at a time (settings.layout 'paged')",
-      );
-    const items = doc.items ?? [];
-    const levels = new Set(items.map((i) => i.difficulty ?? file.difficulty));
-    if (levels.size < 2) add('a party pack needs items of mixed difficulty');
-    if (items.filter(textOnly).length * 2 < items.length)
-      add('a party pack keeps at least half its items without a picture');
-  }
+  if (entry.tags.includes(PARTY_TAG))
+    for (const p of partyPackProblems(file.format, doc, file.difficulty))
+      add(p);
+  return out;
+}
+
+/**
+ * What keeps a quiz tagged `party` from being a starter pack for parties:
+ * the catalogue checks it, and so does the admin pack editor.
+ */
+export function partyPackProblems(
+  format: QuizFormat,
+  doc: QuizDocument,
+  difficulty?: string | null,
+): string[] {
+  const out: string[] = [];
+  if (!PARTY_FORMATS.includes(format))
+    out.push(`a party pack must be ${PARTY_FORMATS.join(' or ')}`);
+  if (format === 'CLASSIC' && doc.settings?.layout !== 'paged')
+    out.push(
+      "a CLASSIC party pack asks its questions one at a time (settings.layout 'paged')",
+    );
+  const items = doc.items ?? [];
+  const levels = new Set(items.map((i) => i.difficulty ?? difficulty));
+  if (levels.size < 2) out.push('a party pack needs items of mixed difficulty');
+  if (items.filter(textOnly).length * 2 < items.length)
+    out.push('a party pack keeps at least half its items without a picture');
   return out;
 }

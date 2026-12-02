@@ -186,7 +186,7 @@ Route index (request bodies in `contracts/openapi.json`, response shapes in the 
 | Subscription (flag-off) | `GET subscription/plans`, `subscription/me`, `POST subscription/checkout`, `subscription/cancel` |
 | Analytics | `POST analytics/events` |
 
-Admin routes (`/api/admin/*`) exist for the web console and are not part of the app.
+Admin routes (`/api/admin/*`) serve the Lamma admin pages of the Architecto web app and are not part of the app.
 
 ### 4.1 Localization
 

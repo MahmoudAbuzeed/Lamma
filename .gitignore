@@ -15,6 +15,3 @@ CLAUDE.local.md
 tools/reference-client/dist/
 .data/
 
-# admin console
-admin/node_modules/
-admin/dist/

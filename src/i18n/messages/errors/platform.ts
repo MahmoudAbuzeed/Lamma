@@ -77,6 +77,16 @@ export const platformErrors = defineMessages({
     ar: 'هذه الميزة غير معروفة.',
     en: 'Unknown capability.',
   },
+  PUSH_UNAVAILABLE: {
+    'ar-EG': 'الإشعارات مش شغالة دلوقتي.',
+    ar: 'الإشعارات غير متاحة حاليًا.',
+    en: 'Push notifications are not available right now.',
+  },
+  PUSH_BROADCAST_RECENT: {
+    'ar-EG': 'اتبعت إشعار للكل من شوية؛ استنى ١٠ دقايق.',
+    ar: 'أُرسل إشعار للجميع منذ قليل؛ انتظر ١٠ دقائق.',
+    en: 'A broadcast went out a few minutes ago; wait 10 minutes.',
+  },
   LIVEKIT_JOIN_ROOM_FIRST: {
     'ar-EG': 'ادخل الروم الأول.',
     ar: 'انضم إلى الغرفة أولًا.',

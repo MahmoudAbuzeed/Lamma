@@ -57,11 +57,12 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [x] Terragrunt/OpenTofu stack in `architecto-infra` — `live/lamma-prod/` (14 units) + 9 new parameterised modules (`sg-app`, `alb-ws`, `ecs-service-ws`, `iam-task-role`, `elasticache-redis`, `rds-postgres`, `s3-private-bucket`, `dns-alb-records`, `github-deploy-role`); all `tofu validate` clean, HCL formatted, **not applied** (domain/cert/LiveKit placeholders in `env.hcl`; bootstrap order in its README)
 
 ## 10. Optional
-- [x] Minimal admin web console (React/Vite) in `admin/` — login (admin only), overview + AI usage, users (trust, ban, grant Pro days), feature flags, review queue, reports, audit log. `cd admin && npm install && npm run dev` (port 5180, proxies `/api` to 127.0.0.1:3100); `npm run build` in CI. Build verified; the browser pass against the API was blocked by the local Docker hang below.
+- [x] ~~Minimal admin web console in `admin/`~~ replaced on 2026-12-02 by the Lamma section of the Architecto web app (`/admin/lamma`): Architecto admins sign in there and act on Lamma through `src/admin/staff/` (contracts 0.22.0). It covers the old console (overview, users, flags, review queue, reports, AI packs, audit) plus every quiz, packs made as «لمّة» in all ten formats, comments, curators, the daily quiz, badges and missions, subscriptions, live rooms and push to every player.
+- [ ] Walk the Lamma admin pages end to end against a local Architecto and Lamma, then in production after `ARCHITECTO_JWKS_URL` / `ARCHITECTO_ISSUER` / `CORS_ORIGINS` are deployed (`deploy/box/env.prod`).
 
 ## 11. AI packs ("surprise me", 2026-11-03)
 - [x] `pack` module: `POST /packs/ai`, `GET /packs/ai/:id`, `GET /packs/ai/mine`, feedback, admin list + retract, console page; `ai_packs` flag (fail-closed, seeded off); `lamma_ai` system author; two migrations (`PlayContext.PACK`, `AiPack`/`AiPackItem`); worker on `ai-pack`; hourly sweep; `test/e2e/packs.e2e-spec.ts` in CI; contracts 0.8.0; handoff v0.8
-- [ ] Real-service check of an AI pack (theme pick, generation, verifier) — **needs you**: with `ANTHROPIC_API_KEY` exported, turn `ai_packs` on in the admin console, request a pack as a signed-in dev user, confirm a `GENERATED` item appears, is readable only by that user and absent from discover/search/daily; `tools/smoke-real-services.ts` covers it when run with keys
+- [ ] Real-service check of an AI pack (theme pick, generation, verifier) — **needs you**: with `ANTHROPIC_API_KEY` exported, turn `ai_packs` on in the admin pages (`/admin/lamma/flags`), request a pack as a signed-in dev user, confirm a `GENERATED` item appears, is readable only by that user and absent from discover/search/daily; `tools/smoke-real-services.ts` covers it when run with keys
 - [ ] Roadmap candidates (see the plan): live host that reacts, group packs for rooms, explanations on every item, shareable recap cards, smarter Showdown bot
 
 ## 12. Test suite (2026-11-04)

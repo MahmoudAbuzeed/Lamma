@@ -21,6 +21,11 @@ import { CurrentUser } from '../common/decorators/current-user.decorator';
 export class AdminController {
   constructor(private readonly admin: AdminService) {}
 
+  @Get('me')
+  me(@CurrentUser('id') adminId: string) {
+    return this.admin.me(adminId);
+  }
+
   @Get('stats')
   stats() {
     return this.admin.stats();

@@ -32,7 +32,7 @@ Local development: `docker compose up -d postgres redis livekit` (ports 5434, 63
 | Identity | `auth`, `subscription` | Email + OTP, Google/Apple token exchange, guest sessions and upgrade, RS256 JWT with refresh rotation and a Redis `jti` denylist, logout (single/everywhere), 13+ gate, anti-abuse (velocity, tombstones, Turnstile, proof of work); plans, capabilities, entitlements, providers, webhooks, reconcile cron |
 | Content | `quiz`, `answer-match`, `mode`, `scoring`, `taxonomy`, `media`, `recognition`, `studio`, `curation`, `community`, `discovery`, `playlist` | Quiz document model and validation, answer normalization/matching, mode rules and official modes, pure scoring, categories and maps, upload pipeline, handwriting/voice fallbacks, creator helpers and imports, publishing pipeline and moderation, comments/ratings/favorites, search and feeds, playlists |
 | Live | `room`, `match`, `realtime`, `livekit`, `showdown`, `social`, `push` | Rooms and invites, the match engine, the socket gateway, LiveKit tokens/controls/webhooks, matchmaking and the bot, friends/presence/invite links, device tokens and fan-out |
-| Engagement | `gamification`, `badge`, `daily`, `pack`, `analytics`, `admin` | Streaks, leagues, XP, 140 badge definitions with a metric engine, Daily Dose and missions, AI packs (themed bundles chosen and partly written by the AI behind guardrails), first-party events, admin console API |
+| Engagement | `gamification`, `badge`, `daily`, `pack`, `analytics`, `admin` | Streaks, leagues, XP, 140 badge definitions with a metric engine, Daily Dose and missions, AI packs (themed bundles chosen and partly written by the AI behind guardrails), first-party events, the admin API behind the Lamma pages of the Architecto web app |
 
 Everything that is pure (document validation, normalizer, scoring, mode rules, Bingo cards, grid
 numbering, alias rules) lives in plain modules with Jest tests and no I/O, so the same logic can be
@@ -73,6 +73,12 @@ ported to Dart from the contracts.
   queue) into the Lab. Curators and editors promote (`Pick`), reports open a `Report` with an AI
   verdict suggestion, admins moderate. Collaborators share drafts; every version is kept and can be
   restored into the draft.
+- Admin pages live in the Architecto web app (`/admin/lamma`). Architecto signs a 15-minute token
+  for its admins (`aud: lamma-admin`); `AdminGuard` verifies it against Architecto's JWKS and acts
+  through the admin's own Lamma user (`StaffIdentity`, `src/admin/staff/`), so audit rows and
+  picks name a real user. That token opens `/api/admin/*` only. Packs the admins make are
+  authored by «لمّة» (`src/admin/content/`) and published with the status they choose; the launch
+  catalogue is read-only there because the seed republishes its files on every start.
 - AI packs (`pack`): a player asks for a surprise pack; the theme is chosen among server-built
   candidates (affinity, exploration, calendar; a denylist keeps religion, modern politics and
   celebrities human-made), quizzes come from the catalogue and the "AI shelf", and at most one

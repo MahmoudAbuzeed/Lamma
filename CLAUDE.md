@@ -63,7 +63,13 @@ Tests, three layers, all in CI:
 `tools/smoke-real-services.ts` needs real keys in the API's environment and is run by the user.
 `npm run ref:play` is the mobile developer's reference client (not run in CI; the e2e suite
 covers its checks). Load: `k6 run tools/load/k6-live.js`.
-Admin console: `cd admin && npm install && npm run dev` (port 5180, proxies `/api`).
+Admin pages: the Lamma section of the Architecto web app (`../architecto/frontend`, `/admin/lamma/*`).
+Every Architecto admin is a Lamma admin there: Architecto's `POST /api/admin/lamma/token` signs a
+15-minute token (`aud: lamma-admin`) that `AdminGuard` verifies against `ARCHITECTO_JWKS_URL` /
+`ARCHITECTO_ISSUER` (`src/admin/staff/`); each such admin acts through its own Lamma user
+(`StaffIdentity`, never loginable). Locally: `ARCHITECTO_JWKS_URL=http://localhost:3000/api/auth/jwks`
+and `ARCHITECTO_ISSUER` equal to Architecto's `OAUTH_ISSUER`; its Vite dev server proxies
+`/lamma-api` to :3100.
 
 Restart pattern used in this repo (foreground `sleep` and `timeout` are not available here):
 `pkill -f "nest start"; lsof -ti tcp:3100 | xargs kill -9` → `until ! lsof -ti tcp:3100; do sleep 1; done`
@@ -81,8 +87,7 @@ contracts/      VERSION, CHANGELOG, openapi.json, schemas/, events.md, answer-ma
 docs/           TODO.md, ARCHITECTURE.md, MOBILE_HANDOFF.md
 test/           kit/ (harness, actors, sockets, mocks, fakes), integration/, e2e/
 tools/          smoke-real-services.ts, reference client, contracts export, load/k6-live.js
-admin/          React/Vite admin console (own package.json; excluded from the root tsconfig)
-.github/        ci.yml (lint, tsc, unit+coverage, migrations, contracts, admin build, build, integration, e2e), deploy-backend.yml
+.github/        ci.yml (lint, tsc, unit+coverage, migrations, contracts, build, integration, e2e), deploy-backend.yml
 ```
 
 ## Rules that bite

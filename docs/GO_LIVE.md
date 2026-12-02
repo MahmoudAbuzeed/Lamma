@@ -70,7 +70,11 @@ through its CDN and caches it, so set it up before the app is submitted.
    Re-deploying with edited catalogue files publishes a new version of each changed quiz and never
    touches a quiz's status, which curators own once it is live.
 6. Check `GET /api/health` (`status: ok`), then the two `/.well-known` files on the link host.
-7. Create the first admin: register through the app, then set `isAdmin` on that row.
+7. Create the first admin: register through the app, then set `isAdmin` on that row. Admins of
+   the Architecto web app need no Lamma account: with `ARCHITECTO_JWKS_URL` and
+   `ARCHITECTO_ISSUER` set (`deploy/box/env.prod`) and `CORS_ORIGINS` listing the Architecto
+   origins, they open `/admin/lamma` there. Deploy Architecto's backend (its
+   `POST /api/admin/lamma/token`) before this service, and its frontend (`VITE_LAMMA_API_URL`) last.
 
 ## Launch perks
 

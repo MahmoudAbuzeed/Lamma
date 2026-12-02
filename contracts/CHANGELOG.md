@@ -3,6 +3,28 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.22.0 (2026-12-02)
+Admin routes for the Lamma pages of the Architecto admin area. The app uses none of them; no
+shape the app reads changes.
+
+- Admins of the Architecto web app act as Lamma admins: `/api/admin/*` accepts, besides a Lamma
+  admin's own access token, a token Architecto signs for its admins (`aud: lamma-admin`,
+  `typ: lamma_admin`), checked against Architecto's JWKS. Each such admin gets a Lamma user of
+  its own that never signs into the app. `GET /admin/me` says who is acting.
+- Quizzes: `GET /admin/quizzes` (every status; filters `status`, `format`, `lang`, `categoryId`,
+  `source=house|catalog|community|ai`, `authorId`, `q`), `GET /admin/quizzes/{id}`, packs made by
+  the admins as «لمّة» (`POST /admin/quizzes`, `GET|PUT /admin/quizzes/{id}/draft` with
+  `coverMediaId`, `POST /admin/quizzes/{id}/publish` with a status and no review), versions,
+  picks. Catalogue quizzes refuse edits (`409 CATALOG_QUIZ_READONLY`).
+- The studio's helpers and uploads under `/admin/studio/*` and `/admin/media/*`, with the
+  bodies of `/studio/*` and `/media/*`; an upload belongs to the quiz's author.
+- Comments, curator and editor assignments, audit actions, the daily quiz per day and language,
+  badges and missions, subscriptions, live rooms (and closing one), signing a player out
+  everywhere, deleting a player's account, and a push to every player (`dryRun` counts them).
+- `GET /admin/users` and `/admin/users/{id}` add `kind` (`player|guest|staff|house`); the
+  detail adds `paymentsPreview`, `signupSource`, `_count.deviceTokens` and `quizzesByStatus`.
+  `GET /admin/curation/reports` adds `target` (what each report points at).
+
 ## 0.21.2 (2026-11-30)
 Where the party finale question comes from. No shape changes.
 
