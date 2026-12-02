@@ -5,6 +5,7 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import {
   Difficulty,
@@ -45,6 +46,7 @@ import {
 import {
   FORMAT_INPUTS,
   QuizDocument,
+  type Item,
   checkAnswer,
   computeAnswerKeys,
   itemDifficulty,
@@ -57,6 +59,8 @@ import {
 } from './quiz-document';
 import { CATEGORY_REF_SELECT } from './quiz-card';
 import { estimateSeconds } from './estimate';
+import { QuizBankService, type BankQuiz } from './quiz-bank.service';
+import { TOPIC_TAG, roundDocument, roundKeys } from './bank-draw';
 import {
   CheckItemDto,
   CreateQuizDto,
@@ -123,6 +127,7 @@ const QUIZ_CARD_SELECT = {
   defaultModeId: true,
   publishedVersion: true,
   itemCount: true,
+  drawCount: true,
   estimatedSeconds: true,
   coverMediaId: true,
   isAiGenerated: true,
@@ -154,6 +159,9 @@ export function emptyDocument(format: QuizFormat): QuizDocument {
 
 export { estimateSeconds };
 
+/** Stands in for a question of a round the server cannot name; never sent to the app. */
+const UNPLACED_ITEM = 'unplaced:';
+
 @Injectable()
 export class QuizService {
   private readonly logger = new Logger(QuizService.name);
@@ -169,6 +177,7 @@ export class QuizService {
     private readonly redis: RedisService,
     private readonly audit: AuditService,
     private readonly entitlements: EntitlementService,
+    private readonly bank: QuizBankService,
   ) {}
 
   /** JSON Schema check only (used by the AI drafter before semantic validation). */
@@ -624,6 +633,8 @@ export class QuizService {
       ...(q.subcategoryId && { subcategoryId: q.subcategoryId }),
       ...(q.formats?.length && { format: { in: q.formats } }),
       ...(q.tag && { tags: { has: q.tag } }),
+      // Tags are free text: only a real question bank lists as a topic.
+      ...(q.tag === TOPIC_TAG && { drawCount: { not: null } }),
       ...(q.authorId && { authorId: q.authorId }),
       // NOT IN drops a NULL username, and most players never pick one.
       ...(q.source === 'community' && {
@@ -658,8 +669,15 @@ export class QuizService {
     };
   }
 
-  /** Public view: card + sanitized published document + answer keys + compatible modes. */
-  async getPublic(quizId: string, userId?: string) {
+  /**
+   * Public view: card + sanitized published document + answer keys + compatible modes.
+   * A question bank returns one round of its pool instead of the document.
+   */
+  async getPublic(
+    quizId: string,
+    userId?: string,
+    opts: { tokenExpired?: boolean } = {},
+  ) {
     const quiz = await this.prisma.quiz.findUnique({
       where: { id: quizId },
       select: QUIZ_CARD_SELECT,
@@ -684,6 +702,7 @@ export class QuizService {
         answerKeys: null,
         modes: await this.modes.list(quiz.format),
         myBest: null,
+        bank: null,
       };
     }
     const version = await this.prisma.quizVersion.findUnique({
@@ -691,25 +710,73 @@ export class QuizService {
       select: { doc: true, answerKeys: true, version: true },
     });
     if (!version) throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
-    const doc = sanitizeDocument(version.doc as unknown as QuizDocument);
-    const [modes, myBest, preload] = await Promise.all([
-      this.modes.list(quiz.format),
+    const full = version.doc as unknown as QuizDocument;
+    const bankQuiz = this.bankQuiz(quiz);
+    // The app treats an expired token as "refresh and ask again" only on a
+    // 401; read as a stranger it would be dealt a round no play can match.
+    if (bankQuiz && !userId && opts.tokenExpired)
+      throw new UnauthorizedException(coded('UNAUTHORIZED'));
+    const round = !bankQuiz
+      ? null
+      : userId
+        ? await this.bank.openRound(
+            userId,
+            bankQuiz,
+            quiz.publishedVersion,
+            full,
+          )
+        : this.bank.anonymousRound(bankQuiz, full);
+    const myBestOf = () =>
       userId
         ? this.prisma.leaderboardEntry.findMany({
             where: { quizId, userId },
             select: { modeId: true, bestScore: true, bestTimeMs: true },
           })
-        : Promise.resolve([]),
+        : Promise.resolve([]);
+    if (round && !round.itemIds.length) {
+      const [modes, myBest] = await Promise.all([
+        this.modes.list(quiz.format),
+        myBestOf(),
+      ]);
+      return {
+        ...quiz,
+        doc: null,
+        answerKeys: null,
+        modes,
+        myBest,
+        preload: [],
+        bank: round.bank,
+      };
+    }
+    const doc = sanitizeDocument(
+      round ? roundDocument(full, round.itemIds) : full,
+    );
+    const [modes, myBest, preload] = await Promise.all([
+      this.modes.list(quiz.format),
+      myBestOf(),
       this.media.manifestFor(doc),
     ]);
     return {
       ...quiz,
       doc,
-      answerKeys: version.answerKeys,
+      answerKeys: round
+        ? roundKeys(version.answerKeys, round.itemIds)
+        : version.answerKeys,
       modes,
       myBest,
       preload,
+      bank: round?.bank ?? null,
     };
+  }
+
+  private bankQuiz(quiz: {
+    id: string;
+    difficulty: Difficulty;
+    drawCount: number | null;
+  }): BankQuiz | null {
+    return quiz.drawCount
+      ? { id: quiz.id, difficulty: quiz.difficulty, drawCount: quiz.drawCount }
+      : null;
   }
 
   // ─── Play ─────────────────────────────────────────────────────────
@@ -733,6 +800,7 @@ export class QuizService {
         difficulty: true,
         publishedVersion: true,
         authorId: true,
+        drawCount: true,
       },
     });
     if (!quiz || quiz.status === 'REMOVED')
@@ -940,8 +1008,22 @@ export class QuizService {
         payload: a.payload,
       });
     }
+    // A question bank is played a round at a time: the play is scored
+    // against the round it answers, not against the whole pool.
+    const bankQuiz = this.bankQuiz(quiz);
+    const round = bankQuiz
+      ? await this.bank.resolvePlay(
+          userId,
+          bankQuiz,
+          dto.version,
+          dto.answers.map((a) => a.itemId),
+        )
+      : null;
+    const played: Item[] = round
+      ? round.itemIds.flatMap((id) => byId.get(id) ?? [])
+      : doc.items;
     // Unanswered (non-extra) items still count toward the total.
-    for (const item of doc.items) {
+    for (const item of played) {
       if (!seen.has(item.id) && !item.extra) {
         scored.push({
           itemId: item.id,
@@ -952,6 +1034,18 @@ export class QuizService {
         });
       }
     }
+    // A round the server did not deal is still a whole round: the questions
+    // it cannot name count as missed, so answering only the easy ones pays nothing.
+    if (bankQuiz && round?.kind === 'none')
+      for (let i = scored.length; i < bankQuiz.drawCount; i++)
+        scored.push({
+          itemId: `${UNPLACED_ITEM}${i}`,
+          isCorrect: false,
+          latencyMs: 0,
+          difficulty: quiz.difficulty,
+          extra: false,
+        });
+    const roundLength = scored.length;
     const score = scorePlay(scored, rules, perItemTimeMs);
     if (card) {
       score.score += bingoBonus;
@@ -962,7 +1056,7 @@ export class QuizService {
     const durationMs = Math.min(
       Math.max(dto.durationMs, answeredMs),
       perItemTimeMs
-        ? perItemTimeMs * doc.items.length
+        ? perItemTimeMs * (round ? roundLength : doc.items.length)
         : Number.POSITIVE_INFINITY,
     );
     const finished = dto.finished ?? true;
@@ -976,7 +1070,7 @@ export class QuizService {
     // With one clock for the whole quiz, time out of the app is time to look
     // answers up; a per-item timer has already cost the player the question.
     const lookedAway = dto.leftApp === true && !perItemTimeMs;
-    const countsForLeaderboard =
+    const mayRank =
       !!user &&
       !user.isGuest &&
       published &&
@@ -998,6 +1092,12 @@ export class QuizService {
     }
 
     const play = await this.prisma.$transaction(async (tx) => {
+      // First in the transaction: the row lock decides which of two sends of
+      // one play closes the round, and only that one ranks.
+      const closing = round
+        ? await this.bank.closeRound(tx, userId, quizId, round)
+        : null;
+      const ranks = mayRank && (!closing || closing.closed);
       const created = await tx.quizPlay.create({
         data: {
           quizId,
@@ -1041,7 +1141,7 @@ export class QuizService {
           where: { id: userId },
           data: { xp: { increment: xp } },
         });
-      if (countsForLeaderboard) {
+      if (ranks) {
         const existing = await tx.leaderboardEntry.findUnique({
           where: { quizId_modeId_userId: { quizId, modeId: mode.id, userId } },
         });
@@ -1071,11 +1171,11 @@ export class QuizService {
           });
         }
       }
-      return created;
+      return { id: created.id, ranks, seen: closing?.seen ?? null };
     });
 
     let rank: number | null = null;
-    if (countsForLeaderboard) {
+    if (play.ranks) {
       const own = await this.prisma.leaderboardEntry.findUnique({
         where: { quizId_modeId_userId: { quizId, modeId: mode.id, userId } },
       });
@@ -1123,11 +1223,19 @@ export class QuizService {
       xpAwarded: xp,
       rank,
       progress,
-      perItem: score.perItem.map((p) => ({
-        ...p,
-        ...results.find((r) => r.itemId === p.itemId),
-        explanation: byId.get(p.itemId)?.explanation ?? null,
-      })),
+      perItem: score.perItem
+        .filter((p) => !p.itemId.startsWith(UNPLACED_ITEM))
+        .map((p) => ({
+          ...p,
+          ...results.find((r) => r.itemId === p.itemId),
+          explanation: byId.get(p.itemId)?.explanation ?? null,
+        })),
+      bank: bankQuiz
+        ? {
+            drawCount: bankQuiz.drawCount,
+            ...this.bank.stateAfter(bankQuiz, doc, play.seen ?? {}),
+          }
+        : null,
     };
   }
 

@@ -4,10 +4,12 @@ import {
   Controller,
   Delete,
   Get,
+  Header,
   Param,
   Post,
   Put,
   Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import {
@@ -18,6 +20,7 @@ import {
 } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { QuizService } from './quiz.service';
+import { QuizBankService } from './quiz-bank.service';
 import {
   CheckItemDto,
   CreateQuizDto,
@@ -33,7 +36,10 @@ import {
   AnalyticsQuery,
 } from './dto/quiz.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
-import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
+import {
+  OptionalJwtAuthGuard,
+  type MaybeExpiredRequest,
+} from '../common/guards/optional-jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { searchQuery } from '../common/utils/search-term';
 import { ReqLocale } from '../i18n';
@@ -53,11 +59,20 @@ export class QuizController {
   @ApiBearerAuth('bearer')
   @UseGuards(OptionalJwtAuthGuard)
   @Get(':id')
+  // A question bank deals each player their own round: never a shared copy.
+  @Header('Cache-Control', 'private, no-store')
   @ApiOperation({
-    summary: 'Quiz card + sanitized document + answer keys + compatible modes',
+    summary:
+      'Quiz card + sanitized document + answer keys + compatible modes; a question bank returns one round',
   })
-  get(@Param('id') id: string, @CurrentUser('id') userId?: string) {
-    return this.quizzes.getPublic(id, userId);
+  get(
+    @Param('id') id: string,
+    @Req() req: MaybeExpiredRequest,
+    @CurrentUser('id') userId?: string,
+  ) {
+    return this.quizzes.getPublic(id, userId, {
+      tokenExpired: req.tokenExpired === true,
+    });
   }
 
   @ApiBearerAuth('bearer')
@@ -277,7 +292,18 @@ export class StudioController {
 @UseGuards(JwtAuthGuard)
 @Controller('me')
 export class MePlaysController {
-  constructor(private readonly quizzes: QuizService) {}
+  constructor(
+    private readonly quizzes: QuizService,
+    private readonly bank: QuizBankService,
+  ) {}
+
+  @Get('bank-progress')
+  @ApiOperation({
+    summary: 'My progress through each question bank I have opened',
+  })
+  bankProgress(@CurrentUser('id') userId: string) {
+    return this.bank.progressFor(userId);
+  }
 
   @Get('plays')
   @ApiOperation({ summary: 'My play history, newest first (cursor paginated)' })

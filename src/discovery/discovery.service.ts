@@ -9,7 +9,7 @@ import {
   type DifficultyLevel,
 } from '../mode/difficulty';
 
-const CARD = Prisma.sql`q."id", q."title", q."description", q."lang", q."format", q."categoryId", q."subcategoryId", q."tags", q."difficulty", q."status", q."itemCount", q."estimatedSeconds", q."coverMediaId", q."plays", q."avgScorePct", q."ratingSum", q."ratingCount", q."favoritesCount", q."publishedAt", u."id" AS "authorId", u."name" AS "authorName", u."username" AS "authorUsername", u."avatarUrl" AS "authorAvatarUrl", ${CATEGORY_REF_SQL}`;
+const CARD = Prisma.sql`q."id", q."title", q."description", q."lang", q."format", q."categoryId", q."subcategoryId", q."tags", q."difficulty", q."status", q."itemCount", q."drawCount", q."estimatedSeconds", q."coverMediaId", q."plays", q."avgScorePct", q."ratingSum", q."ratingCount", q."favoritesCount", q."publishedAt", u."id" AS "authorId", u."name" AS "authorName", u."username" AS "authorUsername", u."avatarUrl" AS "authorAvatarUrl", ${CATEGORY_REF_SQL}`;
 
 export interface QuizCardRow {
   id: string;
@@ -23,6 +23,7 @@ export interface QuizCardRow {
   difficulty: string;
   status: string;
   itemCount: number;
+  drawCount: number | null;
   estimatedSeconds: number | null;
   coverMediaId: string | null;
   plays: number;

@@ -193,6 +193,11 @@ export const contentErrors = defineMessages({
     ar: 'السؤال {itemId} غير موجود في الاختبار.',
     en: 'Unknown item {itemId}.',
   },
+  BANK_ROUND_MISMATCH: {
+    'ar-EG': 'الجولة فيها {max} أسئلة بس، والإجابات المبعوتة أكتر من كده.',
+    ar: 'الجولة تضم {max} أسئلة فقط، والإجابات المرسلة أكثر من ذلك.',
+    en: 'A round holds {max} questions; this play answers more.',
+  },
   COLLABORATOR_REF_REQUIRED: {
     'ar-EG': 'ابعت userId أو username.',
     ar: 'يلزم إرسال userId أو username.',

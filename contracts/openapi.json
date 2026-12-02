@@ -1699,7 +1699,7 @@
             "bearer": []
           }
         ],
-        "summary": "Quiz card + sanitized document + answer keys + compatible modes",
+        "summary": "Quiz card + sanitized document + answer keys + compatible modes; a question bank returns one round",
         "tags": [
           "quizzes"
         ]
@@ -2604,6 +2604,41 @@
         "summary": "Creator analytics: plays, completion, per-item correct rate, popular wrong answers",
         "tags": [
           "studio"
+        ]
+      }
+    },
+    "/api/me/bank-progress": {
+      "get": {
+        "operationId": "MePlaysController_bankProgress",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "My progress through each question bank I have opened",
+        "tags": [
+          "me"
         ]
       }
     },

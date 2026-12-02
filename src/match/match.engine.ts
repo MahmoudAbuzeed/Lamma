@@ -45,6 +45,7 @@ import {
   sanitizeDocument,
 } from '../quiz/quiz-document';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
+import { bankPool, drawFromBank, roundDocument } from '../quiz/bank-draw';
 import { MatchState, tallyVotes } from './match-state';
 import {
   PEER_FEED_MAX_PLAYERS,
@@ -659,6 +660,7 @@ export class MatchEngine {
         publishedVersion: true,
         authorId: true,
         title: true,
+        drawCount: true,
       },
     });
     if (
@@ -724,14 +726,27 @@ export class MatchEngine {
 
     let itemOrder = doc.items.filter((i) => !i.extra).map((i) => i.id);
     const shuffled = rules.order === 'random' || !!doc.settings.shuffleItems;
-    if (shuffled) itemOrder = shuffle(itemOrder);
-    if (kind === 'LIVE5') itemOrder = shuffle(itemOrder).slice(0, 5);
-    // A Bingo card is dealt from every answer of the quiz, so it plays whole.
-    if (!rules.bingo.enabled)
-      itemOrder = sampleItems(itemOrder, chosen.itemCount, {
-        alreadyRandom: shuffled,
-        rng: this.rng,
-      });
+    // A question bank is never played whole: a match is one round of its
+    // pool, the size the host asked for or the bank's own.
+    const bankRound = !!quiz.drawCount && !rules.bingo.enabled;
+    if (bankRound) {
+      itemOrder = drawFromBank(
+        bankPool(doc, quiz.difficulty),
+        {},
+        kind === 'LIVE5' ? 5 : (chosen.itemCount ?? quiz.drawCount ?? 0),
+        this.rng,
+      );
+      if (shuffled) itemOrder = shuffle(itemOrder);
+    } else {
+      if (shuffled) itemOrder = shuffle(itemOrder);
+      if (kind === 'LIVE5') itemOrder = shuffle(itemOrder).slice(0, 5);
+      // A Bingo card is dealt from every answer of the quiz, so it plays whole.
+      if (!rules.bingo.enabled)
+        itemOrder = sampleItems(itemOrder, chosen.itemCount, {
+          alreadyRandom: shuffled,
+          rng: this.rng,
+        });
+    }
     if (!itemOrder.length)
       throw new BadRequestException(coded('QUIZ_HAS_NO_ITEMS'));
 
@@ -849,7 +864,9 @@ export class MatchEngine {
         pausedAt: 0,
       },
       rules,
-      doc,
+      // The context is kept in Redis for the whole match and parsed on every
+      // event: of a bank it carries the round, not the pool.
+      doc: bankRound ? roundDocument(doc, itemOrder) : doc,
       itemOrder,
       finale,
     };

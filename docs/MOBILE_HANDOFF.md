@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.17.0
+# Lamma mobile handoff (Flutter) — v0.23.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.17.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.23.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -45,6 +45,7 @@ behind feature flags until the growth phase ends.
 | Lab, picks | Publishing pipeline: DRAFT → REVIEW (an admin approves; the AI pre-review only leaves notes) → LAB → CURATOR_PICK → EDITOR_PICK → FEATURED; side states UNLISTED, REMOVED, and PRIVATE (a player's own pack, played only in rooms its author is in). |
 | Guest | A user created without an email to play before signing up; upgraded in place on Google or Apple sign-in, or by email through `auth/guest/upgrade`. |
 | Daily Dose | One quiz per day per language plus three missions. |
+| Question bank (topic) | A quiz with `drawCount` set: its document is a pool of questions, and a play is one **round** of `drawCount` of them, dealt by the server per player (section 5.5). |
 
 ## 2. Environments and local setup
 
@@ -172,7 +173,7 @@ Route index (request bodies in `contracts/openapi.json`, response shapes in the 
 |---|---|
 | Auth | `POST auth/register`, `verify-otp`, `resend-otp`, `login`, `refresh`, `logout`, `guest`, `guest/upgrade`, `guest/upgrade/verify`, `guest/upgrade/resend`, `google/mobile`, `apple/mobile`, `forgot-password`, `reset-password`; `GET/PATCH auth/me`; `DELETE auth/account`; `GET auth/jwks`, `auth/pow/challenge` |
 | Catalogue | `GET quizzes`, `quizzes/:id`, `quizzes/:id/leaderboard`, `quizzes/:id/bingo-card`; `GET categories`, `maps`, `maps/:ref`; `GET search`, `discover`, `discover/random`, `creators/:username`; `GET feature-flags` |
-| Play | `POST quizzes/:id/check`, `quizzes/:id/plays`, `quizzes/:id/disputes`; `GET me/plays`; `POST recognition/handwriting`, `recognition/voice` |
+| Play | `POST quizzes/:id/check`, `quizzes/:id/plays`, `quizzes/:id/disputes`; `GET me/plays`, `me/bank-progress`; `POST recognition/handwriting`, `recognition/voice` |
 | Community | `GET/POST quizzes/:id/comments`, `DELETE comments/:id`, `PUT quizzes/:id/rating`, `POST/DELETE quizzes/:id/favorite`, `GET me/favorites`, `POST reports` |
 | Modes | `GET/POST modes` (`GET game/modes` is the same list), `GET modes/mine`, `GET modes/:ref`, `PATCH/DELETE modes/:id`, `POST modes/:id/publish` |
 | Playlists | `GET/POST playlists`, `GET playlists/mine`, `GET/PATCH/DELETE playlists/:id` |
@@ -240,10 +241,11 @@ counts, `ratingSum` and `ratingCount`: compute the average yourself), `doc` (the
 call, the play result's `perItem[]` and `match:reveal`). In PICTURE_BOX quizzes item `mediaId`s
 are removed and `doc.media[]` is in an order unrelated to the items: never pair a box with a
 picture by position. A quiz that was never published (only its author sees it) comes back with
-`doc`, `answerKeys` and `myBest` set to `null` and no `preload`.
+`doc`, `answerKeys` and `myBest` set to `null` and no `preload`. The response also carries `bank`:
+`null` for an ordinary quiz, and for a question bank the round the reader was dealt (section 5.5).
 
 `GET /api/quizzes?lang=&format=&formats=&tag=&categoryId=&subcategoryId=&authorId=&source=community&difficulty=&sort=new|popular|rating|featured&cursor=&limit=`
-(`limit` 20 by default, at most 50; `formats` is a comma list that replaces `format`; `tag=party` lists the starter packs for parties; `source=community` lists only what players made and shared, never Lamma's own catalogue or AI quizzes, and with `sort=popular` the most played first) → `{ items, nextCursor }` of cards in the same shape.
+(`limit` 20 by default, at most 50; `formats` is a comma list that replaces `format`; `tag=party` lists the starter packs for parties; `tag=topic` lists the question banks and nothing else (section 5.5); `source=community` lists only what players made and shared, never Lamma's own catalogue or AI quizzes, and with `sort=popular` the most played first) → `{ items, nextCursor }` of cards in the same shape.
 
 **Category on a card.** Every quiz card the API returns, full or light, carries `categoryId` and
 `category: { id, slug, nameAr, nameEn, icon } | null`: these cards, the studio's, search,
@@ -253,6 +255,10 @@ without a category), `category.id` equals `categoryId`, and `icon` is the catego
 `null`. Show `nameAr` for both Arabic locales and `nameEn` for `en` (section 4.1); a card needs no
 lookup in `GET /api/categories` to draw its category chip. Only the full card also carries the
 `subcategory` object.
+
+**Round size on a card.** The same cards carry `drawCount`: `null` for an ordinary quiz, the
+number of questions in a round for a question bank, where `itemCount` is the size of the pool
+(play history rows have neither count).
 
 ### 5.2 Item anatomy
 
@@ -363,6 +369,70 @@ diagonal ends the play (`bingoAtItem` is 1-based; later answers are ignored) and
 2×2 cannot be played in Bingo (`BINGO_POOL_TOO_SMALL`); dealing a card for a mode without Bingo is 400 `MODE_NOT_BINGO`, for an
 unpublished quiz 404 `QUIZ_NOT_PUBLISHED`. `maxScore` includes one `lineBonus`. Read `size`
 instead of assuming 5.
+
+### 5.5 Question banks (topics)
+
+A question bank is a quiz with `drawCount` set (10 at launch) and a pool of hundreds of
+text-only multiple-choice questions (`itemCount`). It is read and played with the routes above;
+the server deals the questions, so a client that knows nothing of banks plays them correctly.
+
+**Reading.** `GET /api/quizzes/:id` returns one **round**: `doc.items` has `drawCount`
+questions, easy first, then medium, then hard (4, 4 and 2 of 10), and `answerKeys.items` has
+only their keys. Do not set `shuffleItems` yourself: play them in the order sent unless the mode's
+`order` is `random`. The response adds:
+
+```json
+"bank": { "drawId": "…", "drawCount": 10, "total": 320, "seen": 40, "roundsLeft": 92, "finished": false }
+```
+
+`total` is the pool size, `seen` how many of its questions this player has been dealt at least
+once, `roundsLeft` how many rounds are still to deal (the one in this response included), and
+`drawId` names the round.
+
+- A signed-in player (a guest too) gets **the same round on every read** until a play is
+  submitted for it. So the quiz page, the play screen and a room screen may all read the quiz;
+  the play that follows answers the round they all saw. The next read after that play deals
+  another round, so refetch the quiz before "Next round" and never replay a cached copy.
+- Questions the player has not been dealt come first: a player goes through the whole pool
+  before any question returns. No question is dealt to one player more than **3 times**. When
+  fewer than 3 questions are left, the topic is finished for that player: the response is 200
+  with `doc: null`, `answerKeys: null`, `preload: []` and `bank.finished: true`. Show "you have
+  finished this topic" and keep the card; new questions added later open it again. The last
+  round of a topic can be shorter than `drawCount`.
+- Without a token the round is drawn fresh each time and kept nowhere (`bank.drawId: null`). With
+  an **expired** token the answer is 401 `UNAUTHORIZED` (on banks only), so the usual
+  refresh-and-retry gives the player their own round.
+
+**Playing.** `POST /api/quizzes/:id/plays` is unchanged: send the answers by `itemId` with the
+quiz `version` you read. The server scores **the round**: `total`, `maxScore` and the time limit
+cover its questions, the unanswered ones count as wrong, and `perItem[]` lists the round. The
+whole round then counts as seen, also when the play is unfinished or given up. The response adds
+`bank: { drawCount, total, seen, roundsLeft, finished }`, the state after this play.
+
+A play is never refused for naming the wrong round, so nothing a player played is lost:
+
+| The answers belong to | Scored against | Counts as seen | Ranks |
+|---|---|---|---|
+| the round the player holds | that round | the whole round | as any play does |
+| the round before it (a play sent twice, or sent late from the outbox) | that round | nothing more | no (`rank: null`) |
+| neither (a round read without a token, or on another device) | the answered questions, with `total` raised to `drawCount` | the answered questions | no (`rank: null`) |
+
+Only a play with more answers than a round holds is 400 `BANK_ROUND_MISMATCH`. `check` and
+`disputes` work on a bank as on any quiz. The leaderboard of a bank compares rounds of different
+questions; full rounds share one split by level, which keeps their scores comparable.
+
+**Progress.** `GET /api/me/bank-progress` (bearer) → `{ items: [{ quizId, seen, total, rounds,
+roundsLeft, finished }] }`: one row per bank the caller has opened, most recent first. `rounds`
+is how many they submitted. A bank that is not in the list is untouched.
+
+**Listing.** `GET /api/quizzes?tag=topic&lang=<lang>` lists the banks (cursor paging as usual).
+They also appear in search, discover and the category lists like any quiz; tell them apart by
+`drawCount !== null` and show "`drawCount` questions a round · `itemCount` in the topic". The
+Daily Dose and AI packs never pick a bank.
+
+**In a room.** A match or a Showdown on a bank plays one round: the host's `itemCount` when
+they chose one, else `drawCount` (`match:started.quiz.itemCount` is the number played). Live
+matches do not count toward the 3 views.
 
 Leaderboards: `GET /api/quizzes/:id/leaderboard?modeId=&scope=global|country&limit=` →
 `{ modeId, entries: [{ rank, userId, name, username, avatarUrl, bestScore, bestTimeMs, country }], me: { rank, bestScore, bestTimeMs } | null }`.
@@ -1034,7 +1104,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
-| v0.21 (current) | A party around a table: a wrong answer on a question scores 0 and the value stays spent (the finale keeps `±bet`); a player who has answered may move the answer to another unspent value with `match:wager` until answers close, and the others see `match:peer_answer` again; `voice_calls` in `feature-flags` hides the call UI on a server without LiveKit; an unnamed guest is `ضيف NNNN` or `Guest NNNN` (`test/e2e/socket-party-table.e2e-spec.ts`, `socket-party`, `auth`). |
+| v0.23 (current) | Question banks: a topic (`drawCount` on its card, `GET /quizzes?tag=topic`) deals a round of 10 questions on `GET /quizzes/:id`, the same round until it is played and another after; a play is scored against its round; no question comes to one player more than 3 times and a finished topic answers `doc: null` with `bank.finished`; progress per topic from `bank` and `GET me/bank-progress` (`test/e2e/quiz-bank.e2e-spec.ts`, `socket-match`). |
+| v0.21 | A party around a table: a wrong answer on a question scores 0 and the value stays spent (the finale keeps `±bet`); a player who has answered may move the answer to another unspent value with `match:wager` until answers close, and the others see `match:peer_answer` again; `voice_calls` in `feature-flags` hides the call UI on a server without LiveKit; an unnamed guest is `ضيف NNNN` or `Guest NNNN` (`test/e2e/socket-party-table.e2e-spec.ts`, `socket-party`, `auth`). |
 | v0.20 | Buying through the store, behind the flags: product ids from `subscription/plans` (`store.ios`), the store offered only when `subscription/me` lists `REVENUECAT` (a per-account preview while the flags are off), `subscription/sync` after a purchase and for restore, `passUntil` / `accessUntil`, and `subscription:changed` on every change (`test/e2e/subscription.e2e-spec.ts`). |
 | v0.19 | `launchPerks` on `subscription/me`: a free host is offered "no limit" in the room-size picker while `biggerRooms` is open to everyone, with a "free for now" line and no plan wording; the picker returns to 8 when the perk is closed (`test/e2e/subscription.e2e-spec.ts`, `analytics.e2e-spec.ts`). |
 | v0.18 | Players' packs: `GET /quizzes?source=community` lists what players made and an admin approved, with `plays`, `itemCount` and `author`; every player's public quiz waits in `REVIEW` for an admin (`GET /admin/review-queue`, `GET /admin/review-queue/:id` with the answers, `POST /admin/curation/quizzes/:id/status` `LAB` or `PRIVATE`), and the author gets `quiz_approved` / `quiz_declined` (`test/e2e/private-packs.e2e-spec.ts`, `studio-quizzes`, `curation`). |
@@ -1059,6 +1130,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `UNAUTHORIZED`, `RATE_LIMITED`, `BAD_REQUEST` | sockets | not authenticated (wait for `hello`), per-socket bucket exceeded, invalid payload |
 | `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`, `MODE_NOT_APPLICABLE` | rooms | host-only action (also `match:next` / `match:override`), invite needed, capacity reached, a match already runs, nobody connected (party: no player besides the referee), mode not valid for the quiz format |
 | `MODE_LIVE_ONLY` | solo plays | the mode (party) is only played in a room |
+| `BANK_ROUND_MISMATCH` | solo plays | a play of a question bank answers more questions than a round holds (`params.max`) |
 | `ROOMS_OFF`, `SHOWDOWN_OFF`, `LIVEKIT_OFF`, `MODE_BUILDER_OFF`, `FEATURE_UNAVAILABLE` | flags / config | feature disabled; hide the entry point |
 | `ROOM_SIZE_PLAN`, `AI_DRAFT_QUOTA`, `PAYMENTS_OFF` | plan | needs Pro, or checkout is not open yet |
 | `CHECKOUT_TARGET_REQUIRED`, `PLAN_NOT_FOUND`, `PASS_NOT_FOUND`, `NO_ACTIVE_SUBSCRIPTION`, `MANAGE_IN_STORE` | subscription | send `planSlug` or `passSlug`; unknown plan; unknown day pass; nothing to cancel; cancel in the store |

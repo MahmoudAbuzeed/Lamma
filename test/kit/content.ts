@@ -1,5 +1,11 @@
 import { randomBytes } from 'crypto';
+import type { Prisma, PrismaClient } from '@prisma/client';
 import type { Response } from 'supertest';
+import {
+  computeAnswerKeys,
+  type QuizDocument,
+} from '../../src/quiz/quiz-document';
+import { TOPIC_TAG } from '../../src/quiz/bank-draw';
 import type { TestApp } from './app';
 import { Actor, asAdmin, client } from './actors';
 
@@ -172,4 +178,147 @@ export async function until<T>(
     v = await fn();
   }
   return v;
+}
+
+/** `n` text-only multiple-choice questions: two easy, two medium, one hard, and so on. */
+export function bankDoc(n: number, prefix = 'b'): QuizDocument {
+  const levels = ['EASY', 'EASY', 'MEDIUM', 'MEDIUM', 'HARD'] as const;
+  return {
+    version: 1,
+    format: 'MULTIPLE_CHOICE',
+    settings: {
+      defaultInput: 'mcq',
+      allowedInputs: ['mcq'],
+      shuffleOptions: true,
+    },
+    items: Array.from({ length: n }, (_, i) => ({
+      id: `${prefix}${i}`,
+      prompt: { kind: 'text', text: `Bank question ${i}?` },
+      input: {
+        kind: 'mcq',
+        options: ['a', 'b', 'c', 'd'].map((o) => ({
+          id: `${prefix}${i}${o}`,
+          text: `Option ${o}`,
+        })),
+        correctOptionId: `${prefix}${i}a`,
+      },
+      explanation: `Because ${i}.`,
+      difficulty: levels[i % levels.length],
+    })),
+  };
+}
+
+export interface SeededBank {
+  id: string;
+  version: number;
+  drawCount: number;
+  doc: QuizDocument;
+}
+
+/**
+ * A published question bank, written straight to the database the way the
+ * catalogue seed does it: the test database seeds no catalogue. Remove it
+ * with `removeBank` when the suite ends, so later suites list no stray topic.
+ */
+export async function seedBank(
+  prisma: PrismaClient,
+  opts: { items?: number; drawCount?: number; lang?: string } = {},
+): Promise<SeededBank> {
+  const doc = bankDoc(opts.items ?? 40);
+  const drawCount = opts.drawCount ?? 10;
+  const [author, classic] = await Promise.all([
+    prisma.user.findFirstOrThrow({
+      where: { username: 'lamma' },
+      select: { id: true },
+    }),
+    prisma.mode.findUniqueOrThrow({
+      where: { slug: 'classic' },
+      select: { id: true },
+    }),
+  ]);
+  const json = doc as unknown as Prisma.InputJsonValue;
+  const now = new Date();
+  const quiz = await prisma.quiz.create({
+    data: {
+      authorId: author.id,
+      title: `Test topic ${randomBytes(4).toString('hex')}`,
+      lang: opts.lang ?? 'ar-EG',
+      format: 'MULTIPLE_CHOICE',
+      tags: [TOPIC_TAG, 'e2e-bank'],
+      difficulty: 'MEDIUM',
+      status: 'LAB',
+      defaultModeId: classic.id,
+      publishedVersion: 1,
+      draftVersion: 2,
+      itemCount: doc.items.length,
+      drawCount,
+      estimatedSeconds: drawCount * 10,
+      publishedAt: now,
+      versions: {
+        create: [
+          {
+            version: 1,
+            doc: json,
+            answerKeys: computeAnswerKeys(
+              doc,
+            ) as unknown as Prisma.InputJsonValue,
+            itemCount: doc.items.length,
+            publishedAt: now,
+          },
+          { version: 2, doc: json, itemCount: doc.items.length },
+        ],
+      },
+    },
+    select: { id: true },
+  });
+  return { id: quiz.id, version: 1, drawCount, doc };
+}
+
+/** Publishes `doc` as the next version of a seeded bank, as a re-seed of a changed file does. */
+export async function republishBank(
+  prisma: PrismaClient,
+  bank: SeededBank,
+  doc: QuizDocument,
+): Promise<SeededBank> {
+  const version = bank.version + 1;
+  const json = doc as unknown as Prisma.InputJsonValue;
+  await prisma.$transaction([
+    prisma.quizVersion.upsert({
+      where: { quizId_version: { quizId: bank.id, version } },
+      update: {
+        doc: json,
+        answerKeys: computeAnswerKeys(doc) as unknown as Prisma.InputJsonValue,
+        itemCount: doc.items.length,
+        publishedAt: new Date(),
+      },
+      create: {
+        quizId: bank.id,
+        version,
+        doc: json,
+        answerKeys: computeAnswerKeys(doc) as unknown as Prisma.InputJsonValue,
+        itemCount: doc.items.length,
+        publishedAt: new Date(),
+      },
+    }),
+    prisma.quiz.update({
+      where: { id: bank.id },
+      data: {
+        publishedVersion: version,
+        draftVersion: version + 1,
+        itemCount: doc.items.length,
+      },
+    }),
+  ]);
+  return { ...bank, version, doc };
+}
+
+export async function removeBank(
+  prisma: PrismaClient,
+  bank: SeededBank | undefined,
+): Promise<void> {
+  if (!bank) return;
+  await prisma.quiz.update({
+    where: { id: bank.id },
+    data: { status: 'REMOVED', removedAt: new Date() },
+  });
 }

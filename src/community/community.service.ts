@@ -219,6 +219,7 @@ export class CommunityService {
             format: true,
             lang: true,
             itemCount: true,
+            drawCount: true,
             plays: true,
             ratingSum: true,
             ratingCount: true,

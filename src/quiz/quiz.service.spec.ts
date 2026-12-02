@@ -5,6 +5,7 @@ import {
   ForbiddenException,
   HttpException,
   NotFoundException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import type { QuizFormat } from '@prisma/client';
 import {
@@ -31,6 +32,8 @@ import {
   PRIVATE_QUIZ_CAP,
   QuizService,
 } from './quiz.service';
+import { QuizBankService } from './quiz-bank.service';
+import { BANK_MAX_VIEWS } from './bank-draw';
 
 const FIXTURES = resolve(__dirname, '../../contracts/fixtures');
 const fixture = (id: string): QuizDocument =>
@@ -76,6 +79,38 @@ interface QuizMeta {
   draftVersion: number;
   publishedAt: Date | null;
   collaborators: Array<{ userId: string }>;
+  drawCount: number | null;
+}
+
+/** One player's QuizBankProgress row, held in memory behind the Prisma calls. */
+function bankProgressModel(initial?: Record<string, unknown>) {
+  const blank = {
+    seen: {},
+    rounds: 0,
+    drawId: null,
+    drawVersion: null,
+    drawItemIds: [],
+    drawnAt: null,
+    prevVersion: null,
+    prevItemIds: [],
+  };
+  let row: Record<string, any> | null = initial
+    ? { ...blank, ...initial }
+    : null;
+  return {
+    row: () => row,
+    findUnique: jest.fn(() => Promise.resolve(row ? { ...row } : null)),
+    createMany: jest.fn(() => {
+      if (row) return Promise.resolve({ count: 0 });
+      row = { ...blank };
+      return Promise.resolve({ count: 1 });
+    }),
+    update: jest.fn(({ data }: { data: Record<string, unknown> }) => {
+      const { rounds, ...rest } = data;
+      row = { ...row, ...rest, rounds: row!.rounds + (rounds ? 1 : 0) };
+      return Promise.resolve(row);
+    }),
+  };
 }
 
 function harness(
@@ -88,6 +123,8 @@ function harness(
     aiAvailable?: boolean;
     packGrant?: boolean;
     leaderboard?: { bestScore: number; bestTimeMs: number | null } | null;
+    answerKeys?: unknown;
+    bankRow?: Record<string, unknown>;
   } = {},
 ) {
   const doc = opts.doc ?? fixture('classic-1');
@@ -101,8 +138,10 @@ function harness(
     draftVersion: 2,
     publishedAt: new Date('2026-11-01T00:00:00Z'),
     collaborators: [],
+    drawCount: null,
     ...opts.quiz,
   };
+  const bankRow = bankProgressModel(opts.bankRow);
   const card = {
     ...meta,
     author: { id: meta.authorId, name: 'A', username: 'author_u' },
@@ -134,7 +173,7 @@ function harness(
           id: 'ver-1',
           version: 1,
           doc,
-          answerKeys: { salt: 's', items: {} },
+          answerKeys: opts.answerKeys ?? { salt: 's', items: {} },
           publishedAt: (opts.published ?? true) ? new Date() : null,
         }),
       ),
@@ -180,6 +219,7 @@ function harness(
       upsert: jest.fn().mockResolvedValue({}),
       deleteMany: jest.fn().mockResolvedValue({ count: 1 }),
     },
+    quizBankProgress: bankRow,
   });
   const flags = makeFlags(opts.flags);
   const modes = {
@@ -206,6 +246,7 @@ function harness(
   const redis = makeRedis();
   const audit = makeAudit();
   const entitlements = { has: jest.fn().mockResolvedValue(false) };
+  const bank = new QuizBankService(prisma as any);
   const service = new QuizService(
     prisma as any,
     flags as any,
@@ -218,9 +259,12 @@ function harness(
     redis as any,
     audit as any,
     entitlements as any,
+    bank,
   );
   return {
     service,
+    bank,
+    bankRow,
     prisma,
     flags,
     modes,
@@ -745,6 +789,21 @@ describe('QuizService', () => {
         lang: 'ar-EG',
       });
       expect(where.status.in).not.toContain('PRIVATE');
+    });
+
+    it('lists only question banks as topics, whoever tagged a quiz so', async () => {
+      const h = harness();
+      (h.prisma.quiz.findMany as jest.Mock).mockResolvedValue([]);
+      await h.service.list({ tag: 'topic', lang: 'ar-EG' });
+      await h.service.list({ tag: 'party' });
+      const [topics, party] = (
+        h.prisma.quiz.findMany as jest.Mock
+      ).mock.calls.map((c) => c[0].where);
+      expect(topics).toMatchObject({
+        tags: { has: 'topic' },
+        drawCount: { not: null },
+      });
+      expect(party.drawCount).toBeUndefined();
     });
 
     it("lists only players' packs for the community, most played first", async () => {
@@ -1540,6 +1599,276 @@ describe('QuizService', () => {
         const play = (h.prisma.quizPlay.create as jest.Mock).mock.calls[0][0]
           .data;
         expect(play.durationMs).toBe(h.doc.items.length * 10_000);
+      });
+    });
+  });
+
+  describe('question banks', () => {
+    const bankDoc = (n = 60): QuizDocument =>
+      ({
+        version: 1,
+        format: 'MULTIPLE_CHOICE',
+        settings: {
+          defaultInput: 'mcq',
+          allowedInputs: ['mcq'],
+          shuffleOptions: true,
+        },
+        items: Array.from({ length: n }, (_, i) => ({
+          id: `q${i}`,
+          prompt: { kind: 'text', text: `Question ${i}?` },
+          input: {
+            kind: 'mcq',
+            options: ['a', 'b', 'c', 'd'].map((o) => ({
+              id: `q${i}${o}`,
+              text: `Option ${o}`,
+            })),
+            correctOptionId: `q${i}a`,
+          },
+          explanation: `Because ${i}`,
+          difficulty: i % 5 < 2 ? 'EASY' : i % 5 < 4 ? 'MEDIUM' : 'HARD',
+        })),
+      }) as unknown as QuizDocument;
+
+    const bankHarness = (
+      opts: Parameters<typeof harness>[0] = {},
+      doc = bankDoc(),
+    ) =>
+      harness({
+        doc,
+        answerKeys: computeAnswerKeys(doc, 'salt'),
+        ...opts,
+        quiz: { drawCount: 10, ...opts.quiz },
+      });
+
+    const answersFor = (doc: QuizDocument, ids: string[], right = true) =>
+      ids.map((id) => ({
+        itemId: id,
+        payload: { optionId: right ? `${id}a` : `${id}b` },
+        latencyMs: 1500,
+      }));
+
+    describe('getPublic', () => {
+      it('deals one round with its keys only, and the same round until it is played', async () => {
+        const h = bankHarness();
+        const out = await h.service.getPublic('q1', 'player');
+        expect(out.doc!.items).toHaveLength(10);
+        const ids = out.doc!.items.map((i) => i.id);
+        expect(Object.keys((out.answerKeys as any).items).sort()).toEqual(
+          [...ids].sort(),
+        );
+        expect((out.answerKeys as any).salt).toBe('salt');
+        for (const item of out.doc!.items)
+          expect(item.input.correctOptionId).toBeUndefined();
+        expect(out.bank).toEqual({
+          drawId: expect.any(String),
+          drawCount: 10,
+          total: 60,
+          seen: 0,
+          roundsLeft: 18,
+          finished: false,
+        });
+        // Easy questions open the round and hard ones close it.
+        const levels = out.doc!.items.map((i) => i.difficulty);
+        expect(levels.slice(0, 4)).toEqual(['EASY', 'EASY', 'EASY', 'EASY']);
+        expect(levels.slice(8)).toEqual(['HARD', 'HARD']);
+
+        const again = await h.service.getPublic('q1', 'player');
+        expect(again.doc!.items.map((i) => i.id)).toEqual(ids);
+        expect(again.bank).toEqual(out.bank);
+      });
+
+      it('deals a reader without an account a round it does not keep', async () => {
+        const h = bankHarness();
+        const out = await h.service.getPublic('q1');
+        expect(out.doc!.items).toHaveLength(10);
+        expect(out.bank).toMatchObject({ drawId: null, total: 60 });
+        expect(h.bankRow.row()).toBeNull();
+      });
+
+      it('asks a player whose token expired to refresh, on a bank only', async () => {
+        const h = bankHarness();
+        await expectCode(
+          h.service.getPublic('q1', undefined, { tokenExpired: true }),
+          UnauthorizedException,
+          'UNAUTHORIZED',
+        );
+        const plain = harness();
+        const out = await plain.service.getPublic('q1', undefined, {
+          tokenExpired: true,
+        });
+        expect(out.doc!.items).toHaveLength(plain.doc.items.length);
+        expect(out.bank).toBeNull();
+      });
+
+      it('answers a finished bank with its card and no document', async () => {
+        const doc = bankDoc(40);
+        const seen = Object.fromEntries(
+          doc.items.map((i) => [i.id, BANK_MAX_VIEWS]),
+        );
+        const h = bankHarness({ bankRow: { seen } }, doc);
+        const out = await h.service.getPublic('q1', 'player');
+        expect(out).toMatchObject({
+          id: 'q1',
+          doc: null,
+          answerKeys: null,
+          preload: [],
+          bank: {
+            drawId: null,
+            drawCount: 10,
+            total: 40,
+            seen: 40,
+            roundsLeft: 0,
+            finished: true,
+          },
+        });
+        expect(h.media.manifestFor).not.toHaveBeenCalled();
+      });
+    });
+
+    describe('submitPlay', () => {
+      it('scores the round, counts it as seen, ranks it and deals other questions next', async () => {
+        const h = bankHarness();
+        const first = await h.service.getPublic('q1', 'player');
+        const ids = first.doc!.items.map((i) => i.id);
+        const res = await h.service.submitPlay('player', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: answersFor(h.doc, ids),
+          durationMs: 40_000,
+        });
+        expect(res).toMatchObject({ correct: 10, total: 10, rank: 1 });
+        expect(res.perItem.map((p: any) => p.itemId).sort()).toEqual(
+          [...ids].sort(),
+        );
+        expect(res.perItem[0].explanation).toMatch(/^Because /);
+        expect(res.bank).toEqual({
+          drawCount: 10,
+          total: 60,
+          seen: 10,
+          roundsLeft: 17,
+          finished: false,
+        });
+        expect(h.bankRow.row()).toMatchObject({
+          rounds: 1,
+          drawId: null,
+          prevItemIds: ids,
+        });
+        expect(h.prisma.leaderboardEntry.upsert).toHaveBeenCalledTimes(1);
+
+        const next = await h.service.getPublic('q1', 'player');
+        const nextIds = next.doc!.items.map((i) => i.id);
+        expect(nextIds).toHaveLength(10);
+        expect(nextIds.filter((id) => ids.includes(id))).toEqual([]);
+        expect(next.bank).toMatchObject({ seen: 10, roundsLeft: 17 });
+      });
+
+      it('counts the unanswered questions of the round as wrong, not the pool', async () => {
+        const h = bankHarness();
+        const first = await h.service.getPublic('q1', 'player');
+        const ids = first.doc!.items.map((i) => i.id);
+        const res = await h.service.submitPlay('player', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: answersFor(h.doc, ids.slice(0, 3)),
+          durationMs: 20_000,
+          finished: false,
+          gaveUp: true,
+        });
+        expect(res).toMatchObject({ correct: 3, total: 10, rank: null });
+        expect(res.perItem).toHaveLength(10);
+        // A round given up on still uses its questions.
+        expect(res.bank).toMatchObject({ seen: 10 });
+        expect(h.prisma.quizPlay.create.mock.calls[0][0].data).toMatchObject({
+          total: 10,
+          correct: 3,
+        });
+      });
+
+      it('scores a play sent twice against its round again, without ranking or counting it', async () => {
+        const h = bankHarness();
+        const first = await h.service.getPublic('q1', 'player');
+        const ids = first.doc!.items.map((i) => i.id);
+        const play = {
+          version: 1,
+          modeId: 'classic',
+          answers: answersFor(h.doc, ids),
+          durationMs: 40_000,
+        };
+        await h.service.submitPlay('player', 'q1', play);
+        const seenOnce = { ...h.bankRow.row()!.seen };
+        const again = await h.service.submitPlay('player', 'q1', play);
+        expect(again).toMatchObject({ correct: 10, total: 10, rank: null });
+        expect(again.bank).toMatchObject({ seen: 10, roundsLeft: 17 });
+        expect(h.bankRow.row()).toMatchObject({ rounds: 1, seen: seenOnce });
+        expect(h.prisma.leaderboardEntry.upsert).toHaveBeenCalledTimes(1);
+      });
+
+      it('takes a round it never dealt as a whole round, unranked', async () => {
+        const h = bankHarness();
+        const res = await h.service.submitPlay('player', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: answersFor(h.doc, ['q1', 'q2', 'q3']),
+          durationMs: 20_000,
+        });
+        expect(res).toMatchObject({ correct: 3, total: 10, rank: null });
+        expect(res.perItem.map((p: any) => p.itemId)).toEqual([
+          'q1',
+          'q2',
+          'q3',
+        ]);
+        expect(res.bank).toMatchObject({ seen: 3 });
+        expect(h.bankRow.row()).toMatchObject({
+          seen: { q1: 1, q2: 1, q3: 1 },
+          rounds: 1,
+        });
+        expect(h.prisma.leaderboardEntry.upsert).not.toHaveBeenCalled();
+      });
+
+      it('refuses a play that answers more than a round holds', async () => {
+        const h = bankHarness();
+        const eleven = h.doc.items.slice(0, 11).map((i) => i.id);
+        await expectCode(
+          h.service.submitPlay('player', 'q1', {
+            version: 1,
+            modeId: 'classic',
+            answers: answersFor(h.doc, eleven),
+            durationMs: 20_000,
+          }),
+          BadRequestException,
+          'BANK_ROUND_MISMATCH',
+        );
+        expect(h.prisma.quizPlay.create).not.toHaveBeenCalled();
+      });
+
+      it('caps the time of a round by its own length under a per-question timer', async () => {
+        const h = bankHarness();
+        const first = await h.service.getPublic('q1', 'player');
+        const ids = first.doc!.items.map((i) => i.id);
+        const seconds = mergeRules(modeBySlug('sudden-death').rules).timer
+          .seconds;
+        await h.service.submitPlay('player', 'q1', {
+          version: 1,
+          modeId: 'sudden-death',
+          answers: answersFor(h.doc, ids),
+          durationMs: 99_999_999,
+        });
+        expect(h.prisma.quizPlay.create.mock.calls[0][0].data.durationMs).toBe(
+          seconds * 1000 * 10,
+        );
+      });
+
+      it('leaves an ordinary quiz as it was', async () => {
+        const h = harness();
+        const res = await h.service.submitPlay('player', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: allCorrect(h.doc),
+          durationMs: 30_000,
+        });
+        expect(res.bank).toBeNull();
+        expect(res.total).toBe(h.doc.items.length);
+        expect(h.bankRow.row()).toBeNull();
       });
     });
   });

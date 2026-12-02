@@ -3,6 +3,38 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.23.0 (2026-12-02)
+Question banks ("topics"): a quiz that holds a large pool of questions and is played one round
+at a time. Additions only: a client that knows 0.22 keeps working, and plays rounds without
+knowing it.
+
+- A quiz card gains `drawCount`: `null` for an ordinary quiz, the number of questions in a
+  round for a question bank. On a bank `itemCount` is the size of the pool. Banks carry the tag
+  `topic`: `GET /quizzes?tag=topic&lang=` lists them, and only them.
+- `GET /quizzes/{id}` on a bank returns one round, not the pool: `doc.items` holds `drawCount`
+  questions (easy first, then medium, then hard) and `answerKeys.items` only their keys. The
+  response gains `bank: { drawId, drawCount, total, seen, roundsLeft, finished }` (`null` on an
+  ordinary quiz). A signed-in player gets the same round on every read until a play is submitted
+  for it; the next read deals another. Questions the player has not been dealt come first, and
+  no question is dealt to one player more than 3 times. When nothing is left the response is
+  200 with `doc: null`, `answerKeys: null`, `preload: []` and `bank.finished: true`. A read
+  without a token gets a round that is not kept (`bank.drawId: null`); a read of a bank with an
+  **expired** token is 401 `UNAUTHORIZED`, so the app refreshes and reads again. The route now
+  answers `Cache-Control: private, no-store`.
+- `POST /quizzes/{id}/plays` on a bank scores the round the play answers: `total`, `maxScore`
+  and the time limit cover that round, and its unanswered questions count as wrong. The body is
+  unchanged. The response gains `bank: { drawCount, total, seen, roundsLeft, finished }` (`null`
+  on an ordinary quiz). A play is never refused for naming another round's questions: a second
+  send of a play is scored against its round again, and a play of questions the server did not
+  deal counts as a whole round; neither ranks (`rank: null`). Only a play with more answers than
+  a round holds is 400 `BANK_ROUND_MISMATCH`.
+- New: `GET /me/bank-progress` → `{ items: [{ quizId, seen, total, rounds, roundsLeft, finished }] }`,
+  the caller's progress through every bank they opened.
+- A room match or a Showdown on a bank plays one round: the host's `itemCount`, else the bank's
+  `drawCount` (`match:started.quiz.itemCount` says which). Live matches do not count toward the
+  3 views.
+- Catalogue files (`content/catalog/<slug>/quiz.json`) take a top-level `drawCount`.
+
 ## 0.22.0 (2026-12-02)
 Admin routes for the Lamma pages of the Architecto admin area. The app uses none of them; no
 shape the app reads changes.

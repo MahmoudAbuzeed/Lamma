@@ -16,6 +16,7 @@ const QUIZ_CARD = {
   format: true,
   lang: true,
   itemCount: true,
+  drawCount: true,
   difficulty: true,
   plays: true,
   ratingSum: true,

@@ -92,6 +92,7 @@ describe('playlists (e2e)', () => {
           'categoryId',
           'coverMediaId',
           'difficulty',
+          'drawCount',
           'format',
           'id',
           'itemCount',
