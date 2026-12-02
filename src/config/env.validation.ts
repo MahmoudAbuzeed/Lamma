@@ -25,6 +25,15 @@ const liveUrl = Joi.string()
   )
   .required();
 
+/** Optional, but when set in production it must be a real https URL. */
+const liveOptionalUrl = Joi.string()
+  .uri({ scheme: 'https' })
+  .custom((value: string, helpers) =>
+    liveHost(new URL(value).hostname, value, helpers),
+  )
+  .optional()
+  .allow('');
+
 const liveMailFrom = Joi.string()
   .email({ tlds: false })
   .custom((value: string, helpers) =>
@@ -58,6 +67,16 @@ export const envValidationSchema = Joi.object({
   OAUTH_ISSUER: inProduction(
     liveUrl,
     Joi.string().uri().default('http://localhost:3100'),
+  ),
+  // Architecto's admins act as Lamma admins with a token Architecto signs
+  // (its POST /api/admin/lamma/token). Both or neither; unset turns that off.
+  ARCHITECTO_JWKS_URL: inProduction(
+    liveOptionalUrl,
+    Joi.string().uri().optional().allow(''),
+  ),
+  ARCHITECTO_ISSUER: inProduction(
+    liveOptionalUrl,
+    Joi.string().uri().optional().allow(''),
   ),
 
   GOOGLE_CLIENT_ID: optionalString,
@@ -147,4 +166,6 @@ export const envValidationSchema = Joi.object({
   PAYMOB_HMAC_SECRET: optionalString,
 
   SENTRY_DSN: optionalString,
-}).options({ allowUnknown: true });
+})
+  .and('ARCHITECTO_JWKS_URL', 'ARCHITECTO_ISSUER')
+  .options({ allowUnknown: true });

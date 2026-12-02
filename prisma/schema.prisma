@@ -84,9 +84,26 @@ model User {
   roomMemberships      RoomMember[]
   matchPlayers         MatchPlayer[]
   answers              Answer[]
+  staffIdentity        StaffIdentity?
   picks                Pick[]
   curatorAssignments   CuratorAssignment[]
   editorAssignments    EditorAssignment[]
+}
+
+// An admin of another product (Architecto) acting as a Lamma admin. Each one gets
+// its own Lamma user (isAdmin, never loginable) so audit rows and resolver
+// fields name a real user.
+model StaffIdentity {
+  id         String   @id @default(uuid())
+  provider   String
+  subject    String
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email      String
+  lastSeenAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  @@unique([provider, subject])
 }
 
 // ─── Billing (flag-off until monetization phase 1) ──────────────────

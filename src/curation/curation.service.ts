@@ -292,6 +292,18 @@ export class CurationService {
     return { status: dto.status };
   }
 
+  /**
+   * Tells the author of a quiz that waited for review what the admins
+   * decided, when the decision was made outside `moderate` (the admin editor).
+   */
+  async announceDecision(quizId: string, dto: ModerateStatusDto) {
+    const quiz = await this.quizForCuration(quizId);
+    runInBackground(
+      this.tellAuthor(quiz.authorId, quizId, quiz.title, dto),
+      'push.moderate',
+    );
+  }
+
   /** The admins' decision on a quiz that waited for them. */
   private async tellAuthor(
     authorId: string,
@@ -512,10 +524,76 @@ export class CurationService {
     });
     const hasMore = rows.length > limit;
     const page = hasMore ? rows.slice(0, limit) : rows;
+    const targets = await this.reportTargets(page);
     return {
-      items: page,
+      items: page.map((r) => ({
+        ...r,
+        target: targets.get(`${r.targetType}:${r.targetId}`) ?? null,
+      })),
       nextCursor: hasMore ? page[page.length - 1].id : null,
     };
+  }
+
+  /** What each report points at, so moderators read a title rather than an id. */
+  private async reportTargets(
+    reports: Array<{ targetType: string; targetId: string }>,
+  ) {
+    const ids = (type: string) =>
+      reports.filter((r) => r.targetType === type).map((r) => r.targetId);
+    const person = { select: { id: true, name: true, username: true } };
+    const [quizzes, comments, users, rooms] = await Promise.all([
+      ids('QUIZ').length
+        ? this.prisma.quiz.findMany({
+            where: { id: { in: ids('QUIZ') } },
+            select: { id: true, title: true, status: true, author: person },
+          })
+        : [],
+      ids('COMMENT').length
+        ? this.prisma.comment.findMany({
+            where: { id: { in: ids('COMMENT') } },
+            select: { id: true, body: true, deletedAt: true, user: person },
+          })
+        : [],
+      ids('USER').length
+        ? this.prisma.user.findMany({
+            where: { id: { in: ids('USER') } },
+            select: { id: true, name: true, username: true },
+          })
+        : [],
+      ids('ROOM').length
+        ? this.prisma.room.findMany({
+            where: { id: { in: ids('ROOM') } },
+            select: {
+              id: true,
+              code: true,
+              title: true,
+              status: true,
+              host: person,
+            },
+          })
+        : [],
+    ]);
+    const out = new Map<string, Record<string, unknown>>();
+    for (const q of quizzes)
+      out.set(`QUIZ:${q.id}`, {
+        title: q.title,
+        status: q.status,
+        user: q.author,
+      });
+    for (const c of comments)
+      out.set(`COMMENT:${c.id}`, {
+        body: c.body,
+        status: c.deletedAt ? 'DELETED' : null,
+        user: c.user,
+      });
+    for (const u of users) out.set(`USER:${u.id}`, { user: u });
+    for (const r of rooms)
+      out.set(`ROOM:${r.id}`, {
+        title: r.title ?? r.code,
+        status: r.status,
+        user: r.host,
+      });
+    return out;
   }
 
   async resolve(adminId: string, reportId: string, dto: ResolveReportDto) {

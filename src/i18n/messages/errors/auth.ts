@@ -137,6 +137,11 @@ export const authErrors = defineMessages({
     ar: 'اسم المستخدم هذا محجوز.',
     en: 'Username is taken.',
   },
+  ACCOUNT_PROTECTED: {
+    'ar-EG': 'الحساب ده محمي ومينفعش يتمسح من هنا.',
+    ar: 'هذا الحساب محمي ولا يمكن حذفه من هنا.',
+    en: 'This account is protected and cannot be deleted here.',
+  },
   USER_NOT_FOUND: {
     'ar-EG': 'المستخدم ده مش موجود.',
     ar: 'المستخدم غير موجود.',

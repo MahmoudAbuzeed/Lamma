@@ -76,7 +76,7 @@ The ten official modes: `classic`, `minefield`, `forced-order`, `random-order`, 
 flowchart LR
     subgraph Clients
         APP["Flutter app<br/>(separate repo)"]
-        ADMIN["Admin console<br/>admin/ (React + Vite)"]
+        ADMIN["Admin pages<br/>Architecto web app, /admin/lamma"]
     end
 
     subgraph API["Lamma API (NestJS, one image)"]
@@ -192,7 +192,7 @@ and reset codes are printed in the API log with the `[MAIL-DRY]` prefix.
 |---|---|
 | S3-compatible media store | `docker compose --profile s3 up -d s3mock`, then set `MEDIA_DRIVER=s3` and the `S3_*` vars (see `docker-compose.yml`) |
 | API in Docker too | `docker compose --profile full up -d` |
-| Admin console | `cd admin && npm install && npm run dev` → <http://localhost:5180> (proxies `/api` to 127.0.0.1:3100) |
+| Admin pages | In `../architecto`: run its backend and `frontend` (`npm run dev`), set `ARCHITECTO_JWKS_URL` / `ARCHITECTO_ISSUER` here, open <http://localhost:5173/admin/lamma> as an Architecto admin |
 | Real AI and speech | Export `ANTHROPIC_API_KEY`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` before starting the API |
 
 Ports are offset from Architecto (API 3100, Postgres 5434, Redis 6380) so both run side by side.
@@ -637,7 +637,6 @@ prisma/         schema.prisma, migrations/, seed*.ts (CommonJS via tsconfig.seed
 contracts/      VERSION, CHANGELOG, openapi.json, schemas/, events.md, answer-match.md, vectors.json, fixtures/
 docs/           TODO.md, ARCHITECTURE.md, MOBILE_HANDOFF.md, GO_LIVE.md
 tools/          smoke-real-services.ts, reference-client/, export-contracts.ts, load/k6-live.js
-admin/          React/Vite admin console (own package.json)
 scripts/        gen-jwt-keys.mjs
 test/           kit/ (harness, actors, sockets, mocks, fakes), integration/, e2e/, Jest configs
 .github/        ci.yml, deploy-backend.yml

@@ -7,6 +7,21 @@ import { AuditService } from '../audit/audit.service';
 import { RedisService } from '../redis/redis.service';
 import { UpdateUserDto } from './dto/admin.dto';
 import { coded } from '../i18n';
+import { HouseAuthorService } from './house-author.service';
+import { StaffAuthService } from './staff/staff-auth.service';
+import { STAFF_SIGNUP_SOURCE } from './staff/staff.constants';
+import { HOUSE_USERNAMES } from '../pack/pack.constants';
+
+/** Who an account is, as the admin pages label it. */
+export function userKind(u: {
+  isGuest: boolean;
+  username: string | null;
+  signupSource: string | null;
+}): 'player' | 'guest' | 'staff' | 'house' {
+  if (u.signupSource === STAFF_SIGNUP_SOURCE) return 'staff';
+  if (u.username && HOUSE_USERNAMES.includes(u.username)) return 'house';
+  return u.isGuest ? 'guest' : 'player';
+}
 
 @Injectable()
 export class AdminService {
@@ -16,7 +31,35 @@ export class AdminService {
     private readonly ai: AiService,
     private readonly audit: AuditService,
     private readonly redis: RedisService,
+    private readonly house: HouseAuthorService,
+    private readonly staff: StaffAuthService,
   ) {}
+
+  /** Who is signed in to the admin pages, and where that admin comes from. */
+  async me(adminId: string) {
+    const [user, houseUserId] = await Promise.all([
+      this.prisma.user.findUnique({
+        where: { id: adminId },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          username: true,
+          staffIdentity: { select: { provider: true, email: true } },
+        },
+      }),
+      this.house.id(),
+    ]);
+    if (!user) throw new NotFoundException(coded('USER_NOT_FOUND'));
+    const { staffIdentity, ...rest } = user;
+    return {
+      ...rest,
+      email: staffIdentity?.email ?? user.email,
+      source: staffIdentity ? staffIdentity.provider : 'lamma',
+      houseUserId,
+      bridgeEnabled: this.staff.bridgeEnabled,
+    };
+  }
 
   async stats() {
     const since24h = new Date(Date.now() - 24 * 3600 * 1000);
@@ -100,13 +143,17 @@ export class AdminService {
         coins: true,
         lastLoginAt: true,
         createdAt: true,
+        signupSource: true,
         subscription: {
           select: { planSlug: true, status: true, currentPeriodEnd: true },
         },
       },
     });
     const hasMore = rows.length > limit;
-    const page = hasMore ? rows.slice(0, limit) : rows;
+    const page = (hasMore ? rows.slice(0, limit) : rows).map((u) => ({
+      ...u,
+      kind: userKind(u),
+    }));
     return {
       items: page,
       nextCursor: hasMore ? page[page.length - 1].id : null,
@@ -135,6 +182,8 @@ export class AdminService {
         lastLoginAt: true,
         lastSeenAt: true,
         createdAt: true,
+        signupSource: true,
+        paymentsPreview: true,
         subscription: true,
         _count: {
           select: {
@@ -143,6 +192,7 @@ export class AdminService {
             comments: true,
             reports: true,
             hostedRooms: true,
+            deviceTokens: true,
           },
         },
         auditLogs: {
@@ -159,7 +209,18 @@ export class AdminService {
       },
     });
     if (!user) throw new NotFoundException(coded('USER_NOT_FOUND'));
-    return user;
+    const byStatus = await this.prisma.quiz.groupBy({
+      by: ['status'],
+      where: { authorId: id },
+      _count: true,
+    });
+    return {
+      ...user,
+      kind: userKind(user),
+      quizzesByStatus: Object.fromEntries(
+        byStatus.map((b) => [b.status, b._count]),
+      ),
+    };
   }
 
   async updateUser(adminId: string, id: string, dto: UpdateUserDto) {

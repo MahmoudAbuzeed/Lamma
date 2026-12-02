@@ -1,4 +1,4 @@
-import { AdminService } from './admin.service';
+import { AdminService, userKind } from './admin.service';
 import {
   makeAudit,
   makeFlags,
@@ -32,7 +32,52 @@ describe('AdminService', () => {
       ai as never,
       audit as never,
       redis as never,
+      { id: jest.fn().mockResolvedValue('house-1') } as never,
+      { bridgeEnabled: true } as never,
     );
+  });
+
+  it('labels staff, Lamma’s own accounts, guests and players', () => {
+    const base = { isGuest: false, username: null, signupSource: null };
+    expect(userKind({ ...base, signupSource: 'architecto_staff' })).toBe(
+      'staff',
+    );
+    expect(userKind({ ...base, username: 'lamma_ai' })).toBe('house');
+    expect(userKind({ ...base, isGuest: true })).toBe('guest');
+    expect(userKind(base)).toBe('player');
+  });
+
+  it('me names an Architecto admin by its Architecto address', async () => {
+    prisma.user.findUnique.mockResolvedValueOnce({
+      id: 'staff-1',
+      name: 'Mahmoud',
+      email: 'architecto-abc@staff.invalid',
+      username: 'staff_abc',
+      staffIdentity: { provider: 'architecto', email: 'm@archeticto.com' },
+    });
+    await expect(svc.me('staff-1')).resolves.toEqual({
+      id: 'staff-1',
+      name: 'Mahmoud',
+      email: 'm@archeticto.com',
+      username: 'staff_abc',
+      source: 'architecto',
+      houseUserId: 'house-1',
+      bridgeEnabled: true,
+    });
+  });
+
+  it('me tells a Lamma admin account from an Architecto one', async () => {
+    prisma.user.findUnique.mockResolvedValueOnce({
+      id: 'a1',
+      name: 'Admin',
+      email: 'admin@dev.local',
+      username: null,
+      staffIdentity: null,
+    });
+    await expect(svc.me('a1')).resolves.toMatchObject({
+      source: 'lamma',
+      email: 'admin@dev.local',
+    });
   });
 
   it('stats aggregates counts, status buckets, AI and Redis health', async () => {
@@ -82,7 +127,10 @@ describe('AdminService', () => {
       ]);
       const page = await svc.users('Tester', undefined, 2);
       expect(page).toEqual({
-        items: [{ id: 'a' }, { id: 'b' }],
+        items: [
+          { id: 'a', kind: 'player' },
+          { id: 'b', kind: 'player' },
+        ],
         nextCursor: 'b',
       });
       const args = prisma.user.findMany.mock.calls[0][0];
@@ -115,7 +163,9 @@ describe('AdminService', () => {
 
     it('user never selects secrets', async () => {
       prisma.user.findUnique.mockResolvedValue({ id: 'x' });
-      await svc.user('x');
+      prisma.quiz.groupBy.mockResolvedValue([{ status: 'LAB', _count: 2 }]);
+      const user = await svc.user('x');
+      expect(user.quizzesByStatus).toEqual({ LAB: 2 });
       const select = prisma.user.findUnique.mock.calls[0][0].select;
       expect(select.passwordHash).toBeUndefined();
       expect(select._count.select).toMatchObject({

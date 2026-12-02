@@ -161,6 +161,21 @@ describe('envValidationSchema', () => {
       expect(error).toBeUndefined();
     });
 
+    it('accepts the Architecto admin bridge with live URLs', () => {
+      const bridge = {
+        ARCHITECTO_JWKS_URL: 'https://api.archeticto.com/api/auth/jwks',
+        ARCHITECTO_ISSUER: 'https://www.archeticto.com',
+      };
+      expect(validate({ ...LIVE, ...bridge }).error).toBeUndefined();
+      expect(
+        validate({
+          ...LIVE,
+          ...bridge,
+          ARCHITECTO_JWKS_URL: 'http://localhost:3000/api/auth/jwks',
+        }).error,
+      ).toBeDefined();
+    });
+
     it('accepts Resend in place of SMTP', () => {
       const env: Record<string, unknown> = { ...LIVE, RESEND_API_KEY: 're_x' };
       delete env.SMTP_HOST;
@@ -173,6 +188,19 @@ describe('envValidationSchema', () => {
       delete env.SMTP_HOST;
       expect(validate(env).error?.message).toContain('SMTP_HOST');
     });
+  });
+
+  it('needs both halves of the Architecto admin bridge or neither', () => {
+    expect(
+      validate({ ARCHITECTO_JWKS_URL: 'http://localhost:3000/api/auth/jwks' })
+        .error?.message,
+    ).toContain('ARCHITECTO_ISSUER');
+    expect(
+      validate({
+        ARCHITECTO_JWKS_URL: 'http://localhost:3000/api/auth/jwks',
+        ARCHITECTO_ISSUER: 'http://localhost:3000',
+      }).error,
+    ).toBeUndefined();
   });
 
   it('keeps the development defaults outside production', () => {

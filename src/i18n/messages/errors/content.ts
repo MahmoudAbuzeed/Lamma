@@ -127,6 +127,22 @@ export const contentErrors = defineMessages({
     ar: 'منشئ الأنماط غير متاح حاليًا.',
     en: 'The mode builder is currently unavailable.',
   },
+  CATALOG_QUIZ_READONLY: {
+    'ar-EG':
+      'الكويز ده من الكتالوج: اتعدل في content/catalog/{slug}/quiz.json.',
+    ar: 'هذا الاختبار من الكتالوج: يُعدَّل في content/catalog/{slug}/quiz.json.',
+    en: 'This quiz comes from the catalogue; edit content/catalog/{slug}/quiz.json instead.',
+  },
+  DAILY_DAY_STARTED: {
+    'ar-EG': 'اليوم ده بدأ خلاص؛ غيّر كويز يوم جاي.',
+    ar: 'هذا اليوم بدأ بالفعل؛ غيّر اختبار يوم قادم.',
+    en: 'That day has started; change an upcoming day instead.',
+  },
+  QUIZ_NOT_LISTED: {
+    'ar-EG': 'الكويز لازم يكون منشور للكل الأول.',
+    ar: 'يجب أن يكون الاختبار منشورًا للجميع أولًا.',
+    en: 'The quiz must be published for everyone first.',
+  },
   QUIZ_NOT_FOUND: {
     'ar-EG': 'الكويز ده مش موجود.',
     ar: 'هذا الاختبار غير موجود.',
