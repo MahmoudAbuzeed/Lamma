@@ -1,14 +1,25 @@
 {
   "lang": "ar-EG",
   "drawCount": 10,
+  "exclude": {
+    "q965315189c47": "names the Wookiees where the Ewoks of Endor are meant",
+    "q2a92fc30da29": "the wording does not make sense",
+    "q1fc09a1326c1": "the 1977 Remi series was made by Tokyo Movie Shinsha, not Nippon Animation",
+    "q4fe9644ef97e": "its fact gives the wrong month of birth",
+    "q1214ff439bc6": "the first MP3 player sold was the MPMan F10, not the Diamond Rio"
+  },
   "topics": [
     {
       "slug": "topic-world-cup",
-      "title": "كأس العالم",
-      "description": "من أوروجواي 1930 لحد قطر 2022: أبطال وأهداف ولحظات ما تتنسيش.",
+      "title": "كأس العالم وأمم أفريقيا",
+      "description": "من أوروجواي 1930 لقطر 2022، ومن الكان 1957 لسبع نجوم الفراعنة.",
       "category": "sports",
       "subcategory": "football-world",
-      "tags": ["كورة", "كأس العالم"],
+      "tags": [
+        "كورة",
+        "كأس العالم",
+        "أمم أفريقيا"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "hosts": "Host countries and years of every edition from 1930 to 2022, firsts and oddities of each tournament",
@@ -27,8 +38,12 @@
       "description": "الكاس ذات الأذنين: نهائيات وريمونتادات وأساطير الليالي الأوروبية.",
       "category": "sports",
       "subcategory": "football-world",
-      "tags": ["كورة", "دوري الأبطال"],
+      "tags": [
+        "كورة",
+        "دوري الأبطال"
+      ],
       "status": "EDITOR_PICK",
+      "into": "topic-european-football",
       "subtopics": {
         "winners": "Winners by season and clubs with the most titles",
         "finals": "Famous finals and comebacks: Istanbul 2005, Manchester United 1999, Barcelona 6-1 PSG, final venues and scores",
@@ -46,8 +61,12 @@
       "description": "أقوى دوري في العالم: أبطال وهدافين وملاعب وليالي البريميرليج.",
       "category": "sports",
       "subcategory": "football-world",
-      "tags": ["كورة", "البريميرليج"],
+      "tags": [
+        "كورة",
+        "البريميرليج"
+      ],
       "status": "EDITOR_PICK",
+      "into": "topic-european-football",
       "subtopics": {
         "champions": "Premier League champions by season since 1992 and English champions before it",
         "scorers": "Golden Boot winners, all-time top scorers, goal records",
@@ -65,8 +84,12 @@
       "description": "ريال وبرشلونة والكلاسيكو، والليجا اللي طلّعت أحلى كورة.",
       "category": "sports",
       "subcategory": "football-world",
-      "tags": ["كورة", "الليجا"],
+      "tags": [
+        "كورة",
+        "الليجا"
+      ],
       "status": "EDITOR_PICK",
+      "into": "topic-european-football",
       "subtopics": {
         "real-madrid": "Real Madrid: history, titles, the Bernabeu, presidents, the Galacticos",
         "barcelona": "Barcelona: history, titles, Camp Nou, La Masia, the Guardiola era",
@@ -79,12 +102,30 @@
       }
     },
     {
-      "slug": "topic-football-legends",
-      "title": "أساطير الكرة",
-      "description": "ميسي ورونالدو ومارادونا وبيليه: مين عمل إيه وإمتى؟",
+      "slug": "topic-european-football",
+      "title": "الكرة الأوروبية",
+      "description": "دوري الأبطال والبريميرليج والليجا: أبطال وهدافين وليالي ما تتنسيش.",
       "category": "sports",
       "subcategory": "football-world",
-      "tags": ["كورة", "أساطير"],
+      "tags": [
+        "كورة",
+        "دوري الأبطال",
+        "البريميرليج",
+        "الليجا"
+      ],
+      "status": "FEATURED",
+      "subtopics": {}
+    },
+    {
+      "slug": "topic-football-legends",
+      "title": "أساطير الكرة",
+      "description": "ميسي ورونالدو ومارادونا وبيليه، والخطيب وأبو تريكة: مين عمل إيه وإمتى؟",
+      "category": "sports",
+      "subcategory": "football-world",
+      "tags": [
+        "كورة",
+        "أساطير"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "messi": "Lionel Messi: clubs, titles, records, famous goals and matches up to the 2022 World Cup",
@@ -103,8 +144,12 @@
       "description": "القمة والدوري والكاس وأفريقيا: تاريخ الكورة المصرية في أسئلة.",
       "category": "sports",
       "subcategory": "egyptian-league",
-      "tags": ["كورة", "الدوري المصري"],
+      "tags": [
+        "كورة",
+        "الدوري المصري"
+      ],
       "status": "FEATURED",
+      "into": "topic-football-legends",
       "subtopics": {
         "ahly-history": "Al Ahly: founding in 1907, titles, nicknames, presidents, famous seasons",
         "zamalek-history": "Zamalek: founding in 1911, earlier names, titles, nicknames, famous seasons",
@@ -122,8 +167,13 @@
       "description": "الفراعنة والسبع نجوم، وحكايات الكان من 1957.",
       "category": "sports",
       "subcategory": "national-teams",
-      "tags": ["كورة", "المنتخب", "أمم أفريقيا"],
+      "tags": [
+        "كورة",
+        "المنتخب",
+        "أمم أفريقيا"
+      ],
       "status": "EDITOR_PICK",
+      "into": "topic-world-cup",
       "subtopics": {
         "afcon-history": "Africa Cup of Nations: hosts, winners and finals from 1957",
         "egypt-titles": "Egypt's seven titles: 1957, 1959, 1986, 1998, 2006, 2008, 2010: finals, scorers, coaches",
@@ -141,7 +191,10 @@
       "description": "مش كورة وبس: أولمبياد وتنس وسلة واسكواش وفورمولا 1.",
       "category": "sports",
       "subcategory": "other-sports",
-      "tags": ["رياضة", "أولمبياد"],
+      "tags": [
+        "رياضة",
+        "أولمبياد"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "olympics-history": "Olympic Games: ancient origins, host cities, the rings, the flame, firsts",
@@ -160,7 +213,10 @@
       "description": "محافظات ومدن ونيل وصحرا: تعرف بلدك قد إيه؟",
       "category": "geography",
       "subcategory": "egypt",
-      "tags": ["مصر", "جغرافيا"],
+      "tags": [
+        "مصر",
+        "جغرافيا"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "governorates": "Governorates of Egypt, their capitals and what each is known for",
@@ -179,7 +235,10 @@
       "description": "22 دولة من المحيط للخليج: عواصم ومدن وعملات وحكايات.",
       "category": "geography",
       "subcategory": "arab-world",
-      "tags": ["الوطن العربي", "جغرافيا"],
+      "tags": [
+        "الوطن العربي",
+        "جغرافيا"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "capitals-cities": "Capitals and major cities of the Arab countries and what each is famous for",
@@ -198,7 +257,10 @@
       "description": "عاصمة أستراليا سيدني؟ فكّر تاني. عواصم من كل قارة.",
       "category": "geography",
       "subcategory": "capitals",
-      "tags": ["عواصم", "جغرافيا"],
+      "tags": [
+        "عواصم",
+        "جغرافيا"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "europe": "Capitals of European countries",
@@ -217,7 +279,10 @@
       "description": "القارة السمرا: 54 دولة، أطول نهر، أكبر صحرا، وحكايات كتير.",
       "category": "geography",
       "subcategory": "world",
-      "tags": ["أفريقيا", "جغرافيا"],
+      "tags": [
+        "أفريقيا",
+        "جغرافيا"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "countries": "African countries, capitals and where they lie on the continent",
@@ -236,7 +301,10 @@
       "description": "من لشبونة لموسكو: دول ومدن وأنهار ومعالم القارة العجوز.",
       "category": "geography",
       "subcategory": "world",
-      "tags": ["أوروبا", "جغرافيا"],
+      "tags": [
+        "أوروبا",
+        "جغرافيا"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "countries": "European countries, capitals and neighbours",
@@ -255,7 +323,10 @@
       "description": "أكبر قارة في الدنيا: من اليابان لتركيا ومن سيبيريا للمالديف.",
       "category": "geography",
       "subcategory": "world",
-      "tags": ["آسيا", "جغرافيا"],
+      "tags": [
+        "آسيا",
+        "جغرافيا"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "countries": "Asian countries, capitals and neighbours",
@@ -274,7 +345,11 @@
       "description": "من ألاسكا للأرجنتين، وعدّي على أستراليا في السكة.",
       "category": "geography",
       "subcategory": "world",
-      "tags": ["أمريكا", "أستراليا", "جغرافيا"],
+      "tags": [
+        "أمريكا",
+        "أستراليا",
+        "جغرافيا"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "usa": "The United States: states, cities, landmarks and nature",
@@ -293,7 +368,10 @@
       "description": "أطول وأعلى وأعمق: جغرافيا الطبيعة من غير حدود ودول.",
       "category": "geography",
       "subcategory": "world",
-      "tags": ["طبيعة", "جغرافيا"],
+      "tags": [
+        "طبيعة",
+        "جغرافيا"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "rivers": "Rivers of the world: where they rise, where they end, countries they cross",
@@ -312,7 +390,10 @@
       "description": "أهرامات وأبراج وقصور: لفّ الدنيا وأنت قاعد.",
       "category": "geography",
       "subcategory": "world",
-      "tags": ["معالم", "سياحة"],
+      "tags": [
+        "معالم",
+        "سياحة"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "ancient-wonders": "The seven wonders of the ancient world: where they stood, who built them, what happened to them",
@@ -331,7 +412,10 @@
       "description": "ملوك وأهرامات ومومياوات: 3000 سنة حضارة في أسئلة.",
       "category": "history",
       "subcategory": "ancient-egypt",
-      "tags": ["فراعنة", "تاريخ مصر"],
+      "tags": [
+        "فراعنة",
+        "تاريخ مصر"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "pharaohs": "Pharaohs and dynasties: Narmer, Djoser, Khufu, Thutmose III, Akhenaten, Tutankhamun, Ramesses II",
@@ -350,7 +434,9 @@
       "description": "من محمد علي لحرب أكتوبر: الحكايات اللي عملت مصر النهارده.",
       "category": "history",
       "subcategory": "modern-arab",
-      "tags": ["تاريخ مصر"],
+      "tags": [
+        "تاريخ مصر"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "muhammad-ali": "Muhammad Ali and his dynasty: reforms, wars, rulers up to King Farouk",
@@ -369,7 +455,9 @@
       "description": "خلفاء ودول ومعارك وعلماء: 14 قرن من التاريخ.",
       "category": "history",
       "subcategory": "islamic-history",
-      "tags": ["تاريخ إسلامي"],
+      "tags": [
+        "تاريخ إسلامي"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "rashidun": "The Rashidun caliphs: order, years, conquests, events",
@@ -388,7 +476,10 @@
       "description": "حربين غيّروا شكل العالم: تحالفات ومعارك وقادة.",
       "category": "history",
       "subcategory": "world-history",
-      "tags": ["تاريخ", "حروب"],
+      "tags": [
+        "تاريخ",
+        "حروب"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "ww1-causes": "World War I: causes, alliances, how it started in 1914",
@@ -407,7 +498,10 @@
       "description": "بابل وأثينا وروما والصين: مين اخترع إيه قبل آلاف السنين؟",
       "category": "history",
       "subcategory": "world-history",
-      "tags": ["حضارات", "تاريخ"],
+      "tags": [
+        "حضارات",
+        "تاريخ"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "mesopotamia": "Mesopotamia: Sumer, Babylon, Assyria, Hammurabi, cuneiform, the Hanging Gardens",
@@ -426,7 +520,10 @@
       "description": "قادة وعلماء ومستكشفين: مين هو صاحب الإنجاز؟",
       "category": "history",
       "subcategory": "world-history",
-      "tags": ["شخصيات", "تاريخ"],
+      "tags": [
+        "شخصيات",
+        "تاريخ"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "conquerors": "Conquerors and kings: Alexander, Julius Caesar, Genghis Khan, Napoleon, Saladin",
@@ -445,7 +542,10 @@
       "description": "مين اخترع التليفون؟ وإمتى طار أول إنسان؟ حكايات الاختراعات.",
       "category": "history",
       "subcategory": "world-history",
-      "tags": ["اختراعات", "علوم"],
+      "tags": [
+        "اختراعات",
+        "علوم"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "everyday": "Everyday inventions: the light bulb, the zip, the pen, glasses, the fridge, the watch",
@@ -464,7 +564,10 @@
       "description": "كواكب ونجوم وثقوب سودا: اطلع برّه الأرض شوية.",
       "category": "science",
       "subcategory": "space",
-      "tags": ["فضاء", "علوم"],
+      "tags": [
+        "فضاء",
+        "علوم"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "planets": "The planets of the solar system: order, sizes, moons, features",
@@ -483,7 +586,10 @@
       "description": "206 عضمة وقلب بيدق 100 ألف مرة في اليوم: تعرف جسمك؟",
       "category": "science",
       "subcategory": "biology",
-      "tags": ["جسم الإنسان", "علوم"],
+      "tags": [
+        "جسم الإنسان",
+        "علوم"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "bones-muscles": "Bones, joints and muscles",
@@ -502,7 +608,10 @@
       "description": "أسرع وأكبر وأغرب: حيوانات البر والبحر والجو.",
       "category": "science",
       "subcategory": "biology",
-      "tags": ["حيوانات", "علوم"],
+      "tags": [
+        "حيوانات",
+        "علوم"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "mammals": "Mammals: families, habits and features",
@@ -521,7 +630,10 @@
       "description": "براكين وديناصورات وغابات ومطر: الدنيا شغّالة إزاي؟",
       "category": "science",
       "subcategory": "biology",
-      "tags": ["طبيعة", "بيئة"],
+      "tags": [
+        "طبيعة",
+        "بيئة"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "plants": "Plants and trees: parts, photosynthesis, famous species",
@@ -540,7 +652,10 @@
       "description": "ذرّات وقوى وكهربا: العلم اللي ورا كل حاجة حواليك.",
       "category": "science",
       "subcategory": "physics-chemistry",
-      "tags": ["فيزياء", "كيمياء"],
+      "tags": [
+        "فيزياء",
+        "كيمياء"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "elements": "Elements, symbols and the periodic table",
@@ -559,7 +674,10 @@
       "description": "من أول كمبيوتر لحد الموبايل اللي في إيدك.",
       "category": "science",
       "subcategory": "technology",
-      "tags": ["تكنولوجيا", "إنترنت"],
+      "tags": [
+        "تكنولوجيا",
+        "إنترنت"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "hardware": "Computer parts and how they work: CPU, RAM, storage, screens, ports",
@@ -578,7 +696,10 @@
       "description": "فيتامينات وأمراض وإسعافات: معلومات تنفعك بجد.",
       "category": "science",
       "subcategory": "medicine",
-      "tags": ["صحة", "طب"],
+      "tags": [
+        "صحة",
+        "طب"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "diseases": "Common diseases, their causes and how they spread",
@@ -593,11 +714,15 @@
     },
     {
       "slug": "topic-egyptian-cinema",
-      "title": "السينما المصرية",
-      "description": "من الأبيض وإسود لأفلام العيد: نجوم وإفيهات وحكايات.",
+      "title": "السينما والمسرح والدراما المصرية",
+      "description": "من الأبيض وإسود لمدرسة المشاغبين ومسلسلات رمضان: نجوم وحكايات.",
       "category": "movies",
       "subcategory": "egyptian-cinema",
-      "tags": ["أفلام", "سينما مصرية"],
+      "tags": [
+        "أفلام",
+        "مسرح",
+        "مسلسلات"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "classics": "Black-and-white classics: Faten Hamama, Omar Sharif, Ismail Yassin, Rushdy Abaza, Shadia, Abdel Halim's films",
@@ -616,8 +741,12 @@
       "description": "مدرسة المشاغبين والعيال كبرت: مسرحيات حافظينها صم.",
       "category": "movies",
       "subcategory": "quotes",
-      "tags": ["مسرح", "كوميديا"],
+      "tags": [
+        "مسرح",
+        "كوميديا"
+      ],
       "status": "EDITOR_PICK",
+      "into": "topic-egyptian-cinema",
       "subtopics": {
         "plays": "Famous plays and their casts: Madraset El Moshaghbeen, El Eyal Kebret, Shahed Mashafsh Haga, El Wad Sayed El Shaghal, Raya w Sekina, Sok Ala Banatak, El Motazawegoon",
         "stars": "Comedy stars: Fouad El Mohandes, Abdel Moneim Madbouly, Samir Ghanem, Mohamed Sobhy, Said Saleh, Younes Shalaby, Shwikar",
@@ -635,7 +764,10 @@
       "description": "أوسكار وأفلام كسّرت الدنيا: مين مثّل إيه ومين أخرجه؟",
       "category": "movies",
       "subcategory": "hollywood",
-      "tags": ["أفلام", "هوليوود"],
+      "tags": [
+        "أفلام",
+        "هوليوود"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "oscars": "The Oscars: history, records, famous winners up to 2020",
@@ -650,11 +782,15 @@
     },
     {
       "slug": "topic-disney-pixar",
-      "title": "ديزني وبيكسار",
-      "description": "سيمبا ونيمو وإلسا: أفلام الكرتون اللي كبرنا عليها.",
+      "title": "ديزني وكرتون زمان",
+      "description": "سيمبا ونيمو وكابتن ماجد وبكار: الكرتون اللي كبرنا عليه.",
       "category": "movies",
       "subcategory": "animation",
-      "tags": ["كرتون", "ديزني"],
+      "tags": [
+        "كرتون",
+        "ديزني",
+        "سبيستون"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "classics": "Disney classics from Snow White to The Jungle Book",
@@ -673,7 +809,10 @@
       "description": "أبطال خارقين وأشرار وقوى: مين أقوى ومين هو مين؟",
       "category": "movies",
       "subcategory": "hollywood",
-      "tags": ["أبطال خارقين", "مارفل"],
+      "tags": [
+        "أبطال خارقين",
+        "مارفل"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "avengers": "The Avengers and the Marvel films up to Endgame: plots, characters, the Infinity Stones",
@@ -692,7 +831,10 @@
       "description": "هاري بوتر وسيد الخواتم وحرب النجوم: حافظ الأجزاء كلها؟",
       "category": "movies",
       "subcategory": "hollywood",
-      "tags": ["أفلام", "هاري بوتر"],
+      "tags": [
+        "أفلام",
+        "هاري بوتر"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "harry-potter": "Harry Potter: characters, houses, spells, creatures, plots of the books and films",
@@ -711,8 +853,12 @@
       "description": "ليالي الحلمية ورأفت الهجان ولن أعيش في جلباب أبي: فاكرهم؟",
       "category": "television",
       "subcategory": "ramadan-series",
-      "tags": ["مسلسلات", "دراما"],
+      "tags": [
+        "مسلسلات",
+        "دراما"
+      ],
       "status": "FEATURED",
+      "into": "topic-egyptian-cinema",
       "subtopics": {
         "classics": "Classics: Layali El Helmeya, Raafat El Haggan, El Mal w El Banoon, El Shahd w El Demoua, Arabesque, Zizinia",
         "nineties": "The 1990s and 2000s: Lan Aeesh fi Gelbab Abi, Yawmeyat Wanees, Aelat El Hag Metwally, El Daw El Shared, Hadith El Sabah w El Masaa",
@@ -730,7 +876,10 @@
       "description": "فريندز وبريكنج باد وجيم أوف ثرونز: مين شاف أكتر؟",
       "category": "television",
       "subcategory": "international-series",
-      "tags": ["مسلسلات", "أجنبي"],
+      "tags": [
+        "مسلسلات",
+        "أجنبي"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "sitcoms": "Friends, The Office, How I Met Your Mother, The Big Bang Theory, Seinfeld",
@@ -749,8 +898,12 @@
       "description": "الست وحليم وعبد الوهاب وفيروز: مين غنّى إيه؟",
       "category": "music",
       "subcategory": "arabic-classics",
-      "tags": ["طرب", "أغاني"],
+      "tags": [
+        "طرب",
+        "أغاني"
+      ],
       "status": "FEATURED",
+      "into": "topic-world-music",
       "subtopics": {
         "umm-kulthum": "Umm Kulthum: songs, poets, composers, life",
         "abdel-halim": "Abdel Halim Hafez: songs, films, composers, life",
@@ -768,8 +921,12 @@
       "description": "من عمرو دياب للتسعينات لحد أغاني الأفراح: كمّل الأغنية!",
       "category": "music",
       "subcategory": "arabic-pop",
-      "tags": ["أغاني", "بوب"],
+      "tags": [
+        "أغاني",
+        "بوب"
+      ],
       "status": "EDITOR_PICK",
+      "into": "topic-world-music",
       "subtopics": {
         "amr-diab": "Amr Diab: albums, songs, years, firsts",
         "nineties": "Stars of the 1990s: Mohamed Fouad, Hisham Abbas, Mostafa Amar, Ehab Tawfik, Hamid El Shaeri, Hakim",
@@ -783,11 +940,15 @@
     },
     {
       "slug": "topic-world-music",
-      "title": "الموسيقى العالمية",
-      "description": "مايكل جاكسون والبيتلز وموتسارت: مزيكا من كل الدنيا.",
+      "title": "موسيقى وأغاني",
+      "description": "من أم كلثوم وحليم لمايكل جاكسون والبيتلز: مزيكا من كل الدنيا.",
       "category": "music",
       "subcategory": "western",
-      "tags": ["موسيقى", "أجنبي"],
+      "tags": [
+        "موسيقى",
+        "أغاني",
+        "طرب"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "pop-legends": "Michael Jackson, Madonna, Whitney Houston, Elvis Presley, ABBA",
@@ -806,7 +967,9 @@
       "description": "ناروتو وون بيس ودراغون بول: أوتاكو بجد ولا لسه؟",
       "category": "entertainment",
       "subcategory": "anime",
-      "tags": ["أنمي"],
+      "tags": [
+        "أنمي"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "naruto": "Naruto and Naruto Shippuden: characters, villages, jutsu, arcs",
@@ -825,8 +988,12 @@
       "description": "كابتن ماجد وبكار وتوم وجيري: طفولتنا كلها هنا.",
       "category": "movies",
       "subcategory": "animation",
-      "tags": ["كرتون", "سبيستون"],
+      "tags": [
+        "كرتون",
+        "سبيستون"
+      ],
       "status": "EDITOR_PICK",
+      "into": "topic-disney-pixar",
       "subtopics": {
         "spacetoon": "Classics of Spacetoon under their Arabic names: Ahd Al Asdiqaa, Remi, Sally, Dai Al Shujaa, Al Muhaqiq Conan, Abtal Al Digital",
         "captain-majid": "Captain Majid and sports anime: Slam Dunk, Al Hadaf, Kabamaru",
@@ -844,7 +1011,10 @@
       "description": "من أتاري وماريو لحد بلايستيشن وفورتنايت.",
       "category": "gaming",
       "subcategory": "console-pc",
-      "tags": ["ألعاب", "جيمز"],
+      "tags": [
+        "ألعاب",
+        "جيمز"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "nintendo": "Mario, Zelda, Pokemon and Nintendo's consoles",
@@ -859,11 +1029,15 @@
     },
     {
       "slug": "topic-arabic-literature",
-      "title": "الأدب العربي",
-      "description": "المتنبي ونجيب محفوظ وطه حسين: مين كتب إيه؟",
+      "title": "الأدب العربي والأمثال",
+      "description": "المتنبي ونجيب محفوظ وأمثال جدتك: مين كتب إيه ومين قال إيه؟",
       "category": "literature",
       "subcategory": "arabic-novels",
-      "tags": ["أدب", "شعر"],
+      "tags": [
+        "أدب",
+        "شعر",
+        "أمثال"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "mahfouz": "Naguib Mahfouz: novels, characters, the trilogy, the Nobel Prize",
@@ -882,7 +1056,10 @@
       "description": "شكسبير وتولستوي وأجاثا كريستي: روايات لفّت الدنيا.",
       "category": "literature",
       "subcategory": "world-literature",
-      "tags": ["أدب", "روايات"],
+      "tags": [
+        "أدب",
+        "روايات"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "shakespeare": "Shakespeare: plays, characters, famous lines",
@@ -901,8 +1078,12 @@
       "description": "اللي ما يعرفش يقول عدس: كمّل المثل وقول معناه.",
       "category": "literature",
       "subcategory": "proverbs",
-      "tags": ["أمثال", "تراث"],
+      "tags": [
+        "أمثال",
+        "تراث"
+      ],
       "status": "EDITOR_PICK",
+      "into": "topic-arabic-literature",
       "subtopics": {
         "complete": "Complete the well-known Egyptian proverb: the missing word or half",
         "meaning": "What a well-known Egyptian proverb means, or when it is said",
@@ -920,7 +1101,10 @@
       "description": "مرادفات وأضداد وجموع ونحو: لغة الضاد مش سهلة!",
       "category": "language",
       "subcategory": "fusha",
-      "tags": ["لغة عربية", "نحو"],
+      "tags": [
+        "لغة عربية",
+        "نحو"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "synonyms": "Synonyms of Arabic words",
@@ -939,7 +1123,10 @@
       "description": "معاني كلمات وقواعد وتعبيرات: إنجليزيك عامل إيه؟",
       "category": "language",
       "subcategory": "english",
-      "tags": ["إنجليزي", "لغات"],
+      "tags": [
+        "إنجليزي",
+        "لغات"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "vocabulary": "The Arabic meaning of an English word, from easy to advanced",
@@ -958,8 +1145,12 @@
       "description": "كشري ومنسف وكسكسي: سفرة عربية كاملة.",
       "category": "food",
       "subcategory": "egyptian-food",
-      "tags": ["أكل", "مطبخ"],
+      "tags": [
+        "أكل",
+        "مطبخ"
+      ],
       "status": "FEATURED",
+      "into": "topic-world-food",
       "subtopics": {
         "egyptian-dishes": "Egyptian dishes and what goes in them",
         "egyptian-sweets": "Egyptian sweets and drinks",
@@ -973,11 +1164,15 @@
     },
     {
       "slug": "topic-world-food",
-      "title": "مطابخ العالم",
-      "description": "بيتزا وسوشي وتاكو: الأكلة دي من أنهي بلد؟",
+      "title": "أكل ومطابخ",
+      "description": "كشري ومنسف وبيتزا وسوشي: الأكلة دي من أنهي بلد وبتتعمل من إيه؟",
       "category": "food",
       "subcategory": "world-cuisine",
-      "tags": ["أكل", "مطابخ العالم"],
+      "tags": [
+        "أكل",
+        "مطبخ",
+        "مطابخ العالم"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "italian": "Italian food: pasta shapes, pizzas, cheeses, desserts",
@@ -996,7 +1191,9 @@
       "description": "شوية من كل حاجة: اللي بيعرف كل حاجة يتفضل.",
       "category": "miscellaneous",
       "subcategory": "general-knowledge",
-      "tags": ["معلومات عامة"],
+      "tags": [
+        "معلومات عامة"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "science": "General science questions",
@@ -1015,7 +1212,10 @@
       "description": "مين صاحب الشركة دي؟ ومن أنهي بلد؟",
       "category": "miscellaneous",
       "subcategory": "business",
-      "tags": ["شركات", "ماركات"],
+      "tags": [
+        "شركات",
+        "ماركات"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "tech": "Tech companies: founders, founding years, first products",
@@ -1034,7 +1234,10 @@
       "description": "ماركات وموديلات وموتورات: بتفهم في العربيات؟",
       "category": "miscellaneous",
       "subcategory": "cars",
-      "tags": ["سيارات", "عربيات"],
+      "tags": [
+        "سيارات",
+        "عربيات"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "brands-countries": "Car brands and their countries",
@@ -1053,7 +1256,10 @@
       "description": "الين عملة مين؟ ومين اخترع الفلوس أصلاً؟",
       "category": "miscellaneous",
       "subcategory": "business",
-      "tags": ["عملات", "اقتصاد"],
+      "tags": [
+        "عملات",
+        "اقتصاد"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "currencies": "Currencies of the countries of the world",
@@ -1072,7 +1278,10 @@
       "description": "معلومات مش هتصدقها، بس كلها حقيقية.",
       "category": "just-for-fun",
       "subcategory": "this-or-that",
-      "tags": ["غرايب", "معلومات"],
+      "tags": [
+        "غرايب",
+        "معلومات"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "animals": "Surprising but well-established facts about animals",
@@ -1091,7 +1300,11 @@
       "description": "شغّل مخك: ألغاز وأرقام وحسبة برما.",
       "category": "just-for-fun",
       "subcategory": "riddles",
-      "tags": ["فوازير", "ألغاز", "حساب"],
+      "tags": [
+        "فوازير",
+        "ألغاز",
+        "حساب"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "arithmetic": "Mental arithmetic: sums, products, percentages, fractions with one exact answer",
@@ -1110,7 +1323,10 @@
       "description": "فانوس وكحك ومسحراتي: عادات وحكايات المواسم.",
       "category": "holidays",
       "subcategory": "ramadan",
-      "tags": ["رمضان", "العيد"],
+      "tags": [
+        "رمضان",
+        "العيد"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "egypt-customs": "Ramadan customs in Egypt: the lantern, the cannon, the mesaharaty, the tables of mercy",
@@ -1129,7 +1345,10 @@
       "description": "سور وأجزاء وقصص: معلومات عن كتاب الله.",
       "category": "religion",
       "subcategory": "quran",
-      "tags": ["قرآن", "دين"],
+      "tags": [
+        "قرآن",
+        "دين"
+      ],
       "status": "EDITOR_PICK",
       "strict": true,
       "subtopics": {
@@ -1149,7 +1368,10 @@
       "description": "من المولد للهجرة لفتح مكة: سيرة النبي ﷺ.",
       "category": "religion",
       "subcategory": "seerah",
-      "tags": ["سيرة", "دين"],
+      "tags": [
+        "سيرة",
+        "دين"
+      ],
       "status": "EDITOR_PICK",
       "strict": true,
       "subtopics": {
@@ -1169,7 +1391,10 @@
       "description": "من آدم لعيسى عليهم السلام: قصص وعِبر.",
       "category": "religion",
       "subcategory": "general-religion",
-      "tags": ["قصص الأنبياء", "دين"],
+      "tags": [
+        "قصص الأنبياء",
+        "دين"
+      ],
       "status": "EDITOR_PICK",
       "strict": true,
       "subtopics": {
@@ -1189,7 +1414,10 @@
       "description": "زيوس وهرقل وميدوسا: آلهة وأبطال ووحوش من زمان أوي.",
       "category": "history",
       "subcategory": "world-history",
-      "tags": ["أساطير", "اليونان"],
+      "tags": [
+        "أساطير",
+        "اليونان"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "olympians": "The twelve Olympian gods: domains, symbols, family ties",
@@ -1208,7 +1436,10 @@
       "description": "تي ريكس وصحابه: الوحوش اللي حكمت الأرض قبلنا بملايين السنين.",
       "category": "science",
       "subcategory": "biology",
-      "tags": ["ديناصورات", "علوم"],
+      "tags": [
+        "ديناصورات",
+        "علوم"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "meat-eaters": "Meat-eating dinosaurs: Tyrannosaurus, Velociraptor, Spinosaurus, Allosaurus, Giganotosaurus",
@@ -1227,7 +1458,10 @@
       "description": "ساموراي وسوشي وقطارات طلقة: بلد الشمس المشرقة.",
       "category": "geography",
       "subcategory": "world",
-      "tags": ["اليابان", "جغرافيا"],
+      "tags": [
+        "اليابان",
+        "جغرافيا"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "geography": "Geography of Japan: islands, cities, mountains, regions",
@@ -1246,7 +1480,10 @@
       "description": "50 ولاية ورؤساء وهوليوود وناسا: بلاد العم سام.",
       "category": "geography",
       "subcategory": "world",
-      "tags": ["أمريكا", "جغرافيا"],
+      "tags": [
+        "أمريكا",
+        "جغرافيا"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "states": "States, their capitals, nicknames and biggest cities",
@@ -1265,7 +1502,10 @@
       "description": "الموناليزا وبيكاسو والأهرامات: لوحات وتماثيل ومباني خالدة.",
       "category": "miscellaneous",
       "subcategory": "general-knowledge",
-      "tags": ["فن", "رسم"],
+      "tags": [
+        "فن",
+        "رسم"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "renaissance": "The Renaissance: Leonardo, Michelangelo, Raphael, Botticelli and their works",
@@ -1284,7 +1524,10 @@
       "description": "هوجوورتس والتعاويذ والكويدتش: للسحرة بس، العامة برّه.",
       "category": "movies",
       "subcategory": "hollywood",
-      "tags": ["هاري بوتر", "أفلام"],
+      "tags": [
+        "هاري بوتر",
+        "أفلام"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "characters": "Characters: students, teachers, families and who is related to whom",
@@ -1303,7 +1546,10 @@
       "description": "من قرية الورق لحرب النينجا الرابعة: داتيبايو!",
       "category": "entertainment",
       "subcategory": "anime",
-      "tags": ["أنمي", "ناروتو"],
+      "tags": [
+        "أنمي",
+        "ناروتو"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "team-7": "Naruto, Sasuke, Sakura and Kakashi: abilities, history, bonds",
@@ -1322,7 +1568,10 @@
       "description": "قبعة القش وفواكه الشيطان: مين هيبقى ملك القراصنة؟",
       "category": "entertainment",
       "subcategory": "anime",
-      "tags": ["أنمي", "ون بيس"],
+      "tags": [
+        "أنمي",
+        "ون بيس"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "straw-hats": "The Straw Hat crew: roles, dreams, pasts, abilities",
@@ -1341,7 +1590,10 @@
       "description": "أندرتيكر وذا روك وجون سينا: حلبات ما تتنسيش.",
       "category": "sports",
       "subcategory": "other-sports",
-      "tags": ["مصارعة", "WWE"],
+      "tags": [
+        "مصارعة",
+        "WWE"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "legends": "Legends: Hulk Hogan, The Undertaker, Stone Cold, The Rock, Shawn Michaels, Bret Hart, Ric Flair",
@@ -1360,7 +1612,10 @@
       "description": "أرقام وأشكال وعلماء: الرياضة مش مرعبة زي ما فاكر.",
       "category": "science",
       "subcategory": "physics-chemistry",
-      "tags": ["رياضيات", "أرقام"],
+      "tags": [
+        "رياضيات",
+        "أرقام"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "numbers": "Kinds of numbers: primes, even and odd, squares, factors, Roman numerals",
@@ -1379,7 +1634,11 @@
       "description": "سلالات وطباع وحقايق غريبة عن أحسن صحاب الإنسان.",
       "category": "science",
       "subcategory": "biology",
-      "tags": ["قطط", "كلاب", "حيوانات أليفة"],
+      "tags": [
+        "قطط",
+        "كلاب",
+        "حيوانات أليفة"
+      ],
       "status": "FEATURED",
       "subtopics": {
         "cat-breeds": "Cat breeds: where they come from and what marks them",
@@ -1398,7 +1657,11 @@
       "description": "بطولات القارات: مين رفع الكاس في أوروبا وأمريكا الجنوبية؟",
       "category": "sports",
       "subcategory": "national-teams",
-      "tags": ["كورة", "اليورو", "كوبا أمريكا"],
+      "tags": [
+        "كورة",
+        "اليورو",
+        "كوبا أمريكا"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "euro-winners": "European Championship winners, hosts and finals from 1960 to 2020",
@@ -1417,7 +1680,11 @@
       "description": "يوفنتوس وميلان وبايرن وباريس: الكالتشيو والبوندسليجا وأخواتهم.",
       "category": "sports",
       "subcategory": "football-world",
-      "tags": ["كورة", "الكالتشيو", "البوندسليجا"],
+      "tags": [
+        "كورة",
+        "الكالتشيو",
+        "البوندسليجا"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "juventus": "Juventus: history, titles, legends, stadium",
@@ -1436,7 +1703,10 @@
       "description": "أنهي بلد بتتكلم إيه؟ وكلمة شكرا بتتقال إزاي حوالين الدنيا؟",
       "category": "language",
       "subcategory": "word-games",
-      "tags": ["لغات", "كلمات"],
+      "tags": [
+        "لغات",
+        "كلمات"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "countries": "Official languages of the countries of the world",
@@ -1455,7 +1725,11 @@
       "description": "من التيتانيك للكونكورد: كل اللي بيتحرك في البر والبحر والجو.",
       "category": "miscellaneous",
       "subcategory": "cars",
-      "tags": ["طيارات", "سفن", "قطارات"],
+      "tags": [
+        "طيارات",
+        "سفن",
+        "قطارات"
+      ],
       "status": "EDITOR_PICK",
       "subtopics": {
         "planes": "Aeroplanes: how they fly, famous models, makers",
