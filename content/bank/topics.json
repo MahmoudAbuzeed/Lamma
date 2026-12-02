@@ -6,7 +6,26 @@
     "q2a92fc30da29": "the wording does not make sense",
     "q1fc09a1326c1": "the 1977 Remi series was made by Tokyo Movie Shinsha, not Nippon Animation",
     "q4fe9644ef97e": "its fact gives the wrong month of birth",
-    "q1214ff439bc6": "the first MP3 player sold was the MPMan F10, not the Diamond Rio"
+    "q1214ff439bc6": "the first MP3 player sold was the MPMan F10, not the Diamond Rio",
+    "qfb5a1476d169": "about an alcoholic drink, which does not suit this app",
+    "q12652a9a59dc": "about an alcoholic drink, which does not suit this app",
+    "q19a1d92373a5": "about an alcoholic drink, which does not suit this app",
+    "q3059d5110d35": "about an alcoholic drink, which does not suit this app",
+    "q4f6ce9973e09": "about an alcoholic drink, which does not suit this app",
+    "qcf13783323d1": "about an alcoholic drink, which does not suit this app",
+    "q25f77752c2c3": "about an alcoholic drink, which does not suit this app",
+    "q1e596cf51fea": "about an alcoholic drink, which does not suit this app",
+    "q4331c97c4278": "about an alcoholic drink, which does not suit this app",
+    "q7f8e4f50ecb6": "about an alcoholic drink, which does not suit this app",
+    "q8c083f07797d": "about an alcoholic drink, which does not suit this app",
+    "q9ebfb0d45312": "about an alcoholic drink, which does not suit this app",
+    "q743713530ff8": "about an alcoholic drink, which does not suit this app",
+    "q356f523fdb71": "about an alcoholic drink, which does not suit this app",
+    "q836f5d975a9b": "about an alcoholic drink, which does not suit this app",
+    "qccdc9bbc1589": "about an alcoholic drink, which does not suit this app",
+    "q57b102146b0f": "about an alcoholic drink, which does not suit this app",
+    "q88a8f66e2b73": "about an alcoholic drink, which does not suit this app",
+    "qd88784002a3d": "about an alcoholic drink, which does not suit this app"
   },
   "topics": [
     {
@@ -1551,6 +1570,7 @@
         "ناروتو"
       ],
       "status": "EDITOR_PICK",
+      "into": "topic-naruto-one-piece",
       "subtopics": {
         "team-7": "Naruto, Sasuke, Sakura and Kakashi: abilities, history, bonds",
         "villages": "The hidden villages, the Kage and the nations",
@@ -1573,6 +1593,7 @@
         "ون بيس"
       ],
       "status": "EDITOR_PICK",
+      "into": "topic-naruto-one-piece",
       "subtopics": {
         "straw-hats": "The Straw Hat crew: roles, dreams, pasts, abilities",
         "devil-fruits": "Devil fruits: kinds, famous fruits and who ate them",
@@ -1583,6 +1604,20 @@
         "marines-warlords": "The Marines, the Seven Warlords, the Four Emperors and the World Government",
         "world": "The world of One Piece: the seas, the islands, haki, bounties, ships, the author"
       }
+    },
+    {
+      "slug": "topic-naruto-one-piece",
+      "title": "ناروتو وون بيس",
+      "description": "قرية الورق وقبعة القش: أشهر اتنين أنمي في أسئلة للمعجبين بجد.",
+      "category": "entertainment",
+      "subcategory": "anime",
+      "tags": [
+        "أنمي",
+        "ناروتو",
+        "ون بيس"
+      ],
+      "status": "EDITOR_PICK",
+      "subtopics": {}
     },
     {
       "slug": "topic-wwe",

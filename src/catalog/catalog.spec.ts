@@ -544,10 +544,12 @@ describe('the launch catalogue in content/catalog', () => {
   it('gives every topic a pool worth coming back to', () => {
     // A round is ten questions and a player meets a question three times at
     // most: 300 questions are thirty rounds before anything repeats.
-    const thin = entries
-      .filter((e) => e.file.drawCount != null && e.doc.items.length < 300)
+    const topics = entries.filter((e) => e.file.drawCount != null);
+    const thin = topics
+      .filter((e) => e.doc.items.length < 300)
       .map((e) => `${e.slug}: ${e.doc.items.length}`);
     expect(thin).toEqual([]);
+    expect(topics.length).toBeGreaterThanOrEqual(50);
   });
 
   it('never reuses a slug across languages or titles twice in one language', () => {

@@ -279,9 +279,28 @@ interface Asked {
 }
 
 /**
- * Every usable question of every topic, without repeats: the same text, or
+ * One fact asked from both ends: «ما عاصمة فرنسا؟ باريس» and «باريس عاصمة أي
+ * دولة؟ فرنسا». Each answer stands in the other question and the rest of the
+ * two questions agrees: two shared words, or one when both are short. That
+ * keeps «برج القاهرة في أي دولة؟ مصر» apart from «ما عاصمة مصر؟ القاهرة».
+ */
+function mirrored(a: Asked, b: Asked): boolean {
+  const within = (words: Set<string>, text: Set<string>) =>
+    [...words].every((w) => text.has(w));
+  if (!within(a.answer, b.question) || !within(b.answer, a.question))
+    return false;
+  const shared = [...a.question].filter(
+    (w) => b.question.has(w) && !a.answer.has(w) && !b.answer.has(w),
+  ).length;
+  const short = a.question.size <= 4 && b.question.size <= 4;
+  return shared >= 2 || (shared === 1 && short);
+}
+
+/**
+ * Every usable question of every topic, without repeats: the same text,
  * nearly the same answer asked in nearly the same words («سبع» and
- * «سبع رحلات»), is kept once, in the first topic of the manifest that has it.
+ * «سبع رحلات»), or one fact asked from both ends is kept once, in the first
+ * topic of the manifest that has it.
  */
 function loadAll(manifest: Manifest): {
   bySlug: Map<string, Question[]>;
@@ -293,6 +312,7 @@ function loadAll(manifest: Manifest): {
   const repeats = new Map<string, number>();
   const ids = new Set<string>();
   const byAnswerWord = new Map<string, Asked[]>();
+  const byQuestionWord = new Map<string, Asked[]>();
   for (const topic of manifest.topics) {
     const l = loadRaw(topic.slug);
     loaded.set(topic.slug, l);
@@ -307,16 +327,20 @@ function loadAll(manifest: Manifest): {
         question: tokens(question.q),
         answer,
       };
-      const twin = [...answer]
-        .flatMap((word) => byAnswerWord.get(word) ?? [])
-        .find(
-          (other) =>
-            overlap(answer, other.answer) >= 0.5 &&
-            sameAsk(
-              asked.question,
-              other.question,
-              /^\d{1,2}$/.test(normalize(question.right)),
-            ),
+      const twin =
+        [...answer]
+          .flatMap((word) => byAnswerWord.get(word) ?? [])
+          .find(
+            (other) =>
+              overlap(answer, other.answer) >= 0.5 &&
+              sameAsk(
+                asked.question,
+                other.question,
+                /^\d{1,2}$/.test(normalize(question.right)),
+              ),
+          ) ??
+        (byQuestionWord.get([...answer][0]) ?? []).find((other) =>
+          mirrored(asked, other),
         );
       if (ids.has(question.id) || twin) {
         if (twin && process.env.BANK_SHOW_REPEATS)
@@ -327,6 +351,8 @@ function loadAll(manifest: Manifest): {
       ids.add(question.id);
       for (const word of answer)
         byAnswerWord.set(word, [...(byAnswerWord.get(word) ?? []), asked]);
+      for (const word of asked.question)
+        byQuestionWord.set(word, [...(byQuestionWord.get(word) ?? []), asked]);
       kept.push(question);
     }
     bySlug.set(topic.slug, kept);
