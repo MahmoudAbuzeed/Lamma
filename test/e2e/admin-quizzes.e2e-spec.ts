@@ -190,11 +190,24 @@ describe('admin quizzes and house packs (e2e)', () => {
 
   describe('the launch catalogue', () => {
     it('is listed with its slug and refuses edits', async () => {
+      // The test database seeds no catalogue; tag a «لمّة» quiz the way the seed does.
+      const slug = `e2e-${randomUUID().slice(0, 8)}`;
+      const made = await as().post('/admin/quizzes', {
+        title: 'catalogue stand-in',
+        format: 'CLASSIC',
+        doc: classicDoc(3),
+      });
+      await t.prisma.quiz.update({
+        where: { id: made.body.id },
+        data: { tags: [`catalog:${slug}`] },
+      });
       const list = await as().get('/admin/quizzes?source=catalog');
       expect(list.status).toBe(200);
-      expect(list.body.items.length).toBeGreaterThan(0);
-      const q = list.body.items[0];
-      expect(q.catalogSlug).toEqual(expect.any(String));
+      expect(list.body.items.every((x: any) => x.catalogSlug)).toBe(true);
+      const q = list.body.items.find((x: any) => x.id === made.body.id);
+      expect(q).toMatchObject({ catalogSlug: slug, source: 'catalog' });
+      const house = await as().get('/admin/quizzes?source=house');
+      expect(house.body.items.map((x: any) => x.id)).not.toContain(q.id);
       const draft = await as().get(`/admin/quizzes/${q.id}/draft`);
       expect(draft.body).toMatchObject({
         readOnly: true,
