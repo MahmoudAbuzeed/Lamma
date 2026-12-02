@@ -214,7 +214,9 @@ describe('admin quizzes and house packs (e2e)', () => {
         catalogSlug: q.catalogSlug,
       });
       expectCode(
-        await as().put(`/admin/quizzes/${q.id}/draft`, { title: 'A new title' }),
+        await as().put(`/admin/quizzes/${q.id}/draft`, {
+          title: 'A new title',
+        }),
         409,
         'CATALOG_QUIZ_READONLY',
       );
