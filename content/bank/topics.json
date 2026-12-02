@@ -1,0 +1,1472 @@
+{
+  "lang": "ar-EG",
+  "drawCount": 10,
+  "topics": [
+    {
+      "slug": "topic-world-cup",
+      "title": "كأس العالم",
+      "description": "من أوروجواي 1930 لحد قطر 2022: أبطال وأهداف ولحظات ما تتنسيش.",
+      "category": "sports",
+      "subcategory": "football-world",
+      "tags": ["كورة", "كأس العالم"],
+      "status": "FEATURED",
+      "subtopics": {
+        "hosts": "Host countries and years of every edition from 1930 to 2022, firsts and oddities of each tournament",
+        "champions": "Winners, runners-up, final scores and where each final was played",
+        "scorers": "Golden Boot and Golden Ball winners, all-time top scorers, hat-tricks, youngest and oldest scorers",
+        "matches": "Legendary matches and moments: Maracanazo, the Hand of God, Germany 7-1 Brazil, famous upsets and penalty shoot-outs",
+        "arab-african": "Arab and African teams at the World Cup: Egypt 1934, 1990 and 2018, Morocco 2022, Saudi Arabia, Algeria, Tunisia, Cameroon 1990, Senegal 2002, Ghana 2010",
+        "people": "World Cup stories of famous players and the coaches who won it",
+        "culture": "Mascots, official balls, songs, trophies (Jules Rimet and the current cup), stadiums",
+        "records": "Formats and number of teams over time, most appearances, most titles, cards, records of teams and players"
+      }
+    },
+    {
+      "slug": "topic-champions-league",
+      "title": "دوري أبطال أوروبا",
+      "description": "الكاس ذات الأذنين: نهائيات وريمونتادات وأساطير الليالي الأوروبية.",
+      "category": "sports",
+      "subcategory": "football-world",
+      "tags": ["كورة", "دوري الأبطال"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "winners": "Winners by season and clubs with the most titles",
+        "finals": "Famous finals and comebacks: Istanbul 2005, Manchester United 1999, Barcelona 6-1 PSG, final venues and scores",
+        "scorers": "All-time and single-season top scorers, hat-tricks, goal records",
+        "clubs": "History of the great clubs in the competition: Real Madrid, Milan, Liverpool, Bayern, Barcelona, Ajax, Inter, Juventus",
+        "coaches": "Coaches who won it, with which clubs, and their records",
+        "players": "Players who won it with more than one club, captains, most appearances",
+        "history": "From the European Cup of 1955 to the Champions League of 1992: format changes, the anthem, the trophy",
+        "arab-african": "Arab and African players in the competition: Salah, Mane, Mahrez, Eto'o, Drogba, Hakimi, Madjer"
+      }
+    },
+    {
+      "slug": "topic-premier-league",
+      "title": "الدوري الإنجليزي",
+      "description": "أقوى دوري في العالم: أبطال وهدافين وملاعب وليالي البريميرليج.",
+      "category": "sports",
+      "subcategory": "football-world",
+      "tags": ["كورة", "البريميرليج"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "champions": "Premier League champions by season since 1992 and English champions before it",
+        "scorers": "Golden Boot winners, all-time top scorers, goal records",
+        "clubs": "Clubs, their stadiums, nicknames, cities and colours",
+        "legends": "Legendary players: Henry, Shearer, Gerrard, Lampard, Scholes, Cantona, Bergkamp, Drogba",
+        "managers": "Managers: Ferguson, Wenger, Mourinho, Guardiola, Klopp, Ranieri and their achievements",
+        "records": "Records: the Invincibles, points and goals records, longest runs, biggest wins",
+        "arab-players": "Egyptian, Arab and African players in England: Salah, Elneny, Mido, Mahrez, Mane, Yaya Toure",
+        "moments": "Derbies and famous moments: Aguero 93:20, Leicester 2016, the Manchester, Merseyside and North London derbies"
+      }
+    },
+    {
+      "slug": "topic-spanish-football",
+      "title": "الكرة الإسبانية",
+      "description": "ريال وبرشلونة والكلاسيكو، والليجا اللي طلّعت أحلى كورة.",
+      "category": "sports",
+      "subcategory": "football-world",
+      "tags": ["كورة", "الليجا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "real-madrid": "Real Madrid: history, titles, the Bernabeu, presidents, the Galacticos",
+        "barcelona": "Barcelona: history, titles, Camp Nou, La Masia, the Guardiola era",
+        "clasico": "El Clasico: famous matches, scorers, results and records",
+        "other-clubs": "Atletico Madrid, Valencia, Sevilla, Athletic Bilbao, Deportivo, Villarreal, Real Sociedad: titles, stadiums, nicknames",
+        "scorers": "Pichichi winners, La Liga top scorers and goal records",
+        "legends": "Legends of Spanish football: Di Stefano, Raul, Xavi, Iniesta, Casillas, Puyol, Zidane as player and coach",
+        "national-team": "Spain's national team: Euro 2008, World Cup 2010, Euro 2012, players and coaches",
+        "coaches-stadiums": "Coaches, stadiums, nicknames and oddities of La Liga"
+      }
+    },
+    {
+      "slug": "topic-football-legends",
+      "title": "أساطير الكرة",
+      "description": "ميسي ورونالدو ومارادونا وبيليه: مين عمل إيه وإمتى؟",
+      "category": "sports",
+      "subcategory": "football-world",
+      "tags": ["كورة", "أساطير"],
+      "status": "FEATURED",
+      "subtopics": {
+        "messi": "Lionel Messi: clubs, titles, records, famous goals and matches up to the 2022 World Cup",
+        "ronaldo": "Cristiano Ronaldo: clubs, titles, records, famous goals and matches",
+        "pele-maradona": "Pele and Maradona: careers, World Cups, clubs, famous moments",
+        "brazil": "Brazilian legends: Ronaldo, Ronaldinho, Romario, Zico, Garrincha, Rivaldo, Kaka, Roberto Carlos",
+        "europe": "European legends: Cruyff, Beckenbauer, Zidane, Platini, Maldini, Van Basten, Muller, Puskas",
+        "africa-arab": "African and Arab legends: Weah, Eto'o, Drogba, Milla, Mahmoud El Khatib, Abou Trika, Rabah Madjer, Salah",
+        "ballon-dor": "The Ballon d'Or: winners by year, records, firsts",
+        "keepers-defenders": "Great goalkeepers and defenders: Yashin, Buffon, Casillas, Neuer, Baresi, Cannavaro, Ramos, Essam El Hadary"
+      }
+    },
+    {
+      "slug": "topic-ahly-zamalek",
+      "title": "الأهلي والزمالك",
+      "description": "القمة والدوري والكاس وأفريقيا: تاريخ الكورة المصرية في أسئلة.",
+      "category": "sports",
+      "subcategory": "egyptian-league",
+      "tags": ["كورة", "الدوري المصري"],
+      "status": "FEATURED",
+      "subtopics": {
+        "ahly-history": "Al Ahly: founding in 1907, titles, nicknames, presidents, famous seasons",
+        "zamalek-history": "Zamalek: founding in 1911, earlier names, titles, nicknames, famous seasons",
+        "derby": "The Cairo derby: famous results, scorers and records",
+        "ahly-legends": "Al Ahly legends: Saleh Selim, Mahmoud El Khatib, Abou Trika, Barakat, Wael Gomaa, Hossam Ghaly, Emad Moteab",
+        "zamalek-legends": "Zamalek legends: Hassan Shehata, Farouk Gaafar, Hazem Emam, Abdel Halim Ali, Shikabala, Ahmed Hossam Mido",
+        "africa": "Egyptian clubs in the CAF Champions League, the Confederation Cup, the Super Cup and the Club World Cup",
+        "league-cup": "The Egyptian league and cup: history, other champions (Ismaily, Tersana, Olympic, Mokawloon, Ghazl El Mahalla), top scorers",
+        "coaches-stadiums": "Coaches (Manuel Jose, Hassan Shehata, El Gohary) and stadiums of Egyptian football"
+      }
+    },
+    {
+      "slug": "topic-egypt-national-team",
+      "title": "منتخب مصر وأمم أفريقيا",
+      "description": "الفراعنة والسبع نجوم، وحكايات الكان من 1957.",
+      "category": "sports",
+      "subcategory": "national-teams",
+      "tags": ["كورة", "المنتخب", "أمم أفريقيا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "afcon-history": "Africa Cup of Nations: hosts, winners and finals from 1957",
+        "egypt-titles": "Egypt's seven titles: 1957, 1959, 1986, 1998, 2006, 2008, 2010: finals, scorers, coaches",
+        "egypt-world-cup": "Egypt at the World Cup: 1934, 1990, 2018: matches, scorers, qualifiers",
+        "egypt-legends": "Legends of the national team: Hossam Hassan, Ahmed Hassan, Abou Trika, El Hadary, Hazem Emam, Salah",
+        "african-teams": "Great African teams and stars: Cameroon, Nigeria, Ghana, Ivory Coast, Senegal, Algeria, Morocco, Tunisia",
+        "coaches": "Coaches of Egypt: Mahmoud El Gohary, Hassan Shehata, Hector Cuper and their records",
+        "arab-teams": "Arab national teams: the Arab Cup, Asian Cup winners among Arab teams, famous results",
+        "records": "Records of the Africa Cup of Nations: top scorers, most titles, most appearances"
+      }
+    },
+    {
+      "slug": "topic-olympics-sports",
+      "title": "الأولمبياد ورياضات تانية",
+      "description": "مش كورة وبس: أولمبياد وتنس وسلة واسكواش وفورمولا 1.",
+      "category": "sports",
+      "subcategory": "other-sports",
+      "tags": ["رياضة", "أولمبياد"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "olympics-history": "Olympic Games: ancient origins, host cities, the rings, the flame, firsts",
+        "olympic-legends": "Olympic legends: Usain Bolt, Michael Phelps, Nadia Comaneci, Jesse Owens, Carl Lewis, Simone Biles",
+        "arab-olympians": "Egyptian and Arab Olympic medallists: weightlifting champions, Karam Gaber, Feryal Ashraf, Ahmed El Gendy, Hicham El Guerrouj, Nawal El Moutawakel",
+        "tennis": "Tennis: the four Grand Slams, Federer, Nadal, Djokovic, Serena Williams, scoring and terms",
+        "basketball": "Basketball and the NBA: Jordan, Kobe, LeBron, teams, rules and records",
+        "motorsport": "Formula 1 and motorsport: Schumacher, Senna, Hamilton, famous teams and circuits",
+        "egypt-sports": "Squash, handball and other sports where Egypt shines: champions and titles",
+        "rules": "Rules and numbers of sports: players per team, court and field sizes, scoring, equipment"
+      }
+    },
+    {
+      "slug": "topic-egypt",
+      "title": "مصر من الإسكندرية لأسوان",
+      "description": "محافظات ومدن ونيل وصحرا: تعرف بلدك قد إيه؟",
+      "category": "geography",
+      "subcategory": "egypt",
+      "tags": ["مصر", "جغرافيا"],
+      "status": "FEATURED",
+      "subtopics": {
+        "governorates": "Governorates of Egypt, their capitals and what each is known for",
+        "nile-water": "The Nile, its branches, lakes, the High Dam, Lake Nasser, the Suez Canal",
+        "cairo-giza": "Cairo and Giza: districts, squares, bridges, streets, landmarks",
+        "alexandria-coast": "Alexandria, the north coast, the Delta and the canal cities",
+        "upper-egypt": "Upper Egypt: Luxor, Aswan, Minya, Assiut, Sohag, Qena and Nubia",
+        "deserts-seas": "Sinai, the Red Sea, the Western Desert, oases, mountains and nature reserves",
+        "landmarks": "Landmarks and museums of Egypt: mosques, churches, citadels, towers, museums",
+        "facts": "Facts about Egypt: borders, neighbours, area, seas, climate, crops, first of its kind"
+      }
+    },
+    {
+      "slug": "topic-arab-world",
+      "title": "الوطن العربي",
+      "description": "22 دولة من المحيط للخليج: عواصم ومدن وعملات وحكايات.",
+      "category": "geography",
+      "subcategory": "arab-world",
+      "tags": ["الوطن العربي", "جغرافيا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "capitals-cities": "Capitals and major cities of the Arab countries and what each is famous for",
+        "flags-currencies": "Currencies, flags described in words, national symbols of the Arab countries",
+        "gulf": "The Gulf countries and Yemen: geography, cities, landmarks",
+        "levant-iraq": "The Levant and Iraq: Syria, Lebanon, Jordan, Palestine, Iraq: cities, rivers, landmarks",
+        "maghreb": "The Maghreb: Morocco, Algeria, Tunisia, Libya, Mauritania: cities, mountains, deserts",
+        "nile-horn": "Sudan, Somalia, Djibouti and Comoros: geography and facts",
+        "nature": "Nature of the Arab world: rivers, deserts, mountains, seas, islands, straits",
+        "history": "Modern history of the Arab countries: independence dates, the Arab League, old names of cities and countries"
+      }
+    },
+    {
+      "slug": "topic-world-capitals",
+      "title": "عواصم العالم",
+      "description": "عاصمة أستراليا سيدني؟ فكّر تاني. عواصم من كل قارة.",
+      "category": "geography",
+      "subcategory": "capitals",
+      "tags": ["عواصم", "جغرافيا"],
+      "status": "FEATURED",
+      "subtopics": {
+        "europe": "Capitals of European countries",
+        "asia": "Capitals of Asian countries",
+        "africa": "Capitals of African countries",
+        "americas": "Capitals of North, Central and South American countries",
+        "oceania-islands": "Capitals of Oceania and island countries around the world",
+        "tricky": "Capitals people get wrong: Australia, Canada, Brazil, Turkey, Switzerland, New Zealand, South Africa, Nigeria, Morocco",
+        "reverse": "Given the capital, name the country; capitals that share a name with something else",
+        "facts": "Facts about capital cities: rivers they stand on, old names, highest, northernmost, capitals that moved long ago"
+      }
+    },
+    {
+      "slug": "topic-africa",
+      "title": "أفريقيا",
+      "description": "القارة السمرا: 54 دولة، أطول نهر، أكبر صحرا، وحكايات كتير.",
+      "category": "geography",
+      "subcategory": "world",
+      "tags": ["أفريقيا", "جغرافيا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "countries": "African countries, capitals and where they lie on the continent",
+        "nature": "Rivers, lakes, mountains, deserts and waterfalls of Africa",
+        "north": "North Africa: geography, cities and landmarks",
+        "west": "West Africa: countries, cities, culture and facts",
+        "east": "East Africa and the Horn: countries, cities, culture and facts",
+        "south-central": "Southern and Central Africa: countries, cities and facts",
+        "wildlife": "African wildlife, national parks and reserves",
+        "history-culture": "History, peoples, languages and old kingdoms of Africa; old names of countries"
+      }
+    },
+    {
+      "slug": "topic-europe",
+      "title": "أوروبا",
+      "description": "من لشبونة لموسكو: دول ومدن وأنهار ومعالم القارة العجوز.",
+      "category": "geography",
+      "subcategory": "world",
+      "tags": ["أوروبا", "جغرافيا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "countries": "European countries, capitals and neighbours",
+        "landmarks": "Famous landmarks and cities of Europe",
+        "nature": "Rivers, mountains, seas, lakes and islands of Europe",
+        "west": "Western Europe: France, Germany, the Netherlands, Belgium, Switzerland, Austria",
+        "east-balkans": "Eastern Europe and the Balkans",
+        "north": "The Nordic countries, the United Kingdom and Ireland",
+        "mediterranean": "Italy, Spain, Portugal, Greece, Malta and Cyprus",
+        "culture": "Languages, foods, traditions and symbols of European countries"
+      }
+    },
+    {
+      "slug": "topic-asia",
+      "title": "آسيا",
+      "description": "أكبر قارة في الدنيا: من اليابان لتركيا ومن سيبيريا للمالديف.",
+      "category": "geography",
+      "subcategory": "world",
+      "tags": ["آسيا", "جغرافيا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "countries": "Asian countries, capitals and neighbours",
+        "east": "East Asia: China, Japan, the Koreas, Mongolia",
+        "south": "South Asia: India, Pakistan, Bangladesh, Sri Lanka, Nepal, the Maldives",
+        "southeast": "Southeast Asia: Indonesia, Malaysia, Thailand, Vietnam, the Philippines, Singapore",
+        "central": "Central Asia and the Caucasus",
+        "west": "Turkey, Iran and Western Asia outside the Arab world",
+        "nature": "The Himalayas, rivers, deserts, seas, islands and volcanoes of Asia",
+        "culture": "Landmarks, languages, foods and traditions of Asia"
+      }
+    },
+    {
+      "slug": "topic-americas-oceania",
+      "title": "الأمريكتين وأستراليا",
+      "description": "من ألاسكا للأرجنتين، وعدّي على أستراليا في السكة.",
+      "category": "geography",
+      "subcategory": "world",
+      "tags": ["أمريكا", "أستراليا", "جغرافيا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "usa": "The United States: states, cities, landmarks and nature",
+        "canada-mexico": "Canada and Mexico: provinces, cities, landmarks and nature",
+        "south-america": "Countries, capitals and cities of South America",
+        "caribbean-central": "Central America and the Caribbean",
+        "nature": "The Amazon, the Andes, the Mississippi, the Great Lakes, deserts and waterfalls",
+        "australia-nz": "Australia and New Zealand: cities, nature and animals",
+        "pacific-poles": "Pacific islands, Antarctica and the Arctic",
+        "culture": "Languages, landmarks, foods and traditions of the Americas"
+      }
+    },
+    {
+      "slug": "topic-rivers-mountains-seas",
+      "title": "أنهار وجبال وبحار",
+      "description": "أطول وأعلى وأعمق: جغرافيا الطبيعة من غير حدود ودول.",
+      "category": "geography",
+      "subcategory": "world",
+      "tags": ["طبيعة", "جغرافيا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "rivers": "Rivers of the world: where they rise, where they end, countries they cross",
+        "mountains": "Mountains, ranges and volcanoes of the world",
+        "seas-oceans": "Seas, oceans, gulfs and bays",
+        "lakes-waterfalls": "Lakes and waterfalls of the world",
+        "deserts-forests": "Deserts, forests and plains of the world",
+        "straits-islands": "Islands, peninsulas, straits and canals",
+        "earth": "The Earth: layers, continents, tectonics, latitude and longitude, time zones",
+        "extremes": "The highest, the deepest, the longest, the driest, the coldest places on Earth"
+      }
+    },
+    {
+      "slug": "topic-world-landmarks",
+      "title": "معالم وعجايب العالم",
+      "description": "أهرامات وأبراج وقصور: لفّ الدنيا وأنت قاعد.",
+      "category": "geography",
+      "subcategory": "world",
+      "tags": ["معالم", "سياحة"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "ancient-wonders": "The seven wonders of the ancient world: where they stood, who built them, what happened to them",
+        "new-wonders": "The new seven wonders and other famous wonders",
+        "towers": "Famous towers and skyscrapers: where they are, when they were built, who designed them",
+        "palaces-museums": "Palaces, castles and museums of the world",
+        "religious": "Famous mosques, churches and temples of the world",
+        "bridges-statues": "Bridges, statues and monuments",
+        "natural": "Natural wonders: canyons, reefs, caves, falls",
+        "arab-islamic": "Landmarks of the Arab and Islamic world: Petra, Alhambra, the Umayyad Mosque, Al-Azhar, Hagia Sophia"
+      }
+    },
+    {
+      "slug": "topic-ancient-egypt",
+      "title": "مصر الفرعونية",
+      "description": "ملوك وأهرامات ومومياوات: 3000 سنة حضارة في أسئلة.",
+      "category": "history",
+      "subcategory": "ancient-egypt",
+      "tags": ["فراعنة", "تاريخ مصر"],
+      "status": "FEATURED",
+      "subtopics": {
+        "pharaohs": "Pharaohs and dynasties: Narmer, Djoser, Khufu, Thutmose III, Akhenaten, Tutankhamun, Ramesses II",
+        "pyramids-tombs": "Pyramids, tombs and the Valley of the Kings: builders, architects, numbers",
+        "gods": "Gods and beliefs: Ra, Osiris, Isis, Horus, Anubis, Thoth, the afterlife, mummification",
+        "temples": "Temples: Karnak, Luxor, Abu Simbel, Philae, Edfu, Deir el-Bahari",
+        "daily-life": "Daily life, hieroglyphs, papyrus, the Rosetta Stone, the calendar, medicine",
+        "queens": "Queens of Egypt: Hatshepsut, Nefertiti, Nefertari, Cleopatra VII",
+        "discoveries": "Discoveries and Egyptologists: Howard Carter, Champollion, Zahi Hawass, famous finds and museums",
+        "wars-capitals": "Wars, capitals and periods: Memphis, Thebes, the Hyksos, Kadesh, the Old, Middle and New Kingdoms"
+      }
+    },
+    {
+      "slug": "topic-modern-egypt",
+      "title": "تاريخ مصر الحديث",
+      "description": "من محمد علي لحرب أكتوبر: الحكايات اللي عملت مصر النهارده.",
+      "category": "history",
+      "subcategory": "modern-arab",
+      "tags": ["تاريخ مصر"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "muhammad-ali": "Muhammad Ali and his dynasty: reforms, wars, rulers up to King Farouk",
+        "canal-occupation": "The Suez Canal, the Urabi revolt and the British occupation",
+        "1919-monarchy": "The 1919 revolution, Saad Zaghloul, the 1923 constitution, the monarchy",
+        "1952": "The 1952 revolution, the Free Officers, Naguib and Nasser, nationalising the canal",
+        "wars": "The wars of 1948, 1956, 1967, the War of Attrition and October 1973",
+        "sadat": "Sadat's years to 1981: the crossing, the peace treaty, the Nobel Prize",
+        "culture-firsts": "Firsts in modern Egypt: the first university, film, radio, newspaper, metro; Egyptian Nobel laureates",
+        "projects": "Great projects: the High Dam, the Cairo Tower, the barrages, railways"
+      }
+    },
+    {
+      "slug": "topic-islamic-history",
+      "title": "التاريخ الإسلامي",
+      "description": "خلفاء ودول ومعارك وعلماء: 14 قرن من التاريخ.",
+      "category": "history",
+      "subcategory": "islamic-history",
+      "tags": ["تاريخ إسلامي"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "rashidun": "The Rashidun caliphs: order, years, conquests, events",
+        "umayyads": "The Umayyad state: caliphs, Damascus, conquests, buildings",
+        "abbasids": "The Abbasid state: Baghdad, Harun al-Rashid, al-Ma'mun, the House of Wisdom, the fall in 1258",
+        "andalus": "Al-Andalus: the conquest, Cordoba, Granada, rulers and landmarks",
+        "ayyubids-mamluks": "Ayyubids, Mamluks and the Crusades: Saladin, Hattin, Baybars, Qutuz, Ain Jalut",
+        "ottomans": "The Ottoman state: founding, Mehmed the Conqueror, Suleiman, Constantinople 1453",
+        "scholars": "Scholars and scientists: Ibn Sina, al-Khwarizmi, Ibn al-Haytham, al-Razi, Ibn Khaldun, Ibn Battuta, al-Idrisi",
+        "cities-battles": "Cities and battles: Yarmouk, Qadisiyyah, Kairouan, Fustat, Cairo, Samarkand"
+      }
+    },
+    {
+      "slug": "topic-world-wars",
+      "title": "الحروب العالمية",
+      "description": "حربين غيّروا شكل العالم: تحالفات ومعارك وقادة.",
+      "category": "history",
+      "subcategory": "world-history",
+      "tags": ["تاريخ", "حروب"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "ww1-causes": "World War I: causes, alliances, how it started in 1914",
+        "ww1-course": "World War I: battles, weapons, the end in 1918, the Treaty of Versailles",
+        "between": "Between the wars: the League of Nations, the Great Depression, the rise of dictators",
+        "ww2-europe": "World War II in Europe: 1939, the Blitz, Stalingrad, Normandy, the fall of Berlin",
+        "ww2-pacific": "World War II in the Pacific: Pearl Harbor, Midway, Hiroshima and Nagasaki, the surrender",
+        "leaders": "Leaders and commanders of both wars: Churchill, Roosevelt, Stalin, Hitler, Mussolini, Rommel, Montgomery, Eisenhower",
+        "middle-east": "The wars in North Africa and the Middle East: El Alamein, Sykes-Picot, the Arab Revolt",
+        "aftermath": "Aftermath: the United Nations, the Cold War, the Marshall Plan, new borders"
+      }
+    },
+    {
+      "slug": "topic-ancient-civilizations",
+      "title": "حضارات قديمة",
+      "description": "بابل وأثينا وروما والصين: مين اخترع إيه قبل آلاف السنين؟",
+      "category": "history",
+      "subcategory": "world-history",
+      "tags": ["حضارات", "تاريخ"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "mesopotamia": "Mesopotamia: Sumer, Babylon, Assyria, Hammurabi, cuneiform, the Hanging Gardens",
+        "greece": "Ancient Greece: Athens, Sparta, philosophers, the Olympics, Alexander the Great",
+        "rome": "Rome: the republic, the empire, Caesar, Augustus, the Colosseum, the fall",
+        "persia-phoenicia": "Persia, the Phoenicians, Carthage and Hannibal",
+        "china-india": "Ancient China and India: dynasties, the Great Wall, inventions, the Indus valley",
+        "americas": "The Maya, the Aztecs and the Inca",
+        "mythology": "Greek and Roman mythology: gods, heroes and legends",
+        "legacy": "What the ancients left us: writing systems, calendars, laws, inventions, wonders"
+      }
+    },
+    {
+      "slug": "topic-history-makers",
+      "title": "شخصيات غيّرت التاريخ",
+      "description": "قادة وعلماء ومستكشفين: مين هو صاحب الإنجاز؟",
+      "category": "history",
+      "subcategory": "world-history",
+      "tags": ["شخصيات", "تاريخ"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "conquerors": "Conquerors and kings: Alexander, Julius Caesar, Genghis Khan, Napoleon, Saladin",
+        "scientists": "Scientists: Newton, Einstein, Marie Curie, Darwin, Galileo, Tesla, Pasteur",
+        "explorers": "Explorers: Columbus, Magellan, Vasco da Gama, Marco Polo, Ibn Battuta, Amundsen, Armstrong, Gagarin",
+        "arab-muslim": "Arab and Muslim figures: Ibn Sina, Ibn Khaldun, al-Khwarizmi, Tariq ibn Ziyad, Omar Mukhtar, Ahmed Zewail",
+        "leaders": "Leaders of the 19th and 20th centuries: Gandhi, Mandela, Lincoln, Churchill, Ataturk, Martin Luther King",
+        "artists-thinkers": "Artists and thinkers: Da Vinci, Michelangelo, Socrates, Plato, Aristotle, Beethoven, Picasso",
+        "women": "Women who made history: Cleopatra, Joan of Arc, Florence Nightingale, Marie Curie, Shajar al-Durr, Huda Sha'arawi",
+        "nobel": "Nobel Prize: its story, famous laureates, Arab laureates"
+      }
+    },
+    {
+      "slug": "topic-inventions",
+      "title": "اختراعات واكتشافات",
+      "description": "مين اخترع التليفون؟ وإمتى طار أول إنسان؟ حكايات الاختراعات.",
+      "category": "history",
+      "subcategory": "world-history",
+      "tags": ["اختراعات", "علوم"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "everyday": "Everyday inventions: the light bulb, the zip, the pen, glasses, the fridge, the watch",
+        "transport": "Transport: the wheel, the steam engine, the car, the plane, the train, the bicycle, the submarine",
+        "communication": "Communication: printing, the telegraph, the telephone, radio, television, the mobile phone, the internet",
+        "medicine": "Medical discoveries: penicillin, vaccines, X-rays, anaesthesia, insulin, blood groups, DNA",
+        "energy": "Electricity and energy: the battery, the dynamo, the electric motor, nuclear power, solar cells",
+        "ancient-islamic": "Ancient inventions and those of the Islamic golden age: paper, the compass, gunpowder, algebra, optics, the astrolabe",
+        "computing-space": "Computers and space: the first computers, the transistor, the satellite, the rocket",
+        "accidents": "Discoveries made by accident and the stories behind famous inventions"
+      }
+    },
+    {
+      "slug": "topic-space",
+      "title": "الفضاء",
+      "description": "كواكب ونجوم وثقوب سودا: اطلع برّه الأرض شوية.",
+      "category": "science",
+      "subcategory": "space",
+      "tags": ["فضاء", "علوم"],
+      "status": "FEATURED",
+      "subtopics": {
+        "planets": "The planets of the solar system: order, sizes, moons, features",
+        "sun-moon": "The Sun and the Moon: facts, phases, tides, eclipses",
+        "stars-galaxies": "Stars, constellations, galaxies, black holes, the Milky Way",
+        "missions": "Space missions: Sputnik, Apollo, Voyager, the Space Shuttle, the space stations, Mars rovers",
+        "astronauts": "Astronauts: Gagarin, Tereshkova, Armstrong, Aldrin, Arab astronauts",
+        "tools": "Telescopes, observatories, rockets and space agencies",
+        "phenomena": "Comets, meteors, asteroids, auroras, dwarf planets",
+        "numbers": "Space in numbers: distances, the speed of light, a day and a year on each planet, gravity"
+      }
+    },
+    {
+      "slug": "topic-human-body",
+      "title": "جسم الإنسان",
+      "description": "206 عضمة وقلب بيدق 100 ألف مرة في اليوم: تعرف جسمك؟",
+      "category": "science",
+      "subcategory": "biology",
+      "tags": ["جسم الإنسان", "علوم"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "bones-muscles": "Bones, joints and muscles",
+        "heart-blood": "The heart, blood, blood groups and vessels",
+        "brain-nerves": "The brain, nerves, memory and sleep",
+        "digestion": "Digestion, the liver, the kidneys and nutrition",
+        "senses": "The five senses: the eye, the ear, the tongue, the nose, the skin",
+        "lungs-skin": "Lungs, skin, hair, teeth, glands and hormones",
+        "cells-dna": "Cells, DNA, genes and heredity",
+        "numbers": "The body in numbers and surprising facts"
+      }
+    },
+    {
+      "slug": "topic-animals",
+      "title": "مملكة الحيوان",
+      "description": "أسرع وأكبر وأغرب: حيوانات البر والبحر والجو.",
+      "category": "science",
+      "subcategory": "biology",
+      "tags": ["حيوانات", "علوم"],
+      "status": "FEATURED",
+      "subtopics": {
+        "mammals": "Mammals: families, habits and features",
+        "birds": "Birds: species, migration, features and records",
+        "reptiles": "Reptiles and amphibians",
+        "sea": "Sea creatures: fish, whales, sharks, octopuses, corals",
+        "insects": "Insects, spiders and other small creatures",
+        "predators": "Big cats, bears, wolves and other predators",
+        "records": "Animal records: the fastest, the biggest, the longest-lived, the strongest",
+        "names": "Arabic names of animals' young, their sounds, their homes and their groups"
+      }
+    },
+    {
+      "slug": "topic-nature",
+      "title": "الطبيعة والبيئة",
+      "description": "براكين وديناصورات وغابات ومطر: الدنيا شغّالة إزاي؟",
+      "category": "science",
+      "subcategory": "biology",
+      "tags": ["طبيعة", "بيئة"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "plants": "Plants and trees: parts, photosynthesis, famous species",
+        "weather": "Weather and climate: clouds, wind, rain, seasons, instruments",
+        "ecosystems": "Ecosystems: forests, deserts, coral reefs, the poles, food chains",
+        "disasters": "Volcanoes, earthquakes, hurricanes, tsunamis and floods",
+        "dinosaurs": "Dinosaurs, fossils and the ages of the Earth",
+        "water": "The water cycle, oceans, currents, glaciers",
+        "environment": "Energy sources, recycling, pollution, the ozone layer, protected species",
+        "rocks": "Rocks, minerals, metals and gems"
+      }
+    },
+    {
+      "slug": "topic-physics-chemistry",
+      "title": "فيزياء وكيمياء",
+      "description": "ذرّات وقوى وكهربا: العلم اللي ورا كل حاجة حواليك.",
+      "category": "science",
+      "subcategory": "physics-chemistry",
+      "tags": ["فيزياء", "كيمياء"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "elements": "Elements, symbols and the periodic table",
+        "matter": "States of matter, mixtures, acids and bases, reactions",
+        "forces": "Forces, motion, gravity, pressure, simple machines",
+        "light-sound": "Light, colour, lenses, mirrors and sound",
+        "electricity": "Electricity and magnetism: circuits, conductors, units",
+        "heat-energy": "Heat, temperature scales and forms of energy",
+        "units": "Units and measurements: SI units, prefixes, instruments",
+        "scientists": "Scientists and their laws: Newton, Archimedes, Faraday, Mendeleev, Curie, Einstein, Boyle"
+      }
+    },
+    {
+      "slug": "topic-technology",
+      "title": "تكنولوجيا وإنترنت",
+      "description": "من أول كمبيوتر لحد الموبايل اللي في إيدك.",
+      "category": "science",
+      "subcategory": "technology",
+      "tags": ["تكنولوجيا", "إنترنت"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "hardware": "Computer parts and how they work: CPU, RAM, storage, screens, ports",
+        "internet": "The internet and the web: history, how it works, browsers, e-mail, search",
+        "companies": "Tech companies and their founders: Apple, Microsoft, Google, Amazon, IBM, Samsung, Nokia (history only)",
+        "phones": "Phones and gadgets: the first mobile, the first iPhone, Android, cameras, consoles",
+        "social": "Social networks: who founded what and when, famous firsts",
+        "software": "Operating systems, programming languages, file types, famous programs",
+        "abbreviations": "Abbreviations: USB, Wi-Fi, HTML, URL, PDF, GPS, SIM, CPU, AI and what they stand for",
+        "firsts": "Firsts in computing: the first computer, mouse, website, e-mail, video game, virus"
+      }
+    },
+    {
+      "slug": "topic-health",
+      "title": "طب وصحة",
+      "description": "فيتامينات وأمراض وإسعافات: معلومات تنفعك بجد.",
+      "category": "science",
+      "subcategory": "medicine",
+      "tags": ["صحة", "طب"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "diseases": "Common diseases, their causes and how they spread",
+        "vitamins": "Vitamins, minerals and what foods hold them",
+        "first-aid": "First aid and healthy habits",
+        "history": "History of medicine: Hippocrates, Ibn Sina, al-Zahrawi, Pasteur, Fleming, the first transplant",
+        "specialties": "Medical specialties and instruments: which doctor treats what, what each instrument measures",
+        "medicines": "Medicines and vaccines: aspirin, antibiotics, insulin, vaccination",
+        "mind-sleep": "Sleep, stress, memory and the mind",
+        "fitness": "Fitness, sport and the body: heart rate, calories, muscles"
+      }
+    },
+    {
+      "slug": "topic-egyptian-cinema",
+      "title": "السينما المصرية",
+      "description": "من الأبيض وإسود لأفلام العيد: نجوم وإفيهات وحكايات.",
+      "category": "movies",
+      "subcategory": "egyptian-cinema",
+      "tags": ["أفلام", "سينما مصرية"],
+      "status": "FEATURED",
+      "subtopics": {
+        "classics": "Black-and-white classics: Faten Hamama, Omar Sharif, Ismail Yassin, Rushdy Abaza, Shadia, Abdel Halim's films",
+        "adel-imam": "Adel Imam's films: titles, characters, co-stars, directors",
+        "comedies": "Comedies of the 1990s and 2000s: Mohamed Henedy, Ahmed Helmy, Mohamed Saad, Alaa Waley El Din, Hany Ramzy, Ahmed Mekky",
+        "directors": "Directors: Youssef Chahine, Salah Abu Seif, Atef El Tayeb, Sherif Arafa, Hassan El Imam, Mohamed Khan",
+        "stars": "Stars and their famous roles: Ahmed Zaki, Soad Hosny, Nour El Sherif, Mahmoud Abdel Aziz, Yousra, Nadia El Gendy, Farid Shawqi",
+        "characters": "Famous characters and who played them: El Limby, Ragab, El Nazer, Kazem, Sayed",
+        "adaptations": "Films from novels and history: Naguib Mahfouz's adaptations, Nasser 56, Saladin, The Land, The Mummy",
+        "firsts": "Firsts and milestones of Egyptian cinema, studios and festivals"
+      }
+    },
+    {
+      "slug": "topic-theatre-comedy",
+      "title": "المسرح والكوميديا",
+      "description": "مدرسة المشاغبين والعيال كبرت: مسرحيات حافظينها صم.",
+      "category": "movies",
+      "subcategory": "quotes",
+      "tags": ["مسرح", "كوميديا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "plays": "Famous plays and their casts: Madraset El Moshaghbeen, El Eyal Kebret, Shahed Mashafsh Haga, El Wad Sayed El Shaghal, Raya w Sekina, Sok Ala Banatak, El Motazawegoon",
+        "stars": "Comedy stars: Fouad El Mohandes, Abdel Moneim Madbouly, Samir Ghanem, Mohamed Sobhy, Said Saleh, Younes Shalaby, Shwikar",
+        "characters": "Characters of the plays and who played them",
+        "troupes": "Troupes and duos: Tholathy Adwaa El Masrah, the Rihani troupe, Fouad El Mohandes and Shwikar",
+        "pioneers": "Pioneers: Naguib El Rihani, Ali El Kassar, Youssef Wahbi, George Abyad, Badie Khairy",
+        "fawazir": "Fawazir and variety shows: Nelly, Sherihan, Samir Ghanem as Fatouta, Fouad El Mohandes as Amo Fouad",
+        "tv-comedy": "Comedy on television: sitcoms, sketch shows and their stars",
+        "writers-directors": "Writers and directors of the theatre: Ali Salem, Lenin El Ramly, Bahgat Qamar, Galal El Sharkawy, Hussein Kamal"
+      }
+    },
+    {
+      "slug": "topic-hollywood",
+      "title": "هوليوود",
+      "description": "أوسكار وأفلام كسّرت الدنيا: مين مثّل إيه ومين أخرجه؟",
+      "category": "movies",
+      "subcategory": "hollywood",
+      "tags": ["أفلام", "هوليوود"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "oscars": "The Oscars: history, records, famous winners up to 2020",
+        "classics": "Classics: Casablanca, Gone with the Wind, The Godfather, Lawrence of Arabia, Psycho",
+        "blockbusters": "Blockbusters: Titanic, Avatar, Jaws, E.T., Jurassic Park, The Lion King, Gladiator",
+        "directors": "Directors: Spielberg, Hitchcock, Scorsese, Nolan, Tarantino, Kubrick, Cameron, Coppola",
+        "actors": "Actors and their famous roles",
+        "characters": "Famous characters and lines of Hollywood films",
+        "eighties-nineties": "Hits of the 1980s and 1990s",
+        "behind-scenes": "Behind the scenes: studios, film music, composers, how famous scenes were made"
+      }
+    },
+    {
+      "slug": "topic-disney-pixar",
+      "title": "ديزني وبيكسار",
+      "description": "سيمبا ونيمو وإلسا: أفلام الكرتون اللي كبرنا عليها.",
+      "category": "movies",
+      "subcategory": "animation",
+      "tags": ["كرتون", "ديزني"],
+      "status": "FEATURED",
+      "subtopics": {
+        "classics": "Disney classics from Snow White to The Jungle Book",
+        "renaissance": "The Little Mermaid, Beauty and the Beast, Aladdin, The Lion King, Mulan, Tarzan, Hercules",
+        "pixar": "Pixar: Toy Story, Finding Nemo, Monsters Inc., The Incredibles, Cars, Ratatouille, WALL-E, Up, Inside Out, Coco",
+        "sidekicks": "Characters and their sidekicks: who is whose friend",
+        "villains": "Villains of animated films",
+        "songs-voices": "Songs, composers and famous voices, including the Egyptian Arabic dubs",
+        "modern": "Frozen, Tangled, Moana, Zootopia, Encanto, Big Hero 6",
+        "other-studios": "Other studios: Shrek, Madagascar, Kung Fu Panda, Ice Age, Despicable Me, How to Train Your Dragon"
+      }
+    },
+    {
+      "slug": "topic-marvel-dc",
+      "title": "مارفل ودي سي",
+      "description": "أبطال خارقين وأشرار وقوى: مين أقوى ومين هو مين؟",
+      "category": "movies",
+      "subcategory": "hollywood",
+      "tags": ["أبطال خارقين", "مارفل"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "avengers": "The Avengers and the Marvel films up to Endgame: plots, characters, the Infinity Stones",
+        "spider-man": "Spider-Man: films, actors, villains, friends",
+        "batman": "Batman: films, actors, villains, Gotham",
+        "superman-league": "Superman, Wonder Woman, The Flash, Aquaman and the Justice League",
+        "x-men-others": "The X-Men, Deadpool, the Fantastic Four, Guardians of the Galaxy",
+        "villains": "Villains: Thanos, Loki, the Joker, Lex Luthor, Magneto, the Green Goblin",
+        "origins": "Powers, origins, secret identities and home cities",
+        "creators-actors": "Creators and actors: Stan Lee, Jack Kirby, Bob Kane, who played whom"
+      }
+    },
+    {
+      "slug": "topic-film-series",
+      "title": "سلاسل الأفلام",
+      "description": "هاري بوتر وسيد الخواتم وحرب النجوم: حافظ الأجزاء كلها؟",
+      "category": "movies",
+      "subcategory": "hollywood",
+      "tags": ["أفلام", "هاري بوتر"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "harry-potter": "Harry Potter: characters, houses, spells, creatures, plots of the books and films",
+        "lord-of-rings": "The Lord of the Rings and The Hobbit: characters, places, plots",
+        "star-wars": "Star Wars: characters, planets, plots of the first six films",
+        "spies": "James Bond and Mission Impossible: actors, villains, gadgets",
+        "action": "The Matrix, Terminator, Die Hard, Rocky, Rambo, Fast and Furious",
+        "monsters": "Jurassic Park, King Kong, Godzilla, Jaws, Alien",
+        "adventure": "Indiana Jones, Pirates of the Caribbean, Back to the Future, The Mummy",
+        "teen-fantasy": "The Hunger Games, Twilight, Narnia, Home Alone, Toy Story as a series"
+      }
+    },
+    {
+      "slug": "topic-egyptian-series",
+      "title": "مسلسلات مصرية",
+      "description": "ليالي الحلمية ورأفت الهجان ولن أعيش في جلباب أبي: فاكرهم؟",
+      "category": "television",
+      "subcategory": "ramadan-series",
+      "tags": ["مسلسلات", "دراما"],
+      "status": "FEATURED",
+      "subtopics": {
+        "classics": "Classics: Layali El Helmeya, Raafat El Haggan, El Mal w El Banoon, El Shahd w El Demoua, Arabesque, Zizinia",
+        "nineties": "The 1990s and 2000s: Lan Aeesh fi Gelbab Abi, Yawmeyat Wanees, Aelat El Hag Metwally, El Daw El Shared, Hadith El Sabah w El Masaa",
+        "characters": "Famous characters and who played them",
+        "comedy": "Comedy series and sitcoms: Ragel w Set Settat, Tamer w Shawkeya, El Kebeer Awy, Sakin Osady",
+        "stars": "Stars of television drama: Yehia El Fakharany, Nour El Sherif, Salah El Saadany, Mahmoud Morsy, Samira Ahmed, Yousra",
+        "biographies": "Historical and biographical series: Umm Kulthum, King Farouk, El Ayam, Qasim Amin, Bawabet El Halawany",
+        "music": "Theme songs, their singers and composers: Ammar El Sherei, Yasser Abdel Rahman, Ali El Haggar, Mohamed El Helw",
+        "writers": "Writers and directors: Osama Anwar Okasha, Mohamed Safaa Amer, Ismail Abdel Hafez, Yehia El Alamy"
+      }
+    },
+    {
+      "slug": "topic-world-series",
+      "title": "مسلسلات عالمية",
+      "description": "فريندز وبريكنج باد وجيم أوف ثرونز: مين شاف أكتر؟",
+      "category": "television",
+      "subcategory": "international-series",
+      "tags": ["مسلسلات", "أجنبي"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "sitcoms": "Friends, The Office, How I Met Your Mother, The Big Bang Theory, Seinfeld",
+        "thrones": "Game of Thrones: houses, characters, places, events",
+        "crime": "Breaking Bad, Prison Break, Narcos, Peaky Blinders, Dexter",
+        "heist-korean": "Money Heist, Squid Game and other non-English hits",
+        "mystery": "Lost, Sherlock, Stranger Things, Dark, The X-Files",
+        "turkish": "Turkish series loved in the Arab world: Noor, Hareem Al Sultan, Ertugrul, Wadi Al Dheab",
+        "fantasy": "The Walking Dead, The Witcher, Vikings, Supernatural, Doctor Who",
+        "animated": "The Simpsons, Family Guy, SpongeBob, Rick and Morty, Avatar: The Last Airbender"
+      }
+    },
+    {
+      "slug": "topic-tarab",
+      "title": "الطرب والزمن الجميل",
+      "description": "الست وحليم وعبد الوهاب وفيروز: مين غنّى إيه؟",
+      "category": "music",
+      "subcategory": "arabic-classics",
+      "tags": ["طرب", "أغاني"],
+      "status": "FEATURED",
+      "subtopics": {
+        "umm-kulthum": "Umm Kulthum: songs, poets, composers, life",
+        "abdel-halim": "Abdel Halim Hafez: songs, films, composers, life",
+        "abdel-wahab-farid": "Mohamed Abdel Wahab, Farid El Atrash and Asmahan",
+        "fairuz": "Fairuz, the Rahbani brothers, Wadih El Safi and Sabah",
+        "women": "Warda, Nagat, Shadia, Fayza Ahmed, Layla Murad, Mayada El Hennawy",
+        "composers-poets": "Composers and poets: Baligh Hamdi, Riad El Sonbati, Mohamed El Mougy, Kamal El Taweel, Ahmed Rami, Bayram El Tunsi, Salah Jahin",
+        "sayed-darwish": "Sayed Darwish, Sheikh Imam, Mohamed Kandil, Mohamed Roshdy, Karem Mahmoud and folk song",
+        "instruments": "Instruments and terms of Arabic music: oud, qanun, nay, maqam, takht, mawwal"
+      }
+    },
+    {
+      "slug": "topic-arabic-songs",
+      "title": "الأغاني العربية",
+      "description": "من عمرو دياب للتسعينات لحد أغاني الأفراح: كمّل الأغنية!",
+      "category": "music",
+      "subcategory": "arabic-pop",
+      "tags": ["أغاني", "بوب"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "amr-diab": "Amr Diab: albums, songs, years, firsts",
+        "nineties": "Stars of the 1990s: Mohamed Fouad, Hisham Abbas, Mostafa Amar, Ehab Tawfik, Hamid El Shaeri, Hakim",
+        "mounir": "Mohamed Mounir, Ali El Haggar, Medhat Saleh, Mohamed El Helw, Angham",
+        "two-thousands": "The 2000s: Tamer Hosny, Sherine, Mohamed Hamaki, Ruby, Haifa, bands such as Wust El Balad and Cairokee",
+        "lebanon-gulf": "Lebanese, Gulf and Iraqi stars: Nancy Ajram, Elissa, Ragheb Alama, Kadim Al Sahir, Majida El Roumi, Mohamed Abdo, Hussain Al Jassmi",
+        "maghreb": "Stars from the Maghreb: Cheb Khaled, Saber Rebai, Latifa, Samira Said, Cheb Mami",
+        "shaabi": "Shaabi song: Ahmed Adaweya, Shaaban Abdel Rahim, Abdel Baset Hamouda, Hakim",
+        "who-sang": "Who sang it: famous song titles and their singers, duets, songs from films and series"
+      }
+    },
+    {
+      "slug": "topic-world-music",
+      "title": "الموسيقى العالمية",
+      "description": "مايكل جاكسون والبيتلز وموتسارت: مزيكا من كل الدنيا.",
+      "category": "music",
+      "subcategory": "western",
+      "tags": ["موسيقى", "أجنبي"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "pop-legends": "Michael Jackson, Madonna, Whitney Houston, Elvis Presley, ABBA",
+        "rock": "The Beatles, Queen, Pink Floyd, the Rolling Stones, Led Zeppelin, Nirvana",
+        "classical": "Classical composers: Mozart, Beethoven, Bach, Chopin, Tchaikovsky, Vivaldi",
+        "instruments": "Instruments of the world and their families",
+        "two-thousands": "Stars of the 2000s: Adele, Beyonce, Eminem, Rihanna, Shakira, Coldplay, Celine Dion",
+        "genres": "Genres and where they were born: jazz, blues, reggae, salsa, flamenco, hip hop, opera",
+        "film-music": "Famous film music and theme songs",
+        "terms": "Music terms and notation: notes, tempo, orchestra sections, voices"
+      }
+    },
+    {
+      "slug": "topic-anime",
+      "title": "الأنمي",
+      "description": "ناروتو وون بيس ودراغون بول: أوتاكو بجد ولا لسه؟",
+      "category": "entertainment",
+      "subcategory": "anime",
+      "tags": ["أنمي"],
+      "status": "FEATURED",
+      "subtopics": {
+        "naruto": "Naruto and Naruto Shippuden: characters, villages, jutsu, arcs",
+        "one-piece": "One Piece: the Straw Hats, devil fruits, islands, arcs up to Marineford",
+        "dragon-ball": "Dragon Ball and Dragon Ball Z: characters, transformations, sagas",
+        "titan-death-note": "Attack on Titan and Death Note: characters, rules, plot",
+        "conan-classics": "Detective Conan, Hunter x Hunter, Fullmetal Alchemist, Bleach",
+        "ghibli": "Studio Ghibli and anime films: Spirited Away, Totoro, Princess Mononoke, Your Name",
+        "new-gen": "Demon Slayer, My Hero Academia, Jujutsu Kaisen, One Punch Man, Haikyuu",
+        "basics": "Anime basics: terms, studios, mangaka, magazines, genres"
+      }
+    },
+    {
+      "slug": "topic-old-cartoons",
+      "title": "كرتون زمان",
+      "description": "كابتن ماجد وبكار وتوم وجيري: طفولتنا كلها هنا.",
+      "category": "movies",
+      "subcategory": "animation",
+      "tags": ["كرتون", "سبيستون"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "spacetoon": "Classics of Spacetoon under their Arabic names: Ahd Al Asdiqaa, Remi, Sally, Dai Al Shujaa, Al Muhaqiq Conan, Abtal Al Digital",
+        "captain-majid": "Captain Majid and sports anime: Slam Dunk, Al Hadaf, Kabamaru",
+        "robots": "Grendizer, Mazinger, Voltron, Jongar and robot anime",
+        "tom-jerry": "Tom and Jerry, Looney Tunes, the Pink Panther, Popeye, Mickey Mouse",
+        "nineties": "Cartoons of the 1990s and 2000s: Dexter, the Powerpuff Girls, Johnny Bravo, Scooby-Doo, the Smurfs",
+        "arab-shows": "Egyptian and Arab children's shows: Bakkar, Bogy w Tamtam, Iftah Ya Simsim, Mama Nagwa, Sindbad",
+        "pokemon": "Pokemon, Digimon, Yu-Gi-Oh, Beyblade",
+        "classics": "World classics dubbed in Arabic: Heidi, Maya the Bee, Sandybell, Lady Oscar, Adnan wa Lina"
+      }
+    },
+    {
+      "slug": "topic-video-games",
+      "title": "ألعاب الفيديو",
+      "description": "من أتاري وماريو لحد بلايستيشن وفورتنايت.",
+      "category": "gaming",
+      "subcategory": "console-pc",
+      "tags": ["ألعاب", "جيمز"],
+      "status": "FEATURED",
+      "subtopics": {
+        "nintendo": "Mario, Zelda, Pokemon and Nintendo's consoles",
+        "playstation": "PlayStation and Xbox: consoles, famous exclusives, history",
+        "football-games": "FIFA, PES and football games through the years",
+        "open-world": "GTA, Red Dead, The Witcher, Assassin's Creed, Skyrim",
+        "shooters": "Call of Duty, Counter-Strike, Fortnite, PUBG, Halo",
+        "sandbox-indie": "Minecraft, Among Us, Roblox, Tetris and small games that conquered the world",
+        "retro": "Arcade and retro: Pac-Man, Space Invaders, Sonic, Street Fighter, Mortal Kombat, Atari",
+        "characters-studios": "Characters, studios and firsts in video games"
+      }
+    },
+    {
+      "slug": "topic-arabic-literature",
+      "title": "الأدب العربي",
+      "description": "المتنبي ونجيب محفوظ وطه حسين: مين كتب إيه؟",
+      "category": "literature",
+      "subcategory": "arabic-novels",
+      "tags": ["أدب", "شعر"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "mahfouz": "Naguib Mahfouz: novels, characters, the trilogy, the Nobel Prize",
+        "pioneers": "Taha Hussein, Abbas El Akkad, Tawfiq El Hakim, Yusuf Idris, Ihsan Abdel Quddous, Youssef El Sebai",
+        "classical-poets": "Classical poets: Imru al-Qais, Antarah, al-Mutanabbi, Abu Tammam, al-Maarri, Abu Nuwas, the Muallaqat",
+        "modern-poets": "Modern poets: Ahmed Shawqi, Hafez Ibrahim, Nizar Qabbani, Mahmoud Darwish, Salah Jahin, Amal Dunqul, Ahmed Fouad Negm",
+        "books-authors": "Who wrote it: famous Arabic books and their authors, from Kalila wa Dimna to today",
+        "arab-writers": "Writers of the Arab world: Gibran, Ghassan Kanafani, Tayeb Salih, Mikhail Naimy, Ahlam Mosteghanemi",
+        "forms": "Forms and terms: the maqama, the qasida, free verse, zajal, the nicknames of poets and writers",
+        "heritage": "Heritage: One Thousand and One Nights, the sira of Antarah and Bani Hilal, Juha, al-Jahiz"
+      }
+    },
+    {
+      "slug": "topic-world-literature",
+      "title": "الأدب العالمي",
+      "description": "شكسبير وتولستوي وأجاثا كريستي: روايات لفّت الدنيا.",
+      "category": "literature",
+      "subcategory": "world-literature",
+      "tags": ["أدب", "روايات"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "shakespeare": "Shakespeare: plays, characters, famous lines",
+        "russian": "Russian literature: Tolstoy, Dostoevsky, Chekhov, Pushkin, Gogol",
+        "french": "French literature: Victor Hugo, Dumas, Moliere, Jules Verne, Saint-Exupery",
+        "english": "English novels: Dickens, Jane Austen, the Brontes, Orwell, Tolkien",
+        "american": "American literature: Mark Twain, Hemingway, Steinbeck, Edgar Allan Poe, Harper Lee",
+        "detective": "Detective and adventure: Agatha Christie, Sherlock Holmes, Arsene Lupin, Robinson Crusoe, Gulliver",
+        "tales": "Tales for the young: Andersen, the Grimms, Alice, Pinocchio, Peter Pan, Aesop",
+        "world": "Cervantes, Dante, Goethe, Homer, Kafka, Garcia Marquez, Tagore and Nobel laureates"
+      }
+    },
+    {
+      "slug": "topic-proverbs",
+      "title": "أمثال شعبية",
+      "description": "اللي ما يعرفش يقول عدس: كمّل المثل وقول معناه.",
+      "category": "literature",
+      "subcategory": "proverbs",
+      "tags": ["أمثال", "تراث"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "complete": "Complete the well-known Egyptian proverb: the missing word or half",
+        "meaning": "What a well-known Egyptian proverb means, or when it is said",
+        "animals": "Well-known proverbs that mention animals",
+        "money-work": "Well-known proverbs about money, work, patience and luck",
+        "family": "Well-known proverbs about family, neighbours, friends and marriage",
+        "classical": "Classical Arabic proverbs and sayings and their meanings",
+        "stories": "The stories behind famous sayings and the characters in them, such as Juha, Hatim, Ashab",
+        "situations": "Which well-known proverb fits a described situation"
+      }
+    },
+    {
+      "slug": "topic-arabic-language",
+      "title": "اللغة العربية",
+      "description": "مرادفات وأضداد وجموع ونحو: لغة الضاد مش سهلة!",
+      "category": "language",
+      "subcategory": "fusha",
+      "tags": ["لغة عربية", "نحو"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "synonyms": "Synonyms of Arabic words",
+        "antonyms": "Antonyms of Arabic words",
+        "plurals": "Plurals and singulars, including broken plurals",
+        "grammar": "Grammar basics: parts of speech, subject and object, kana and inna and their sisters, the cases",
+        "spelling": "Spelling: the hamza, ta marbuta and ta maftuha, alif layyina",
+        "meanings": "Meanings of less common words and of names",
+        "rhetoric": "Rhetoric and poetry: simile, metaphor, the meters, the parts of a verse",
+        "alphabet": "The alphabet and facts about Arabic: letters, dots, the sun and moon letters, dictionaries, grammarians"
+      }
+    },
+    {
+      "slug": "topic-english",
+      "title": "إنجليزي",
+      "description": "معاني كلمات وقواعد وتعبيرات: إنجليزيك عامل إيه؟",
+      "category": "language",
+      "subcategory": "english",
+      "tags": ["إنجليزي", "لغات"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "vocabulary": "The Arabic meaning of an English word, from easy to advanced",
+        "reverse": "The English word for an Arabic word",
+        "synonyms": "English synonyms and antonyms",
+        "tenses": "Tenses and verb forms: pick the correct form",
+        "prepositions": "Prepositions and phrasal verbs",
+        "spelling": "Spelling: pick the correctly spelled word",
+        "idioms": "Idioms and what they mean",
+        "plurals-verbs": "Irregular plurals and irregular verbs, British and American words"
+      }
+    },
+    {
+      "slug": "topic-arab-food",
+      "title": "الأكل المصري والعربي",
+      "description": "كشري ومنسف وكسكسي: سفرة عربية كاملة.",
+      "category": "food",
+      "subcategory": "egyptian-food",
+      "tags": ["أكل", "مطبخ"],
+      "status": "FEATURED",
+      "subtopics": {
+        "egyptian-dishes": "Egyptian dishes and what goes in them",
+        "egyptian-sweets": "Egyptian sweets and drinks",
+        "levant": "Food of the Levant: dishes and ingredients",
+        "gulf-iraq": "Food of the Gulf, Yemen and Iraq",
+        "maghreb": "Food of the Maghreb",
+        "feasts": "Foods of Ramadan, the feasts and occasions across the Arab world",
+        "spices": "Spices, herbs and ingredients of the Arab kitchen",
+        "street-origins": "Street food and where famous Arab dishes come from"
+      }
+    },
+    {
+      "slug": "topic-world-food",
+      "title": "مطابخ العالم",
+      "description": "بيتزا وسوشي وتاكو: الأكلة دي من أنهي بلد؟",
+      "category": "food",
+      "subcategory": "world-cuisine",
+      "tags": ["أكل", "مطابخ العالم"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "italian": "Italian food: pasta shapes, pizzas, cheeses, desserts",
+        "asian": "Japanese, Chinese, Indian, Thai and Korean food",
+        "european": "French, Spanish, Greek, German and British food",
+        "americas": "American, Mexican and Latin food",
+        "countries": "Which country a famous dish comes from",
+        "produce": "Fruits, vegetables, grains and where they first grew",
+        "drinks": "Coffee, tea, chocolate and other drinks: origins and kinds",
+        "kitchen": "Cooking terms, tools and methods"
+      }
+    },
+    {
+      "slug": "topic-general-knowledge",
+      "title": "معلومات عامة",
+      "description": "شوية من كل حاجة: اللي بيعرف كل حاجة يتفضل.",
+      "category": "miscellaneous",
+      "subcategory": "general-knowledge",
+      "tags": ["معلومات عامة"],
+      "status": "FEATURED",
+      "subtopics": {
+        "science": "General science questions",
+        "geography": "General geography questions",
+        "history": "General history questions",
+        "arts": "Art, painting, architecture and culture",
+        "sports": "General sports questions",
+        "numbers": "Numbers, the calendar, measures, Roman numerals",
+        "everyday": "Everyday things: how they work and where they come from",
+        "firsts": "The first, the biggest, the oldest: well-established records"
+      }
+    },
+    {
+      "slug": "topic-brands",
+      "title": "شركات وماركات",
+      "description": "مين صاحب الشركة دي؟ ومن أنهي بلد؟",
+      "category": "miscellaneous",
+      "subcategory": "business",
+      "tags": ["شركات", "ماركات"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "tech": "Tech companies: founders, founding years, first products",
+        "countries": "Which country a famous brand comes from",
+        "food-drink": "Food and drink brands: origins and stories",
+        "fashion-sport": "Fashion and sports brands: founders, origins, names",
+        "names": "Where company names come from and what they mean",
+        "founders": "Founders and their stories: Ford, Disney, Honda, Ferrari, Jobs, Gates",
+        "everyday": "Everyday brands: IKEA, Lego, Nokia, Sony, Samsung, Toyota",
+        "logos": "Logos and slogans described in words"
+      }
+    },
+    {
+      "slug": "topic-cars",
+      "title": "سيارات",
+      "description": "ماركات وموديلات وموتورات: بتفهم في العربيات؟",
+      "category": "miscellaneous",
+      "subcategory": "cars",
+      "tags": ["سيارات", "عربيات"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "brands-countries": "Car brands and their countries",
+        "logos-names": "Logos described in words and where car names come from",
+        "parts": "Car parts and how they work",
+        "models": "Famous models in history: the Beetle, the Model T, the Mini, the Mustang, the Land Cruiser, the 504",
+        "supercars": "Supercars and sports cars: Ferrari, Lamborghini, Porsche, Bugatti, McLaren",
+        "history": "History of the car: inventors, firsts, mass production",
+        "racing": "Racing: Formula 1, rally, Le Mans, Dakar",
+        "other-vehicles": "Trucks, motorcycles, buses and driving signs known everywhere"
+      }
+    },
+    {
+      "slug": "topic-money",
+      "title": "عملات واقتصاد",
+      "description": "الين عملة مين؟ ومين اخترع الفلوس أصلاً؟",
+      "category": "miscellaneous",
+      "subcategory": "business",
+      "tags": ["عملات", "اقتصاد"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "currencies": "Currencies of the countries of the world",
+        "arab-currencies": "Currencies of the Arab countries and their subunits",
+        "history": "History of money: barter, the first coins, paper money, banks, cards",
+        "terms": "Basic terms of economics: inflation, supply and demand, the budget, tax, the stock",
+        "institutions": "Banks, stock exchanges and institutions: the World Bank, the IMF, OPEC, Wall Street",
+        "commodities": "Gold, oil, cotton, wheat and other commodities: who produces what",
+        "egyptian-pound": "The Egyptian pound and coins: history, names, what is drawn on the notes",
+        "trade": "Trade routes and canals in history: the Silk Road, the spice route, the Suez and Panama canals"
+      }
+    },
+    {
+      "slug": "topic-strange-facts",
+      "title": "غرايب وعجايب",
+      "description": "معلومات مش هتصدقها، بس كلها حقيقية.",
+      "category": "just-for-fun",
+      "subcategory": "this-or-that",
+      "tags": ["غرايب", "معلومات"],
+      "status": "FEATURED",
+      "subtopics": {
+        "animals": "Surprising but well-established facts about animals",
+        "body": "Surprising but well-established facts about the human body",
+        "geography": "Surprising but well-established facts about countries and places",
+        "history": "Surprising but well-established facts from history",
+        "food": "Surprising but well-established facts about food and drink",
+        "science": "Surprising but well-established facts from science and space",
+        "language": "Surprising facts about languages, words and numbers",
+        "myths": "Common beliefs that are wrong and the truth behind them"
+      }
+    },
+    {
+      "slug": "topic-riddles-math",
+      "title": "فوازير وحساب",
+      "description": "شغّل مخك: ألغاز وأرقام وحسبة برما.",
+      "category": "just-for-fun",
+      "subcategory": "riddles",
+      "tags": ["فوازير", "ألغاز", "حساب"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "arithmetic": "Mental arithmetic: sums, products, percentages, fractions with one exact answer",
+        "sequences": "Number sequences: find the next number",
+        "logic": "Logic puzzles with one exact answer",
+        "fawazir": "Classic Arabic riddles with a well-known answer",
+        "time": "Puzzles about time, the calendar, ages and clocks",
+        "shapes": "Shapes and geometry: sides, angles, areas, solids",
+        "units": "Units and conversions: length, weight, time, volume",
+        "word-problems": "Short word problems about money, speed and sharing with one exact answer"
+      }
+    },
+    {
+      "slug": "topic-ramadan-feasts",
+      "title": "رمضان والأعياد",
+      "description": "فانوس وكحك ومسحراتي: عادات وحكايات المواسم.",
+      "category": "holidays",
+      "subcategory": "ramadan",
+      "tags": ["رمضان", "العيد"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "egypt-customs": "Ramadan customs in Egypt: the lantern, the cannon, the mesaharaty, the tables of mercy",
+        "foods": "Ramadan foods and drinks in Egypt and the Arab world",
+        "eid": "Customs of Eid al-Fitr and Eid al-Adha",
+        "tv": "Ramadan on radio and television over the years: fawazir, famous programmes and songs",
+        "calendar": "The Hijri calendar: months, their order, occasions in each",
+        "national-days": "National days and occasions of Egypt and the Arab countries",
+        "world": "Feasts and festivals around the world",
+        "arab-world": "Ramadan and feast customs across the Arab and Islamic world"
+      }
+    },
+    {
+      "slug": "topic-quran",
+      "title": "القرآن الكريم",
+      "description": "سور وأجزاء وقصص: معلومات عن كتاب الله.",
+      "category": "religion",
+      "subcategory": "quran",
+      "tags": ["قرآن", "دين"],
+      "status": "EDITOR_PICK",
+      "strict": true,
+      "subtopics": {
+        "surahs": "Surahs: names, order, number of verses, the longest and the shortest",
+        "makki-madani": "Makki and Madani surahs and well-known facts about revelation",
+        "stories": "Stories told in the Quran and the surahs that tell them",
+        "numbers": "Numbers: the count of surahs, juz, hizb, prostrations",
+        "names": "Other names of surahs and what surahs are named after",
+        "prophets": "Prophets named in the Quran and where their stories come",
+        "firsts": "The first and the last revealed, the surah without a basmala, the surah with two, and similar well-known facts",
+        "people-places": "People, peoples, animals and places named in the Quran"
+      }
+    },
+    {
+      "slug": "topic-seerah",
+      "title": "السيرة النبوية",
+      "description": "من المولد للهجرة لفتح مكة: سيرة النبي ﷺ.",
+      "category": "religion",
+      "subcategory": "seerah",
+      "tags": ["سيرة", "دين"],
+      "status": "EDITOR_PICK",
+      "strict": true,
+      "subtopics": {
+        "early-life": "The birth and early life of the Prophet: family, nurses, guardians, the Year of the Elephant",
+        "revelation": "The first revelation and the Makkan years: the first believers, the boycott, the Year of Sorrow",
+        "hijra": "The migrations to Abyssinia and to Madinah: companions, the cave, the route, the first mosque",
+        "battles": "Badr, Uhud, the Trench, Khaybar, Hunayn and Tabuk: years and well-known events",
+        "family": "The household of the Prophet: wives, children, relatives",
+        "companions": "The companions: nicknames, firsts and famous deeds",
+        "treaties": "The treaty of Hudaybiyyah, the letters to kings, the conquest of Makkah",
+        "last-years": "The Farewell Pilgrimage and the last year: dates and well-known events"
+      }
+    },
+    {
+      "slug": "topic-prophets-stories",
+      "title": "قصص الأنبياء",
+      "description": "من آدم لعيسى عليهم السلام: قصص وعِبر.",
+      "category": "religion",
+      "subcategory": "general-religion",
+      "tags": ["قصص الأنبياء", "دين"],
+      "status": "EDITOR_PICK",
+      "strict": true,
+      "subtopics": {
+        "adam-nuh": "Adam, Idris and Nuh, as the Quran tells it",
+        "ibrahim": "Ibrahim, Ismail, Ishaq and Lut, as the Quran tells it",
+        "yusuf": "Yaqub and Yusuf, as the Quran tells it",
+        "musa": "Musa and Harun, as the Quran tells it",
+        "dawud-sulayman": "Dawud and Sulayman, as the Quran tells it",
+        "others": "Hud, Salih, Shuayb, Ayyub, Yunus and their peoples, as the Quran tells it",
+        "isa": "Zakariyya, Yahya, Maryam and Isa, as the Quran tells it",
+        "miracles": "Miracles of the prophets and the titles they are known by"
+      }
+    },
+    {
+      "slug": "topic-greek-mythology",
+      "title": "الأساطير اليونانية",
+      "description": "زيوس وهرقل وميدوسا: آلهة وأبطال ووحوش من زمان أوي.",
+      "category": "history",
+      "subcategory": "world-history",
+      "tags": ["أساطير", "اليونان"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "olympians": "The twelve Olympian gods: domains, symbols, family ties",
+        "titans": "The Titans, the creation myths, Cronus, Prometheus, Atlas, Pandora",
+        "heroes": "Heroes: Heracles and his labours, Perseus, Theseus, Jason, Achilles, Odysseus",
+        "monsters": "Monsters and creatures: Medusa, the Minotaur, Cerberus, the Hydra, the Sphinx, Cyclopes, Pegasus",
+        "troy": "The Trojan War, the Iliad and the Odyssey",
+        "underworld": "The underworld: Hades, Persephone, the rivers, Sisyphus, Tantalus, Orpheus",
+        "roman-names": "Roman names of the Greek gods and the planets and days named after them",
+        "today": "Myths in today's words, brands, films and games: Achilles' heel, Pandora's box, Nike, Midas"
+      }
+    },
+    {
+      "slug": "topic-dinosaurs",
+      "title": "الديناصورات",
+      "description": "تي ريكس وصحابه: الوحوش اللي حكمت الأرض قبلنا بملايين السنين.",
+      "category": "science",
+      "subcategory": "biology",
+      "tags": ["ديناصورات", "علوم"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "meat-eaters": "Meat-eating dinosaurs: Tyrannosaurus, Velociraptor, Spinosaurus, Allosaurus, Giganotosaurus",
+        "plant-eaters": "Plant-eating dinosaurs: Triceratops, Stegosaurus, Brachiosaurus, Diplodocus, Ankylosaurus",
+        "periods": "The Triassic, Jurassic and Cretaceous: when which dinosaurs lived, what the Earth looked like",
+        "extinction": "The extinction: the asteroid, Chicxulub, what survived, birds as living dinosaurs",
+        "fossils": "Fossils and how we know: famous finds, palaeontologists, how fossils form",
+        "sea-sky": "Reptiles of the sea and the sky that were not dinosaurs: pterosaurs, plesiosaurs, ichthyosaurs, mosasaurs",
+        "other-beasts": "Other prehistoric animals: mammoths, sabre-toothed cats, megalodon, giant insects",
+        "egypt-africa": "Dinosaurs of Egypt and Africa and dinosaur names and what they mean"
+      }
+    },
+    {
+      "slug": "topic-japan",
+      "title": "اليابان",
+      "description": "ساموراي وسوشي وقطارات طلقة: بلد الشمس المشرقة.",
+      "category": "geography",
+      "subcategory": "world",
+      "tags": ["اليابان", "جغرافيا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "geography": "Geography of Japan: islands, cities, mountains, regions",
+        "history": "History of Japan: samurai, shoguns, the Meiji era, emperors, the wars",
+        "culture": "Culture and traditions: tea ceremony, kimono, festivals, sumo, martial arts",
+        "food": "Japanese food and drink",
+        "language": "The Japanese language: writing systems, common words, numbers, honorifics",
+        "technology": "Japanese companies, inventions, trains and robots",
+        "arts": "Arts and pop culture: manga, anime studios, video game makers, cinema, origami",
+        "facts": "Facts about Japan: the flag, the anthem, the currency, customs, records"
+      }
+    },
+    {
+      "slug": "topic-usa",
+      "title": "أمريكا",
+      "description": "50 ولاية ورؤساء وهوليوود وناسا: بلاد العم سام.",
+      "category": "geography",
+      "subcategory": "world",
+      "tags": ["أمريكا", "جغرافيا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "states": "States, their capitals, nicknames and biggest cities",
+        "history": "History: the colonies, independence, the Civil War, the frontier, the moon landing",
+        "presidents": "Presidents up to 2016: firsts, famous acts, who followed whom",
+        "landmarks": "Landmarks and national parks",
+        "cities": "Great cities: New York, Los Angeles, Chicago, Washington, Las Vegas, San Francisco",
+        "symbols": "Symbols: the flag, the anthem, the eagle, the dollar, the Statue of Liberty, holidays",
+        "culture": "Culture: sports, food, music, Hollywood, universities",
+        "nature": "Nature: rivers, mountains, deserts, lakes, Alaska and Hawaii"
+      }
+    },
+    {
+      "slug": "topic-art",
+      "title": "الفن والرسم",
+      "description": "الموناليزا وبيكاسو والأهرامات: لوحات وتماثيل ومباني خالدة.",
+      "category": "miscellaneous",
+      "subcategory": "general-knowledge",
+      "tags": ["فن", "رسم"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "renaissance": "The Renaissance: Leonardo, Michelangelo, Raphael, Botticelli and their works",
+        "modern": "Van Gogh, Monet, Picasso, Dali, Munch, Klimt and their works",
+        "paintings": "Famous paintings: who painted them and where they hang",
+        "sculpture": "Famous statues and sculptors",
+        "architecture": "Architecture: styles, famous buildings and their architects",
+        "museums": "Museums of the world and what they hold",
+        "arab-islamic": "Islamic art and Arab artists: calligraphy scripts, arabesque, Mahmoud Mokhtar, Mahmoud Said, Hassan Fathy",
+        "terms": "Art terms: colours, techniques, schools and movements"
+      }
+    },
+    {
+      "slug": "topic-harry-potter",
+      "title": "هاري بوتر",
+      "description": "هوجوورتس والتعاويذ والكويدتش: للسحرة بس، العامة برّه.",
+      "category": "movies",
+      "subcategory": "hollywood",
+      "tags": ["هاري بوتر", "أفلام"],
+      "status": "FEATURED",
+      "subtopics": {
+        "characters": "Characters: students, teachers, families and who is related to whom",
+        "hogwarts": "Hogwarts: houses, founders, ghosts, classes, rooms, the rules",
+        "spells": "Spells, potions and magical objects",
+        "creatures": "Magical creatures and plants",
+        "books-1-4": "Events of the first four books and films",
+        "books-5-7": "Events of the last three books and films",
+        "villains": "Voldemort, the Death Eaters, the Horcruxes and the Deathly Hallows",
+        "world": "The wizarding world: Diagon Alley, the Ministry, Azkaban, Quidditch, money, the actors of the films"
+      }
+    },
+    {
+      "slug": "topic-naruto",
+      "title": "ناروتو",
+      "description": "من قرية الورق لحرب النينجا الرابعة: داتيبايو!",
+      "category": "entertainment",
+      "subcategory": "anime",
+      "tags": ["أنمي", "ناروتو"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "team-7": "Naruto, Sasuke, Sakura and Kakashi: abilities, history, bonds",
+        "villages": "The hidden villages, the Kage and the nations",
+        "akatsuki": "The Akatsuki: members, abilities, partners, goals",
+        "jutsu": "Jutsu, chakra natures, the dojutsu and summoning",
+        "tailed-beasts": "The tailed beasts and their hosts",
+        "clans": "The clans of Konoha and their techniques",
+        "arcs-part-1": "Events of Naruto before Shippuden: the Land of Waves, the Chunin exams, the search for Tsunade, Sasuke's leaving",
+        "arcs-shippuden": "Events of Shippuden: the rescue of Gaara, Pain's attack, the Fourth Great Ninja War"
+      }
+    },
+    {
+      "slug": "topic-one-piece",
+      "title": "ون بيس",
+      "description": "قبعة القش وفواكه الشيطان: مين هيبقى ملك القراصنة؟",
+      "category": "entertainment",
+      "subcategory": "anime",
+      "tags": ["أنمي", "ون بيس"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "straw-hats": "The Straw Hat crew: roles, dreams, pasts, abilities",
+        "devil-fruits": "Devil fruits: kinds, famous fruits and who ate them",
+        "east-blue": "The East Blue saga and the way into the Grand Line",
+        "alabasta-skypiea": "Alabasta and Skypiea: events and characters",
+        "water-7-thriller": "Water 7, Enies Lobby and Thriller Bark",
+        "war": "Sabaody, Impel Down and Marineford",
+        "marines-warlords": "The Marines, the Seven Warlords, the Four Emperors and the World Government",
+        "world": "The world of One Piece: the seas, the islands, haki, bounties, ships, the author"
+      }
+    },
+    {
+      "slug": "topic-wwe",
+      "title": "المصارعة الحرة",
+      "description": "أندرتيكر وذا روك وجون سينا: حلبات ما تتنسيش.",
+      "category": "sports",
+      "subcategory": "other-sports",
+      "tags": ["مصارعة", "WWE"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "legends": "Legends: Hulk Hogan, The Undertaker, Stone Cold, The Rock, Shawn Michaels, Bret Hart, Ric Flair",
+        "two-thousands": "Stars of the 2000s: John Cena, Triple H, Batista, Randy Orton, Rey Mysterio, Edge, Kurt Angle",
+        "finishers": "Finishing moves and who uses them",
+        "events": "The big events: WrestleMania, Royal Rumble, SummerSlam, Survivor Series and their famous matches",
+        "titles": "Championship belts and famous title reigns up to 2015",
+        "teams": "Tag teams and stables: D-Generation X, the nWo, Evolution, the Hardy Boyz, the Shield",
+        "names": "Nicknames, entrance songs, catchphrases and real names",
+        "match-types": "Match types and rules: Hell in a Cell, ladder, cage, Money in the Bank, Elimination Chamber"
+      }
+    },
+    {
+      "slug": "topic-math",
+      "title": "الرياضيات",
+      "description": "أرقام وأشكال وعلماء: الرياضة مش مرعبة زي ما فاكر.",
+      "category": "science",
+      "subcategory": "physics-chemistry",
+      "tags": ["رياضيات", "أرقام"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "numbers": "Kinds of numbers: primes, even and odd, squares, factors, Roman numerals",
+        "geometry": "Geometry: shapes, angles, triangles, circles, solids and their names",
+        "terms": "Terms of mathematics and what they mean",
+        "mathematicians": "Mathematicians: Pythagoras, Euclid, Archimedes, al-Khwarizmi, Fibonacci, Gauss, Euler, Newton",
+        "constants": "Famous numbers and constants: pi, zero, the golden ratio, infinity, Fibonacci numbers",
+        "fractions": "Fractions, percentages and decimals with one exact answer",
+        "measures": "Measures and units: length, area, volume, angles, time",
+        "history": "History of mathematics: number systems, the abacus, algebra, the story of zero"
+      }
+    },
+    {
+      "slug": "topic-cats-dogs",
+      "title": "قطط وكلاب",
+      "description": "سلالات وطباع وحقايق غريبة عن أحسن صحاب الإنسان.",
+      "category": "science",
+      "subcategory": "biology",
+      "tags": ["قطط", "كلاب", "حيوانات أليفة"],
+      "status": "FEATURED",
+      "subtopics": {
+        "cat-breeds": "Cat breeds: where they come from and what marks them",
+        "dog-breeds": "Dog breeds: where they come from and what they were bred for",
+        "cat-body": "The body and senses of cats",
+        "dog-body": "The body and senses of dogs",
+        "behaviour": "Behaviour: why cats and dogs do what they do",
+        "care": "Care and health: food that harms them, vaccines, ages",
+        "history": "Cats and dogs in history: ancient Egypt, working dogs, famous animals",
+        "wild-cousins": "Wild cousins: wolves, foxes, lions, tigers, cheetahs and how they differ"
+      }
+    },
+    {
+      "slug": "topic-euro-copa",
+      "title": "اليورو وكوبا أمريكا",
+      "description": "بطولات القارات: مين رفع الكاس في أوروبا وأمريكا الجنوبية؟",
+      "category": "sports",
+      "subcategory": "national-teams",
+      "tags": ["كورة", "اليورو", "كوبا أمريكا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "euro-winners": "European Championship winners, hosts and finals from 1960 to 2020",
+        "euro-moments": "Famous matches and upsets of the Euros: Denmark 1992, Greece 2004, Panenka 1976",
+        "euro-players": "Top scorers and star players of the Euros",
+        "copa-winners": "Copa America winners, hosts and finals",
+        "copa-players": "Stars and records of the Copa America",
+        "european-teams": "The great European national teams: Germany, Italy, France, Spain, the Netherlands, England",
+        "south-american-teams": "The great South American national teams: Brazil, Argentina, Uruguay, Chile, Colombia",
+        "other-cups": "The Asian Cup, the Confederations Cup and the Olympic football tournament"
+      }
+    },
+    {
+      "slug": "topic-european-clubs",
+      "title": "أندية إيطاليا وألمانيا وفرنسا",
+      "description": "يوفنتوس وميلان وبايرن وباريس: الكالتشيو والبوندسليجا وأخواتهم.",
+      "category": "sports",
+      "subcategory": "football-world",
+      "tags": ["كورة", "الكالتشيو", "البوندسليجا"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "juventus": "Juventus: history, titles, legends, stadium",
+        "milan-inter": "AC Milan and Inter: history, titles, legends, the derby",
+        "italy-others": "Roma, Napoli, Lazio, Fiorentina and Serie A history, top scorers and records",
+        "bayern": "Bayern Munich: history, titles, legends, stadium",
+        "germany-others": "Borussia Dortmund, Hamburg, Leverkusen, Schalke and Bundesliga history and records",
+        "france": "Paris Saint-Germain, Marseille, Lyon, Monaco and Ligue 1 history",
+        "netherlands-portugal": "Ajax, PSV, Feyenoord, Benfica, Porto, Sporting: history and legends",
+        "nicknames-stadiums": "Nicknames, colours, stadiums and derbies of European clubs"
+      }
+    },
+    {
+      "slug": "topic-languages",
+      "title": "لغات العالم",
+      "description": "أنهي بلد بتتكلم إيه؟ وكلمة شكرا بتتقال إزاي حوالين الدنيا؟",
+      "category": "language",
+      "subcategory": "word-games",
+      "tags": ["لغات", "كلمات"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "countries": "Official languages of the countries of the world",
+        "families": "Language families and which languages are related",
+        "scripts": "Writing systems and alphabets: who uses which, how many letters",
+        "greetings": "Hello, thank you and numbers in famous languages",
+        "arabic-loans": "Words that other languages took from Arabic, and words Arabic took from others",
+        "records": "Well-established facts and records about languages",
+        "ancient": "Ancient and dead languages: Latin, ancient Greek, hieroglyphs, cuneiform, Coptic, Sanskrit",
+        "names": "What the names of countries, cities, days and months mean and where they come from"
+      }
+    },
+    {
+      "slug": "topic-transport",
+      "title": "طيارات وسفن وقطارات",
+      "description": "من التيتانيك للكونكورد: كل اللي بيتحرك في البر والبحر والجو.",
+      "category": "miscellaneous",
+      "subcategory": "cars",
+      "tags": ["طيارات", "سفن", "قطارات"],
+      "status": "EDITOR_PICK",
+      "subtopics": {
+        "planes": "Aeroplanes: how they fly, famous models, makers",
+        "aviation-history": "History of flight: the Wright brothers, Lindbergh, Amelia Earhart, Concorde, the jet age",
+        "ships": "Ships: kinds, parts, famous ships",
+        "sea-history": "The Titanic, great voyages, canals and ports",
+        "trains": "Trains: steam, diesel, electric, high-speed trains, metros",
+        "rail-history": "History of railways: the first lines, Egypt's railway, famous routes",
+        "space-odd": "Rockets, balloons, airships, submarines and unusual vehicles",
+        "terms": "Terms and facts of travel: airports, flight terms, sea terms, measures of speed"
+      }
+    }
+  ]
+}

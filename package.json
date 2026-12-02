@@ -32,6 +32,7 @@
     "gen:jwt-keys": "node scripts/gen-jwt-keys.mjs",
     "contracts:export": "ts-node -P tsconfig.seed.json tools/export-contracts.ts",
     "contracts:check": "ts-node -P tsconfig.seed.json tools/export-contracts.ts --check",
+    "content:bank": "ts-node -P tsconfig.seed.json tools/content/build-bank.ts",
     "ref:play": "ts-node -P tsconfig.seed.json tools/reference-client/src/index.ts"
   },
   "dependencies": {
@@ -148,6 +149,9 @@
         "lines": 80
       },
       "./src/quiz/quiz-document.ts": {
+        "lines": 90
+      },
+      "./src/quiz/bank-draw.ts": {
         "lines": 90
       },
       "./src/mode/mode-rules.ts": {

@@ -4,6 +4,7 @@ import { join, resolve } from 'path';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
 import {
   attributionOf,
+  BANK_MIN_POOL,
   CATALOG_RENDITIONS,
   catalogAssetId,
   catalogProblems,
@@ -349,6 +350,153 @@ describe('catalogue', () => {
   });
 });
 
+describe('a question bank in the catalogue', () => {
+  let root: string;
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'lamma-bank-'));
+  });
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  const LEVELS = ['EASY', 'MEDIUM', 'HARD'];
+  const mcq = (id: string, difficulty?: string, over: object = {}) => ({
+    id,
+    prompt: { kind: 'text', text: `Question ${id}?` },
+    input: {
+      kind: 'mcq',
+      options: ['a', 'b', 'c', 'd'].map((o) => ({
+        id: `${id}${o}`,
+        text: `Option ${o}`,
+      })),
+      correctOptionId: `${id}a`,
+    },
+    ...(difficulty && { difficulty }),
+    ...over,
+  });
+  const pool = (n: number) =>
+    Array.from({ length: n }, (_, i) => mcq(`q${i}`, LEVELS[i % 3]));
+  const bank = (
+    over: Record<string, unknown> = {},
+    items: object[] = pool(40),
+    settings: object = {},
+  ) => ({
+    title: 'A topic',
+    lang: 'ar-EG',
+    format: 'MULTIPLE_CHOICE',
+    category: 'miscellaneous',
+    difficulty: 'MEDIUM',
+    status: 'LAB',
+    drawCount: 10,
+    doc: {
+      version: 1,
+      format: 'MULTIPLE_CHOICE',
+      settings: {
+        defaultInput: 'mcq',
+        allowedInputs: ['mcq'],
+        shuffleOptions: true,
+        ...settings,
+      },
+      items,
+    },
+    ...over,
+  });
+
+  function problemsOf(q: object, media?: object[]) {
+    const dir = join(root, 'content/catalog', 'topic');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'quiz.json'), JSON.stringify(q));
+    if (media) writeFileSync(join(dir, 'media.json'), JSON.stringify(media));
+    return catalogProblems(loadCatalog(root)[0], root, check);
+  }
+
+  it('seeds cleanly and carries the topic tag', () => {
+    expect(problemsOf(bank())).toEqual([]);
+    expect(loadCatalog(root)[0].tags).toEqual(['topic', 'catalog:topic']);
+  });
+
+  it('keeps the topic tag for question banks', () => {
+    const { drawCount: _drawCount, ...plain } = bank({ tags: ['topic'] });
+    expect(problemsOf(plain)).toEqual([
+      'topic: only a question bank (drawCount) carries the topic tag',
+    ]);
+  });
+
+  it.each([4, 21, 7.5])('refuses a round of %s questions', (drawCount) => {
+    expect(problemsOf(bank({ drawCount }))).toEqual([
+      'topic: drawCount must be an integer from 5 to 20',
+    ]);
+  });
+
+  it('needs a pool the Daily Dose and AI packs never pick', () => {
+    expect(problemsOf(bank({}, pool(BANK_MIN_POOL - 1)))).toEqual([
+      `topic: a question bank needs at least ${BANK_MIN_POOL} questions`,
+    ]);
+    expect(problemsOf(bank({}, pool(BANK_MIN_POOL)))).toEqual([]);
+  });
+
+  it('is multiple choice, text only and asked easy to hard', () => {
+    const typedBank = bank({ format: 'CLASSIC' });
+    typedBank.doc.format = 'CLASSIC';
+    expect(problemsOf(typedBank)).toEqual(
+      expect.arrayContaining([
+        'topic: a question bank must be MULTIPLE_CHOICE',
+      ]),
+    );
+    expect(problemsOf(bank({}, pool(40), { shuffleItems: true }))).toEqual([
+      'topic: a question bank must not set shuffleItems: a round is asked easy to hard',
+    ]);
+    const tf = pool(40);
+    tf[0] = {
+      ...tf[0],
+      input: { kind: 'true_false', correct: true },
+    } as never;
+    expect(
+      problemsOf(bank({}, tf, { allowedInputs: ['mcq', 'true_false'] })),
+    ).toEqual(['topic: item q0: a question bank asks mcq questions only']);
+  });
+
+  it('has no pictures and no bonus questions', () => {
+    const withExtra = pool(40);
+    withExtra[5] = mcq('q5', 'HARD', { extra: true });
+    expect(problemsOf(bank({}, withExtra))).toEqual([
+      'topic: item q5: a question bank has no extras',
+    ]);
+    expect(
+      problemsOf(bank(), [
+        { id: 'pic', source: 'https://x/pic.png', license: 'CC0' },
+      ]),
+    ).toEqual(
+      expect.arrayContaining([
+        'topic: a question bank has no pictures (media.json)',
+      ]),
+    );
+  });
+
+  it('gives every question a level and keeps each level present', () => {
+    const unlabelled = pool(40);
+    unlabelled[3] = mcq('q3');
+    expect(problemsOf(bank({}, unlabelled))).toEqual([
+      'topic: item q3 has no difficulty',
+    ]);
+    const lopsided = Array.from({ length: 40 }, (_, i) =>
+      mcq(`q${i}`, i < 3 ? 'HARD' : i % 2 ? 'EASY' : 'MEDIUM'),
+    );
+    expect(problemsOf(bank({}, lopsided))).toEqual([
+      'topic: a question bank keeps at least 10% of its questions HARD; it has 3 of 40',
+    ]);
+  });
+
+  it('asks no question twice', () => {
+    const twice = pool(40);
+    twice[9] = {
+      ...mcq('q9', 'EASY'),
+      prompt: { kind: 'text', text: 'QUESTION q2?' },
+    };
+    expect(problemsOf(bank({}, twice))).toEqual([
+      'topic: item q9 asks the same question as q2',
+    ]);
+  });
+});
+
 describe('the launch catalogue in content/catalog', () => {
   const root = resolve(__dirname, '../..');
   const entries = loadCatalog(root);
@@ -378,9 +526,11 @@ describe('the launch catalogue in content/catalog', () => {
     };
     for (const [lang, want] of Object.entries(minimum)) {
       const mine = entries.filter((e) => e.file.lang === lang);
-      expect({ lang, quizzes: mine.length }).toEqual({
+      // A question bank is never the daily quiz, so it does not fill the month.
+      const daily = mine.filter((e) => e.file.drawCount == null);
+      expect({ lang, quizzes: daily.length }).toEqual({
         lang,
-        quizzes: Math.max(mine.length, want.quizzes),
+        quizzes: Math.max(daily.length, want.quizzes),
       });
       expect(
         mine.filter((e) => e.file.status === 'FEATURED').length,

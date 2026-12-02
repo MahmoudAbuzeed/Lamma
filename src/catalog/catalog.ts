@@ -3,6 +3,8 @@ import { existsSync, readdirSync, readFileSync } from 'fs';
 import { resolve } from 'path';
 import type { Difficulty, QuizFormat } from '@prisma/client';
 import { normalize } from '../answer-match/normalize';
+import { levelOfContent, type DifficultyLevel } from '../mode/difficulty';
+import { TOPIC_TAG } from '../quiz/bank-draw';
 import { QuizDocument, validateDocumentSemantics } from '../quiz/quiz-document';
 
 /**
@@ -34,6 +36,15 @@ const STATUSES: CatalogStatus[] = [
 const LANGS = ['ar-EG', 'ar', 'en'];
 /** The formats a party renders in full; a party pack must be one of these. */
 const PARTY_FORMATS: QuizFormat[] = ['CLASSIC', 'MULTIPLE_CHOICE'];
+/** Questions a round of a question bank may hold. */
+export const BANK_DRAW_RANGE = { min: 5, max: 20 } as const;
+/**
+ * The Daily Dose and AI packs pick quizzes of up to this many questions; a
+ * bank must be larger, since neither plays a quiz a round at a time.
+ */
+export const BANK_MIN_POOL = 31;
+/** The least share of a bank each level (easy, medium, hard) holds. */
+export const BANK_MIN_LEVEL_SHARE = 0.1;
 
 export interface CatalogQuizFile {
   title: string;
@@ -45,6 +56,11 @@ export interface CatalogQuizFile {
   tags?: string[];
   difficulty: Difficulty;
   status: CatalogStatus;
+  /**
+   * Makes the quiz a question bank ("topic"): `doc.items` is its pool and a
+   * play is one round of this many questions (`src/quiz/bank-draw.ts`).
+   */
+  drawCount?: number;
   /** The media `id` used as the quiz cover. */
   cover?: string;
   /** Where the facts come from, for reviewers; never shown to players. */
@@ -165,7 +181,11 @@ function loadEntry(dir: string, slug: string): CatalogEntry {
     }),
   } as QuizDocument;
   const tags = [
-    ...new Set([...(file.tags ?? []), `${CATALOG_TAG_PREFIX}${slug}`]),
+    ...new Set([
+      ...(file.tags ?? []),
+      ...(file.drawCount != null ? [TOPIC_TAG] : []),
+      `${CATALOG_TAG_PREFIX}${slug}`,
+    ]),
   ];
   return { slug, file, media, doc, tags };
 }
@@ -266,6 +286,64 @@ export function catalogProblems(
   if (entry.tags.includes(PARTY_TAG))
     for (const p of partyPackProblems(file.format, doc, file.difficulty))
       add(p);
+  if (file.drawCount != null) for (const p of bankProblems(entry)) add(p);
+  else if ((file.tags ?? []).includes(TOPIC_TAG))
+    add(`only a question bank (drawCount) carries the ${TOPIC_TAG} tag`);
+  return out;
+}
+
+/**
+ * What keeps a quiz with `drawCount` from being a question bank: a pool of
+ * text-only multiple-choice questions, large enough and of mixed difficulty,
+ * that a round can be drawn from.
+ */
+export function bankProblems(entry: CatalogEntry): string[] {
+  const { file, media, doc } = entry;
+  const out: string[] = [];
+  const items = doc.items ?? [];
+  const n = file.drawCount;
+  if (
+    !Number.isInteger(n) ||
+    n! < BANK_DRAW_RANGE.min ||
+    n! > BANK_DRAW_RANGE.max
+  )
+    out.push(
+      `drawCount must be an integer from ${BANK_DRAW_RANGE.min} to ${BANK_DRAW_RANGE.max}`,
+    );
+  if (file.format !== 'MULTIPLE_CHOICE')
+    out.push('a question bank must be MULTIPLE_CHOICE');
+  if (media.length) out.push('a question bank has no pictures (media.json)');
+  if (doc.settings?.shuffleItems)
+    out.push(
+      'a question bank must not set shuffleItems: a round is asked easy to hard',
+    );
+  if (items.length < BANK_MIN_POOL)
+    out.push(`a question bank needs at least ${BANK_MIN_POOL} questions`);
+
+  const levels: Record<DifficultyLevel, number> = {
+    EASY: 0,
+    MEDIUM: 0,
+    HARD: 0,
+  };
+  const prompts = new Map<string, string>();
+  for (const item of items) {
+    if (item.input?.kind !== 'mcq')
+      out.push(`item ${item.id}: a question bank asks mcq questions only`);
+    if (!textOnly(item) || item.input?.options?.some((o) => o.mediaId))
+      out.push(`item ${item.id}: a question bank is text only`);
+    if (item.extra) out.push(`item ${item.id}: a question bank has no extras`);
+    if (!item.difficulty) out.push(`item ${item.id} has no difficulty`);
+    else levels[levelOfContent(item.difficulty)] += 1;
+    const prompt = normalize(item.prompt?.text ?? '');
+    const twin = prompts.get(prompt);
+    if (twin) out.push(`item ${item.id} asks the same question as ${twin}`);
+    else prompts.set(prompt, item.id);
+  }
+  for (const [level, count] of Object.entries(levels))
+    if (count < items.length * BANK_MIN_LEVEL_SHARE)
+      out.push(
+        `a question bank keeps at least ${BANK_MIN_LEVEL_SHARE * 100}% of its questions ${level}; it has ${count} of ${items.length}`,
+      );
   return out;
 }
 

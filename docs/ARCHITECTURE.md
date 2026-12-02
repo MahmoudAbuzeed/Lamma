@@ -79,6 +79,19 @@ ported to Dart from the contracts.
   picks name a real user. That token opens `/api/admin/*` only. Packs the admins make are
   authored by «لمّة» (`src/admin/content/`) and published with the status they choose; the launch
   catalogue is read-only there because the seed republishes its files on every start.
+- A question bank ("topic") is a catalogue quiz with `Quiz.drawCount` set: its document is a pool
+  of text-only multiple-choice questions (`itemCount`), and a play is one round of `drawCount`
+  of them. `bank-draw.ts` (pure) deals a round: questions the player was never dealt first, then
+  those dealt once, then twice, with a fixed split by level inside that order, easy first; a
+  question is dealt to one player at most 3 times, after which the bank is finished for them.
+  `QuizBankService` keeps one `QuizBankProgress` row per (player, bank): the `seen` counts and
+  the round the player holds. `GET /quizzes/:id` deals that round and returns it again until a
+  play is submitted, because the app reads a quiz several times before it plays and names no
+  round in the play; `submitPlay` tells the round by content (the one held, else the one before,
+  else none), scores it instead of the pool, and counts the whole round as seen under the row
+  lock, so a play sent twice counts once. A live match on a bank draws one round with no history
+  and stores only that round in its Redis context. The Daily Dose and AI packs never pick a bank
+  (their size filter stops at 30 questions, and a bank holds more).
 - AI packs (`pack`): a player asks for a surprise pack; the theme is chosen among server-built
   candidates (affinity, exploration, calendar; a denylist keeps religion, modern politics and
   celebrities human-made), quizzes come from the catalogue and the "AI shelf", and at most one

@@ -38,6 +38,8 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 
 ## 6. Content
 - [x] Badge definitions expanded toward the launch target (140 seeded: categories, formats, habits, creation, live, Gregorian + Hijri dates; new metrics incl. Ramadan/Eid, Cairo-local time of day)
+- [x] Question banks (2026-12-02, contracts 0.23.0): `Quiz.drawCount`, `QuizBankProgress`, a round per read of `GET /quizzes/:id`, plays scored per round, at most 3 views of a question per player, `GET /me/bank-progress`, a round per live match, `drawCount` in catalogue files with the `bankProblems` rules
+- [ ] Question banks, left out of the first release: a `drawId` and the list of questions really shown in the play body (a round given up on counts whole), questions seen in live matches counting toward the 3 views, pictures in a bank, authoring a bank in the studio or the admin pages, an in-process cache of bank documents (each read and play of a bank loads its whole document), and carrying a guest's progress into an existing account they sign into
 
 ## 7. Real-service verification
 - [ ] AI paths (draft, pre-review, referee, aliases, clues, image suggestion, moderation, handwriting) against real Claude — **needs you**: the assistant is not allowed to read key values. Run:

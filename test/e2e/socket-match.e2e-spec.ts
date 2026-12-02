@@ -19,6 +19,7 @@ import {
   wrongPayload,
   quiesce,
 } from '../kit/live';
+import { removeBank, seedBank } from '../kit/content';
 
 /** Socket-only suite: the REST routes it touches are declared by rooms/modes/quiz files. */
 export const COVERS: string[] = [];
@@ -1449,6 +1450,52 @@ describe('socket match (e2e)', () => {
         expect(boards).toHaveLength(5);
       } finally {
         closeAll(t1, t2, t3);
+      }
+    }, 60_000);
+  });
+
+  describe('a question bank', () => {
+    it('plays one round of its pool when the host names no count', async () => {
+      const bank = await seedBank(t.prisma, { items: 40, drawCount: 5 });
+      const [host, rival] = await Promise.all([signUp(t), signUp(t)]);
+      const room = await openRoom(t, host, [rival], { title: 'Topic room' });
+      const [hc, rc] = room.clients;
+      try {
+        const started = await hc.emit('room:start', {
+          roomId: room.roomId,
+          quizId: bank.id,
+          modeId: 'classic',
+        });
+        expect(started.ok).toBe(true);
+        const matchId = started.matchId as string;
+        const ev = await rc.waitFor(
+          'match:started',
+          (p) => p.matchId === matchId,
+        );
+        expect(ev.quiz).toMatchObject({ id: bank.id, itemCount: 5 });
+        const match = await t.prisma.match.findUniqueOrThrow({
+          where: { id: matchId },
+          select: { itemOrder: true },
+        });
+        const order = match.itemOrder as string[];
+        expect(new Set(order).size).toBe(5);
+        const pool = new Set(bank.doc.items.map((i) => i.id));
+        expect(order.every((id) => pool.has(id))).toBe(true);
+
+        const [rh] = await Promise.all([
+          playMatch(t, hc, matchId, { delayMs: 150 }),
+          playMatch(t, rc, matchId, { delayMs: 300, answer: () => false }),
+        ]);
+        expect(rh.acks.map((a) => a.status)).toEqual(Array(5).fill('accepted'));
+        expect(eventsOf(hc, 'match:reveal', matchId)).toHaveLength(5);
+        expect(rh.podium.standings[0]).toMatchObject({
+          userId: host.id,
+          rank: 1,
+        });
+        await waitPhase(hc, matchId, 'ENDED');
+      } finally {
+        closeAll(hc, rc);
+        await removeBank(t.prisma, bank);
       }
     }, 60_000);
   });

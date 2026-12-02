@@ -513,6 +513,125 @@ describe('MatchEngine.start', () => {
   });
 });
 
+describe('MatchEngine.start: a question bank', () => {
+  const LEVELS = ['EASY', 'EASY', 'MEDIUM', 'MEDIUM', 'HARD'] as const;
+  const bankDoc = (n = 40) =>
+    mcqDoc(n, {
+      items: Array.from({ length: n }, (_, i) =>
+        mcqItem(i + 1, { difficulty: LEVELS[i % 5] }),
+      ),
+    });
+  const arrangeBank = (k: EngineKit, drawCount: number | null = 10) =>
+    arrangeStart(k, { quiz: { drawCount }, doc: bankDoc() });
+  const started = (k: EngineKit) =>
+    k.realtime.events('match:started')[0].payload as any;
+
+  it('plays one round of the pool when the host names no count, easy first', async () => {
+    const k = makeEngine();
+    arrangeBank(k);
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+    });
+    expect(started(k).quiz.itemCount).toBe(10);
+    const ctx = await k.state.context('m1');
+    expect(ctx!.itemOrder).toHaveLength(10);
+    expect(new Set(ctx!.itemOrder).size).toBe(10);
+    const levels = ctx!.itemOrder.map(
+      (id) => bankDoc().items.find((i) => i.id === id)!.difficulty,
+    );
+    expect(levels).toEqual([
+      ...Array<string>(4).fill('EASY'),
+      ...Array<string>(4).fill('MEDIUM'),
+      ...Array<string>(2).fill('HARD'),
+    ]);
+    expect(k.prisma.match.create.mock.calls[0][0].data.itemOrder).toEqual(
+      ctx!.itemOrder,
+    );
+  });
+
+  it('keeps the round, not the pool, in the match context', async () => {
+    const k = makeEngine();
+    arrangeBank(k);
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+    });
+    const ctx = await k.state.context('m1');
+    expect(ctx!.doc.items.map((i) => i.id)).toEqual(ctx!.itemOrder);
+  });
+
+  it("plays the host's count when one is chosen", async () => {
+    const k = makeEngine();
+    arrangeBank(k);
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+      itemCount: 15,
+    });
+    expect(started(k).quiz.itemCount).toBe(15);
+    const k2 = makeEngine();
+    arrangeBank(k2);
+    k2.rooms.assertHost.mockResolvedValue({
+      id: 'room-1',
+      settings: { nextItemCount: 6 },
+    });
+    await k2.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+    });
+    expect(started(k2).quiz.itemCount).toBe(6);
+  });
+
+  it('gives Showdown a round and LIVE5 its five', async () => {
+    for (const [kind, want] of [
+      ['SHOWDOWN', 10],
+      ['LIVE5', 5],
+    ] as const) {
+      const k = makeEngine();
+      arrangeBank(k);
+      k.rooms.assertHost.mockResolvedValue({
+        id: 'room-1',
+        settings: { nextItemCount: 2 },
+      });
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'showdown',
+        kind,
+      });
+      expect(started(k).quiz.itemCount).toBe(want);
+      const ctx = await k.state.context('m1');
+      expect(new Set(ctx!.itemOrder).size).toBe(want);
+      expect(ctx!.doc.items).toHaveLength(want);
+    }
+  });
+
+  it('shuffles the round under a random order', async () => {
+    const k = makeEngine();
+    arrangeBank(k);
+    k.modes.mode.rules = { order: 'random' };
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'random-order',
+    });
+    const ctx = await k.state.context('m1');
+    expect(ctx!.itemOrder).toHaveLength(10);
+    expect(ctx!.doc.items).toHaveLength(10);
+  });
+
+  it('plays an ordinary quiz whole and keeps its document', async () => {
+    const k = makeEngine();
+    arrangeBank(k, null);
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+    });
+    expect(started(k).quiz.itemCount).toBe(40);
+    const ctx = await k.state.context('m1');
+    expect(ctx!.doc.items).toHaveLength(40);
+  });
+});
+
 describe('MatchEngine.advance routing', () => {
   it('drops a stale seq and an unknown match', async () => {
     const k = makeEngine();

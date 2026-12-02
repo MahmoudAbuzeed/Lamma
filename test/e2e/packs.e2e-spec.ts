@@ -48,6 +48,7 @@ const PACK_QUIZ_KEYS = [
   'status',
   'publishedVersion',
   'itemCount',
+  'drawCount',
   'estimatedSeconds',
   'coverMediaId',
   'isAiGenerated',

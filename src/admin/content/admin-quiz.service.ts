@@ -39,6 +39,7 @@ const ROW_SELECT = {
   difficulty: true,
   tags: true,
   itemCount: true,
+  drawCount: true,
   plays: true,
   coverMediaId: true,
   publishedVersion: true,

@@ -397,6 +397,7 @@ describe('community (e2e)', () => {
           'category',
           'categoryId',
           'coverMediaId',
+          'drawCount',
           'format',
           'id',
           'itemCount',

@@ -41,6 +41,7 @@ const PACK_QUIZ_CARD = {
   status: true,
   publishedVersion: true,
   itemCount: true,
+  drawCount: true,
   estimatedSeconds: true,
   coverMediaId: true,
   isAiGenerated: true,

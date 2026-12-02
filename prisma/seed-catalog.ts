@@ -175,7 +175,13 @@ async function seedQuiz(
     subcategoryId: refs.subcategoryId,
     coverMediaId: file.cover ? catalogAssetId(slug, file.cover) : null,
     itemCount: doc.items.length,
-    estimatedSeconds: estimateSeconds(doc),
+    drawCount: file.drawCount ?? null,
+    // A question bank is played a round at a time, never its whole pool.
+    estimatedSeconds: estimateSeconds(
+      file.drawCount
+        ? { ...doc, items: doc.items.slice(0, file.drawCount) }
+        : doc,
+    ),
     contentHash: contentHash(doc),
   };
   const json = doc as unknown as Prisma.InputJsonValue;
@@ -194,6 +200,7 @@ async function seedQuiz(
       categoryId: true,
       subcategoryId: true,
       coverMediaId: true,
+      drawCount: true,
     },
   });
 
@@ -255,6 +262,7 @@ async function seedQuiz(
       categoryId: existing.categoryId,
       subcategoryId: existing.subcategoryId,
       coverMediaId: existing.coverMediaId,
+      drawCount: existing.drawCount,
     }) !==
     stable({
       title: fields.title,
@@ -265,6 +273,7 @@ async function seedQuiz(
       categoryId: fields.categoryId,
       subcategoryId: fields.subcategoryId,
       coverMediaId: fields.coverMediaId,
+      drawCount: fields.drawCount,
     });
   if (!docChanged && !metaChanged) return 'unchanged';
   if (!docChanged) {

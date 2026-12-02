@@ -203,6 +203,7 @@ describe('gamification (e2e)', () => {
           'categoryId',
           'coverMediaId',
           'difficulty',
+          'drawCount',
           'estimatedSeconds',
           'format',
           'id',

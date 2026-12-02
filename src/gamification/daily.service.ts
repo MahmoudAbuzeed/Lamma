@@ -207,6 +207,7 @@ export class DailyService {
               format: true,
               lang: true,
               itemCount: true,
+              drawCount: true,
               difficulty: true,
               estimatedSeconds: true,
               coverMediaId: true,

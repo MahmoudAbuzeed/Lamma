@@ -32,6 +32,7 @@ const CARD_KEYS = [
   'difficulty',
   'status',
   'itemCount',
+  'drawCount',
   'estimatedSeconds',
   'coverMediaId',
   'plays',
