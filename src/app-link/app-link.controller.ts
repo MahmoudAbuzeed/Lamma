@@ -19,6 +19,9 @@ export const APP_LINK_ROUTES = [
   '.well-known/assetlinks.json',
   'r/:code',
   'f/:code',
+  'privacy',
+  'terms',
+  'support',
 ];
 
 @ApiExcludeController()
@@ -63,6 +66,40 @@ export class AppLinkController {
     @Res({ passthrough: true }) res: Response,
   ) {
     return this.page(res, 'f', code, undefined, acceptLanguage);
+  }
+
+  /** The store listings link these three; the language follows `?lang=` or the browser. */
+  @Get('privacy')
+  @Header('Content-Type', 'text/html; charset=utf-8')
+  @Header('Cache-Control', 'public, max-age=300')
+  @Header('Vary', 'Accept-Language')
+  privacy(
+    @Query('lang') lang: unknown,
+    @Headers('accept-language') acceptLanguage: string | undefined,
+  ) {
+    return this.links.legalPage('privacy', lang, acceptLanguage);
+  }
+
+  @Get('terms')
+  @Header('Content-Type', 'text/html; charset=utf-8')
+  @Header('Cache-Control', 'public, max-age=300')
+  @Header('Vary', 'Accept-Language')
+  terms(
+    @Query('lang') lang: unknown,
+    @Headers('accept-language') acceptLanguage: string | undefined,
+  ) {
+    return this.links.legalPage('terms', lang, acceptLanguage);
+  }
+
+  @Get('support')
+  @Header('Content-Type', 'text/html; charset=utf-8')
+  @Header('Cache-Control', 'public, max-age=300')
+  @Header('Vary', 'Accept-Language')
+  support(
+    @Query('lang') lang: unknown,
+    @Headers('accept-language') acceptLanguage: string | undefined,
+  ) {
+    return this.links.legalPage('support', lang, acceptLanguage);
   }
 
   private async page(

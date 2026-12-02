@@ -13,9 +13,11 @@ import {
   homePage,
   InvitePage,
   invitePage,
+  legalPage,
   PageEnv,
   Store,
 } from './app-link.pages';
+import { LegalPageKind } from './app-link.legal';
 
 /** Paths the apps claim on the link host; the share links the API hands out. */
 export const APP_LINK_PATHS = ['/r/*', '/f/*'] as const;
@@ -139,6 +141,19 @@ export class AppLinkService {
 
   homePage(acceptLanguage?: string | string[]): string {
     return homePage(this.pageLocale(acceptLanguage), this.env);
+  }
+
+  /** `/privacy`, `/terms` or `/support`: a `?lang=` choice wins over the browser's languages. */
+  legalPage(
+    kind: LegalPageKind,
+    lang: unknown,
+    acceptLanguage?: string | string[],
+  ): string {
+    return legalPage(
+      normalizeLocale(lang) ?? this.pageLocale(acceptLanguage),
+      this.env,
+      kind,
+    );
   }
 
   /** The page behind `/r/<code>?i=<invite>` or `/f/<code>`. */

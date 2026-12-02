@@ -1,5 +1,16 @@
 import { isRtl, Locale, t, Vars } from '../i18n';
 import { link } from '../i18n/messages/link';
+import {
+  DELETE_ACCOUNT_PHRASE,
+  LAMMA_SUPPORT_EMAIL,
+  LEGAL,
+  LEGAL_PAGES,
+  LEGAL_UI,
+  LEGAL_UPDATED,
+  LegalBlock,
+  legalLang,
+  LegalPageKind,
+} from './app-link.legal';
 
 export const escapeHtml = (s: string) =>
   s.replace(
@@ -114,6 +125,37 @@ h1 { margin: 20px 0 6px; font-size: 1.45rem; line-height: 1.4; }
 .get { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--hairline); }
 .get p { margin: 0; color: var(--muted); font-size: .95rem; }
 .get .after { margin-top: 12px; font-size: .9rem; }
+.legal-links { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: .9rem; }
+.legal-links a { color: var(--muted); }
+main.doc { max-width: 46rem; min-width: 0; text-align: start; padding: 24px 18px 28px; overflow-wrap: anywhere; }
+.doc .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.doc .mark svg { width: 36px; height: 36px; }
+.doc .mark b { font-size: 1.5rem; }
+.doc .switch {
+  font-size: .9rem; font-weight: 700; padding: 6px 16px; border-radius: 999px;
+  border: 1px solid var(--hairline); color: var(--brand-text); text-decoration: none;
+}
+.doc h1 { margin: 22px 0 4px; font-size: 1.7rem; }
+.doc .meta { margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
+.doc h2 { margin: 30px 0 6px; font-size: 1.2rem; line-height: 1.5; }
+.doc p, .doc li { line-height: 1.8; }
+.doc p { margin: 10px 0; }
+.doc ul, .doc ol { margin: 8px 0; padding-inline-start: 1.4em; }
+.doc li + li { margin-top: 6px; }
+.doc a { color: var(--brand-text); }
+.doc .toc { margin: 18px 0 6px; padding: 14px 18px; border-radius: 20px; background: var(--canvas); }
+.doc .toc p { margin: 0 0 4px; font-weight: 700; }
+.doc .toc li + li { margin-top: 2px; }
+.doc section { scroll-margin-top: 16px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.doc code {
+  font: .92em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 1px 6px;
+  border-radius: 6px; background: var(--canvas); white-space: nowrap;
+}
+.doc .contact { margin-top: 32px; padding: 16px 10px; border-radius: 20px; border: 1px dashed var(--hairline); text-align: center; }
+.doc .contact p { margin: 0; color: var(--muted); }
+.doc .contact .btn { margin-top: 12px; padding: 12px 14px; font-size: .95rem; }
+.doc .legal-links { margin-top: 18px; }
 `;
 
 const COPY_SCRIPT = `<script>
@@ -158,14 +200,25 @@ interface Shell {
   /** The share pages stay out of search results; the home page does not. */
   index?: boolean;
   script?: boolean;
+  /** A long, start-aligned document instead of the centred card. */
+  doc?: boolean;
+  /** Markup placed opposite the brand mark, in a row with it. */
+  top?: string;
+  /**
+   * Safari's app banner hands the page's URL to the app, so it stays off
+   * pages whose paths the app does not claim.
+   */
+  banner?: boolean;
 }
 
 function shell(locale: Locale, env: PageEnv, page: Shell): string {
   const brand = say(locale, 'brand');
   const url = env.linkBase ? `${env.linkBase}${page.path}` : undefined;
-  const banner = env.appStoreId
-    ? `<meta name="apple-itunes-app" content="app-id=${escapeHtml(env.appStoreId)}${url ? `, app-argument=${escapeHtml(url)}` : ''}">`
-    : '';
+  const banner =
+    env.appStoreId && page.banner !== false
+      ? `<meta name="apple-itunes-app" content="app-id=${escapeHtml(env.appStoreId)}${url ? `, app-argument=${escapeHtml(url)}` : ''}">`
+      : '';
+  const mark = `<a class="mark" href="/" aria-label="${brand}">${MARK}<b>${brand}</b></a>`;
   return `<!doctype html>
 <html lang="${locale}" dir="${isRtl(locale) ? 'rtl' : 'ltr'}">
 <head>
@@ -189,8 +242,8 @@ ${banner}
 <style>${STYLE}</style>
 </head>
 <body>
-<main>
-<a class="mark" href="/" aria-label="${brand}">${MARK}<b>${brand}</b></a>
+<main${page.doc ? ' class="doc"' : ''}>
+${page.top ? `<div class="top">${mark}${page.top}</div>` : mark}
 ${page.body}
 </main>
 ${page.script ? COPY_SCRIPT : ''}
@@ -288,6 +341,94 @@ export function homePage(locale: Locale, env: PageEnv): string {
     index: true,
     body: `<h1>${tagline}</h1>
 <p class="sub">${say(locale, 'home.body')}</p>
-${getSection(locale, env, undefined, false)}`,
+${getSection(locale, env, undefined, false)}
+${legalLinks(locale)}`,
+  });
+}
+
+/** `?lang=` on the links between the legal pages, so a chosen language sticks. */
+const legalHref = (kind: LegalPageKind, lang?: string) =>
+  `/${kind}${lang ? `?lang=${lang}` : ''}`;
+
+function legalLinks(locale: Locale, lang?: string): string {
+  const ui = LEGAL_UI[legalLang(locale)];
+  return `<nav class="legal-links">
+${LEGAL_PAGES.map((kind) => `<a href="${legalHref(kind, lang)}">${escapeHtml(ui.pages[kind])}</a>`).join('\n')}
+</nav>`;
+}
+
+const EMAIL_LINK = `<a class="ltr" href="mailto:${LAMMA_SUPPORT_EMAIL}">${LAMMA_SUPPORT_EMAIL}</a>`;
+
+/** Escapes the copy, then turns its few marks into markup (see `LegalBlock`). */
+function legalText(text: string, locale: Locale): string {
+  const ui = LEGAL_UI[legalLang(locale)];
+  return escapeHtml(text)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\{email\}/g, EMAIL_LINK)
+    .replace(/\{phrase\}/g, `<code class="ltr">${DELETE_ACCOUNT_PHRASE}</code>`)
+    .replace(
+      /\{(privacy|terms|support)\}/g,
+      (_, kind: LegalPageKind) =>
+        `<a href="${legalHref(kind, locale)}">${escapeHtml(ui.pages[kind])}</a>`,
+    );
+}
+
+function legalBlocks(blocks: readonly LegalBlock[], locale: Locale): string {
+  return blocks
+    .map((block) =>
+      typeof block === 'string'
+        ? `<p>${legalText(block, locale)}</p>`
+        : `<ul>\n${block.map((item) => `<li>${legalText(item, locale)}</li>`).join('\n')}\n</ul>`,
+    )
+    .join('\n');
+}
+
+/**
+ * `/privacy`, `/terms` and `/support`: Egyptian Arabic for both Arabic
+ * locales, English otherwise, with a link to the other language.
+ */
+export function legalPage(
+  locale: Locale,
+  env: PageEnv,
+  kind: LegalPageKind,
+): string {
+  const lang = legalLang(locale);
+  const doc = LEGAL[kind][lang];
+  const ui = LEGAL_UI[lang];
+  const title = escapeHtml(doc.title);
+  const contents = doc.contents
+    ? `<nav class="toc" aria-label="${escapeHtml(ui.contents)}">
+<p>${escapeHtml(ui.contents)}</p>
+<ol>
+${doc.sections.map((s) => `<li><a href="#${s.id}">${escapeHtml(s.heading)}</a></li>`).join('\n')}
+</ol>
+</nav>`
+    : '';
+  const sections = doc.sections
+    .map(
+      (s) => `<section id="${s.id}">
+<h2>${escapeHtml(s.heading)}</h2>
+${legalBlocks(s.body, locale)}
+</section>`,
+    )
+    .join('\n');
+  return shell(locale, env, {
+    title: `${title} · ${say(locale, 'brand')}`,
+    description: escapeHtml(doc.description),
+    path: `/${kind}${lang === 'en' ? '?lang=en' : ''}`,
+    index: true,
+    doc: true,
+    banner: false,
+    top: `<a class="switch" href="${legalHref(kind, ui.switchLang)}" hreflang="${ui.switchLang}" lang="${ui.switchLang}">${escapeHtml(ui.switchLabel)}</a>`,
+    body: `<h1>${title}</h1>
+<p class="meta">${escapeHtml(ui.updated)} <time datetime="${LEGAL_UPDATED}">${escapeHtml(ui.date)}</time></p>
+${legalBlocks(doc.intro, locale)}
+${contents}
+${sections}
+<aside class="contact">
+<p>${escapeHtml(ui.contact)}</p>
+<a class="btn open ltr" href="mailto:${LAMMA_SUPPORT_EMAIL}">${LAMMA_SUPPORT_EMAIL}</a>
+</aside>
+${legalLinks(locale, locale)}`,
   });
 }

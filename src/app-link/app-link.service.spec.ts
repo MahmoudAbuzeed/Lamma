@@ -1,4 +1,13 @@
+import { plainToInstance } from 'class-transformer';
+import { validate } from 'class-validator';
 import { makePrisma } from '../../test/kit/mocks';
+import { DeleteAccountDto } from '../auth/dto/delete-account.dto';
+import {
+  DELETE_ACCOUNT_PHRASE,
+  LAMMA_SUPPORT_EMAIL,
+  LEGAL,
+  LEGAL_PAGES,
+} from './app-link.legal';
 import { AppLinkService } from './app-link.service';
 
 const HOUR = 3600 * 1000;
@@ -371,6 +380,106 @@ describe('AppLinkService', () => {
       expect(html).not.toContain('noindex');
       expect(html).toContain('rel="icon"');
       expect(html).toContain('prefers-color-scheme: dark');
+    });
+  });
+
+  describe('privacy, terms and support pages', () => {
+    const PAGES = [
+      ['privacy', 'سياسة الخصوصية', 'Privacy policy'],
+      ['terms', 'شروط الاستخدام', 'Terms of use'],
+      ['support', 'المساعدة والدعم', 'Help and support'],
+    ] as const;
+
+    it.each(PAGES)(
+      '%s reads Egyptian Arabic when no language is given, with the support email',
+      (kind, ar) => {
+        const html = make().legalPage(kind, undefined, undefined);
+        expect(html).toContain('<html lang="ar-EG" dir="rtl">');
+        expect(html).toContain(`<h1>${ar}</h1>`);
+        expect(html).toContain(`<title>${ar} · لمّة</title>`);
+        expect(html).toContain(`href="mailto:${LAMMA_SUPPORT_EMAIL}"`);
+        expect(html).toContain('<time datetime="2026-12-01">');
+        expect(html).toContain(`href="/${kind}?lang=en" hreflang="en"`);
+        expect(html).not.toContain('noindex');
+      },
+    );
+
+    it.each(PAGES)(
+      '%s reads English for ?lang=en, even from an Arabic browser',
+      (kind, _, en) => {
+        const html = make().legalPage(kind, 'en', 'ar-EG,ar;q=0.9');
+        expect(html).toContain('<html lang="en" dir="ltr">');
+        expect(html).toContain(`<h1>${en}</h1>`);
+        expect(html).toContain(`href="mailto:${LAMMA_SUPPORT_EMAIL}"`);
+        expect(html).toContain(`href="/${kind}?lang=ar-EG" hreflang="ar-EG"`);
+      },
+    );
+
+    it.each([
+      [undefined, 'en-US,en;q=0.9', 'Privacy policy'],
+      [undefined, 'fr-FR', 'Privacy policy'],
+      [undefined, 'ar-SA', 'سياسة الخصوصية'],
+      ['ar', 'en', 'سياسة الخصوصية'],
+      ['xx', 'en', 'Privacy policy'],
+      [['en', 'ar'], 'ar-EG', 'سياسة الخصوصية'],
+    ])('?lang=%p with Accept-Language %p reads %p', (lang, header, title) => {
+      expect(make().legalPage('privacy', lang, header)).toContain(
+        `<h1>${title}</h1>`,
+      );
+    });
+
+    it('keeps the chosen language on the links between the pages', () => {
+      const html = make().legalPage('privacy', 'en', undefined);
+      expect(html).toContain('<a href="/terms?lang=en">Terms of use</a>');
+      expect(html).toContain('<a href="/support?lang=en">Help and support</a>');
+    });
+
+    it('is shared with its own address and without the app banner, whose app argument would be a path the app does not claim', () => {
+      const html = make({
+        APP_STORE_URL: 'https://apps.apple.com/app/id42',
+        APP_LINK_BASE: 'https://lamma.example',
+      }).legalPage('support', 'en', undefined);
+      expect(html).not.toContain('apple-itunes-app');
+      expect(html).toContain(
+        '<meta property="og:url" content="https://lamma.example/support?lang=en">',
+      );
+    });
+
+    it('gives the deletion steps with the phrase the API accepts', async () => {
+      const dto = plainToInstance(DeleteAccountDto, {
+        confirmation: DELETE_ACCOUNT_PHRASE,
+      });
+      expect(await validate(dto)).toEqual([]);
+      for (const kind of ['privacy', 'support'] as const)
+        for (const lang of ['ar-EG', 'en'])
+          expect(make().legalPage(kind, lang, undefined)).toContain(
+            `<code class="ltr">${DELETE_ACCOUNT_PHRASE}</code>`,
+          );
+    });
+
+    it('leaves no copy mark unreplaced', () => {
+      for (const kind of LEGAL_PAGES)
+        for (const lang of ['ar-EG', 'en']) {
+          const html = make().legalPage(kind, lang, undefined);
+          expect(html).not.toMatch(/\{[a-z]+\}|\*\*/);
+        }
+    });
+
+    it.each(LEGAL_PAGES)(
+      '%s has the same sections in both languages',
+      (kind) => {
+        const ids = (lang: 'ar' | 'en') =>
+          LEGAL[kind][lang].sections.map((s) => s.id);
+        expect(ids('ar')).toEqual(ids('en'));
+        expect(new Set(ids('ar')).size).toBe(ids('ar').length);
+      },
+    );
+
+    it('the home page links all three', () => {
+      const html = make().homePage('ar-EG');
+      expect(html).toContain('<a href="/privacy">سياسة الخصوصية</a>');
+      expect(html).toContain('<a href="/terms">شروط الاستخدام</a>');
+      expect(html).toContain('<a href="/support">المساعدة والدعم</a>');
     });
   });
 });
