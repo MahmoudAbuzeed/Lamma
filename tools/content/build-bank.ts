@@ -46,12 +46,16 @@ interface Topic {
   tags: string[];
   status: string;
   strict?: boolean;
+  /** The topic that takes this one's questions: for a subject too thin to stand alone. */
+  into?: string;
   subtopics: Record<string, string>;
 }
 
 interface Manifest {
   lang: string;
   drawCount: number;
+  /** Questions a reader found wrong after the checks, by id, with the reason. */
+  exclude?: Record<string, string>;
   topics: Topic[];
 }
 
@@ -243,27 +247,41 @@ const tokens = (q: string) =>
   new Set(
     bare(q)
       .split(' ')
-      .filter((t) => t.length > 1 && !FILLER.has(t)),
+      .filter((t) => (t.length > 1 || /\d/.test(t)) && !FILLER.has(t)),
   );
 
-/** Two questions with one answer that ask the same thing in other words. */
-function sameAsk(a: Set<string>, b: Set<string>): boolean {
+/** How much two sets of words share, 0..1. */
+function overlap(a: Set<string>, b: Set<string>): number {
+  let shared = 0;
+  for (const t of a) if (b.has(t)) shared += 1;
+  const union = a.size + b.size - shared;
+  return union > 0 ? shared / union : 0;
+}
+
+/**
+ * Two questions that ask the same thing in other words. A bare small number
+ * answers many different questions («كام مرة كانت فرنسا وصيفة؟» and the same
+ * of Italy), so with one the wording must be nearly the same.
+ */
+function sameAsk(a: Set<string>, b: Set<string>, bareNumber: boolean): boolean {
   const numbers = (s: Set<string>) =>
     [...s]
       .filter((t) => /\d/.test(t))
       .sort()
       .join(',');
-  if (numbers(a) !== numbers(b)) return false;
-  let shared = 0;
-  for (const t of a) if (b.has(t)) shared += 1;
-  const union = a.size + b.size - shared;
-  return union > 0 && shared / union >= 0.6;
+  return numbers(a) === numbers(b) && overlap(a, b) >= (bareNumber ? 0.8 : 0.6);
+}
+
+interface Asked {
+  text: string;
+  question: Set<string>;
+  answer: Set<string>;
 }
 
 /**
  * Every usable question of every topic, without repeats: the same text, or
- * the same answer asked in nearly the same words, is kept once, in the first
- * topic of the manifest that has it.
+ * nearly the same answer asked in nearly the same words («سبع» and
+ * «سبع رحلات»), is kept once, in the first topic of the manifest that has it.
  */
 function loadAll(manifest: Manifest): {
   bySlug: Map<string, Question[]>;
@@ -274,22 +292,41 @@ function loadAll(manifest: Manifest): {
   const loaded = new Map<string, Loaded>();
   const repeats = new Map<string, number>();
   const ids = new Set<string>();
-  const byAnswer = new Map<string, Set<string>[]>();
+  const byAnswerWord = new Map<string, Asked[]>();
   for (const topic of manifest.topics) {
     const l = loadRaw(topic.slug);
     loaded.set(topic.slug, l);
     const kept: Question[] = [];
     for (const question of l.questions) {
-      const answer = normalize(question.right);
-      const asked = tokens(question.q);
-      const same = byAnswer.get(answer) ?? [];
-      if (ids.has(question.id) || same.some((other) => sameAsk(asked, other))) {
+      if (manifest.exclude?.[question.id]) continue;
+      const words = tokens(question.right);
+      // A one-character answer («8») has no words: it stands for itself.
+      const answer = words.size ? words : new Set([normalize(question.right)]);
+      const asked: Asked = {
+        text: `${question.q} → ${question.right}`,
+        question: tokens(question.q),
+        answer,
+      };
+      const twin = [...answer]
+        .flatMap((word) => byAnswerWord.get(word) ?? [])
+        .find(
+          (other) =>
+            overlap(answer, other.answer) >= 0.5 &&
+            sameAsk(
+              asked.question,
+              other.question,
+              /^\d{1,2}$/.test(normalize(question.right)),
+            ),
+        );
+      if (ids.has(question.id) || twin) {
+        if (twin && process.env.BANK_SHOW_REPEATS)
+          console.error(`${asked.text}\n   = ${twin.text}`);
         repeats.set(topic.slug, (repeats.get(topic.slug) ?? 0) + 1);
         continue;
       }
       ids.add(question.id);
-      same.push(asked);
-      byAnswer.set(answer, same);
+      for (const word of answer)
+        byAnswerWord.set(word, [...(byAnswerWord.get(word) ?? []), asked]);
       kept.push(question);
     }
     bySlug.set(topic.slug, kept);
@@ -853,6 +890,25 @@ function quizFile(manifest: Manifest, topic: Topic, kept: Question[]): string {
   return `${JSON.stringify(head, null, 2).replace('"@items@"', `[\n${lines}\n    ]`)}\n`;
 }
 
+/**
+ * What a topic ships with: its own kept questions and those of every topic
+ * folded into it (`into`). A folded topic ships nothing itself.
+ */
+function shipping(
+  manifest: Manifest,
+  states: Map<string, TopicState>,
+  topic: Topic,
+): { kept: Question[]; waiting: number } {
+  const parts = [
+    topic,
+    ...manifest.topics.filter((t) => t.into === topic.slug),
+  ].map((t) => states.get(t.slug)!);
+  return {
+    kept: parts.flatMap((p) => p.kept),
+    waiting: parts.reduce((sum, p) => sum + p.waiting.length, 0),
+  };
+}
+
 function assemble(manifest: Manifest, args: Args): void {
   const min = Number(args.options.min ?? 300);
   const outDir = resolve(ROOT, args.options.out ?? 'content/catalog');
@@ -865,38 +921,44 @@ function assemble(manifest: Manifest, args: Args): void {
     const state = states.get(topic.slug)!;
     const raw = loaded.get(topic.slug)!;
     const rejected = [...raw.rejected.values()].reduce((a, b) => a + b, 0);
-    const kept = Math.min(state.kept.length, MAX_ITEMS);
+    const whole = shipping(manifest, states, topic);
     const levels = LEVELS.map(
-      (level) => state.kept.filter((k) => k.level === level).length,
+      (level) => whole.kept.filter((k) => k.level === level).length,
     );
-    const ships = !state.waiting.length && state.kept.length >= min;
+    const ships = !topic.into && !whole.waiting && whole.kept.length >= min;
     if (ships) {
       write(
         resolve(outDir, topic.slug, 'quiz.json'),
-        quizFile(manifest, topic, state.kept),
+        quizFile(manifest, topic, whole.kept),
       );
       shipped += 1;
-      total += kept;
+      total += Math.min(whole.kept.length, MAX_ITEMS);
     }
     report.push({
       slug: topic.slug,
+      ...(topic.into && { into: topic.into }),
       written: raw.questions.length + rejected,
       unusable: rejected,
       repeats: repeats.get(topic.slug) ?? 0,
-      waiting: state.waiting.length,
+      waiting: whole.waiting,
       dropped: Object.fromEntries(state.drops),
       kept: state.kept.length,
+      ships: topic.into ? 0 : whole.kept.length,
       levels: levels.join('/'),
       factsDropped: state.factsDropped,
-      ships,
+      ok: ships,
       ...(raw.badFiles.length && { badFiles: raw.badFiles }),
     });
   }
   writeJson(resolve(WORK, 'report.json'), report);
-  for (const r of report)
+  for (const r of report) {
+    const into = typeof r.into === 'string' ? r.into : '';
+    const mark = into ? 'part ' : r.ok ? 'ok   ' : 'SHORT';
+    const where = into ? `→ ${into}` : `(${String(r.levels)})`;
     console.log(
-      `${r.ships ? 'ok   ' : 'SHORT'} ${String(r.slug).padEnd(34)} kept ${String(r.kept).padStart(3)} (${String(r.levels)})  written ${String(r.written)}  waiting ${String(r.waiting)}`,
+      `${mark} ${String(r.slug).padEnd(34)} ${String(into ? r.kept : r.ships).padStart(3)} ${where}  written ${String(r.written)}  waiting ${String(r.waiting)}`,
     );
+  }
   console.log(
     `${shipped} topics, ${total} questions → ${outDir}; details in ${resolve(WORK, 'report.json')}`,
   );
@@ -907,7 +969,8 @@ function sample(manifest: Manifest, args: Args): void {
   const seed = args.options.seed ?? 'read';
   const states = stateOf(manifest);
   for (const topic of chosen(manifest, args.slugs)) {
-    const kept = [...states.get(topic.slug)!.kept].sort((a, b) =>
+    if (topic.into) continue;
+    const kept = shipping(manifest, states, topic).kept.sort((a, b) =>
       sha(`${seed}:${a.id}`).compare(sha(`${seed}:${b.id}`)),
     );
     console.log(`\n## ${topic.slug} (${kept.length})`);

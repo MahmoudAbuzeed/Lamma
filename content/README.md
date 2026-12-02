@@ -108,3 +108,11 @@ nobody flagged it, and a reviewer who saw the key agreed; on a `strict` topic a 
 must agree too. The same question, or the same answer asked in nearly the same words, is kept
 once across all topics. An item id is a hash of the question's text, so `assemble` can run again
 after a topic grows without moving the ids of its older questions.
+
+Two more keys in `topics.json`:
+- `"into": "<slug>"` on a topic folds its questions into another topic, for a subject too thin to
+  reach 300 on its own (the Champions League, the Premier League and La Liga make one topic).
+- `"exclude": { "<item id>": "why" }` drops a question a reader found wrong after the checks.
+
+The rule that decides what counts as a repeat must stay as it is once questions are checked: a
+change brings back questions no checker has seen, and `assemble` holds a topic until they are.
