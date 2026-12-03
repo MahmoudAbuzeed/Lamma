@@ -6,7 +6,7 @@ import {
   SITE_DIR,
   SITE_PREFIX,
   siteAssets,
-  siteCacheControl,
+  siteHeaders,
 } from '../../src/app-link/landing/landing.assets';
 import { landingPage } from '../../src/app-link/landing/landing.page';
 import { normalizeLocale, parseAcceptLanguage } from '../../src/i18n';
@@ -39,8 +39,7 @@ app.use(
   SITE_PREFIX,
   express.static(SITE_DIR, {
     index: false,
-    setHeaders: (res) =>
-      res.setHeader('Cache-Control', siteCacheControl(false)),
+    setHeaders: (res, file) => siteHeaders(res, file, false),
   }),
 );
 app.listen(port, '127.0.0.1', () =>

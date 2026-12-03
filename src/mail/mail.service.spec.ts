@@ -48,8 +48,47 @@ describe('MailService', () => {
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(body.from).toBe('"Lamma" <no-reply@lamma.game>');
     expect(body.to).toEqual(['player@gmail.com']);
-    expect(body.html).toContain('123456');
+    expect(body.subject).toContain('123456');
+    expect(body.html.replace(/<[^>]+>/g, '')).toContain('123456');
     expect(body.text).toContain('123456');
+  });
+
+  it('shows pictures from the link host, each named by the hash of its file', async () => {
+    ok();
+    await make({
+      RESEND_API_KEY: 're_key',
+      APP_LINK_BASE: 'https://lamma.game/',
+    }).sendWelcomeEmail('player@gmail.com', 'Sara', 'ar-EG');
+
+    const { html } = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(html).toMatch(
+      /src="https:\/\/lamma\.game\/site\/mail\/nour-celebrate\.gif\?v=[0-9a-f]{10}"/,
+    );
+    expect(html).toMatch(
+      /src="https:\/\/lamma\.game\/site\/mail\/mark\.png\?v=[0-9a-f]{10}"/,
+    );
+    expect(html).toMatch(
+      /url\(https:\/\/lamma\.game\/site\/fonts\/readex-pro-arabic-wght-normal\.woff2\?v=[0-9a-f]{10}\)/,
+    );
+    expect(html).toContain('href="https://lamma.game"');
+    expect(html).not.toContain('lamma.game//');
+  });
+
+  it('sends the team notice in English to CONTACT_EMAIL, and nothing without one', async () => {
+    ok();
+    const user = { name: 'Sara', email: 'sara@gmail.com', method: 'apple' };
+    await make({ RESEND_API_KEY: 're_key' }).sendNewUserNotificationEmail(user);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await make({
+      RESEND_API_KEY: 're_key',
+      CONTACT_EMAIL: 'team@lamma.game',
+    }).sendNewUserNotificationEmail(user);
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.to).toEqual(['team@lamma.game']);
+    expect(body.html).toContain('<html lang="en" dir="ltr">');
+    expect(body.html).toContain('Signed up with Apple');
+    expect(body.html).toContain('/site/mail/nour-cheer.gif');
   });
 
   it('logs instead of sending when no transport is set', async () => {

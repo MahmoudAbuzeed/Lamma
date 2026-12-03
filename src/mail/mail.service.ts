@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { baseLayout as renderBaseLayout } from './mail-layout';
+import { siteAssets } from '../app-link/landing/landing.assets';
+import { renderMail } from './mail-layout';
 import type { MailTransport } from './transports/mail-transport';
 import { ResendTransport } from './transports/resend.transport';
 import { SmtpTransport } from './transports/smtp.transport';
@@ -67,15 +68,16 @@ export class MailService {
   private readonly contactEmail: string;
   private readonly appLinkBase: string;
   private readonly year = new Date().getFullYear();
+  /** The pictures and fonts an email shows are files of `site/` on the link host. */
+  private readonly site = siteAssets();
 
   constructor(private readonly config: ConfigService) {
     this.fromEmail = config.get<string>('MAIL_FROM', 'noreply@example.com');
     this.fromName = config.get<string>('MAIL_FROM_NAME', 'Lamma');
     this.contactEmail = config.get<string>('CONTACT_EMAIL', '');
-    this.appLinkBase = config.get<string>(
-      'APP_LINK_BASE',
-      'https://app.example.com',
-    );
+    this.appLinkBase = config
+      .get<string>('APP_LINK_BASE', 'https://app.example.com')
+      .replace(/\/+$/, '');
 
     this.transport = pickTransport(config);
     if (this.transport) {
@@ -121,11 +123,14 @@ export class MailService {
     await this.send({
       to,
       subject: template.subject,
-      html: renderBaseLayout(
-        { year: this.year, frontendUrl: this.appLinkBase, locale },
-        template.theme,
-        template.preheader,
-        template.body,
+      html: renderMail(
+        {
+          year: this.year,
+          baseUrl: this.appLinkBase,
+          locale,
+          asset: (path) => `${this.appLinkBase}${this.site(path)}`,
+        },
+        template,
       ),
       text: template.text,
       ...(meta.code && { code: meta.code }),
@@ -208,7 +213,7 @@ export class MailService {
     if (!this.contactEmail) return;
     await this.sendTemplated(
       this.contactEmail,
-      newUserNotificationTemplate(user, this.appLinkBase),
+      newUserNotificationTemplate(user),
       'en',
     );
   }

@@ -1,6 +1,8 @@
 import { SUPPORTED_LOCALES } from '../../i18n';
+import { MAIL_SCENES } from '../mail-layout';
 import { accountDeletedTemplate } from './account-deleted.template';
 import { accountLockedTemplate } from './account-locked.template';
+import { newUserNotificationTemplate } from './new-user-notification.template';
 import { otpTemplate } from './otp.template';
 import { passwordChangedTemplate } from './password-changed.template';
 import { passwordResetCodeTemplate } from './password-reset-code.template';
@@ -21,6 +23,13 @@ const builders: Record<string, (locale: Locale) => BuiltTemplate> = {
   deleted: (l) => accountDeletedTemplate(l, NAME, URL),
 };
 
+/** What a mail app shows or reads out: the markup without its tags. */
+const textOf = (html: string) => html.replace(/<[^>]+>/g, '');
+
+/** Every `href` of a piece of markup. */
+const linksOf = (html: string) =>
+  [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+
 describe('mail templates', () => {
   for (const [name, build] of Object.entries(builders)) {
     for (const locale of SUPPORTED_LOCALES) {
@@ -29,14 +38,16 @@ describe('mail templates', () => {
         for (const part of [
           tpl.subject,
           tpl.preheader,
+          tpl.quip,
+          tpl.title,
           tpl.body,
           tpl.text,
-          tpl.theme.title,
         ]) {
           expect(part.trim()).not.toBe('');
           expect(part).not.toMatch(/\{\w+\}/);
           expect(part).not.toMatch(/\bmail\.\w+\.\w+/);
         }
+        expect(MAIL_SCENES).toContain(tpl.scene);
         const arabic = /[؀-ۿ]/;
         if (locale === 'en') expect(tpl.subject).not.toMatch(arabic);
         else expect(tpl.subject).toMatch(arabic);
@@ -49,6 +60,7 @@ describe('mail templates', () => {
     expect(tpl.body).toContain('سارة &lt;b&gt;');
     expect(tpl.text).toContain('سارة <b>');
     expect(tpl.text).toContain('123456');
+    expect(welcomeTemplate('en', NAME, URL).title).toContain('سارة &lt;b&gt;');
   });
 
   describe.each([
@@ -65,7 +77,12 @@ describe('mail templates', () => {
         const tpl = build(locale);
         // The digits right after the emoji: what a notification shows first.
         expect(tpl.subject).toMatch(new RegExp(`^\\S+ ${code} `));
-        expect(tpl.body).toMatch(new RegExp(`user-select:all">${code}</p>`));
+        const tiles = /<p dir="ltr" class="lm-code"[^>]*>(.*?)<\/p>/s.exec(
+          tpl.body,
+        )!;
+        expect(tiles[0]).toContain('user-select:all');
+        expect(textOf(tiles[1])).toBe(code);
+        expect(tpl.text).toContain(code);
         expect(tpl.body).not.toMatch(/mail\.common\.copy_hint/);
       },
     );
@@ -76,8 +93,80 @@ describe('mail templates', () => {
       attempts: 5,
       minutes: 15,
     });
+    for (const part of [tpl.subject, tpl.title, tpl.body, tpl.text]) {
+      expect(part).toContain('15');
+    }
+    expect(tpl.quip).toContain('5');
     expect(tpl.text).toContain('5');
-    expect(tpl.text).toContain('15');
-    expect(tpl.text).toContain(`${URL}/forgot-password`);
+    expect(tpl.text).toContain(`${URL}/support`);
+  });
+
+  // The link host serves the landing page, the legal pages and the share links
+  // (APP_LINK_ROUTES); it has no reset or sign-up page, those are in the app.
+  it.each(Object.keys(builders))(
+    '%s links only to pages the link host serves',
+    (name) => {
+      for (const locale of SUPPORTED_LOCALES) {
+        const tpl = builders[name](locale);
+        for (const href of linksOf(tpl.body)) {
+          expect([URL, `${URL}/support`]).toContain(href);
+        }
+        for (const url of tpl.text.match(/https?:\/\/\S+/g) ?? []) {
+          expect([URL, `${URL}/support`]).toContain(url);
+        }
+      }
+    },
+  );
+
+  it.each(SUPPORTED_LOCALES)(
+    'a security mail names the forgot-password link as the app does (%s)',
+    (locale) => {
+      const label = {
+        'ar-EG': '«نسيت الباسورد؟»',
+        ar: '«نسيت كلمة المرور؟»',
+        en: '“Forgot your password?”',
+      }[locale];
+      expect(passwordChangedTemplate(locale, NAME, URL).body).toContain(label);
+      const locked = accountLockedTemplate(locale, NAME, URL, {
+        attempts: 5,
+        minutes: 15,
+      });
+      expect(locked.body).toContain(label);
+      expect(locked.text).toContain(label);
+    },
+  );
+
+  describe('the team notice of a sign-up', () => {
+    const at = new Date('2026-12-03T08:57:10Z');
+    const build = (method: string) =>
+      newUserNotificationTemplate(
+        { name: 'Sara <i>', email: 'sara@example.org', method },
+        at,
+      );
+
+    it('names the player, the address, the way in and the time', () => {
+      const tpl = build('google');
+      expect(tpl.subject).toBe('🏆 New player: Sara <i> (sara@example.org)');
+      expect(tpl.body).toContain('href="mailto:sara@example.org"');
+      expect(tpl.body).toContain('Signed up with Google');
+      expect(tpl.body).toContain('2026-12-03 08:57 UTC');
+      expect(tpl.text).toContain('Signed up with: Google');
+      expect(build('apple').body).toContain('Signed up with Apple');
+      expect(build('email').body).toContain('Signed up with Email and code');
+    });
+
+    it('escapes what the player typed', () => {
+      const tpl = build('<script>');
+      expect(tpl.title).toBe('Sara &lt;i&gt;');
+      expect(tpl.preheader).toContain('Sara &lt;i&gt;');
+      expect(tpl.body).not.toContain('<script>');
+      expect(tpl.body).toContain('&lt;script&gt;');
+    });
+
+    it('links to no page at all', () => {
+      expect(linksOf(build('google').body)).toEqual([
+        'mailto:sara@example.org',
+      ]);
+    });
   });
 });

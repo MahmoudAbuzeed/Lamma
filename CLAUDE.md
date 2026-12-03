@@ -86,8 +86,9 @@ prisma/         schema, migrations, seed*.ts (CommonJS via tsconfig.seed.json)
 contracts/      VERSION, CHANGELOG, openapi.json, schemas/, events.md, answer-match.md, vectors.json, fixtures/
 docs/           TODO.md, ARCHITECTURE.md, MOBILE_HANDOFF.md
 test/           kit/ (harness, actors, sockets, mocks, fakes), integration/, e2e/
-tools/          smoke-real-services.ts, reference client, contracts export, load/k6-live.js, landing/ (page preview, asset build)
-site/           the landing page's static files, served at /site/ on the link host (site/README.md)
+tools/          smoke-real-services.ts, smoke-mail.ts, reference client, contracts export, load/k6-live.js,
+                landing/ and mail/ (preview, asset build)
+site/           the landing page's static files and the emails' pictures (site/mail), served at /site/ on the link host (site/README.md)
 .github/        ci.yml (lint, tsc, unit+coverage, migrations, contracts, build, integration, e2e), deploy-backend.yml
 ```
 
@@ -111,6 +112,11 @@ site/           the landing page's static files, served at /site/ on the link ho
   itself and only ends what the store shows ended. The numeric limits follow the capabilities
   (`numberFor`): a perk opened to the free plan (`LAUNCH_PERKS`, `launchPerks`) moves the number.
   `price` in `plans.config.ts` is EGP and equals the Paymob amount (a spec holds them together).
+- **Emails.** `src/mail/mail-layout.ts` draws every email in the app's look; copy is in
+  `src/i18n/messages/mail.ts`. Styles are inline first (Gmail may read no `<style>`), nothing is
+  hidden until an animation shows it, and the moving banner is a GIF from `site/mail/` on the link
+  host (`npm run mail:assets`, `npm run mail:preview`). Links go only to pages the link host
+  serves; a password is reset in the app. A sent email keeps its picture URLs for good.
 - **Server events.** `recordServerEvent(prisma, name, userId, props)` writes a `srv.` row to
   `ClientEvent` for what no table keeps (a refused quota, a freeze spent, an AI call and its
   tokens); the client ingest drops that prefix. `GET /admin/analytics/monetization` reads them.

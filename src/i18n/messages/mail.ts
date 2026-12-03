@@ -1,63 +1,67 @@
 import { defineMessages } from '../translator';
 
-/** Transactional email copy. `{name}` is the recipient, `{url}` the app link. */
+/**
+ * Transactional email copy. `{name}` is the recipient, `{url}` a page on the link host,
+ * `{forgot}` the app's own label for its forgot-password link (`common.forgot_label`).
+ *
+ * `*.quip` is what Nour says under the banner, in the first person and in verbs: a
+ * participle or a third-person line would have to pick a gender in Arabic, and the app
+ * and the landing page do not agree on Nour's. Several quips are the app's own lines
+ * (`nour*` in its l10n), so the email reads as the same cat.
+ */
 export const mail = defineMessages({
-  'common.greeting': {
-    'ar-EG': 'أهلًا {name}! 👋',
-    ar: 'مرحبًا {name}! 👋',
-    en: 'Hey {name}! 👋',
+  'common.brand': {
+    'ar-EG': 'لمّة',
+    ar: 'لمّة',
+    en: 'Lamma',
   },
-  'common.greeting_plain': {
-    'ar-EG': 'أهلًا {name}!',
-    ar: 'مرحبًا {name}!',
-    en: 'Hey {name}!',
+  'common.nour_alt': {
+    'ar-EG': 'نور من لمّة',
+    ar: 'نور من لمّة',
+    en: 'Nour from Lamma',
   },
   'common.made_by': {
-    'ar-EG': 'صُنع بـ 🧠 من فريق لمّة',
-    ar: 'صُنع بـ 🧠 من فريق لمّة',
-    en: 'Made with 🧠 by the Lamma team',
+    'ar-EG': 'معمول بـ 🧠 وقطة ماشية على الكيبورد · فريق لمّة',
+    ar: 'صُنع بـ 🧠 وقطة تمشي على لوحة المفاتيح · فريق لمّة',
+    en: 'Made with 🧠 and a cat on the keyboard · the Lamma team',
   },
   'common.rights': {
-    'ar-EG': '© {year} لمّة. جميع الحقوق محفوظة.',
-    ar: '© {year} لمّة. جميع الحقوق محفوظة.',
-    en: '© {year} Lamma. All rights reserved.',
+    'ar-EG': '© {year} لمّة',
+    ar: '© {year} لمّة',
+    en: '© {year} Lamma',
   },
   'common.open_app': {
-    'ar-EG': 'افتح التطبيق',
-    ar: 'افتح التطبيق',
-    en: 'Open the app',
+    'ar-EG': 'افتح لمّة',
+    ar: 'افتح لمّة',
+    en: 'Open Lamma',
   },
   'common.copy_hint': {
     'ar-EG': 'دوس على الكود مطوّل عشان تنسخه',
     ar: 'اضغط مطوّلًا على الرمز لنسخه',
     en: 'Press and hold the code to copy it',
   },
-  'common.reset_password': {
-    'ar-EG': '🔒 إعادة تعيين كلمة المرور',
-    ar: '🔒 إعادة تعيين كلمة المرور',
-    en: '🔒 Reset Password',
+  'common.code_expires': {
+    'ar-EG': 'الكود صالح {minutes} دقايق، وبعدها بيتبخّر 💨',
+    ar: 'الرمز صالح لمدة {minutes} دقائق، ثم يتبخّر 💨',
+    en: 'The code is good for {minutes} minutes, then it vanishes 💨',
   },
-  'common.create_account': {
-    'ar-EG': '🔄 اعمل حساب جديد',
-    ar: '🔄 أنشئ حسابًا جديدًا',
-    en: '🔄 Create New Account',
+  'common.keep_secret': {
+    'ar-EG': 'متقولش الكود ده لحد. لا لحد بيقول إنه من لمّة، ولا حتى لقطة.',
+    ar: 'لا تُطلع أحدًا على هذا الرمز. لا مَن يقول إنه من لمّة، ولا حتى قطة.',
+    en: "Don't share this code with anyone. Not with someone who says they're from Lamma, not even with a cat.",
   },
-  'common.unsubscribe': {
-    'ar-EG': 'مش عايز الإيميلات دي؟',
-    ar: 'لا تريد هذه الرسائل؟',
-    en: "Don't want these emails?",
+  // The label of the link on the app's sign-in screen (`forgotPassword` in its l10n).
+  'common.forgot_label': {
+    'ar-EG': '«نسيت الباسورد؟»',
+    ar: '«نسيت كلمة المرور؟»',
+    en: '“Forgot your password?”',
   },
-  'common.unsubscribe_link': {
-    'ar-EG': 'إلغاء الاشتراك',
-    ar: 'إلغاء الاشتراك',
-    en: 'Unsubscribe',
+  'common.help': {
+    'ar-EG': 'محتاج مساعدة؟ كلّمنا',
+    ar: 'تحتاج مساعدة؟ تواصل معنا',
+    en: 'Need a hand? Talk to us',
   },
 
-  'otp.title': {
-    'ar-EG': 'فعّل إيميلك',
-    ar: 'تأكيد بريدك الإلكتروني',
-    en: 'Verify Your Email',
-  },
   // The code leads the subject so it shows in the notification, and mail apps that spot
   // one-time codes (Gmail's copy chip, iOS AutoFill from Mail) find it there.
   'otp.subject': {
@@ -66,190 +70,235 @@ export const mail = defineMessages({
     en: '🔐 {otp} is your Lamma verification code',
   },
   'otp.preheader': {
-    'ar-EG': 'أهلًا {name}! استخدم الكود ده لتفعيل إيميلك.',
-    ar: 'مرحبًا {name}! استخدم هذا الرمز لتأكيد بريدك.',
-    en: 'Hey {name}! Use this code to verify your email.',
+    'ar-EG': 'أهلًا {name}! اكتبه في لمّة خلال {minutes} دقايق.',
+    ar: 'مرحبًا {name}! أدخله في لمّة خلال {minutes} دقائق.',
+    en: 'Hey {name}! Type it into Lamma within {minutes} minutes.',
+  },
+  'otp.quip': {
+    'ar-EG': 'فتحت الصندوق… طلع كودك! ✨',
+    ar: 'فتحتُ الصندوق… فإذا به رمزك! ✨',
+    en: 'I opened the chest… it was your code! ✨',
+  },
+  'otp.title': {
+    'ar-EG': 'كود التفعيل وصل',
+    ar: 'وصل رمز التحقق',
+    en: 'Your code is here',
   },
   'otp.intro': {
-    'ar-EG': 'اكتب الكود ده عشان تفعّل إيميلك وتكمّل التسجيل.',
-    ar: 'أدخل هذا الرمز لتأكيد بريدك وإكمال التسجيل.',
-    en: 'Enter this code to verify your email and complete your registration.',
+    'ar-EG': 'أهلًا {name}! اكتب الكود ده في لمّة عشان تفعّل إيميلك.',
+    ar: 'مرحبًا {name}! أدخل هذا الرمز في لمّة لتأكيد بريدك الإلكتروني.',
+    en: 'Hey {name}! Type this code into Lamma to verify your email.',
   },
   'otp.code_label': {
     'ar-EG': 'كود التفعيل',
     ar: 'رمز التحقق',
-    en: 'Your Verification Code',
+    en: 'Verification code',
   },
-  'otp.expires': {
-    'ar-EG':
-      'الكود ده صالح لمدة {minutes} دقايق. لو مش انت اللي سجّل، تجاهل الإيميل ده.',
-    ar: 'ينتهي هذا الرمز خلال {minutes} دقائق. إن لم تكن قد سجّلت، تجاهل هذه الرسالة.',
-    en: "This code expires in {minutes} minutes. Didn't sign up? Just ignore this email.",
+  'otp.ignore': {
+    'ar-EG': 'مش انت اللي طلبته؟ تجاهل الإيميل ده ومش هيحصل حاجة.',
+    ar: 'لم تطلبه؟ تجاهل هذه الرسالة ولن يحدث شيء.',
+    en: "Didn't ask for it? Ignore this email and nothing happens.",
   },
   'otp.text': {
     'ar-EG':
-      'أهلًا {name}! كود التفعيل بتاعك في لمّة هو: {otp}. صالح لمدة {minutes} دقايق.',
-    ar: 'مرحبًا {name}! رمز التحقق الخاص بك في لمّة هو: {otp}. ينتهي خلال {minutes} دقائق.',
-    en: 'Hey {name}! Your Lamma verification code is: {otp}. It expires in {minutes} minutes.',
+      'أهلًا {name}! كود التفعيل بتاعك في لمّة هو: {otp}. صالح لمدة {minutes} دقايق. متقولوش لحد.',
+    ar: 'مرحبًا {name}! رمز التحقق الخاص بك في لمّة هو: {otp}. ينتهي خلال {minutes} دقائق. لا تُطلع عليه أحدًا.',
+    en: 'Hey {name}! Your Lamma verification code is: {otp}. It expires in {minutes} minutes. Do not share it with anyone.',
   },
 
-  'welcome.title': {
-    'ar-EG': 'أهلًا بيك معانا',
-    ar: 'أهلًا بك معنا',
-    en: 'Welcome aboard',
-  },
   'welcome.subject': {
-    'ar-EG': '🎉 أهلًا بيك في لمّة',
-    ar: '🎉 مرحبًا بك في لمّة',
+    'ar-EG': '🎉 نوّرت لمّة!',
+    ar: '🎉 أهلًا بك في لمّة',
     en: '🎉 Welcome to Lamma',
   },
   'welcome.preheader': {
-    'ar-EG': 'أهلًا {name}! حسابك جاهز.',
-    ar: 'مرحبًا {name}! حسابك جاهز.',
-    en: 'Hey {name}! Your account is ready.',
+    'ar-EG': 'حسابك جاهز يا {name}. أول جولة مستنياك.',
+    ar: 'حسابك جاهز يا {name}. جولتك الأولى بانتظارك.',
+    en: 'Your account is ready, {name}. Your first round is waiting.',
+  },
+  'welcome.quip': {
+    'ar-EG': 'لاعب جديد؟ يا سلام! 🎉',
+    ar: 'لاعب جديد؟ رائع! 🎉',
+    en: 'A new player? Yay! 🎉',
+  },
+  'welcome.title': {
+    'ar-EG': 'نوّرت يا {name}!',
+    ar: 'أهلًا بك يا {name}!',
+    en: "You're in, {name}!",
   },
   'welcome.intro': {
-    'ar-EG':
-      'حسابك اتفعّل. افتح روم، اعزم صحابك، والعبوا أي كويز مع بعض بالصوت والفيديو. من غير إعلانات، أبدًا.',
-    ar: 'تم تفعيل حسابك. افتح غرفة، وادعُ أصدقاءك، والعبوا أي كويز معًا بالصوت والفيديو. بدون إعلانات، أبدًا.',
-    en: 'Your account is verified. Open a room, invite your friends, and play any quiz together with voice and video. No ads, ever.',
+    'ar-EG': 'حسابك اتفعّل وكل حاجة جاهزة. دي تلات حاجات تبدأ بيهم:',
+    ar: 'تم تفعيل حسابك وكل شيء جاهز. إليك ثلاثة أشياء تبدأ بها:',
+    en: 'Your account is verified and everything is ready. Three things to start with:',
+  },
+  'welcome.step_daily': {
+    'ar-EG': 'العب جرعة النهارده. فيه أسئلة جديدة كل يوم',
+    ar: 'العب جرعة اليوم. هناك أسئلة جديدة كل يوم',
+    en: "Play today's quiz. There is a fresh one every day",
+  },
+  'welcome.step_room': {
+    'ar-EG': 'افتح روم ولِمّ صحابك بالصوت والفيديو',
+    ar: 'افتح غرفة واجمع أصدقاءك بالصوت والفيديو',
+    en: 'Open a room and gather your friends, with voice and video',
+  },
+  'welcome.step_pack': {
+    'ar-EG': 'اعمل باك أسئلة خاص بيك والعبه معاهم',
+    ar: 'أنشئ حزمة أسئلة خاصة بك والعبها معهم',
+    en: 'Build a pack of your own questions and play it with them',
+  },
+  'welcome.no_ads': {
+    'ar-EG': 'ومن غير ولا إعلان. أبدًا.',
+    ar: 'وبلا أي إعلان. أبدًا.',
+    en: 'And not a single ad. Ever.',
+  },
+  'welcome.ps': {
+    'ar-EG': 'ملحوظة: ليه القطة قعدت على الكمبيوتر؟ عشان تراقب الماوس! 😂',
+    ar: 'ملاحظة: لماذا جلست القطة على الحاسوب؟ لتراقب الفأرة! 😂',
+    en: 'P.S. Why did the cat sit on the computer? To keep an eye on the mouse! 😂',
   },
   'welcome.text': {
     'ar-EG':
-      'أهلًا بيك في لمّة يا {name}! افتح روم واعزم صحابك والعبوا مع بعض: {url}',
-    ar: 'مرحبًا بك في لمّة يا {name}! افتح غرفة وادعُ أصدقاءك والعبوا معًا: {url}',
-    en: 'Welcome to Lamma, {name}! Open a room, invite your friends and play together: {url}',
+      'نوّرت لمّة يا {name}! حسابك اتفعّل. العب جرعة النهارده، افتح روم ولِمّ صحابك، أو اعمل باك أسئلة خاص بيك. ومن غير ولا إعلان: {url}',
+    ar: 'أهلًا بك في لمّة يا {name}! تم تفعيل حسابك. العب جرعة اليوم، افتح غرفة واجمع أصدقاءك، أو أنشئ حزمة أسئلة خاصة بك. وبلا أي إعلان: {url}',
+    en: "Welcome to Lamma, {name}! Your account is verified. Play today's quiz, open a room and gather your friends, or build a pack of your own questions. Not a single ad: {url}",
   },
 
-  'reset.title': {
-    'ar-EG': 'إعادة تعيين كلمة المرور',
-    ar: 'إعادة تعيين كلمة المرور',
-    en: 'Reset Your Password',
-  },
   'reset.subject': {
-    'ar-EG': '🔑 {code} هو كود إعادة تعيين كلمة المرور في لمّة',
+    'ar-EG': '🔑 {code} هو كود تغيير الباسورد في لمّة',
     ar: '🔑 {code} هو رمز إعادة تعيين كلمة المرور في لمّة',
     en: '🔑 {code} is your Lamma password reset code',
   },
   'reset.preheader': {
-    'ar-EG': 'أهلًا {name}! استخدم الكود ده لإعادة تعيين كلمة المرور.',
-    ar: 'مرحبًا {name}! استخدم هذا الرمز لإعادة تعيين كلمة المرور.',
-    en: 'Hey {name}! Use this code to reset your password.',
+    'ar-EG': 'أهلًا {name}! اكتبه في لمّة واختار باسورد جديد.',
+    ar: 'مرحبًا {name}! أدخله في لمّة واختر كلمة مرور جديدة.',
+    en: 'Hey {name}! Type it into Lamma and pick a new password.',
+  },
+  'reset.quip': {
+    'ar-EG': 'بتحصل لأحسن الناس. حتى القطط بتنسى 🐈',
+    ar: 'يحدث لأفضلنا. حتى القطط تنسى 🐈',
+    en: 'Happens to the best of us. Even cats forget 🐈',
+  },
+  'reset.title': {
+    'ar-EG': 'يلا نرجّعك لحسابك',
+    ar: 'لنُعِدك إلى حسابك',
+    en: "Let's get you back in",
   },
   'reset.intro': {
-    'ar-EG': 'اكتب الكود ده في التطبيق عشان تختار كلمة مرور جديدة.',
-    ar: 'أدخل هذا الرمز في التطبيق لاختيار كلمة مرور جديدة.',
-    en: 'Enter this code in the app to choose a new password.',
+    'ar-EG': 'أهلًا {name}! اكتب الكود ده في لمّة واختار باسورد جديد.',
+    ar: 'مرحبًا {name}! أدخل هذا الرمز في لمّة واختر كلمة مرور جديدة.',
+    en: 'Hey {name}! Type this code into Lamma and pick a new password.',
   },
   'reset.code_label': {
-    'ar-EG': 'كود إعادة التعيين',
+    'ar-EG': 'كود تغيير الباسورد',
     ar: 'رمز إعادة التعيين',
-    en: 'Reset Code',
+    en: 'Reset code',
   },
-  'reset.expires': {
-    'ar-EG':
-      'الكود ده صالح لمدة {minutes} دقايق. لو مش انت اللي طلبه، تجاهل الإيميل ده.',
-    ar: 'ينتهي هذا الرمز خلال {minutes} دقائق. إن لم تطلبه، تجاهل هذه الرسالة.',
-    en: 'This code expires in {minutes} minutes. If you did not ask for it, ignore this email.',
+  'reset.ignore': {
+    'ar-EG': 'مش انت اللي طلبته؟ تجاهل الإيميل ده، والباسورد هيفضل زي ما هو.',
+    ar: 'لم تطلبه؟ تجاهل هذه الرسالة، وستبقى كلمة مرورك كما هي.',
+    en: "Didn't ask for it? Ignore this email and your password stays as it is.",
   },
   'reset.text': {
     'ar-EG':
-      'أهلًا {name}! كود إعادة تعيين كلمة المرور هو: {code}. صالح لمدة {minutes} دقايق.',
-    ar: 'مرحبًا {name}! رمز إعادة تعيين كلمة المرور هو: {code}. ينتهي خلال {minutes} دقائق.',
-    en: 'Hey {name}! Your password reset code is: {code}. It expires in {minutes} minutes.',
+      'أهلًا {name}! كود تغيير الباسورد في لمّة هو: {code}. صالح لمدة {minutes} دقايق. متقولوش لحد.',
+    ar: 'مرحبًا {name}! رمز إعادة تعيين كلمة المرور في لمّة هو: {code}. ينتهي خلال {minutes} دقائق. لا تُطلع عليه أحدًا.',
+    en: 'Hey {name}! Your Lamma password reset code is: {code}. It expires in {minutes} minutes. Do not share it with anyone.',
   },
 
-  'changed.title': {
-    'ar-EG': 'كلمة المرور اتغيرت',
-    ar: 'تم تغيير كلمة المرور',
-    en: 'Password Changed',
-  },
   'changed.subject': {
-    'ar-EG': '🔒 كلمة المرور بتاعتك اتغيرت',
-    ar: '🔒 تم تغيير كلمة المرور الخاصة بك',
-    en: '🔒 Your password was changed',
+    'ar-EG': '🔒 الباسورد بتاعك في لمّة اتغيّر',
+    ar: '🔒 تم تغيير كلمة المرور الخاصة بك في لمّة',
+    en: '🔒 Your Lamma password was changed',
   },
   'changed.preheader': {
-    'ar-EG': '{name}، كلمة المرور بتاعتك في لمّة اتغيرت دلوقتي.',
-    ar: '{name}، تم تغيير كلمة المرور الخاصة بك في لمّة للتو.',
-    en: '{name}, your Lamma password was just changed.',
+    'ar-EG': '{name}، لو انت اللي غيّرته يبقى كله تمام.',
+    ar: '{name}، إن كنت أنت من غيّرها فكل شيء على ما يرام.',
+    en: "{name}, if that was you, you're all set.",
   },
-  'changed.heading': {
-    'ar-EG': 'كلمة المرور اتحدثت ✅',
-    ar: 'تم تحديث كلمة المرور ✅',
-    en: 'Password Updated ✅',
+  'changed.quip': {
+    'ar-EG': 'باسورد جديد؟ شياكة 😎',
+    ar: 'كلمة مرور جديدة؟ يا للأناقة 😎',
+    en: 'New password? Looking sharp 😎',
+  },
+  'changed.title': {
+    'ar-EG': 'الباسورد اتغيّر',
+    ar: 'تم تغيير كلمة المرور',
+    en: 'Password changed',
   },
   'changed.intro': {
     'ar-EG':
-      'أهلًا {name}، كلمة المرور اتغيرت بنجاح. لو مش انت اللي غيرتها، غيّرها تاني فورًا.',
-    ar: 'مرحبًا {name}، تم تغيير كلمة المرور بنجاح. إن لم تقم بهذا التغيير، أعد تعيينها فورًا.',
-    en: 'Hi {name}, your password was successfully changed. If you did not make this change, please reset your password immediately.',
+      'أهلًا {name}، الباسورد بتاع حسابك في لمّة اتغيّر دلوقتي. لو انت اللي غيّرته، كله تمام. ارجع كمّل لعب.',
+    ar: 'مرحبًا {name}، تم تغيير كلمة المرور لحسابك في لمّة للتو. إن كنت أنت من غيّرها، فكل شيء على ما يرام. عُد إلى اللعب.',
+    en: "Hi {name}, the password for your Lamma account was just changed. If that was you, you're all set. Go play.",
   },
   'changed.not_you': {
-    'ar-EG': '⚠️ مش انت اللي عملت كده؟',
-    ar: '⚠️ لم تقم بهذا؟',
-    en: "⚠️ Didn't do this?",
+    'ar-EG': 'مش انت اللي غيّرته؟',
+    ar: 'لم تغيّرها أنت؟',
+    en: "Wasn't you?",
   },
   'changed.not_you_hint': {
-    'ar-EG': 'غيّر كلمة المرور فورًا عشان تأمّن حسابك.',
-    ar: 'أعد تعيين كلمة المرور فورًا لتأمين حسابك.',
-    en: 'Reset your password immediately to secure your account.',
+    'ar-EG':
+      'افتح لمّة، دوس {forgot} في شاشة تسجيل الدخول، واختار باسورد جديد حالًا.',
+    ar: 'افتح لمّة، اضغط {forgot} في شاشة تسجيل الدخول، واختر كلمة مرور جديدة فورًا.',
+    en: 'Open Lamma, tap {forgot} on the sign-in screen, and pick a new one right away.',
   },
   'changed.text': {
     'ar-EG':
-      'أهلًا {name}، كلمة المرور بتاعتك في لمّة اتغيرت. لو مش انت، غيّرها من هنا: {url}',
-    ar: 'مرحبًا {name}، تم تغيير كلمة المرور الخاصة بك في لمّة. إن لم تكن أنت، أعد تعيينها من هنا: {url}',
-    en: "Hi {name}, your Lamma password was changed. If this wasn't you, reset it here: {url}",
+      'أهلًا {name}، الباسورد بتاع حسابك في لمّة اتغيّر. لو مش انت اللي غيّرته: افتح لمّة، دوس {forgot} في شاشة تسجيل الدخول، واختار باسورد جديد حالًا. محتاج مساعدة؟ {url}',
+    ar: 'مرحبًا {name}، تم تغيير كلمة المرور لحسابك في لمّة. إن لم تكن أنت من غيّرها: افتح لمّة، اضغط {forgot} في شاشة تسجيل الدخول، واختر كلمة مرور جديدة فورًا. تحتاج مساعدة؟ {url}',
+    en: "Hi {name}, the password for your Lamma account was changed. If that wasn't you: open Lamma, tap {forgot} on the sign-in screen, and pick a new one right away. Need a hand? {url}",
   },
 
-  'locked.title': {
-    'ar-EG': 'الحساب اتقفل',
-    ar: 'تم قفل الحساب',
-    en: 'Account Locked',
-  },
   'locked.subject': {
-    'ar-EG': '🚨 حسابك اتقفل مؤقتًا',
-    ar: '🚨 تم قفل حسابك مؤقتًا',
-    en: '🚨 Your account has been temporarily locked',
+    'ar-EG': '🚨 حسابك في لمّة اتقفل {minutes} دقيقة',
+    ar: '🚨 تم قفل حسابك في لمّة لمدة {minutes} دقيقة',
+    en: '🚨 Your Lamma account is locked for {minutes} minutes',
   },
   'locked.preheader': {
-    'ar-EG': '{name}، حسابك في لمّة اتقفل بسبب محاولات دخول فاشلة كتير.',
-    ar: '{name}، تم قفل حسابك في لمّة بسبب محاولات دخول فاشلة متكررة.',
-    en: '{name}, your Lamma account was locked due to multiple failed login attempts.',
+    'ar-EG': '{name}، الباسورد اتكتب غلط {attempts} مرات ورا بعض.',
+    ar: '{name}، أُدخلت كلمة المرور خطأً {attempts} مرات متتالية.',
+    en: '{name}, the wrong password was entered {attempts} times in a row.',
   },
-  'locked.heading': {
-    'ar-EG': 'الحساب متقفل مؤقتًا',
-    ar: 'الحساب مقفل مؤقتًا',
-    en: 'Account Temporarily Locked',
+  'locked.quip': {
+    'ar-EG': '{attempts} باسوردات غلط؟ محدش هيعدّي 😾',
+    ar: '{attempts} كلمات مرور خاطئة؟ لن يمرّ أحد 😾',
+    en: '{attempts} wrong passwords? Nobody gets past me 😾',
+  },
+  'locked.title': {
+    'ar-EG': 'الحساب واخد بريك {minutes} دقيقة',
+    ar: 'حسابك في استراحة لمدة {minutes} دقيقة',
+    en: 'Your account is taking a {minutes}-minute break',
   },
   'locked.intro': {
     'ar-EG':
-      'أهلًا {name}، لقينا {attempts} محاولات دخول فاشلة على حسابك. عشان أمانك، الحساب اتقفل لمدة {minutes} دقيقة.',
-    ar: 'مرحبًا {name}، رصدنا {attempts} محاولات دخول فاشلة على حسابك. حفاظًا على أمانك، تم قفل الحساب لمدة {minutes} دقيقة.',
-    en: 'Hi {name}, we detected {attempts} failed login attempts on your account. For your security, your account has been locked for {minutes} minutes.',
+      'أهلًا {name}، الباسورد اتكتب غلط {attempts} مرات ورا بعض، فقفلنا الحساب {minutes} دقيقة عشان نحميه. بعدها بيفتح لوحده وتقدر تجرّب تاني.',
+    ar: 'مرحبًا {name}، أُدخلت كلمة المرور خطأً {attempts} مرات متتالية، فقفلنا الحساب {minutes} دقيقة لحمايته. بعدها يُفتح تلقائيًا ويمكنك المحاولة من جديد.',
+    en: 'Hi {name}, the wrong password was entered {attempts} times in a row, so we locked the account for {minutes} minutes to keep it safe. It unlocks by itself after that, and you can try again.',
+  },
+  'locked.forgot': {
+    'ar-EG':
+      'ناسي الباسورد ومش عايز تستنى؟ دوس {forgot} في شاشة تسجيل الدخول، والحساب يفتح أول ما تختار باسورد جديد.',
+    ar: 'نسيت كلمة المرور ولا تريد الانتظار؟ اضغط {forgot} في شاشة تسجيل الدخول، وسيُفتح الحساب فور اختيار كلمة مرور جديدة.',
+    en: "Forgot it and don't want to wait? Tap {forgot} on the sign-in screen, and the account opens as soon as you pick a new password.",
   },
   'locked.not_you': {
-    'ar-EG': '⚠️ مش انت؟',
-    ar: '⚠️ لست أنت؟',
-    en: '⚠️ Not you?',
+    'ar-EG': 'مش انت؟',
+    ar: 'لست أنت؟',
+    en: 'Not you?',
   },
   'locked.not_you_hint': {
-    'ar-EG': 'ممكن حد يكون بيحاول يدخل حسابك. ننصحك تغيّر كلمة المرور.',
-    ar: 'قد يحاول أحدهم الدخول إلى حسابك. ننصحك بإعادة تعيين كلمة المرور.',
-    en: 'Someone may be trying to access your account. We recommend resetting your password.',
+    'ar-EG':
+      'يبقى حد حاول يدخل حسابك وماعرفش. برضه الأحسن تغيّر الباسورد: افتح لمّة ودوس {forgot}.',
+    ar: 'إذن حاول أحدهم الدخول إلى حسابك ولم ينجح. ومع ذلك يُستحسن تغيير كلمة المرور: افتح لمّة واضغط {forgot}.',
+    en: 'Then someone tried to get into your account, and failed. It is still worth changing your password: open Lamma and tap {forgot}.',
   },
   'locked.text': {
     'ar-EG':
-      'أهلًا {name}، حسابك اتقفل بعد {attempts} محاولات دخول فاشلة. هيتفتح بعد {minutes} دقيقة. إعادة تعيين كلمة المرور: {url}',
-    ar: 'مرحبًا {name}، تم قفل حسابك بعد {attempts} محاولات دخول فاشلة. سيُفتح بعد {minutes} دقيقة. إعادة تعيين كلمة المرور: {url}',
-    en: 'Hi {name}, your account was locked after {attempts} failed login attempts. It will unlock in {minutes} minutes. Reset password: {url}',
+      'أهلًا {name}، حسابك في لمّة اتقفل {minutes} دقيقة بعد ما الباسورد اتكتب غلط {attempts} مرات ورا بعض، وبيفتح لوحده بعدها. لو مش انت، غيّر الباسورد: افتح لمّة ودوس {forgot}. محتاج مساعدة؟ {url}',
+    ar: 'مرحبًا {name}، تم قفل حسابك في لمّة لمدة {minutes} دقيقة بعد إدخال كلمة المرور خطأً {attempts} مرات متتالية، وسيُفتح تلقائيًا بعدها. إن لم تكن أنت، غيّر كلمة المرور: افتح لمّة واضغط {forgot}. تحتاج مساعدة؟ {url}',
+    en: 'Hi {name}, your Lamma account is locked for {minutes} minutes after the wrong password was entered {attempts} times in a row. It unlocks by itself after that. If that was not you, change your password: open Lamma and tap {forgot}. Need a hand? {url}',
   },
 
-  'deleted.title': {
-    'ar-EG': 'الحساب اتحذف',
-    ar: 'تم حذف الحساب',
-    en: 'Account Deleted',
-  },
   'deleted.subject': {
     'ar-EG': '👋 حسابك في لمّة اتحذف',
     ar: '👋 تم حذف حسابك في لمّة',
@@ -260,16 +309,36 @@ export const mail = defineMessages({
     ar: '{name}، تم حذف حسابك في لمّة نهائيًا.',
     en: '{name}, your Lamma account has been permanently deleted.',
   },
+  'deleted.quip': {
+    'ar-EG': 'هتوحشني… 🥺',
+    ar: 'سأشتاق إليك… 🥺',
+    en: "I'll miss you… 🥺",
+  },
+  'deleted.title': {
+    'ar-EG': 'حسابك اتحذف',
+    ar: 'تم حذف حسابك',
+    en: 'Your account is deleted',
+  },
   'deleted.intro': {
     'ar-EG':
-      'أهلًا {name}، حسابك وكل بياناتك اتحذفوا نهائيًا. زعلانين إنك مشيت 💜',
-    ar: 'مرحبًا {name}، تم حذف حسابك وجميع بياناتك نهائيًا. يحزننا رحيلك 💜',
-    en: "Hi {name}, your account and all data have been permanently removed. We're sad to see you go 💜",
+      'أهلًا {name}، حسابك وكل بياناتك اتحذفوا نهائيًا زي ما طلبت. زعلانين إنك مشيت 💛',
+    ar: 'مرحبًا {name}، تم حذف حسابك وجميع بياناتك نهائيًا كما طلبت. يحزننا رحيلك 💛',
+    en: "Hi {name}, your account and all its data have been permanently removed, as you asked. We're sad to see you go 💛",
+  },
+  'deleted.door': {
+    'ar-EG': 'لو غيّرت رأيك في يوم، الباب مفتوح والأسئلة مستنياك.',
+    ar: 'إن غيّرت رأيك يومًا، فالباب مفتوح والأسئلة بانتظارك.',
+    en: 'If you ever change your mind, the door is open and the questions are waiting.',
+  },
+  'deleted.come_back': {
+    'ar-EG': 'ارجع العب تاني',
+    ar: 'عُد إلى اللعب',
+    en: 'Come back and play',
   },
   'deleted.text': {
     'ar-EG':
-      'أهلًا {name}، حسابك في لمّة اتحذف نهائيًا. تقدر تعمل حساب جديد: {url}',
-    ar: 'مرحبًا {name}، تم حذف حسابك في لمّة نهائيًا. يمكنك إنشاء حساب جديد: {url}',
-    en: 'Hi {name}, your Lamma account has been permanently deleted. Create a new one: {url}',
+      'أهلًا {name}، حسابك في لمّة وكل بياناتك اتحذفوا نهائيًا زي ما طلبت. لو غيّرت رأيك في يوم، الباب مفتوح: {url}',
+    ar: 'مرحبًا {name}، تم حذف حسابك في لمّة وجميع بياناتك نهائيًا كما طلبت. إن غيّرت رأيك يومًا، فالباب مفتوح: {url}',
+    en: 'Hi {name}, your Lamma account and all its data have been permanently removed, as you asked. If you ever change your mind, the door is open: {url}',
   },
 });

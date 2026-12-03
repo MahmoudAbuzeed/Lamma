@@ -13,7 +13,7 @@ import { AppLinkService } from './app-link/app-link.service';
 import {
   SITE_DIR,
   SITE_PREFIX,
-  siteCacheControl,
+  siteHeaders,
 } from './app-link/landing/landing.assets';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { flattenValidationErrors } from './common/validation';
@@ -94,11 +94,8 @@ export function configureApp(app: NestExpressApplication): RedisIoAdapter {
   app.useStaticAssets(SITE_DIR, {
     prefix: SITE_PREFIX,
     index: false,
-    setHeaders: (res: Response) =>
-      res.setHeader(
-        'Cache-Control',
-        siteCacheControl(typeof res.req.query.v === 'string'),
-      ),
+    setHeaders: (res: Response, file: string) =>
+      siteHeaders(res, file, typeof res.req.query.v === 'string'),
   });
 
   const issuer = configService.get<string>(

@@ -192,6 +192,23 @@ describe('app links (e2e)', () => {
     expect((await t.http.get('/api/site/landing.js')).status).toBe(404);
   });
 
+  // A mail app asks for these from an origin of its own; helmet's default would have it drop them.
+  it('the pictures and fonts of an email load from any origin, the page keeps its own', async () => {
+    const banner = await t.http.get('/site/mail/nour-wow.gif');
+    expect(banner.status).toBe(200);
+    expect(banner.headers['content-type']).toBe('image/gif');
+    expect(banner.headers['cross-origin-resource-policy']).toBe('cross-origin');
+
+    const font = await t.http.get(
+      '/site/fonts/readex-pro-arabic-wght-normal.woff2',
+    );
+    expect(font.headers['cross-origin-resource-policy']).toBe('cross-origin');
+    expect(font.headers['access-control-allow-origin']).toBe('*');
+
+    const script = await t.http.get('/site/landing.js');
+    expect(script.headers['cross-origin-resource-policy']).toBe('same-origin');
+  });
+
   it('the same paths do not exist under /api', async () => {
     expect((await t.http.get('/api/r/AbC123')).status).toBe(404);
     expect(

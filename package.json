@@ -35,6 +35,8 @@
     "content:bank": "ts-node -P tsconfig.seed.json tools/content/build-bank.ts",
     "landing:preview": "ts-node -P tsconfig.seed.json tools/landing/preview.ts",
     "landing:assets": "node tools/landing/build-assets.mjs",
+    "mail:preview": "ts-node -P tsconfig.seed.json tools/mail/preview.ts",
+    "mail:assets": "node tools/mail/build-assets.mjs",
     "ref:play": "ts-node -P tsconfig.seed.json tools/reference-client/src/index.ts"
   },
   "dependencies": {
