@@ -10,6 +10,11 @@ import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module';
 import { APP_LINK_ROUTES } from './app-link/app-link.controller';
 import { AppLinkService } from './app-link/app-link.service';
+import {
+  SITE_DIR,
+  SITE_PREFIX,
+  siteCacheControl,
+} from './app-link/landing/landing.assets';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { flattenValidationErrors } from './common/validation';
 import { coded, SUPPORTED_LOCALES } from './i18n';
@@ -72,16 +77,28 @@ export function configureApp(app: NestExpressApplication): RedisIoAdapter {
   const configService = app.get(ConfigService);
   // The link host's files and share pages sit at the root, where the OS and browsers look.
   app.setGlobalPrefix('api', { exclude: APP_LINK_ROUTES });
-  // The link host's home page. Excluding '/' from the prefix would also move
-  // the API's own root (`GET /api`), so it is answered before the router.
+  // The link host's home page, Lamma's landing page. Excluding '/' from the
+  // prefix would also move the API's own root (`GET /api`), so it is answered
+  // before the router.
   const links = app.get(AppLinkService);
   app.use((req: Request, res: Response, next: NextFunction) => {
     if (req.path !== '/' || (req.method !== 'GET' && req.method !== 'HEAD'))
       return next();
     res
       .type('html')
+      .vary('Accept-Language')
       .setHeader('Cache-Control', 'public, max-age=300')
-      .send(links.homePage(req.headers['accept-language']));
+      .send(links.homePage(req.query.lang, req.headers['accept-language']));
+  });
+  // Its styles, scripts and pictures: the files of `site/`.
+  app.useStaticAssets(SITE_DIR, {
+    prefix: SITE_PREFIX,
+    index: false,
+    setHeaders: (res: Response) =>
+      res.setHeader(
+        'Cache-Control',
+        siteCacheControl(typeof res.req.query.v === 'string'),
+      ),
   });
 
   const issuer = configService.get<string>(

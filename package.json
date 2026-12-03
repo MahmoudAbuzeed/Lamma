@@ -33,6 +33,8 @@
     "contracts:export": "ts-node -P tsconfig.seed.json tools/export-contracts.ts",
     "contracts:check": "ts-node -P tsconfig.seed.json tools/export-contracts.ts --check",
     "content:bank": "ts-node -P tsconfig.seed.json tools/content/build-bank.ts",
+    "landing:preview": "ts-node -P tsconfig.seed.json tools/landing/preview.ts",
+    "landing:assets": "node tools/landing/build-assets.mjs",
     "ref:play": "ts-node -P tsconfig.seed.json tools/reference-client/src/index.ts"
   },
   "dependencies": {

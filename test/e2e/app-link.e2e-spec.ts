@@ -155,12 +155,41 @@ describe('app links (e2e)', () => {
     },
   );
 
-  it('the root of the host is a branded page', async () => {
+  it('the root of the host is the landing page, in the language asked for', async () => {
     const res = await t.http.get('/').set('Accept-Language', 'en');
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toMatch(/^text\/html/);
-    expect(res.text).toContain('<title>Lamma</title>');
-    expect(res.text).toContain('rel="icon"');
+    expect(res.headers.vary).toContain('Accept-Language');
+    expect(res.text).toContain('<title>Lamma: Trivia with Friends</title>');
+    expect(res.text).toContain(`href="${LINK_ENV.APP_STORE_URL}"`);
+    expect(res.text).toContain('data-soon="Google Play"');
+
+    const arabic = await t.http.get('/?lang=ar').set('Accept-Language', 'en');
+    expect(arabic.text).toContain('dir="rtl"');
+  });
+
+  it('its files are served under /site, kept for good when named by hash', async () => {
+    const page = await t.http.get('/');
+    const css = /href="(\/site\/landing\.css\?v=[0-9a-f]+)"/.exec(
+      page.text,
+    )![1];
+    const hashed = await t.http.get(css);
+    expect(hashed.status).toBe(200);
+    expect(hashed.headers['content-type']).toMatch(/^text\/css/);
+    expect(hashed.headers['cache-control']).toBe(
+      'public, max-age=31536000, immutable',
+    );
+
+    const bare = await t.http.get('/site/landing.js');
+    expect(bare.status).toBe(200);
+    expect(bare.headers['cache-control']).toBe('public, max-age=86400');
+    expect((await t.http.get('/site/img/og.jpg')).headers['content-type']).toBe(
+      'image/jpeg',
+    );
+
+    expect((await t.http.get('/site/nope.css')).status).toBe(404);
+    expect((await t.http.get('/site/')).status).toBe(404);
+    expect((await t.http.get('/api/site/landing.js')).status).toBe(404);
   });
 
   it('the same paths do not exist under /api', async () => {

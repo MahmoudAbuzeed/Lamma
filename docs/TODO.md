@@ -87,6 +87,7 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [x] Production refuses to start on development values (`API_PUBLIC_URL`, `OAUTH_ISSUER`, `APP_LINK_BASE`, SMTP, `IDENTITY_HASH_PEPPER`, `S3_BUCKET`); S3 works from the ECS task role without static keys; see `docs/GO_LIVE.md`
 - [x] The link host is served by the API: `/.well-known/apple-app-site-association`, `/.well-known/assetlinks.json`, and the `/r/<code>` and `/f/<code>` pages (`src/app-link`, `test/e2e/app-link.e2e-spec.ts`)
 - [x] CI: the gamification e2e test no longer races the badge worker
+- [x] The link host's root is the landing page (2026-12-03): `src/app-link/landing`, static files in `site/` served at `/site/`, store buttons that are placeholders until `APP_STORE_URL` / `PLAY_STORE_URL` are set; `npm run landing:preview` shows it without a database
 - [ ] Apply the infrastructure and deploy (needs the domain, certificate and secrets; steps in `docs/GO_LIVE.md`)
 - [ ] Node 20 → 22 and Prisma 5 → 7 on a branch
 

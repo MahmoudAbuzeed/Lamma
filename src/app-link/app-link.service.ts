@@ -10,7 +10,6 @@ import {
 } from '../i18n';
 import {
   badLinkPage,
-  homePage,
   InvitePage,
   invitePage,
   legalPage,
@@ -18,6 +17,8 @@ import {
   Store,
 } from './app-link.pages';
 import { LegalPageKind } from './app-link.legal';
+import { siteAssets } from './landing/landing.assets';
+import { landingPage } from './landing/landing.page';
 
 /** Paths the apps claim on the link host; the share links the API hands out. */
 export const APP_LINK_PATHS = ['/r/*', '/f/*'] as const;
@@ -52,6 +53,7 @@ export class AppLinkService {
   private readonly androidFingerprints: string[];
   private readonly scheme: string;
   private readonly env: PageEnv;
+  private readonly site = siteAssets();
 
   constructor(
     config: ConfigService,
@@ -139,8 +141,13 @@ export class AppLinkService {
     return parseAcceptLanguage(header) ?? 'en';
   }
 
-  homePage(acceptLanguage?: string | string[]): string {
-    return homePage(this.pageLocale(acceptLanguage), this.env);
+  /** The host's root, Lamma's landing page: a `?lang=` choice wins over the browser's languages. */
+  homePage(lang: unknown, acceptLanguage?: string | string[]): string {
+    return landingPage(
+      normalizeLocale(lang) ?? this.pageLocale(acceptLanguage),
+      this.env,
+      this.site,
+    );
   }
 
   /** `/privacy`, `/terms` or `/support`: a `?lang=` choice wins over the browser's languages. */

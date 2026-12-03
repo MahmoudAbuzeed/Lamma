@@ -37,13 +37,13 @@ The API serves the link host (`APP_LINK_BASE`) at the root of the host, outside 
 | `/.well-known/apple-app-site-association` | `APPLE_TEAM_ID`, `APPLE_BUNDLE_ID` (comma-separated for several apps) | iOS universal links for `/r/*` and `/f/*` |
 | `/.well-known/assetlinks.json` | `ANDROID_PACKAGE_NAME`, `ANDROID_CERT_SHA256` (comma-separated) | Android app links |
 | `/r/<code>`, `/f/<code>` | optional `APP_STORE_URL`, `PLAY_STORE_URL` | A page for a browser: who invited, the room code to copy, `lamma://…`, the stores; "this invite has ended" for a closed room or an expired link (404) |
-| `/` | optional `APP_STORE_URL`, `PLAY_STORE_URL` | A short branded page (the API's own root stays `GET /api`) |
+| `/` | optional `APP_STORE_URL`, `PLAY_STORE_URL` | Lamma's landing page, with its files under `/site/` (`site/README.md`). A store whose URL is not set shows as a "soon" placeholder and becomes the link once it is. `?lang=ar` or `?lang=en` picks the language. The API's own root stays `GET /api` |
 
 The Apple file is 404 until its variables are set; `assetlinks.json` is an empty list until the
 Android ones are. `APP_STORE_URL` may be a public TestFlight link before release; an App Store
 link (`…/id<number>`) also turns on Safari's smart app banner. The pages follow the browser's
 language (Egyptian for `ar-EG`, fusha for other Arabic, English otherwise; the room's language
-when a link-preview crawler sends none). Point the link host's DNS at the same
+when a link-preview crawler sends none; the landing page is Egyptian for every Arabic reader). Point the link host's DNS at the same
 load balancer as the API, with a certificate that covers it. Apple fetches the association file
 through its CDN and caches it, so set it up before the app is submitted.
 

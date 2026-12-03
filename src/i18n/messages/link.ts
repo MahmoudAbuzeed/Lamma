@@ -1,17 +1,12 @@
 import { defineMessages } from '../translator';
 
-/** The link host's pages: a shared invite opened in a browser, and the host's home. */
+/** The link host's pages for a shared invite opened in a browser. */
 export const link = defineMessages({
   brand: { 'ar-EG': 'لمّة', ar: 'لمّة', en: 'Lamma' },
   tagline: {
     'ar-EG': 'أسئلة وتحديات تلعبها مع صحابك، من غير إعلانات.',
     ar: 'أسئلة وتحدّيات تلعبها مع أصدقائك، بلا إعلانات.',
     en: 'Trivia and challenges to play with friends, ad-free.',
-  },
-  'home.body': {
-    'ar-EG': 'افتح لينك دعوة من صاحبك على موبايلك، أو نزّل لمّة وابدأ لمّتك.',
-    ar: 'افتح رابط دعوة من صديقك على هاتفك، أو ثبّت لمّة وابدأ لمّتك.',
-    en: 'Open an invite link from a friend on your phone, or get Lamma and start your own.',
   },
   'room.invited': {
     'ar-EG': 'اتعزمت على لمّة',

@@ -86,7 +86,8 @@ prisma/         schema, migrations, seed*.ts (CommonJS via tsconfig.seed.json)
 contracts/      VERSION, CHANGELOG, openapi.json, schemas/, events.md, answer-match.md, vectors.json, fixtures/
 docs/           TODO.md, ARCHITECTURE.md, MOBILE_HANDOFF.md
 test/           kit/ (harness, actors, sockets, mocks, fakes), integration/, e2e/
-tools/          smoke-real-services.ts, reference client, contracts export, load/k6-live.js
+tools/          smoke-real-services.ts, reference client, contracts export, load/k6-live.js, landing/ (page preview, asset build)
+site/           the landing page's static files, served at /site/ on the link host (site/README.md)
 .github/        ci.yml (lint, tsc, unit+coverage, migrations, contracts, build, integration, e2e), deploy-backend.yml
 ```
 

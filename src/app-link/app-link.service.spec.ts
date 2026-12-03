@@ -370,16 +370,24 @@ describe('AppLinkService', () => {
   });
 
   describe('home page', () => {
-    it('is the brand, what Lamma is, and the stores', () => {
+    it('is the landing page, with the stores that are set', () => {
       const html = make({
         APP_STORE_URL: 'https://apps.apple.com/app/id42',
-      }).homePage('en');
-      expect(html).toContain('<title>Lamma</title>');
-      expect(html).toContain('Trivia and challenges to play with friends');
-      expect(html).toContain('Download on the App Store');
+      }).homePage(undefined, 'en');
+      expect(html).toContain('<title>Lamma: Trivia with Friends</title>');
+      expect(html).toContain('href="https://apps.apple.com/app/id42"');
+      expect(html).toContain('content="app-id=42"');
+      expect(html).toContain('data-soon="Google Play"');
       expect(html).not.toContain('noindex');
       expect(html).toContain('rel="icon"');
-      expect(html).toContain('prefers-color-scheme: dark');
+    });
+
+    it('follows `?lang=` before the browser', () => {
+      const svc = make();
+      expect(svc.homePage('ar', 'en')).toContain('dir="rtl"');
+      expect(svc.homePage('en', 'ar-EG')).toContain('dir="ltr"');
+      expect(svc.homePage('xx', 'en')).toContain('dir="ltr"');
+      expect(svc.homePage(undefined, undefined)).toContain('dir="rtl"');
     });
   });
 
@@ -476,7 +484,7 @@ describe('AppLinkService', () => {
     );
 
     it('the home page links all three', () => {
-      const html = make().homePage('ar-EG');
+      const html = make().homePage(undefined, 'ar-EG');
       expect(html).toContain('<a href="/privacy">سياسة الخصوصية</a>');
       expect(html).toContain('<a href="/terms">شروط الاستخدام</a>');
       expect(html).toContain('<a href="/support">المساعدة والدعم</a>');

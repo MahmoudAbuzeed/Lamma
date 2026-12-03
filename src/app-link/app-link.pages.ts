@@ -197,7 +197,7 @@ interface Shell {
   description: string;
   path: string;
   body: string;
-  /** The share pages stay out of search results; the home page does not. */
+  /** The share pages stay out of search results; the legal pages do not. */
   index?: boolean;
   script?: boolean;
   /** A long, start-aligned document instead of the centred card. */
@@ -327,22 +327,6 @@ export function badLinkPage(locale: Locale, env: PageEnv): string {
     body: `<h1>${title}</h1>
 <p class="sub">${body}</p>
 ${getSection(locale, env, undefined, false)}`,
-  });
-}
-
-/** The link host's root. */
-export function homePage(locale: Locale, env: PageEnv): string {
-  const brand = say(locale, 'brand');
-  const tagline = say(locale, 'tagline');
-  return shell(locale, env, {
-    title: brand,
-    description: tagline,
-    path: '/',
-    index: true,
-    body: `<h1>${tagline}</h1>
-<p class="sub">${say(locale, 'home.body')}</p>
-${getSection(locale, env, undefined, false)}
-${legalLinks(locale)}`,
   });
 }
 
