@@ -20,11 +20,19 @@ aws ecr get-login-password --region "$AWS_REGION" \
 log "render .env from .box.env + secret $SECRET_ID"
 # Values are JSON-quoted so multi-line keys (JWT PEMs) survive: Compose expands \n inside
 # double quotes. A literal $ must be doubled or Compose interpolates it.
+# Compose reads .env after env.prod, and the secret holds "" for a provider that has no key
+# yet: written out, that placeholder would blank a value env.prod sets, so it is left out.
+prod_keys="$(sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=..*/\1/p' "$APP_DIR/env.prod")"
 {
   cat "$APP_DIR/.box.env"
   aws secretsmanager get-secret-value --region "$AWS_REGION" --secret-id "$SECRET_ID" \
     --query SecretString --output text \
-    | jq -r 'to_entries[] | "\(.key)=\(.value | tostring | @json | gsub("\\$"; "$$"))"'
+    | jq -r --arg prod "$prod_keys" '
+        ($prod | split("\n")) as $set
+        | to_entries[]
+        | .key as $k
+        | select((.value | tostring) != "" or ($set | index($k) | not))
+        | "\(.key)=\(.value | tostring | @json | gsub("\\$"; "$$"))"'
   echo "IMAGE=$IMAGE"
 } > "$APP_DIR/.env.new"
 chmod 600 "$APP_DIR/.env.new"

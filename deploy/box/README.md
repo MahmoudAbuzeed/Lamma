@@ -16,6 +16,11 @@ which runs after every green CI run on `main`) and run with Docker Compose. Infr
 Files the box owns and the sync never touches: `.box.env` (written by cloud-init from
 Terraform), `.env` (rendered per deploy), `.deployed` (last tag).
 
+Compose reads `.env` after `env.prod`, so a key in the secret wins over the same key in
+`env.prod`. The exception is an empty value: `""` in the secret is a placeholder for a provider
+with no key yet, and `deploy.sh` leaves it out of `.env` when `env.prod` sets that key (the
+Google and Apple sign-in ids are public and live in `env.prod`).
+
 Useful on the box (`aws ssm start-session --target <instance id>` then `sudo -i`):
 
 ```sh
