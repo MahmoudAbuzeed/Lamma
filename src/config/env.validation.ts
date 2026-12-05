@@ -126,6 +126,29 @@ export const envValidationSchema = Joi.object({
   MAIL_FROM_NAME: optionalString,
   CONTACT_EMAIL: optionalString,
 
+  // Sign-in codes by WhatsApp (Meta Cloud API). Without the token, the number
+  // id and the template, codes are logged outside production and phone
+  // sign-in is refused in it.
+  WHATSAPP_ACCESS_TOKEN: optionalString,
+  WHATSAPP_PHONE_NUMBER_ID: optionalString,
+  WHATSAPP_OTP_TEMPLATE: optionalString,
+  WHATSAPP_OTP_LANG_AR: Joi.string().empty('').default('ar'),
+  WHATSAPP_OTP_LANG_EN: Joi.string().empty('').default('en'),
+  WHATSAPP_GRAPH_VERSION: Joi.string()
+    .empty('')
+    .pattern(/^v\d+\.\d+$/)
+    .default('v26.0'),
+  // ISO 3166-1 alpha-2, comma-separated: the countries whose numbers get a
+  // code, the first reading a number typed without its country code. `*` opens
+  // every country (Egypt first).
+  PHONE_AUTH_COUNTRIES: Joi.string()
+    .empty('')
+    .pattern(/^\s*(\*|[A-Za-z]{2}(\s*,\s*[A-Za-z]{2})*)\s*$/)
+    .default('EG'),
+  // Every code is paid for; 0 stops sending.
+  PHONE_CODE_DAILY_GLOBAL_LIMIT: Joi.number().integer().min(0).default(500),
+  PHONE_CODE_MAX_PER_IP_24H: Joi.number().integer().min(1).default(30),
+
   ANTHROPIC_API_KEY: optionalString,
   AI_MODEL_STANDARD: Joi.string().default('claude-sonnet-5-5'),
   AI_MODEL_LIGHT: Joi.string().default('claude-haiku-5-5'),

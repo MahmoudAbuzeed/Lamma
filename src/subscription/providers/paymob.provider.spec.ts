@@ -292,6 +292,7 @@ describe('PaymobProvider', () => {
           email: 'a@b.c',
           first_name: 'Mona',
           last_name: 'Ali Hassan',
+          phone_number: 'NA',
         },
         extras: {
           userId: 'u1',
@@ -334,6 +335,32 @@ describe('PaymobProvider', () => {
         payment_methods: [5151],
         extras: { userId: 'u1', passSlug: 'pass-3d', isPass: 'true' },
       });
+    });
+
+    it("sends the player's number when the account has one", async () => {
+      const plan = fetchSpy();
+      await p.createSubscriptionCheckout({
+        userId: 'u1',
+        email: 'x@phone.invalid',
+        phone: '+201001234567',
+        name: 'Mona',
+        planSlug: 'pro',
+        billing: 'monthly',
+        redirectUrl: '',
+      });
+      expect(sentBody(plan).billing_data.phone_number).toBe('+201001234567');
+      plan.mockRestore();
+
+      const pass = fetchSpy();
+      await p.createDayPassCheckout({
+        userId: 'u1',
+        email: 'x@phone.invalid',
+        phone: '+201001234567',
+        name: 'Mona',
+        passSlug: 'pass-3d',
+        redirectUrl: '',
+      });
+      expect(sentBody(pass).billing_data.phone_number).toBe('+201001234567');
     });
 
     it('uses the client secret as the id when Paymob returns none', async () => {

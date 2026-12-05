@@ -177,4 +177,41 @@ export const authErrors = defineMessages({
     ar: 'بريد حساب آبل غير مُفعّل.',
     en: 'Apple account email is not verified.',
   },
+  PHONE_AUTH_OFF: {
+    'ar-EG': 'تسجيل الدخول برقم الموبايل مش متاح دلوقتي.',
+    ar: 'تسجيل الدخول برقم الهاتف غير متاح حاليًا.',
+    en: 'Phone sign-in is unavailable.',
+  },
+  PHONE_AUTH_UNAVAILABLE: {
+    'ar-EG':
+      'مش قادرين نبعت الكود دلوقتي. جرب تاني بعد شوية أو سجّل بطريقة تانية.',
+    ar: 'تعذّر إرسال الرمز حاليًا. حاول لاحقًا أو سجّل بطريقة أخرى.',
+    en: 'We cannot send a code right now. Try again shortly or sign in another way.',
+  },
+  PHONE_INVALID: {
+    'ar-EG': 'رقم الموبايل مش صحيح.',
+    ar: 'رقم الهاتف غير صحيح.',
+    en: 'This is not a valid mobile number.',
+  },
+  PHONE_COUNTRY_UNSUPPORTED: {
+    'ar-EG': 'التسجيل برقم الموبايل مش متاح لبلد الرقم ده.',
+    ar: 'التسجيل برقم الهاتف غير متاح لبلد هذا الرقم.',
+    en: "Phone sign-in is not available for this number's country.",
+  },
+  PHONE_UNREACHABLE: {
+    'ar-EG':
+      'مش قادرين نوصل للرقم ده على واتساب. اتأكد إن واتساب شغال عليه أو سجّل بطريقة تانية.',
+    ar: 'تعذّر الوصول إلى هذا الرقم على واتساب. تأكد من أن واتساب يعمل عليه أو سجّل بطريقة أخرى.',
+    en: 'We could not reach this number on WhatsApp. Check that it has WhatsApp, or sign in another way.',
+  },
+  PHONE_CODE_COOLDOWN: {
+    'ar-EG': 'استنى {seconds} ثانية قبل ما تطلب كود جديد.',
+    ar: 'انتظر {seconds} ثانية قبل طلب رمز جديد.',
+    en: 'Wait {seconds} second(s) before asking for another code.',
+  },
+  PHONE_CODE_LIMIT: {
+    'ar-EG': 'طلبت أكواد كتير النهارده. جرب تاني بكرة أو سجّل بطريقة تانية.',
+    ar: 'طلبت رموزًا كثيرة اليوم. حاول غدًا أو سجّل بطريقة أخرى.',
+    en: 'Too many codes requested today. Try again tomorrow or sign in another way.',
+  },
 });

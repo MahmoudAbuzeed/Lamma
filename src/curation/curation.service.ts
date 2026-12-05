@@ -20,6 +20,7 @@ import {
   ResolveReportDto,
 } from './dto/curation.dto';
 import { coded } from '../i18n';
+import { CONTENT_RULES_PROMPT } from '../content-policy/content-policy';
 
 const STATUS_RANK: Record<QuizStatus, number> = {
   DRAFT: 0,
@@ -38,7 +39,10 @@ const PICK_STATUS: Record<PickType, QuizStatus> = {
   FEATURED: 'FEATURED',
 };
 
-const REPORT_SYSTEM = `You triage abuse reports on a trivia app. Output JSON only: {"likely":"valid"|"invalid"|"unsure","severity":"low"|"medium"|"high","note":"one line"}. Write the note in English; it is read by moderators.`;
+const REPORT_SYSTEM = `You triage abuse reports on a trivia app. Output JSON only: {"likely":"valid"|"invalid"|"unsure","severity":"low"|"medium"|"high","note":"one line"}. Write the note in English; it is read by moderators.
+
+${CONTENT_RULES_PROMPT}
+A report that points at content breaking one of them is likely valid, with severity high.`;
 
 @Injectable()
 export class CurationService {

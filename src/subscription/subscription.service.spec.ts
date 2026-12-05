@@ -294,6 +294,24 @@ describe('SubscriptionService', () => {
       );
     });
 
+    it('passes on the number of an account that has one', async () => {
+      build({ PAYMOB: true });
+      prisma.user.findUnique.mockResolvedValue({
+        ...user,
+        email: 'x@phone.invalid',
+        phone: '+201001234567',
+      });
+      await svc.checkout('u1', 'PAYMOB', 'pro', 'monthly');
+      await svc.checkoutDayPass('u1', 'PAYMOB', 'pass-3d');
+      expect(prisma.user.findUnique.mock.calls[0][0].select.phone).toBe(true);
+      expect(
+        registry.provider.createSubscriptionCheckout.mock.calls[0][0],
+      ).toMatchObject({ phone: '+201001234567' });
+      expect(
+        registry.provider.createDayPassCheckout.mock.calls[0][0],
+      ).toMatchObject({ phone: '+201001234567' });
+    });
+
     it('creates a day-pass checkout', async () => {
       build({ PAYMOB: true });
       prisma.user.findUnique.mockResolvedValue(user);

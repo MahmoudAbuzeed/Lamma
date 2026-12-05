@@ -48,7 +48,7 @@ This repo is the backend only. The Flutter app is in a separate repo and is buil
 | **Create** | Quiz Studio for all ten formats, Mode Builder, collaborators, version history, AI drafting helpers, creator analytics |
 | **Compete** | Showdown 1v1 with matchmaking (or a bot after 10 s), live rooms for groups with audio/video |
 | **Social** | Friends, presence, invite links, comments, ratings, favorites, playlists, push notifications |
-| **Progress** | XP, streaks with freezes, weekly leagues, 140 badges (including Ramadan, Eid and Hijri dates) |
+| **Progress** | XP, streaks with freezes, weekly leagues, 138 badges (including Ramadan, Eid and Hijri dates) |
 | **Discover** | Search, feeds, curator and editor picks, categories, AI "surprise me" packs |
 | **Operate** | Admin console, moderation queue, reports, feature flags, audit log, payments (built, switched off) |
 
@@ -133,7 +133,7 @@ flowchart TB
     CONTENT["Content<br/>quiz · answer-match · mode · scoring ·<br/>taxonomy · media · recognition · studio ·<br/>curation · community · discovery · playlist"]
     IDENT["Identity<br/>auth · subscription"]
     AIM["AI and speech<br/>ai · tts"]
-    PLAT["Platform<br/>config · prisma · redis · queue · common ·<br/>audit · feature-flag · mail · i18n"]
+    PLAT["Platform<br/>config · prisma · redis · queue · common ·<br/>audit · feature-flag · mail · phone-code · i18n"]
 
     LIVE --> CONTENT
     LIVE --> IDENT
@@ -148,8 +148,8 @@ flowchart TB
 
 | Area | Modules in `src/` | Owns |
 |---|---|---|
-| Platform | `config`, `prisma`, `redis`, `queue`, `common`, `audit`, `feature-flag`, `mail`, `i18n`, `sentry.ts` | Env validation, DB and Redis clients, queues, guards, pipes, error envelope, throttler storage, audit log, flags, translations |
-| Identity | `auth`, `subscription` | Email + OTP, Google/Apple sign-in, guests, JWT and refresh rotation, anti-abuse; plans, entitlements, payment webhooks |
+| Platform | `config`, `prisma`, `redis`, `queue`, `common`, `audit`, `feature-flag`, `mail`, `phone-code`, `i18n`, `sentry.ts` | Env validation, DB and Redis clients, queues, guards, pipes, error envelope, throttler storage, audit log, flags, mail and WhatsApp code senders, translations |
+| Identity | `auth`, `subscription` | Email + OTP, Google/Apple sign-in, phone number + code, guests, JWT and refresh rotation, anti-abuse; plans, entitlements, payment webhooks |
 | Content | `quiz`, `answer-match`, `mode`, `scoring`, `taxonomy`, `media`, `recognition`, `studio`, `curation`, `community`, `discovery`, `playlist`, `comment` | Quiz documents, answer matching, mode rules, scoring, categories, uploads, handwriting/voice, creator tools, publishing and moderation, search and feeds |
 | Live | `room`, `match`, `realtime`, `livekit`, `showdown`, `social`, `push` | Rooms, the match engine, the socket gateway, LiveKit, matchmaking and bot, friends and presence, notifications |
 | Engagement | `gamification`, `badge`, `daily`, `pack`, `analytics`, `admin` | Streaks, leagues, XP, badges, Daily Dose, AI packs, events, admin API |
@@ -172,7 +172,7 @@ npm run gen:jwt-keys >> .env
 echo SEED_DEV_USERS=true >> .env
 set -a && . ./.env && set +a
 npx prisma migrate dev                            # apply migrations
-npm run db:seed                                   # taxonomy, modes, 140 badges, 50 fixtures, flags, dev users
+npm run db:seed                                   # taxonomy, modes, 138 badges, the launch catalogue, flags, dev users
 npm run start:dev                                 # http://localhost:3100/api
 ```
 
@@ -240,9 +240,10 @@ Errors, mail, push, host lines and catalogue fields all come out in that locale.
 
 ## 6. Authentication
 
-Ways to sign in: email + password with an OTP, Google or Apple token exchange from the app, or a
-guest session that can be upgraded later. Access tokens are RS256 JWTs (public key at
-`GET /api/auth/jwks`); refresh tokens rotate on every use.
+Ways to sign in: email + password with an OTP, Google or Apple token exchange from the app, a
+phone number with a code sent over WhatsApp, or a guest session that can be upgraded later.
+Access tokens are RS256 JWTs (public key at `GET /api/auth/jwks`); refresh tokens rotate on
+every use.
 
 ```mermaid
 sequenceDiagram
@@ -269,10 +270,21 @@ sequenceDiagram
 ```
 
 Other routes: `POST /auth/login`, `/auth/guest`, `/auth/google/mobile`, `/auth/apple/mobile`,
-`/auth/resend-otp`, `/auth/forgot-password`, `/auth/reset-password`, `GET /auth/me`.
+`/auth/phone/start`, `/auth/phone/verify`, `/auth/resend-otp`, `/auth/forgot-password`,
+`/auth/reset-password`, `GET /auth/me`.
 
-Sign-up rules: users must confirm they are 13 or older; guests and sign-ups together are limited to
-5 per IP per 24 hours.
+Phone sign-in is one flow for a new and a known number: `phone/start` sends a 6-digit code
+through Meta's WhatsApp Cloud API (`src/phone-code`, no Firebase and no SMS) and `phone/verify`
+signs the number in, creating the account when it has none. The code and every counter that
+bounds the cost of sending live in Redis under a hash of the number (`src/auth/phone-code.store.ts`):
+one code a minute and five a day per number, a daily cap per IP, a ceiling per day for
+everyone, and a 15-minute lock after five wrong codes. A phone account has no email: its
+`User.email` is a placeholder under `phone.invalid` that no email route accepts, and the API
+shows `email: null`. It is off until the `phone_auth` flag is on and a sender is configured
+(`docs/GO_LIVE.md`).
+
+Sign-up rules: users must confirm they are 13 or older; new accounts are limited to 20 per IP per
+24 hours (`MAX_SIGNUPS_PER_IP_24H`), and guests are not counted.
 
 ## 7. Quizzes: content model and lifecycle
 
@@ -496,7 +508,7 @@ flowchart LR
         RM["room:{id}:connected"]
         SD["showdown:* queues"]
         TH["throttle:* rate limits"]
-        AU["auth:deny:{jti},<br/>auth:revoked:{userId}"]
+        AU["auth:deny:{jti},<br/>auth:revoked:{userId},<br/>auth:phone:* codes"]
         QT["quota:* AI limits"]
         TT["tts:* voice cache"]
         BQ["bull:* job queues"]
@@ -519,6 +531,7 @@ edited in the admin console. Seeding never overwrites a flag an admin has toggle
 | Creation | `studio`, `mode_builder`, `handwriting_input`, `voice_input`, `audio_prompts`, `video_prompts` |
 | AI (fail-closed) | `ai_enabled`, `ai_drafts`, `ai_host`, `ai_pre_review`, `ai_referee`, `ai_packs` |
 | Money (fail-closed) | `subscription`, `payment_revenuecat`, `payment_paymob`, `coins_store`, `gifting` |
+| Paid sign-in (fail-closed) | `phone_auth` |
 | Anti-abuse | `signup_block_disposable`, `signup_ip_velocity`, `signup_captcha`, `signup_pow` |
 
 Two rules:
@@ -599,6 +612,7 @@ only the database, Redis and JWT keys are required locally.
 | Social sign-in | `GOOGLE_*_CLIENT_ID`, `APPLE_CLIENT_ID`, `APPLE_BUNDLE_ID` | Google/Apple sign-in refused |
 | Anti-abuse | `IDENTITY_HASH_PEPPER`, `TURNSTILE_SECRET`, `SIGNUP_POW_*` | Checks off |
 | Mail | `RESEND_API_KEY` (wins) or `SMTP_*`, `MAIL_FROM`, `MAIL_FROM_NAME`, `CONTACT_EMAIL` | Mail logged as `[MAIL-DRY]` |
+| Phone codes | `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_OTP_TEMPLATE`, `WHATSAPP_OTP_LANG_*`, `WHATSAPP_GRAPH_VERSION`, `PHONE_AUTH_COUNTRIES`, `PHONE_CODE_*` | Codes logged as `[PHONE-DRY]`; in production phone sign-in answers 503 |
 | AI | `ANTHROPIC_API_KEY`, `AI_MODEL_STANDARD`, `AI_MODEL_LIGHT`, `AI_PACK_*` | 503 or skipped |
 | Speech | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | No host voice, no voice answers |
 | LiveKit | `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `LIVEKIT_WEBHOOK_SECRET` | Rooms without audio/video |

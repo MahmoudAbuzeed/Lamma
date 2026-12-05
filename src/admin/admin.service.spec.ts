@@ -141,7 +141,32 @@ describe('AdminService', () => {
       ]);
       expect(args.take).toBe(3);
       expect(args.select.passwordHash).toBeUndefined();
+      expect(args.select.phone).toBe(true);
     });
+
+    it.each([
+      ['010 0123 4567', '1001234567'],
+      ['+20 100 123 4567', '201001234567'],
+      ['player 4821', '4821'],
+    ])(
+      'also searches the phone by the digits of %s',
+      async (search, digits) => {
+        prisma.user.findMany.mockResolvedValue([]);
+        await svc.users(search);
+        expect(prisma.user.findMany.mock.calls[0][0].where.OR).toContainEqual({
+          phone: { contains: digits },
+        });
+      },
+    );
+
+    it.each(['Sara', 'top 10', '0000'])(
+      'leaves the phone out of a search for %s',
+      async (search) => {
+        prisma.user.findMany.mockResolvedValue([]);
+        await svc.users(search);
+        expect(prisma.user.findMany.mock.calls[0][0].where.OR).toHaveLength(3);
+      },
+    );
 
     it('lists everyone without a search and continues from a cursor', async () => {
       prisma.user.findMany.mockResolvedValue([{ id: 'z' }]);
@@ -168,6 +193,7 @@ describe('AdminService', () => {
       expect(user.quizzesByStatus).toEqual({ LAB: 2 });
       const select = prisma.user.findUnique.mock.calls[0][0].select;
       expect(select.passwordHash).toBeUndefined();
+      expect(select.phone).toBe(true);
       expect(select._count.select).toMatchObject({
         quizzes: true,
         plays: true,

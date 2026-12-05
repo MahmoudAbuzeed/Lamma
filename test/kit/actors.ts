@@ -1,6 +1,7 @@
-import { randomBytes } from 'crypto';
+import { randomBytes, randomInt } from 'crypto';
 import type { Test } from 'supertest';
 import type { TestApp } from './app';
+import { PhoneCodeStore } from '../../src/auth/phone-code.store';
 
 export const PASSWORD = 'Passw0rd!';
 export const DEV_PASSWORD = 'Passw0rd!';
@@ -33,6 +34,18 @@ let seq = 0;
 export function uniqueEmail(prefix = 'user'): string {
   seq += 1;
   return `${prefix}-${Date.now().toString(36)}-${seq}-${randomBytes(2).toString('hex')}@test.local`;
+}
+
+const usedPhones = new Set<string>();
+/** A fresh Egyptian mobile number in E.164. */
+export function uniquePhone(): string {
+  for (;;) {
+    const phone = `+2010${randomInt(10_000_000, 100_000_000)}`;
+    if (!usedPhones.has(phone)) {
+      usedPhones.add(phone);
+      return phone;
+    }
+  }
 }
 
 type Method = 'get' | 'post' | 'put' | 'patch' | 'delete';
@@ -162,6 +175,55 @@ export async function guest(
   if (res.status !== 200 && res.status !== 201)
     throw new Error(`guest ${res.status}: ${JSON.stringify(res.body)}`);
   return toActor(res.body, ip);
+}
+
+export interface PhoneSignInInput {
+  /** E.164; a fresh number when omitted. */
+  phone?: string;
+  name?: string;
+  ip?: string;
+  /** A guest to carry over: its bearer and id go on the verify call. */
+  guest?: Actor;
+}
+
+/** Lets a number ask for its next code without the 60-second wait. */
+export async function skipPhoneCooldown(
+  t: TestApp,
+  phone: string,
+): Promise<void> {
+  await t.redis.client.del(PhoneCodeStore.keys(phone).cooldown);
+}
+
+/**
+ * Signs in with a phone number: asks for a code, reads it from the fake
+ * sender and confirms it. A new number becomes an account, a known one logs
+ * in. The suite turns `phone_auth` on first.
+ */
+export async function phoneSignIn(
+  t: TestApp,
+  input: PhoneSignInInput = {},
+): Promise<Actor & { phone: string; isNewUser: boolean }> {
+  const phone = input.phone ?? uniquePhone();
+  const ip = input.ip ?? input.guest?.ip ?? nextIp();
+  await skipPhoneCooldown(t, phone);
+  const start = await client(t, { ip }).post('/auth/phone/start', { phone });
+  if (start.status !== 201)
+    throw new Error(
+      `phone/start ${start.status}: ${JSON.stringify(start.body)}`,
+    );
+  const res = await client(t, {
+    ip,
+    accessToken: input.guest?.accessToken,
+  }).post('/auth/phone/verify', {
+    phone: start.body.phone,
+    otp: t.phoneCodes.lastCode(start.body.phone),
+    ageConfirmed: true,
+    ...(input.name && { name: input.name }),
+    ...(input.guest && { guestUserId: input.guest.id }),
+  });
+  if (res.status !== 201)
+    throw new Error(`phone/verify ${res.status}: ${JSON.stringify(res.body)}`);
+  return { ...toActor(res.body, ip), phone, isNewUser: res.body.isNewUser };
 }
 
 /** The seeded admin (admin@dev.local). */

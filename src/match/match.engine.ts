@@ -63,6 +63,11 @@ import {
 } from './party-finale';
 import { hostLine, HostMoment } from './host-lines';
 import { coded, localeLabel, t, toLocale } from '../i18n';
+import {
+  CONTENT_RULES_PROMPT,
+  checkContent,
+} from '../content-policy/content-policy';
+import { quranIndex } from '../content-policy/quran-corpus';
 import { localizeMode } from '../mode/mode-i18n';
 import {
   BOT_MIN_DELAY_MS,
@@ -105,6 +110,11 @@ interface RematchJob {
 }
 /** Gap between the podium leaving the screen and the next match's STARTING. */
 const REMATCH_DELAY_MS = 5000;
+
+const RECAP_SYSTEM = `You are a witty trivia show host. Write a short, warm recap (2 sentences) of a finished match in the given locale and give each player a playful one-word-ish award title. Output JSON only: {"recap":"...","awards":[{"name":"...","title":"..."}]}.
+
+${CONTENT_RULES_PROMPT}
+The recap and the award titles keep to them: no title calls a player a god, a deity, a saint or a figure of myth.`;
 
 export interface AnswerDto {
   itemIdx: number;
@@ -2964,13 +2974,26 @@ export class MatchEngine {
         awards: Array<{ userId?: string; name: string; title: string }>;
       }>({
         purpose: 'match_recap',
-        system:
-          'You are a witty trivia show host. Write a short, warm recap (2 sentences) of a finished match in the given locale and give each player a playful one-word-ish award title. Output JSON only: {"recap":"...","awards":[{"name":"...","title":"..."}]}.',
+        system: RECAP_SYSTEM,
         user: `Locale: ${localeLabel(match.room?.lang ?? match.quiz.lang)}\nQuiz: ${match.quiz.title}\nResults:\n${summary}`,
         tier: 'light',
         maxTokens: 400,
         temperature: 0.8,
       });
+      // Shown to the room as it comes, with nobody reading it first.
+      const { blocked } = checkContent(
+        {
+          description: String(data.recap ?? ''),
+          tags: (Array.isArray(data.awards) ? data.awards : []).map((a) =>
+            String(a?.title ?? ''),
+          ),
+        },
+        quranIndex(),
+      );
+      if (blocked.length) {
+        this.logger.warn(`recap dropped: ${blocked[0].code}`);
+        return;
+      }
       await this.prisma.match.update({
         where: { id: match.id },
         data: { recap: data },

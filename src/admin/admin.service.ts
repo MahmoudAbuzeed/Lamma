@@ -113,12 +113,16 @@ export class AdminService {
   }
 
   async users(search?: string, cursor?: string, limit = 30) {
+    // Numbers are stored as E.164, so a search typed the local way
+    // (010 0123 4567) is matched on its digits without the leading zero.
+    const digits = (search ?? '').replace(/\D/g, '').replace(/^0+/, '');
     const where: Prisma.UserWhereInput = search
       ? {
           OR: [
             { email: { contains: search, mode: 'insensitive' } },
             { name: { contains: search, mode: 'insensitive' } },
             { username: { contains: search, mode: 'insensitive' } },
+            ...(digits.length >= 4 ? [{ phone: { contains: digits } }] : []),
           ],
         }
       : {};
@@ -130,6 +134,7 @@ export class AdminService {
       select: {
         id: true,
         email: true,
+        phone: true,
         name: true,
         username: true,
         country: true,
@@ -166,6 +171,7 @@ export class AdminService {
       select: {
         id: true,
         email: true,
+        phone: true,
         name: true,
         username: true,
         bio: true,

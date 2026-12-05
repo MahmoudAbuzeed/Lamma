@@ -168,5 +168,18 @@ describe('mail templates', () => {
         'mailto:sara@example.org',
       ]);
     });
+
+    it('shows the number of a phone sign-up as it was given, with no address', () => {
+      const tpl = newUserNotificationTemplate(
+        { name: 'Sara', phone: '+20******4567', method: 'phone' },
+        at,
+      );
+      expect(tpl.subject).toBe('🏆 New player: Sara (+20******4567)');
+      expect(tpl.body).toContain('+20******4567');
+      expect(tpl.body).toContain('Signed up with Phone and code');
+      expect(tpl.text).toContain('Phone: +20******4567');
+      expect(tpl.text).not.toContain('Email:');
+      expect(linksOf(tpl.body)).toEqual([]);
+    });
   });
 });

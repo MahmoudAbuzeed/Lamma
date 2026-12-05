@@ -136,7 +136,7 @@ export class SubscriptionService {
   private async customer(userId: string) {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
-      select: { email: true, name: true, isGuest: true },
+      select: { email: true, phone: true, name: true, isGuest: true },
     });
     if (!user) throw new NotFoundException(coded('USER_NOT_FOUND'));
     if (user.isGuest)
@@ -164,6 +164,7 @@ export class SubscriptionService {
     const res = await this.registry.get(provider).createSubscriptionCheckout({
       userId,
       email: user.email,
+      phone: user.phone ?? undefined,
       name: user.name,
       planSlug,
       billing,
@@ -188,6 +189,7 @@ export class SubscriptionService {
     const res = await this.registry.get(provider).createDayPassCheckout({
       userId,
       email: user.email,
+      phone: user.phone ?? undefined,
       name: user.name,
       passSlug,
       redirectUrl: `${this.linkBase}/billing/return`,

@@ -46,14 +46,34 @@ import {
 } from './dto/studio.dto';
 import { coded, localeLabel, toLocale } from '../i18n';
 import { recordServerEvent } from '../analytics/server-events';
+import {
+  CONTENT_RULES_PROMPT,
+  checkContent,
+  isQuranicCategory,
+} from '../content-policy/content-policy';
+import {
+  policyFlags,
+  policyReport,
+  violationOf,
+} from '../content-policy/policy-report';
+import { quranIndex } from '../content-policy/quran-corpus';
 
 export { contentHash } from './draft-coerce';
 
-const ALIASES_SYSTEM = `You propose extra accepted spellings for trivia answers. For each item return aliases a player might reasonably type that are NOT covered by simple normalization (hamza, taa marbuta, diacritics, digits and the article "ال" are already folded). Useful aliases: transliterations between Arabic and Latin script, widely used alternative names or nicknames, dialect spellings (Egyptian, Gulf), common misspellings that stay unambiguous, abbreviations. Never add a different entity, a partial answer that could mean several things, or a translation that changes the meaning. Reply with JSON only: {"items":[{"id":"...","aliases":["..."]}]} with at most 8 aliases per item.`;
+const ALIASES_SYSTEM = `You propose extra accepted spellings for trivia answers. For each item return aliases a player might reasonably type that are NOT covered by simple normalization (hamza, taa marbuta, diacritics, digits and the article "ال" are already folded). Useful aliases: transliterations between Arabic and Latin script, widely used alternative names or nicknames, dialect spellings (Egyptian, Gulf), common misspellings that stay unambiguous, abbreviations. Never add a different entity, a partial answer that could mean several things, or a translation that changes the meaning. Reply with JSON only: {"items":[{"id":"...","aliases":["..."]}]} with at most 8 aliases per item.
 
-const CLUES_SYSTEM = `You write crossword clues for a trivia app. For each word return one concise clue in the requested language (Egyptian Arabic for ar-EG, Modern Standard Arabic for ar, English for en), at most 90 characters, that does not contain the answer or an obvious part of it. Keep clues fair and family-friendly, in the style of a newspaper crossword; use the theme when given. Reply with JSON only: {"clues":[{"id":"...","clue":"..."}]}.`;
+${CONTENT_RULES_PROMPT}
+Never propose an alias that breaks them.`;
 
-const IMAGE_SUGGEST_SYSTEM = `You help a trivia creator turn an image into a quiz item. Identify what the image shows as specifically as you can (film or series title, person, place, logo, team, dish, landmark). Reply with JSON only: {"subject":"what it shows","answer":"the expected answer in the requested language","aliases":["other accepted spellings, names or transliterations"],"tags":["3-6 short tags"],"prompt":"a one-line question to ask about this image, in the requested language","decoys":["3 plausible wrong options of the same kind"],"confidence":0.0-1.0,"notes":"anything the creator should check, such as rights or ambiguity"}. Write subject and notes in the requested language as well (lang codes: ar-EG = Egyptian Arabic, ar = Modern Standard Arabic, en = English). If you cannot identify it, say so in notes and keep confidence low.`;
+const CLUES_SYSTEM = `You write crossword clues for a trivia app. For each word return one concise clue in the requested language (Egyptian Arabic for ar-EG, Modern Standard Arabic for ar, English for en), at most 90 characters, that does not contain the answer or an obvious part of it. Keep clues fair and family-friendly, in the style of a newspaper crossword; use the theme when given. Reply with JSON only: {"clues":[{"id":"...","clue":"..."}]}.
+
+${CONTENT_RULES_PROMPT}
+A clue never breaks them; for a word you cannot clue without breaking them, leave that word out of the reply.`;
+
+const IMAGE_SUGGEST_SYSTEM = `You help a trivia creator turn an image into a quiz item. Identify what the image shows as specifically as you can (film or series title, person, place, logo, team, dish, landmark). Reply with JSON only: {"subject":"what it shows","answer":"the expected answer in the requested language","aliases":["other accepted spellings, names or transliterations"],"tags":["3-6 short tags"],"prompt":"a one-line question to ask about this image, in the requested language","decoys":["3 plausible wrong options of the same kind"],"confidence":0.0-1.0,"notes":"anything the creator should check, such as rights or ambiguity"}. Write subject and notes in the requested language as well (lang codes: ar-EG = Egyptian Arabic, ar = Modern Standard Arabic, en = English). If you cannot identify it, say so in notes and keep confidence low.
+
+${CONTENT_RULES_PROMPT}
+When the image itself breaks them (the flag or a map labelled with the name, a depiction of a god or of another religion's worship), set "answer", "prompt", "aliases" and "decoys" empty and say why in "notes".`;
 
 const AI_DRAFT_DAILY_LIMIT: Record<number, number> = {
   0: 3,
@@ -62,7 +82,10 @@ const AI_DRAFT_DAILY_LIMIT: Record<number, number> = {
   3: 1000,
 };
 
-const PHOTO_SYSTEM = `You extract quiz material from a photo of a printed or handwritten list (Arabic or English). Reply with JSON only: {"items":[{"prompt":"...","answer":"...","aliases":[],"hint":"..."}]}. If a line is a single term without a question, put it in "answer" and leave "prompt" empty. Keep the original language and spelling.`;
+const PHOTO_SYSTEM = `You extract quiz material from a photo of a printed or handwritten list (Arabic or English). Reply with JSON only: {"items":[{"prompt":"...","answer":"...","aliases":[],"hint":"..."}]}. If a line is a single term without a question, put it in "answer" and leave "prompt" empty. Keep the original language and spelling.
+
+${CONTENT_RULES_PROMPT}
+Leave out any line of the list that breaks them; copy an ayah exactly as it is written in the photo.`;
 
 export interface PreReviewJob {
   quizId: string;
@@ -93,6 +116,29 @@ export class StudioService {
   }
 
   // ─── Creator helpers ──────────────────────────────────────────────
+
+  /** True for a suggestion the content rules are certain about: it is never offered. */
+  private breaksRules(...texts: Array<string | null | undefined>): boolean {
+    return (
+      checkContent(
+        { tags: texts.filter((text): text is string => !!text) },
+        quranIndex(),
+      ).blocked.length > 0
+    );
+  }
+
+  /** 400 `CONTENT_POLICY` when one of the named texts is certain to break the content rules. */
+  private assertTexts(fields: Record<string, string | null | undefined>) {
+    const refused = Object.entries(fields).flatMap(([path, text]) =>
+      checkContent({ title: text }, quranIndex()).blocked.map((hit) =>
+        violationOf({ ...hit, path }),
+      ),
+    );
+    if (refused.length)
+      throw new BadRequestException(
+        coded('CONTENT_POLICY', undefined, { errors: refused }),
+      );
+  }
 
   /** Rule-based spelling variants first, then an AI pass for transliterations and alternate names. */
   async aliases(dto: AliasesDto) {
@@ -125,7 +171,10 @@ export class StudioService {
         });
         for (const it of data.items ?? [])
           if (Array.isArray(it.aliases))
-            aiAliases.set(it.id, it.aliases.map(String));
+            aiAliases.set(
+              it.id,
+              it.aliases.map(String).filter((text) => !this.breaksRules(text)),
+            );
       } catch (err) {
         this.logger.warn(`alias AI pass skipped: ${(err as Error).message}`);
       }
@@ -174,7 +223,8 @@ export class StudioService {
     return {
       clues: (data.clues ?? [])
         .filter((c) => known.has(c.id) && typeof c.clue === 'string')
-        .map((c) => ({ id: c.id, clue: c.clue.trim().slice(0, 200) })),
+        .map((c) => ({ id: c.id, clue: c.clue.trim().slice(0, 200) }))
+        .filter((c) => !this.breaksRules(c.clue)),
       usage,
     };
   }
@@ -207,15 +257,26 @@ export class StudioService {
       temperature: 0.2,
       images: [image],
     });
+    const list = (value: unknown, max: number): string[] =>
+      (Array.isArray(value) ? value : [])
+        .map(String)
+        .filter((text) => !this.breaksRules(text))
+        .slice(0, max);
+    // An item about what the rules refuse is not proposed at all.
+    this.assertTexts({
+      subject: data.subject,
+      answer: data.answer,
+      prompt: data.prompt,
+    });
     return {
       subject: data.subject ?? '',
       answer: data.answer ?? '',
-      aliases: Array.isArray(data.aliases) ? data.aliases.slice(0, 10) : [],
-      tags: Array.isArray(data.tags) ? data.tags.slice(0, 8) : [],
+      aliases: list(data.aliases, 10),
+      tags: list(data.tags, 8),
       prompt: data.prompt ?? '',
-      decoys: Array.isArray(data.decoys) ? data.decoys.slice(0, 5) : [],
+      decoys: list(data.decoys, 5),
       confidence: Math.max(0, Math.min(1, Number(data.confidence) || 0)),
-      notes: data.notes ?? null,
+      notes: this.breaksRules(data.notes) ? null : (data.notes ?? null),
       usage,
     };
   }
@@ -242,7 +303,10 @@ export class StudioService {
     return { items, suggestedFormat };
   }
 
-  async importPhoto(dto: PhotoImportDto): Promise<{ items: ParsedItem[] }> {
+  /** `skipped`: lines of the photo the content rules left out. */
+  async importPhoto(
+    dto: PhotoImportDto,
+  ): Promise<{ items: ParsedItem[]; skipped: number }> {
     const { data } = await this.ai.generateJson<{ items: ParsedItem[] }>({
       system: PHOTO_SYSTEM,
       purpose: 'photo_import',
@@ -252,14 +316,17 @@ export class StudioService {
       images: [{ base64: dto.imageBase64, mediaType: dto.mime }],
       temperature: 0,
     });
-    return {
-      items: (data.items ?? []).map((i) => ({
-        prompt: i.prompt ?? '',
-        answer: i.answer ?? '',
-        aliases: i.aliases ?? [],
-        hint: i.hint,
-      })),
-    };
+    const read: ParsedItem[] = (data.items ?? []).map((i) => ({
+      prompt: i.prompt ?? '',
+      answer: i.answer ?? '',
+      aliases: i.aliases ?? [],
+      hint: i.hint,
+    }));
+    const items = read.filter(
+      (i) =>
+        !this.breaksRules(i.prompt, i.answer, i.hint, ...(i.aliases ?? [])),
+    );
+    return { items, skipped: read.length - items.length };
   }
 
   async importVoice(
@@ -343,11 +410,18 @@ export class StudioService {
         difficulty: true,
         draftVersion: true,
         title: true,
+        description: true,
+        tags: true,
+        category: { select: { slug: true } },
+        subcategory: { select: { slug: true } },
       },
     });
     if (!quiz) throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     if (quiz.authorId !== userId)
       throw new ForbiddenException(coded('QUIZ_ACCESS_DENIED'));
+    // A topic the rules refuse is not written about, and no model is asked
+    // to: the topic also becomes the title of an untitled quiz.
+    this.assertTexts({ topic: dto.topic, instructions: dto.instructions });
     const quotaKey = await this.reserveDraftQuota(userId);
 
     const allowed = FORMAT_INPUTS[quiz.format];
@@ -377,7 +451,20 @@ export class StudioService {
         if (quotaKey) await this.redis.client.decr(quotaKey);
         throw err;
       });
-    const doc = this.coerceDraft(data, quiz.format);
+    const titled = quiz.title === 'Untitled' ? dto.topic : quiz.title;
+    const checked = checkContent(
+      {
+        doc: this.coerceDraft(data, quiz.format),
+        title: titled,
+        description: quiz.description,
+        tags: quiz.tags,
+        quranic: isQuranicCategory(quiz.category?.slug, quiz.subcategory?.slug),
+      },
+      quranIndex(),
+    );
+    // Saved with its ayahs vowelled already, so `ayahs` has nothing left to announce.
+    const doc = checked.doc!;
+    const policy = { ...policyReport(checked), ayahs: [] };
     const problems = validateDocumentSemantics(doc);
     await this.prisma.$transaction([
       this.prisma.quizVersion.upsert({
@@ -397,14 +484,14 @@ export class StudioService {
         where: { id: quizId },
         data: {
           isAiGenerated: true,
-          ...(quiz.title === 'Untitled' && { title: dto.topic }),
+          ...(titled !== quiz.title && { title: titled }),
         },
       }),
     ]);
     this.logger.log(
       `ai draft ${quizId}: ${doc.items.length} items, ${usage.inputTokens}/${usage.outputTokens} tokens`,
     );
-    return { doc, problems, usage };
+    return { doc, problems, policy, usage };
   }
 
   private coerceDraft(data: QuizDocument, format: QuizFormat): QuizDocument {
@@ -490,7 +577,13 @@ export class StudioService {
       select: {
         doc: true,
         quiz: {
-          select: { status: true, title: true, lang: true, authorId: true },
+          select: {
+            status: true,
+            title: true,
+            lang: true,
+            authorId: true,
+            reviewNotes: true,
+          },
         },
       },
     });
@@ -505,11 +598,16 @@ export class StudioService {
       },
       select: { id: true, title: true },
     });
+    // The publish wrote what the content rules found: this review adds to
+    // it, and a certain finding stays flagged whatever the model says.
+    const policy = (row.quiz.reviewNotes as { policy?: unknown } | null)
+      ?.policy;
     const notes: Record<string, unknown> = {
+      ...(policy !== undefined && { policy }),
       reviewedAt: new Date().toISOString(),
       contentHash: hash,
     };
-    let verdict: 'pass' | 'flag' = 'pass';
+    let verdict: 'pass' | 'flag' = policyFlags(policy) ? 'flag' : 'pass';
     if (duplicate) {
       verdict = 'flag';
       notes.duplicateOf = duplicate;

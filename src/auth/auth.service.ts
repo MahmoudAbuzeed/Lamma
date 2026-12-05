@@ -19,7 +19,13 @@ import { TurnstileService } from '../common/captcha/turnstile.service';
 import { PowService } from '../common/captcha/pow.service';
 import { runInBackground } from '../common/utils/run-in-background';
 import { normalizeEmail } from '../common/utils/normalize-email';
-import { emailHash, hashIp } from '../common/utils/hash';
+import { emailHash, hashIp, phoneHash } from '../common/utils/hash';
+import {
+  isPlaceholderEmail,
+  phonePlaceholderEmail,
+  realEmail,
+} from '../common/utils/placeholder-email';
+import { maskPhone } from '../common/utils/phone';
 import { isDisposableEmail } from '../common/utils/disposable-email';
 import { coded, DEFAULT_LOCALE, Locale, t } from '../i18n';
 import { RegisterDto } from './dto/register.dto';
@@ -29,6 +35,13 @@ import { GuestDto } from './dto/guest.dto';
 import { accountEmail } from './dto/account-email';
 import { GuestUpgradeDto } from './dto/guest-upgrade.dto';
 import { MediaService } from '../media/media.service';
+import { canonicalCountry } from '../content-policy/palestine';
+import {
+  OTP_LOCK_MINUTES,
+  OTP_MAX_ATTEMPTS,
+  OTP_TTL_MS,
+  sixDigits,
+} from './otp';
 
 export interface RequestContext {
   ip?: string;
@@ -44,9 +57,6 @@ export interface RequestContext {
  */
 const maxSignupsPerIp24h = () =>
   Number(process.env.MAX_SIGNUPS_PER_IP_24H || 20);
-const OTP_MAX_ATTEMPTS = 5;
-const OTP_LOCK_MINUTES = 15;
-const OTP_TTL_MS = 10 * 60 * 1000;
 const LOGIN_MAX_ATTEMPTS = 5;
 const LOGIN_LOCK_MINUTES = 15;
 
@@ -74,6 +84,7 @@ interface PendingGuestUpgrade {
 const PUBLIC_USER_SELECT = {
   id: true,
   email: true,
+  phone: true,
   name: true,
   username: true,
   avatarUrl: true,
@@ -109,10 +120,6 @@ const SOCIAL_SELECT = {
   isBanned: true,
   banReason: true,
 } satisfies Prisma.UserSelect;
-
-function sixDigits(): string {
-  return crypto.randomInt(100000, 1000000).toString();
-}
 
 @Injectable()
 export class AuthService {
@@ -182,6 +189,14 @@ export class AuthService {
     );
   }
 
+  /**
+   * No mailbox to prove or to write to: a guest, a phone sign-up, a system or
+   * staff account. The open email routes treat one as if it did not exist.
+   */
+  private hasNoMailbox(user: { email: string; isGuest: boolean }): boolean {
+    return user.isGuest || isPlaceholderEmail(user.email);
+  }
+
   // The signup OTP and the password-reset code share one attempt counter, so
   // a guesser cannot get twice the attempts by alternating between them.
   private assertCodeNotLocked(user: { otpLockedUntil: Date | null }): void {
@@ -241,7 +256,7 @@ export class AuthService {
         normalizedEmail,
         password: hashedPassword,
         locale,
-        country: dto.country?.toUpperCase(),
+        country: canonicalCountry(dto.country),
         signupSource: dto.signupSource,
         ageConfirmedAt: dto.ageConfirmed ? new Date() : null,
         emailVerificationToken: otp,
@@ -276,9 +291,10 @@ export class AuthService {
 
   async verifyOtp(email: string, otp: string, ctx: RequestContext = {}) {
     const user = await this.prisma.user.findUnique({ where: { email } });
-    // A guest's placeholder email follows from its public id, so this open
-    // route must not count attempts against one.
-    if (!user || user.isGuest)
+    // An account with no mailbox holds a placeholder address, and a guest's
+    // follows from its public id, so this open route must not count attempts
+    // against one.
+    if (!user || this.hasNoMailbox(user))
       throw new BadRequestException(coded('OTP_INVALID'));
 
     this.assertCodeNotLocked(user);
@@ -340,10 +356,11 @@ export class AuthService {
         email: true,
         name: true,
         locale: true,
+        isGuest: true,
         isEmailVerified: true,
       },
     });
-    if (!user) return generic;
+    if (!user || this.hasNoMailbox(user)) return generic;
     if (user.isEmailVerified)
       return { message: t(locale, 'auth.email_already_verified') };
 
@@ -368,7 +385,7 @@ export class AuthService {
     const user = await this.prisma.user.findUnique({
       where: { email: dto.email },
     });
-    if (!user || user.isGuest) {
+    if (!user || this.hasNoMailbox(user)) {
       throw new UnauthorizedException(coded('INVALID_CREDENTIALS'));
     }
 
@@ -560,7 +577,7 @@ export class AuthService {
         password: await bcrypt.hash(crypto.randomBytes(32).toString('hex'), 10),
         name: dto.name?.trim() || unnamed,
         locale,
-        country: dto.country?.toUpperCase(),
+        country: canonicalCountry(dto.country),
         isGuest: true,
         isEmailVerified: true,
       },
@@ -622,7 +639,7 @@ export class AuthService {
       name: dto.name,
       locale,
       newLocale: dto.locale,
-      country: dto.country?.toUpperCase(),
+      country: canonicalCountry(dto.country),
       signupSource: dto.signupSource,
       otp,
     });
@@ -922,6 +939,121 @@ export class AuthService {
     return { ...session, isNewUser };
   }
 
+  // ─── Phone sign-in ────────────────────────────────────────────────
+
+  /**
+   * Signs in the account that owns a number, or makes one. The caller has
+   * already proven the number with a code (`PhoneAuthService.verify`).
+   */
+  async phoneLogin(
+    p: {
+      /** E.164. */
+      phone: string;
+      /** ISO 3166-1 alpha-2 region of the number. */
+      country: string;
+      name?: string;
+      signupSource?: string;
+    },
+    ctx: RequestContext = {},
+    guestUserId?: string,
+  ) {
+    let user = await this.prisma.user.findUnique({
+      where: { phone: p.phone },
+      select: SOCIAL_SELECT,
+    });
+    const isNewUser = !user;
+    let carriedGuest = false;
+
+    if (!user) {
+      // A guest who signs in keeps their id: progress, friends and rooms stay.
+      const guest = guestUserId
+        ? await this.prisma.user.findFirst({
+            where: { id: guestUserId, isGuest: true },
+            select: { id: true, name: true, isBanned: true, banReason: true },
+          })
+        : null;
+
+      await this.assertSignupVelocity(ctx.ip);
+      const locale = ctx.locale ?? DEFAULT_LOCALE;
+      // A number keeps two unnamed players apart, as it does for guests.
+      const unnamed = `${locale.startsWith('ar') ? 'لاعب' : 'Player'} ${crypto.randomInt(1000, 10000)}`;
+      const name = p.name?.trim() || guest?.name || unnamed;
+      // Also replaces a guest's placeholder, which follows from its public id.
+      const email = phonePlaceholderEmail();
+      if (guest) {
+        this.assertNotBanned(guest);
+        carriedGuest = true;
+        user = await this.prisma.user.update({
+          where: { id: guest.id },
+          data: {
+            phone: p.phone,
+            email,
+            normalizedEmail: email,
+            name,
+            ...(p.signupSource && { signupSource: p.signupSource }),
+            isGuest: false,
+            isEmailVerified: true,
+            ageConfirmedAt: new Date(),
+          },
+          select: SOCIAL_SELECT,
+        });
+      } else {
+        user = await this.prisma.user.create({
+          data: {
+            name,
+            phone: p.phone,
+            email,
+            normalizedEmail: email,
+            password: await bcrypt.hash(
+              crypto.randomBytes(32).toString('hex'),
+              10,
+            ),
+            locale,
+            country: p.country,
+            signupSource: p.signupSource,
+            isEmailVerified: true,
+            ageConfirmedAt: new Date(),
+          },
+          select: SOCIAL_SELECT,
+        });
+      }
+      await this.recordSignupAttempt(
+        `phone:${phoneHash(p.phone)}`,
+        true,
+        ctx.ip,
+      );
+      runInBackground(
+        this.mailService.sendNewUserNotificationEmail({
+          name,
+          phone: maskPhone(p.phone),
+          method: 'phone',
+        }),
+        'mail.sendNewUserNotificationEmail',
+      );
+    } else {
+      this.assertNotBanned(user);
+    }
+
+    runInBackground(
+      this.auditService.log({
+        userId: user.id,
+        action: isNewUser ? 'user.register' : 'user.login',
+        resource: 'user',
+        resourceId: user.id,
+        metadata: {
+          method: 'phone',
+          ...(carriedGuest && { guestUpgrade: true }),
+        },
+        ipAddress: ctx.ip,
+        userAgent: ctx.userAgent,
+      }),
+      'audit.user.phone',
+    );
+
+    const session = await this.session(user.id, true);
+    return { ...session, isNewUser };
+  }
+
   // ─── Password reset (code based, no web link) ─────────────────────
 
   async forgotPassword(email: string, locale?: unknown) {
@@ -936,7 +1068,7 @@ export class AuthService {
         isGuest: true,
       },
     });
-    if (!user || user.isGuest) return generic;
+    if (!user || this.hasNoMailbox(user)) return generic;
     const code = sixDigits();
     await this.prisma.user.update({
       where: { id: user.id },
@@ -964,7 +1096,7 @@ export class AuthService {
     locale?: unknown,
   ) {
     const user = await this.prisma.user.findUnique({ where: { email } });
-    if (!user || user.isGuest)
+    if (!user || this.hasNoMailbox(user))
       throw new BadRequestException(coded('OTP_INVALID'));
     this.assertCodeNotLocked(user);
 
@@ -1031,7 +1163,7 @@ export class AuthService {
         ...(dto.bio !== undefined && { bio: dto.bio }),
         ...(dto.locale !== undefined && { locale: dto.locale }),
         ...(dto.country !== undefined && {
-          country: dto.country ? dto.country.toUpperCase() : null,
+          country: dto.country ? canonicalCountry(dto.country) : null,
         }),
         ...(dto.timezone !== undefined && { timezone: dto.timezone }),
         ...(dto.pushEnabled !== undefined && { pushEnabled: dto.pushEnabled }),
@@ -1087,15 +1219,18 @@ export class AuthService {
       select: {
         id: true,
         email: true,
+        phone: true,
         name: true,
         locale: true,
         isGuest: true,
       },
     });
     if (!user) throw new UnauthorizedException(coded('UNAUTHORIZED'));
+    const mailbox = user.isGuest ? null : realEmail(user.email);
 
     if (!user.isGuest) {
-      const hash = emailHash(user.email);
+      const hash =
+        !mailbox && user.phone ? phoneHash(user.phone) : emailHash(user.email);
       await this.prisma.identityTombstone.upsert({
         where: { emailHash: hash },
         update: {
@@ -1123,10 +1258,10 @@ export class AuthService {
       }),
       'audit.user.deleted',
     );
-    if (!user.isGuest) {
+    if (mailbox) {
       runInBackground(
         this.mailService.sendAccountDeletedEmail(
-          user.email,
+          mailbox,
           user.name,
           user.locale,
         ),
@@ -1141,7 +1276,7 @@ export class AuthService {
   private toPublicUser(user: PublicUserRow) {
     return {
       ...user,
-      email: user.isGuest ? null : user.email,
+      email: user.isGuest ? null : realEmail(user.email),
       subscription: user.subscription
         ? {
             planSlug: user.subscription.planSlug,

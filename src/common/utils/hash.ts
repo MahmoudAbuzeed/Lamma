@@ -27,6 +27,19 @@ export function emailHash(email: string): string {
   return sha256Hex(`email:${normalizeEmail(email)}|${pepper()}`);
 }
 
+/** Stable hash of the person behind a phone number (E.164, peppered). */
+export function phoneHash(e164: string): string {
+  return sha256Hex(`phone:${e164}|${pepper()}`);
+}
+
+/**
+ * What is stored in place of a sign-in code sent to a phone. Bound to the
+ * number, so the same six digits sent to two numbers leave different digests.
+ */
+export function phoneCodeDigest(e164: string, code: string): string {
+  return sha256Hex(`phone-code:${e164}:${code}|${pepper()}`);
+}
+
 /** Peppered hash of a client IP (coarse abuse signal, not PII at rest). */
 export function hashIp(ip: string): string {
   return sha256Hex(`ip:${(ip ?? '').trim()}|${pepper()}`);

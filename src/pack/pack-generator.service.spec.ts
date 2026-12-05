@@ -264,6 +264,65 @@ describe('PackGeneratorService.run', () => {
     expect(h.limits.releaseGlobal).toHaveBeenCalledTimes(1);
   });
 
+  it('throws away a quiz that breaks a content rule, says why on the retry, then degrades', async () => {
+    const h = await harness({});
+    const cathedral = generatedDoc();
+    cathedral.items[2].explanation = 'كاتدرائية نوتردام في باريس.';
+    const quote = generatedDoc();
+    quote.items[5].prompt.text =
+      'في أي سورة جاء قوله تعالى: «إنا أعطيناك الكوثر»؟';
+    h.ai.generateJson
+      .mockResolvedValueOnce({ data: themePick, usage })
+      .mockResolvedValueOnce({ data: cathedral, usage })
+      .mockResolvedValueOnce({ data: quote, usage });
+    await h.service.run(job);
+    expect(h.ai.generateJson).toHaveBeenCalledTimes(3);
+    const [first, second] = [1, 2].map(
+      (n) => h.ai.generateJson.mock.calls[n][0].user as string,
+    );
+    expect(first).not.toContain('thrown away');
+    expect(second).toContain('thrown away');
+    expect(second).toContain('كاتدرائية');
+    expect(h.prisma.quiz.create).not.toHaveBeenCalled();
+    expect(readyUpdate(h).degradedReason).toBe(
+      'invalid: i6: quotes the Quran, which a generated quiz never does',
+    );
+    expect(h.limits.releaseGlobal).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the second attempt when it is clean', async () => {
+    const h = await harness({});
+    const named = generatedDoc();
+    named.items[0].input.options[3].text = 'إسرائيل';
+    h.ai.generateJson
+      .mockResolvedValueOnce({ data: themePick, usage })
+      .mockResolvedValueOnce({ data: named, usage })
+      .mockResolvedValueOnce({ data: generatedDoc(), usage })
+      .mockResolvedValueOnce({ data: { verdict: 'pass', issues: [] }, usage });
+    await h.service.run(job);
+    const quiz = h.prisma.quiz.create.mock.calls[0][0].data;
+    expect(JSON.stringify(quiz.versions.create[0].doc)).not.toContain(
+      'إسرائيل',
+    );
+    expect(quiz.reviewNotes.promptVersion).toBe(2);
+    expect(readyUpdate(h).degradedReason).toBeNull();
+  });
+
+  it('gives the pack its rules name when the model names it against the content rules', async () => {
+    const h = await harness({});
+    h.ai.generateJson
+      .mockResolvedValueOnce({
+        data: { candidateId: 's1', title: 'ليلة آلهة الكورة' },
+        usage,
+      })
+      .mockResolvedValueOnce({ data: generatedDoc(), usage })
+      .mockResolvedValueOnce({ data: { verdict: 'pass', issues: [] }, usage });
+    await h.service.run(job);
+    const data = readyUpdate(h);
+    expect(data.title).toBe('الدوري');
+    expect(data.degradedReason).toBe('theme_pick_invalid');
+  });
+
   it('never calls the generator when the global cap is hit', async () => {
     const h = await harness({ reserveGlobal: false });
     h.ai.generateJson.mockResolvedValueOnce({ data: themePick, usage });

@@ -1,9 +1,17 @@
 import type { Item, QuizDocument } from '../quiz/quiz-document';
+import type { AyahIndex } from '../content-policy/ayah';
+import { quranIndex } from '../content-policy/quran-corpus';
 import {
   applyVerdict,
+  contentRuleProblems,
   structuralProblems,
   validateThemePick,
 } from './pack-guard';
+
+let index: AyahIndex;
+beforeAll(() => {
+  index = quranIndex();
+});
 
 const mcq = (n: number, over: Partial<Item> = {}): Item => ({
   id: `i${n}`,
@@ -128,29 +136,79 @@ describe('applyVerdict', () => {
   });
 });
 
+describe('contentRuleProblems', () => {
+  it('finds nothing in a clean quiz', () => {
+    expect(
+      contentRuleProblems({ doc: good(), title: 'ليلة الدوري' }, index),
+    ).toEqual([]);
+  });
+
+  it('takes a certain sign and a doubtful one alike', () => {
+    const d = good();
+    d.items[0].prompt = { kind: 'text', text: 'ما عاصمة إسرائيل؟' };
+    d.items[1].explanation = 'كاتدرائية نوتردام في باريس.';
+    d.items[2].input.options![0].text = 'زيوس';
+    const problems = contentRuleProblems({ doc: d }, index);
+    expect(problems).toHaveLength(3);
+    expect(problems[0]).toContain('i1');
+    expect(problems[0]).toContain('names Israel');
+    expect(problems.join('\n')).toContain('كاتدرائية');
+    expect(problems.join('\n')).toContain('a god other than Allah');
+  });
+
+  it('lets no wording of the Quran into a generated quiz, vowelled or not', () => {
+    const d = good();
+    d.items[3].prompt = {
+      kind: 'text',
+      text: 'في أي سورة جاء قوله تعالى: «إنا أعطيناك الكوثر»؟',
+    };
+    const bare = contentRuleProblems({ doc: d }, index);
+    expect(bare).toEqual([
+      'i4: quotes the Quran, which a generated quiz never does',
+    ]);
+    d.items[3].prompt = {
+      kind: 'text',
+      text: 'في أي سورة جاء قوله تعالى: «إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ»؟',
+    };
+    expect(contentRuleProblems({ doc: d }, index)).toEqual(bare);
+  });
+
+  it('reads the title too', () => {
+    expect(
+      contentRuleProblems({ title: 'أساطير الإغريق' }, index)[0],
+    ).toContain('title');
+  });
+});
+
 describe('validateThemePick', () => {
   const ids = ['a', 'b'];
+  const pick = (raw: unknown) => validateThemePick(raw, ids, index);
   it('accepts a pick among the candidates with sane text', () => {
     expect(
-      validateThemePick(
-        { candidateId: 'b', title: ' ليلة الدوري ', description: 'وصف' },
-        ids,
-      ),
+      pick({ candidateId: 'b', title: ' ليلة الدوري ', description: 'وصف' }),
     ).toEqual({ candidateId: 'b', title: 'ليلة الدوري', description: 'وصف' });
   });
 
   it('rejects unknown ids, long or linked text and junk', () => {
-    expect(validateThemePick({ candidateId: 'z', title: 'x' }, ids)).toBeNull();
+    expect(pick({ candidateId: 'z', title: 'x' })).toBeNull();
+    expect(pick({ candidateId: 'a', title: 'x'.repeat(61) })).toBeNull();
+    expect(pick({ candidateId: 'a', title: 'see www.x.com' })).toBeNull();
+    expect(pick(null)).toBeNull();
+    expect(pick('a')).toBeNull();
+    expect(pick({ candidateId: 'a', title: 'ok', description: 5 })).toEqual({
+      candidateId: 'a',
+      title: 'ok',
+      description: null,
+    });
+  });
+
+  it('rejects a name the content rules would not let a person publish', () => {
+    expect(pick({ candidateId: 'a', title: 'ليلة آلهة الأوليمب' })).toBeNull();
+    expect(pick({ candidateId: 'a', title: 'Halloween night' })).toBeNull();
     expect(
-      validateThemePick({ candidateId: 'a', title: 'x'.repeat(61) }, ids),
+      pick({ candidateId: 'a', title: 'جولة', description: 'مدن إسرائيل' }),
     ).toBeNull();
-    expect(
-      validateThemePick({ candidateId: 'a', title: 'see www.x.com' }, ids),
-    ).toBeNull();
-    expect(validateThemePick(null, ids)).toBeNull();
-    expect(validateThemePick('a', ids)).toBeNull();
-    expect(
-      validateThemePick({ candidateId: 'a', title: 'ok', description: 5 }, ids),
-    ).toEqual({ candidateId: 'a', title: 'ok', description: null });
+    // A doubtful word is enough: nobody reads a pack's name before the player.
+    expect(pick({ candidateId: 'a', title: 'أساطير الكرة' })).toBeNull();
   });
 });

@@ -32,6 +32,12 @@ export const contentErrors = defineMessages({
     ar: 'يحتوي الاختبار على أخطاء يجب إصلاحها.',
     en: 'The quiz document has errors.',
   },
+  CONTENT_POLICY: {
+    'ar-EG':
+      'فيه حاجة مخالفة لقواعد محتوى لمّة. بص على الأماكن المتعلّم عليها.',
+    ar: 'في المحتوى ما يخالف قواعد لمّة. راجع المواضع المشار إليها.',
+    en: "This breaks Lamma's content rules. See the places marked.",
+  },
   PUBLISH_QUOTA: {
     'ar-EG': 'تقدر تنشر {limit} كويزات جديدة في الشهر على مستواك الحالي.',
     ar: 'يمكنك نشر {limit} اختبارات جديدة شهريًا في مستواك الحالي.',

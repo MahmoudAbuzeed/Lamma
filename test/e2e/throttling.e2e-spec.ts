@@ -123,6 +123,8 @@ describe('throttling (e2e)', () => {
       ['POST', '/auth/guest', 20],
       ['POST', '/auth/google/mobile', 5],
       ['POST', '/auth/apple/mobile', 5],
+      ['POST', '/auth/phone/start', 3],
+      ['POST', '/auth/phone/verify', 5],
       ['POST', '/auth/forgot-password', 2],
       ['POST', '/auth/reset-password', 5],
     ];

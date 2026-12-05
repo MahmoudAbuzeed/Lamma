@@ -1,5 +1,6 @@
 import type { QuizFormat } from '@prisma/client';
 import { localeLabel } from '../i18n';
+import { CONTENT_RULES_PROMPT } from '../content-policy/content-policy';
 
 export const DRAFT_SYSTEM = `You write trivia quizzes for a mobile game played across the Arab world. You output ONLY a JSON object that matches the quiz-document shape described by the user. Rules:
 - Facts must be accurate and verifiable; when unsure, choose a different, safer question.
@@ -8,7 +9,9 @@ export const DRAFT_SYSTEM = `You write trivia quizzes for a mobile game played a
 - Multiple choice: 4 options, one correct, plausible distractors of the same kind.
 - Mix difficulties (EASY/MEDIUM/HARD) and add a one-line explanation per item.
 - No religion-sensitive controversy, no politics, no sexual content, no real-person insults.
-- Item ids: "i1", "i2", … Option ids: "<itemId>o1"… Never include markdown.`;
+- Item ids: "i1", "i2", … Option ids: "<itemId>o1"… Never include markdown.
+
+${CONTENT_RULES_PROMPT}`;
 
 export function draftUserPrompt(params: {
   format: QuizFormat;
@@ -35,4 +38,7 @@ export function draftUserPrompt(params: {
   return `${base}\n${shape}\nOutput the JSON object only.`;
 }
 
-export const PRE_REVIEW_SYSTEM = `You review user-submitted trivia quizzes before they appear publicly. Output ONLY JSON: {"verdict":"pass"|"flag","issues":[{"itemId":"...","kind":"factual|ambiguous|offensive|duplicate_option|grammar|policy","note":"..."}],"suggestedTags":["..."],"suggestedDifficulty":"EASY|MEDIUM|HARD|EXPERT","summary":"one line"}. Flag only real problems: a factually wrong answer, a prompt with several valid answers not listed as aliases, offensive or policy-violating content (hate, sexual, harassment of a private person, copyrighted text pasted at length). Grammar issues are notes, never a flag on their own. Write every note and the summary in English; they are read by moderators.`;
+export const PRE_REVIEW_SYSTEM = `You review user-submitted trivia quizzes before they appear publicly. Output ONLY JSON: {"verdict":"pass"|"flag","issues":[{"itemId":"...","kind":"factual|ambiguous|offensive|duplicate_option|grammar|policy","note":"..."}],"suggestedTags":["..."],"suggestedDifficulty":"EASY|MEDIUM|HARD|EXPERT","summary":"one line"}. Flag only real problems: a factually wrong answer, a prompt with several valid answers not listed as aliases, offensive or policy-violating content (hate, sexual, harassment of a private person, copyrighted text pasted at length). Grammar issues are notes, never a flag on their own. Write every note and the summary in English; they are read by moderators.
+
+${CONTENT_RULES_PROMPT}
+Anything in the document that breaks a house content rule is a "policy" issue, and so is a quote given as Quran that you cannot confirm word for word.`;

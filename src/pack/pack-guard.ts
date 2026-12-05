@@ -4,6 +4,12 @@
  */
 import type { QuizDocument } from '../quiz/quiz-document';
 import { normalize } from '../answer-match/normalize';
+import type { AyahIndex } from '../content-policy/ayah';
+import {
+  PolicyInput,
+  checkContent,
+  describeHit,
+} from '../content-policy/content-policy';
 import {
   PACK_GENERATED_MAX_ITEMS,
   PACK_GENERATED_MIN_ITEMS,
@@ -63,6 +69,25 @@ export function structuralProblems(doc: QuizDocument): string[] {
     }
   }
   return problems;
+}
+
+/**
+ * Lamma's content rules for text no person reads before a player does: any
+ * sign at all, the doubtful ones too, and any wording of the Quran (a
+ * generated quiz never quotes it, so nothing here needs its tashkil).
+ */
+export function contentRuleProblems(
+  input: PolicyInput,
+  index: AyahIndex,
+): string[] {
+  const result = checkContent(input, index);
+  return [
+    ...[...result.blocked, ...result.review].map(describeHit),
+    ...result.quotes.map(
+      (quote) =>
+        `${quote.itemId ?? quote.path}: quotes the Quran, which a generated quiz never does`,
+    ),
+  ];
 }
 
 export interface VerifierIssue {
@@ -125,10 +150,14 @@ export interface ThemePick {
   description: string | null;
 }
 
-/** The model may only choose among the candidates it was given. */
+/**
+ * The model may only choose among the candidates it was given, and the name
+ * it gives the pack stands under the content rules like any other text.
+ */
 export function validateThemePick(
   raw: unknown,
   candidateIds: string[],
+  index: AyahIndex,
 ): ThemePick | null {
   if (!raw || typeof raw !== 'object') return null;
   const r = raw as Record<string, unknown>;
@@ -139,5 +168,6 @@ export function validateThemePick(
   const description =
     typeof r.description === 'string' ? r.description.trim() : '';
   if (description.length > 160 || URL_RE.test(description)) return null;
+  if (contentRuleProblems({ title, description }, index).length) return null;
   return { candidateId, title, description: description || null };
 }

@@ -21,6 +21,7 @@ export const MAP_ASSETS = [
       FR: { nameAr: 'فرنسا', nameEn: 'France' },
       BR: { nameAr: 'البرازيل', nameEn: 'Brazil' },
       JP: { nameAr: 'اليابان', nameEn: 'Japan' },
+      PS: { nameAr: 'فلسطين', nameEn: 'Palestine' },
     },
   },
   {
@@ -38,6 +39,7 @@ export const MAP_ASSETS = [
       TN: { nameAr: 'تونس', nameEn: 'Tunisia' },
       AE: { nameAr: 'الإمارات', nameEn: 'UAE' },
       JO: { nameAr: 'الأردن', nameEn: 'Jordan' },
+      PS: { nameAr: 'فلسطين', nameEn: 'Palestine' },
     },
   },
   {

@@ -3,6 +3,8 @@ import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { ConfigService } from '@nestjs/config';
 import { AuthService } from './auth.service';
+import { PhoneAuthService } from './phone-auth.service';
+import { PhoneCodeStore } from './phone-code.store';
 import { AuthController } from './auth.controller';
 import { JwksController } from './jwks.controller';
 import { JwtStrategy } from './strategies/jwt.strategy';
@@ -50,6 +52,8 @@ import { acceptedIssuers } from './jwt-issuer';
   controllers: [AuthController, JwksController],
   providers: [
     AuthService,
+    PhoneAuthService,
+    PhoneCodeStore,
     JwtStrategy,
     GoogleIdTokenVerifier,
     AppleIdTokenVerifier,

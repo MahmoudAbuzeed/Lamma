@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.23.0
+# Lamma mobile handoff (Flutter) — v0.25.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.23.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.25.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -14,12 +14,13 @@ What you receive:
 | `contracts/schemas/*.schema.json` | Quiz document, mode rules and room settings (JSON Schema 2020-12); generate Dart models from them. |
 | `contracts/events.md` | The Socket.IO event catalog with payloads, acks, error codes, phases and timing. |
 | `contracts/answer-match.md` + `contracts/vectors.json` | The typed-answer normalizer you port to Dart and the test vectors both sides must pass. |
+| `contracts/content-rules.json` | Lamma's content rules as data (section 11.6): Palestine's country code and names, the country codes that become it, the map regions never drawn, the marks an ayah is written with, the Quran text's credit, and every `CONTENT_POLICY` finding code with a label in `ar-EG`, `ar` and `en`. |
 | `contracts/fixtures/*.json` | 50 golden quizzes, five per format, covering every prompt medium and answer input, with placeholder pictures. `npm run db:seed:fixtures` adds them to a local database when you need them (`npm run db:clean-test-content` removes them); the default seed loads the launch catalogue instead (`content/catalog`), the same quizzes production gets. |
 | `tools/reference-client`, `test/e2e/*.e2e-spec.ts` | Headless TypeScript clients that do everything the app does: the reference client plays every fixture, and the e2e suites (one per area, plus `socket-room`, `socket-match`, `socket-showdown`) show the exact request and event order for every route. |
 
-Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth · 4 REST conventions and
+Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth (3.1 phone sign-in) · 4 REST conventions and
 route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes · 8 Realtime · 9
-Audio/video · 10 Media · 11 Studio · 12 Social, push, presence · 13 Gamification · 14
+Audio/video · 10 Media · 11 Studio (11.6 content rules) · 12 Social, push, presence · 13 Gamification · 14
 Monetization plumbing · 15 Observability · 16 Recommended Flutter architecture · 17 Acceptance
 checklist · Appendix A error codes · Appendix B a room match, event by event.
 
@@ -67,6 +68,16 @@ npm run start:dev                                         # http://localhost:310
   `tester3@dev.local`.
 - OTP and password-reset codes are printed in the server log when no mail transport
   (`RESEND_API_KEY` or `SMTP_HOST`) is configured: `[MAIL-DRY] … code=123456`.
+- Phone sign-in codes (section 3.1) are printed the same way when no WhatsApp sender is
+  configured: `[PHONE-DRY] To: +201001234567 | channel=whatsapp | code=123456`. The `phone_auth`
+  flag is seeded off (run `npx prisma migrate dev && npm run db:seed` again after pulling 0.24, so
+  the column and the flag exist); turn it on locally as the dev admin:
+  ```bash
+  TOKEN=$(curl -s 127.0.0.1:3100/api/auth/login -H 'content-type: application/json' \
+    -d '{"email":"admin@dev.local","password":"Passw0rd!"}' | jq -r .accessToken)
+  curl -X PUT 127.0.0.1:3100/api/admin/feature-flags/phone_auth -H "authorization: Bearer $TOKEN" \
+    -H 'content-type: application/json' -d '{"enabled":true}'
+  ```
 - Media is stored on local disk and served from `/api/files/*` (no S3 needed); uploads use the
   same presigned flow as production (section 10).
 - AI (Claude), speech (Azure) and push (Firebase) are off without keys: the related endpoints
@@ -75,27 +86,30 @@ npm run start:dev                                         # http://localhost:310
   event. Build the UI so those states are normal, not errors.
 - Feature flags: `GET /api/feature-flags` (public, no auth). Fetch at startup and after sign-in.
   Treat a missing flag as **on**, except `subscription`, `payment_revenuecat`, `payment_paymob`,
-  `coins_store`, `gifting` and `ai_packs`, which are **off** unless explicitly `true`. Flags you will switch UI
+  `coins_store`, `gifting`, `ai_packs` and `phone_auth`, which are **off** unless explicitly `true`. Flags you will switch UI
   on: `rooms`, `video_rooms`, `public_rooms`, `showdown`, `studio`, `mode_builder`, `playlists`,
   `daily_dose`, `leagues`, `badges`, `push`, `guest_play`, `ai_drafts`, `ai_packs`, `ai_host`,
   `ai_referee`, `handwriting_input`, `voice_input`, `audio_prompts`, `video_prompts`,
-  `voice_calls`; sign-up also reads `signup_captcha` and `signup_pow` (section 3).
+  `voice_calls`, `phone_auth`; sign-up also reads `signup_captcha` and `signup_pow` (section 3).
   `voice_calls` is not a stored switch: the server works it out on every read, and it is `false`
   when the server has no LiveKit. With it `false`, hide the call UI (section 9) instead of asking
   for a token.
+  `phone_auth` is worked out too: `true` only when an admin turned it on **and** the server can
+  send a code. With it `false`, hide the phone entry point (section 3.1).
   The server enforces them too: with the flag off, `playlists/*` (`playlists`), `me/badges`
   (`badges`), `leagues/me` and `leagues/preference` (`leagues`), `daily` (`daily_dose`) and the
   recognition fallbacks (`handwriting_input`, `voice_input`) answer 403 `FEATURE_UNAVAILABLE`;
   creating, editing, publishing or deleting a mode answers 403 `MODE_BUILDER_OFF`. Other flags
   answer their own 403 code: `rooms` → `ROOMS_OFF` (room create, match start), `public_rooms` →
   `PUBLIC_ROOMS_OFF` (a PUBLIC room), `studio` → `STUDIO_OFF` (new draft), `showdown` →
-  `SHOWDOWN_OFF`, `guest_play` → `GUEST_PLAY_OFF` (`POST auth/guest`), `ai_drafts` →
+  `SHOWDOWN_OFF`, `guest_play` → `GUEST_PLAY_OFF` (`POST auth/guest`), `phone_auth` →
+  `PHONE_AUTH_OFF` (`POST auth/phone/start` and `phone/verify`), `ai_drafts` →
   `AI_DRAFTS_OFF`, `ai_packs` → `AI_PACKS_OFF`. `video_rooms` and `ai_host` fail silently: video
   is forced off in new rooms and matches run without the host. Hide the entry point instead of
   showing the error.
 - Anti-abuse: at most 20 new accounts per IP per 24 h (`MAX_SIGNUPS_PER_IP_24H`), then 403
   `SIGNUP_VELOCITY`. Accounts are what counts: an email sign-up, a guest's email upgrade and a
-  first Google or Apple sign-in. Guests are not counted, so everyone at a party on one Wi-Fi can
+  first Google, Apple or phone sign-in. Guests are not counted, so everyone at a party on one Wi-Fi can
   open the app; `POST auth/guest` has its own throttle (20 a minute, 100 an hour per client). Keep
   `signup_captcha` off: the apps send no Turnstile token, so with it on every email sign-up from
   them is refused (`CAPTCHA_FAILED`). Their anti-bot check is `signup_pow` (section 3).
@@ -110,7 +124,8 @@ All routes are under `/api/auth`. Tokens are RS256 JWTs; public keys at `GET /ap
 | Email login | `POST login { email, password }` → session, or `{ requiresVerification: true, email, message }` (a new OTP was sent), or 401 `INVALID_CREDENTIALS`. The server trims and lowercases `email` on every auth route (sign-up, code, login, reset, guest upgrade), so capitals never matter and responses carry the lowercase address. After five failures the account is locked for 15 minutes: 403 `ACCOUNT_LOCKED` with `params.mins`, even with the right password. A banned user gets 403 `ACCOUNT_SUSPENDED` (or `ACCOUNT_SUSPENDED_REASON` with `params.reason`). |
 | Google | Native Google Sign-In → `POST google/mobile { idToken, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Send `ageConfirmed: true` after the age gate on first sign-in. The token's audience must be one of the server's `GOOGLE_CLIENT_ID`, `GOOGLE_IOS_CLIENT_ID`, `GOOGLE_ANDROID_CLIENT_ID` (401 `GOOGLE_NOT_CONFIGURED` when none is set). When the email belongs to an email sign-up whose code was never confirmed, that account is signed in, marked verified, and its password is replaced, so only Google (or a password reset) opens it. |
 | Apple | Sign in with Apple → `POST apple/mobile { identityToken, fullName?, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Same rule for an unconfirmed email sign-up. |
-| Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Without a `name` (or with a blank one) the guest is called `ضيف 4821` when their locale (`locale`, else `Accept-Language`, else `ar-EG`) is Arabic and `Guest 4821` otherwise, with four random digits, so two unnamed guests at one table differ; ask the player for a name and send it, or let them set it later with `PATCH me { name }`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in, **with the guest's access token as the bearer**, so progress carries over: the guest is upgraded in place when that Google or Apple identity (and its email) has no account yet (`isNewUser: true`); when an account already exists the guest's progress is not merged. Without that bearer (none, expired, or another user's) `guestUserId` is ignored and a new account is made; user ids are public, so the id alone proves nothing. Refresh first if the guest's access token has expired. 403 `GUEST_PLAY_OFF` when the `guest_play` flag is off. Guests cannot publish, enter leaderboards, request AI drafts, subscribe, comment or send friend requests (`GUEST_RESTRICTED`). |
+| Phone | `GET phone/countries` → the countries for the picker → `POST phone/start { phone, country?, locale?, powSolution?, turnstileToken? }` → `{ message, phone, channel, expiresInSeconds, resendInSeconds }` and a 6-digit code on WhatsApp → `POST phone/verify { phone, otp, ageConfirmed: true, name?, signupSource?, guestUserId? }` → session + `isNewUser`. One flow for sign-up and login; only while the `phone_auth` flag is `true`. Shapes, limits and errors: section 3.1. |
+| Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Without a `name` (or with a blank one) the guest is called `ضيف 4821` when their locale (`locale`, else `Accept-Language`, else `ar-EG`) is Arabic and `Guest 4821` otherwise, with four random digits, so two unnamed guests at one table differ; ask the player for a name and send it, or let them set it later with `PATCH me { name }`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in or on `phone/verify`, **with the guest's access token as the bearer**, so progress carries over: the guest is upgraded in place when that Google or Apple identity (and its email), or that phone number, has no account yet (`isNewUser: true`); when an account already exists the guest's progress is not merged. Without that bearer (none, expired, or another user's) `guestUserId` is ignored and a new account is made; user ids are public, so the id alone proves nothing. Refresh first if the guest's access token has expired. 403 `GUEST_PLAY_OFF` when the `guest_play` flag is off. Guests cannot publish, enter leaderboards, request AI drafts, subscribe, comment or send friend requests (`GUEST_RESTRICTED`). |
 | Guest → email | With the guest's bearer: `POST guest/upgrade { name, email, password, ageConfirmed: true, locale?, country?, signupSource? }` → `{ requiresVerification: true, email }` and a code by email → `POST guest/upgrade/verify { otp }` → a session for the **same `user.id`** with `isGuest: false` (XP, plays, rooms and friends are kept; the guest's tokens stay valid). `POST guest/upgrade/resend` mails a new code. Nothing exists under the email until the code is confirmed, the guest keeps playing meanwhile, and a second `guest/upgrade` replaces the first. Errors: 403 `NOT_A_GUEST`, 409 `EMAIL_ALREADY_REGISTERED` (at the request, or at the code when the email was registered meanwhile), 400 `DISPOSABLE_EMAIL`, 400 `OTP_INVALID`, 403 `OTP_LOCKED`. `register` from a guest still creates a separate empty account: use this flow instead. |
 | Refresh | `POST refresh { refreshToken }` → a full session (`{ user, accessToken, refreshToken }`). Access lasts 6 h, refresh 30 d. **Each refresh token is single-use**: store the new one immediately. Reusing an old one, or one revoked by logout, returns 401 (`REFRESH_INVALID`, `REFRESH_REVOKED`, `REFRESH_NOT_REFRESH`, `SESSION_SIGNED_OUT`) → go to sign-in. A refresh token used as a bearer is 401 `REFRESH_AS_ACCESS`. |
 | Logout | `POST logout { refreshToken?, everywhere? }` (bearer required). With `refreshToken` that token is revoked; with `everywhere: true` every refresh and access token issued before now is revoked (401 `SESSION_SIGNED_OUT` on REST, `reason: session signed out` at the socket handshake). Clear local tokens afterwards. |
@@ -123,12 +138,16 @@ Session shape:
 
 ```json
 {
-  "user": { "id", "email|null", "name", "username", "avatarUrl", "bio", "locale", "country", "timezone",
+  "user": { "id", "email|null", "phone|null", "name", "username", "avatarUrl", "bio", "locale", "country", "timezone",
             "isAdmin", "isGuest", "isEmailVerified", "trustLevel", "xp", "coins", "pushEnabled",
             "leaguesEnabled", "createdAt", "subscription": { "planSlug", "status", "currentPeriodEnd" } | null },
   "accessToken": "…", "refreshToken": "…"
 }
 ```
+
+`email` is `null` for a guest and for an account that signed up with a phone number; `phone`
+(E.164, `+201001234567`) is `null` for every other account. Only the owner sees either: both are
+in the session and `GET me`, never in another player's profile.
 
 Error envelope for every non-2xx response:
 `{ statusCode, timestamp, path, method, code, message, locale, params?, details?, errors?, error? }`.
@@ -140,14 +159,164 @@ when the request carries a valid access token and per IP otherwise (a refresh, e
 token counts as anonymous); responses carry `X-RateLimit-{Limit,Remaining,Reset}-{short,medium,long}`
 headers (one set per window); 429 `RATE_LIMITED` on a breach, with `Retry-After-<window>`
 rather than a plain `Retry-After`. Request bodies reject unknown fields (400 `VALIDATION`); `GET modes?format=` rejects an
-unknown format the same way. Register and `guest/upgrade` are 3 per 10 s and 10 per hour; guest sessions 3 per minute and 20 per hour;
+unknown format the same way. Register and `guest/upgrade` are 3 per 10 s and 10 per hour; guest sessions 20 per minute and 100 per hour;
 play submissions (`POST quizzes/:id/plays`) 10 per 10 s and 300 per hour; login 5 per 10 s and 60
 per hour; `resend-otp`, `guest/upgrade/resend` and `forgot-password` 2 per minute and 8 per hour;
 `verify-otp` and `guest/upgrade/verify` 5 per minute and 40 per hour; `reset-password` 5 per minute and 20 per hour; `google/mobile` and
-`apple/mobile` 5 per 10 s and 30 per hour.
+`apple/mobile` 5 per 10 s and 30 per hour; `phone/start` 3 per minute and 10 per hour;
+`phone/verify` 5 per minute and 40 per hour.
 
 Locales: `ar-EG` (default), `ar`, `en`; see §4.1 Localization. Send `Accept-Language` on every
 request; after sign-in `user.locale` is the saved preference and wins.
+
+### 3.1 Phone sign-in (a code on WhatsApp)
+
+The player types a mobile number, the server sends a 6-digit code to it on WhatsApp, and the
+code signs them in. A number with no account gets one; a known number signs into its account.
+There is one flow, not a "register" and a "login" screen. The app talks only to this API: no
+Firebase Auth, no SMS, no provider SDK.
+
+Show the phone entry point only when `phone_auth` is `true` in `GET feature-flags`. **Always
+offer email, Google and Apple beside it**: a number that has no WhatsApp gets the same 201 and
+no message, and the server cannot tell.
+
+**The country picker.** `GET /api/auth/phone/countries`, no bearer, lists the countries a
+number may be from. Production opens every country; a server can be set to a short list, and
+the picker then follows it with no release.
+
+```json
+{
+  "defaultCountry": "EG",
+  "countries": [
+    { "code": "EG", "dialCode": "+20", "name": "مصر" },
+    { "code": "SA", "dialCode": "+966", "name": "المملكة العربية السعودية" }
+  ]
+}
+```
+
+`name` is in the caller's language (`Accept-Language`) and the list is sorted by it (about 245
+rows when every country is open; one dial code can belong to several countries, `+1` for
+example). `defaultCountry` is where a number typed without its code is read. Preselect the
+country the player used last, else the device's region when it is in the list, else
+`defaultCountry`; show the `dialCode` before the number box and send the picked `code` as
+`country`. Palestine is one row, `PS` (section 11.6); when the device's region is one of
+`palestine.countryAliases` in `contracts/content-rules.json`, preselect `PS`. 403 `PHONE_AUTH_OFF` while the flag is off. Fetch it again when the language changes.
+
+**Step 1: ask for a code.** `POST /api/auth/phone/start`, no bearer. It is also the resend.
+
+```json
+{
+  "phone": "0100 123 4567",
+  "country": "EG",
+  "locale": "ar-EG",
+  "powSolution": "…",
+  "turnstileToken": "…"
+}
+```
+
+| Field | Type | Notes |
+|---|---|---|
+| `phone` | string, 4–32 chars, required | What the player typed: `+201001234567`, `00201001234567`, or the national form `01001234567` (spaces, dashes and Arabic-Indic digits are read). |
+| `country` | string, 2 letters, optional | ISO 3166-1 alpha-2 region a number without `+` is read in: the picked country's `code`. Without it: `defaultCountry`, Egypt. |
+| `locale` | `ar-EG` \| `ar` \| `en`, optional | Language of the WhatsApp message. Without it: `Accept-Language`. |
+| `powSolution` | string, optional | As on `register`, when `signup_pow` is on. One solved challenge buys one code: fetch a new `pow/challenge` for every `phone/start`, resends included. |
+| `turnstileToken` | string, optional | Only when `signup_captcha` is on. |
+
+201, the same for a number with an account and one without:
+
+```json
+{
+  "message": "بعتنا لك كود على واتساب.",
+  "phone": "+201001234567",
+  "channel": "whatsapp",
+  "expiresInSeconds": 600,
+  "resendInSeconds": 60
+}
+```
+
+Keep `phone` (E.164): step 2 takes it in exactly this form. Show a resend countdown of
+`resendInSeconds`; `channel` is `whatsapp` today (say "check WhatsApp", and read the field, so
+another channel later needs no release).
+
+**Step 2: confirm the code.** `POST /api/auth/phone/verify`. Send a guest's access token as the
+bearer when the player was playing as a guest, otherwise none.
+
+```json
+{
+  "phone": "+201001234567",
+  "otp": "482913",
+  "ageConfirmed": true,
+  "name": "Mona",
+  "signupSource": "invite",
+  "guestUserId": "6f1c…"
+}
+```
+
+| Field | Type | Notes |
+|---|---|---|
+| `phone` | string, required | The `phone` step 1 returned. The national form is 400 `PHONE_INVALID` here. |
+| `otp` | string, exactly 6 chars, required | |
+| `ageConfirmed` | `true`, required | The app cannot know whether the number is new before this call, so show the 13+ line on the phone screen and always send `true`. Anything else is 400 `VALIDATION`, and the code stays valid. |
+| `name` | string, 2–60 chars, optional | Used only when the number is new. Without it the account is called `لاعب 4821` (Arabic locales) or `Player 4821`. |
+| `signupSource` | string, ≤ 200 chars, optional | As on `register`; kept only for a new account. |
+| `guestUserId` | UUID, optional | The guest to carry over; honoured only with that guest's bearer (same rule as Google and Apple). |
+
+201: the session shape above plus `"isNewUser": true|false`. In it `user.phone` is the number,
+`user.email` is `null` and `user.isEmailVerified` is `true`. When `isNewUser` is `true` and you
+sent no `name`, ask for one and save it with `PATCH me { name }`.
+
+Rules to build on:
+
+- **The code**: 6 digits, valid 10 minutes, works once; a newer code replaces the older one.
+  Five wrong codes lock the number for 15 minutes on both routes (403 `OTP_LOCKED`,
+  `params.mins`). A `verify` for a number that asked for no code is 400 `OTP_INVALID` and
+  locks nothing.
+- **Per number**: one code per 60 s (429 `PHONE_CODE_COOLDOWN`, `params.seconds` = seconds
+  left; restart your countdown from it; `params.phone` = the number in E.164, so open the code
+  screen with it: the code already sent still works) and 5 codes per 24 h (429
+  `PHONE_CODE_LIMIT`).
+- **Per network address**: 30 codes per 24 h (429 `PHONE_CODE_LIMIT`), besides the route
+  limits (`phone/start` 3 per minute and 10 per hour, `phone/verify` 5 per minute and 40 per
+  hour, 429 `RATE_LIMITED`). Many players share one mobile-carrier address, so treat all three
+  429s as "try again later or use another way in", never as the player's fault.
+- **Countries**: mobile numbers of the countries `phone/countries` lists, every country in
+  production. On a server set to a short list, a valid mobile from elsewhere is 400
+  `PHONE_COUNTRY_UNSUPPORTED` with `params.countries` (comma-separated ISO codes, `"EG"`); a
+  landline or a malformed number is 400 `PHONE_INVALID`.
+- **Nothing about the account is said before the code is proven**: `phone/start` answers the
+  same for every number. A banned account (403 `ACCOUNT_SUSPENDED` or
+  `ACCOUNT_SUSPENDED_REASON`) and the sign-up limit (403 `SIGNUP_VELOCITY`, new numbers only)
+  are answered by `phone/verify`, and the code is spent by then.
+- **503 `PHONE_AUTH_UNAVAILABLE`** on `phone/start`: the sender is down or the day's sending
+  budget is used up. Offer the other ways in and a retry. When the sender merely answered
+  late, the message can still arrive: the retry then answers 429 `PHONE_CODE_COOLDOWN`, and
+  the code that arrived works, so keep the code field reachable.
+- **A phone account has no email and no password.** `login`, `forgot-password`,
+  `reset-password`, `verify-otp` and `resend-otp` do not know it. It is a different account
+  from an email, Google or Apple account of the same person: there is no linking yet, no route
+  adds an email to it or a phone to another account, and the number cannot be changed
+  (`phone` is not a `PATCH me` field). Losing the number means losing the account, so say that
+  where the player picks a way in.
+- **Guests**: with the guest's bearer and `guestUserId`, a new number upgrades the guest in
+  place (same `user.id`, XP, plays and friends kept, `isGuest: false`, the guest's tokens stay
+  valid, and the guest's name is kept unless you send `name`). A number that already has an
+  account signs into that account and the guest's progress is not merged.
+- **Deleting** the account (`DELETE account`) frees the number: signing in with it afterwards
+  creates a new, empty account.
+
+| `code` | Status | Route | Meaning, and what to show |
+|---|---|---|---|
+| `PHONE_AUTH_OFF` | 403 | all three | The flag is off. Hide the entry point; re-read `feature-flags`. |
+| `PHONE_AUTH_UNAVAILABLE` | 503 | start | No code could be sent right now. Offer a retry and the other ways in. |
+| `PHONE_INVALID` | 400 | both | Not a mobile number (or, on `verify`, not in E.164). |
+| `PHONE_COUNTRY_UNSUPPORTED` | 400 | start | A mobile number of a country that is not open (only on a server set to a short list); `params.countries`. |
+| `PHONE_UNREACHABLE` | 400 | start | WhatsApp refused this number outright. Suggest another way in. Rare: most numbers without WhatsApp get a 201. |
+| `PHONE_CODE_COOLDOWN` | 429 | start | Under 60 s since the last code; `params.seconds`, and `params.phone` (E.164) to open the code screen with. |
+| `PHONE_CODE_LIMIT` | 429 | start | The number's or the address's daily budget is used up. |
+| `OTP_INVALID` | 400 | verify | Wrong, expired, already used or never requested. |
+| `OTP_LOCKED` | 403 | both | Five wrong codes; `params.mins`. |
+| `POW_FAILED`, `CAPTCHA_FAILED` | 400 | start | As on `register`; `POW_FAILED` also for a challenge that was already used. |
+| `SIGNUP_VELOCITY`, `ACCOUNT_SUSPENDED`, `ACCOUNT_SUSPENDED_REASON` | 403 | verify | As on the other sign-in routes. |
 
 ## 4. REST conventions and route index
 
@@ -171,7 +340,7 @@ Route index (request bodies in `contracts/openapi.json`, response shapes in the 
 
 | Area | Routes |
 |---|---|
-| Auth | `POST auth/register`, `verify-otp`, `resend-otp`, `login`, `refresh`, `logout`, `guest`, `guest/upgrade`, `guest/upgrade/verify`, `guest/upgrade/resend`, `google/mobile`, `apple/mobile`, `forgot-password`, `reset-password`; `GET/PATCH auth/me`; `DELETE auth/account`; `GET auth/jwks`, `auth/pow/challenge` |
+| Auth | `POST auth/register`, `verify-otp`, `resend-otp`, `login`, `refresh`, `logout`, `guest`, `guest/upgrade`, `guest/upgrade/verify`, `guest/upgrade/resend`, `google/mobile`, `apple/mobile`, `phone/start`, `phone/verify`, `forgot-password`, `reset-password`; `GET/PATCH auth/me`; `DELETE auth/account`; `GET auth/jwks`, `auth/pow/challenge`, `auth/phone/countries` |
 | Catalogue | `GET quizzes`, `quizzes/:id`, `quizzes/:id/leaderboard`, `quizzes/:id/bingo-card`; `GET categories`, `maps`, `maps/:ref`; `GET search`, `discover`, `discover/random`, `creators/:username`; `GET feature-flags` |
 | Play | `POST quizzes/:id/check`, `quizzes/:id/plays`, `quizzes/:id/disputes`; `GET me/plays`, `me/bank-progress`; `POST recognition/handwriting`, `recognition/voice` |
 | Community | `GET/POST quizzes/:id/comments`, `DELETE comments/:id`, `PUT quizzes/:id/rating`, `POST/DELETE quizzes/:id/favorite`, `GET me/favorites`, `POST reports` |
@@ -790,6 +959,8 @@ same per item. Host-voiced prompts: `GET /api/studio/voices`,
 `POST /api/studio/tts { text, voice?, style?, lang? }` → an audio asset plus a ready `mediaRef`
 to put in the document. Maps: `GET /api/maps`, `GET /api/maps/:ref` (regions + `svgUrl`);
 bundled maps are `world`, `arab-world`, `egypt-governorates`, `saudi-regions` and `africa`.
+Palestine is one region, `PS`, over the whole of its land on `world` and `arab-world`; no map
+has a region, a path id or a label for Israel (section 11.6).
 
 Profile picture: upload an image as above (a square around 512 px is enough), then
 `PATCH /api/auth/me { avatarMediaId }`. Every payload shows it as `avatarUrl`, which is
@@ -832,17 +1003,27 @@ lists mine (author or collaborator, last edited first; `q` filters by title, cas
 substring); `DELETE /api/studio/quizzes/:id` removes (author only, collaborators get 403
 `NOT_QUIZ_AUTHOR`).
 
+Content rules (section 11.6) apply on these routes. A title, a description or a tag the rules
+refuse is 400 `CONTENT_POLICY` on create and on save. `GET /api/studio/quizzes/:id` carries
+`policy` beside `problems[]`: show both inline. Publish and the change to public answer 400
+`CONTENT_POLICY` with `errors[]` for what cannot be published, and a publish **rewrites text**:
+every ayah of the Quran in the document comes back with its tashkil, in the published quiz and
+in the next draft. Re-read the draft after a publish; do not keep the text that was sent.
+
 Imports: `POST /api/studio/imports/parse { text, kind?: 'paste'|'csv' }` → candidate items +
 `suggestedFormat`; `POST /api/studio/imports/document { items, format? }` (send the parse, photo or voice
 items back unchanged, edited or not: `{ prompt, answer, aliases[], hint?, options?, correctIndex? }`;
 `format` is `CLASSIC` by default or `MULTIPLE_CHOICE`, any other value builds a CLASSIC document,
 and MULTIPLE_CHOICE drops items with fewer than two options) → a document to put into the draft;
-`POST /api/studio/imports/photo { imageBase64, mime, lang }` (AI vision) → `{ items }` without
-`options` or `correctIndex`; `POST /api/studio/imports/voice { audioBase64, mime, lang }` (speech
+`POST /api/studio/imports/photo { imageBase64, mime, lang }` (AI vision) → `{ items, skipped }` without
+`options` or `correctIndex` (`skipped`: how many lines of the photo the content rules left out;
+say so when it is not 0); `POST /api/studio/imports/voice { audioBase64, mime, lang }` (speech
 to text) → `{ items, transcript }`.
 
 AI draft: `POST /api/studio/quizzes/:id/ai-draft { topic, count?, lang?, difficulty?, inputKinds?, instructions? }`
-→ `{ doc, problems, usage }` saved as the draft. `count` is 3–30 (default 10); `inputKinds` takes
+→ `{ doc, problems, policy, usage }` saved as the draft (`policy` as on the draft read; the
+ayahs in `doc` are vowelled already). A `topic` or `instructions` the content rules refuse is 400
+`CONTENT_POLICY` (`errors[].path` is `topic` or `instructions`) and takes no quota. `count` is 3–30 (default 10); `inputKinds` takes
 at most four kinds and keeps only those the format supports. Author only (collaborators get 403
 `QUIZ_ACCESS_DENIED`, guests `GUEST_RESTRICTED`). The daily quota is the higher of the trust-level
 limit (3, 10, 30, 1000) and the plan's `aiDraftsPerDay`; 403 `AI_DRAFT_QUOTA` when used up. 403
@@ -856,13 +1037,14 @@ off, 400 `AI_DRAFT_INVALID` with `errors[]` when the model's draft fails validat
 | `POST /api/studio/aliases { lang?, items: [{ id?, canonical, aliases? }], useAi? }` | After the creator types an answer: `{ ai, items: [{ id, canonical, suggestions: [{ text, source: rule \| ai }] }] }`; show the suggestions as chips to accept. Only variants the matcher cannot already fold are returned; `ai: false` means the AI pass was skipped. |
 | `POST /api/studio/grid/slots { rows, cols, cells: [{ row, col, block? }] }` | Crossword numbering: `numbers[]` to print in cells, `slots[]` (`number`, `direction`, `cells`) to build the clue list. Pure; call on every layout change. |
 | `POST /api/studio/grid/clues { lang?, theme?, words: [{ id, answer, direction? }] }` | AI clue suggestions per slot; 503 when the AI is off, so keep the manual clue field. |
-| `POST /api/studio/images/:mediaId/suggest { lang?, context? }` | After an image upload (own assets only): `subject`, `answer`, `aliases`, `tags`, `prompt`, `decoys`, `confidence`, `notes`, `usage`. Prefill, never auto-save. 503 when the AI is off. |
+| `POST /api/studio/images/:mediaId/suggest { lang?, context? }` | After an image upload (own assets only): `subject`, `answer`, `aliases`, `tags`, `prompt`, `decoys`, `confidence`, `notes`, `usage`. Prefill, never auto-save. 503 when the AI is off; 400 `CONTENT_POLICY` when the picture is of something the content rules refuse (show the message, propose nothing). |
 | `GET/POST/DELETE /api/studio/quizzes/:id/collaborators[/:userId]` | Co-authors and editors (`{ userId \| username, role: CO_AUTHOR \| EDITOR }`, author only, max 10). Collaborators read and edit the draft and can publish; a collaborator can remove themselves. |
 | `GET /api/studio/quizzes/:id/versions`, `GET …/versions/:n`, `POST …/versions/:n/restore` | History (`isDraft`, `isLive`, `publishedAt`, `changelog`); restore copies an older document into the current draft; the live version changes only on the next publish. |
 | `GET /api/studio/quizzes/:id/analytics?days=30` | `lifetime`, `window` (plays, by context, live matches), `series[]` per day, `completion`, `gaveUpRate`, `items[]` (`shown`, `correctRate`, `popularWrong[]`). When `locked` is `creatorAnalytics` the user lacks that capability and `completion`, `gaveUpRate` and `items[]` are left out (only once the `subscription` flag is on). |
 
 Image moderation: every processed image carries `moderation.status`; a `REJECTED` asset cannot
-be used in a quiz, so show its `error` to the creator.
+be used in a quiz, so show its `error` to the creator. `moderation.categories` may hold `policy`:
+the picture breaks a content rule (section 11.6).
 
 ### 11.3 Recognition fallbacks and the AI referee
 
@@ -949,6 +1131,88 @@ nothing is left to put in it: poll a `PENDING` pack with `GET /api/packs/ai/:id`
   `wrong_answer` or `offensive` on a generated quiz opens a report automatically.
 - `GET /api/packs/ai/mine?cursor=&limit=` lists the player's packs, newest first; packs expire
   after 7 days (`EXPIRED`).
+
+### 11.6 Content rules
+
+Lamma has three content rules. The server enforces them on everything a player, an admin or the
+AI writes; the app shows what the server found and follows the three points under "What the app
+does itself". The rules' data is `contracts/content-rules.json`.
+
+1. **Religion is Islam only.** Nothing about another religion, its scripture, saints, feasts or
+   worship, and nothing about another god or a mythology. A church or a temple may be named as a
+   place, like any landmark.
+2. **An ayah of the Quran is written with its tashkil**, word for word as the mushaf writes it.
+3. **Palestine only.** Israel is never named, drawn on a map or shown as a flag; the land is
+   Palestine (فلسطين, `PS`).
+
+**What the server answers.** 400 `CONTENT_POLICY`, with the localized `message` and:
+
+```json
+"errors": [
+  { "rule": "palestine", "code": "israel_named", "path": "items[2].input.options[1].text",
+    "itemId": "i3", "term": "إسرائيل", "message": "items[2].input.options[1].text (i3): names Israel: Lamma knows Palestine only («إسرائيل»)" }
+]
+```
+
+`rule` is `palestine`, `religion` or `ayah`. `code` is one of the keys of `error.codes` in
+`content-rules.json`, each with a `label` in `ar-EG`, `ar` and `en`: show that label beside the
+field `path` points at (`title`, `description`, `tags[1]`, `items[n]…`, `regions[n].id`; in an
+AI-draft request `topic` or `instructions`; in an image suggestion `subject`, `answer` or
+`prompt`). `itemId` is the item's id when the place is inside an item. `message` is English, for
+logs.
+
+| Where | What happens |
+|---|---|
+| Title, description, tags (`POST /api/studio/quizzes`, `PUT …/draft`) | Refused with `CONTENT_POLICY`: they are live as soon as they are saved. |
+| The draft document (`PUT …/draft`) | Never refused on save. `GET /api/studio/quizzes/:id` reports it in `policy`. |
+| Publish, private → public | Naming Israel (a word, the flag emoji, a map region `IL`, `ISR`, `IL-…`) is always refused. A god, a feast or a scripture that is not Islam's is refused for a private pack; in a publish that waits for an admin it goes through flagged, and the admin decides. |
+| An ayah at publish | Written with its tashkil in the published quiz and in the next draft. A quote given as Quran that is not the mushaf's wording, or a wrong surah or ayah number, is flagged for the admin (codes `ayah_unmatched`, `ayah_ambiguous`, `ayah_citation`). |
+| AI draft, aliases, clues, photo import, image suggestion | Section 11.1 and 11.2: a refused topic or picture is `CONTENT_POLICY`; a refused suggestion is simply not returned. |
+| A dispute's alias | Not added: `accepted: false`. |
+| Uploaded images | `REJECTED` with `moderation.categories` holding `policy`. |
+
+`policy` on the draft read (and on the AI-draft answer):
+
+```json
+"policy": {
+  "violations": [ { "rule": "religion", "code": "other_god", "path": "items[0].prompt.text", "itemId": "i1", "term": "زيوس", "message": "…" } ],
+  "notes":      [ { "rule": "religion", "code": "other_religion", "path": "items[4].explanation", "itemId": "i5", "term": "كاتدرائية", "message": "…" } ],
+  "ayahs":      [ { "path": "items[1].prompt.text", "itemId": "i2", "before": "قال تعالى: «إنا أعطيناك الكوثر»", "after": "قال تعالى: «إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ»" } ]
+}
+```
+
+`violations` are certain: mark them as errors (a publish refuses or flags them as in the table).
+`notes` are for a reviewer's judgement (a cathedral named as a landmark is fine): mark them as
+hints, never as errors, and never block on them. `ayahs` is a preview: the texts the publish will
+write with their tashkil (`before` → `after`); offer "apply now" by putting `after` in the field,
+or just let the publish do it.
+
+How an ayah is recognised, for the hint text of the editor: after «قال تعالى» / «قوله تعالى» /
+«الآية», beside a citation such as `(البقرة: 255)` or `(سورة طه)`, or anywhere in a quiz filed
+under the `religion` category or the `ramadan` or `islamic-history` subcategory. The recommended way to write one is inside «» followed by
+`(surah: ayah)`. In a multiple-choice question the choices are vowelled all together or not at
+all, so a question whose choices are ayahs needs every choice to be a real ayah (code
+`ayah_mixed_choices` otherwise). A typed answer keeps matching what players type: when the
+mushaf's spelling differs from the typed one, the vowelled wording is put in `answer.display`
+(show it on the reveal) and `answer.canonical` stays as typed.
+
+**What the app does itself.**
+
+- **Fonts.** Every font that draws quiz text must draw the nine marks in `ayah.marks`
+  (U+064B..U+0652 and U+0670) without clipping; check the reveal, the option buttons and the
+  live match screens with a vowelled ayah. Never strip marks from text the server sent.
+- **Maps.** A map drawing has one region `PS` over the whole of Palestine's land, labelled
+  فلسطين / Palestine, and no path, id or label for Israel: `palestine.blockedRegionIds` and
+  `palestine.blockedRegionPrefix` are the ids that must not appear in any SVG the app bundles or
+  uploads. The globe and "tap the country" games follow the same list.
+- **Countries.** Any country picker the app draws from its own data (profile, sign-up) lists
+  Palestine under `PS` with the names in `palestine.names`, and has no row for the codes in
+  `palestine.countryAliases`. The server stores and returns `PS` for those codes, so a flag or a
+  name is always looked up by the code the server sent. `GET /api/auth/phone/countries` already
+  follows this: it has one row `PS` (`+970`), and a number of the land's other calling code typed
+  under it, or typed in full with `+972`, signs in as `PS`.
+- **Credits.** The Quran text is the Tanzil project's; its licence asks for the credit. Show
+  `ayah.source.name` with a link to `ayah.source.url` on the app's credits screen.
 
 ## 12. Social, push and presence
 
@@ -1104,7 +1368,9 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
-| v0.23 (current) | Question banks: a topic (`drawCount` on its card, `GET /quizzes?tag=topic`) deals a round of 10 questions on `GET /quizzes/:id`, the same round until it is played and another after; a play is scored against its round; no question comes to one player more than 3 times and a finished topic answers `doc: null` with `bank.finished`; progress per topic from `bank` and `GET me/bank-progress` (`test/e2e/quiz-bank.e2e-spec.ts`, `socket-match`). |
+| v0.24 | Sign in with a phone number: the entry point shows only while `phone_auth` is `true`, next to email, Google and Apple; a country picker from `phone/countries` (every country in production) whose `code` goes as `country`; `phone/start` with the number as typed and a resend countdown from `resendInSeconds` (or `params.seconds` of `PHONE_CODE_COOLDOWN`, whose `params.phone` opens the code screen); `phone/verify` with the E.164 `phone`, the 13+ line and `ageConfirmed: true`; a name asked for when `isNewUser` is `true`; a guest carried over with its bearer and `guestUserId`; `user.phone` shown and `user.email` `null` in the profile; every code of section 3.1 handled (`test/e2e/phone-auth.e2e-spec.ts`). |
+| v0.25 (current) | Content rules (section 11.6): a title naming Israel is refused on save and a document naming it on publish, each with `CONTENT_POLICY` and the label of its `code` beside the field; the draft read shows `policy` (errors, hints, ayah preview); a published ayah comes back vowelled and renders without clipping; `skipped` shown after a photo import; `PS` on the `world` and `arab-world` maps and no `IL` anywhere; a profile saved with country `IL` reads back `PS`; the Quran text's credit on the credits screen (`test/e2e/content-rules.e2e-spec.ts`). |
+| v0.23 | Question banks: a topic (`drawCount` on its card, `GET /quizzes?tag=topic`) deals a round of 10 questions on `GET /quizzes/:id`, the same round until it is played and another after; a play is scored against its round; no question comes to one player more than 3 times and a finished topic answers `doc: null` with `bank.finished`; progress per topic from `bank` and `GET me/bank-progress` (`test/e2e/quiz-bank.e2e-spec.ts`, `socket-match`). |
 | v0.21 | A party around a table: a wrong answer on a question scores 0 and the value stays spent (the finale keeps `±bet`); a player who has answered may move the answer to another unspent value with `match:wager` until answers close, and the others see `match:peer_answer` again; `voice_calls` in `feature-flags` hides the call UI on a server without LiveKit; an unnamed guest is `ضيف NNNN` or `Guest NNNN` (`test/e2e/socket-party-table.e2e-spec.ts`, `socket-party`, `auth`). |
 | v0.20 | Buying through the store, behind the flags: product ids from `subscription/plans` (`store.ios`), the store offered only when `subscription/me` lists `REVENUECAT` (a per-account preview while the flags are off), `subscription/sync` after a purchase and for restore, `passUntil` / `accessUntil`, and `subscription:changed` on every change (`test/e2e/subscription.e2e-spec.ts`). |
 | v0.19 | `launchPerks` on `subscription/me`: a free host is offered "no limit" in the room-size picker while `biggerRooms` is open to everyone, with a "free for now" line and no plan wording; the picker returns to 8 when the perk is closed (`test/e2e/subscription.e2e-spec.ts`, `analytics.e2e-spec.ts`). |
@@ -1138,12 +1404,14 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `PRIVATE_QUIZ_CAP`, `QUIZ_CURATED`, `QUIZ_MODERATED` | private packs | 50 private packs kept; a picked quiz cannot go private; a moderated quiz keeps its status |
 | `BINGO_CARD_REQUIRED`, `BINGO_POOL_TOO_SMALL`, `MODE_NOT_BINGO` | Bingo | deal a card first; pool under 2×2; wrong mode |
 | `DISPUTE_LIMIT`, `NOT_TYPED` | referee | 20 per day; only typed items |
+| `CONTENT_POLICY` | studio, AI helpers | section 11.6: the text breaks a content rule; `errors[]` says where (`rule`, `code`, `path`, `itemId?`, `term?`) |
 | `AI_UNAVAILABLE`, `SPEECH_UNAVAILABLE` | AI / speech | provider off or down; show the manual path |
 | `AI_PACKS_OFF`, `AI_PACK_PENDING`, `PACK_NOT_FOUND`, `QUIZ_NOT_IN_PACK`, `CATEGORY_NOT_FOUND` | AI packs | flag off (hide the entry point); a pack is already being built (show it); not yours or expired; feedback for a quiz outside the pack; unknown `categoryId` |
 | `INVALID_ROOM_SETTINGS`, `PUBLIC_ROOMS_OFF`, `CANNOT_KICK_SELF`, `JOIN_ROOM_FIRST`, `INVITE_EXPIRED`, `MATCH_NOT_FOUND`, `QUIZ_HAS_NO_ITEMS` | rooms and matches | settings `errors[]`; public rooms off; host kicked themselves; invite from outside the room; dead invite or friend link; unknown match; quiz without items |
 | `SHOWDOWN_QUIZ_UNAVAILABLE`, `LIVEKIT_JOIN_ROOM_FIRST` | Showdown, calls | the requested quiz cannot be played 1v1; join the room before asking for a call token |
 | `UPLOAD_MISSING`, `UNSUPPORTED_MIME`, `FILE_TOO_LARGE`, `MEDIA_NOT_FOUND`, `NOT_MEDIA_OWNER`, `MEDIA_NOT_READY`, `MAP_NOT_FOUND` | media and maps | complete after the PUT; exact MIME list in section 10; size limit; unknown asset; not your asset; a profile picture must be a `READY` image; unknown map |
 | `ACCOUNT_LOCKED`, `OTP_LOCKED`, `OTP_INVALID`, `SIGNUP_VELOCITY`, `REFRESH_REVOKED`, `SESSION_SIGNED_OUT`, `NOT_A_GUEST` | auth | section 3; `NOT_A_GUEST`: the caller already has an account, so `guest/upgrade` does not apply |
+| `PHONE_AUTH_OFF`, `PHONE_AUTH_UNAVAILABLE`, `PHONE_INVALID`, `PHONE_COUNTRY_UNSUPPORTED`, `PHONE_UNREACHABLE`, `PHONE_CODE_COOLDOWN`, `PHONE_CODE_LIMIT` | phone sign-in | section 3.1: flag off (hide the entry point); no code can be sent now; not a mobile number; country not open (`params.countries`); WhatsApp refused the number; wait `params.seconds`; daily budget of the number or the address used up |
 | `ERROR` | sockets | an unexpected server failure; retry or resync |
 | `HTTP_<status>` | sockets | only for a body without a code; rooms, matches and quizzes answer specific `*_NOT_FOUND` codes |
 

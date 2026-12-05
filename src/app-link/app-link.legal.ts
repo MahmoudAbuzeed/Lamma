@@ -3,7 +3,7 @@ import { Locale } from '../i18n';
 /** The one address the privacy, terms and support pages give for every request. */
 export const LAMMA_SUPPORT_EMAIL = 'support@lamma.archeticto.com';
 
-export const LEGAL_UPDATED = '2026-12-01';
+export const LEGAL_UPDATED = '2026-12-06';
 
 /** What `DELETE /auth/account` requires in `confirmation` (`DeleteAccountDto`). */
 export const DELETE_ACCOUNT_PHRASE = 'DELETE MY ACCOUNT';
@@ -18,8 +18,9 @@ export const legalLang = (locale: Locale): LegalLang =>
 
 /**
  * A paragraph, or a bulleted list when it is an array. Text is plain and
- * escaped when rendered; `**bold**`, `{email}`, `{phrase}` and the page names
- * `{privacy}`, `{terms}`, `{support}` become markup after that.
+ * escaped when rendered; `**bold**`, `{email}`, `{phrase}`, `{tanzil}` (the
+ * link the Quran text's licence asks for) and the page names `{privacy}`,
+ * `{terms}`, `{support}` become markup after that.
  */
 export type LegalBlock = string | readonly string[];
 
@@ -52,7 +53,7 @@ export interface LegalUi {
 export const LEGAL_UI: Record<LegalLang, LegalUi> = {
   ar: {
     updated: 'آخر تحديث:',
-    date: '1 ديسمبر 2026',
+    date: '6 ديسمبر 2026',
     contents: 'في الصفحة دي',
     contact: 'عندك سؤال أو محتاج مساعدة؟ ابعتلنا:',
     switchLabel: 'English',
@@ -65,7 +66,7 @@ export const LEGAL_UI: Record<LegalLang, LegalUi> = {
   },
   en: {
     updated: 'Last updated:',
-    date: '1 December 2026',
+    date: '6 December 2026',
     contents: 'On this page',
     contact: 'A question, or need a hand? Write to us:',
     switchLabel: 'العربية',
@@ -107,6 +108,7 @@ const privacyAr: LegalDoc = {
         [
           '**لو عملت حساب بالإيميل:** إيميلك، واسمك اللي بيظهر، والباسورد (بنحفظه متشفّر بطريقة ما ترجعش، فإحنا نفسنا ما نقدرش نقراه)، واللغة اللي اخترتها. ولو حبيت تضيف: بلدك، واسم المستخدم، ونبذة عنك.',
           '**لو دخلت بحساب Apple أو Google:** رقم حسابك عندهم، والإيميل اللي بيبعتوه لنا (Apple ممكن تبعت إيميل مخفي بدل إيميلك الحقيقي)، واسمك. الباسورد بتاعك عندهم عمره ما بيوصلنا.',
+          '**لو دخلت برقم موبايلك:** رقم الموبايل وبلده، والاسم اللي اخترته (أو اسم زي «لاعب 1234»)، ولغتك. وعشان نتأكد إن الرقم بتاعك بنبعتله كود في رسالة واتساب. من غير إيميل ولا باسورد، ورقمك ما بيظهرش لأي لاعب تاني.',
           '**لو بتلعب كضيف:** بنعمل لك حساب ضيف على سيرفراتنا برقم عشوائي، والاسم اللي اخترته (أو اسم زي «ضيف 1234»)، ولغتك. من غير إيميل.',
           '**صورة البروفايل:** لو ضفت صورة، بتختارها من صورك أو بتصوّرها بالكاميرا، والتطبيق بيرفع الصورة دي بس، مش أي صور تانية. الصورة بتظهر للاعيبة التانيين.',
           'كمان بنسجّل إمتى عملت الحساب، وآخر مرة دخلت، وإمتى أكّدت إن سنك 13 سنة أو أكتر.',
@@ -166,10 +168,11 @@ const privacyAr: LegalDoc = {
       heading: 'الأمان ومنع الإساءة',
       body: [
         [
-          '**عنوان الإنترنت (IP):** بنستخدمه عشان نحدّد عدد الطلبات، وعدد الحسابات اللي تتعمل من نفس الشبكة في اليوم. في محاولات التسجيل بنحفظ نسخة متشفّرة (hash) من الـ IP، ومعاها الإيميل، لمدة 30 يوم.',
+          '**عنوان الإنترنت (IP):** بنستخدمه عشان نحدّد عدد الطلبات، وعدد الحسابات اللي تتعمل من نفس الشبكة في اليوم. في محاولات التسجيل بنحفظ نسخة متشفّرة (hash) من الـ IP، ومعاها الإيميل (أو نسخة متشفّرة من رقم الموبايل لو التسجيل بالرقم)، لمدة 30 يوم.',
+          '**أكواد الموبايل:** عشان نحدّد عدد الأكواد اللي بتتبعت، بنعدّ الأكواد اللي اتطلبت لكل رقم ومن كل IP لمدة يوم، تحت نسخة متشفّرة من كل واحد فيهم، مش الرقم ولا الـ IP نفسه.',
           '**سجل الأمان:** بنسجّل التسجيل، والدخول، والخروج من كل الأجهزة، وتأكيد الإيميل، وقفل الحساب بعد محاولات غلط، ومسح الحساب، ومع كل واحدة الـ IP ومعلومات الجهاز أو البرنامج اللي بيبعتها التطبيق (user agent).',
           'سيرفراتنا بتحتفظ بسجلات فنية للطلبات (فيها الـ IP) عشان نشغّل الخدمة ونحميها.',
-          'لما حساب بإيميل يتمسح، بنحتفظ بنسخة متشفّرة بمفتاح سري من الإيميل (مش الإيميل نفسه) ومن آخر IP، عشان محدش يمسح حسابه ويعمل واحد جديد ياخد بيه تاني حاجة بتتدي مرة واحدة للشخص.',
+          'لما حساب بإيميل أو برقم موبايل يتمسح، بنحتفظ بنسخة متشفّرة بمفتاح سري من الإيميل أو من الرقم (مش الإيميل ولا الرقم نفسه) ومن آخر IP، عشان محدش يمسح حسابه ويعمل واحد جديد ياخد بيه تاني حاجة بتتدي مرة واحدة للشخص.',
         ],
       ],
     },
@@ -178,6 +181,13 @@ const privacyAr: LegalDoc = {
       heading: 'الإيميلات',
       body: [
         'بنبعت إيميلات عن حسابك بس: كود التسجيل، والترحيب، وكود تغيير الباسورد، وإن الباسورد اتغيّر، وإن الحساب اتقفل مؤقتًا، وإن الحساب اتمسح. مفيش إيميلات دعاية. بنبعتها عن طريق Resend، ولو مش متاح عن طريق Amazon SES.',
+      ],
+    },
+    {
+      id: 'whatsapp',
+      heading: 'رسايل واتساب',
+      body: [
+        'لو بتدخل برقم موبايلك، بنبعت كود الدخول للرقم في رسالة واتساب عن طريق منصة واتساب للأعمال من Meta، فـ Meta بيوصلها رقمك والكود عشان توصّل الرسالة. مش بنبعت أي حاجة تانية على واتساب: لا دعاية ولا تذكير.',
       ],
     },
     {
@@ -230,6 +240,7 @@ const privacyAr: LegalDoc = {
         [
           '**Amazon Web Services (AWS):** السيرفرات، وقاعدة البيانات، وتخزين الصور، والنسخ الاحتياطية، وإيميلات احتياطية (Amazon SES).',
           '**Resend:** إرسال الإيميلات.',
+          '**Meta (واتساب):** توصيل كود الدخول لرقم موبايلك، لو بتدخل بالرقم.',
           '**Google Firebase:** التحليلات، وتقارير الأعطال، والإشعارات.',
           '**LiveKit:** المكالمات الصوتية والفيديو.',
           '**Microsoft Azure Speech:** تحويل الصوت لكلام مكتوب.',
@@ -255,10 +266,11 @@ const privacyAr: LegalDoc = {
           'حسابك وكل اللي عملته: طول ما الحساب موجود.',
           'حساب الضيف بيفضل على سيرفراتنا لحد ما يتمسح. الخروج منه مش بيمسحه، بس بيضيع منك (شوف «امسح حسابك» تحت).',
           'محاولات التسجيل: 30 يوم.',
+          'كود الدخول بالموبايل: 10 دقايق. وعدد الأكواد اللي اتبعتت لرقم: يوم.',
           'النسخ الاحتياطية من قاعدة البيانات: بتتعمل كل ليلة، وبتتمسح لوحدها بعد 35 يوم.',
           'سجل الأمان وأحداث الاستخدام: بنحتفظ بيها عشان نحمي الخدمة ونفهمها، وبتفضل بعد مسح الحساب من غير ما تكون مربوطة بحساب موجود.',
           'سجلات الشراء: قد ما الحسابات والقانون محتاجين.',
-          'النسخة المتشفّرة من الإيميل بعد مسح الحساب: بنحتفظ بيها للسبب اللي في «الأمان ومنع الإساءة».',
+          'النسخة المتشفّرة من الإيميل أو رقم الموبايل بعد مسح الحساب: بنحتفظ بيها للسبب اللي في «الأمان ومنع الإساءة».',
         ],
       ],
     },
@@ -267,13 +279,13 @@ const privacyAr: LegalDoc = {
       heading: 'امسح حسابك',
       body: [
         [
-          '**من التطبيق:** افتح تبويب «أنا»، ودوس على «الإعدادات»، وبعدين «امسح الحساب»، واكتب {phrase} وأكّد. الحساب بيتمسح على طول، وبيوصلك إيميل بكده.',
+          '**من التطبيق:** افتح تبويب «أنا»، ودوس على «الإعدادات»، وبعدين «امسح الحساب»، واكتب {phrase} وأكّد. الحساب بيتمسح على طول، ولو الحساب بإيميل بيوصلك إيميل بكده.',
           '**اللي بيتمسح:** الحساب والبروفايل، وصحابك وطلبات الصداقة، والكويزات والباكدجات اللي عملتها (حتى المنشورة للكل)، والكومنتات والتقييمات والمفضلة، والرومات اللي إنت الهوست بتاعها، وإجاباتك في الماتشات، ونقطك وبادجاتك والستريك، والأجهزة المسجّلة للإشعارات.',
           '**اللي بيفضل:** نتايج لعبك لوحدك بتفضل في إحصائيات الكويز من غير اسمك، وملخصات الماتشات اللي لعبتها مع غيرك بتفضل عند اللي لعبوها، واللي مكتوب في «بنحتفظ بيها قد إيه».',
           'الصور اللي رفعتها بتختفي من التطبيق مع الحساب. لو عايز تتأكد إن ملفاتها اتمسحت من التخزين كمان، ابعتلنا على {email} وهنمسحها.',
           'لو عندك اشتراك من App Store أو Google Play، الغيه من المتجر الأول: مسح الحساب مش بيوقف الدفع.',
           '**لو بتلعب كضيف:** مفيش زرار مسح للضيف. اعمل حساب من «احفظ تقدّمك» في تبويب «أنا» (كل اللي كسبته بيفضل معاك)، وبعدين امسحه من «الإعدادات».',
-          '**مش قادر تفتح التطبيق؟** ابعتلنا من الإيميل اللي عامل بيه الحساب على {email}، وهنمسحه.',
+          '**مش قادر تفتح التطبيق؟** ابعتلنا على {email} من الإيميل اللي عامل بيه الحساب، أو قول لنا رقم الموبايل اللي بتدخل بيه، وهنمسحه بعد ما نتأكد إنه بتاعك.',
         ],
       ],
     },
@@ -346,6 +358,7 @@ const privacyEn: LegalDoc = {
         [
           "**If you sign up with email:** your email address, the name others see, your password (stored only as a one-way hash, so even we can't read it) and the language you pick. If you add them: your country, a username and a short bio.",
           '**If you sign in with Apple or Google:** your account id with them, the email address they share with us (Apple may share a private relay address instead of your real one) and your name. We never receive your Apple or Google password.',
+          '**If you sign in with your phone number:** your mobile number and its country, the name you choose (or one like "Player 1234") and your language. To check the number is yours we send it a code in a WhatsApp message. No email and no password, and other players never see your number.',
           '**If you play as a guest:** we create a guest account on our servers with a random id, the name you choose (or one like "Guest 1234") and your language. No email.',
           '**Profile picture:** if you add one, you pick it from your photos or take it with the camera, and the app uploads only that picture. Other players can see it.',
           'We also note when the account was created, when you last signed in, and when you confirmed you are 13 or older.',
@@ -405,10 +418,11 @@ const privacyEn: LegalDoc = {
       heading: 'Security and abuse prevention',
       body: [
         [
-          '**IP address:** we use it to limit how many requests come in and how many accounts are created from one network each day. For sign-up attempts we keep a scrambled (hashed) form of the IP address together with the email address for 30 days.',
+          '**IP address:** we use it to limit how many requests come in and how many accounts are created from one network each day. For sign-up attempts we keep a scrambled (hashed) form of the IP address together with the email address (or, for a sign-up with a phone number, a hashed form of the number) for 30 days.',
+          '**Phone codes:** to limit how many codes are sent, we count the codes asked for per phone number and per IP address for a day, under a hashed form of each, not the number or the address itself.',
           '**Security log:** we record sign-ups, sign-ins, logging out everywhere, email confirmations, lockouts after wrong passwords and account deletions, each with the IP address and the device or browser details the app sends (the user agent).',
           'Our servers keep technical request logs (which include IP addresses) to run and protect the service.',
-          "When an email account is deleted, we keep a keyed hash of its email address (not the address itself) and of the last IP address, so that deleting an account and signing up again can't claim twice something given once per person.",
+          "When an account with an email address or a phone number is deleted, we keep a keyed hash of the address or the number (not the address or the number itself) and of the last IP address, so that deleting an account and signing up again can't claim twice something given once per person.",
         ],
       ],
     },
@@ -417,6 +431,13 @@ const privacyEn: LegalDoc = {
       heading: 'Email',
       body: [
         "We only email you about your account: the sign-up code, a welcome, a password reset code, a password-changed notice, a temporary lock notice and an account-deleted notice. No marketing email. We send them through Resend, or Amazon SES when Resend isn't available.",
+      ],
+    },
+    {
+      id: 'whatsapp',
+      heading: 'WhatsApp messages',
+      body: [
+        "If you sign in with your phone number, we send the sign-in code to it as a WhatsApp message through Meta's WhatsApp Business Platform, so Meta receives your number and the code in order to deliver the message. We send nothing else on WhatsApp: no marketing and no reminders.",
       ],
     },
     {
@@ -469,6 +490,7 @@ const privacyEn: LegalDoc = {
         [
           '**Amazon Web Services (AWS):** servers, database, picture storage, backups and backup email sending (Amazon SES).',
           '**Resend:** sending email.',
+          '**Meta (WhatsApp):** delivering the sign-in code to your phone number, if you sign in with one.',
           '**Google Firebase:** analytics, crash reports and notifications.',
           '**LiveKit:** voice and video calls.',
           '**Microsoft Azure Speech:** turning speech into text.',
@@ -494,10 +516,11 @@ const privacyEn: LegalDoc = {
           'Your account and everything you made: for as long as the account exists.',
           'A guest account stays on our servers until it is deleted. Logging out of it does not delete it; you only lose access to it (see "Deleting your account" below).',
           'Sign-up attempts: 30 days.',
+          'A phone sign-in code: 10 minutes. The count of codes sent to a number: one day.',
           'Database backups: made nightly and deleted automatically after 35 days.',
           'The security log and usage events: kept to protect and understand the service, and they remain after an account is deleted without being linked to an existing account.',
           'Purchase records: as long as accounting and the law require.',
-          'The hashed email after an account is deleted: kept for the reason given under "Security and abuse prevention".',
+          'The hashed email or phone number after an account is deleted: kept for the reason given under "Security and abuse prevention".',
         ],
       ],
     },
@@ -506,13 +529,13 @@ const privacyEn: LegalDoc = {
       heading: 'Deleting your account',
       body: [
         [
-          '**In the app:** open the Me tab, tap Settings, then Delete account, type {phrase} and confirm. The account is deleted right away and you get an email saying so.',
+          '**In the app:** open the Me tab, tap Settings, then Delete account, type {phrase} and confirm. The account is deleted right away and, if it has an email address, you get an email saying so.',
           '**What is deleted:** the account and profile, your friends and friend requests, the quizzes and packs you made (including published ones), your comments, ratings and favourites, the rooms you host, your answers in matches, your XP, badges and streaks, and the devices registered for notifications.',
           '**What stays:** your solo play results stay in quiz statistics without your name, recaps of matches you played with others stay with the people who played them, and what is listed under "How long we keep it".',
           'The pictures you uploaded disappear from the app with the account. If you want to be sure their files are erased from our storage too, write to {email} and we will erase them.',
           "If you have a subscription through the App Store or Google Play, cancel it in the store first: deleting the account doesn't stop the store from charging you.",
           '**If you play as a guest:** there is no delete button for guests. Create an account from "Save your progress" on the Me tab (everything you\'ve earned carries over), then delete it from Settings.',
-          "**Can't open the app?** Write to {email} from the email address on the account and we will delete it.",
+          "**Can't open the app?** Write to {email} from the email address on the account, or tell us the phone number you sign in with, and we will delete it once we have confirmed it is yours.",
         ],
       ],
     },
@@ -603,6 +626,13 @@ const termsAr: LegalDoc = {
           'إنك تهاجم الخدمة، أو تحاول تدخل حسابات غيرك، أو تسحب البيانات، أو تتحايل على الحدود.',
           'أي حاجة ضد القانون.',
         ],
+        'وفي لمّة تلات قواعد للمحتوى، ماشية على كويزات لمّة وعلى أي كويز بتنشره إنت:',
+        [
+          '**الدين هو الإسلام وبس.** مفيش أسئلة عن ديانة تانية، ولا عن إله غير الله، ولا عن أعياد أو كتب أو عبادات ديانة تانية. الكنيسة أو المعبد يتذكروا كمكان وبس.',
+          '**الآية بتتكتب بتشكيلها.** أي آية من القرآن الكريم بتتكتب بنص المصحف وبالتشكيل. لو كتبتها من غير تشكيل، بنشكّلها من المصحف وقت النشر. واللي مش نص المصحف ما يتكتبش على إنه قرآن.',
+          '**فلسطين وبس.** الأرض اسمها فلسطين، ومفيش اسم تاني ولا عَلَم تاني ولا خريطة تانية ليها في لمّة.',
+        ],
+        'الكويز اللي بيخالف قاعدة منهم بيترفض وقت النشر، أو بيتراجع، أو بيتشال بعدين.',
         'في الروم، الهوست يقدر يطلّع حد من الروم أو من المكالمة ويكتم المايك بتاعه. احترم الهوست واللي معاك.',
       ],
     },
@@ -637,6 +667,7 @@ const termsAr: LegalDoc = {
       body: [
         [
           'الكويزات اللي من لمّة، والأسئلة، والتصميم، والقطة نور، والأصوات، واللوجو، بتاعة لمّة أو مستخدمة بترخيص من أصحابها (والصور اللي محتاجة ذكر صاحبها بنكتبه في صفحة الكويز). تقدر تستخدمها جوّه التطبيق لنفسك، مش في حاجة تجارية.',
+          'نص القرآن الكريم في لمّة هو نص مشروع «تنزيل» (النص البسيط، الإصدار 1.1) من {tanzil}، برخصة المشاع الإبداعي «نَسب المُصنَّف 3.0»، ومكتوب زي ما هو من غير أي تغيير.',
           'بنحاول الإجابات تكون صح، بس ممكن تلاقي غلطة. لو لقيت إجابة غلط، بلّغ عن الكويز واختار «إجابة غلط».',
         ],
       ],
@@ -747,6 +778,13 @@ const termsEn: LegalDoc = {
           "Attack the service, try to get into other people's accounts, scrape data or get around limits.",
           'Do anything illegal.',
         ],
+        "Lamma also has three content rules. They hold for Lamma's own quizzes and for any quiz you publish:",
+        [
+          "**Religion is Islam only.** No questions about another religion, a god other than Allah, or another religion's feasts, scriptures or worship. A church or a temple may be named as a place, nothing more.",
+          '**An ayah is written with its tashkil.** Any ayah of the Quran is written in the wording of the mushaf, with its vowel marks. If you write one without them, we add them from the mushaf when you publish. Wording that is not in the mushaf is never presented as Quran.',
+          '**Palestine only.** The land is called Palestine, and no other name, flag or map for it appears in Lamma.',
+        ],
+        'A quiz that breaks one of them is refused when you publish it, sent to review, or removed later.',
         'In a room, the host can remove someone from the room or the call and mute their microphone. Respect the host and the people with you.',
       ],
     },
@@ -781,6 +819,7 @@ const termsEn: LegalDoc = {
       body: [
         [
           "Lamma's own quizzes, questions, design, Nour the cat, sounds and logo belong to Lamma or are used under licence from their owners (pictures that need a credit show it on the quiz page). You may use them in the app for yourself, not commercially.",
+          'The text of the Quran in Lamma is the Tanzil Quran Text (Simple Plain, version 1.1) from {tanzil}, under the Creative Commons Attribution 3.0 licence, and it is kept exactly as published.',
           'We try to get every answer right, but you may find a mistake. If you do, report the quiz and pick "Wrong answer".',
         ],
       ],
@@ -859,7 +898,7 @@ const supportAr: LegalDoc = {
         [
           'ابعتلنا على {email}.',
           'عشان نساعدك أسرع، قولّنا اسمك أو اسم المستخدم في لمّة، ونوع موبايلك، وإيه اللي حصل بالظبط، ولو تقدر ابعت سكرين شوت.',
-          'لو بتكلّمنا عن حسابك، ابعت من الإيميل اللي عامل بيه الحساب.',
+          'لو بتكلّمنا عن حسابك، ابعت من الإيميل اللي عامل بيه الحساب، أو قول لنا رقم الموبايل اللي بتدخل بيه.',
         ],
       ],
     },
@@ -869,6 +908,7 @@ const supportAr: LegalDoc = {
       body: [
         [
           '**الكود ما وصلش؟** الكود ممكن ياخد دقيقة. بص في الـ Spam أو الـ Junk، ولو مش لاقيه دوس «ابعت الكود تاني».',
+          '**داخل برقم موبايلك والكود ما وصلش؟** الكود بييجي في رسالة واتساب على الرقم ده، فلازم يكون عليه واتساب. استنى دقيقة قبل ما تطلب كود تاني. ولو مفيش حاجة وصلت، ممكن الرقم ما عليهوش واتساب: تقدر تعمل حسابك بالإيميل أو Google أو Apple.',
           '**نسيت الباسورد؟** في شاشة الدخول دوس «نسيت الباسورد؟»، وهيوصلك كود على إيميلك تعمل بيه باسورد جديد.',
           '**الحساب اتقفل؟** بعد 5 محاولات دخول غلط، الحساب بيتقفل 15 دقيقة. استنى شوية وجرّب تاني، أو غيّر الباسورد.',
           '**بتلعب كضيف؟** عشان تحتفظ بتقدّمك، دوس «احفظ تقدّمك» في تبويب «أنا» واعمل حساب، وكل اللي كسبته هيفضل معاك. لو خرجت من حساب الضيف، تقدّمك هيضيع.',
@@ -899,7 +939,7 @@ const supportAr: LegalDoc = {
           'افتح تبويب «أنا»، ودوس على «الإعدادات»، وبعدين «امسح الحساب»، واكتب {phrase} وأكّد. الحساب بيتمسح على طول.',
           'لو عندك اشتراك من المتجر، الغيه من المتجر الأول.',
           'لو بتلعب كضيف: اعمل حساب الأول من «احفظ تقدّمك»، وبعدين امسحه.',
-          'مش قادر تدخل؟ ابعتلنا من إيميل الحساب على {email}.',
+          'مش قادر تدخل؟ ابعتلنا على {email} من إيميل الحساب، أو قول لنا رقم الموبايل اللي بتدخل بيه.',
         ],
         'إيه اللي بيتمسح وإيه اللي بيفضل مكتوب في {privacy}.',
       ],
@@ -922,7 +962,7 @@ const supportEn: LegalDoc = {
         [
           'Write to {email}.',
           'To help us help you faster, tell us your Lamma name or username, your phone model and exactly what happened, with a screenshot if you can.',
-          'If it is about your account, write from the email address on the account.',
+          'If it is about your account, write from the email address on the account, or tell us the phone number you sign in with.',
         ],
       ],
     },
@@ -932,6 +972,7 @@ const supportEn: LegalDoc = {
       body: [
         [
           '**The code didn\'t arrive?** Codes can take a minute. Check Spam or Junk, and if it isn\'t there, tap "Resend code".',
+          "**Signing in with your phone number and the code didn't arrive?** It comes as a WhatsApp message to that number, so the number needs WhatsApp. Wait a minute before asking for another one. If nothing arrives, the number may not have WhatsApp: you can create your account with email, Google or Apple instead.",
           '**Forgot your password?** On the sign-in screen, tap "Forgot your password?" and we will email you a code to set a new one.',
           '**Account locked?** After 5 wrong sign-in attempts the account is locked for 15 minutes. Wait a little and try again, or reset your password.',
           '**Playing as a guest?** To keep your progress, tap "Save your progress" on the Me tab and create an account; everything you\'ve earned carries over. If you log out of a guest account, its progress is lost.',
@@ -962,7 +1003,7 @@ const supportEn: LegalDoc = {
           'Open the Me tab, tap Settings, then Delete account, type {phrase} and confirm. The account is deleted right away.',
           'If you have a subscription through a store, cancel it in the store first.',
           'Playing as a guest? Create an account first from "Save your progress", then delete it.',
-          "Can't sign in? Write to {email} from the account's email address.",
+          "Can't sign in? Write to {email} from the account's email address, or tell us the phone number you sign in with.",
         ],
         'What is deleted and what stays is explained in the {privacy}.',
       ],

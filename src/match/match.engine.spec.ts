@@ -2477,6 +2477,32 @@ describe('MatchEngine recap worker', () => {
     });
   });
 
+  it('drops a recap that breaks a content rule instead of showing it', async () => {
+    for (const data of [
+      { recap: 'ماتش نار، وأحمد كان إله اللعبة', awards: [] },
+      { recap: 'Great game', awards: [{ name: 'A', title: 'Zeus' }] },
+    ]) {
+      const k = makeEngine();
+      const ai = k.ai as any;
+      ai.isAvailable.mockReturnValue(true);
+      ai.generateJson = jest.fn().mockResolvedValue({ data });
+      k.prisma.match.findUnique.mockResolvedValue({
+        id: 'm1',
+        roomId: 'room-1',
+        players: [],
+        quiz: { title: 'Q', lang: 'ar' },
+        room: { lang: 'ar' },
+      });
+      await k.queue.run('match-recap', {
+        name: 'recap',
+        data: { matchId: 'm1' },
+      });
+      expect(ai.generateJson).toHaveBeenCalledTimes(1);
+      expect(k.prisma.match.update).not.toHaveBeenCalled();
+      expect(k.realtime.events('match:recap')).toEqual([]);
+    }
+  });
+
   it('skips without AI and swallows AI failures', async () => {
     const k = makeEngine();
     k.prisma.match.findUnique.mockResolvedValue({

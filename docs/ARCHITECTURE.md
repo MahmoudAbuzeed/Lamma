@@ -19,6 +19,7 @@ package. This document is the map of the backend itself.
 | Speech | Azure Speech REST (TTS mp3, STT) | Host voice, host-voiced prompts, voice-answer fallback |
 | Media | `sharp` + ffmpeg in a BullMQ worker; local-disk or S3 driver (`MEDIA_DRIVER`) | WebP tiers, thumbnails, average hash, loudness-normalized AAC/Opus, AI moderation |
 | Push | Firebase Admin (FCM) | Socket first: a user with a presence key gets the `notify` event instead of a push |
+| Phone codes | Meta WhatsApp Cloud API (authentication template), plain `fetch` behind `PhoneCodeTransport` | Sign-in codes; logged as `[PHONE-DRY]` without keys outside production; off behind the fail-closed `phone_auth` flag; a request with no answer is never repeated, because an accepted message is charged |
 | Payments (flag-off) | RevenueCat (store IAP) and Paymob (EGP) providers behind a registry | Webhooks always accepted; checkout refused until the `subscription` + `payment_*` flags are on |
 
 Local development: `docker compose up -d postgres redis livekit` (ports 5434, 6380, 7880), API on
@@ -28,15 +29,16 @@ Local development: `docker compose up -d postgres redis livekit` (ports 5434, 63
 
 | Area | Modules | What they own |
 |---|---|---|
-| Platform | `config`, `prisma`, `redis`, `queue`, `common`, `audit`, `feature-flag`, `mail`, `sentry.ts` | Env validation (Joi), Prisma client + advisory locks for crons, Redis clients, BullMQ queues/workers, guards, pipes, exceptions, throttler storage, audit log, flags + `@RequireFeature` guard |
-| Identity | `auth`, `subscription` | Email + OTP, Google/Apple token exchange, guest sessions and upgrade, RS256 JWT with refresh rotation and a Redis `jti` denylist, logout (single/everywhere), 13+ gate, anti-abuse (velocity, tombstones, Turnstile, proof of work); plans, capabilities, entitlements, providers, webhooks, reconcile cron |
+| Platform | `config`, `prisma`, `redis`, `queue`, `common`, `audit`, `feature-flag`, `mail`, `phone-code`, `sentry.ts` | Env validation (Joi), Prisma client + advisory locks for crons, Redis clients, BullMQ queues/workers, guards, pipes, exceptions, throttler storage, audit log, flags + `@RequireFeature` guard, the mail and WhatsApp code senders |
+| Identity | `auth`, `subscription` | Email + OTP, Google/Apple token exchange, phone number + WhatsApp code (`PhoneAuthService` for the flow, `PhoneCodeStore` for the code and its budgets in Redis, `AuthService.phoneLogin` for the account), guest sessions and upgrade, RS256 JWT with refresh rotation and a Redis `jti` denylist, logout (single/everywhere), 13+ gate, anti-abuse (velocity, tombstones, Turnstile, proof of work); plans, capabilities, entitlements, providers, webhooks, reconcile cron |
 | Content | `quiz`, `answer-match`, `mode`, `scoring`, `taxonomy`, `media`, `recognition`, `studio`, `curation`, `community`, `discovery`, `playlist` | Quiz document model and validation, answer normalization/matching, mode rules and official modes, pure scoring, categories and maps, upload pipeline, handwriting/voice fallbacks, creator helpers and imports, publishing pipeline and moderation, comments/ratings/favorites, search and feeds, playlists |
 | Live | `room`, `match`, `realtime`, `livekit`, `showdown`, `social`, `push` | Rooms and invites, the match engine, the socket gateway, LiveKit tokens/controls/webhooks, matchmaking and the bot, friends/presence/invite links, device tokens and fan-out |
-| Engagement | `gamification`, `badge`, `daily`, `pack`, `analytics`, `admin` | Streaks, leagues, XP, 140 badge definitions with a metric engine, Daily Dose and missions, AI packs (themed bundles chosen and partly written by the AI behind guardrails), first-party events, the admin API behind the Lamma pages of the Architecto web app |
+| Engagement | `gamification`, `badge`, `daily`, `pack`, `analytics`, `admin` | Streaks, leagues, XP, 138 badge definitions with a metric engine, Daily Dose and missions, AI packs (themed bundles chosen and partly written by the AI behind guardrails), first-party events, the admin API behind the Lamma pages of the Architecto web app |
 
 Everything that is pure (document validation, normalizer, scoring, mode rules, Bingo cards, grid
 numbering, alias rules) lives in plain modules with Jest tests and no I/O, so the same logic can be
-ported to Dart from the contracts.
+ported to Dart from the contracts. `content-policy` (the content rules, section 4) is pure too,
+apart from the one file that reads the Quran text; it is not ported: the app reads its findings.
 
 ## 3. Request path and cross-cutting rules
 
@@ -101,6 +103,36 @@ ported to Dart from the contracts.
   discovery, search, Daily Dose, Showdown or curator picks, and are pulled after three open
   reports or an admin retract. The `ai_packs` flag is fail-closed; guests, exhausted quotas and
   an unavailable model get a rules-only pack with no model call.
+- Content rules (`content-policy`, no Nest module: plain functions every writer of content
+  calls). Three rules: religion is Islam only, an ayah of the Quran is written with its tashkil,
+  Palestine only. `checkContent({ doc, title, description, tags, quranic }, index)` walks every
+  string a player can read (`policy-text.ts`) and answers `blocked` (certain: a word from
+  `lexicon.ts`, a flag, a map region from `palestine.ts`), `review` (a sign a person must judge,
+  and ayah faults), `changes` (ayahs to vowel) and the document with those ayahs vowelled.
+  `ayah.ts` recognises a quote by looking its words up in an index of the mushaf
+  (`content/quran`, Tanzil Simple Plain: its marks are exactly those `normalize()` strips, so
+  item ids and typed answers do not move) after a cue («قال تعالى»), beside a citation, or in a
+  quiz filed under religion; a quote that is not the mushaf's wording is reported, never
+  vowelled by guesswork. Words inside a recognised ayah are never a hit («بني إسرائيل», 3:93).
+  What each caller does with the answer:
+  - the catalogue (`catalogProblems`, so the spec and the seed) fails on a certain hit, on an
+    ayah not written as the mushaf writes it, and on a sign no reader kept in
+    `content/bank/policy-kept.json`; the bank tool drops, vowels and asks readers the same way;
+  - a title, a description or tags (live when saved) are refused with 400 `CONTENT_POLICY`;
+  - a publish (`QuizService`) refuses anything naming Israel, refuses a god, feast or scripture
+    that is not Islam's where no admin reads the quiz first (private packs, an admin's direct
+    publish) and otherwise stores it flagged in `reviewNotes.policy`; it writes the vowelled
+    document into the frozen version and the next draft. The AI pre-review merges its notes
+    into `reviewNotes` and cannot clear that flag (`policyFlags`);
+  - the studio's AI helpers drop refused suggestions and refuse a draft topic before any model
+    call; the pack generator (`contentRuleProblems`) treats any finding, doubtful ones too, and
+    any wording of the Quran as a failed attempt (one retry that names the reason, then no
+    generated quiz); a match recap with a certain hit is not shown;
+  - every system prompt that writes or reviews text ends with `CONTENT_RULES_PROMPT`.
+  Country codes go through `canonicalCountry` (`IL` is stored and shown as `PS`; phone numbers
+  of either calling code of the land belong to `PS`). `contracts/content-rules.json` is written
+  from these constants for the app. `prisma/tasks/content-policy-audit.ts` reads a database
+  that already holds content (dry run unless `--apply`).
 - Typed, handwritten and spoken answers all pass through `answer-match/normalize.ts` (NFKC,
   tashkeel, tatweel, hamza, taa marbuta, alef maqsura, digits, articles, Latin diacritics, optional
   fuzzy). The TypeScript implementation and the Dart port share `contracts/vectors.json`.
@@ -178,8 +210,12 @@ the quota refunded, READY past `expiresAt` → EXPIRED).
 
 `match:*` (engine), `room:{id}:connected` / `room:{id}:match`, `presence:{userId}` (60 s TTL),
 `showdown:*` (queues), `throttle:*` (rate limits), `auth:deny:{jti}` / `auth:revoked:{userId}`
-(refresh rotation and logout-everywhere), `dispute:{userId}:{day}`, `quota:*` (AI drafts, AI packs per user and the global daily
-generation cap), `pack:inflight:{userId}` (one pack build at a time),
+(refresh rotation and logout-everywhere), `auth:phone:{code,fails,lock,cooldown,sent}:{phoneHash}`
+and `auth:phone:ip:{ipHash}` (a phone sign-in code as a peppered digest, its wrong attempts and
+lock, and the per-number and per-IP send budgets; never the number itself),
+`auth:pow:used:{signature}` (a proof-of-work challenge spent on a phone code),
+`dispute:{userId}:{day}`, `quota:*` (AI drafts, AI packs per user and the global daily
+generation cap, `quota:phone-code:global:{day}` for phone codes), `pack:inflight:{userId}` (one pack build at a time),
 `tts:*` (host line audio cache), `push:room-open:*` (once per friend per room). All keys carry a
 TTL; nothing in Redis is a system of record except the running match.
 
@@ -187,7 +223,8 @@ TTL; nothing in Redis is a system of record except the running match.
 
 - `contracts/`: `VERSION`, `CHANGELOG.md`, `openapi.json`, `schemas/` (quiz document, mode rules,
   room settings), `events.md` (every socket event with payloads), `answer-match.md` +
-  `vectors.json`, `fixtures/` (50 golden quizzes, five per format).
+  `vectors.json`, `fixtures/` (50 golden quizzes, five per format), `content-rules.json` (the
+  content rules' constants, written by `contracts:export`).
 - Three Jest layers, all in CI:
   - **Unit** (`src/**/*.spec.ts`): every service and pure module against hand mocks
     (`test/kit/mocks.ts`); pure modules use the shared fixtures and `vectors.json`. Coverage gate:

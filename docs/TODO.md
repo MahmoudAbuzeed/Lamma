@@ -93,6 +93,26 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [ ] Apply the infrastructure and deploy (needs the domain, certificate and secrets; steps in `docs/GO_LIVE.md`)
 - [ ] Node 20 → 22 and Prisma 5 → 7 on a branch
 
+## 15. Phone sign-in (2026-12-05, contracts 0.24.0)
+- [x] `POST /auth/phone/start` and `/auth/phone/verify`: a 6-digit code over Meta's WhatsApp Cloud API, checked by this server (no Firebase Auth, no SMS); one flow for a new and a known number; `User.phone` (E.164, unique) with a placeholder email under `phone.invalid`; guests carried over in place; code, lock and send budgets in Redis under a hash of the number (Lua, one round trip each); fail-closed `phone_auth` flag, also computed in `GET /feature-flags`; `srv.phone_code_sent` and `signIn.phoneCodesSent`; admin list, detail and search by number; Paymob gets the real number; unit, integration (`phone-code-store.int-spec.ts`) and e2e (`phone-auth.e2e-spec.ts`) coverage
+- [x] Fixed on the way: a solved proof-of-work challenge could be replayed past its expiry by moving a digit from `number` onto `salt` (`PowService.verify` now takes both only in the form it issued); the open email routes (`login`, `verify-otp`, `resend-otp`, `forgot-password`, `reset-password`) refuse every placeholder address, the `system.invalid` and `staff.invalid` accounts included
+- [ ] Owed with real keys: the Meta setup in `docs/GO_LIVE.md`, then `tools/smoke-whatsapp.ts` in both languages, then the flag. The WhatsApp transport has only run against a mocked `fetch`
+- [ ] A delivery-status webhook from Meta: the only way to learn that a number has no WhatsApp (today such a number gets a 201 and no message), and the base for an SMS fallback
+- [ ] Linking: add a phone to an email, Google or Apple account and the reverse, and change a number. Needs merge rules; until then a lost number is a lost account, and a recycled number opens the account that was on it
+- [ ] The Architecto admin pages do not show `phone` yet (the API returns it)
+- [ ] Paymob with a phone account sends the placeholder email as `billing_data.email`: try it in the sandbox before `payment_paymob` is turned on
+- [ ] One-tap autofill template on Android (needs the app's signing hash in the template)
+
+## 16. Content rules (2026-12-06, contracts 0.25.0)
+- [x] Three rules in code (`src/content-policy`): religion is Islam only, an ayah of the Quran is written with its tashkil (Tanzil Simple Plain text in `content/quran`), Palestine only. Enforced by the catalogue check and the seed, the bank tool, studio saves and publishes (400 `CONTENT_POLICY`, `policy` on the draft read, `reviewNotes.policy` for the admins), the studio's AI helpers, the pack generator, the match recap, image moderation and every system prompt
+- [x] Catalogue cleaned: the Greek mythology bank retired, every question naming or implying Israel, another religion's belief, another god or a feast that is not Islamic removed, about 350 new questions written and checked, every quoted ayah vowelled and three misquotes fixed. Two banks written after it (`topic-euro-copa` 338, `topic-european-clubs` 391). 123 quizzes, 24,511 questions; `npm run content:policy` shows no certain hit, no ayah without tashkil and nothing open; 714 doubtful signs (36 of them a choice that is the Quran's own wording among plain answers) are each kept by a reader in `content/bank/policy-kept.json`
+- [x] Database: migration `20261206090000_content_rules` (the retired bank `REMOVED`, badges `coptic-christmas` and `valentine` off, country `IL` → `PS`); 138 badges seeded; `IL` is stored and shown as `PS`, the phone country list has one row for Palestine and reads +972 numbers under it; `PS` on the `world` and `arab-world` maps
+- [x] `contracts/content-rules.json` for the app, written by `contracts:export`; section 11.6 of the mobile handoff
+- [ ] Production: after the deploy (the migration and the seed run by themselves), `npm run db:content-audit` there as a dry run, then with `--apply` once its report is read. It covers what no file does: players' quizzes, the AI shelf, map drawings in storage
+- [ ] The Flutter app's side (section 11.6): fonts that draw the nine marks, maps with one `PS` region and no `IL` path or label, country pickers without the aliased codes, the Quran text's credit
+- [ ] The Architecto admin pages do not show `reviewNotes.policy` yet (the API returns it)
+- [ ] Not covered by the word lists: comments, usernames, bios, room and playlist titles (reports and moderation cover them; `checkContent` can be called there the same way)
+
 ## Local environment note (2026-11-03, later)
 - Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke passed against it before the smokes were replaced by the e2e suite (section 12). Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
 - Rate limits key by user for a verified access token and by IP otherwise (`UserThrottlerGuard` verifies the bearer itself because it runs before `JwtAuthGuard`).

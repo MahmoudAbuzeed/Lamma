@@ -16,6 +16,9 @@ model User {
   normalizedEmail         String?   @unique
   googleId                String?   @unique
   appleId                 String?   @unique
+  // E.164, written only once a code sent to the number was confirmed. An
+  // account made this way holds a placeholder `email` (@phone.invalid).
+  phone                   String?   @unique
   password                String
   name                    String
   // Public creator handle. Optional until the user picks one.
@@ -239,6 +242,7 @@ model AuditLog {
 model SignupAttempt {
   id              String   @id @default(uuid())
   ipHash          String
+  // A phone sign-up has no email: it holds `phone:<phoneHash>` instead.
   normalizedEmail String
   succeeded       Boolean  @default(false)
   createdAt       DateTime @default(now())
@@ -251,6 +255,7 @@ model SignupAttempt {
 // delete-and-re-register cannot reset anything granted once per person.
 model IdentityTombstone {
   id            String    @id @default(uuid())
+  // `emailHash(email)`, or `phoneHash(phone)` for an account that had no email.
   emailHash     String    @unique
   deleteCount   Int       @default(0)
   firstSeenAt   DateTime  @default(now())

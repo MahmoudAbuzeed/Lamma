@@ -38,6 +38,7 @@ const answers = (over: Partial<Record<number, unknown[]>> = {}) =>
         video: 0n,
       },
       { name: 'srv.streak_lost', n: 2n, users: 2n, rooms: 0n, video: 0n },
+      { name: 'srv.phone_code_sent', n: 7n, users: 0n, rooms: 0n, video: 0n },
     ],
   ].map((rows, i) => over[i] ?? rows);
 
@@ -102,6 +103,7 @@ describe('MonetizationReportService', () => {
         capHits: 1,
       },
       calls: { joins: 3, rooms: 2, joinsWithCamera: 1 },
+      signIn: { phoneCodesSent: 7 },
       streaks: {
         freezesUsed: 1,
         usersUsingFreeze: 1,
@@ -124,6 +126,7 @@ describe('MonetizationReportService', () => {
     expect(r.hosting.gatheringsPerHost).toEqual({ p50: 0, p90: 0, max: 0 });
     expect(r.ai).toMatchObject({ calls: 0, byPurpose: [], draftQuotaHits: 0 });
     expect(r.calls).toEqual({ joins: 0, rooms: 0, joinsWithCamera: 0 });
+    expect(r.signIn).toEqual({ phoneCodesSent: 0 });
     expect(JSON.stringify(r)).not.toContain('null');
   });
 

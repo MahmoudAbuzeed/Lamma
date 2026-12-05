@@ -1,7 +1,7 @@
 import { HttpException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { AuthService, guestUpgradeKey } from './auth.service';
-import { emailHash, hashIp } from '../common/utils/hash';
+import { emailHash, hashIp, phoneHash } from '../common/utils/hash';
 import {
   makeAudit,
   makeConfig,
@@ -1356,6 +1356,23 @@ describe('AuthService', () => {
       expect(users.rows[0].country).toBeNull();
     });
 
+    it('keeps one country code for Palestine, whichever way the account is made or edited', async () => {
+      const { service, users } = setup();
+      await service.register({ ...REG, country: 'il' }, { ip: '9.9.9.8' });
+      await service.createGuest(
+        { name: 'ضيف', country: 'IL' },
+        { ip: '9.9.9.9' },
+      );
+      expect(users.rows.map((row) => row.country)).toEqual(['PS', 'PS']);
+      users.insert({ id: 'a', email: 'a@test.local' });
+      expect(await service.updateProfile('a', { country: 'il' })).toMatchObject(
+        { country: 'PS' },
+      );
+      expect(await service.updateProfile('a', { country: 'ps' })).toMatchObject(
+        { country: 'PS' },
+      );
+    });
+
     it('updateProfile sets the picture from an uploaded asset', async () => {
       const { service, users, media } = setup();
       users.insert({ id: 'a', email: 'a@test.local' });
@@ -1467,6 +1484,345 @@ describe('AuthService', () => {
       const { service } = setup();
       expect((await failure(service.deleteAccount('x'))).code).toBe(
         'UNAUTHORIZED',
+      );
+    });
+
+    it('remembers a phone account by its number, and writes it no mail', async () => {
+      const { service, users, prisma, mail } = setup();
+      users.insert({
+        id: 'p',
+        email: 'a1b2@phone.invalid',
+        phone: '+201001234567',
+      });
+      await service.deleteAccount('p', { ip: '5.5.5.5' });
+      expect(prisma.identityTombstone.upsert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { emailHash: phoneHash('+201001234567') },
+          create: {
+            emailHash: phoneHash('+201001234567'),
+            deleteCount: 1,
+            lastIpHash: hashIp('5.5.5.5'),
+          },
+        }),
+      );
+      expect(mail.sendAccountDeletedEmail).not.toHaveBeenCalled();
+      expect(users.rows).toHaveLength(0);
+    });
+
+    it('remembers an email account by its email even when it also has a number', async () => {
+      const { service, users, prisma, mail } = setup();
+      users.insert({ id: 'u', email: 'u@test.local', phone: '+201001234567' });
+      await service.deleteAccount('u');
+      expect(prisma.identityTombstone.upsert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { emailHash: emailHash('u@test.local') },
+        }),
+      );
+      expect(mail.sendAccountDeletedEmail).toHaveBeenCalled();
+    });
+  });
+
+  describe('phone sign-in', () => {
+    const PHONE = '+201001234567';
+    const GUEST = '11111111-1111-4111-8111-111111111111';
+    const number = { phone: PHONE, country: 'EG' };
+
+    it('makes a verified account for a new number, with a placeholder email nobody can guess', async () => {
+      const { service, users, prisma, mail, audit } = setup();
+      const res = await service.phoneLogin(
+        { ...number, name: '  Mona  ', signupSource: 'invite' },
+        { ip: '1.1.1.1', locale: 'en', userAgent: 'app' },
+      );
+
+      expect(res.isNewUser).toBe(true);
+      expect(res.accessToken).toEqual(expect.any(String));
+      const row = users.rows[0];
+      expect(row).toMatchObject({
+        phone: PHONE,
+        name: 'Mona',
+        country: 'EG',
+        locale: 'en',
+        signupSource: 'invite',
+        isEmailVerified: true,
+      });
+      expect(row.email).toMatch(/^[0-9a-f-]{36}@phone\.invalid$/);
+      expect(row.email).not.toContain(row.id);
+      expect(row.normalizedEmail).toBe(row.email);
+      expect(row.ageConfirmedAt).toBeInstanceOf(Date);
+      // Not the password of anything: nobody signs in to this account with one.
+      expect(row.password).toMatch(/^hashed:[0-9a-f]{64}$/);
+
+      expect(prisma.signupAttempt.create).toHaveBeenCalledWith({
+        data: {
+          ipHash: hashIp('1.1.1.1'),
+          normalizedEmail: `phone:${phoneHash(PHONE)}`,
+          succeeded: true,
+        },
+      });
+      expect(audit.log).toHaveBeenCalledWith(
+        expect.objectContaining({
+          action: 'user.register',
+          metadata: { method: 'phone' },
+          ipAddress: '1.1.1.1',
+          userAgent: 'app',
+        }),
+      );
+      expect(mail.sendWelcomeEmail).not.toHaveBeenCalled();
+      expect(mail.sendNewUserNotificationEmail).toHaveBeenCalledWith({
+        name: 'Mona',
+        phone: '+20******4567',
+        method: 'phone',
+      });
+    });
+
+    it('hands the owner their number and no email', async () => {
+      const { service } = setup();
+      const res = await service.phoneLogin(number);
+      expect(res.user).toMatchObject({ phone: PHONE, email: null });
+      expect(await service.getProfile(res.user.id)).toMatchObject({
+        phone: PHONE,
+        email: null,
+      });
+    });
+
+    it.each([
+      ['ar-EG', /^لاعب \d{4}$/],
+      ['ar', /^لاعب \d{4}$/],
+      ['en', /^Player \d{4}$/],
+    ] as const)(
+      'names an unnamed %s player with a number',
+      async (locale, pattern) => {
+        const { service, users } = setup();
+        await service.phoneLogin(number, { locale });
+        expect(users.rows[0].name).toMatch(pattern);
+      },
+    );
+
+    it('falls back to the default language when the request names none', async () => {
+      const { service, users } = setup();
+      await service.phoneLogin(number);
+      expect(users.rows[0].locale).toBe('ar-EG');
+    });
+
+    it('signs a known number in: same account, nothing rewritten, no sign-up counted', async () => {
+      const { service, users, prisma, mail, audit } = setup();
+      users.insert({
+        id: 'p1',
+        email: 'a1b2@phone.invalid',
+        phone: PHONE,
+        name: 'Mona',
+      });
+      const res = await service.phoneLogin(
+        { ...number, name: 'Someone else' },
+        { ip: '1.1.1.1' },
+      );
+
+      expect(res.isNewUser).toBe(false);
+      expect(res.user.id).toBe('p1');
+      expect(users.rows).toHaveLength(1);
+      expect(users.rows[0]).toMatchObject({
+        name: 'Mona',
+        email: 'a1b2@phone.invalid',
+      });
+      expect(prisma.signupAttempt.count).not.toHaveBeenCalled();
+      expect(prisma.signupAttempt.create).not.toHaveBeenCalled();
+      expect(mail.sendNewUserNotificationEmail).not.toHaveBeenCalled();
+      expect(audit.log).toHaveBeenCalledWith(
+        expect.objectContaining({
+          action: 'user.login',
+          metadata: { method: 'phone' },
+        }),
+      );
+    });
+
+    it('refuses a banned account', async () => {
+      const { service, users } = setup();
+      users.insert({
+        email: 'a1b2@phone.invalid',
+        phone: PHONE,
+        isBanned: true,
+        banReason: 'spam',
+      });
+      expect(await failure(service.phoneLogin(number))).toMatchObject({
+        status: 403,
+        code: 'ACCOUNT_SUSPENDED_REASON',
+      });
+    });
+
+    it('holds a new number to the sign-up limit of its address, and a known one to none', async () => {
+      const fresh = setup();
+      fresh.prisma.signupAttempt.count.mockResolvedValue(5);
+      expect(
+        await failure(fresh.service.phoneLogin(number, { ip: '1.1.1.1' })),
+      ).toMatchObject({ status: 403, code: 'SIGNUP_VELOCITY' });
+      expect(fresh.users.rows).toHaveLength(0);
+
+      const known = setup();
+      known.prisma.signupAttempt.count.mockResolvedValue(5);
+      known.users.insert({ email: 'a1b2@phone.invalid', phone: PHONE });
+      await expect(
+        known.service.phoneLogin(number, { ip: '1.1.1.1' }),
+      ).resolves.toMatchObject({ isNewUser: false });
+    });
+
+    describe('with a guest', () => {
+      const guestRow = {
+        id: GUEST,
+        email: `guest+${GUEST}@guest.invalid`,
+        name: 'ضيف 4821',
+        isGuest: true,
+        xp: 340,
+        country: 'SA',
+      };
+
+      it('turns the guest into the account, keeping its id, name and progress', async () => {
+        const { service, users, prisma, audit } = setup();
+        users.insert(guestRow);
+        const res = await service.phoneLogin(number, { ip: '1.1.1.1' }, GUEST);
+
+        expect(res.isNewUser).toBe(true);
+        expect(res.user.id).toBe(GUEST);
+        expect(users.rows).toHaveLength(1);
+        const row = users.rows[0];
+        expect(row).toMatchObject({
+          phone: PHONE,
+          isGuest: false,
+          name: 'ضيف 4821',
+          xp: 340,
+          // The guest said where they are; the number does not overrule it.
+          country: 'SA',
+        });
+        expect(row.ageConfirmedAt).toBeInstanceOf(Date);
+        // The guest placeholder followed from the public id.
+        expect(row.email).toMatch(/^[0-9a-f-]{36}@phone\.invalid$/);
+        expect(row.email).not.toContain(GUEST);
+        expect(row.normalizedEmail).toBe(row.email);
+        // Becoming an account is what the IP limit counts, guest or not.
+        expect(prisma.signupAttempt.create).toHaveBeenCalled();
+        expect(audit.log).toHaveBeenCalledWith(
+          expect.objectContaining({
+            action: 'user.register',
+            metadata: { method: 'phone', guestUpgrade: true },
+          }),
+        );
+      });
+
+      it('takes the name the request gives over the guest name', async () => {
+        const { service, users } = setup();
+        users.insert(guestRow);
+        await service.phoneLogin({ ...number, name: 'Mona' }, {}, GUEST);
+        expect(users.rows[0].name).toBe('Mona');
+      });
+
+      it('signs into the account a known number already has and leaves the guest alone', async () => {
+        const { service, users } = setup();
+        users.insert(guestRow);
+        users.insert({ id: 'p1', email: 'a1b2@phone.invalid', phone: PHONE });
+        const res = await service.phoneLogin(number, {}, GUEST);
+        expect(res.isNewUser).toBe(false);
+        expect(res.user.id).toBe('p1');
+        expect(users.rows[0]).toMatchObject({ id: GUEST, isGuest: true });
+        expect(users.rows[0].phone).toBeUndefined();
+      });
+
+      it('does not carry a banned guest over', async () => {
+        const { service, users } = setup();
+        users.insert({ ...guestRow, isBanned: true });
+        expect(
+          (await failure(service.phoneLogin(number, {}, GUEST))).code,
+        ).toBe('ACCOUNT_SUSPENDED');
+        expect(users.rows[0]).toMatchObject({ isGuest: true });
+      });
+
+      it('makes a new account when the id is not a guest', async () => {
+        const { service, users } = setup();
+        users.insert({ id: GUEST, email: 'u@test.local' });
+        const res = await service.phoneLogin(number, {}, GUEST);
+        expect(res.user.id).not.toBe(GUEST);
+        expect(users.rows).toHaveLength(2);
+        expect(users.rows[0]).toMatchObject({ email: 'u@test.local' });
+      });
+    });
+
+    // The placeholder is an address like any other to these open routes, so
+    // each must act as if the account were not there.
+    describe('on the email routes', () => {
+      const phoneAccount = () => {
+        const ctx = setup();
+        const row = ctx.users.insert({
+          id: 'p1',
+          email: 'a1b2@phone.invalid',
+          phone: PHONE,
+          emailVerificationToken: '123456',
+          emailVerificationExpiry: new Date(Date.now() + 60_000),
+          passwordResetToken: '654321',
+          passwordResetExpiry: new Date(Date.now() + 60_000),
+          isEmailVerified: false,
+        });
+        return { ...ctx, row };
+      };
+      const EMAIL = 'a1b2@phone.invalid';
+
+      it('verify-otp refuses it and counts nothing', async () => {
+        const { service, row } = phoneAccount();
+        expect((await failure(service.verifyOtp(EMAIL, '123456'))).code).toBe(
+          'OTP_INVALID',
+        );
+        expect((await failure(service.verifyOtp(EMAIL, '000000'))).code).toBe(
+          'OTP_INVALID',
+        );
+        expect(row.failedOtpAttempts).toBe(0);
+        expect(row.isEmailVerified).toBe(false);
+      });
+
+      it('resend-otp answers as for an unknown address and sends nothing', async () => {
+        const { service, mail, row } = phoneAccount();
+        expect(await service.resendOtp(EMAIL, 'en')).toEqual(
+          await service.resendOtp('nobody@test.local', 'en'),
+        );
+        expect(mail.sendOtpEmail).not.toHaveBeenCalled();
+        expect(row.emailVerificationToken).toBe('123456');
+      });
+
+      it('login refuses it as it refuses an unknown email, and counts nothing', async () => {
+        const { service, row } = phoneAccount();
+        expect(
+          await failure(service.login({ email: EMAIL, password: 'Passw0rd!' })),
+        ).toMatchObject({ status: 401, code: 'INVALID_CREDENTIALS' });
+        expect(row.failedLoginAttempts).toBe(0);
+      });
+
+      it('forgot-password answers generically and writes no code', async () => {
+        const { service, mail, row } = phoneAccount();
+        expect(await service.forgotPassword(EMAIL, 'en')).toEqual(
+          await service.forgotPassword('nobody@test.local', 'en'),
+        );
+        expect(mail.sendPasswordResetCodeEmail).not.toHaveBeenCalled();
+        expect(row.passwordResetToken).toBe('654321');
+      });
+
+      it('reset-password refuses it and leaves the password alone', async () => {
+        const { service, row } = phoneAccount();
+        expect(
+          (await failure(service.resetPassword(EMAIL, '654321', 'NewPassw0rd')))
+            .code,
+        ).toBe('OTP_INVALID');
+        expect(row.password).toBe('hashed:Passw0rd!');
+        expect(row.failedOtpAttempts).toBe(0);
+      });
+
+      it.each(['lamma-ai@system.invalid', 'architecto-abc@staff.invalid'])(
+        'treats %s the same way',
+        async (email) => {
+          const { service, users, mail } = setup();
+          users.insert({ email, passwordResetToken: '654321' });
+          await service.forgotPassword(email);
+          expect(mail.sendPasswordResetCodeEmail).not.toHaveBeenCalled();
+          expect(
+            (await failure(service.login({ email, password: 'Passw0rd!' })))
+              .code,
+          ).toBe('INVALID_CREDENTIALS');
+        },
       );
     });
   });

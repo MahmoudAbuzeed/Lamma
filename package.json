@@ -26,6 +26,7 @@
     "db:seed": "prisma db seed",
     "db:seed:fixtures": "ts-node -P tsconfig.seed.json prisma/tasks/seed-fixtures.ts",
     "db:clean-test-content": "ts-node -P tsconfig.seed.json prisma/tasks/clean-test-content.ts",
+    "db:content-audit": "ts-node -P tsconfig.seed.json prisma/tasks/content-policy-audit.ts",
     "db:migrate:seed": "prisma migrate deploy && prisma db seed",
     "db:studio": "prisma studio",
     "db:reset": "prisma migrate reset --force",
@@ -33,6 +34,7 @@
     "contracts:export": "ts-node -P tsconfig.seed.json tools/export-contracts.ts",
     "contracts:check": "ts-node -P tsconfig.seed.json tools/export-contracts.ts --check",
     "content:bank": "ts-node -P tsconfig.seed.json tools/content/build-bank.ts",
+    "content:policy": "ts-node -P tsconfig.seed.json tools/content/policy-scan.ts",
     "landing:preview": "ts-node -P tsconfig.seed.json tools/landing/preview.ts",
     "landing:assets": "node tools/landing/build-assets.mjs",
     "mail:preview": "ts-node -P tsconfig.seed.json tools/mail/preview.ts",
@@ -75,6 +77,7 @@
     "ioredis": "^5.6.1",
     "joi": "^18.1.2",
     "jose": "^4.15.9",
+    "libphonenumber-js": "^1.13.18",
     "livekit-server-sdk": "^2.13.0",
     "nestjs-pino": "^4.6.1",
     "nodemailer": "^8.0.1",
@@ -185,10 +188,31 @@
       "./src/common/parsers/extract-json-object.ts": {
         "lines": 90
       },
+      "./src/common/utils/phone.ts": {
+        "lines": 90
+      },
       "./src/subscription/plans.config.ts": {
         "lines": 90
       },
       "./src/gamification/level.ts": {
+        "lines": 90
+      },
+      "./src/content-policy/policy-text.ts": {
+        "lines": 90
+      },
+      "./src/content-policy/palestine.ts": {
+        "lines": 90
+      },
+      "./src/content-policy/lexicon.ts": {
+        "lines": 90
+      },
+      "./src/content-policy/ayah.ts": {
+        "lines": 90
+      },
+      "./src/content-policy/content-policy.ts": {
+        "lines": 90
+      },
+      "./src/content-policy/policy-report.ts": {
         "lines": 90
       }
     }

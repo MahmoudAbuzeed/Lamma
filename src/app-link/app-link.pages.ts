@@ -1,5 +1,6 @@
 import { isRtl, Locale, t, Vars } from '../i18n';
 import { link } from '../i18n/messages/link';
+import { QURAN_TEXT_CREDIT } from '../content-policy/quran-corpus';
 import {
   DELETE_ACCOUNT_PHRASE,
   LAMMA_SUPPORT_EMAIL,
@@ -342,6 +343,7 @@ ${LEGAL_PAGES.map((kind) => `<a href="${legalHref(kind, lang)}">${escapeHtml(ui.
 }
 
 const EMAIL_LINK = `<a class="ltr" href="mailto:${LAMMA_SUPPORT_EMAIL}">${LAMMA_SUPPORT_EMAIL}</a>`;
+const TANZIL_LINK = `<a class="ltr" href="${QURAN_TEXT_CREDIT.url}">tanzil.net</a>`;
 
 /** Escapes the copy, then turns its few marks into markup (see `LegalBlock`). */
 function legalText(text: string, locale: Locale): string {
@@ -349,6 +351,7 @@ function legalText(text: string, locale: Locale): string {
   return escapeHtml(text)
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/\{email\}/g, EMAIL_LINK)
+    .replace(/\{tanzil\}/g, TANZIL_LINK)
     .replace(/\{phrase\}/g, `<code class="ltr">${DELETE_ACCOUNT_PHRASE}</code>`)
     .replace(
       /\{(privacy|terms|support)\}/g,

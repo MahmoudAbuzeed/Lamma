@@ -284,6 +284,7 @@ describe('analytics (e2e)', () => {
           rooms: expect.any(Number),
           joinsWithCamera: expect.any(Number),
         },
+        signIn: { phoneCodesSent: expect.any(Number) },
         streaks: {
           freezesUsed: expect.any(Number),
           usersUsingFreeze: expect.any(Number),

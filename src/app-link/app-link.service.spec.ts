@@ -2,6 +2,8 @@ import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { makePrisma } from '../../test/kit/mocks';
 import { DeleteAccountDto } from '../auth/dto/delete-account.dto';
+import { checkContent } from '../content-policy/content-policy';
+import { QURAN_TEXT_CREDIT, quranIndex } from '../content-policy/quran-corpus';
 import {
   DELETE_ACCOUNT_PHRASE,
   LAMMA_SUPPORT_EMAIL,
@@ -406,7 +408,7 @@ describe('AppLinkService', () => {
         expect(html).toContain(`<h1>${ar}</h1>`);
         expect(html).toContain(`<title>${ar} · لمّة</title>`);
         expect(html).toContain(`href="mailto:${LAMMA_SUPPORT_EMAIL}"`);
-        expect(html).toContain('<time datetime="2026-12-01">');
+        expect(html).toContain('<time datetime="2026-12-06">');
         expect(html).toContain(`href="/${kind}?lang=en" hreflang="en"`);
         expect(html).not.toContain('noindex');
       },
@@ -463,6 +465,27 @@ describe('AppLinkService', () => {
           expect(make().legalPage(kind, lang, undefined)).toContain(
             `<code class="ltr">${DELETE_ACCOUNT_PHRASE}</code>`,
           );
+    });
+
+    it('the terms state the three content rules and credit the Quran text with its link, never naming what the Palestine rule leaves out', () => {
+      const index = quranIndex();
+      for (const lang of ['ar-EG', 'en']) {
+        const html = make().legalPage('terms', lang, undefined);
+        expect(html).toContain(
+          `<a class="ltr" href="${QURAN_TEXT_CREDIT.url}">tanzil.net</a>`,
+        );
+        expect(html).toMatch(/الدين هو الإسلام وبس|Religion is Islam only/);
+        expect(html).toMatch(/الآية بتتكتب بتشكيلها|written with its tashkil/);
+        expect(html).toMatch(/فلسطين وبس|Palestine only/);
+      }
+      for (const lang of ['ar', 'en'] as const)
+        for (const section of LEGAL.terms[lang].sections)
+          expect(
+            checkContent(
+              { description: section.body.flat().join('\n') },
+              index,
+            ).blocked.filter((hit) => hit.rule === 'palestine'),
+          ).toEqual([]);
     });
 
     it('leaves no copy mark unreplaced', () => {

@@ -101,6 +101,76 @@ describe('PowService', () => {
     expect(svc.verify(forged)).toBe(false);
   });
 
+  // The hash covers `salt + number`, so the same solved challenge can be
+  // written with the number's first digit moved onto the end of the salt,
+  // where it makes the expiry ten times later.
+  it('rejects a solved challenge rewritten to carry a later expiry', () => {
+    const svc = makeService({ flag: true, secret: 'test-secret' });
+    let payload: {
+      algorithm: string;
+      challenge: string;
+      number: number;
+      salt: string;
+      signature: string;
+    };
+    do {
+      payload = JSON.parse(
+        Buffer.from(solve(svc.createChallenge()!), 'base64').toString('utf8'),
+      ) as typeof payload;
+    } while (!/^\d[1-9]/.test(String(payload.number)));
+
+    const digits = String(payload.number);
+    const rewritten = Buffer.from(
+      JSON.stringify({
+        ...payload,
+        salt: payload.salt + digits[0],
+        number: Number(digits.slice(1)),
+      }),
+    ).toString('base64');
+    expect(svc.verify(rewritten)).toBe(false);
+  });
+
+  it.each([
+    ['a fraction', 0.5],
+    ['a negative number', -1],
+    ['a number past the safe range', 1e21],
+  ])('rejects %s as the solved number', (_what, number) => {
+    const svc = makeService({ flag: true, secret: 'test-secret' });
+    const challenge = svc.createChallenge()!;
+    const forged = Buffer.from(
+      JSON.stringify({
+        algorithm: 'SHA-256',
+        challenge: challenge.challenge,
+        number,
+        salt: challenge.salt,
+        signature: challenge.signature,
+      }),
+    ).toString('base64');
+    expect(svc.verify(forged)).toBe(false);
+  });
+
+  describe('challengeId', () => {
+    it('names a solved challenge, the same for every copy of its solution', () => {
+      const svc = makeService({ flag: true, secret: 'test-secret' });
+      const challenge = svc.createChallenge()!;
+      const solution = solve(challenge);
+      expect(svc.challengeId(solution)).toBe(challenge.signature);
+      expect(svc.challengeId(solution)).toBe(svc.challengeId(solution));
+    });
+
+    it('is null when proof of work is off, or the solution cannot be read', () => {
+      const off = makeService({ flag: false, secret: 'test-secret' });
+      const on = makeService({ flag: true, secret: 'test-secret' });
+      const solution = solve(on.createChallenge()!);
+      expect(off.challengeId(solution)).toBeNull();
+      expect(on.challengeId(undefined)).toBeNull();
+      expect(on.challengeId('not base64 json')).toBeNull();
+      expect(
+        on.challengeId(Buffer.from('{"number":1}').toString('base64')),
+      ).toBeNull();
+    });
+  });
+
   it('rejects an expired challenge', () => {
     const svc = makeService({ flag: true, secret: 'test-secret' });
     const challenge = svc.createChallenge()!;

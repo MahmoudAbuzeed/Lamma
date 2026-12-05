@@ -12,10 +12,12 @@ import type { Request } from 'express';
 import { Throttle } from '@nestjs/throttler';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
+import { PhoneAuthService } from './phone-auth.service';
 import { GoogleIdTokenVerifier } from './google-id-token.verifier';
 import { AppleIdTokenVerifier } from './apple-id-token.verifier';
 import { GoogleMobileDto } from './dto/google-mobile.dto';
 import { AppleMobileDto } from './dto/apple-mobile.dto';
+import { PhoneStartDto, PhoneVerifyDto } from './dto/phone.dto';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
@@ -62,6 +64,7 @@ function ctxOf(req: Request) {
 export class AuthController {
   constructor(
     private authService: AuthService,
+    private phoneAuth: PhoneAuthService,
     private googleIdTokenVerifier: GoogleIdTokenVerifier,
     private appleIdTokenVerifier: AppleIdTokenVerifier,
   ) {}
@@ -220,6 +223,51 @@ export class AuthController {
       ctxOf(req),
       provenGuestId(user, dto.guestUserId),
       dto.ageConfirmed,
+    );
+  }
+
+  // Register, login and resend in one, and everyone behind one carrier
+  // address shares the bucket.
+  @Get('phone/countries')
+  @ApiOperation({
+    summary:
+      'Phone sign-in: the countries a number may be from, with dial codes and names',
+  })
+  phoneCountries(@Req() req: Request) {
+    return this.phoneAuth.countryList(localeOf(req));
+  }
+
+  @Throttle({
+    short: { limit: 3, ttl: 60_000 },
+    long: { limit: 10, ttl: 3_600_000 },
+  })
+  @Post('phone/start')
+  @ApiOperation({
+    summary: 'Phone sign-in: sends a 6-digit code to the number over WhatsApp',
+  })
+  phoneStart(@Body() dto: PhoneStartDto, @Req() req: Request) {
+    return this.phoneAuth.start(dto, ctxOf(req));
+  }
+
+  @Throttle({
+    short: { limit: 5, ttl: 60_000 },
+    long: { limit: 40, ttl: 3_600_000 },
+  })
+  @Post('phone/verify')
+  @UseGuards(OptionalJwtAuthGuard)
+  @ApiOperation({
+    summary:
+      'Confirm the code; signs in, or creates the account for a new number',
+  })
+  phoneVerify(
+    @Body() dto: PhoneVerifyDto,
+    @Req() req: Request,
+    @CurrentUser() user?: AuthUser,
+  ) {
+    return this.phoneAuth.verify(
+      dto,
+      ctxOf(req),
+      provenGuestId(user, dto.guestUserId),
     );
   }
 

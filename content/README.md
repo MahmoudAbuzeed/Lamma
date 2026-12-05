@@ -63,6 +63,51 @@ What a re-seed does with a quiz that already exists:
 
 Facts must be certain and stable: no "current coach", no disputed claims, no invented quotes.
 
+## The content rules
+
+Three rules hold for every quiz in the catalogue, for what players publish and for what the AI
+writes (`src/content-policy`):
+
+1. **Religion is Islam only.** No question about another religion, its scripture, saints,
+   feasts or worship, and none about another god or a mythology; no choice or explanation names
+   one either. A church, a temple or the Vatican may appear as a place (where Notre-Dame stands,
+   the smallest state), never as a subject of belief. Festive days that are not Islamic
+   (Christmas, Easter, Halloween, Valentine's Day, carnival) are not a subject.
+2. **An ayah of the Quran is written with its tashkil**, word for word as `content/quran`
+   has it (the Tanzil Simple Plain text; see its README). Write it inside «» with the surah and
+   ayah after it: `قال تعالى: «إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ» (الكوثر: 1)`. Never paraphrase an ayah as a
+   quote and never invent verse-like wording: in a multiple-choice question whose choices are
+   ayahs, every choice is a real ayah.
+3. **Palestine only.** Israel is never named: no question, choice, explanation, title, tag, flag
+   emoji or map region (`IL`, `ISR`, `IL-…`), and no question that needs it to be a state or
+   implies it (its leaders, army, currency, the wars named from its side). The land is Palestine
+   (`PS`) and its cities are Palestinian cities. The Quran's «بني إسرائيل» stands.
+
+```bash
+npm run content:policy                      # the whole catalogue: certain hits, signs to judge, ayahs without tashkil
+npm run content:policy -- --list all <slug> # every finding of one quiz, with its text
+npm run content:policy -- --list open       # only what the catalogue check would refuse (no reader kept it, or an ayah is off)
+npm run content:policy -- --fix             # write the tashkil into the quizzes made by hand
+```
+
+`catalogProblems` runs the same check, so `npx jest src/catalog` and the seed both fail on:
+- a **certain** hit (a word that breaks a rule wherever it stands): reword or replace the item;
+- an ayah that is **not as the mushaf writes it**, a quote given as Quran that is not one, or a
+  citation naming the wrong surah or ayah: fix the text (these can never be waved through);
+- a **sign to judge** (a word that may or may not break a rule: «معبد», «كاتدرائية», «أسطورة»,
+  «العبرية») that no reader has kept.
+
+A reader keeps a sign in `content/bank/policy-kept.json`, by slug and item id (`quiz` for the
+title, description and tags), with the signs kept and why:
+
+```json
+"egypt-history": { "q5": { "hits": ["other_religion:ومعبدها"], "why": "a queen known by where her monument stands" } }
+```
+
+An entry that keeps nothing (the item was reworded or left) fails the check too, so the list
+never outlives what it was written for. `content:bank assemble` writes the entries of the banks
+from the readers' verdicts; the entries of the quizzes made by hand are written by hand.
+
 ## Question banks (topics)
 
 A quiz with `drawCount` is a question bank: `doc.items` is a pool of questions, and a player
@@ -98,6 +143,7 @@ checkers work from briefs the tool makes and leave their files in `.data/bank` (
 npm run content:bank -- briefs            # a writer's brief per subtopic → .data/bank/jobs/w
 npm run content:bank -- prepare-check     # questions without their key for a checker → jobs/c
 npm run content:bank -- prepare-strict    # a second review for topics marked "strict" → jobs/s
+npm run content:bank -- prepare-policy    # a reading against the content rules of what passed → jobs/p
 npm run content:bank -- assemble          # content/catalog/<slug>/quiz.json for topics with 300+
 npm run content:bank -- topup             # briefs for more questions where a topic is short
 npm run content:bank -- sample --n 10     # kept questions to read
@@ -105,14 +151,31 @@ npm run content:bank -- sample --n 10     # kept questions to read
 
 A question is kept when a checker who did not see the key picked the same option and was sure,
 nobody flagged it, and a reviewer who saw the key agreed; on a `strict` topic a second reviewer
-must agree too. The same question, or the same answer asked in nearly the same words, is kept
+must agree too. Then the content rules: a question with a certain hit is dropped by the tool,
+one with a sign to judge waits for a reader's verdict (`prepare-policy`), and a topic marked
+`"policy": true` is read whole. Every recognised ayah is vowelled as the question is assembled.
+The same question, or the same answer asked in nearly the same words, is kept
 once across all topics. An item id is a hash of the question's text, so `assemble` can run again
 after a topic grows without moving the ids of its older questions.
+
+A new topic is read once more, whole, before it is assembled (`assemble --out <dir>` first, then
+every question with its answer and fact). The checks miss two things: a checker shares a
+writer's blind spots (a transfer told backwards passed both), and writers of neighbouring
+subtopics ask the same fact in different words, which the repeat rule does not see. A question
+found this way goes into `exclude` with its reason; a fact is corrected in the writer's file; a
+reworded question is a new question and goes through `prepare-check` again.
 
 Two more keys in `topics.json`:
 - `"into": "<slug>"` on a topic folds its questions into another topic, for a subject too thin to
   reach 300 on its own (the Champions League, the Premier League and La Liga make one topic).
 - `"exclude": { "<item id>": "why" }` drops a question a reader found wrong after the checks.
+- `"retired": true` takes a whole topic out (Greek mythology, under the content rules). The
+  topic stays in the file: its questions still count as repeats, so a twin of one of them in
+  another topic does not come back unchecked. Its folder under `content/catalog` is deleted,
+  and a migration marks its quiz `REMOVED` (the seed never removes a quiz).
+- `"policy": true` has every question of the topic read against the content rules, not only
+  those with a sign (topics that sit close to the rules: ancient Egypt, Ramadan and the feasts).
+- `"kept": "why"` keeps a sign to judge in the topic's own title, description or tags.
 
 The rule that decides what counts as a repeat must stay as it is once questions are checked: a
 change brings back questions no checker has seen, and `assemble` holds a topic until they are.

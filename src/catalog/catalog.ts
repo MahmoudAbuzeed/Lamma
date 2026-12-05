@@ -3,6 +3,15 @@ import { existsSync, readdirSync, readFileSync } from 'fs';
 import { resolve } from 'path';
 import type { Difficulty, QuizFormat } from '@prisma/client';
 import { normalize } from '../answer-match/normalize';
+import {
+  AYAH_FAULTS,
+  type PolicyHit,
+  checkContent,
+  describeChange,
+  describeHit,
+  isQuranicCategory,
+} from '../content-policy/content-policy';
+import { quranIndex } from '../content-policy/quran-corpus';
 import { levelOfContent, type DifficultyLevel } from '../mode/difficulty';
 import { TOPIC_TAG } from '../quiz/bank-draw';
 import { QuizDocument, validateDocumentSemantics } from '../quiz/quiz-document';
@@ -239,6 +248,116 @@ export function promptsThatAreAnswers(doc: QuizDocument): string[] {
   return out;
 }
 
+/**
+ * The signs a reader let stand (a church named as a place, a king's name):
+ * written by `content:bank assemble` for the banks and by hand for the other
+ * quizzes.
+ */
+export const POLICY_KEPT_PATH = 'content/bank/policy-kept.json';
+
+/** The key of what is kept for a quiz's title, description and tags. */
+export const POLICY_KEPT_QUIZ = 'quiz';
+
+export interface PolicyLet {
+  /** `code:term`, as `policyKey` writes a hit. */
+  hits: string[];
+  why: string;
+}
+
+/** slug → item id (or `quiz`) → what a reader let stand there. */
+export type PolicyKept = Record<string, Record<string, PolicyLet>>;
+
+export const policyKey = (hit: Pick<PolicyHit, 'code' | 'term'>) =>
+  `${hit.code}:${hit.term ?? ''}`;
+
+export function loadPolicyKept(root: string): PolicyKept {
+  const path = resolve(root, POLICY_KEPT_PATH);
+  return existsSync(path)
+    ? (JSON.parse(readFileSync(path, 'utf8')) as PolicyKept)
+    : {};
+}
+
+interface PolicyReading {
+  problems: string[];
+  /** Every sign for a reader's judgement, by where it is (`policyKey`s). */
+  signs: Map<string, string[]>;
+}
+
+function readPolicy(
+  entry: CatalogEntry,
+  kept: PolicyKept[string] = {},
+): PolicyReading {
+  const { file, doc } = entry;
+  const result = checkContent(
+    {
+      doc,
+      title: file.title,
+      description: file.description,
+      tags: file.tags,
+      quranic: isQuranicCategory(file.category, file.subcategory),
+    },
+    quranIndex(),
+  );
+  const problems = result.blocked.map(describeHit);
+  const signs = new Map<string, string[]>();
+  for (const hit of result.review) {
+    if (AYAH_FAULTS.includes(hit.code)) {
+      problems.push(describeHit(hit));
+      continue;
+    }
+    const where = hit.itemId ?? POLICY_KEPT_QUIZ;
+    signs.set(where, [...(signs.get(where) ?? []), policyKey(hit)]);
+    if (!kept[where]?.hits.includes(policyKey(hit)))
+      problems.push(
+        `${describeHit(hit)}: reword it, or have a reader keep it in ${POLICY_KEPT_PATH}`,
+      );
+  }
+  for (const change of result.changes) problems.push(describeChange(change));
+  return { problems, signs };
+}
+
+/**
+ * What Lamma's content rules (`src/content-policy`) hold against a quiz:
+ * anything certain, an ayah not written as the mushaf writes it, and a sign
+ * for a reader's judgement that no reader has let stand.
+ */
+export function policyProblems(
+  entry: CatalogEntry,
+  kept?: PolicyKept[string],
+): string[] {
+  return readPolicy(entry, kept).problems;
+}
+
+/**
+ * Entries of the kept list that keep nothing: a quiz or an item that is
+ * gone, or a sign that is no longer found. A stale entry would let the same
+ * words back in unread.
+ */
+export function stalePolicyKept(
+  entries: CatalogEntry[],
+  kept: PolicyKept,
+): string[] {
+  const bySlug = new Map(entries.map((e) => [e.slug, e]));
+  const out: string[] = [];
+  for (const [slug, items] of Object.entries(kept)) {
+    const entry = bySlug.get(slug);
+    if (!entry) {
+      out.push(`${slug}: not in the catalogue`);
+      continue;
+    }
+    const { signs } = readPolicy(entry, items);
+    for (const [where, kept] of Object.entries(items)) {
+      const found = signs.get(where) ?? [];
+      for (const key of new Set(kept.hits))
+        if (!found.includes(key))
+          out.push(`${slug}: ${where} no longer has «${key}»`);
+      if (!kept.why?.trim())
+        out.push(`${slug}: ${where} is kept without a why`);
+    }
+  }
+  return out;
+}
+
 export function catalogProblems(
   entry: CatalogEntry,
   root: string,
@@ -263,6 +382,7 @@ export function catalogProblems(
   for (const e of validateDocumentSemantics(doc)) add(e);
   for (const id of promptsThatAreAnswers(doc))
     add(`item ${id} shows its own answer as its prompt; give a clue instead`);
+  for (const p of policyProblems(entry, loadPolicyKept(root)[slug])) add(p);
 
   const ids = new Set<string>();
   for (const m of media) {

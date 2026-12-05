@@ -9,7 +9,7 @@ export const LAMMA_USERNAME = 'lamma';
 export const HOUSE_USERNAMES = [LAMMA_USERNAME, LAMMA_AI_USERNAME];
 
 /** Bump when the prompts change so verifier notes and audits can be compared across versions. */
-export const PACK_PROMPT_VERSION = 1;
+export const PACK_PROMPT_VERSION = 2;
 
 /** A pack is READY with at least this many playable items. */
 export const PACK_MIN_ITEMS = 2;

@@ -18,6 +18,7 @@ import { QUEUES } from '../queue/queue.constants';
 import { VOICES } from '../tts/voices';
 import { contentHash, StudioService } from './studio.service';
 import type { QuizDocument } from '../quiz/quiz-document';
+import { hasTashkil, stripMarks } from '../content-policy/policy-text';
 
 const usage = {
   model: 'm',
@@ -201,6 +202,22 @@ describe('StudioService', () => {
       ).toBe(true);
     });
 
+    it('never offers an alias the content rules refuse', async () => {
+      const h = harness();
+      h.ai.generateJson.mockResolvedValueOnce({
+        data: {
+          items: [{ id: 'x', aliases: ['Palestine', 'Israel', 'إسرائيل'] }],
+        },
+        usage,
+      });
+      const out = await h.service.aliases({
+        items: [{ id: 'x', canonical: 'فلسطين' }],
+      });
+      expect(out.items[0].suggestions.filter((s) => s.source === 'ai')).toEqual(
+        [{ text: 'Palestine', source: 'ai' }],
+      );
+    });
+
     it('useAi=false skips the AI even when it is available', async () => {
       const h = harness();
       const out = await h.service.aliases({
@@ -248,6 +265,26 @@ describe('StudioService', () => {
       ]);
     });
 
+    it('gridClues drops a clue the content rules refuse', async () => {
+      const h = harness();
+      h.ai.generateJson.mockResolvedValueOnce({
+        data: {
+          clues: [
+            { id: 'w1', clue: 'إله الحرب عند الإغريق' },
+            { id: 'w2', clue: 'عاصمة مصر' },
+          ],
+        },
+        usage,
+      });
+      const out = await h.service.gridClues({
+        words: [
+          { id: 'w1', answer: 'a' },
+          { id: 'w2', answer: 'b' },
+        ],
+      });
+      expect(out.clues).toEqual([{ id: 'w2', clue: 'عاصمة مصر' }]);
+    });
+
     it('gridClues propagates AI unavailability', async () => {
       const h = harness();
       h.ai.generateJson.mockRejectedValueOnce(new AiUnavailableException());
@@ -290,6 +327,63 @@ describe('StudioService', () => {
       expect(
         (await h.service.suggestFromImage('u1', 'm1', {})).confidence,
       ).toBe(0);
+    });
+  });
+
+  describe('suggestFromImage under the content rules', () => {
+    it('proposes no item about what they refuse, and says where', async () => {
+      const h = harness();
+      h.ai.generateJson.mockResolvedValueOnce({
+        data: {
+          subject: 'A flag',
+          answer: 'Israel',
+          prompt: 'Whose flag is this?',
+          confidence: 0.9,
+        },
+        usage,
+      });
+      const err = await h.service.suggestFromImage('u1', 'm1', {}).then(
+        () => null,
+        (e: unknown) => e as HttpException,
+      );
+      expect(err).toBeInstanceOf(BadRequestException);
+      expect(err!.getResponse()).toMatchObject({
+        code: 'CONTENT_POLICY',
+        errors: [
+          {
+            rule: 'palestine',
+            code: 'israel_named',
+            path: 'answer',
+            term: 'Israel',
+          },
+        ],
+      });
+    });
+
+    it('keeps the item and leaves out the aliases, tags and decoys they refuse', async () => {
+      const h = harness();
+      h.ai.generateJson.mockResolvedValueOnce({
+        data: {
+          subject: 'Dome of the Rock',
+          answer: 'قبة الصخرة',
+          prompt: 'ما اسم هذا المعلم؟',
+          aliases: ['Dome of the Rock', 'مسجد قبة الصخرة'],
+          tags: ['القدس', 'فلسطين', 'israel'],
+          decoys: ['المسجد الأموي', 'تل أبيب'],
+          notes: 'In Jerusalem, Israel',
+          confidence: 0.8,
+        },
+        usage,
+      });
+      const out = await h.service.suggestFromImage('u1', 'm1', {});
+      expect(out).toMatchObject({
+        answer: 'قبة الصخرة',
+        aliases: ['Dome of the Rock', 'مسجد قبة الصخرة'],
+        tags: ['القدس', 'فلسطين'],
+        decoys: ['المسجد الأموي'],
+        notes: null,
+        confidence: 0.8,
+      });
     });
   });
 
@@ -400,9 +494,33 @@ describe('StudioService', () => {
         { prompt: '', answer: 'x', aliases: [], hint: undefined },
         { prompt: 'p', answer: 'y', aliases: [], hint: undefined },
       ]);
+      expect(out.skipped).toBe(0);
       expect(h.ai.generateJson.mock.calls[0][0].images).toEqual([
         { base64: 'AAA', mediaType: 'image/jpeg' },
       ]);
+    });
+
+    it('importPhoto leaves out the lines the content rules refuse and counts them', async () => {
+      const h = harness();
+      h.ai.generateJson.mockResolvedValueOnce({
+        data: {
+          items: [
+            { prompt: 'عاصمة مصر', answer: 'القاهرة' },
+            { prompt: 'عاصمة إسرائيل', answer: 'x' },
+            { prompt: 'كبير آلهة الإغريق', answer: 'y' },
+            { prompt: 'p', answer: 'z', aliases: ['Zeus'] },
+            { prompt: 'أين كاتدرائية نوتردام؟', answer: 'باريس' },
+          ],
+        },
+        usage,
+      });
+      const out = await h.service.importPhoto({
+        imageBase64: 'AAA',
+        mime: 'image/jpeg',
+      });
+      // A doubtful word (a cathedral as a place) is the creator's to keep.
+      expect(out.items.map((i) => i.answer)).toEqual(['القاهرة', 'باريس']);
+      expect(out.skipped).toBe(3);
     });
 
     it('importVoice splits the transcript on spoken separators', async () => {
@@ -579,6 +697,60 @@ describe('StudioService', () => {
       });
     });
 
+    it('refuses a topic or instructions against the content rules before any quota or AI use', async () => {
+      const h = harness();
+      for (const bad of [
+        { topic: 'مدن إسرائيل' },
+        { topic: 'Greek gods of Olympus' },
+        { topic: 'Capitals', instructions: 'اسأل عن الكريسماس' },
+      ]) {
+        await expectCode(
+          h.service.aiDraft('u1', 'q1', bad),
+          BadRequestException,
+          'CONTENT_POLICY',
+        );
+      }
+      expect(h.ai.generateJson).not.toHaveBeenCalled();
+      expect(h.redis.store.kv.size).toBe(0);
+      const err = await h.service
+        .aiDraft('u1', 'q1', { topic: 'مدن إسرائيل' })
+        .catch((e: HttpException) => e.getResponse());
+      expect(err).toMatchObject({
+        errors: [{ code: 'israel_named', path: 'topic' }],
+      });
+    });
+
+    it('saves the draft with its ayahs vowelled and reports what the rules found', async () => {
+      const h = harness();
+      const reply = classicDoc(3);
+      reply.items[0].prompt.text =
+        'في أي سورة جاء قوله تعالى: «إنا أعطيناك الكوثر»؟';
+      reply.items[1].prompt.text = 'في أي مدينة تقع كاتدرائية نوتردام؟';
+      reply.items[2].prompt.text = 'من هو زيوس؟';
+      h.ai.generateJson.mockResolvedValueOnce({ data: reply, usage });
+      const out = await h.service.aiDraft('u1', 'q1', dto);
+      const vowelled = out.doc.items[0].prompt.text!;
+      expect(hasTashkil(vowelled)).toBe(true);
+      expect(stripMarks(vowelled)).toBe(
+        'في أي سورة جاء قوله تعالى: «إنا أعطيناك الكوثر»؟',
+      );
+      const saved = (h.prisma.quizVersion.upsert as jest.Mock).mock.calls[0][0];
+      expect(saved.update.doc).toEqual(out.doc);
+      expect(saved.create.doc).toEqual(out.doc);
+      expect(out.policy.ayahs).toEqual([]);
+      expect(out.policy.violations).toEqual([
+        expect.objectContaining({
+          rule: 'religion',
+          code: 'other_god',
+          itemId: 'i3',
+          term: 'زيوس',
+        }),
+      ]);
+      expect(out.policy.notes).toEqual([
+        expect.objectContaining({ code: 'other_religion', itemId: 'i2' }),
+      ]);
+    });
+
     it('rejects a reply that fails the schema', async () => {
       const h = harness();
       h.ai.generateJson.mockResolvedValueOnce({
@@ -692,6 +864,71 @@ describe('StudioService', () => {
         id: 'q0',
         title: 'Original',
       });
+    });
+
+    it('keeps what the content rules found at publish, flagged whatever the model says', async () => {
+      const policy = {
+        violations: [
+          {
+            rule: 'religion',
+            code: 'other_god',
+            path: 'items[0].prompt.text',
+            itemId: 'i1',
+            term: 'زيوس',
+            message: 'x',
+          },
+        ],
+        notes: [],
+        checkedAt: '2026-12-05T00:00:00.000Z',
+      };
+      const stored = (reviewNotes: unknown) => ({
+        ...row(),
+        quiz: { ...row().quiz, reviewNotes },
+      });
+      const h = harness();
+      (h.prisma.quizVersion.findUnique as jest.Mock).mockResolvedValue(
+        stored({ policy, verdict: 'flag' }),
+      );
+      h.ai.generateJson.mockResolvedValueOnce({
+        data: { verdict: 'pass', issues: [] },
+        usage,
+      });
+      await h.service.runPreReview(job);
+      const data = (h.prisma.quiz.update as jest.Mock).mock.calls[0][0].data;
+      expect(data.reviewNotes.policy).toEqual(policy);
+      expect(data.reviewNotes.ai.verdict).toBe('pass');
+      expect(data.reviewNotes.verdict).toBe('flag');
+
+      // With the AI down the notes are still there, and still flagged.
+      const down = harness();
+      (down.prisma.quizVersion.findUnique as jest.Mock).mockResolvedValue(
+        stored({ policy, verdict: 'flag' }),
+      );
+      down.ai.generateJson.mockRejectedValueOnce(new Error('overloaded'));
+      await down.service.runPreReview(job);
+      const kept = (down.prisma.quiz.update as jest.Mock).mock.calls[0][0].data;
+      expect(kept.reviewNotes.policy).toEqual(policy);
+      expect(kept.reviewNotes.verdict).toBe('flag');
+
+      // A clean report, or a doubtful word alone, flags nothing.
+      const clean = harness();
+      const quiet = {
+        violations: [],
+        notes: [{ code: 'other_religion', path: 'title' }],
+        checkedAt: policy.checkedAt,
+      };
+      (clean.prisma.quizVersion.findUnique as jest.Mock).mockResolvedValue(
+        stored({ policy: quiet }),
+      );
+      clean.ai.generateJson.mockResolvedValueOnce({
+        data: { verdict: 'pass', issues: [] },
+        usage,
+      });
+      await clean.service.runPreReview(job);
+      const passed = (clean.prisma.quiz.update as jest.Mock).mock.calls[0][0]
+        .data;
+      expect(passed.reviewNotes.policy).toEqual(quiet);
+      expect(passed.reviewNotes.verdict).toBe('pass');
     });
 
     it('an AI failure is noted and leaves the decision to the admins', async () => {

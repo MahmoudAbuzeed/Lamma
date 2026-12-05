@@ -57,6 +57,7 @@ export class PaymobProvider implements PaymentProvider {
     currency: string;
     integrationId: number;
     email: string;
+    phone?: string;
     name: string;
     extras: Record<string, string>;
   }): Promise<CheckoutResult> {
@@ -82,7 +83,7 @@ export class PaymobProvider implements PaymentProvider {
           email: opts.email,
           first_name: firstName || 'Customer',
           last_name: rest.join(' ') || 'User',
-          phone_number: 'NA',
+          phone_number: opts.phone ?? 'NA',
         },
         extras: opts.extras,
       }),
@@ -113,6 +114,7 @@ export class PaymobProvider implements PaymentProvider {
       currency: keys?.currency ?? 'EGP',
       integrationId: this.integrationId(keys?.monthlyEnvKey),
       email: params.email,
+      phone: params.phone,
       name: params.name,
       extras: {
         userId: params.userId,
@@ -134,6 +136,7 @@ export class PaymobProvider implements PaymentProvider {
       currency: keys?.currency ?? 'EGP',
       integrationId: this.integrationId(keys?.oneTimeEnvKey),
       email: params.email,
+      phone: params.phone,
       name: params.name,
       extras: {
         userId: params.userId,

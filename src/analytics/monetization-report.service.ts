@@ -277,6 +277,10 @@ export class MonetizationReportService {
         rooms: num(ev('call_join')?.rooms),
         joinsWithCamera: num(ev('call_join')?.video),
       },
+      signIn: {
+        // Each one is a message the provider charges for.
+        phoneCodesSent: num(ev('phone_code_sent')?.n),
+      },
       streaks: {
         freezesUsed: num(ev('streak_freeze_used')?.n),
         usersUsingFreeze: num(ev('streak_freeze_used')?.users),

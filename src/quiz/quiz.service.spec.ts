@@ -80,6 +80,11 @@ interface QuizMeta {
   publishedAt: Date | null;
   collaborators: Array<{ userId: string }>;
   drawCount: number | null;
+  title?: string;
+  description?: string | null;
+  tags?: string[];
+  category?: { slug: string } | null;
+  subcategory?: { slug: string } | null;
 }
 
 /** One player's QuizBankProgress row, held in memory behind the Prisma calls. */
@@ -769,6 +774,286 @@ describe('QuizService', () => {
       expect(
         (h.prisma.quiz.update as jest.Mock).mock.calls[0][0].data.status,
       ).toBe('LAB');
+    });
+  });
+
+  describe('content rules', () => {
+    const asking = (text: string, explanation?: string): QuizDocument => {
+      const doc = fixture('classic-1');
+      doc.items[0].prompt = { kind: 'text', text };
+      if (explanation) doc.items[0].explanation = explanation;
+      return doc;
+    };
+    const draft = { status: 'DRAFT', publishedAt: null } as const;
+    const quizUpdate = (h: ReturnType<typeof harness>) =>
+      (h.prisma.quiz.update as jest.Mock).mock.calls[0][0].data;
+
+    it('refuses a title, a description or a tag that names Israel, on a new draft and on an edit', async () => {
+      const h = harness();
+      const made = await expectCode(
+        h.service.createDraft('u1', {
+          title: 'مدن إسرائيل',
+          format: 'CLASSIC',
+          tags: ['جغرافيا'],
+        }),
+        BadRequestException,
+        'CONTENT_POLICY',
+      );
+      expect(made.errors).toEqual([
+        {
+          rule: 'palestine',
+          code: 'israel_named',
+          path: 'title',
+          term: 'إسرائيل',
+          message:
+            'title: names Israel: Lamma knows Palestine only («إسرائيل»)',
+        },
+      ]);
+      expect(h.prisma.quiz.create).not.toHaveBeenCalled();
+
+      const edited = await expectCode(
+        h.service.updateDraft('author', 'q1', { tags: ['كورة', 'israel'] }),
+        BadRequestException,
+        'CONTENT_POLICY',
+      );
+      expect(edited.errors.map((e: { path: string }) => e.path)).toEqual([
+        'tags[1]',
+      ]);
+      // Nobody reviews an edit to a title: a god's name stops it too.
+      await expectCode(
+        h.service.updateDraft('author', 'q1', {
+          description: 'عن زيوس وأبنائه',
+        }),
+        BadRequestException,
+        'CONTENT_POLICY',
+      );
+      expect(h.prisma.$transaction).not.toHaveBeenCalled();
+      await expect(
+        h.service.updateDraft('author', 'q1', { title: 'مدن فلسطين' }),
+      ).resolves.toBeDefined();
+    });
+
+    it('saves a draft document as written: it is reported, and judged at publish', async () => {
+      const h = harness();
+      const doc = asking('ما عاصمة إسرائيل؟');
+      await expect(
+        h.service.createDraft('u1', {
+          title: 'جغرافيا',
+          format: 'CLASSIC',
+          doc,
+        }),
+      ).resolves.toBeDefined();
+      expect(h.prisma.quiz.create).toHaveBeenCalledTimes(1);
+      await expect(
+        h.service.updateDraft('author', 'q1', { doc }),
+      ).resolves.toBeDefined();
+    });
+
+    it('shows the author what the rules find in a draft, before any publish', async () => {
+      const h = harness({
+        doc: asking(
+          'ما عاصمة إسرائيل؟',
+          'قال تعالى: «إنا أعطيناك الكوثر» (الكوثر: 1).',
+        ),
+        quiz: { title: 'كنائس أوروبا' },
+      });
+      const { policy } = await h.service.getDraft('author', 'q1');
+      expect(policy.violations).toEqual([
+        expect.objectContaining({
+          rule: 'palestine',
+          code: 'israel_named',
+          path: 'items[0].prompt.text',
+          itemId: 'i1',
+        }),
+      ]);
+      expect(policy.notes).toEqual([
+        expect.objectContaining({ code: 'other_religion', path: 'title' }),
+      ]);
+      expect(policy.ayahs).toEqual([
+        expect.objectContaining({ path: 'items[0].explanation', itemId: 'i1' }),
+      ]);
+      const clean = await harness().service.getDraft('author', 'q1');
+      expect(clean.policy).toEqual({ violations: [], notes: [], ayahs: [] });
+    });
+
+    it('never publishes a quiz that names Israel, public or private', async () => {
+      for (const visibility of ['public', 'private'] as const) {
+        const h = harness({ doc: asking('ما عاصمة إسرائيل؟'), quiz: draft });
+        const body = await expectCode(
+          h.service.publish('author', 'q1', visibility),
+          BadRequestException,
+          'CONTENT_POLICY',
+        );
+        expect(body.errors).toHaveLength(1);
+        expect(h.prisma.$transaction).not.toHaveBeenCalled();
+      }
+      const admin = harness({ doc: asking('ما عاصمة إسرائيل؟'), quiz: draft });
+      await expectCode(
+        admin.service.publishAsAdmin('q1', 'LAB'),
+        BadRequestException,
+        'CONTENT_POLICY',
+      );
+    });
+
+    it("holds a god's name for the admins, and refuses it where nobody reviews", async () => {
+      const doc = () => asking('من هو زيوس عند الإغريق؟');
+      const queued = harness({ doc: doc(), quiz: draft });
+      await queued.service.publish('author', 'q1');
+      const data = quizUpdate(queued);
+      expect(data.status).toBe('REVIEW');
+      expect(data.reviewNotes.verdict).toBe('flag');
+      expect(data.reviewNotes.policy.violations).toEqual([
+        expect.objectContaining({ rule: 'religion', code: 'other_god' }),
+      ]);
+      expect(typeof data.reviewNotes.policy.checkedAt).toBe('string');
+
+      const privately = harness({ doc: doc(), quiz: draft });
+      await expectCode(
+        privately.service.publish('author', 'q1', 'private'),
+        BadRequestException,
+        'CONTENT_POLICY',
+      );
+      const ownAdmin = harness({
+        doc: doc(),
+        quiz: draft,
+        user: { isGuest: false, country: 'EG', trustLevel: 3, isAdmin: true },
+      });
+      await expectCode(
+        ownAdmin.service.publish('author', 'q1'),
+        BadRequestException,
+        'CONTENT_POLICY',
+      );
+      const picked = harness({ doc: doc(), quiz: { status: 'FEATURED' } });
+      await expectCode(
+        picked.service.publish('author', 'q1'),
+        BadRequestException,
+        'CONTENT_POLICY',
+      );
+      const house = harness({ doc: doc(), quiz: draft });
+      await expectCode(
+        house.service.publishAsAdmin('q1', 'UNLISTED'),
+        BadRequestException,
+        'CONTENT_POLICY',
+      );
+    });
+
+    it('leaves a doubtful word to the admins without flagging it', async () => {
+      const h = harness({
+        doc: asking('في أي مدينة تقع كنيسة نوتردام؟'),
+        quiz: draft,
+      });
+      await h.service.publish('author', 'q1');
+      const { reviewNotes } = quizUpdate(h);
+      expect(reviewNotes.verdict).toBeUndefined();
+      expect(reviewNotes.policy.violations).toEqual([]);
+      expect(reviewNotes.policy.notes).toEqual([
+        expect.objectContaining({ code: 'other_religion', term: 'كنيسة' }),
+      ]);
+      // A private pack and an admin's own quiz pass, and keep their notes as they were.
+      const privately = harness({
+        doc: asking('في أي مدينة تقع كنيسة نوتردام؟'),
+        quiz: draft,
+      });
+      await privately.service.publish('author', 'q1', 'private');
+      expect(quizUpdate(privately).status).toBe('PRIVATE');
+      expect(quizUpdate(privately).reviewNotes).toBeUndefined();
+    });
+
+    it('writes a clean report for the admins too, so old notes never describe new questions', async () => {
+      const h = harness({ quiz: draft });
+      await h.service.publish('author', 'q1');
+      expect(quizUpdate(h).reviewNotes).toEqual({
+        policy: {
+          violations: [],
+          notes: [],
+          checkedAt: expect.any(String),
+        },
+      });
+    });
+
+    it('flags a quote given as Quran that is not the mushaf', async () => {
+      const h = harness({
+        doc: asking('سؤال', 'قال تعالى: «هذا كلام ليس من المصحف أبدا».'),
+        quiz: draft,
+      });
+      await h.service.publish('author', 'q1');
+      const { reviewNotes } = quizUpdate(h);
+      expect(reviewNotes.verdict).toBe('flag');
+      expect(reviewNotes.policy.notes).toEqual([
+        expect.objectContaining({ rule: 'ayah', code: 'ayah_unmatched' }),
+      ]);
+    });
+
+    it('publishes an ayah with its tashkil, in the version it freezes and in the next draft', async () => {
+      const h = harness({
+        doc: asking('في أي سورة جاء قوله تعالى: «إنا أعطيناك الكوثر»؟'),
+        quiz: { ...draft, category: { slug: 'religion' } },
+      });
+      await h.service.publish('author', 'q1', 'private');
+      const sealed = (h.prisma.quizVersion.update as jest.Mock).mock.calls[0][0]
+        .data;
+      const next = (h.prisma.quizVersion.create as jest.Mock).mock.calls[0][0]
+        .data;
+      const written = sealed.doc.items[0].prompt.text as string;
+      expect(written).not.toBe(h.doc.items[0].prompt.text);
+      expect(written.replace(/[\u064B-\u0652\u0670]/g, '')).toBe(
+        h.doc.items[0].prompt.text,
+      );
+      expect(next.doc).toEqual(sealed.doc);
+      // Marks never change what players may type.
+      expect(sealed.answerKeys.items.i1).toHaveLength(
+        computeAnswerKeys(h.doc).items.i1.length,
+      );
+    });
+
+    it('reads a private pack again when it goes public', async () => {
+      const named = harness({
+        doc: asking('ما عاصمة إسرائيل؟'),
+        quiz: { status: 'PRIVATE', publishedAt: null },
+      });
+      await expectCode(
+        named.service.setVisibility('author', 'q1', 'public'),
+        BadRequestException,
+        'CONTENT_POLICY',
+      );
+      expect(named.prisma.quiz.update).not.toHaveBeenCalled();
+
+      const god = harness({
+        doc: asking('من هو زيوس عند الإغريق؟'),
+        quiz: { status: 'PRIVATE', publishedAt: null },
+      });
+      await god.service.setVisibility('author', 'q1', 'public');
+      expect(quizUpdate(god)).toMatchObject({
+        status: 'REVIEW',
+        reviewNotes: { verdict: 'flag' },
+      });
+
+      const admins = harness({
+        doc: asking('من هو زيوس عند الإغريق؟'),
+        quiz: { status: 'PRIVATE', publishedAt: null },
+        user: { isGuest: false, country: 'EG', trustLevel: 3, isAdmin: true },
+      });
+      await expectCode(
+        admins.service.setVisibility('author', 'q1', 'public'),
+        BadRequestException,
+        'CONTENT_POLICY',
+      );
+    });
+
+    it('adds no alias that breaks a rule', async () => {
+      const doc = fixture('classic-1');
+      doc.items[0].answer = { canonical: 'فلسطين', aliases: [] };
+      const h = harness({ doc, aiAvailable: true });
+      h.ai.generateJson.mockResolvedValueOnce({
+        data: { accepted: true, reason: 'same land', alias: 'إسرائيل' },
+      });
+      await expect(
+        h.service.dispute('p', 'q1', { itemId: 'i1', typed: 'اسرائيل' }),
+      ).resolves.toMatchObject({ accepted: false, alias: null });
+      expect(h.prisma.quizVersion.update).not.toHaveBeenCalled();
+      expect(h.audit.log).toHaveBeenCalledWith(
+        expect.objectContaining({ action: 'quiz.dispute_rejected' }),
+      );
     });
   });
 

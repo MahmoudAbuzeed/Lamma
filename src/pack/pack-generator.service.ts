@@ -18,6 +18,7 @@ import {
 import { DRAFT_SYSTEM, draftUserPrompt } from '../studio/ai-draft.prompts';
 import { coerceDraft, contentHash } from '../studio/draft-coerce';
 import { hijriMonthDay } from '../gamification/badge.service';
+import { quranIndex } from '../content-policy/quran-corpus';
 import { PackLimitsService } from './pack-limits.service';
 import {
   ThemeCandidate,
@@ -30,6 +31,7 @@ import {
 import {
   VerifierVerdict,
   applyVerdict,
+  contentRuleProblems,
   structuralProblems,
   validateThemePick,
 } from './pack-guard';
@@ -341,6 +343,7 @@ export class PackGeneratorService {
         const pick = validateThemePick(
           data,
           prep.candidates.map((c) => c.subcategoryId),
+          quranIndex(),
         );
         if (pick) {
           theme = prep.candidates.find(
@@ -514,7 +517,7 @@ export class PackGeneratorService {
             lang: pack.lang,
             difficulty,
             inputKinds,
-            instructions: packGenerationInstructions(theme.nameEn),
+            instructions: packGenerationInstructions(theme.nameEn, lastProblem),
           }),
           tier: 'standard',
           maxTokens: PACK_TOKENS.generate,
@@ -534,6 +537,7 @@ export class PackGeneratorService {
         : [
             ...validateDocumentSemantics(coerced),
             ...structuralProblems(coerced),
+            ...contentRuleProblems({ doc: coerced, title }, quranIndex()),
           ];
       if (problems.length) {
         lastProblem = `invalid: ${problems[0]}`;

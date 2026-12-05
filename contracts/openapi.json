@@ -648,6 +648,116 @@
         ]
       }
     },
+    "/api/auth/phone/countries": {
+      "get": {
+        "operationId": "AuthController_phoneCountries",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Phone sign-in: the countries a number may be from, with dial codes and names",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/phone/start": {
+      "post": {
+        "operationId": "AuthController_phoneStart",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneStartDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Phone sign-in: sends a 6-digit code to the number over WhatsApp",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/auth/phone/verify": {
+      "post": {
+        "operationId": "AuthController_phoneVerify",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneVerifyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Confirm the code; signs in, or creates the account for a new number",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/api/auth/forgot-password": {
       "post": {
         "operationId": "AuthController_forgotPassword",
@@ -8880,6 +8990,14 @@
         "properties": {}
       },
       "AppleMobileDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "PhoneStartDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "PhoneVerifyDto": {
         "type": "object",
         "properties": {}
       },

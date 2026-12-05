@@ -51,8 +51,8 @@ export class FakeMailService {
   sendAccountDeletedEmail(to: string, _name: string, locale?: unknown) {
     return this.push({ kind: 'deleted', to, locale });
   }
-  sendNewUserNotificationEmail(user: { email?: string }) {
-    return this.push({ kind: 'new-user', to: user.email ?? '' });
+  sendNewUserNotificationEmail(user: { email?: string; phone?: string }) {
+    return this.push({ kind: 'new-user', to: user.email ?? user.phone ?? '' });
   }
 
   /** Most recent code of a kind sent to an address; waits briefly because sends run in the background. */

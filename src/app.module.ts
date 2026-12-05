@@ -13,6 +13,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { RedisModule } from './redis/redis.module';
 import { FeatureFlagModule } from './feature-flag/feature-flag.module';
 import { MailModule } from './mail/mail.module';
+import { PhoneCodeModule } from './phone-code/phone-code.module';
 import { AuditModule } from './audit/audit.module';
 import { AuthModule } from './auth/auth.module';
 import { JsonSchemaModule } from './common/schema/json-schema.module';
@@ -90,6 +91,7 @@ import { AppController } from './app.controller';
     PushModule,
     FeatureFlagModule,
     MailModule,
+    PhoneCodeModule,
     AuditModule,
     AuthModule,
     JsonSchemaModule,

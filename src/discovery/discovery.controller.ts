@@ -13,6 +13,7 @@ import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { Lang, OptionalLang, SUPPORTED_LOCALES } from '../i18n';
 import type { Locale } from '../i18n';
 import { isDifficultyLevel } from '../mode/difficulty';
+import { canonicalCountry } from '../content-policy/palestine';
 
 const LANG_QUERY = {
   name: 'lang',
@@ -67,7 +68,7 @@ export class DiscoveryController {
     @Query('country') country?: string,
     @CurrentUser('id') userId?: string,
   ) {
-    let c = country?.toUpperCase() ?? null;
+    let c = canonicalCountry(country) ?? null;
     if (!c && userId) {
       const u = await this.prisma.user.findUnique({
         where: { id: userId },

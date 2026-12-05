@@ -2,6 +2,7 @@ import {
   FeatureFlagController,
   VOICE_CALLS_FLAG,
 } from './feature-flag.controller';
+import { PHONE_AUTH_FLAG } from '../phone-code/phone-code.service';
 
 const row = (key: string, enabled: boolean, category = 'modules') => ({
   id: `id-${key}`,
@@ -15,10 +16,15 @@ const row = (key: string, enabled: boolean, category = 'modules') => ({
 });
 
 describe('FeatureFlagController', () => {
-  const make = (rows: ReturnType<typeof row>[], livekit: boolean) =>
+  const make = (
+    rows: ReturnType<typeof row>[],
+    livekit: boolean,
+    canSendCodes = false,
+  ) =>
     new FeatureFlagController(
       { getAll: jest.fn().mockResolvedValue(rows) } as never,
       { isConfigured: () => livekit } as never,
+      { canSend: () => canSendCodes } as never,
     );
 
   it('lists the stored flags with key, enabled, label and category only', async () => {
@@ -44,7 +50,7 @@ describe('FeatureFlagController', () => {
     'adds voice_calls, on only where LiveKit is configured (configured: %s)',
     async (livekit, enabled) => {
       const res = await make([row('rooms', true)], livekit).getAll();
-      expect(res).toHaveLength(2);
+      expect(res).toHaveLength(3);
       expect(res[1]).toEqual({
         key: VOICE_CALLS_FLAG,
         enabled,
@@ -74,7 +80,45 @@ describe('FeatureFlagController', () => {
           category: 'modules',
         },
       ]);
-      expect(res).toHaveLength(2);
+      expect(res).toHaveLength(3);
+    },
+  );
+
+  // Every code is paid for, so unlike voice_calls a missing row is off.
+  it.each([true, false])(
+    'adds phone_auth as off when no row is stored (codes can be sent: %s)',
+    async (canSend) => {
+      const res = await make([row('rooms', true)], true, canSend).getAll();
+      expect(res[2]).toEqual({
+        key: PHONE_AUTH_FLAG,
+        enabled: false,
+        label: 'Phone sign-in (code sender configured)',
+        category: 'modules',
+      });
+    },
+  );
+
+  it.each([
+    [true, true, true],
+    [true, false, false],
+    [false, true, false],
+    [false, false, false],
+  ])(
+    'a stored phone_auth row %s where codes can be sent %s reads %s, once and in its place',
+    async (stored, canSend, enabled) => {
+      const res = await make(
+        [row(PHONE_AUTH_FLAG, stored), row('rooms', true)],
+        true,
+        canSend,
+      ).getAll();
+      expect(res[0]).toEqual({
+        key: PHONE_AUTH_FLAG,
+        enabled,
+        label: `Label ${PHONE_AUTH_FLAG}`,
+        category: 'modules',
+      });
+      expect(res.filter((f) => f.key === PHONE_AUTH_FLAG)).toHaveLength(1);
+      expect(res).toHaveLength(3);
     },
   );
 });

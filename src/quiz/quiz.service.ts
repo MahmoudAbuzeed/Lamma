@@ -75,6 +75,20 @@ import {
   type QuizVisibility,
 } from './dto/quiz.dto';
 import { coded, DEFAULT_LOCALE, Locale, localeLabel, t } from '../i18n';
+import {
+  CONTENT_RULES_PROMPT,
+  checkContent,
+  isQuranicCategory,
+} from '../content-policy/content-policy';
+import {
+  type PolicyReport,
+  policyFlags,
+  policyNotes,
+  policyReport,
+  refusedViolations,
+} from '../content-policy/policy-report';
+import type { QuizMeta } from '../content-policy/policy-text';
+import { quranIndex } from '../content-policy/quran-corpus';
 import { recordServerEvent } from '../analytics/server-events';
 
 const DISPUTES_PER_DAY = 20;
@@ -93,7 +107,21 @@ const LEADERBOARD_ORDER: Prisma.LeaderboardEntryOrderByWithRelationInput[] = [
   { id: 'asc' },
 ];
 
-const REFEREE_SYSTEM = `You are the referee of a trivia game. A player typed an answer that the matcher did not accept. Decide whether it should count as correct for the canonical answer. Accept: transliterations between Arabic and Latin script, alternative official or widely used names and nicknames, dialect spellings, unambiguous misspellings, a missing or extra article or title. Reject: a different entity, an answer that is only partly right, an answer that could mean several things, or a guess that merely shares letters. The input gives quizLang (the language of the quiz) and replyLang (the language of the player). Reply with JSON only: {"accepted":true|false,"reason":"short reason written in replyLang","alias":"the typed answer cleaned up, when accepted"}.`;
+const REFEREE_SYSTEM = `You are the referee of a trivia game. A player typed an answer that the matcher did not accept. Decide whether it should count as correct for the canonical answer. Accept: transliterations between Arabic and Latin script, alternative official or widely used names and nicknames, dialect spellings, unambiguous misspellings, a missing or extra article or title. Reject: a different entity, an answer that is only partly right, an answer that could mean several things, or a guess that merely shares letters. The input gives quizLang (the language of the quiz) and replyLang (the language of the player). Reply with JSON only: {"accepted":true|false,"reason":"short reason written in replyLang","alias":"the typed answer cleaned up, when accepted"}.
+
+${CONTENT_RULES_PROMPT}
+They bind what you write: an answer that breaks them is rejected, and no alias or reason you return does.`;
+
+/** What the content rules read of a quiz besides its document. */
+const POLICY_META_SELECT = {
+  title: true,
+  description: true,
+  tags: true,
+  category: { select: { slug: true } },
+  subcategory: { select: { slug: true } },
+} satisfies Prisma.QuizSelect;
+
+type PolicyMeta = Prisma.QuizGetPayload<{ select: typeof POLICY_META_SELECT }>;
 
 export const PUBLIC_STATUSES: QuizStatus[] = [
   'LAB',
@@ -215,6 +243,66 @@ export class QuizService {
     return typed;
   }
 
+  // ─── Content rules ────────────────────────────────────────────────
+
+  /**
+   * A quiz under Lamma's content rules (`src/content-policy`): what was
+   * found, and its document with every ayah written as the mushaf writes it.
+   */
+  private policyOf(quiz: PolicyMeta, doc?: QuizDocument) {
+    const result = checkContent(
+      {
+        doc,
+        title: quiz.title,
+        description: quiz.description,
+        tags: quiz.tags,
+        quranic: isQuranicCategory(quiz.category?.slug, quiz.subcategory?.slug),
+      },
+      quranIndex(),
+    );
+    return { report: policyReport(result), doc: result.doc ?? doc };
+  }
+
+  /**
+   * Throws 400 for the findings that stop a publish. `reviewed`: the quiz
+   * goes to the admins' queue before any player sees it.
+   */
+  private assertPolicy(
+    report: Pick<PolicyReport, 'violations'>,
+    reviewed: boolean,
+  ) {
+    const refused = refusedViolations(report, reviewed);
+    if (refused.length)
+      throw new BadRequestException(
+        coded('CONTENT_POLICY', undefined, { errors: refused }),
+      );
+  }
+
+  /**
+   * A title, a description and tags are live the moment they are saved, with
+   * no publish and no review between: anything certain is refused here.
+   */
+  private assertMetaPolicy({ title, description, tags }: QuizMeta) {
+    // Only these three: a draft's document is reported, and judged at publish.
+    const { blocked } = checkContent(
+      { title, description, tags },
+      quranIndex(),
+    );
+    this.assertPolicy(
+      policyReport({ blocked, review: [], changes: [] }),
+      false,
+    );
+  }
+
+  /** The admins' notes of a quiz entering their queue: what the rules found, flagged when certain. */
+  private reviewNotesOf(report: PolicyReport): Prisma.InputJsonValue {
+    const policy = policyNotes(report, new Date());
+    return {
+      policy,
+      ...(policyFlags(policy) && { verdict: 'flag' }),
+    } as unknown as Prisma.InputJsonValue;
+  }
+
   // ─── Studio: drafts and publishing ────────────────────────────────
 
   /** `asAdmin`: an admin making a house pack, which no studio flag holds back. */
@@ -225,6 +313,7 @@ export class QuizService {
   ) {
     if (!opts.asAdmin && !this.flags.isEnabled('studio'))
       throw new ForbiddenException(coded('STUDIO_OFF'));
+    this.assertMetaPolicy(dto);
     const doc = dto.doc
       ? this.validateDocumentLoose(dto.doc, dto.format)
       : emptyDocument(dto.format);
@@ -287,6 +376,7 @@ export class QuizService {
         publishedVersion: true,
         publishedAt: true,
         collaborators: { select: { userId: true } },
+        ...POLICY_META_SELECT,
       },
     });
     if (!quiz || quiz.status === 'REMOVED')
@@ -316,11 +406,17 @@ export class QuizService {
       draftVersion: quiz.draftVersion,
       doc,
       problems: validateDocumentSemantics(doc),
+      policy: this.policyOf(quiz, doc).report,
     };
   }
 
   async updateDraft(userId: string, quizId: string, dto: UpdateDraftDto) {
     const quiz = await this.editable(userId, quizId);
+    this.assertMetaPolicy({
+      title: dto.title,
+      description: dto.description,
+      tags: dto.tags,
+    });
     const doc = dto.doc
       ? this.validateDocumentLoose(dto.doc, quiz.format)
       : undefined;
@@ -365,24 +461,31 @@ export class QuizService {
     return this.getDraft(userId, quizId);
   }
 
-  /** The draft a publish freezes, checked in full. */
-  private async publishableDraft(quiz: {
-    id: string;
-    format: QuizFormat;
-    draftVersion: number;
-  }) {
+  /**
+   * The draft a publish freezes, checked in full. The document comes back
+   * with its ayahs vowelled; a quiz that names Israel never gets this far.
+   */
+  private async publishableDraft(
+    quiz: {
+      id: string;
+      format: QuizFormat;
+      draftVersion: number;
+    } & PolicyMeta,
+  ) {
     const version = await this.prisma.quizVersion.findUnique({
       where: {
         quizId_version: { quizId: quiz.id, version: quiz.draftVersion },
       },
     });
     if (!version) throw new BadRequestException(coded('NOTHING_TO_PUBLISH'));
-    const doc = this.validateDocument(version.doc, quiz.format);
+    const written = this.validateDocument(version.doc, quiz.format);
     // The schema already demands one item; extras alone leave nothing to
     // score and a live match refuses them with the same code.
-    if (!doc.items.some((i) => !i.extra))
+    if (!written.items.some((i) => !i.extra))
       throw new BadRequestException(coded('QUIZ_HAS_NO_ITEMS'));
-    return { version, doc };
+    const { report, doc } = this.policyOf(quiz, written);
+    this.assertPolicy(report, true);
+    return { version, doc: doc!, report };
   }
 
   /** Freezes the draft as the published version and opens the next draft. */
@@ -392,6 +495,7 @@ export class QuizService {
     doc: QuizDocument,
     status: QuizStatus,
     goesPublic: boolean,
+    report: PolicyReport,
   ) {
     const keys = computeAnswerKeys(doc);
     const next = quiz.draftVersion + 1;
@@ -399,6 +503,7 @@ export class QuizService {
       this.prisma.quizVersion.update({
         where: { id: versionId },
         data: {
+          doc: doc as unknown as Prisma.InputJsonValue,
           answerKeys: keys as unknown as Prisma.InputJsonValue,
           publishedAt: new Date(),
           itemCount: doc.items.length,
@@ -421,6 +526,11 @@ export class QuizService {
           itemCount: doc.items.length,
           estimatedSeconds: estimateSeconds(doc),
           ...(!quiz.publishedAt && goesPublic && { publishedAt: new Date() }),
+          // The notes of the version before say nothing of this one; the AI
+          // pre-review adds its own beside these.
+          ...(status === 'REVIEW' && {
+            reviewNotes: this.reviewNotesOf(report),
+          }),
         },
       }),
     ]);
@@ -428,7 +538,7 @@ export class QuizService {
 
   async publish(userId: string, quizId: string, visibility?: QuizVisibility) {
     const quiz = await this.editable(userId, quizId);
-    const { version, doc } = await this.publishableDraft(quiz);
+    const { version, doc, report } = await this.publishableDraft(quiz);
 
     // A private pack is published for its author's rooms only: no review, no
     // quota and no publishedAt (that date marks going public).
@@ -452,7 +562,8 @@ export class QuizService {
     )
       status = (await this.listsWithoutReview(userId)) ? 'LAB' : 'REVIEW';
 
-    await this.commitPublish(quiz, version.id, doc, status, !goPrivate);
+    this.assertPolicy(report, status === 'REVIEW');
+    await this.commitPublish(quiz, version.id, doc, status, !goPrivate, report);
     if (!goPrivate)
       void this.gamification.onPublish(userId).catch(() => undefined);
     if (status === 'REVIEW')
@@ -477,17 +588,27 @@ export class QuizService {
         status: true,
         draftVersion: true,
         publishedAt: true,
+        ...POLICY_META_SELECT,
       },
     });
     if (!quiz || quiz.status === 'REMOVED')
       throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
-    const { version, doc } = await this.publishableDraft(quiz);
+    const { version, doc, report } = await this.publishableDraft(quiz);
+    // Nobody reads a quiz after the admin who publishes it.
+    this.assertPolicy(report, false);
     const picked =
       quiz.status === 'CURATOR_PICK' ||
       quiz.status === 'EDITOR_PICK' ||
       quiz.status === 'FEATURED';
     const next: QuizStatus = status === 'LAB' && picked ? quiz.status : status;
-    await this.commitPublish(quiz, version.id, doc, next, next !== 'PRIVATE');
+    await this.commitPublish(
+      quiz,
+      version.id,
+      doc,
+      next,
+      next !== 'PRIVATE',
+      report,
+    );
     return {
       id: quiz.id,
       previousStatus: quiz.status,
@@ -548,11 +669,24 @@ export class QuizService {
     const status: QuizStatus = (await this.listsWithoutReview(userId))
       ? 'LAB'
       : 'REVIEW';
+    // A pack published before a rule existed is read again on its way out.
+    const live = await this.prisma.quizVersion.findUnique({
+      where: { quizId_version: { quizId, version: quiz.publishedVersion } },
+      select: { doc: true },
+    });
+    const { report } = this.policyOf(
+      quiz,
+      live?.doc as unknown as QuizDocument | undefined,
+    );
+    this.assertPolicy(report, status === 'REVIEW');
     await this.prisma.quiz.update({
       where: { id: quizId },
       data: {
         status,
         ...(!quiz.publishedAt && { publishedAt: new Date() }),
+        ...(status === 'REVIEW' && {
+          reviewNotes: this.reviewNotesOf(report),
+        }),
       },
     });
     void this.gamification.onPublish(userId).catch(() => undefined);
@@ -1614,6 +1748,12 @@ export class QuizService {
       } catch (err) {
         this.logger.warn(`dispute AI skipped: ${(err as Error).message}`);
       }
+    }
+    // An answer players then see beside the question: it keeps the rules too.
+    if (alias && checkContent({ title: alias }, quranIndex()).blocked.length) {
+      accepted = false;
+      source = 'rules';
+      reason = t(locale, 'referee.rejected');
     }
     if (!accepted || !alias) {
       void this.audit.log({

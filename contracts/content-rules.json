@@ -1,0 +1,135 @@
+{
+  "$comment": "Written by `npm run contracts:export` from src/content-policy. Not edited by hand.",
+  "palestine": {
+    "country": "PS",
+    "names": {
+      "ar": "فلسطين",
+      "en": "Palestine"
+    },
+    "countryAliases": {
+      "IL": "PS"
+    },
+    "blockedRegionIds": [
+      "IL",
+      "ISR"
+    ],
+    "blockedRegionPrefix": "IL-"
+  },
+  "ayah": {
+    "marks": [
+      "U+064B",
+      "U+064C",
+      "U+064D",
+      "U+064E",
+      "U+064F",
+      "U+0650",
+      "U+0651",
+      "U+0652",
+      "U+0670"
+    ],
+    "source": {
+      "name": "Tanzil Quran Text (Simple Plain, version 1.1)",
+      "url": "https://tanzil.net",
+      "license": "Creative Commons Attribution 3.0"
+    }
+  },
+  "error": {
+    "code": "CONTENT_POLICY",
+    "status": 400,
+    "rules": [
+      "palestine",
+      "religion",
+      "ayah"
+    ],
+    "codes": {
+      "israel_named": {
+        "rule": "palestine",
+        "label": {
+          "ar-EG": "لمّة ما تعرفش غير فلسطين: الاسم ده ما بيتكتبش.",
+          "ar": "لمّة لا تعرف إلا فلسطين: هذا الاسم لا يُكتب.",
+          "en": "Lamma knows Palestine only: this name is not written."
+        }
+      },
+      "israel_region": {
+        "rule": "palestine",
+        "label": {
+          "ar-EG": "المنطقة دي ما بتترسمش على خرايط لمّة: الأرض اسمها فلسطين.",
+          "ar": "هذه المنطقة لا تُرسم على خرائط لمّة: الأرض اسمها فلسطين.",
+          "en": "Lamma's maps do not draw this region: the land is Palestine."
+        }
+      },
+      "israel_implied": {
+        "rule": "palestine",
+        "label": {
+          "ar-EG": "ممكن يخالف قاعدة «فلسطين وبس». هيتراجع.",
+          "ar": "قد يخالف قاعدة «فلسطين فقط». سيُراجَع.",
+          "en": "May break the Palestine-only rule. It will be reviewed."
+        }
+      },
+      "other_god": {
+        "rule": "religion",
+        "label": {
+          "ar-EG": "فيه ذكر لإله غير الله.",
+          "ar": "فيه ذكر لإله غير الله.",
+          "en": "Names or speaks of a god other than Allah."
+        }
+      },
+      "other_feast": {
+        "rule": "religion",
+        "label": {
+          "ar-EG": "عيد أو مناسبة مش إسلامية.",
+          "ar": "عيد أو مناسبة غير إسلامية.",
+          "en": "A feast or festive day that is not Islamic."
+        }
+      },
+      "other_scripture": {
+        "rule": "religion",
+        "label": {
+          "ar-EG": "كتاب مقدس لديانة تانية.",
+          "ar": "كتاب مقدس لديانة أخرى.",
+          "en": "Another religion's scripture."
+        }
+      },
+      "other_religion": {
+        "rule": "religion",
+        "label": {
+          "ar-EG": "ممكن يكون عن ديانة غير الإسلام. هيتراجع.",
+          "ar": "قد يكون عن ديانة غير الإسلام. سيُراجَع.",
+          "en": "May be about a religion other than Islam. It will be reviewed."
+        }
+      },
+      "ayah_unmatched": {
+        "rule": "ayah",
+        "label": {
+          "ar-EG": "مكتوب على إنه قرآن، بس مش نص المصحف.",
+          "ar": "مكتوب على أنه قرآن، وليس نص المصحف.",
+          "en": "Given as Quran, but not the wording of the mushaf."
+        }
+      },
+      "ayah_ambiguous": {
+        "rule": "ayah",
+        "label": {
+          "ar-EG": "الكلمات دي في المصحف بأكتر من تشكيل: اكتب اسم السورة ورقم الآية.",
+          "ar": "هذه الكلمات في المصحف بأكثر من تشكيل: اذكر السورة ورقم الآية.",
+          "en": "These words stand in the mushaf with different vowels: name the surah and the ayah."
+        }
+      },
+      "ayah_citation": {
+        "rule": "ayah",
+        "label": {
+          "ar-EG": "اسم السورة أو رقم الآية مش مكان الكلام ده.",
+          "ar": "السورة أو رقم الآية المذكور ليس موضع هذه الكلمات.",
+          "en": "The surah or ayah number given is not where these words stand."
+        }
+      },
+      "ayah_mixed_choices": {
+        "rule": "ayah",
+        "label": {
+          "ar-EG": "اختيار منهم آية واختيار لأ: خلّي كل الاختيارات آيات، أو ولا واحد.",
+          "ar": "أحد الاختيارات آية وآخر ليس آية: اجعلها كلها آيات، أو لا تجعل أيًّا منها.",
+          "en": "One choice is an ayah and another is not: make every choice a real ayah, or none."
+        }
+      }
+    }
+  }
+}

@@ -26,6 +26,63 @@ describe('envValidationSchema', () => {
       MEDIA_DRIVER: 'auto',
       LOCAL_MEDIA_DIR: '.data/media',
       S3_REGION: 'us-east-1',
+      WHATSAPP_OTP_LANG_AR: 'ar',
+      WHATSAPP_OTP_LANG_EN: 'en',
+      WHATSAPP_GRAPH_VERSION: 'v26.0',
+      PHONE_AUTH_COUNTRIES: 'EG',
+      PHONE_CODE_DAILY_GLOBAL_LIMIT: 500,
+      PHONE_CODE_MAX_PER_IP_24H: 30,
+    });
+  });
+
+  describe('phone sign-in', () => {
+    it('falls back to the defaults for settings left empty', () => {
+      const { error, value } = validate({
+        WHATSAPP_ACCESS_TOKEN: '',
+        WHATSAPP_PHONE_NUMBER_ID: '',
+        WHATSAPP_OTP_TEMPLATE: '',
+        WHATSAPP_OTP_LANG_AR: '',
+        WHATSAPP_OTP_LANG_EN: '',
+        WHATSAPP_GRAPH_VERSION: '',
+        PHONE_AUTH_COUNTRIES: '',
+      });
+      expect(error).toBeUndefined();
+      expect(value).toMatchObject({
+        WHATSAPP_OTP_LANG_AR: 'ar',
+        WHATSAPP_OTP_LANG_EN: 'en',
+        WHATSAPP_GRAPH_VERSION: 'v26.0',
+        PHONE_AUTH_COUNTRIES: 'EG',
+      });
+    });
+
+    it('accepts a list of countries, a sending ceiling of zero and numbers as strings', () => {
+      const { error, value } = validate({
+        PHONE_AUTH_COUNTRIES: 'EG, sa,AE',
+        PHONE_CODE_DAILY_GLOBAL_LIMIT: '0',
+        PHONE_CODE_MAX_PER_IP_24H: '50',
+        WHATSAPP_GRAPH_VERSION: 'v25.0',
+      });
+      expect(error).toBeUndefined();
+      expect(value.PHONE_AUTH_COUNTRIES).toBe('EG, sa,AE');
+      expect(value.PHONE_CODE_DAILY_GLOBAL_LIMIT).toBe(0);
+      expect(value.PHONE_CODE_MAX_PER_IP_24H).toBe(50);
+    });
+
+    it('accepts * for every country', () => {
+      const { error, value } = validate({ PHONE_AUTH_COUNTRIES: ' * ' });
+      expect(error).toBeUndefined();
+      expect(value.PHONE_AUTH_COUNTRIES).toBe(' * ');
+    });
+
+    it.each([
+      ['a country name', { PHONE_AUTH_COUNTRIES: 'Egypt' }],
+      ['* inside a list', { PHONE_AUTH_COUNTRIES: 'EG,*' }],
+      ['a list with a gap', { PHONE_AUTH_COUNTRIES: 'EG,,SA' }],
+      ['a negative ceiling', { PHONE_CODE_DAILY_GLOBAL_LIMIT: -1 }],
+      ['a per-IP limit of zero', { PHONE_CODE_MAX_PER_IP_24H: 0 }],
+      ['a Graph version without its v', { WHATSAPP_GRAPH_VERSION: '26.0' }],
+    ])('rejects %s', (_label, env) => {
+      expect(validate(env).error).toBeDefined();
     });
   });
 

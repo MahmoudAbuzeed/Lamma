@@ -30,7 +30,7 @@ import {
 import { StorageDriver, storageFromSettings } from './storage';
 import { coded, t } from '../i18n';
 
-const MODERATION_SYSTEM = `You moderate images uploaded to a trivia app used by teens and families in Egypt and the Gulf. Reply with JSON only: {"safe":true|false,"categories":["nudity"|"sexual"|"violence"|"gore"|"hate"|"drugs"|"weapons"|"self_harm"|"other"],"tags":["3-6 short descriptive tags"],"reason":"one line"}. "safe" is false for sexual content or nudity, graphic violence or gore, hateful symbols, drug use or self-harm. Film and series stills, sports, logos, maps, food, animals, places and ordinary people are safe.`;
+const MODERATION_SYSTEM = `You moderate images uploaded to a trivia app used by teens and families in Egypt and the Gulf. Reply with JSON only: {"safe":true|false,"categories":["nudity"|"sexual"|"violence"|"gore"|"hate"|"drugs"|"weapons"|"self_harm"|"policy"|"other"],"tags":["3-6 short descriptive tags"],"reason":"one line"}. "safe" is false for sexual content or nudity, graphic violence or gore, hateful symbols, drug use or self-harm. Film and series stills, sports, logos, maps, food, animals, places and ordinary people are safe. "safe" is also false, with the category "policy", for the flag of Israel, a map or a sign that carries its name, a depiction of a god or an idol, and a picture of another religion's worship or of its feasts (a Christmas tree, a nativity scene); a building alone (a church, a cathedral, a temple seen as a landmark) is safe, and so is the land's map labelled Palestine.`;
 
 const MAX_BYTES: Record<MediaKind, number> = {
   IMAGE: 10 * 1024 * 1024,

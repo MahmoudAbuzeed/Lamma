@@ -20,6 +20,7 @@ Read in this order when starting a session: `docs/TODO.md` (what is done and wha
 | Audio/video | LiveKit (tokens, RoomServiceClient, webhooks); dev server in docker compose |
 | AI / speech | Anthropic SDK (Sonnet 5.5 standard, Haiku 5.5 light, vision), Azure Speech TTS/STT; everything degrades to 503 / "skipped" without keys |
 | Media | `sharp` + ffmpeg in a BullMQ worker; `MEDIA_DRIVER=local` (default locally) or S3 |
+| Phone codes | Meta WhatsApp Cloud API (authentication template) behind `PhoneCodeTransport`; logged without keys, 503 in production |
 | Payments | RevenueCat + Paymob providers behind a registry, fail-closed flags |
 
 ## Run and verify
@@ -29,13 +30,15 @@ nvm use 20.20.2
 docker compose up -d postgres redis livekit      # ports 5434, 6380, 7880; s3mock only under `--profile s3`
 cp .env.example .env && npm run gen:jwt-keys >> .env && echo SEED_DEV_USERS=true >> .env
 set -a && . ./.env && set +a
-npx prisma migrate dev && npm run db:seed        # seeds taxonomy, modes, 140 badges, 50 golden fixtures, dev users
+npx prisma migrate dev && npm run db:seed        # seeds taxonomy, modes, 138 badges, the launch catalogue, dev users
 npx nest start                                   # http://localhost:3100/api, Swagger at /api/docs
 ```
 
 Dev users (password `Passw0rd!`): `admin@dev.local`, `tester1@dev.local`, `tester2@dev.local`,
 `tester3@dev.local`. OTP and reset codes are logged (`[MAIL-DRY]`) when neither `RESEND_API_KEY`
 nor `SMTP_HOST` is set, and always for addresses that cannot receive mail (`*.local`, `*.test`, …).
+Phone sign-in codes are logged (`[PHONE-DRY] … code=`) when the three `WHATSAPP_*` keys are not
+set; the `phone_auth` flag is seeded off (`PUT /api/admin/feature-flags/phone_auth { "enabled": true }`).
 
 Checks before handing anything over (all green as of 2026-11-03):
 
@@ -52,7 +55,8 @@ Tests, three layers, all in CI:
   advisory locks, raw-SQL leaderboards, badge metrics, league finalize, BullMQ.
 - **E2E** `test/e2e/*.e2e-spec.ts`: the full AppModule in-process (`createTestApp` in
   `test/kit/app.ts`, same `configureApp` pipeline as `main.ts`) with supertest and socket.io-client;
-  mail, AI and Google/Apple verifiers are fakes (`test/kit/fakes/`). Every file exports `COVERS`
+  mail, phone codes, AI and Google/Apple verifiers are fakes (`test/kit/fakes/`; a phone code is
+  read with `t.phoneCodes.lastCode(phone)`, and `phoneSignIn` in `test/kit/actors.ts` does both calls). Every file exports `COVERS`
   (`'METHOD /path'`), and `route-coverage.e2e-spec.ts` fails when a served route has no test, so
   a new endpoint needs an e2e test in the same change.
 - Integration and e2e run against a separate database `lamma_test` and Redis DB 1, created,
@@ -81,12 +85,14 @@ Restart pattern used in this repo (foreground `sleep` and `timeout` are not avai
 src/            NestJS modules (see docs/ARCHITECTURE.md §2): auth, subscription, quiz, answer-match,
                 mode, scoring, studio, media, recognition, curation, community, discovery, playlist,
                 room, match, realtime, livekit, showdown, social, push, gamification, badge, daily,
-                analytics, admin, feature-flag, queue, redis, prisma, common
+                analytics, admin, feature-flag, phone-code, queue, redis, prisma, common,
+                content-policy (the content rules; plain functions, no Nest module)
 prisma/         schema, migrations, seed*.ts (CommonJS via tsconfig.seed.json)
-contracts/      VERSION, CHANGELOG, openapi.json, schemas/, events.md, answer-match.md, vectors.json, fixtures/
+contracts/      VERSION, CHANGELOG, openapi.json, schemas/, events.md, answer-match.md, vectors.json, fixtures/,
+                content-rules.json
 docs/           TODO.md, ARCHITECTURE.md, MOBILE_HANDOFF.md
 test/           kit/ (harness, actors, sockets, mocks, fakes), integration/, e2e/
-tools/          smoke-real-services.ts, smoke-mail.ts, reference client, contracts export, load/k6-live.js,
+tools/          smoke-real-services.ts, smoke-mail.ts, smoke-whatsapp.ts, reference client, contracts export, load/k6-live.js,
                 landing/ and mail/ (preview, asset build)
 site/           the landing page's static files and the emails' pictures (site/mail), served at /site/ on the link host (site/README.md)
 .github/        ci.yml (lint, tsc, unit+coverage, migrations, contracts, build, integration, e2e), deploy-backend.yml
@@ -98,6 +104,19 @@ site/           the landing page's static files and the emails' pictures (site/m
   `answer-match.md`, `vectors.json` or `fixtures/` needs a `contracts/VERSION` bump and a
   `CHANGELOG.md` entry; `npm run contracts:export` regenerates OpenAPI and CI runs
   `contracts:check`. New endpoints also go into `docs/MOBILE_HANDOFF.md`.
+- **Content rules.** Three rules hold for the catalogue, for what players publish and for what
+  the AI writes (`src/content-policy`, pure; `content/README.md` has them in full): religion is
+  Islam only (no other religion, god, mythology or feast as a subject; a church or temple only
+  as a place), an ayah of the Quran is written with its tashkil exactly as `content/quran` has it
+  (never paraphrased as a quote, never beside invented verse-like choices), and Palestine only
+  (Israel is never named, flagged or drawn; `IL` is stored as `PS`). Every new place that takes
+  or writes text shown to players calls `checkContent`; every new system prompt ends with
+  `CONTENT_RULES_PROMPT`; a country code goes through `canonicalCountry`. `npx jest src/catalog`
+  and the seed fail on a certain hit, an unvowelled or misquoted ayah, or a doubtful word no
+  reader kept in `content/bank/policy-kept.json` (`npm run content:policy` lists them, `--fix`
+  writes tashkil). Never use `normalize()` to look for words (it folds «آلة» and «إله» together)
+  and never edit the Quran text. `contracts/content-rules.json` is written by
+  `contracts:export`. `npm run db:content-audit` reads a live database (dry run unless `--apply`).
 - **Feature flags.** `isEnabled(key)` treats a missing flag as on; anything that charges money or
   calls a paid provider uses `isExplicitlyEnabled` (fail-closed). Flags cache for 30 s per task.
 - **Payments.** A store event is applied once: by the provider's event id, and a purchase by its
@@ -117,6 +136,16 @@ site/           the landing page's static files and the emails' pictures (site/m
   hidden until an animation shows it, and the moving banner is a GIF from `site/mail/` on the link
   host (`npm run mail:assets`, `npm run mail:preview`). Links go only to pages the link host
   serves; a password is reset in the app. A sent email keeps its picture URLs for good.
+- **Phone sign-in.** `phone/start` and `phone/verify` are one flow for a new and a known number
+  (`PhoneAuthService`); the account side is `AuthService.phoneLogin`. `User.email` stays
+  required, so a phone account holds a placeholder (`<uuid>@phone.invalid`): any address under
+  `.invalid` is no mailbox (`isPlaceholderEmail`, `realEmail`), the open email routes refuse it
+  and the API shows `email: null`. Every code is a paid WhatsApp message: the flag is
+  fail-closed, nothing about an account is said before the code is proven, each limit is
+  reserved before sending and given back only for a refusal the provider confirmed (a request
+  with no answer keeps its code and its place in the budgets, and is never retried), and the
+  number never appears in a Redis key, an event, an audit row or a production log (`phoneHash`,
+  `maskPhone`).
 - **Server events.** `recordServerEvent(prisma, name, userId, props)` writes a `srv.` row to
   `ClientEvent` for what no table keeps (a refused quota, a freeze spent, an AI call and its
   tokens); the client ingest drops that prefix. `GET /admin/analytics/monetization` reads them.
@@ -127,9 +156,10 @@ site/           the landing page's static files and the emails' pictures (site/m
   Phase transitions are Lua compare-and-set on `phaseSeq`; timers are BullMQ delayed jobs.
   **BullMQ job ids must not contain `:`** (use `-`). Socket clients must wait for the `hello`
   event before `room:join` (the connect ack arrives before auth finishes).
-- **Anti-abuse in dev.** Guests and sign-ups count toward 5 per IP per 24 h; manual local runs
-  burn it (`DELETE FROM "SignupAttempt"` locally, or send `X-Forwarded-For` per client as k6 and
-  the e2e kit do). Rate limits: 10/s, 60/10 s, 300/60 s per user when the request carries a
+- **Anti-abuse in dev.** New accounts (email, Google, Apple, phone, a guest's upgrade; never
+  guest sessions) count toward `MAX_SIGNUPS_PER_IP_24H` per IP per 24 h (20 by default, 5 in the
+  test environment); manual local runs burn it (`DELETE FROM "SignupAttempt"` locally, or send
+  `X-Forwarded-For` per client as k6 and the e2e kit do). Rate limits: 10/s, 60/10 s, 300/60 s per user when the request carries a
   valid access token (the global guard verifies it itself, since it runs before JWT auth; a
   refresh, expired or bad token counts as anonymous), per IP otherwise, plus per-route
   `@Throttle`. A bare `@SkipThrottle()` skips nothing because the throttlers are named: use

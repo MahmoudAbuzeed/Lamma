@@ -25,6 +25,31 @@ export interface PowChallenge {
 
 const CHALLENGE_TTL_MS = 2 * 60 * 1000; // 2 minutes
 
+// The salt exactly as `createChallenge` writes it. The hash covers
+// `salt + number`, so a salt of any other length could take digits from the
+// number and carry a later expiry under the same hash and signature.
+const SALT_FORMAT = /^[0-9a-f]{24}\.\d{13}$/;
+
+interface PowSolution {
+  algorithm?: string;
+  challenge?: string;
+  number?: number;
+  salt?: string;
+  signature?: string;
+}
+
+function readSolution(solution: string | undefined): PowSolution | null {
+  if (!solution) return null;
+  try {
+    const parsed: unknown = JSON.parse(
+      Buffer.from(solution, 'base64').toString('utf8'),
+    );
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 @Injectable()
 export class PowService {
   constructor(
@@ -79,28 +104,16 @@ export class PowService {
     if (!this.isEnabled()) return true;
     const secret = this.getSecret();
     if (!secret) return true;
-    if (!solution) return false;
-
-    let payload: {
-      algorithm?: string;
-      challenge?: string;
-      number?: number;
-      salt?: string;
-      signature?: string;
-    };
-    try {
-      payload = JSON.parse(
-        Buffer.from(solution, 'base64').toString('utf8'),
-      ) as typeof payload;
-    } catch {
-      return false;
-    }
+    const payload = readSolution(solution);
+    if (!payload) return false;
 
     const { algorithm, challenge, number, salt, signature } = payload;
     if (algorithm !== 'SHA-256') return false;
     if (typeof number !== 'number' || !challenge || !salt || !signature) {
       return false;
     }
+    if (typeof salt !== 'string' || !SALT_FORMAT.test(salt)) return false;
+    if (!Number.isSafeInteger(number) || number < 0) return false;
 
     // Expiry embedded in the salt (`<hex>.<expiresMs>`).
     const expires = Number(salt.split('.')[1]);
@@ -112,7 +125,18 @@ export class PowService {
     // ...and the challenge must be one we signed (tamper-proof, timing-safe).
     const expected = this.hmac(challenge, secret);
     const a = Buffer.from(expected);
-    const b = Buffer.from(signature);
+    const b = Buffer.from(String(signature));
     return a.length === b.length && crypto.timingSafeEqual(a, b);
+  }
+
+  /**
+   * What names the challenge behind a solution, for a caller that lets each
+   * one be spent once. Null when proof of work is off. Only meaningful for a
+   * solution `verify` accepted.
+   */
+  challengeId(solution: string | undefined): string | null {
+    if (!this.isEnabled()) return null;
+    const signature = readSolution(solution)?.signature;
+    return typeof signature === 'string' && signature ? signature : null;
   }
 }

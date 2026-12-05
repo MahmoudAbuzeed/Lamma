@@ -8,6 +8,7 @@ import { configureApp } from '../../src/main';
 import { PrismaService } from '../../src/prisma/prisma.service';
 import { RedisService } from '../../src/redis/redis.service';
 import { MailService } from '../../src/mail/mail.service';
+import { PhoneCodeService } from '../../src/phone-code/phone-code.service';
 import { AiService } from '../../src/ai/ai.service';
 import { GoogleIdTokenVerifier } from '../../src/auth/google-id-token.verifier';
 import { AppleIdTokenVerifier } from '../../src/auth/apple-id-token.verifier';
@@ -15,6 +16,7 @@ import { FeatureFlagService } from '../../src/feature-flag/feature-flag.service'
 import { QueueService } from '../../src/queue/queue.service';
 import { QUEUES } from '../../src/queue/queue.constants';
 import { FakeMailService } from './fakes/mail.fake';
+import { FakePhoneCodeService } from './fakes/phone-code.fake';
 import { FakeAiService } from './fakes/ai.fake';
 import { FakeAppleVerifier, FakeGoogleVerifier } from './fakes/identity.fake';
 
@@ -27,6 +29,7 @@ export interface TestApp {
   prisma: PrismaService;
   redis: RedisService;
   mail: FakeMailService;
+  phoneCodes: FakePhoneCodeService;
   ai: FakeAiService;
   flags: FeatureFlagService;
   close(): Promise<void>;
@@ -40,17 +43,21 @@ export interface CreateTestAppOptions {
 /**
  * Boots the full AppModule in-process on a random port with the production
  * pipeline (configureApp), real Postgres and Redis, and fakes for every
- * outbound provider: mail, AI, Google and Apple sign-in. LiveKit, push, TTS
- * and STT run for real and degrade without credentials, as in production.
+ * outbound provider: mail, phone codes, AI, Google and Apple sign-in. LiveKit,
+ * push, TTS and STT run for real and degrade without credentials, as in
+ * production.
  */
 export async function createTestApp(
   opts: CreateTestAppOptions = {},
 ): Promise<TestApp> {
   const mail = new FakeMailService();
+  const phoneCodes = new FakePhoneCodeService();
   const ai = new FakeAiService();
   let builder = Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(MailService)
     .useValue(mail)
+    .overrideProvider(PhoneCodeService)
+    .useValue(phoneCodes)
     .overrideProvider(AiService)
     .useValue(ai)
     .overrideProvider(GoogleIdTokenVerifier)
@@ -75,6 +82,7 @@ export async function createTestApp(
     prisma: app.get(PrismaService),
     redis: app.get(RedisService),
     mail,
+    phoneCodes,
     ai,
     flags: app.get(FeatureFlagService),
     async close() {

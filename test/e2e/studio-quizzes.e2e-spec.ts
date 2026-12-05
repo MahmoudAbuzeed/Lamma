@@ -499,7 +499,7 @@ describe('studio quizzes (e2e)', () => {
             where: { id: pub.id },
             select: { status: true, reviewNotes: true, contentHash: true },
           }),
-        (q) => !!q.reviewNotes,
+        (q) => !!(q.reviewNotes as Json | null)?.reviewedAt,
       );
       expect(row.status).toBe('REVIEW');
       expect(row.contentHash).toMatch(/^[0-9a-f]{64}$/);
@@ -530,7 +530,7 @@ describe('studio quizzes (e2e)', () => {
             where: { id: pub.id },
             select: { status: true, reviewNotes: true },
           }),
-        (q) => !!q.reviewNotes,
+        (q) => !!(q.reviewNotes as Json | null)?.reviewedAt,
       );
       expect(row.status).toBe('REVIEW');
       expect((row.reviewNotes as Json).verdict).toBe('flag');
@@ -553,7 +553,7 @@ describe('studio quizzes (e2e)', () => {
             where: { id: pub.id },
             select: { status: true, reviewNotes: true },
           }),
-        (q) => !!q.reviewNotes,
+        (q) => !!(q.reviewNotes as Json | null)?.reviewedAt,
       );
       expect(row.status).toBe('REVIEW');
       expect((row.reviewNotes as Json).ai.issues).toHaveLength(1);

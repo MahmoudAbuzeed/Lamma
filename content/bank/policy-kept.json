@@ -1,0 +1,619 @@
+{
+  "egypt-history": {
+    "q5": {"hits":["other_religion:ومعبدها","other_religion:الدير"],"why":"a queen known by where her monument stands"},
+    "q6": {"hits":["other_religion:معبد"],"why":"which king built the monument"}
+  },
+  "egypt-landmarks-slideshow": {
+    "s6": {"hits":["other_religion:معبد"],"why":"the landmark's own name; the question is which place this is"},
+    "s7": {"hits":["other_religion:معبد"],"why":"the landmark's own name; the question is which place this is"},
+    "s8": {"hits":["other_religion:معبد","other_religion:Temple"],"why":"the landmark's own name; the question is which place this is"},
+    "s9": {"hits":["other_religion:معبد"],"why":"the landmark's own name; the question is which place this is"}
+  },
+  "egyptian-league": {
+    "q18": {"hits":["other_god:أسطورة"],"why":"a great player, a figure of speech"},
+    "q19": {"hits":["other_god:أساطير"],"why":"great players, a figure of speech"},
+    "quiz": {"hits":["other_god:وأساطير"],"why":"the game's great players, a figure of speech"}
+  },
+  "en-general-knowledge": {
+    "q13": {"hits":["other_religion:Vatican"],"why":"the smallest state by area, a geography fact"}
+  },
+  "famous-buildings-box": {
+    "p8": {"hits":["other_religion:كنيسة"],"why":"a building's history: what it was and what it is"}
+  },
+  "general-knowledge-1": {
+    "q10": {"hits":["other_religion:الفاتيكان","other_religion:Vatican"],"why":"the smallest state by area, a geography fact"}
+  },
+  "msa-general-knowledge": {
+    "q14": {"hits":["other_religion:الفاتيكان","other_religion:Vatican"],"why":"the smallest state by area, a geography fact"}
+  },
+  "space-quiz": {
+    "sp12": {"hits":["other_god:أوليمبوس"],"why":"a mountain's name on Mars"}
+  },
+  "topic-africa": {
+    "q0e3327da2a87": {"hits":["other_religion:الكنايس","other_religion:كنيسة"],"why":"a number of rock-hewn churches"},
+    "q337c3ef37077": {"hits":["other_religion:الكنيسة","other_religion:الكنيسة","other_religion:كنائس"],"why":"which district the church stands in"},
+    "q3847903847e0": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"a king's statues at the temple"},
+    "q558e25b064cf": {"hits":["other_religion:المعبد"],"why":"what a fort was built over"},
+    "q57ba45fbdf3b": {"hits":["other_religion:الكنائس","other_religion:الكنيسة"],"why":"a language of the Aksum kingdom"},
+    "q62015fc61e44": {"hits":["other_god:آمون","other_religion:الدير","other_religion:معبد"],"why":"a queen who built the temple; an option is a queen's name"},
+    "q7a2d9ecf6fbe": {"hits":["other_religion:كنائس","other_religion:كنائس"],"why":"which country the churches are in"},
+    "q87fb9e31dc7c": {"hits":["other_religion:معبد"],"why":"a king who built the colossi"},
+    "qb4390684f148": {"hits":["other_religion:معبد"],"why":"where the temple stands"},
+    "qe7fbab17b6f3": {"hits":["other_religion:معبد"],"why":"who built the temple"},
+    "qf20dd3d2207a": {"hits":["other_religion:المسيحي"],"why":"a script's name"},
+    "qf5ce2b24cec0": {"hits":["other_religion:الدير","other_religion:المعبد","other_religion:معبد"],"why":"who built the temple"}
+  },
+  "topic-americas-oceania": {
+    "q0a2d273c1d61": {"hits":["other_religion:بمعبد","other_religion:معبد"],"why":"where an ancient city stands"},
+    "q209818d86621": {"hits":["other_religion:معبد"],"why":"who built a monument"},
+    "q8f70c21f038f": {"hits":["other_religion:الأسقف"],"why":"where an opera house stands"}
+  },
+  "topic-ancient-civilizations": {
+    "q097cef9ebb52": {"hits":["other_religion:المعابد"],"why":"seal use; temples only a wrong option"},
+    "q0c37a4b576d8": {"hits":["other_religion:راهب"],"why":"a historical act of burning manuscripts, a person's name"},
+    "q11a492dca62d": {"hits":["other_religion:الصليب","other_religion:الصليب","other_religion:معبد","other_religion:معبد","other_religion:معبد","other_religion:معبد","other_religion:معبد"],"why":"where a tomb was found, place names"},
+    "q1a990aea6261": {"hits":["other_religion:البوذي"],"why":"where a university stood"},
+    "q2d271becd1b4": {"hits":["other_religion:والمعابد"],"why":"writing material; temples only a passing word"},
+    "q2d2a92d498cc": {"hits":["other_religion:كونفوشيوس"],"why":"a Chinese philosopher's name and ethics, not worship"},
+    "q4134fef174b6": {"hits":["other_religion:كونفوشيوس"],"why":"a military book's author; philosophers only as options"},
+    "q41593156d352": {"hits":["other_religion:معابد"],"why":"why clay tablets survived; temples a wrong option"},
+    "q45c8e39c1f7e": {"hits":["other_religion:المعابد"],"why":"word origin of hieroglyph"},
+    "q4d70935ef239": {"hits":["other_religion:معبد"],"why":"why a monument moved"},
+    "q59323263c2b1": {"hits":["other_religion:المعبد"],"why":"what writing recorded; temple only in fact"},
+    "q5c9414732c10": {"hits":["other_religion:معبده"],"why":"who built the pyramid"},
+    "q6b7d87348528": {"hits":["other_religion:معبد","other_religion:معبد"],"why":"queen's name, a temple's builder"},
+    "q71aff8e3dfbe": {"hits":["other_religion:كاهن"],"why":"form of government; priest is only a wrong option"},
+    "q767271c7f07b": {"hits":["other_religion:القديس","other_religion:دير","other_religion:دير","other_religion:دير","other_religion:دير"],"why":"a village and monasteries named only as places"},
+    "q83600f8b8ecd": {"hits":["other_religion:معبد"],"why":"a king's name, who built it"},
+    "q87d995cb17be": {"hits":["other_religion:بمعبد"],"why":"number of columns"},
+    "q8c8bf4620a2e": {"hits":["other_religion:للمعابد"],"why":"cacao as currency; temples only a wrong option"},
+    "q95876647cbcd": {"hits":["other_religion:المعابد"],"why":"a ruler and his city; temples only in fact"},
+    "q9fa7b5cb2411": {"hits":["other_religion:والمعابد"],"why":"a trade good; temples only pass by in the fact"},
+    "qaf2a6b0325ec": {"hits":["other_religion:المعبد"],"why":"an observatory building"},
+    "qb1fdfacb7bb8": {"hits":["other_religion:الكهنة"],"why":"meaning of a royal title; priest is only a wrong option"},
+    "qbca05f10ddc4": {"hits":["other_religion:المعابد"],"why":"building material; temples only a passing word"},
+    "qd043c76f1af6": {"hits":["other_religion:الكهنة"],"why":"script name; priests only a wrong option"},
+    "qd2952640f10e": {"hits":["other_religion:معبد"],"why":"water clock"},
+    "qd679179d6aab": {"hits":["other_religion:المعبد"],"why":"a kind of building, as a wrong option"},
+    "qe78170f3c95d": {"hits":["other_religion:الكهنة"],"why":"political system; priests rule only a wrong option"},
+    "qffcb39583a9f": {"hits":["other_religion:كونفوشيوس"],"why":"a Chinese diplomat's name; Confucius is only a philosopher as a wrong option, no religion asked"}
+  },
+  "topic-ancient-egypt": {
+    "q00f9421ee787": {"hits":["other_religion:المعابد"],"why":"an institution of learning; temple only a location"},
+    "q02447f614f0d": {"hits":["other_religion:معبد"],"why":"where a monument was moved"},
+    "q03289918ee00": {"hits":["other_religion:المعابد","other_religion:معبد","other_religion:ومعبدها"],"why":"where the temple stands"},
+    "q043390d1aba6": {"hits":["other_religion:معبد"],"why":"years of building"},
+    "q0c572f0373bd": {"hits":["other_religion:المعابد"],"why":"a musical instrument; temples only a passing word"},
+    "q0c86b096caa3": {"hits":["other_religion:المعابد"],"why":"a companion's name; temples only a passing word"},
+    "q14f671b93419": {"hits":["other_religion:معبد"],"why":"a queen's obelisk, a place"},
+    "q1a242bd2afe1": {"hits":["other_religion:الكاهنة"],"why":"a queen's royal title; priestess only a wrong option"},
+    "q1ba8cc48283b": {"hits":["other_religion:معبد"],"why":"a mosque and an Islamic saint"},
+    "q1bdbac135482": {"hits":["other_religion:المعابد"],"why":"temples only as walls that were carved"},
+    "q2186d512fae5": {"hits":["other_religion:الدير","other_religion:معبد"],"why":"the architect of a building"},
+    "q24e10610d6d2": {"hits":["other_religion:معبد"],"why":"fact describes priests' ritual purification"},
+    "q273aa15b9064": {"hits":["other_religion:معبد"],"why":"a battle and a place; the temple walls only record it"},
+    "q293a8d7e7ccf": {"hits":["other_religion:معبد"],"why":"a king and a date of building"},
+    "q2ac5d8723b08": {"hits":["israel_implied:العبرية"],"why":"Hebrew only as an ancient language option, no state implied"},
+    "q2b4824f7ba14": {"hits":["other_religion:الدير"],"why":"who found the cache; Deir el-Bahari is a place name"},
+    "q32660873503f": {"hits":["other_religion:لمعبد"],"why":"temple only a wrong option; the answer is the Greek text"},
+    "q3346792ea712": {"hits":["other_religion:للمعبد","other_religion:معبد"],"why":"who built it"},
+    "q3570a1ffec47": {"hits":["other_religion:معابد"],"why":"a date of a relocation"},
+    "q3cb1a46f4ebe": {"hits":["other_religion:معبد"],"why":"a place"},
+    "q43ea68c9d504": {"hits":["other_religion:معبد","other_religion:معبد","other_religion:معبد","other_religion:معبد","other_religion:معبد"],"why":"where an obelisk was taken from"},
+    "q469797dfa8f0": {"hits":["other_religion:دير","other_religion:دير","other_religion:دير","other_religion:دير"],"why":"where a village stands; place names only"},
+    "q4ae01f1f4b33": {"hits":["other_religion:معبد"],"why":"an explorer and a date"},
+    "q54be83bbd86f": {"hits":["other_religion:المعابد"],"why":"a unit of length; temples only measured"},
+    "q56493093f157": {"hits":["other_religion:المعابد"],"why":"temples only a wrong option about a trade"},
+    "q761848e85899": {"hits":["other_religion:الدير","other_religion:لمعبد"],"why":"meaning of a monument's old name"},
+    "q7730f5725369": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"a height"},
+    "q78637d804539": {"hits":["other_religion:معبد"],"why":"where a monument was moved"},
+    "q7b6af985a6bb": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"which museum holds a relocated temple; a place fact"},
+    "q81d23b115799": {"hits":["other_religion:الدير","other_religion:المعابد","other_religion:معبد","other_religion:معبد","other_religion:معبد","other_religion:معبد"],"why":"where a temple stands"},
+    "q868e230e421c": {"hits":["other_religion:بمعبد"],"why":"shape of statues on an avenue, no god named"},
+    "q872a91cf79a9": {"hits":["other_religion:معبده"],"why":"which king the statues show"},
+    "q88eccfac967d": {"hits":["other_religion:الكاهن"],"why":"priest only a wrong option for a trade; the answer is scribe"},
+    "q8a57c0e531c7": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"a height of relocation"},
+    "q91a11ab83166": {"hits":["other_religion:المعبد"],"why":"who built a structure"},
+    "q97c7c7e436c3": {"hits":["other_religion:الكهنة"],"why":"priests only a wrong option for a trade; the answer is farmers"},
+    "q9dfbaa83a831": {"hits":["other_religion:الدير","other_religion:معبد"],"why":"a count of terraces"},
+    "q9ff6d4c8e8b3": {"hits":["other_religion:معبد","other_religion:معبد","other_religion:معبد"],"why":"which monument is larger"},
+    "qa1263b1ff809": {"hits":["other_religion:كهنة"],"why":"meaning of a people's name; priests only a wrong option"},
+    "qabfb7283d4ed": {"hits":["other_religion:المعبد"],"why":"whose builder, a king's name"},
+    "qad10a6fc6fa4": {"hits":["other_religion:معبد"],"why":"where an inscription stands"},
+    "qb32e40158f81": {"hits":["other_religion:معبد"],"why":"stone material"},
+    "qb5b48f158df3": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"whose king built it"},
+    "qb66bba2f8340": {"hits":["other_religion:الدير","other_religion:معبد"],"why":"a trade voyage"},
+    "qb8b701bf88fa": {"hits":["other_religion:الدير"],"why":"a place name, Deir el-Bersha, in a tomb scene about moving stone"},
+    "qbcd1fa9a4b41": {"hits":["other_religion:معبد"],"why":"where an obelisk stands"},
+    "qcbaf85cabe1f": {"hits":["other_religion:الدير","other_religion:معبد","other_religion:معبده","other_religion:معبدًا"],"why":"a king's name"},
+    "qd1bb2def0766": {"hits":["other_religion:معبد"],"why":"when a temple was built"},
+    "qd62c0727d061": {"hits":["other_religion:المعبد","other_religion:لمعبد"],"why":"a height"},
+    "qd7023ddacd6b": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"a date of sunlight at a monument"},
+    "qda78423fb5f9": {"hits":["other_religion:المعبد","other_religion:معابد"],"why":"a UNESCO rescue of monuments"},
+    "qde435fbb7b81": {"hits":["other_religion:الكهنة"],"why":"name of small pyramids; priests only a wrong option"},
+    "qe088a530bc1e": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"where the temple stands"},
+    "qe0d85dddf08f": {"hits":["other_religion:المعبد"],"why":"number of statues at a site"},
+    "qe78a81d71a66": {"hits":["other_religion:معبد"],"why":"a date"},
+    "qf0bfc12a93e9": {"hits":["other_religion:المعبد"],"why":"a cemetery name; temple only a wrong option"},
+    "qf55e25afe031": {"hits":["other_religion:معبد"],"why":"where a temple stands"},
+    "qf635dc11fb54": {"hits":["other_religion:معبد"],"why":"a Roman kiosk's name"},
+    "qfd2025d4cc36": {"hits":["other_religion:معبد"],"why":"a number"}
+  },
+  "topic-animals": {
+    "q004e18e6120a": {"hits":["other_religion:الأسقف"],"why":"a ceiling, not a bishop"}
+  },
+  "topic-arab-world": {
+    "q076740667323": {"hits":["other_religion:مسيحية"],"why":"a medieval Nubian kingdom, history"},
+    "q31e762570c99": {"hits":["other_religion:المعابد"],"why":"where Baalbek stands; fact names the temple of Jupiter, dropped"},
+    "q3ae05d5c3204": {"hits":["other_religion:الدير","other_religion:المسيحية","other_religion:دير"],"why":"where a monastery stands"},
+    "q734dffeb3353": {"hits":["ayah_mixed_choices:"],"why":"a flag's inscription"},
+    "q8b4a40fb5890": {"hits":["other_religion:معبد"],"why":"where the temple stands"},
+    "qae591592fb1a": {"hits":["ayah_mixed_choices:"],"why":"a flag's inscription, the shahada, not a quoted verse"},
+    "qb261842a1c08": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"why the temple was moved"},
+    "qbcf26fa8f6b7": {"hits":["other_religion:معبد","other_religion:معبدا"],"why":"a king's temples"},
+    "qc6f5708f07ba": {"hits":["other_religion:معبد"],"why":"where the temple stands"},
+    "qcc79bb04ffc5": {"hits":["other_religion:كنيسة","other_religion:كنيسة"],"why":"where the church stands"},
+    "qd85961ca7497": {"hits":["other_religion:كنيسة"],"why":"what a mosaic map shows"},
+    "qe9e5fd1cb202": {"hits":["israel_implied:العبرية"],"why":"word origin, Hebrew only an ancient language option"},
+    "qfe3e5884ba80": {"hits":["other_religion:معبد"],"why":"where the temple stands"}
+  },
+  "topic-art": {
+    "q078b986b4107": {"hits":["other_religion:كنيسة"],"why":"plain fact, passing religious word"},
+    "q10bdc0c1248f": {"hits":["other_religion:معبد"],"why":"plain fact, passing religious word"},
+    "q111b6b8dc397": {"hits":["other_religion:المسيح"],"why":"plain fact, passing religious word"},
+    "q181d1c7553c5": {"hits":["other_religion:دير","other_religion:للراهبات"],"why":"plain fact, passing religious word"},
+    "q1ce94677fea6": {"hits":["other_religion:معبد"],"why":"plain fact, passing religious word"},
+    "q200e27260ac4": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"plain fact, passing religious word"},
+    "q392a1f0efe88": {"hits":["other_religion:المعبد"],"why":"plain fact, passing religious word"},
+    "q3cad394aeac7": {"hits":["other_religion:دير"],"why":"plain fact, passing religious word"},
+    "q3dd9a686b9ca": {"hits":["other_religion:معبد"],"why":"plain fact, passing religious word"},
+    "q3e6007945e13": {"hits":["other_religion:القديس"],"why":"plain fact, passing religious word"},
+    "q4aaf46cf7650": {"hits":["other_religion:بوذا","other_religion:بوذا"],"why":"plain fact, passing religious word"},
+    "q4dc517edcb03": {"hits":["other_religion:معبده"],"why":"plain fact, passing religious word"},
+    "q54af25d285ed": {"hits":["other_religion:الفاتيكان","other_religion:الكنيسة","other_religion:كنيسة"],"why":"plain fact, passing religious word"},
+    "q5c9177dc0184": {"hits":["other_religion:دير"],"why":"plain fact, passing religious word"},
+    "q62f8f775943e": {"hits":["other_religion:كاتدرائية"],"why":"plain fact, passing religious word"},
+    "q6e709a2acb60": {"hits":["other_religion:البابا","other_religion:كنيسة"],"why":"plain fact, passing religious word"},
+    "q7379f0e342cc": {"hits":["other_religion:الكنايس","other_religion:كنيسة"],"why":"plain fact, passing religious word"},
+    "q855f442a8375": {"hits":["other_religion:المعابد"],"why":"plain fact, passing religious word"},
+    "q86a6f69b96fc": {"hits":["other_religion:الكاتدرائيات"],"why":"plain fact, passing religious word"},
+    "q9d1be9ada720": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"plain fact, passing religious word"},
+    "qa76d99f1dee9": {"hits":["other_religion:البابا","other_religion:كنيسة"],"why":"plain fact, passing religious word"},
+    "qaa12588b2cc4": {"hits":["other_religion:الفاتيكان","other_religion:القديس","other_religion:كاتدرائية","other_religion:كنيسة","other_religion:كنيسة"],"why":"plain fact, passing religious word"},
+    "qb1c541827b8a": {"hits":["other_religion:دير"],"why":"plain fact, passing religious word"},
+    "qb32929e38956": {"hits":["other_religion:كنيسة","other_religion:كنيسة"],"why":"plain fact, passing religious word"},
+    "qbc7c8d7b37b7": {"hits":["other_religion:معبد"],"why":"plain fact, passing religious word"},
+    "qc6f997828341": {"hits":["other_religion:كاتدرائية"],"why":"plain fact, passing religious word"},
+    "qcecc9ab7f323": {"hits":["other_religion:الدير","other_religion:المعبد","other_religion:معبد"],"why":"plain fact, passing religious word"},
+    "qde56737090e8": {"hits":["other_religion:معبد"],"why":"plain fact, passing religious word"},
+    "qe04b2f682e4a": {"hits":["other_religion:الأسقف","other_religion:الكاتدرائيات"],"why":"plain fact, passing religious word"},
+    "qe883ec586ff8": {"hits":["other_religion:البابا"],"why":"plain fact, passing religious word"},
+    "qfa54496a858a": {"hits":["other_religion:المسيح"],"why":"plain fact, passing religious word"},
+    "qfefca8d9866c": {"hits":["other_religion:دير"],"why":"plain fact, passing religious word"}
+  },
+  "topic-asia": {
+    "q5c6dbd29ab55": {"hits":["other_religion:معبد","other_religion:معبد"],"why":"who built a monument"},
+    "q73d71762601d": {"hits":["other_religion:صليب"],"why":"flag of Vietnam; cross only a wrong option"},
+    "q78a3548fb859": {"hits":["other_religion:معبد","other_religion:معبد"],"why":"a dynasty that built a temple"},
+    "qa0a27f90b4c3": {"hits":["other_religion:المعبد"],"why":"a building on a flag"},
+    "qc6680251cd09": {"hits":["other_religion:معبد"],"why":"where a gilded monument stands"},
+    "qede31020f1b2": {"hits":["other_religion:كونفوشيوس"],"why":"a Chinese emperor; philosopher only as a wrong option"},
+    "qfcb4d6adeb68": {"hits":["other_religion:البوذية","other_religion:المسيحية","other_religion:الهندوسية"],"why":"state religion of Maldives is Islam"}
+  },
+  "topic-cats-dogs": {
+    "q167a36bb901e": {"hits":["other_religion:المعابد"],"why":"plain fact, passing religious word"},
+    "q1dc2275749f1": {"hits":["other_religion:الكنائس"],"why":"plain fact, passing religious word"},
+    "q35b52d49135d": {"hits":["other_religion:الدير","other_religion:رهبان"],"why":"rescue dog, place of work"},
+    "q64a05cc72732": {"hits":["other_religion:المعابد"],"why":"plain fact, passing religious word"},
+    "q775715889ec1": {"hits":["other_religion:دير"],"why":"plain fact, passing religious word"},
+    "q944cd11a3a6f": {"hits":["other_religion:المعابد"],"why":"plain fact, passing religious word"},
+    "q9f3f33d10dcf": {"hits":["other_religion:صليب"],"why":"a medal name"},
+    "qa2cc6af93a77": {"hits":["other_religion:المعابد"],"why":"plain fact, passing religious word"},
+    "qb868859114ad": {"hits":["other_religion:المعابد"],"why":"plain fact, passing religious word"}
+  },
+  "topic-disney-pixar": {
+    "q2570f8d5da44": {"hits":["other_god:الأسطوري"],"why":"a game creature"},
+    "q265e0a264175": {"hits":["other_religion:الكهنة"],"why":"a game object"},
+    "q35a8f8fed1c2": {"hits":["other_god:الأسطوري"],"why":"film plot object"},
+    "q58e720f61839": {"hits":["other_god:أسطوري"],"why":"a game creature"},
+    "q73ae13b604e4": {"hits":["other_religion:معبد"],"why":"film plot detail"},
+    "qb75928f5fc18": {"hits":["other_religion:الدير"],"why":"a story detail"},
+    "qfb7883aa241f": {"hits":["other_god:الأسطوري"],"why":"a game creature"}
+  },
+  "topic-egypt": {
+    "q0de76053c140": {"hits":["other_religion:معبد"],"why":"who built the temple"},
+    "q0ffb6147fec6": {"hits":["other_religion:معبد"],"why":"a king's name"},
+    "q2c048977110c": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"an organization that moved the temple"},
+    "q2cebc849b373": {"hits":["other_religion:معبد"],"why":"a number of statues"},
+    "q3163d07ef641": {"hits":["other_religion:معابد"],"why":"a battle and its enemy"},
+    "q328b3efaad96": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"an explorer's name"},
+    "q368a74ab3144": {"hits":["other_religion:معبد"],"why":"where an obelisk stands today"},
+    "q36c1282e0ceb": {"hits":["other_religion:معابد"],"why":"a palace's architectural inspiration"},
+    "q3b5c6d95baa6": {"hits":["other_religion:الدير","other_religion:دير","other_religion:دير","other_religion:دير"],"why":"workers' village name"},
+    "q3b7a2c3cb778": {"hits":["other_religion:الدير","other_religion:معبد"],"why":"who built the temple"},
+    "q3ca05df9f7e0": {"hits":["other_religion:الدير","other_religion:المسيحية","other_religion:دير"],"why":"who ordered a monastery built"},
+    "q42790bea19da": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"where the temple stands"},
+    "q461846273378": {"hits":["other_religion:معبد","other_religion:معبد"],"why":"who built the temple"},
+    "q4e50f13cfe66": {"hits":["other_religion:معبد"],"why":"a date of moving a monument"},
+    "q52fb0f531d52": {"hits":["other_religion:معبد"],"why":"who built the temple"},
+    "q6efaf3717d3e": {"hits":["other_religion:الدير","other_religion:دير"],"why":"a royal cemetery area"},
+    "q6efea5087c68": {"hits":["other_religion:الدير"],"why":"a trade land shown at Deir el-Bahari"},
+    "q6f3ba91e82d2": {"hits":["other_religion:دير"],"why":"the mountain of Prophet Musa, Islam's own telling; a monastery only stands at its foot"},
+    "q7586bb29f495": {"hits":["other_religion:معبد"],"why":"where the temple stands"},
+    "q7c85d5bd43dc": {"hits":["other_religion:معبد"],"why":"a stone type"},
+    "q95bda827cffb": {"hits":["other_religion:معابد"],"why":"an island name"},
+    "q99f9ba547bed": {"hits":["other_religion:المعبد"],"why":"a queen's name"},
+    "q9d5f5c6817cf": {"hits":["other_religion:لمعابد"],"why":"a quarry type"},
+    "qa97593416909": {"hits":["other_religion:معبد"],"why":"which rulers built the temple"},
+    "qab9f76375930": {"hits":["other_religion:معبد"],"why":"months of sunlight alignment"},
+    "qb0d675c82e22": {"hits":["other_religion:دير","other_religion:معابد","other_religion:معبد"],"why":"where the temple stands"},
+    "qbe55fd94fa78": {"hits":["other_religion:معبد","other_religion:ومعبد"],"why":"a road between two cities"},
+    "qbf8a79c66a5c": {"hits":["other_religion:الكنيسة","other_religion:الكنيسة","other_religion:معبد"],"why":"what a church was built over"},
+    "qc4c30f42c757": {"hits":["other_religion:المعابد"],"why":"meaning of a place name"},
+    "qc7b3b31fe697": {"hits":["other_religion:معبد"],"why":"where the temple stands"},
+    "qd15b0e4e19fc": {"hits":["other_religion:معبد"],"why":"who built the temple"},
+    "qde166cacdcec": {"hits":["other_religion:الفاتيكان"],"why":"a library founded by the Ptolemies, Vatican only a wrong option"},
+    "qe03e02d25128": {"hits":["other_religion:معبد"],"why":"where the temple stands"},
+    "qe081ed5c3d2e": {"hits":["other_religion:أسقف"],"why":"an architectural element"},
+    "qe35b27610ecf": {"hits":["other_religion:معبد"],"why":"who built the temple"},
+    "qe47fe2e70f17": {"hits":["other_religion:معبد"],"why":"where an inscription stands"},
+    "qef6160f2bc4e": {"hits":["other_religion:الدير","other_religion:معبد","other_religion:معبد","other_religion:معبده"],"why":"who built the temple"},
+    "qf37c1bf2cd9e": {"hits":["other_religion:بمعبد"],"why":"a number of columns"},
+    "qf4c6ca8201c2": {"hits":["other_religion:معبد"],"why":"which country holds a relief"},
+    "qf869944e12ea": {"hits":["other_religion:بالكنيسة","other_religion:كنيسة"],"why":"a building's shape"},
+    "qfd8d873e7ea1": {"hits":["other_religion:دير"],"why":"which mountain a monastery is carved in"}
+  },
+  "topic-euro-copa": {
+    "qe11b5f5a5978": {"hits":["other_religion:شنتورك"],"why":"a Turkish player's surname"}
+  },
+  "topic-europe": {
+    "q142a88748dfd": {"hits":["other_religion:كاتدرائية"],"why":"a year of building"},
+    "q16798324da09": {"hits":["other_religion:دير"],"why":"where Parliament meets"},
+    "q26acfc329f31": {"hits":["other_religion:وأسقف","other_religion:وأسقف"],"why":"a political fact of a state's heads"},
+    "q34eda98f5527": {"hits":["other_religion:الفاتيكان","other_religion:القديس","other_religion:كاتدرائية"],"why":"the smallest state"},
+    "q360464115a5e": {"hits":["other_religion:دير"],"why":"who ordered a building"},
+    "q36de793f3e11": {"hits":["other_religion:لكاتدرائية"],"why":"who designed a dome"},
+    "q3c81794f48ca": {"hits":["other_religion:كنيسة"],"why":"a year of building"},
+    "q481fa72e5cc3": {"hits":["other_religion:زرادشت"],"why":"author of a book whose title carries a name"},
+    "q52d0d5af2b8c": {"hits":["other_religion:كنيسة"],"why":"the architect of a building"},
+    "q7bb5963145d2": {"hits":["other_religion:القديس","other_religion:القديس","other_religion:كنيسة","other_religion:كنيسة","other_religion:كنيسة","other_religion:كنيسة","other_religion:كنيسة"],"why":"a painter's work and where it is"},
+    "q83607ac6f901": {"hits":["other_religion:معبد"],"why":"which hill the Parthenon stands on"},
+    "q9906fb8b8533": {"hits":["other_religion:كاتدرائية"],"why":"an architectural style"},
+    "q99add71e30b3": {"hits":["other_religion:القديس","other_religion:كاتدرائية"],"why":"who ordered a building"},
+    "qa27ca460695a": {"hits":["other_religion:كاتدرائية"],"why":"a century of building"},
+    "qaa517e20dea9": {"hits":["other_religion:البابا","other_religion:الفاتيكان"],"why":"who guards a state"},
+    "qc999b36aa1da": {"hits":["other_religion:كاتدرائية"],"why":"how long a building took"},
+    "qd224e16ed3b1": {"hits":["other_religion:كاتدرائية"],"why":"history of a building"},
+    "qd9193975ce65": {"hits":["other_religion:دير"],"why":"author of a novel"},
+    "qd9d6bc3acaff": {"hits":["other_religion:البابا","other_religion:كاتدرائية"],"why":"a coronation in history"},
+    "qf2bda7035db8": {"hits":["other_religion:معبد"],"why":"an architectural term"}
+  },
+  "topic-european-clubs": {
+    "q03c3ce90affc": {"hits":["other_religion:دير"],"why":"the German article in a match's name"},
+    "q0d825a651a81": {"hits":["other_god:أسطورة"],"why":"a club's great player, a figure of speech"},
+    "q3b3af8363219": {"hits":["other_god:أسطوري"],"why":"a great player a stadium is named after"},
+    "q6cc7ae59b935": {"hits":["other_god:أسطورة"],"why":"a club's great player, a figure of speech"},
+    "q78380fa404e0": {"hits":["other_god:أسطورة"],"why":"a club's great player, a figure of speech"},
+    "qa3ed6afcae85": {"hits":["other_god:الأسطورة","other_religion:دير"],"why":"a great player and the German article in his nickname"},
+    "qcc790bc46348": {"hits":["other_god:أسطورة"],"why":"a club's great player, a figure of speech"},
+    "qe720739d6982": {"hits":["other_god:الأسطورة"],"why":"a club's great player, a figure of speech"},
+    "qedfa5f362ff7": {"hits":["other_god:أسطورة"],"why":"a club's great player, a figure of speech"},
+    "qf5f288699ef2": {"hits":["other_god:أسطوري"],"why":"a great player a stadium is named after"}
+  },
+  "topic-european-football": {
+    "q89f9dcef4c10": {"hits":["other_religion:معبد"],"why":"stadium nickname, a wrong option uses temple as a figure of speech"},
+    "qba9881998af7": {"hits":["other_god:أسطوري"],"why":"false alarm, a stadium's namesake"},
+    "qd47fa560b0b6": {"hits":["other_religion:الكاهن"],"why":"a composer of a piece whose title is a name"},
+    "qdbd8fc1f4c66": {"hits":["other_religion:القديس"],"why":"a goalkeeper's nickname"},
+    "qe14bdea9ad30": {"hits":["other_religion:القديسين"],"why":"a club's nickname"}
+  },
+  "topic-film-series": {
+    "q68cc3b1d3dd7": {"hits":["other_religion:ومعبد"],"why":"film year"},
+    "q8cc73ab4f59a": {"hits":["other_religion:معبد"],"why":"film plot object"},
+    "q9abd14583819": {"hits":["other_religion:الراهب","other_religion:الراهبة"],"why":"ghost character names"},
+    "qa0aae33e3919": {"hits":["other_god:أوليمبوس"],"why":"a ship's name"},
+    "qbd84a8fdd449": {"hits":["other_religion:معبد"],"why":"an actor's name"},
+    "qf7af42b24cc2": {"hits":["other_religion:معبد"],"why":"an actor's name"}
+  },
+  "topic-football-legends": {
+    "quiz": {"hits":["other_god:أساطير","other_god:أساطير"],"why":"the game's great players, a figure of speech; nothing about myths"}
+  },
+  "topic-general-knowledge": {
+    "q265576f5f2ae": {"hits":["other_religion:كنيسة"],"why":"who built the building"},
+    "q3bb39ff6dbce": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"where the temple stands"},
+    "q412adec43174": {"hits":["other_religion:معبد"],"why":"where an obelisk stands"},
+    "q8084072fe2f6": {"hits":["other_religion:معبد"],"why":"sculptor of a monument, no god named"},
+    "qf4950c59ce9b": {"hits":["other_religion:كنيسة"],"why":"architect of a building"}
+  },
+  "topic-harry-potter": {
+    "q0d051b76592f": {"hits":["other_religion:الراهب"],"why":"a ghost's name"},
+    "q242174e377da": {"hits":["other_religion:الراهب"],"why":"a ghost's name"},
+    "q411fb46577ee": {"hits":["other_religion:الراهب"],"why":"a ghost's name"},
+    "q455a3f6304e5": {"hits":["other_religion:الأسقف"],"why":"castle stairs"},
+    "q54359d79e0f4": {"hits":["other_religion:الراهب"],"why":"a character's name"},
+    "q558481d9c6ce": {"hits":["other_god:باندورا"],"why":"a character's name"},
+    "q59db9f309177": {"hits":["other_god:الأساطير"],"why":"a library section"},
+    "qb8bb80478699": {"hits":["other_religion:الراهب"],"why":"a ghost's name"}
+  },
+  "topic-health": {
+    "q5a27c9297345": {"hits":["other_god:باندورا"],"why":"a psychologist's name"}
+  },
+  "topic-history-makers": {
+    "q11bb0b74f62c": {"hits":["other_religion:دير","other_religion:دير"],"why":"which city holds the painting"},
+    "q63c6a160bd3e": {"hits":["other_religion:كاتدرائية"],"why":"where she is buried"},
+    "q7e4a3f9c78f1": {"hits":["other_religion:القديس","other_religion:دير","other_religion:كاتدرائية","other_religion:كاتدرائية","other_religion:للدير"],"why":"where he is buried"},
+    "q9f38394cf7fb": {"hits":["other_religion:الصليب"],"why":"a victory sign"},
+    "qadc2c8bbcf55": {"hits":["other_religion:الفاتيكان","other_religion:كنيسة"],"why":"who painted it"},
+    "qb6201c24f729": {"hits":["other_religion:كاتدرائية"],"why":"where she is buried"},
+    "qca282ee2fbaf": {"hits":["other_religion:المعابد"],"why":"how Socrates' thought came down"},
+    "qfca02da27847": {"hits":["other_religion:الصليب","other_religion:القديس"],"why":"a British order"}
+  },
+  "topic-hollywood": {
+    "q0736407b66c7": {"hits":["other_religion:كنيسة"],"why":"a place in a film"},
+    "q0c544ad60d33": {"hits":["other_god:باندورا"],"why":"fictional place name"},
+    "q6e7e18761085": {"hits":["other_religion:يهود","other_religion:يهودي"],"why":"a city in Poland"},
+    "q83bbe2dba1a3": {"hits":["other_god:باندورا"],"why":"film company"},
+    "q9cad8eb1357e": {"hits":["other_god:باندورا"],"why":"a fictional moon"},
+    "qb6c8da9e12da": {"hits":["other_god:باندورا"],"why":"fictional mineral"}
+  },
+  "topic-human-body": {
+    "qb37deaf66a42": {"hits":["other_religion:سيخ"],"why":"false alarm, a rod"},
+    "qf41174b74899": {"hits":["other_religion:دير"],"why":"a plant and a place"}
+  },
+  "topic-inventions": {
+    "q1bc0f764be42": {"hits":["other_religion:المعابد"],"why":"hieroglyphic writing"},
+    "qfbdd16f1e10f": {"hits":["other_religion:بوذي","other_religion:معبد"],"why":"an archaeological find"}
+  },
+  "topic-islamic-history": {
+    "q0db5bc567cb4": {"hits":["other_religion:المسيحيين"],"why":"Ottoman recruitment system, history"},
+    "q86a09a2e22d0": {"hits":["other_religion:البطريرك"],"why":"Umar's conquest of Jerusalem, history"},
+    "q9fd336a0baaf": {"hits":["other_religion:كاتدرائية","other_religion:لكاتدرائية"],"why":"a minaret's builder and place"},
+    "qdef35c40773f": {"hits":["other_religion:القديس","other_religion:القديس","other_religion:كنيسة","other_religion:كنيسة","other_religion:كنيسة","other_religion:كنيسة"],"why":"Hagia Sophia, a place"},
+    "qed9b8ad9260e": {"hits":["other_religion:القديس"],"why":"Ottoman conquest of Rhodes, a war"}
+  },
+  "topic-japan": {
+    "q407de79d16be": {"hits":["other_religion:السيخ"],"why":"food; skewer is a false alarm"},
+    "q4a6ef0e39a31": {"hits":["other_religion:معبد","other_religion:معبد"],"why":"who killed Nobunaga, where"},
+    "q7ba430b02314": {"hits":["other_religion:الشنتوي","other_religion:الكاهن"],"why":"a samurai term, religious word only an option"},
+    "qae49fc881a12": {"hits":["other_religion:الشنتو"],"why":"honour code, religions only options"}
+  },
+  "topic-languages": {
+    "q313125f7e9e4": {"hits":["other_religion:الفاتيكان"],"why":"capital city"},
+    "q575750850e0b": {"hits":["other_religion:الكهنة"],"why":"meaning of a script's name"},
+    "qb35ae0f41697": {"hits":["other_religion:والمعابد"],"why":"origin of Luxor's name"},
+    "qcbbf404425f6": {"hits":["other_religion:كنيسة","other_religion:معبد"],"why":"a word's origin, religious words only options"},
+    "qf65f5c63f1c6": {"hits":["other_religion:المعابد"],"why":"Egyptian script"}
+  },
+  "topic-marvel-dc": {
+    "q38251e3d0eb8": {"hits":["other_religion:دير","other_religion:دير"],"why":"comic creator"},
+    "qb665c8df58f3": {"hits":["other_religion:المعبد"],"why":"team base name"},
+    "qe0c532187f5c": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"where a place is"}
+  },
+  "topic-math": {
+    "q4a02ccf267b4": {"hits":["other_religion:كونفوشيوس"],"why":"a Chinese math book, other books only options"}
+  },
+  "topic-modern-egypt": {
+    "q0526d9beba06": {"hits":["other_religion:معبد"],"why":"where Philae temple was moved"},
+    "q40f7e570702a": {"hits":["other_religion:البوذية","other_religion:المسيحية","other_religion:اليهودية"],"why":"state religion in the constitution is Islam; options are plain answers"},
+    "q9e7c05d9c5e2": {"hits":["other_religion:معبد"],"why":"where Abu Simbel temple was moved"}
+  },
+  "topic-money": {
+    "q33bddc3706e4": {"hits":["other_religion:الكنيسة"],"why":"banknotes of the French Revolution; church only as land owner"},
+    "qfbf359627ba5": {"hits":["other_religion:دير"],"why":"workers' village place name, a ration of grain"}
+  },
+  "topic-naruto-one-piece": {
+    "q1a6131526fa4": {"hits":["other_god:الأسطورية"],"why":"fruit type"},
+    "q20d9bfdf2ba9": {"hits":["other_god:أسطورية"],"why":"fruit type"}
+  },
+  "topic-nature": {
+    "q46ceb9a4816c": {"hits":["other_religion:والمعابد"],"why":"a wood and its origin"}
+  },
+  "topic-olympics-sports": {
+    "q98af12638d49": {"hits":["other_religion:معبد"],"why":"circuit nickname, temple as a figure of speech"}
+  },
+  "topic-prophets-stories": {
+    "q007dea15f6a3": {"hits":["ayah_mixed_choices:"],"why":"a who answer"},
+    "q0fbd813f1f2f": {"hits":["other_religion:معابد"],"why":"plain answers, buildings"},
+    "q1531a7ec06fc": {"hits":["ayah_mixed_choices:"],"why":"plain answers, a condition"},
+    "q15ab349dbfee": {"hits":["ayah_mixed_choices:"],"why":"plain answers, a punishment"},
+    "q298e875ccd87": {"hits":["other_religion:الكهنة"],"why":"plain group answers, Islam's telling"},
+    "q2e9b5e6397e7": {"hits":["other_religion:الكاهن"],"why":"a title, plain answers"},
+    "q477b83b4db30": {"hits":["ayah_mixed_choices:"],"why":"plain descriptive answers"},
+    "q537524287439": {"hits":["ayah_mixed_choices:"],"why":"plain answers, entrances"},
+    "q5536d9e0ab4b": {"hits":["other_scripture:الإنجيل","other_scripture:التوراة"],"why":"the Torah as a book Allah sent down"},
+    "q5786b98ae4b4": {"hits":["ayah_mixed_choices:"],"why":"plain answers, a fear"},
+    "q5c19b69e701c": {"hits":["ayah_mixed_choices:"],"why":"plain descriptions of a valley"},
+    "q5d501e49c784": {"hits":["ayah_mixed_choices:"],"why":"plain things as answers"},
+    "q6db344d90e9a": {"hits":["other_religion:الرهبان"],"why":"Quran's name for the disciples, plain answers"},
+    "q6f8b0d628511": {"hits":["ayah_mixed_choices:"],"why":"plain place answers"},
+    "q738530ebcb0c": {"hits":["ayah_mixed_choices:"],"why":"plain group answers"},
+    "q76466e9ea043": {"hits":["other_religion:المعابد"],"why":"plain answers, Hud's call"},
+    "q785a655c3419": {"hits":["ayah_mixed_choices:"],"why":"plain number answers"},
+    "q7aa4a6f8c27a": {"hits":["ayah_mixed_choices:"],"why":"plain place answers"},
+    "q876dd31b120c": {"hits":["ayah_mixed_choices:"],"why":"names of punishments"},
+    "q89e3781c470f": {"hits":["other_scripture:الإنجيل","other_scripture:التوراة"],"why":"books Allah sent down"},
+    "q8b66cd54dffd": {"hits":["other_scripture:الإنجيل","other_scripture:التوراة"],"why":"the Injil as a book Allah sent down"},
+    "q9a51c2fb803b": {"hits":["ayah_mixed_choices:"],"why":"a people answer"},
+    "q9f5869e170b9": {"hits":["ayah_mixed_choices:"],"why":"plain answers, who the house is for"},
+    "qa3b66dd3a65c": {"hits":["ayah_mixed_choices:"],"why":"plain number answers"},
+    "qa438234cc560": {"hits":["other_religion:معبدا"],"why":"a plain word option, Islam's own telling"},
+    "qaa22531f6dfc": {"hits":["ayah_mixed_choices:"],"why":"plain answers, a tree"},
+    "qac65e50ffe78": {"hits":["ayah_mixed_choices:"],"why":"plain answers, kinds of knowledge"},
+    "qb6378c9ef624": {"hits":["ayah_mixed_choices:"],"why":"a who answer"},
+    "qba8224ca66c1": {"hits":["ayah_mixed_choices:"],"why":"plain name answers"},
+    "qce9e29524317": {"hits":["other_scripture:الإنجيل","other_scripture:التوراة"],"why":"the Torah as a book Allah sent down"},
+    "qe349c2dcb03f": {"hits":["ayah_mixed_choices:"],"why":"plain time answers"},
+    "qeb096a7b6b1d": {"hits":["ayah_mixed_choices:"],"why":"a place answer"},
+    "qecaf61456f25": {"hits":["ayah_mixed_choices:"],"why":"plain answers, who witnessed"},
+    "qf7a581ab8c3b": {"hits":["ayah_mixed_choices:"],"why":"plain answers, things asked for"},
+    "qfd70841ef78e": {"hits":["ayah_mixed_choices:"],"why":"plain answers, a thing asked for"}
+  },
+  "topic-quran": {
+    "q0aae922fc1d3": {"hits":["other_religion:معبدا"],"why":"a plain wrong option, no god named"},
+    "q1541b60d30be": {"hits":["other_religion:اليهود"],"why":"name of a surah, a group named by the Quran"},
+    "q5702b6737b3c": {"hits":["ayah_mixed_choices:"],"why":"options are plain things"},
+    "q668665446e53": {"hits":["ayah_mixed_choices:"],"why":"options are plain places"},
+    "q6c9294fc60f6": {"hits":["ayah_mixed_choices:"],"why":"options are plain places"},
+    "q74d919433389": {"hits":["other_religion:اليهود"],"why":"People of the Book"},
+    "qcd9d904e5bf6": {"hits":["israel_implied:العبرية"],"why":"Hebrew only as a wrong option language, nothing of the state"},
+    "qd6d8d5f104fe": {"hits":["other_religion:معبدا"],"why":"a plain wrong option, no god named"},
+    "qf1c2290a4f46": {"hits":["other_scripture:الإنجيل","other_scripture:التوراة","other_scripture:التوراة","other_scripture:والإنجيل"],"why":"books Allah sent down"},
+    "qfd66c5b1e7f2": {"hits":["other_scripture:التوراة"],"why":"Torah as a book Allah sent down"}
+  },
+  "topic-ramadan-feasts": {
+    "q7513532cf1bd": {"hits":["ayah_mixed_choices:"],"why":"options are plain answers, the fidya is a ruling"},
+    "q8affa8b85a4c": {"hits":["ayah_mixed_choices:"],"why":"talbiyah with plain dhikr options, none made up as a verse"},
+    "q8cea7bb404d5": {"hits":["ayah_mixed_choices:"],"why":"options are plain timings, sign is a false alarm"},
+    "qe20526bd210f": {"hits":["ayah_mixed_choices:"],"why":"plain time answers about the sacrifice, no verse wording"}
+  },
+  "topic-riddles-math": {
+    "q551bcdfdc3f6": {"hits":["other_religion:البابا"],"why":"a date for a calendar reform; pope only names the issuer"}
+  },
+  "topic-rivers-mountains-seas": {
+    "q47608ecc66fb": {"hits":["other_religion:الصليب"],"why":"a mountain's name; cross only in a wrong option's place name"},
+    "qad65d01cb414": {"hits":["other_religion:معابد"],"why":"an island's rank by size"},
+    "qc13a137abfd4": {"hits":["other_religion:هندوستان"],"why":"an island's old name"},
+    "qc9dafcc0c470": {"hits":["other_religion:دير"],"why":"where a mountain stands; Prophet Musa's mountain"}
+  },
+  "topic-seerah": {
+    "q0f45665acf9d": {"hits":["other_religion:يهودية"],"why":"a tribe in the Khandaq history"},
+    "q25d476905e22": {"hits":["other_religion:اليهود"],"why":"a historical treaty term"},
+    "q3fba84d90c72": {"hits":["other_religion:اليهودي"],"why":"a person in seerah history"},
+    "q52af8dc14902": {"hits":["ayah_mixed_choices:"],"why":"options are true words of dhikr, not invented verses"},
+    "q6bbf0170e364": {"hits":["other_religion:اليهود"],"why":"a companion who bought a well"},
+    "q870d9c117682": {"hits":["ayah_mixed_choices:"],"why":"options are plain times"},
+    "q8e2a04cd9eec": {"hits":["other_religion:اليهود"],"why":"history of Khaybar's people"},
+    "qb7ef1b06b2e0": {"hits":["other_religion:الكنيسة","other_religion:كنيسته"],"why":"where and who built a church, history"},
+    "qd6040a6edd4a": {"hits":["other_religion:معبد","other_religion:معبد"],"why":"a woman's name"}
+  },
+  "topic-space": {
+    "q731ff2edf7a8": {"hits":["other_god:الأتون"],"why":"asteroids named as a group"},
+    "qee03641a4f7e": {"hits":["other_god:أوليمبوس"],"why":"a volcano on Mars"}
+  },
+  "topic-strange-facts": {
+    "q0685a5acfb9b": {"hits":["other_religion:الفاتيكان"],"why":"flag shape; Vatican only as a state option"},
+    "qb0342dc9323c": {"hits":["other_religion:ومعابد"],"why":"a king's reign length; temples only as monuments"},
+    "qb71ed6823a90": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"a monument moved for the High Dam"},
+    "qe651f93f8e2e": {"hits":["other_religion:معبد"],"why":"where a find was made; temple only as a place option"},
+    "qeb17225857a7": {"hits":["other_religion:معبد"],"why":"how a monument was moved"},
+    "qfad067db44e5": {"hits":["other_religion:الدير"],"why":"a queen's name; Deir el-Bahari is a place"}
+  },
+  "topic-transport": {
+    "q31b0418d465a": {"hits":["other_religion:الدير"],"why":"a queen's expedition; Deir only a place name"},
+    "q9a3c44fbf8f1": {"hits":["other_religion:ومعابد"],"why":"which city balloons fly over; temples as places"},
+    "qbe57d97e198d": {"hits":["other_religion:الدير","other_religion:معبد"],"why":"a queen's expedition; temple only as a place of carvings"},
+    "qf7eead85e364": {"hits":["other_religion:كونفوشيوس"],"why":"a naval commander; philosopher only as a wrong option"}
+  },
+  "topic-usa": {
+    "q0539f05dafb3": {"hits":["other_religion:كاتدرائية"],"why":"a tower replica in a hotel"},
+    "q435f3c84e7ab": {"hits":["other_feast:هولي"],"why":"Elvis; Holly is a false alarm"}
+  },
+  "topic-video-games": {
+    "q3c92216d6096": {"hits":["other_religion:دير","other_religion:دير"],"why":"false alarm, a surname"},
+    "qaf4fbd34a560": {"hits":["other_religion:راهب"],"why":"a game character"},
+    "qbbd46fca6d3a": {"hits":["other_religion:دير"],"why":"false alarm, a surname"}
+  },
+  "topic-world-capitals": {
+    "q1de0349d2959": {"hits":["other_religion:البوذي","other_religion:معبد"],"why":"where the temple stands"},
+    "q28045f9adf12": {"hits":["other_religion:الكنائس","other_religion:كنيسة"],"why":"where the basilica stands"},
+    "q3a43ce8beda9": {"hits":["other_religion:القديس"],"why":"a capital"},
+    "q4add69eb3c86": {"hits":["other_religion:المعابد"],"why":"a former capital"},
+    "q6f740f4e5adb": {"hits":["other_religion:معبد"],"why":"where the Parthenon stands"},
+    "q8bbd655feae0": {"hits":["other_religion:البوذي","other_religion:دير"],"why":"where the monastery stands"},
+    "q91f83c3c0bb3": {"hits":["other_religion:كاتدرائية"],"why":"a capital"},
+    "q985f5f7f5fe1": {"hits":["other_religion:بمعبد","other_religion:معبد"],"why":"where the temple stands"},
+    "q99de517d85f7": {"hits":["other_religion:بوذا","other_religion:معبد"],"why":"a former capital"},
+    "q9dde7174c1ff": {"hits":["other_religion:الراهبة"],"why":"a birthplace"},
+    "qa2dd71b8b5fe": {"hits":["other_religion:المسيح"],"why":"where a statue stands"},
+    "qa7397b8dd42b": {"hits":["other_religion:القديسة","other_religion:القديسة","other_religion:كاتدرائية","other_religion:كاتدرائية"],"why":"where the cathedral stands"},
+    "qa960d288e1a7": {"hits":["other_religion:القديس","other_religion:كاتدرائية"],"why":"where the castle stands"},
+    "qaadee95376f1": {"hits":["other_religion:معبد"],"why":"where the temple stands"},
+    "qb44b27d40683": {"hits":["other_religion:كنيسة"],"why":"where the church stands"},
+    "qbef452ac86f6": {"hits":["other_religion:معبد"],"why":"where the temple stands"},
+    "qc8ef85320771": {"hits":["other_god:أسطورة"],"why":"where the lake is"},
+    "qcadfdea81a11": {"hits":["other_religion:الفاتيكان"],"why":"a capital; the Vatican as a state"},
+    "qcd1223727232": {"hits":["other_religion:كاتدرائيات"],"why":"where the Kremlin stands"},
+    "qd759d67d773d": {"hits":["other_religion:الكنيسة","other_religion:كنيسة"],"why":"where the church stands"},
+    "qd9fe81db2b8e": {"hits":["other_religion:وكاتدرائية"],"why":"a former capital"},
+    "qde9b0c0e4fdc": {"hits":["other_religion:القديس","other_religion:القديس"],"why":"a city named after a commander"}
+  },
+  "topic-world-food": {
+    "q086e1324645c": {"hits":["other_religion:السيخ","other_religion:سيخ"],"why":"false alarm, a skewer"},
+    "q393e1847af7f": {"hits":["other_religion:سيخ"],"why":"skewer as a cooking tool, not the religion"},
+    "q41f95e6b0c3e": {"hits":["other_religion:السيخ","other_religion:السيخ"],"why":"skewer as a cooking tool, not the religion"},
+    "q48ff35e2b533": {"hits":["other_religion:سيخ","other_religion:سيخ"],"why":"false alarm, a skewer"}
+  },
+  "topic-world-landmarks": {
+    "q0c2d3f65403a": {"hits":["other_religion:دير"],"why":"where the monastery stands"},
+    "q0c94672e990a": {"hits":["other_religion:كنيسة"],"why":"which capital the church stands in"},
+    "q0f24d3ffc309": {"hits":["other_religion:دير"],"why":"an architect; Der only inside a name"},
+    "q15ec301eecf4": {"hits":["other_religion:كاتدرائية"],"why":"building material of a cathedral"},
+    "q198d7eec266e": {"hits":["other_religion:المسيح"],"why":"a completion date"},
+    "q1b20913981ed": {"hits":["other_religion:الكنيسة","other_religion:كنيسة"],"why":"history behind a building"},
+    "q1e27af444c38": {"hits":["other_religion:معبد"],"why":"which dynasty built it; fact describes sacrifices to heaven"},
+    "q2495b82f2ee7": {"hits":["other_religion:بالمعابد"],"why":"where a mosque stands"},
+    "q2ca6b3374b91": {"hits":["other_religion:الفاتيكان","other_religion:القديس","other_religion:كاتدرائية"],"why":"who designed a dome"},
+    "q3330bfa667d0": {"hits":["other_religion:معبد"],"why":"which river a temple stands on"},
+    "q3618c5787111": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"meaning of a place name"},
+    "q43e19747a4ae": {"hits":["other_religion:الدير","other_religion:معبد"],"why":"an architect of a pharaoh's temple"},
+    "q4634859fe146": {"hits":["other_religion:كاتدرائية"],"why":"a completion date"},
+    "q4836ff62dd0b": {"hits":["other_religion:معبد"],"why":"who built a monument"},
+    "q4ccb2b22859f": {"hits":["other_religion:ومعبد"],"why":"a film shot at a site"},
+    "q4fe92c958cd3": {"hits":["other_religion:المعبد"],"why":"meaning of a city name"},
+    "q51ae0b0849fb": {"hits":["other_religion:القديس","other_religion:كاتدرائية"],"why":"a completion date"},
+    "q54fb748bdc18": {"hits":["other_religion:الكاتدرائية"],"why":"what a bridge connects"},
+    "q57e075e6c180": {"hits":["other_religion:القديس","other_religion:كاتدرائية"],"why":"where a cathedral stands; fact is about a saint's relics"},
+    "q593b78ffbef5": {"hits":["other_religion:القديس","other_religion:القديس","other_religion:القديس","other_religion:القديس","other_religion:كاتدرائية","other_religion:كاتدرائية","other_religion:كاتدرائية","other_religion:كاتدرائية","other_religion:كاتدرائية"],"why":"name of a landmark building"},
+    "q5d661bcd6a9f": {"hits":["other_religion:معبد"],"why":"a waterfall's name"},
+    "q6b9816307503": {"hits":["other_religion:معبد"],"why":"which district a temple stands in"},
+    "q6dffeeb416e8": {"hits":["other_religion:معبد"],"why":"what a monument is known for"},
+    "q71db07fa3a15": {"hits":["other_religion:معابد","other_religion:معبد"],"why":"where the temple stands"},
+    "q7655748809f4": {"hits":["other_religion:البوذي","other_religion:معبد"],"why":"which country a monument is in; fact names Buddha statues"},
+    "q7cbf5c692615": {"hits":["other_religion:المسيح"],"why":"a building material"},
+    "q86c59dacf367": {"hits":["other_religion:كاتدرائية"],"why":"which island a cathedral stands on"},
+    "q881d344259ab": {"hits":["other_religion:القديس","other_religion:كاتدرائية"],"why":"a number of domes"},
+    "q8899f64c3548": {"hits":["other_religion:المسيح"],"why":"which mountain a statue stands on"},
+    "q8b170e7f3dd0": {"hits":["other_religion:معبد"],"why":"which state a temple is in; fact names Buddha"},
+    "q969be0c5ff09": {"hits":["other_religion:معبد","other_religion:معبد"],"why":"building material of a landmark"},
+    "q995308d5e237": {"hits":["other_religion:كاتدرائية"],"why":"a date of a fire"},
+    "q9b9076dfbef6": {"hits":["other_religion:كنيسة"],"why":"which capital a church stands in"},
+    "qa53155869665": {"hits":["other_religion:كنيسة"],"why":"an architectural style"},
+    "qbfca7fb3b5ff": {"hits":["other_religion:الفاتيكان","other_religion:القديس","other_religion:الكنايس","other_religion:كاتدرائية"],"why":"which state a cathedral stands in"},
+    "qc1ffb97380de": {"hits":["other_religion:معبد"],"why":"which king built a temple"},
+    "qccd22a9b3796": {"hits":["other_religion:صليب"],"why":"a country; cross only in a place name"},
+    "qd03adf24243f": {"hits":["other_religion:دير"],"why":"where the abbey stands"},
+    "qd35e222fbcba": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"decoration of a tower"},
+    "qd709611f5250": {"hits":["other_religion:كنيسة"],"why":"which hill a church stands on"},
+    "qdb9df942ae4f": {"hits":["other_religion:الكنايس","other_religion:الكنايس"],"why":"which country the rock-cut sites are in"},
+    "qdf42cbca5671": {"hits":["other_religion:القديس","other_religion:كاتدرائية"],"why":"who designed a cathedral"},
+    "qf194fa4d4c26": {"hits":["other_religion:الكنيسة"],"why":"meaning of a building's name"},
+    "qf68ca5cfbe62": {"hits":["other_religion:معبد"],"why":"a building material"},
+    "qf899aea37de8": {"hits":["other_religion:كنيسة"],"why":"a count of rock-cut buildings"},
+    "qfc356e4d9dd4": {"hits":["other_religion:الكنيسة"],"why":"a historical revolt"},
+    "qfe3bb771c81c": {"hits":["other_religion:معبد"],"why":"where a monument stands"},
+    "qff8586d320a7": {"hits":["other_religion:القديس","other_religion:كاتدرائية","other_religion:كاتدرائية","other_religion:كاتدرائية","other_religion:كاتدرائية","other_religion:كنيسة"],"why":"size of a building"},
+    "qfff48f88e053": {"hits":["other_religion:دير"],"why":"an architect; Der only inside a name"}
+  },
+  "topic-world-literature": {
+    "q37e29624efb6": {"hits":["other_religion:الهندوسية"],"why":"a university's name"},
+    "q61884370f710": {"hits":["other_religion:رهبان"],"why":"witches as plot"},
+    "qa37cf720cb3b": {"hits":["other_religion:كاتدرائية"],"why":"a cathedral's novel"},
+    "qae9dc7a47402": {"hits":["other_religion:لكاتدرائية"],"why":"a year"},
+    "qfdc9944f5c3f": {"hits":["other_god:أسطورة"],"why":"a novel's title"}
+  },
+  "topic-world-music": {
+    "q6186749663aa": {"hits":["other_religion:كنيسة"],"why":"where a church stands"},
+    "qd7bf5aa512ab": {"hits":["other_religion:قداس"],"why":"music form"},
+    "qdff216f91fba": {"hits":["other_religion:كاتدرائيات","other_religion:كاتدرائية"],"why":"a city in Spain"}
+  },
+  "topic-world-series": {
+    "q3f5ed9e0611d": {"hits":["other_religion:كاتدرائية"],"why":"a prison's name"},
+    "qd68bea8e6e73": {"hits":["other_religion:الكاهنة"],"why":"a character's job"}
+  },
+  "topic-world-wars": {
+    "q010687b1756e": {"hits":["other_religion:القديس","other_religion:كاتدرائية"],"why":"where a cathedral stood"},
+    "q054bbbf00341": {"hits":["other_religion:الدير","other_religion:دير","other_religion:كاتدرائية"],"why":"where a monastery stood"},
+    "q18ffde5b1789": {"hits":["other_religion:الصليب"],"why":"army Hitler served in; a medal's name"},
+    "q862d4869336b": {"hits":["other_religion:الفاتيكان"],"why":"Vatican state treaty"}
+  }
+}

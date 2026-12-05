@@ -1,4 +1,10 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'fs';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
@@ -10,6 +16,9 @@ import {
   catalogProblems,
   creditRequired,
   loadCatalog,
+  loadPolicyKept,
+  POLICY_KEPT_PATH,
+  stalePolicyKept,
 } from './catalog';
 
 const schema = new JsonSchemaService();
@@ -318,6 +327,100 @@ describe('catalogue', () => {
     expect(out.some((p) => p.startsWith('bad: schema '))).toBe(true);
   });
 
+  describe('under the content rules', () => {
+    const asking = (text: string, over: Record<string, unknown> = {}) =>
+      quiz({
+        doc: {
+          ...quiz().doc,
+          items: [
+            { ...typed('a', 'EASY'), prompt: { kind: 'text', text } },
+            typed('b', 'HARD'),
+          ],
+        },
+        ...over,
+      });
+    const keep = (kept: object) => {
+      mkdirSync(join(root, 'content/bank'), { recursive: true });
+      writeFileSync(join(root, POLICY_KEPT_PATH), JSON.stringify(kept));
+    };
+
+    it('refuses a quiz that names Israel, in a question or in its title', () => {
+      write('named', asking('ما عاصمة إسرائيل؟', { title: 'مدن إسرائيل' }));
+      expect(problems()).toEqual([
+        'named: title: names Israel: Lamma knows Palestine only («إسرائيل»)',
+        'named: items[0].prompt.text (a): names Israel: Lamma knows Palestine only («إسرائيل»)',
+      ]);
+    });
+
+    it('refuses a god that is not Allah', () => {
+      write('gods', asking('من هو إله البحر عند الإغريق؟'));
+      expect(problems()).toEqual([
+        expect.stringContaining('names or speaks of a god other than Allah'),
+      ]);
+    });
+
+    it('wants a reader behind every word that may break a rule', () => {
+      write('church', asking('في أي مدينة تقع كنيسة نوتردام؟'));
+      expect(problems()).toEqual([
+        `church: items[0].prompt.text (a): may be about a religion other than Islam («كنيسة»): reword it, or have a reader keep it in ${POLICY_KEPT_PATH}`,
+      ]);
+      const reader = { hits: ['other_religion:كنيسة'], why: 'where it stands' };
+      keep({ other: { a: reader }, church: { b: reader } });
+      expect(problems()).toHaveLength(1);
+      keep({ church: { a: reader } });
+      expect(problems()).toEqual([]);
+      expect(stalePolicyKept(loadCatalog(root), loadPolicyKept(root))).toEqual(
+        [],
+      );
+    });
+
+    it('names what the kept list keeps for nothing', () => {
+      write('church', asking('في أي مدينة تقع كنيسة نوتردام؟'));
+      keep({
+        church: {
+          a: { hits: ['other_religion:كنيسة', 'other_religion:دير'], why: '' },
+          gone: { hits: ['other_religion:معبد'], why: 'a place' },
+        },
+        removed: { a: { hits: ['other_religion:معبد'], why: 'a place' } },
+      });
+      expect(stalePolicyKept(loadCatalog(root), loadPolicyKept(root))).toEqual([
+        'church: a no longer has «other_religion:دير»',
+        'church: a is kept without a why',
+        'church: gone no longer has «other_religion:معبد»',
+        'removed: not in the catalogue',
+      ]);
+    });
+
+    it('wants an ayah written as the mushaf writes it', () => {
+      write('bare', asking('في أي سورة جاء قوله تعالى: «إنا أعطيناك الكوثر»؟'));
+      const [problem, ...rest] = problems();
+      expect(rest).toEqual([]);
+      expect(problem).toMatch(
+        /^bare: items\[0\]\.prompt\.text \(a\): write the ayah with its tashkil, as the mushaf does/,
+      );
+      const vowelled = /«(.+)»\)$/.exec(problem)![1];
+      write('bare', asking(vowelled));
+      expect(problems()).toEqual([]);
+    });
+
+    it('lets no reader keep a quote that is not the mushaf', () => {
+      write('misquote', asking('قال تعالى: «هذا كلام ليس من المصحف أبدا»'));
+      const before = problems();
+      expect(before).toEqual([
+        expect.stringContaining('not the wording of the mushaf'),
+      ]);
+      keep({
+        misquote: {
+          a: {
+            hits: [before[0].replace(/^.*«(.*)».*$/, 'ayah_unmatched:$1')],
+            why: 'x',
+          },
+        },
+      });
+      expect(problems()).toEqual(before);
+    });
+  });
+
   it('knows which licences need a credit, and writes one from the author', () => {
     expect(creditRequired('CC BY 4.0')).toBe(true);
     expect(creditRequired('CC-BY-SA-3.0')).toBe(true);
@@ -550,6 +653,21 @@ describe('the launch catalogue in content/catalog', () => {
       .map((e) => `${e.slug}: ${e.doc.items.length}`);
     expect(thin).toEqual([]);
     expect(topics.length).toBeGreaterThanOrEqual(50);
+  });
+
+  it('keeps no bank the content rules retired', () => {
+    const manifest = JSON.parse(
+      readFileSync(resolve(root, 'content/bank/topics.json'), 'utf8'),
+    ) as { topics: { slug: string; retired?: boolean }[] };
+    const retired = manifest.topics.filter((t) => t.retired).map((t) => t.slug);
+    expect(retired).toContain('topic-greek-mythology');
+    expect(
+      entries.map((e) => e.slug).filter((slug) => retired.includes(slug)),
+    ).toEqual([]);
+  });
+
+  it('lists as kept by a reader only what is there to keep', () => {
+    expect(stalePolicyKept(entries, loadPolicyKept(root))).toEqual([]);
   });
 
   it('never reuses a slug across languages or titles twice in one language', () => {

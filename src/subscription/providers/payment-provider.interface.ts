@@ -3,6 +3,8 @@ import type { PaymentProviderId } from '../plans.config';
 export interface CheckoutParams {
   userId: string;
   email: string;
+  /** E.164, when the account has a confirmed number. */
+  phone?: string;
   name: string;
   planSlug: string;
   billing: 'monthly' | 'annual';
@@ -12,6 +14,8 @@ export interface CheckoutParams {
 export interface DayPassCheckoutParams {
   userId: string;
   email: string;
+  /** E.164, when the account has a confirmed number. */
+  phone?: string;
   name: string;
   passSlug: string;
   redirectUrl: string;

@@ -25,7 +25,34 @@
     "qccdc9bbc1589": "about an alcoholic drink, which does not suit this app",
     "q57b102146b0f": "about an alcoholic drink, which does not suit this app",
     "q88a8f66e2b73": "about an alcoholic drink, which does not suit this app",
-    "qd88784002a3d": "about an alcoholic drink, which does not suit this app"
+    "qd88784002a3d": "about an alcoholic drink, which does not suit this app",
+    "q723385242b2d": "asks the same fact as q1419f6be5216",
+    "qa460bdc56262": "asks the same fact as q971f6903d3d6",
+    "q9b292cb997f4": "asks the same fact as q8f6c97e50e0d",
+    "q9d595b08b972": "asks the same fact as q067b21f536bc",
+    "q927af846e0dd": "asks the same fact as q60233bf42222",
+    "qbfc3e9662c07": "asks the same fact as q7596a3cd7f30",
+    "q5a64e4e54de7": "asks the same fact as qd23ed0a963d4",
+    "qf124e2201a1d": "asks the same fact as qd4ff82b1545b",
+    "qd7fba190bce1": "asks the same fact as q83dd20143bde",
+    "q35860fad5f68": "asks the same fact as qdc489404a3f6",
+    "qf82b82f065b5": "asks the same fact as qdcf5da180373",
+    "qde99e32785ca": "asks the same fact as q9d6015640ed7",
+    "qdf4f50de4783": "asks the same fact as q6aeedd4dd6fc",
+    "qeb6739e92b90": "asks the same fact as qc94ef145e098",
+    "qf1bb2067eea5": "asks the same fact as q5d539b8db505",
+    "q37a9ed12441c": "asks the same fact as q1250e67f6ff3",
+    "q626dc5e8e71c": "asks the same fact as q02b35d579b71",
+    "q67b912e2335e": "asks the same fact as q4983fe914cf0",
+    "q67ff83353a89": "asks the same fact as q34b73af67a48",
+    "qa2c08810aeb5": "asks the same fact as q79bcd5bc241a",
+    "qb1090fc0b8b1": "asks the same fact as q8a8740f59ebf",
+    "qbfd179dfed88": "asks the same fact as q301c8af091ac",
+    "qcaed9f5c6d65": "asks the same fact as q5309b233ba62",
+    "qd9b2873fa13c": "asks the same fact as q203d5f322443",
+    "q8986a6e54d3c": "asks the same fact as qe898faa61190",
+    "qeb2e401a10cc": "asks the same fact as q235feaf3fac9",
+    "q57969e33ba12": "has the transfer backwards: in 2016 Pogba left Juventus for Manchester United"
   },
   "topics": [
     {
@@ -145,6 +172,7 @@
         "كورة",
         "أساطير"
       ],
+      "kept": "the game's great players, a figure of speech; nothing about myths",
       "status": "FEATURED",
       "subtopics": {
         "messi": "Lionel Messi: clubs, titles, records, famous goals and matches up to the 2022 World Cup",
@@ -436,11 +464,12 @@
         "تاريخ مصر"
       ],
       "status": "FEATURED",
+      "policy": true,
       "subtopics": {
         "pharaohs": "Pharaohs and dynasties: Narmer, Djoser, Khufu, Thutmose III, Akhenaten, Tutankhamun, Ramesses II",
         "pyramids-tombs": "Pyramids, tombs and the Valley of the Kings: builders, architects, numbers",
-        "gods": "Gods and beliefs: Ra, Osiris, Isis, Horus, Anubis, Thoth, the afterlife, mummification",
-        "temples": "Temples: Karnak, Luxor, Abu Simbel, Philae, Edfu, Deir el-Bahari",
+        "nile-crafts": "The Nile, farming, boats, trade and crafts: the flood and its seasons, irrigation, crops, bread and beer, the expeditions to Punt, quarries and mines, how the stones were cut and moved, tools, glass and jewellery",
+        "monuments": "Monuments as places: Karnak, Luxor, Abu Simbel, Philae, Edfu, Deir el-Bahari, the obelisks and the Sphinx: where they stand, who built them and when, their size, how Abu Simbel and Philae were moved",
         "daily-life": "Daily life, hieroglyphs, papyrus, the Rosetta Stone, the calendar, medicine",
         "queens": "Queens of Egypt: Hatshepsut, Nefertiti, Nefertari, Cleopatra VII",
         "discoveries": "Discoveries and Egyptologists: Howard Carter, Champollion, Zahi Hawass, famous finds and museums",
@@ -457,13 +486,14 @@
         "تاريخ مصر"
       ],
       "status": "EDITOR_PICK",
+      "policy": true,
       "subtopics": {
         "muhammad-ali": "Muhammad Ali and his dynasty: reforms, wars, rulers up to King Farouk",
         "canal-occupation": "The Suez Canal, the Urabi revolt and the British occupation",
         "1919-monarchy": "The 1919 revolution, Saad Zaghloul, the 1923 constitution, the monarchy",
         "1952": "The 1952 revolution, the Free Officers, Naguib and Nasser, nationalising the canal",
-        "wars": "The wars of 1948, 1956, 1967, the War of Attrition and October 1973",
-        "sadat": "Sadat's years to 1981: the crossing, the peace treaty, the Nobel Prize",
+        "nasser-years": "Egypt at home in the 1950s and 1960s: the land reform, the union with Syria (1958-1961), the National Charter, free education, Helwan steel, television's first broadcast in 1960, Bandung and the Non-Aligned Movement",
+        "economy-society": "Economy and society of twentieth-century Egypt: Talaat Harb and Banque Misr, the Misr companies (the studio, the airline, the mills of Mahalla), cotton, the Egyptian pound, the 1971 constitution, the return of parties and the open-door policy of the 1970s",
         "culture-firsts": "Firsts in modern Egypt: the first university, film, radio, newspaper, metro; Egyptian Nobel laureates",
         "projects": "Great projects: the High Dam, the Cairo Tower, the barrages, railways"
       }
@@ -522,6 +552,7 @@
         "تاريخ"
       ],
       "status": "EDITOR_PICK",
+      "policy": true,
       "subtopics": {
         "mesopotamia": "Mesopotamia: Sumer, Babylon, Assyria, Hammurabi, cuneiform, the Hanging Gardens",
         "greece": "Ancient Greece: Athens, Sparta, philosophers, the Olympics, Alexander the Great",
@@ -529,7 +560,7 @@
         "persia-phoenicia": "Persia, the Phoenicians, Carthage and Hannibal",
         "china-india": "Ancient China and India: dynasties, the Great Wall, inventions, the Indus valley",
         "americas": "The Maya, the Aztecs and the Inca",
-        "mythology": "Greek and Roman mythology: gods, heroes and legends",
+        "cities-trade": "Cities, roads and trade of the ancient world: the Silk Road, Alexandria with its library and lighthouse, Petra and the Nabataeans, Palmyra, Roman roads and aqueducts, ancient ports and ships",
         "legacy": "What the ancients left us: writing systems, calendars, laws, inventions, wonders"
       }
     },
@@ -1347,6 +1378,7 @@
         "العيد"
       ],
       "status": "EDITOR_PICK",
+      "policy": true,
       "subtopics": {
         "egypt-customs": "Ramadan customs in Egypt: the lantern, the cannon, the mesaharaty, the tables of mercy",
         "foods": "Ramadan foods and drinks in Egypt and the Arab world",
@@ -1354,7 +1386,7 @@
         "tv": "Ramadan on radio and television over the years: fawazir, famous programmes and songs",
         "calendar": "The Hijri calendar: months, their order, occasions in each",
         "national-days": "National days and occasions of Egypt and the Arab countries",
-        "world": "Feasts and festivals around the world",
+        "hajj-season": "The Hajj season and Eid al-Adha as people live them: the names of its days and places (Arafat, Mina, Muzdalifa), the kiswa and the Egyptian mahmal, the takbir of the Eid, the sacrifice; well-known facts only, no rulings",
         "arab-world": "Ramadan and feast customs across the Arab and Islamic world"
       }
     },
@@ -1438,6 +1470,7 @@
         "اليونان"
       ],
       "status": "EDITOR_PICK",
+      "retired": true,
       "subtopics": {
         "olympians": "The twelve Olympian gods: domains, symbols, family ties",
         "titans": "The Titans, the creation myths, Cronus, Prometheus, Atlas, Pandora",

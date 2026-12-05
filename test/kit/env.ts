@@ -95,6 +95,9 @@ export function applyTestEnv(): void {
     AZURE_SPEECH_REGION: '',
     FIREBASE_SERVICE_ACCOUNT_B64: '',
     SMTP_HOST: '',
+    WHATSAPP_ACCESS_TOKEN: '',
+    WHATSAPP_PHONE_NUMBER_ID: '',
+    WHATSAPP_OTP_TEMPLATE: '',
     SENTRY_DSN: '',
     TURNSTILE_SECRET: '',
     SIGNUP_POW_HMAC_SECRET: '',
@@ -107,6 +110,10 @@ export function applyTestEnv(): void {
     S3_SECRET_ACCESS_KEY: '',
     MEDIA_DRIVER: 'local',
     MEDIA_PUBLIC_URL: '',
+    // The phone suite counts up to these, whatever the developer's .env says.
+    PHONE_AUTH_COUNTRIES: 'EG',
+    PHONE_CODE_DAILY_GLOBAL_LIMIT: '500',
+    PHONE_CODE_MAX_PER_IP_24H: '30',
     // Shared secrets the suites sign webhooks with.
     REVENUECAT_WEBHOOK_SECRET: RC_SECRET,
     PAYMOB_HMAC_SECRET: PAYMOB_HMAC,

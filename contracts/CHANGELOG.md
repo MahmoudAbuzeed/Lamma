@@ -3,6 +3,117 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.25.0 (2026-12-06)
+Lamma's three content rules, enforced by the server on everything written from now on and
+applied to what the catalogue already held. Religion is Islam only (nothing about another
+religion or another god); an ayah of the Quran is written with its tashkil; Palestine only
+(Israel is never named, drawn or flagged). A client that knows 0.24 keeps working: it meets one
+new error code and sees text it sent come back vowelled.
+
+- New file: `contracts/content-rules.json`, the rules' constants for the app. `palestine`
+  (`country` `PS`, its `names` in `ar` and `en`, `countryAliases` `{ "IL": "PS" }`,
+  `blockedRegionIds`, `blockedRegionPrefix`), `ayah` (`marks`: the nine code points an ayah is
+  written with, U+064B..U+0652 and U+0670, which the app's fonts must draw; `source`: the Quran
+  text's credit, to show in the app's credits with its link), and `error.codes`: every finding
+  code with its `rule` and a `label` in `ar-EG`, `ar` and `en` to show beside the field. The file
+  is written by `npm run contracts:export` from the server's constants; `contracts:check` fails
+  when it is stale. The word lists are not in it: the app shows the server's findings and never
+  re-implements them.
+- New error code: 400 `CONTENT_POLICY` with `errors: [{ rule, code, path, itemId?, term?, message }]`.
+  `rule` is `palestine`, `religion` or `ayah`; `code` is a key of `error.codes`; `path` is where
+  (`title`, `description`, `tags[1]`, `items[3].prompt.text`, `items[0].input.options[2].text`,
+  `regions[4].id`); `itemId` is the item's id when the place is inside one; `term` the words found;
+  `message` one English line for logs. Answered by:
+  - `POST /studio/quizzes` and `PUT /studio/quizzes/:id/draft` for a title, a description or a tag
+    (these are live the moment they are saved). The draft document itself is never refused on
+    save: it is reported (next point) and judged at publish.
+  - `POST /studio/quizzes/:id/publish` and `POST /studio/quizzes/:id/visibility`. Naming Israel
+    (a word, a flag emoji, a map region `IL` / `ISR` / `IL-*`) always refuses. A god, a feast or a
+    scripture that is not Islam's refuses a private pack and an admin's direct publish; in a
+    publish that waits for an admin it is not refused but flagged for that admin.
+  - `POST /studio/quizzes/:id/ai-draft` for a `topic` or `instructions` the rules refuse
+    (`path` is `topic` or `instructions`), before any quota is taken.
+  - `POST /studio/images/:mediaId/suggest` when the picture is of something the rules refuse
+    (`path` is `subject`, `answer` or `prompt`).
+  - `POST /quizzes/:id/disputes` never adds an alias the rules refuse: the answer is
+    `accepted: false`.
+- `GET /studio/quizzes/:id` gains `policy: { violations: [...], notes: [...], ayahs: [...] }`
+  beside `problems[]`. `violations` and `notes` have the shape of `errors` above: `violations`
+  are certain (they stop or flag a publish as described), `notes` are for a reviewer's judgement
+  and never stop anything (a church named as a landmark). `ayahs` is
+  `[{ path, itemId?, before, after }]`: the texts a publish will write with their tashkil.
+- Publishing writes every recognised ayah as the mushaf writes it, in the published version and
+  in the next draft, so re-read the draft after a publish instead of keeping the text that was
+  sent. An ayah is recognised after «قال تعالى» / «قوله تعالى» / «الآية», beside a citation
+  like `(البقرة: 255)`, or in a quiz filed under religion. Choices are vowelled all together or
+  not at all. A typed answer keeps matching what players type: when the mushaf's spelling
+  differs, the vowelled wording goes to `answer.display` and `answer.canonical` stays.
+- `POST /studio/quizzes/:id/ai-draft` answers `{ doc, problems, policy, usage }`: the draft comes
+  back with its ayahs vowelled already (`policy.ayahs` is empty) and with the same `policy` report.
+- `POST /studio/imports/photo` answers `{ items, skipped }`: `skipped` counts the lines of the
+  photo the rules left out. `POST /studio/aliases`, `POST /studio/grid/clues` and
+  `POST /studio/images/:mediaId/suggest` never return a suggestion the rules refuse.
+- Countries: the code `IL` is stored and returned as `PS` everywhere (`country` on register,
+  guest, guest upgrade, `PATCH /auth/me`, `GET /discover?country=`); existing rows were converted.
+  `GET /auth/phone/countries` never lists `IL`, names `PS` «فلسطين» / "Palestine", and a number
+  under either of the land's calling codes (+970, +972) signs in with `country: "PS"`.
+- Maps: `GET /maps/world` and `GET /maps/arab-world` gain the region `PS` (فلسطين / Palestine).
+  No bundled map has a region `IL`, and a map quiz that names one cannot be published.
+- Images: `moderation.categories` may hold `policy` (the flag or a map carrying the name, a
+  depiction of a god, another religion's worship or feast); such an image is `REJECTED`.
+- Catalogue: the bank `topic-greek-mythology` is removed (its quiz is `REMOVED`: 404 on read,
+  gone from every list); 58 banks have a new version (questions against the rules left, about
+  350 new ones came, every quoted ayah carries its tashkil) and two banks are new
+  (`topic-euro-copa`, `topic-european-clubs`). The catalogue holds 123 quizzes and 24,511
+  questions.
+- Badges: `coptic-christmas` and `valentine` are switched off (`GET /me/badges` no longer lists
+  them); 138 are seeded.
+- Admin API: a quiz's `reviewNotes` gains `policy: { violations, notes, checkedAt }`, written at
+  publish and kept by the AI pre-review; `reviewNotes.verdict` is `flag` whenever `violations` is
+  not empty or an ayah is misquoted.
+- AI packs: a generated quiz with any finding, or any wording of the Quran, is thrown away
+  (one retry, then the pack is built from the catalogue alone). No shape changes.
+- OpenAPI: no route or request body changed.
+
+## 0.24.0 (2026-12-05)
+Sign-in with a phone number: the server sends a 6-digit code to the number on WhatsApp and
+checks it itself (no Firebase Auth, no SMS). Additions only: a client that knows 0.23 keeps
+working and simply never shows the phone entry point.
+
+- New: `GET /auth/phone/countries` → 200 `{ defaultCountry, countries: [{ code, dialCode, name }] }`,
+  the countries a number may be from, for the app's country picker: ISO code, `+` and the
+  calling code, and the name in the caller's language (`Accept-Language`), sorted by that name.
+  Every country when the server opens them all (production does), a short list otherwise.
+  `defaultCountry` is where a number typed without its code is read.
+- New: `POST /auth/phone/start { phone, country?, locale?, powSolution?, turnstileToken? }` →
+  201 `{ message, phone, channel, expiresInSeconds, resendInSeconds }`. `phone` in the answer is
+  E.164; `channel` is `whatsapp`. The answer is the same whether or not the number has an
+  account. The same call is the resend. `country` is the picked country's `code`.
+- New: `POST /auth/phone/verify { phone, otp, ageConfirmed: true, name?, signupSource?, guestUserId? }`
+  → 201 `{ user, accessToken, refreshToken, isNewUser }`. A number with no account gets one; a
+  known number signs into its account. With a guest's bearer and `guestUserId` a new number
+  upgrades that guest in place, as `google/mobile` and `apple/mobile` do.
+- The session user and `GET /auth/me` gain `phone` (E.164 or `null`). For an account that signed
+  up with a phone number `email` is `null`, as it already is for a guest, and `isEmailVerified`
+  is `true`.
+- `GET /feature-flags` gains `phone_auth` (off unless `true`). It is worked out on every read:
+  `true` only when an admin turned it on and the server can send a code.
+- New error codes: 403 `PHONE_AUTH_OFF`, 503 `PHONE_AUTH_UNAVAILABLE`, 400 `PHONE_INVALID`,
+  400 `PHONE_COUNTRY_UNSUPPORTED` (`params.countries`), 400 `PHONE_UNREACHABLE`,
+  429 `PHONE_CODE_COOLDOWN` (`params.seconds`, and `params.phone`, the number in E.164, so the
+  code screen can open: the code already sent still works), 429 `PHONE_CODE_LIMIT`.
+  `PHONE_COUNTRY_UNSUPPORTED` comes only from a server that opens a short list of countries. The two routes also
+  answer the existing `OTP_INVALID`, `OTP_LOCKED`, `POW_FAILED`, `CAPTCHA_FAILED`,
+  `SIGNUP_VELOCITY`, `ACCOUNT_SUSPENDED` and `ACCOUNT_SUSPENDED_REASON`.
+- Limits: one code per number per 60 s and 5 per 24 h, 30 codes per address per 24 h, a code
+  lives 10 minutes and works once, five wrong codes lock the number for 15 minutes.
+  `phone/start` is 3 per minute and 10 per hour, `phone/verify` 5 per minute and 40 per hour.
+- A solved `pow/challenge` is now accepted exactly as issued: a solution whose `salt` or `number`
+  was rewritten is 400 `POW_FAILED`. An app that sends back what it solved sees no change.
+- Admin (not used by the app): `GET /admin/users` and `/admin/users/{id}` add `phone`, the
+  search also matches a phone number, and `GET /admin/analytics/monetization` adds
+  `signIn.phoneCodesSent`.
+
 ## 0.23.0 (2026-12-02)
 Question banks ("topics"): a quiz that holds a large pool of questions and is played one round
 at a time. Additions only: a client that knows 0.22 keeps working, and plays rounds without
