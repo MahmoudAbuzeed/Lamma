@@ -59,7 +59,8 @@ through its CDN and caches it, so set it up before the app is submitted.
    credentials, and the provider keys you
    have (Anthropic, Azure Speech, LiveKit, Firebase, Sentry).
 3. Sign-in: `APPLE_BUNDLE_ID` (and `APPLE_CLIENT_ID` if a web client exists) for Sign in with
-   Apple; the Google client ids for each platform.
+   Apple; the Google client ids for each platform (OAuth clients made in Google Cloud Console;
+   Firebase Authentication is not used).
 4. Run `tools/smoke-real-services.ts` once with the real provider keys (see `docs/TODO.md` §7):
    the AI, speech and push paths have only ever run against fakes.
 5. Apply the infra, then run the `Deploy Backend` workflow. The container applies migrations and

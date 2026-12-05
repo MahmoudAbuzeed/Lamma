@@ -9,10 +9,10 @@ export interface GoogleIdTokenProfile {
   googleId: string;
 }
 
-// Verifies ID tokens minted by the native Google Sign-In SDKs (mobile).
-// The web flow keeps its redirect strategy (google.strategy.ts); mobile
-// clients send the ID token directly, so the token's audience is one of
-// the platform client ids rather than the web client id.
+// Verifies ID tokens minted by the native Google Sign-In SDKs against
+// Google's own keys. A token names the web client id whenever the app
+// passes one as serverClientId (always on Android) and the iOS client id
+// otherwise, so every configured id is accepted.
 @Injectable()
 export class GoogleIdTokenVerifier {
   private readonly client = new OAuth2Client();
