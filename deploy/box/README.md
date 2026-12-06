@@ -9,7 +9,7 @@ which runs after every green CI run on `main`) and run with Docker Compose. Infr
 | `compose.yaml` | Caddy, the API image, Postgres 16, Valkey 8 |
 | `Caddyfile` | Let's Encrypt TLS for the API, socket and link hosts; proxies to the API |
 | `env.prod` | non-secret configuration (hosts, SMTP endpoint, flags) |
-| `deploy.sh <tag>` | renders `.env` from `.box.env` + the `lamma/prod` secret, pulls, rolls, waits for health |
+| `deploy.sh <tag>` | renders `.env` from `.box.env` + the `lamma/prod` secret, drops images no container uses, pulls, rolls, waits for health |
 | `backup.sh` | nightly `pg_dump` to the backups bucket (cron on the box) |
 | `restore.sh <key\|latest> [url]` | restore into the box or into RDS when moving to ECS |
 

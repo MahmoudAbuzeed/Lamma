@@ -43,6 +43,14 @@ if [[ -n "${ACME_EMAIL:-}" ]]; then echo "email $ACME_EMAIL" > "$APP_DIR/acme.ca
 
 docker compose config -q
 
+# Each deploy leaves a tagged image of well over 1 GB unpacked, which `prune -f` (dangling only)
+# never removes. Left alone they fill the 30 GB volume mid-pull, and the SSM worker dies with
+# "ipc messaging received timeout signal" and no output. Images no container uses go before the
+# pull: the running api's image stays, and a rollback pulls its tag from ECR again.
+log "free space: drop images no container uses"
+docker image prune -af >/dev/null || true
+log "disk: $(df -h --output=used,avail,pcent / | tail -1 | tr -s ' ')"
+
 log "pull $IMAGE"
 docker compose pull -q api
 
@@ -63,5 +71,5 @@ while :; do
 done
 
 echo "$TAG" > "$APP_DIR/.deployed"
-docker image prune -f >/dev/null || true
+docker image prune -af >/dev/null || true
 log "deployed $TAG"
