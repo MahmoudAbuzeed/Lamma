@@ -9,5 +9,6 @@
   "globalSetup": "<rootDir>/test/kit/global-setup.ts",
   "setupFiles": ["<rootDir>/test/kit/setup-env.ts"],
   "maxWorkers": 1,
+  "workerIdleMemoryLimit": "800MB",
   "testTimeout": 30000
 }

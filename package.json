@@ -18,7 +18,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
-    "test:e2e": "jest --config ./test/jest-e2e.json --runInBand",
+    "test:e2e": "jest --config ./test/jest-e2e.json",
     "test:int": "jest --config ./test/jest-int.json --runInBand",
     "test:all": "jest && npm run test:int && npm run test:e2e",
     "db:migrate": "prisma migrate deploy",

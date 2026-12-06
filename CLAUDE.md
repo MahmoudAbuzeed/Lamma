@@ -63,6 +63,10 @@ Tests, three layers, all in CI:
   migrated and seeded by `test/kit/global-setup.ts`; `LAMMA_TEST_DB` / `LAMMA_TEST_REDIS_DB`
   pick others for parallel runs. Actors get a unique `X-Forwarded-For`, so throttles and the
   signup limit behave as in production without sleeps.
+- The e2e suites run one after another in a single Jest worker that is restarted above 800 MB
+  (`workerIdleMemoryLimit` in `test/jest-e2e.json`). In one process every suite's app stays in
+  memory (45 to 70 MB each), and the whole run passes the 2 GB heap of the CI runner, so
+  `npm run test:e2e` must not get `--runInBand` back; a single file may still be run with it.
 
 `tools/smoke-real-services.ts` needs real keys in the API's environment and is run by the user.
 `npm run ref:play` is the mobile developer's reference client (not run in CI; the e2e suite
