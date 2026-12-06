@@ -186,6 +186,28 @@ describe('gamification (e2e)', () => {
     });
 
     it('daily dose today, and a Daily play is recorded', async () => {
+      // The day's pick is random among the featured quizzes, and other suites
+      // feature quizzes of their own in the shared database: set it to a
+      // golden fixture so the play below can be answered perfectly.
+      const pinned = await fixtureQuiz(t.prisma, 'classic-1');
+      const classic = await t.prisma.mode.findUniqueOrThrow({
+        where: { slug: 'classic' },
+        select: { id: true },
+      });
+      const date = new Date(
+        `${new Date().toISOString().slice(0, 10)}T00:00:00Z`,
+      );
+      await t.prisma.dailyDose.upsert({
+        where: { date_lang: { date, lang: 'ar-EG' } },
+        update: { quizId: pinned.id, modeId: classic.id },
+        create: {
+          date,
+          lang: 'ar-EG',
+          quizId: pinned.id,
+          modeId: classic.id,
+        },
+      });
+
       const daily = await client(t, me).get('/daily');
       expect(daily.status).toBe(200);
       const d = daily.body;
@@ -231,19 +253,15 @@ describe('gamification (e2e)', () => {
           }),
         );
 
-      const quiz = await t.prisma.quiz.findUniqueOrThrow({
-        where: { id: d.quiz.id },
-        select: { tags: true, publishedVersion: true },
-      });
-      const tag = quiz.tags.find((x) => x.startsWith('fixture:'));
-      expect(tag).toBeDefined();
-      const fx = loadFixture(tag!.slice('fixture:'.length));
+      expect(d.quiz.id).toBe(pinned.id);
+      expect(d.modeId).toBe(classic.id);
+      const answers = perfectAnswers(loadFixture('classic-1').doc, 1200);
       const dp = await client(t, me).post(`/quizzes/${d.quiz.id}/plays`, {
-        version: quiz.publishedVersion,
+        version: pinned.publishedVersion,
         modeId: d.modeId,
         durationMs: 15000,
         context: 'DAILY',
-        answers: perfectAnswers(fx.doc, 1200),
+        answers,
       });
       expect(dp.status).toBe(201);
 
@@ -275,11 +293,11 @@ describe('gamification (e2e)', () => {
       expect(en.played).toEqual(after.played);
       // A second Daily play that day is an ordinary one.
       const again = await client(t, me).post(`/quizzes/${d.quiz.id}/plays`, {
-        version: quiz.publishedVersion,
+        version: pinned.publishedVersion,
         modeId: d.modeId,
         durationMs: 15000,
         context: 'DAILY',
-        answers: perfectAnswers(fx.doc, 1200),
+        answers,
       });
       expect(again.status).toBe(201);
       const row = await t.prisma.quizPlay.findUniqueOrThrow({
