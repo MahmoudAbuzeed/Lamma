@@ -112,7 +112,10 @@ from the readers' verdicts; the entries of the quizzes made by hand are written 
 
 A quiz with `drawCount` is a question bank: `doc.items` is a pool of questions, and a player
 gets one round of `drawCount` of them each time they play, never the same question more than 3
-times (`src/quiz/bank-draw.ts`). The seed adds the tag `topic`, which is how the app lists them.
+times (`src/quiz/bank-draw.ts`). The seed adds the tags `topic`, which is how the app lists them,
+and `party`, which offers them to parties. In a room the level the host picks chooses the round's
+questions (`contracts/difficulty.md`), so every level of a topic needs its own depth: the target
+is 500 easy, 500 medium and 500 hard per topic, raised by 500 a level each phase.
 
 ```json
 { "title": "…", "lang": "ar-EG", "format": "MULTIPLE_CHOICE", "category": "science", "subcategory": "space",
@@ -123,7 +126,10 @@ times (`src/quiz/bank-draw.ts`). The seed adds the tag `topic`, which is how the
 ```
 
 What `bankProblems` (`src/catalog/catalog.ts`) asks of one:
-- `MULTIPLE_CHOICE`, every item an `mcq`, text only, no `media.json`, no `extra` items;
+- `MULTIPLE_CHOICE`, every item an `mcq`, no `extra` items;
+- a question is text, or a picture (`prompt.kind: "image"`, its question in `prompt.text`) with
+  text options; at most 15% of each level are pictures, no picture is shown twice, and every
+  picture in `media.json` is shown by a question;
 - `drawCount` from 5 to 20, and at least 31 questions (the Daily Dose and AI packs pick quizzes of
   up to 30, and must never pick a bank);
 - every item has a `difficulty`, and each level (easy, medium, hard; expert counts as hard) holds
@@ -131,7 +137,25 @@ What `bankProblems` (`src/catalog/catalog.ts`) asks of one:
 - no `shuffleItems` (a round is asked easy to hard) and no question asked twice.
 
 Keep item ids stable when a bank grows or is rewritten: players' history is kept per item id, so
-a question whose id changes counts as a new one, and a removed id is forgotten.
+a question whose id changes counts as a new one, and a removed id is forgotten. A bank's pool may
+pass 500 questions: the schema's cap is checked a hundred items at a time, since a round is all
+the app ever receives.
+
+A bank's pictures are not in git. Its `media.json` holds each picture's record: the Commons file
+(`commons`), the upload it was checked on (`version`, `sha1`), `license`, `author`, `credit`,
+`page`, and `alt` (what it shows, for reviewers only), plus the size of its renditions once they
+are made. The asset id is `cat-commons-<hash of the file name>`, so one flag serves every topic.
+
+```bash
+npm run content:media -- build  [slug…]   # 800 px and thumbnail webp from that exact upload → .data/catalog-media
+npm run content:media -- upload [slug…]   # into the media store: the local one by default,
+                                          # the bucket with MEDIA_DRIVER=s3 and the S3_* keys
+```
+
+`upload` skips files already there at the same size. Run it against the production bucket, with
+your own AWS credentials, before deploying a catalogue that names new pictures: the seed writes
+the pictures' rows and never touches storage for a bank. Locally, `build` then `upload` (no
+S3 keys) puts them in `.data/media` for the dev server.
 
 ### Building the banks
 
@@ -143,11 +167,29 @@ checkers work from briefs the tool makes and leave their files in `.data/bank` (
 npm run content:bank -- briefs            # a writer's brief per subtopic → .data/bank/jobs/w
 npm run content:bank -- prepare-check     # questions without their key for a checker → jobs/c
 npm run content:bank -- prepare-strict    # a second review for topics marked "strict" → jobs/s
+npm run content:bank -- prepare-level     # how many players would know each kept question → jobs/l
 npm run content:bank -- prepare-policy    # a reading against the content rules of what passed → jobs/p
-npm run content:bank -- assemble          # content/catalog/<slug>/quiz.json for topics with 300+
-npm run content:bank -- topup             # briefs for more questions where a topic is short
-npm run content:bank -- sample --n 10     # kept questions to read
+npm run content:bank -- prepare-repeats   # one fact asked twice, across all topics → jobs/r
+npm run content:bank -- assemble          # content/catalog/<slug>/ for topics with 300+
+npm run content:bank -- topup --per-level 500   # one-level briefs up to 500 a level
+npm run content:bank -- sample --n 15 --level hard
+npm run content:bank -- backup --label <phase>-<step>   # .data/bank → ~/Backups/lamma-bank
 ```
+
+Picture questions, for the topics whose `pictures` names the kinds that fit (flags, landmarks,
+animals, paintings…; `share` of each level, 10% by default):
+
+```bash
+npm run content:bank -- image-briefs --per-level 500   # writers propose subject, search words, question → jobs/i
+npm run content:bank -- fetch-candidates               # up to 3 free Commons pictures each, and a sheet → .data/bank/img
+npm run content:bank -- prepare-image-check            # a checker looks at the sheet, picks one, answers → jobs/ic
+```
+
+The picture checker chooses the candidate that shows the subject clearly, answers from it, and
+flags a picture that gives its answer away (a caption, a sign) or breaks a rule: Israel's flag or
+map, another religion's figure or scene, a depiction of a prophet or a companion, nudity, alcohol,
+a living person. Only free licences (public domain, CC0, CC BY, CC BY-SA) are fetched. The text of
+a picture question then goes through the same content-rule readings as any question.
 
 A question is kept when a checker who did not see the key picked the same option and was sure,
 nobody flagged it, and a reviewer who saw the key agreed; on a `strict` topic a second reviewer
@@ -155,8 +197,24 @@ must agree too. Then the content rules: a question with a certain hit is dropped
 one with a sign to judge waits for a reader's verdict (`prepare-policy`), and a topic marked
 `"policy": true` is read whole. Every recognised ayah is vowelled as the question is assembled.
 The same question, or the same answer asked in nearly the same words, is kept
-once across all topics. An item id is a hash of the question's text, so `assemble` can run again
-after a topic grows without moving the ids of its older questions.
+once across all topics; so are two questions a reader of `prepare-repeats` marked as one fact
+(the newer goes, never one that ships). An item id is a hash of the question's text (of its text
+and answer for a picture question), so `assemble` can run again after a topic grows without
+moving the ids of its older questions.
+
+**Levels.** A writer's brief asks for one level and shows three questions of the topic a reader
+judged of that level. Every checker and `prepare-level` reader also says how many Egyptian
+players who like the topic would know the answer (most, some, few: easy, medium, hard). The
+writer's level stands unless that reading is two levels away; then the reader's is used. The
+`assemble` report shows the moves (`moved`).
+
+**What ships stays.** `assemble` never drops a question that is in `content/catalog`, so no
+player's history is lost; only `exclude` takes one out, and the report names any shipped
+question left out (`left`). `assemble --per-level N` trims only new questions, to N a level.
+`topup --per-level N` writes briefs for what each level lacks, spread over the subtopics of the
+topic and of the topics folded into it, with room for what the checks drop; a gap larger than a
+round of briefs (60 questions a brief) takes another `topup` once the round is checked.
+`"full": ["HARD"]` on a topic stops briefs for a level that has run out of new facts.
 
 A new topic is read once more, whole, before it is assembled (`assemble --out <dir>` first, then
 every question with its answer and fact). The checks miss two things: a checker shares a

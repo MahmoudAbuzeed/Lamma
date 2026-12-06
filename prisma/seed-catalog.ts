@@ -8,6 +8,7 @@ import {
   catalogAssetId,
   catalogProblems,
   loadCatalog,
+  mediaAssetId,
   readRenditionMeta,
   renditionKey,
   renditionPath,
@@ -79,7 +80,8 @@ export async function seedCatalog(prisma: PrismaClient): Promise<void> {
     const problems = catalogProblems(entry, root, (doc) =>
       schema.validate('quiz-document', doc),
     );
-    if (entry.media.length && !storage)
+    const bank = entry.file.drawCount != null;
+    if (entry.media.length && !bank && !storage)
       problems.push(
         `${entry.slug}: no media storage configured for its pictures`,
       );
@@ -88,7 +90,8 @@ export async function seedCatalog(prisma: PrismaClient): Promise<void> {
       skipped += 1;
       continue;
     }
-    if (storage) await seedMedia(prisma, storage, root, entry, author.id);
+    if (bank) await seedBucketMedia(prisma, entry, author.id);
+    else if (storage) await seedMedia(prisma, storage, root, entry, author.id);
     const category = categories.find((c) => c.slug === entry.file.category);
     const subcategory = category?.subcategories.find(
       (s) => s.slug === entry.file.subcategory,
@@ -152,6 +155,41 @@ async function seedMedia(
   }
 }
 
+/**
+ * A bank's pictures: their files are put in the bucket by
+ * `npm run content:media upload`, so the seed only writes their rows and
+ * never touches storage (thousands of HEAD requests on every container start).
+ */
+async function seedBucketMedia(
+  prisma: PrismaClient,
+  entry: CatalogEntry,
+  ownerId: string,
+): Promise<void> {
+  for (const m of entry.media) {
+    const id = mediaAssetId(entry.slug, entry.file, m);
+    const data = {
+      ownerId,
+      kind: 'IMAGE' as const,
+      s3Key: renditionKey(id, '800'),
+      mime: 'image/webp',
+      bytes: m.bytes?.['800'] ?? 0,
+      width: m.width ?? null,
+      height: m.height ?? null,
+      status: 'READY' as const,
+      attribution: attributionOf(m),
+      variants: {
+        '800': renditionKey(id, '800'),
+        thumb: renditionKey(id, 'thumb'),
+      },
+    };
+    await prisma.mediaAsset.upsert({
+      where: { id },
+      update: data,
+      create: { id, ...data },
+    });
+  }
+}
+
 interface QuizRefs {
   authorId: string;
   categoryId: string | null;
@@ -173,7 +211,13 @@ async function seedQuiz(
     difficulty: file.difficulty,
     categoryId: refs.categoryId,
     subcategoryId: refs.subcategoryId,
-    coverMediaId: file.cover ? catalogAssetId(slug, file.cover) : null,
+    coverMediaId: file.cover
+      ? mediaAssetId(
+          slug,
+          file,
+          entry.media.find((m) => m.id === file.cover) ?? { id: file.cover },
+        )
+      : null,
     itemCount: doc.items.length,
     drawCount: file.drawCount ?? null,
     // A question bank is played a round at a time, never its whole pool.

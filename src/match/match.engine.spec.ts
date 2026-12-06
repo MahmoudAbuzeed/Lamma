@@ -619,6 +619,94 @@ describe('MatchEngine.start: a question bank', () => {
     expect(ctx!.doc.items).toHaveLength(10);
   });
 
+  const levelOf = (id: string) =>
+    bankDoc().items.find((i) => i.id === id)!.difficulty;
+
+  it('deals the level the host chose, or the room setting, and mixes with none', async () => {
+    for (const level of ['EASY', 'MEDIUM', 'HARD'] as const) {
+      const k = makeEngine();
+      arrangeBank(k);
+      await k.engine.start('u1', 'room-1', {
+        quizId: 'quiz-1',
+        modeId: 'classic',
+        difficulty: level,
+        itemCount: 8,
+      });
+      const ctx = await k.state.context('m1');
+      expect(new Set(ctx!.itemOrder.map(levelOf))).toEqual(new Set([level]));
+    }
+    const k = makeEngine();
+    arrangeBank(k);
+    k.rooms.assertHost.mockResolvedValue({
+      id: 'room-1',
+      settings: { nextDifficulty: 'HARD' },
+    });
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+      itemCount: 8,
+    });
+    const ctx = await k.state.context('m1');
+    expect(new Set(ctx!.itemOrder.map(levelOf))).toEqual(new Set(['HARD']));
+  });
+
+  it('fills a short level from the nearest one', async () => {
+    const k = makeEngine();
+    arrangeBank(k);
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+      difficulty: 'HARD',
+    });
+    const levels = (await k.state.context('m1'))!.itemOrder.map(levelOf);
+    expect(levels.filter((l) => l === 'HARD')).toHaveLength(8);
+    expect(levels.filter((l) => l === 'MEDIUM')).toHaveLength(2);
+  });
+
+  it("skips what the players and this room's earlier matches were dealt", async () => {
+    const k = makeEngine();
+    arrangeBank(k);
+    const ids = bankDoc().items.map((i) => i.id);
+    k.prisma.quizBankProgress.findMany.mockResolvedValue([
+      { seen: Object.fromEntries(ids.slice(0, 15).map((id) => [id, 1])) },
+      { seen: Object.fromEntries(ids.slice(15, 25).map((id) => [id, 3])) },
+    ]);
+    await k.redis.client.sadd('room:room-1:bank:quiz-1', ...ids.slice(25, 30));
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+    });
+    expect(k.prisma.quizBankProgress.findMany).toHaveBeenCalledWith({
+      where: { quizId: 'quiz-1', userId: { in: ['u1', 'u2'] } },
+      select: { seen: true },
+    });
+    const ctx = await k.state.context('m1');
+    expect(new Set(ctx!.itemOrder)).toEqual(new Set(ids.slice(30)));
+    expect(ctx!.bank).toBe(true);
+    expect(
+      new Set(await k.redis.client.smembers('room:room-1:bank:quiz-1')),
+    ).toEqual(new Set(ids.slice(25)));
+    expect(k.redis.client.expire).toHaveBeenCalledWith(
+      'room:room-1:bank:quiz-1',
+      24 * 3600,
+    );
+  });
+
+  it('still deals a round when the players saw the whole bank', async () => {
+    const k = makeEngine();
+    arrangeBank(k);
+    k.prisma.quizBankProgress.findMany.mockResolvedValue([
+      {
+        seen: Object.fromEntries(bankDoc().items.map((i) => [i.id, 3])),
+      },
+    ]);
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+    });
+    expect((await k.state.context('m1'))!.itemOrder).toHaveLength(10);
+  });
+
   it('plays an ordinary quiz whole and keeps its document', async () => {
     const k = makeEngine();
     arrangeBank(k, null);
@@ -1658,6 +1746,54 @@ describe('MatchEngine podium', () => {
     await k.engine.advance('m1', 5);
     return k.realtime.events('match:podium')[0]?.payload as any;
   }
+
+  it('counts the questions a bank match asked toward every person in it', async () => {
+    const k = makeEngine();
+    await seedMatch(k, {
+      bank: true,
+      phase: 'REVEAL',
+      phaseSeq: 5,
+      itemIdx: 2,
+      hostUserId: 'h1',
+      players: [player('u1'), player('bot', { isBot: true })],
+    });
+    k.prisma.quizBankProgress.findUnique.mockResolvedValue({
+      seen: { i1: 1 },
+    });
+    await k.engine.advance('m1', 5);
+    const updates = k.prisma.quizBankProgress.update.mock.calls.map(
+      (c: any[]) => c[0],
+    );
+    expect(updates).toEqual([
+      {
+        where: { userId_quizId: { userId: 'u1', quizId: 'quiz-1' } },
+        data: { seen: { i1: 2, i2: 1, i3: 1 } },
+      },
+      {
+        where: { userId_quizId: { userId: 'h1', quizId: 'quiz-1' } },
+        data: { seen: { i1: 2, i2: 1, i3: 1 } },
+      },
+    ]);
+    expect(k.realtime.events('match:podium')).toHaveLength(1);
+  });
+
+  it('reaches the podium when counting the views fails, and leaves other quizzes alone', async () => {
+    const k = makeEngine();
+    await seedMatch(k, {
+      bank: true,
+      phase: 'REVEAL',
+      phaseSeq: 5,
+      itemIdx: 2,
+    });
+    k.prisma.quizBankProgress.createMany.mockRejectedValue(new Error('down'));
+    await k.engine.advance('m1', 5);
+    expect(k.realtime.events('match:podium')).toHaveLength(1);
+
+    const k2 = makeEngine();
+    await seedMatch(k2, { phase: 'REVEAL', phaseSeq: 5, itemIdx: 2 });
+    await k2.engine.advance('m1', 5);
+    expect(k2.prisma.quizBankProgress.update).not.toHaveBeenCalled();
+  });
 
   it('clamps XP to [5, 200], skips bots, and writes final results', async () => {
     const k = makeEngine();

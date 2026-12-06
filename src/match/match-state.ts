@@ -92,6 +92,7 @@ export class MatchState {
         rules: ctx.rules,
         doc: ctx.doc,
         itemOrder: ctx.itemOrder,
+        ...(ctx.bank && { bank: true }),
       }),
       'EX',
       TTL,

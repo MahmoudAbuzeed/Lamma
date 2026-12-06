@@ -3,6 +3,37 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.27.0 (2026-12-08)
+Topics in party mode, by level. No route, event or schema changes shape: a client that knows 0.26
+keeps working, and a room that names no level plays the mixed round it played before.
+
+- A match on a question bank (a topic, `drawCount` set) deals its round **at the level the host
+  chose**: `room:start.difficulty` (or `settings.nextDifficulty`) `EASY`, `MEDIUM` or `HARD`, or
+  the level `RANDOM` resolved to, puts only questions of that level in the round, easy items first
+  as before. When the level runs out of questions nobody in the room has been dealt, the round is
+  filled from the nearest level (`HARD` from `MEDIUM`, then `EASY`; `EASY` from `MEDIUM`, then
+  `HARD`; `MEDIUM` from `EASY`, then `HARD`) before any question returns. Every item still carries
+  its own `difficulty`. A start with no level, and Showdown, deal the mixed round (4 easy,
+  4 medium, 2 hard of 10). The level still scales timers and points (`contracts/difficulty.md`).
+- A match on a bank skips what its players were dealt: every player's views of the bank count
+  (guests are players with an account too), and so do the questions this room was dealt in the
+  last 24 hours, so neither a rematch nor a match stopped before its podium repeats them. A live
+  match never finds a bank finished: when everything was seen, the least-seen questions come
+  back.
+- **Live matches count toward the 3 views.** At the podium, the questions a bank match asked
+  (the finale item too when it came from the same bank) are added to every player's views, the
+  host's included (a referee sees the questions too); bots are left out: `GET /me/bank-progress` and the next solo round show them. The round
+  a player holds for solo play is left as it was.
+- Topics are offered to parties: every bank carries the tag `party` beside `topic`, so
+  `GET /quizzes?tag=party` lists them with the hand-made starter packs. `tag=topic` still lists
+  the banks and nothing else.
+- A topic's question may show a picture: `prompt.kind: "image"` with `prompt.mediaId` and
+  `prompt.text` (the question), and four text options, exactly like a picture question of an
+  ordinary quiz. A round's `doc.media` and a match's `preload` hold only the pictures of that
+  round's questions. At most 15% of each level of a topic are picture questions.
+- A topic's pool may hold more than 500 questions (it never reaches the app: a round is at most
+  20). Its `itemCount` is the pool size, as before.
+
 ## 0.26.0 (2026-12-07)
 The host can stop a running game and take the room back to its lobby. A client that knows 0.25
 keeps working: it never sends the new event and reads the extra field as an ordinary ABORTED.

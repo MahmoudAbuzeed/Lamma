@@ -13,7 +13,7 @@ import {
 } from '../content-policy/content-policy';
 import { quranIndex } from '../content-policy/quran-corpus';
 import { levelOfContent, type DifficultyLevel } from '../mode/difficulty';
-import { TOPIC_TAG } from '../quiz/bank-draw';
+import { roundDocument, TOPIC_TAG } from '../quiz/bank-draw';
 import { QuizDocument, validateDocumentSemantics } from '../quiz/quiz-document';
 
 /**
@@ -34,6 +34,16 @@ export const PARTY_TAG = 'party';
 /** Renditions, as the upload pipeline makes them (`MediaService.processImage`). */
 export const CATALOG_RENDITIONS = ['1600', '800', 'thumb'] as const;
 export type Rendition = (typeof CATALOG_RENDITIONS)[number];
+/**
+ * A question bank's pictures are only ever shown inside a question, so they
+ * have no large rendition. Their files live in the media bucket, not in git
+ * (`tools/content/media-bucket.ts`); media.json keeps their record.
+ */
+export const BUCKET_RENDITIONS = ['800', 'thumb'] as const;
+/** The most of each level of a bank that may be picture questions. */
+export const BANK_MAX_PICTURE_SHARE = 0.15;
+/** Items a JSON schema check of a bank takes at a time (the schema caps a document at 500). */
+const BANK_SCHEMA_CHUNK = 100;
 
 export type CatalogStatus = 'LAB' | 'CURATOR_PICK' | 'EDITOR_PICK' | 'FEATURED';
 const STATUSES: CatalogStatus[] = [
@@ -99,6 +109,14 @@ export interface CatalogMedia {
   credit?: string;
   /** What the picture shows, for reviewers; never sent to players (it names the answer). */
   alt?: string;
+  /** A bank picture: the Commons upload the renditions are made from (its timestamp). */
+  version?: string;
+  /** A bank picture: the sha1 Commons gives for that upload. */
+  sha1?: string;
+  /** A bank picture: the size of its 800 rendition, written by the media tool. */
+  width?: number;
+  height?: number;
+  bytes?: Partial<Record<Rendition, number>>;
 }
 
 /** What `tools/content/fetch-media.ts` writes next to the renditions. */
@@ -125,6 +143,21 @@ export interface CatalogEntry {
  */
 export const catalogAssetId = (slug: string, mediaId: string) =>
   `cat-${slug}-${createHash('sha1').update(mediaId).digest('hex').slice(0, 10)}`;
+
+/** A bank picture's asset id, from its Commons file: one flag serves every bank that asks it. */
+export const bucketAssetId = (commons: string) =>
+  `cat-commons-${createHash('sha1').update(commons).digest('hex').slice(0, 10)}`;
+
+/** The asset id of a picture in this quiz. */
+export function mediaAssetId(
+  slug: string,
+  file: Pick<CatalogQuizFile, 'drawCount'>,
+  m: Pick<CatalogMedia, 'id' | 'commons'>,
+): string {
+  return file.drawCount != null
+    ? bucketAssetId(m.commons ?? m.id)
+    : catalogAssetId(slug, m.id);
+}
 
 /** Every `mediaId` in a document, renamed by [rename] (unknown ids are left for validation). */
 function renameMedia(value: unknown, rename: Map<string, string>): unknown {
@@ -184,15 +217,16 @@ function loadEntry(dir: string, slug: string): CatalogEntry {
     ...(media.length > 0 && {
       media: media.map((m) => ({
         id: rename.get(m.id)!,
-        assetId: catalogAssetId(slug, m.id),
+        assetId: mediaAssetId(slug, file, m),
         kind: m.kind ?? 'image',
       })),
     }),
   } as QuizDocument;
+  // A bank is offered to parties too: a match plays a round of the level the host picks.
   const tags = [
     ...new Set([
       ...(file.tags ?? []),
-      ...(file.drawCount != null ? [TOPIC_TAG] : []),
+      ...(file.drawCount != null ? [TOPIC_TAG, PARTY_TAG] : []),
       `${CATALOG_TAG_PREFIX}${slug}`,
     ]),
   ];
@@ -378,7 +412,10 @@ export function catalogProblems(
   if ((file.doc as { media?: unknown })?.media)
     add('doc.media comes from media.json; remove it from quiz.json');
 
-  for (const e of schemaErrors(doc)) add(`schema ${e}`);
+  for (const e of file.drawCount != null
+    ? bankSchemaErrors(doc, schemaErrors)
+    : schemaErrors(doc))
+    add(`schema ${e}`);
   for (const e of validateDocumentSemantics(doc)) add(e);
   for (const id of promptsThatAreAnswers(doc))
     add(`item ${id} shows its own answer as its prompt; give a clue instead`);
@@ -392,6 +429,10 @@ export function catalogProblems(
     if (!m.license?.trim()) add(`media ${m.id} has no licence`);
     else if (creditRequired(m.license) && !attributionOf(m))
       add(`media ${m.id} (${m.license}) needs a credit or an author`);
+    if (file.drawCount != null) {
+      for (const p of bucketRecordProblems(m)) add(`media ${m.id} ${p}`);
+      continue;
+    }
     const assetId = catalogAssetId(slug, m.id);
     if (!readRenditionMeta(root, assetId))
       add(`media ${m.id} has no renditions (run tools/content/fetch-media.ts)`);
@@ -413,9 +454,50 @@ export function catalogProblems(
 }
 
 /**
+ * The JSON schema caps a document at 500 items and 100 pictures, since the
+ * app receives whole documents. A bank's pool never reaches the app (it gets
+ * a round of at most 20), so a bank is checked a slice at a time, each slice
+ * with its own pictures; error paths point into the whole pool.
+ */
+export function bankSchemaErrors(
+  doc: QuizDocument,
+  schemaErrors: (doc: unknown) => string[],
+): string[] {
+  const items = doc.items ?? [];
+  if (items.length <= BANK_SCHEMA_CHUNK) return schemaErrors(doc);
+  const out = new Set<string>();
+  for (let start = 0; start < items.length; start += BANK_SCHEMA_CHUNK) {
+    const slice = roundDocument(
+      doc,
+      items.slice(start, start + BANK_SCHEMA_CHUNK).map((i) => i.id),
+    );
+    for (const e of schemaErrors(slice))
+      out.add(
+        e.replace(/^\/items\/(\d+)/, (_, n: string) => `/items/${start + +n}`),
+      );
+  }
+  return [...out];
+}
+
+/** What a bank picture's record in media.json lacks; its files are in the media bucket. */
+export function bucketRecordProblems(m: CatalogMedia): string[] {
+  const out: string[] = [];
+  if (!m.commons) out.push('must name its Wikimedia Commons file');
+  if (!m.version || !m.sha1)
+    out.push(
+      'has no Commons version and sha1 (content:bank assemble writes them)',
+    );
+  if (!m.width || !m.height || !m.bytes?.['800'] || !m.bytes?.thumb)
+    out.push('has no renditions (run content:media build)');
+  if (!m.alt?.trim()) out.push('has no alt: say what the picture shows');
+  return out;
+}
+
+/**
  * What keeps a quiz with `drawCount` from being a question bank: a pool of
- * text-only multiple-choice questions, large enough and of mixed difficulty,
- * that a round can be drawn from.
+ * multiple-choice questions, large enough and of mixed difficulty, that a
+ * round can be drawn from. A question may show a picture; its options are
+ * text.
  */
 export function bankProblems(entry: CatalogEntry): string[] {
   const { file, media, doc } = entry;
@@ -432,7 +514,6 @@ export function bankProblems(entry: CatalogEntry): string[] {
     );
   if (file.format !== 'MULTIPLE_CHOICE')
     out.push('a question bank must be MULTIPLE_CHOICE');
-  if (media.length) out.push('a question bank has no pictures (media.json)');
   if (doc.settings?.shuffleItems)
     out.push(
       'a question bank must not set shuffleItems: a round is asked easy to hard',
@@ -445,15 +526,39 @@ export function bankProblems(entry: CatalogEntry): string[] {
     MEDIUM: 0,
     HARD: 0,
   };
+  const pictured: Record<DifficultyLevel, number> = {
+    EASY: 0,
+    MEDIUM: 0,
+    HARD: 0,
+  };
   const prompts = new Map<string, string>();
+  const shown = new Map<string, string>();
   for (const item of items) {
+    const picture = item.prompt?.kind === 'image' && !!item.prompt.mediaId;
     if (item.input?.kind !== 'mcq')
       out.push(`item ${item.id}: a question bank asks mcq questions only`);
-    if (!textOnly(item) || item.input?.options?.some((o) => o.mediaId))
-      out.push(`item ${item.id}: a question bank is text only`);
+    if (
+      (!textOnly(item) && !picture) ||
+      item.mediaId ||
+      item.input?.options?.some((o) => o.mediaId)
+    )
+      out.push(
+        `item ${item.id}: a bank question is text, or a picture with text options`,
+      );
     if (item.extra) out.push(`item ${item.id}: a question bank has no extras`);
     if (!item.difficulty) out.push(`item ${item.id} has no difficulty`);
-    else levels[levelOfContent(item.difficulty)] += 1;
+    else {
+      levels[levelOfContent(item.difficulty)] += 1;
+      if (picture) pictured[levelOfContent(item.difficulty)] += 1;
+    }
+    // A picture question's words («the flag of which country?») repeat by
+    // design: it is the same question when it shows the same picture.
+    if (picture) {
+      const twin = shown.get(item.prompt.mediaId!);
+      if (twin) out.push(`item ${item.id} shows the same picture as ${twin}`);
+      else shown.set(item.prompt.mediaId!, item.id);
+      continue;
+    }
     const prompt = normalize(item.prompt?.text ?? '');
     const twin = prompts.get(prompt);
     if (twin) out.push(`item ${item.id} asks the same question as ${twin}`);
@@ -464,6 +569,16 @@ export function bankProblems(entry: CatalogEntry): string[] {
       out.push(
         `a question bank keeps at least ${BANK_MIN_LEVEL_SHARE * 100}% of its questions ${level}; it has ${count} of ${items.length}`,
       );
+  for (const level of Object.keys(levels) as DifficultyLevel[])
+    if (pictured[level] > levels[level] * BANK_MAX_PICTURE_SHARE)
+      out.push(
+        `at most ${BANK_MAX_PICTURE_SHARE * 100}% of a bank's ${level} questions show a picture; it has ${pictured[level]} of ${levels[level]}`,
+      );
+  // doc.media is built from media.json in its order.
+  (doc.media ?? []).forEach((ref, i) => {
+    if (!shown.has(ref.id))
+      out.push(`media ${media[i]?.id ?? ref.id} is not shown by any question`);
+  });
   return out;
 }
 

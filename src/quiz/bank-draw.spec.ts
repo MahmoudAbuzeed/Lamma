@@ -5,8 +5,11 @@ import {
   bankPool,
   bankProgress,
   drawFromBank,
+  LEVEL_FALLBACK,
   levelQuota,
+  liveSeen,
   markSeen,
+  mergeSeen,
   matchRound,
   pruneSeen,
   roundDocument,
@@ -211,6 +214,125 @@ describe('drawFromBank', () => {
   });
 });
 
+describe('drawFromBank with a level', () => {
+  it('deals that level only while it has fresh questions', () => {
+    const pool = poolOf(300);
+    for (const level of ['EASY', 'MEDIUM', 'HARD'] as const) {
+      const ids = drawFromBank(pool, {}, 10, seeded(), { level });
+      expect(ids).toHaveLength(10);
+      expect(new Set(levelsOf(pool, ids))).toEqual(new Set([level]));
+    }
+  });
+
+  it('fills from the nearest level when its fresh questions run out', () => {
+    // 4 hard, 16 medium, 20 easy.
+    const pool: BankItem[] = Array.from({ length: 40 }, (_, i) => ({
+      id: `q${i}`,
+      level: i < 4 ? 'HARD' : i < 20 ? 'MEDIUM' : 'EASY',
+    }));
+    const hard = levelsOf(
+      pool,
+      drawFromBank(pool, {}, 10, seeded(), { level: 'HARD' }),
+    );
+    expect(hard.filter((l) => l === 'HARD')).toHaveLength(4);
+    expect(hard.filter((l) => l === 'MEDIUM')).toHaveLength(6);
+    expect(hard).not.toContain('EASY');
+
+    const fewMedium: BankItem[] = pool.map((p, i) =>
+      i >= 4 && i < 18 ? { ...p, level: 'HARD' } : p,
+    );
+    const medium = levelsOf(
+      fewMedium,
+      drawFromBank(fewMedium, {}, 10, seeded(), { level: 'MEDIUM' }),
+    );
+    expect(medium.filter((l) => l === 'MEDIUM')).toHaveLength(2);
+    expect(medium.filter((l) => l === 'EASY')).toHaveLength(8);
+  });
+
+  it('deals a fresh question of a neighbouring level before a seen one of its own', () => {
+    const pool = poolOf(50);
+    const seen: SeenMap = {};
+    for (const item of pool) if (item.level === 'HARD') seen[item.id] = 1;
+    const ids = drawFromBank(pool, seen, 10, seeded(), { level: 'HARD' });
+    expect(ids).toHaveLength(10);
+    for (const id of ids) expect(seen[id]).toBeUndefined();
+    expect(new Set(levelsOf(pool, ids))).toEqual(new Set(['MEDIUM']));
+  });
+
+  it('returns to its own level once the whole pool was dealt', () => {
+    const pool = poolOf(50);
+    const seen: SeenMap = Object.fromEntries(pool.map((p) => [p.id, 1]));
+    const ids = drawFromBank(pool, seen, 10, seeded(), { level: 'HARD' });
+    expect(new Set(levelsOf(pool, ids))).toEqual(new Set(['HARD']));
+  });
+
+  it('asks the fill-ins easy to hard', () => {
+    const pool: BankItem[] = Array.from({ length: 30 }, (_, i) => ({
+      id: `q${i}`,
+      level: i < 2 ? 'HARD' : i < 4 ? 'MEDIUM' : 'EASY',
+    }));
+    const levels = levelsOf(
+      pool,
+      drawFromBank(pool, {}, 10, seeded(), { level: 'HARD' }),
+    );
+    expect(levels).toEqual([
+      'EASY',
+      'EASY',
+      'EASY',
+      'EASY',
+      'EASY',
+      'EASY',
+      'MEDIUM',
+      'MEDIUM',
+      'HARD',
+      'HARD',
+    ]);
+  });
+
+  it('keeps the view limit and the minimum round', () => {
+    const pool = poolOf(20);
+    const seen: SeenMap = Object.fromEntries(
+      pool.map((p) => [p.id, BANK_MAX_VIEWS]),
+    );
+    expect(drawFromBank(pool, seen, 10, seeded(), { level: 'EASY' })).toEqual(
+      [],
+    );
+  });
+
+  it('falls back on every level, nearest first', () => {
+    for (const [level, order] of Object.entries(LEVEL_FALLBACK)) {
+      expect(order[0]).toBe(level);
+      expect(new Set(order)).toEqual(new Set(['EASY', 'MEDIUM', 'HARD']));
+    }
+    expect(LEVEL_FALLBACK.HARD[1]).toBe('MEDIUM');
+    expect(LEVEL_FALLBACK.EASY[1]).toBe('MEDIUM');
+  });
+});
+
+describe('mergeSeen and liveSeen', () => {
+  it('takes each question at the most any player saw it', () => {
+    expect(mergeSeen([{ a: 1, b: 3 }, { a: 2, c: 1 }, {}])).toEqual({
+      a: 2,
+      b: 3,
+      c: 1,
+    });
+    expect(mergeSeen([])).toEqual({});
+  });
+
+  it('keeps every question drawable for a live match, seen ones last', () => {
+    const pool = poolOf(20);
+    const seen: SeenMap = Object.fromEntries(
+      pool.map((p) => [p.id, BANK_MAX_VIEWS]),
+    );
+    seen.q0 = 1;
+    const live = liveSeen(seen);
+    expect(live.q0).toBe(1);
+    expect(live.q1).toBe(BANK_MAX_VIEWS - 1);
+    expect(drawFromBank(pool, live, 10, seeded())).toHaveLength(10);
+    expect(seen.q1).toBe(BANK_MAX_VIEWS);
+  });
+});
+
 describe('markSeen and pruneSeen', () => {
   it('adds a view per id, up to the limit, and leaves the input alone', () => {
     const before: SeenMap = { a: 1, b: BANK_MAX_VIEWS };
@@ -300,6 +422,30 @@ describe('roundDocument and roundKeys', () => {
       { id: 'a' },
     ]);
     expect(doc.items).toHaveLength(3);
+  });
+
+  it('keeps the pictures of the round only', () => {
+    const withMedia = {
+      ...doc,
+      items: [
+        { id: 'a', prompt: { kind: 'image', mediaId: 'p1' } },
+        { id: 'b', prompt: { kind: 'image', mediaId: 'p2' } },
+        {
+          id: 'c',
+          prompt: { kind: 'text' },
+          input: { kind: 'mcq', options: [{ id: 'o', mediaId: 'p3' }] },
+        },
+      ],
+      media: [
+        { id: 'p1', assetId: 'x1', kind: 'IMAGE' },
+        { id: 'p2', assetId: 'x2', kind: 'IMAGE' },
+        { id: 'p3', assetId: 'x3', kind: 'IMAGE' },
+      ],
+    } as unknown as QuizDocument;
+    expect(
+      roundDocument(withMedia, ['c', 'a']).media?.map((m) => m.id),
+    ).toEqual(['p1', 'p3']);
+    expect(roundDocument(doc, ['a']).media).toBeUndefined();
   });
 
   it('sends the keys of the round only', () => {

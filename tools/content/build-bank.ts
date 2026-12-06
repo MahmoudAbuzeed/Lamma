@@ -2,17 +2,25 @@
  * Builds the catalogue's topics (question banks) from batches of
  * multiple-choice questions. Writers and checkers work from the briefs this
  * tool makes and leave JSON files in the work folder `.data/bank` (ignored by
- * git); only `assemble` writes into `content/catalog`.
+ * git; `BANK_WORK` names another); only `assemble` writes into `content/catalog`.
  *
  *   npx ts-node -P tsconfig.seed.json tools/content/build-bank.ts <command> [options] [slug…]
  *
- *   briefs          a writer's brief per subtopic            (--per 55)
- *   topup           briefs for more questions where a topic is under --target
- *   prepare-check   checkers' inputs and briefs for questions not checked yet (--chunk 100)
- *   prepare-strict  a second check of what passed, for topics marked `strict` (--chunk 60, --force)
- *   prepare-policy  a reading against the content rules of what passed (--chunk 80)
- *   assemble        content/catalog/<slug>/quiz.json for topics with --min questions (--out dir)
- *   sample          kept questions to read                   (--n 10, --seed text)
+ *   briefs              a writer's brief per subtopic            (--per 55)
+ *   topup               briefs for more questions: each level to --per-level N,
+ *                       or the whole topic to --target
+ *   prepare-check       checkers' inputs and briefs for questions not checked yet (--chunk 100)
+ *   prepare-strict      a second check of what passed, for topics marked `strict` (--chunk 60, --force)
+ *   prepare-level       how many players would know each kept question that has no such reading (--chunk 150)
+ *   prepare-policy      a reading against the content rules of what passed (--chunk 80)
+ *   prepare-repeats     readers who mark questions asking one fact, over all topics (--chunk 150)
+ *   image-briefs        picture questions for topics with `pictures`, to --per-level N × share
+ *   fetch-candidates    up to three free Commons pictures per picture question, and a sheet to look at
+ *   prepare-image-check checkers who look at the pictures (--chunk 15)
+ *   assemble            content/catalog/<slug>/ for topics with --min questions
+ *                       (--per-level N trims new questions, --out dir)
+ *   sample              kept questions to read                   (--n 10, --level hard, --seed text)
+ *   backup              the work folder into ~/Backups/lamma-bank (--label name)
  *
  * `topup` takes --sub <n> for one subtopic only and --per <k> for a fixed
  * number of questions a brief.
@@ -20,23 +28,35 @@
  * A question is kept when a checker who did not see the key picked the same
  * option and was sure, nobody flagged it, and the reviewer who saw the key
  * agreed. Its id is a hash of its text, so a topic can grow without the ids
- * of its older questions moving.
+ * of its older questions moving. A question that ships is never dropped to
+ * make room: only a reader's `exclude` takes it out.
+ *
+ * Its level is the writer's, unless the checker's sense of how many players
+ * know the answer lies two levels away: then it is the checker's.
  *
  * The content rules (src/content-policy) come last: a question that breaks
  * one for certain is dropped, one with a sign a reader must judge waits for
  * that reading, and every ayah is written as the mushaf writes it.
  */
+import { execFileSync } from 'child_process';
 import { createHash } from 'crypto';
 import {
   existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
+  rmSync,
   writeFileSync,
 } from 'fs';
+import { homedir } from 'os';
 import { dirname, resolve } from 'path';
+import sharp from 'sharp';
 import { normalize } from '../../src/answer-match/normalize';
 import {
+  BANK_MAX_PICTURE_SHARE,
+  CATALOG_DIR,
+  CatalogMedia,
+  creditRequired,
   POLICY_KEPT_PATH,
   POLICY_KEPT_QUIZ,
   policyKey,
@@ -50,15 +70,40 @@ import {
 } from '../../src/content-policy/content-policy';
 import { quranIndex } from '../../src/content-policy/quran-corpus';
 import type { QuizDocument } from '../../src/quiz/quiz-document';
+import {
+  commonsCredit,
+  CommonsFile,
+  commonsFile,
+  download,
+  isFreeLicense,
+  searchPictures,
+} from './commons';
 
 const ROOT = resolve(__dirname, '../..');
-const WORK = resolve(ROOT, '.data/bank');
+const WORK = resolve(ROOT, process.env.BANK_WORK ?? '.data/bank');
 const MANIFEST = resolve(ROOT, 'content/bank/topics.json');
+const CATALOG = resolve(ROOT, CATALOG_DIR);
 const KEPT = resolve(ROOT, POLICY_KEPT_PATH);
-const MAX_ITEMS = 500;
+const BACKUPS = resolve(homedir(), 'Backups/lamma-bank');
 const LETTERS = ['A', 'B', 'C', 'D'] as const;
 type Level = 'EASY' | 'MEDIUM' | 'HARD';
 const LEVELS: Level[] = ['EASY', 'MEDIUM', 'HARD'];
+/** Written per question kept: about one in eight falls at the checks or as a repeat. */
+const HEADROOM = 1.3;
+/** Picture questions also fall when no free picture shows the subject clearly. */
+const PICTURE_HEADROOM = 1.6;
+/** The most questions one writer is asked for; a larger gap takes more rounds. */
+const MAX_BRIEF = 60;
+/** The most already-written questions a brief lists for the writer to avoid. */
+const MAX_AVOID = 500;
+/** A picture question's share of each level when its topic names none. */
+const PICTURE_SHARE = 0.1;
+/** How many players who like the topic would know the answer, read as a level. */
+const KNOWS: Record<string, Level> = {
+  most: 'EASY',
+  some: 'MEDIUM',
+  few: 'HARD',
+};
 
 interface Topic {
   slug: string;
@@ -83,6 +128,13 @@ interface Topic {
   kept?: string;
   /** The topic that takes this one's questions: for a subject too thin to stand alone. */
   into?: string;
+  /**
+   * Levels that ran out of new facts: fewer than half of a round's questions
+   * survived. `topup` writes no more briefs for them.
+   */
+  full?: Level[];
+  /** Picture questions: what kinds of picture fit, and their share of each level. */
+  pictures?: { kinds: string[]; share?: number };
   subtopics: Record<string, string>;
 }
 
@@ -94,16 +146,31 @@ interface Manifest {
   topics: Topic[];
 }
 
+/** What a picture question shows, as its writer asked for it. */
+interface PictureSpec {
+  /** What the picture must show, precisely; kept as the picture's alt for reviewers. */
+  subject: string;
+  /** Words that find such a picture on Wikimedia Commons. */
+  search: string;
+  /** A Commons file the writer knows ("File:…"), tried first. */
+  file?: string;
+}
+
 interface Question {
   id: string;
   slug: string;
-  /** 1-based index of the subtopic in the manifest. */
+  /** 1-based index of the subtopic in the manifest; 0 for a picture question. */
   sub: number;
   q: string;
   right: string;
   wrong: string[];
   level: Level;
   fact: string;
+  picture?: PictureSpec;
+  /** The picture a checker chose for it. */
+  media?: CommonsFile;
+  /** A reader's sense of its level, when there is one. */
+  knows?: Level;
 }
 
 interface Verdict {
@@ -112,6 +179,10 @@ interface Verdict {
   flag: string;
   keyOk: boolean;
   factOk: boolean;
+  /** The checker's sense of the level, when it was asked. */
+  knows?: Level;
+  /** For a picture question: the candidate the checker chose, 1-based; 0 for none. */
+  candidate?: number;
 }
 
 interface MapRow {
@@ -187,6 +258,36 @@ function loadManifest(): Manifest {
   return manifest;
 }
 
+interface Shipped {
+  /** Question id → the topic whose quiz.json holds it. */
+  ids: Map<string, string>;
+  /** Commons file → the question that shows it. */
+  files: Map<string, string>;
+  /** Topic → its media.json records, by question id. */
+  media: Map<string, Map<string, CatalogMedia>>;
+}
+
+let shippedCache: Shipped | null = null;
+
+/** What content/catalog holds now: players may have seen it, so it stays. */
+function shipped(manifest: Manifest): Shipped {
+  if (shippedCache) return shippedCache;
+  const out: Shipped = { ids: new Map(), files: new Map(), media: new Map() };
+  for (const topic of manifest.topics) {
+    const file = readJson<{ doc?: { items?: { id: string }[] } }>(
+      resolve(CATALOG, topic.slug, 'quiz.json'),
+    );
+    for (const item of file?.doc?.items ?? []) out.ids.set(item.id, topic.slug);
+    const media =
+      readJson<CatalogMedia[]>(resolve(CATALOG, topic.slug, 'media.json')) ??
+      [];
+    out.media.set(topic.slug, new Map(media.map((m) => [m.id, m])));
+    for (const m of media) if (m.commons) out.files.set(m.commons, m.id);
+  }
+  shippedCache = out;
+  return out;
+}
+
 // ─── Reading what writers left ──────────────────────────────────────
 
 const OPEN_ENDED = /(كل|جميع)\s+ما\s+(سبق|ذكر)|لا\s+شي[ءئ]?\s+مما\s+(سبق|ذكر)/;
@@ -198,10 +299,26 @@ const LEVEL_OF: Record<string, Level> = {
   hard: 'HARD',
 };
 
-/** The question ready for the catalogue, or why it cannot be used. */
+/**
+ * The question ready for the catalogue, or why it cannot be used. A picture
+ * question (sub 0) also names what its picture shows; its words («ما اسم هذا
+ * المعلم؟») repeat by design, so its id also hashes its answer.
+ */
 function clean(raw: unknown, slug: string, sub: number): Question | string {
   if (!raw || typeof raw !== 'object') return 'not an object';
   const r = raw as Record<string, unknown>;
+  let picture: PictureSpec | undefined;
+  if (sub === 0) {
+    const subject = tidy(r.subject);
+    const search = tidy(r.search);
+    const file = tidy(r.file);
+    if (!subject || !search) return 'picture without subject or search';
+    picture = {
+      subject,
+      search,
+      ...(/^File:.+\.\w+$/i.test(file) && { file }),
+    };
+  }
   const q = tidy(r.q);
   const right = tidy(r.right);
   const wrong = Array.isArray(r.wrong) ? r.wrong.map(tidy) : [];
@@ -224,8 +341,9 @@ function clean(raw: unknown, slug: string, sub: number): Question | string {
   if (answer.length >= 4 && ` ${bare(q)} `.includes(` ${answer} `))
     return 'answer inside the question';
   if (fact.length > 300) fact = '';
+  const key = picture ? `pic:${stem}|${answer}` : stem;
   return {
-    id: `q${sha(stem).toString('hex').slice(0, 12)}`,
+    id: `q${sha(key).toString('hex').slice(0, 12)}`,
     slug,
     sub,
     q,
@@ -233,8 +351,18 @@ function clean(raw: unknown, slug: string, sub: number): Question | string {
     wrong,
     level,
     fact,
+    ...(picture && { picture }),
   };
 }
+
+const LEVEL_LETTER: Record<Level, string> = {
+  EASY: 'e',
+  MEDIUM: 'm',
+  HARD: 'h',
+};
+
+/** A writer's file: `3.json` (first briefs), `t2-3.json`, `t4-3-h.json` (one level), `p1-h-2.json` (pictures). */
+const RAW_FILE = /^(?:(?:t\d+-)?(\d+)(?:-[emh])?|p\d+-[emh](?:-\d+)?)\.json$/;
 
 interface Loaded {
   questions: Question[];
@@ -251,9 +379,9 @@ function loadRaw(slug: string): Loaded {
     badFiles: [],
     files: 0,
   };
-  for (const file of filesOf(dir, /^(t\d+-)?\d+\.json$/)) {
+  for (const file of filesOf(dir, RAW_FILE)) {
     out.files += 1;
-    const sub = Number(/(\d+)\.json$/.exec(file)![1]);
+    const sub = Number(RAW_FILE.exec(file)![1] ?? 0);
     const parsed = readJson<unknown>(resolve(dir, file));
     const list = Array.isArray(parsed)
       ? parsed
@@ -331,17 +459,28 @@ function mirrored(a: Asked, b: Asked): boolean {
   return shared >= 2 || (shared === 1 && short);
 }
 
+function indexed<K, V>(map: Map<K, V[]>, key: K, value: V): void {
+  const list = map.get(key);
+  if (list) list.push(value);
+  else map.set(key, [value]);
+}
+
+interface All {
+  bySlug: Map<string, Question[]>;
+  loaded: Map<string, Loaded>;
+  repeats: Map<string, number>;
+}
+
 /**
  * Every usable question of every topic, without repeats: the same text,
  * nearly the same answer asked in nearly the same words («سبع» and
  * «سبع رحلات»), or one fact asked from both ends is kept once, in the first
- * topic of the manifest that has it.
+ * topic of the manifest that has it. A picture question repeats one with the
+ * same words and answer; the same picture is caught once checkers chose it.
+ * Last, the pairs readers marked as one fact (`prepare-repeats`) lose their
+ * newer question, never one that ships.
  */
-function loadAll(manifest: Manifest): {
-  bySlug: Map<string, Question[]>;
-  loaded: Map<string, Loaded>;
-  repeats: Map<string, number>;
-} {
+function loadAll(manifest: Manifest): All {
   const bySlug = new Map<string, Question[]>();
   const loaded = new Map<string, Loaded>();
   const repeats = new Map<string, number>();
@@ -354,6 +493,15 @@ function loadAll(manifest: Manifest): {
     const kept: Question[] = [];
     for (const question of l.questions) {
       if (manifest.exclude?.[question.id]) continue;
+      if (question.picture) {
+        if (ids.has(question.id))
+          repeats.set(topic.slug, (repeats.get(topic.slug) ?? 0) + 1);
+        else {
+          ids.add(question.id);
+          kept.push(question);
+        }
+        continue;
+      }
       const words = tokens(question.right);
       // A one-character answer («8») has no words: it stands for itself.
       const answer = words.size ? words : new Set([normalize(question.right)]);
@@ -384,15 +532,62 @@ function loadAll(manifest: Manifest): {
         continue;
       }
       ids.add(question.id);
-      for (const word of answer)
-        byAnswerWord.set(word, [...(byAnswerWord.get(word) ?? []), asked]);
-      for (const word of asked.question)
-        byQuestionWord.set(word, [...(byQuestionWord.get(word) ?? []), asked]);
+      for (const word of answer) indexed(byAnswerWord, word, asked);
+      for (const word of asked.question) indexed(byQuestionWord, word, asked);
       kept.push(question);
     }
     bySlug.set(topic.slug, kept);
   }
+
+  const order = new Map<string, number>();
+  for (const list of bySlug.values())
+    for (const q of list) order.set(q.id, order.size);
+  const ships = shipped(manifest).ids;
+  const gone = new Set<string>();
+  for (const [a, b] of loadRepeatPairs()) {
+    if (!order.has(a) || !order.has(b)) continue;
+    if (ships.has(a) && ships.has(b)) continue;
+    const newer = ships.has(a)
+      ? b
+      : ships.has(b)
+        ? a
+        : order.get(a)! > order.get(b)!
+          ? a
+          : b;
+    gone.add(newer);
+  }
+  if (gone.size)
+    for (const [slug, list] of bySlug) {
+      const left = list.filter((q) => !gone.has(q.id));
+      if (left.length === list.length) continue;
+      repeats.set(slug, (repeats.get(slug) ?? 0) + list.length - left.length);
+      bySlug.set(slug, left);
+    }
   return { bySlug, loaded, repeats };
+}
+
+/** Pairs of question ids a reader marked as asking one fact (`repeats/<n>.out.json`). */
+function loadRepeatPairs(): [string, string][] {
+  const dir = resolve(WORK, 'repeats');
+  const pairs: [string, string][] = [];
+  for (const file of filesOf(dir, /^\d+\.map\.json$/)) {
+    const j = Number(file.split('.')[0]);
+    const rows = readJson<Record<string, unknown>[]>(
+      resolve(dir, `${j}.out.json`),
+    );
+    if (!Array.isArray(rows)) continue;
+    const idOf = new Map(
+      (readJson<{ n: number; id: string }[]>(resolve(dir, file)) ?? []).map(
+        (r) => [r.n, r.id],
+      ),
+    );
+    for (const row of rows) {
+      const a = idOf.get(Number(row.n));
+      const b = idOf.get(Number(row.same_as));
+      if (a && b && a !== b) pairs.push([a, b]);
+    }
+  }
+  return pairs;
 }
 
 // ─── Checks ─────────────────────────────────────────────────────────
@@ -407,8 +602,9 @@ interface Checked {
   nextChunk: number;
 }
 
-function loadChecks(slug: string): Checked {
-  const dir = resolve(WORK, 'check', slug);
+/** The checks of a topic's text questions (`check/`) or of its picture questions (`img-check/`). */
+function loadChecks(slug: string, folder = 'check'): Checked {
+  const dir = resolve(WORK, folder, slug);
   const out: Checked = {
     verdicts: new Map(),
     pending: new Set(),
@@ -437,12 +633,17 @@ function loadChecks(slug: string): Checked {
       const r = reviewByN.get(row.n);
       const letter = tidy(b?.pick).toUpperCase();
       const shown = LETTERS.indexOf(letter as (typeof LETTERS)[number]);
+      const knows = KNOWS[tidy(b?.knows).toLowerCase()];
       out.verdicts.set(row.id, {
         agree: shown >= 0 && row.perm[shown] === 0,
         sure: truthy(b?.sure),
         flag: b ? tidy(b.flag) : 'unchecked',
         keyOk: truthy(r?.key_ok),
         factOk: truthy(r?.fact_ok),
+        ...(knows && { knows }),
+        ...(b?.candidate !== undefined && {
+          candidate: Number(b.candidate) || 0,
+        }),
       });
     }
   }
@@ -513,17 +714,49 @@ const loadPolicy = (slug: string) =>
     why: tidy(r?.why),
   }));
 
+/** A reader's sense of how many players know the answer (`level/<slug>/<n>.out.json`). */
+const loadLevels = (slug: string) =>
+  loadReadings<Level | undefined>(
+    'level',
+    slug,
+    (r) => KNOWS[tidy(r?.knows).toLowerCase()],
+  );
+
+/**
+ * The level a question is played at: the writer's, unless a reader who
+ * judged how many players know the answer put it two levels away.
+ */
+function calibrated(writer: Level, reader: Level | undefined): Level {
+  if (!reader) return writer;
+  return Math.abs(LEVELS.indexOf(writer) - LEVELS.indexOf(reader)) >= 2
+    ? reader
+    : writer;
+}
+
 const passed = (v: Verdict | undefined) =>
-  !!v && v.agree && v.sure && v.flag === '' && v.keyOk;
+  !!v && v.agree && v.sure && v.flag === '' && v.keyOk && v.candidate !== 0;
 
 /** Why a checked question was dropped (the first reason that applies). */
 function dropReason(v: Verdict): string {
   if (v.flag === 'unchecked') return 'not answered by the checker';
   if (v.flag) return `flagged ${v.flag}`;
+  if (v.candidate === 0) return 'no usable picture';
   if (!v.agree) return 'checker picked another option';
   if (!v.sure) return 'checker was not sure';
   return 'reviewer doubted the key';
 }
+
+/** Candidate pictures per picture question (`img/<slug>/candidates.json`). */
+type Candidates = Record<string, CommonsFile[]>;
+
+const candidatesPath = (slug: string) =>
+  resolve(WORK, 'img', slug, 'candidates.json');
+
+const sheetPath = (slug: string, id: string) =>
+  resolve(WORK, 'img', slug, `${id}.jpg`);
+
+const loadCandidates = (slug: string): Candidates =>
+  readJson<Candidates>(candidatesPath(slug)) ?? {};
 
 function chunksOf<T>(list: T[], max: number): T[][] {
   if (!list.length) return [];
@@ -562,14 +795,29 @@ const HOUSE_RULES = `House rules, with no exceptions:
    - Palestine only. Never name Israel, its leaders, army, institutions, currency or language, and never write a question that needs it to be a state: no war called by its name for it, no treaty with it, no line or city it holds. The land is فلسطين and its cities (القدس، يافا، حيفا، عكا، الناصرة) are Palestinian cities. The Quran's «بني إسرائيل» is fine.
    - The Quran is quoted word for word or not at all: inside «», followed by the surah and ayah as (البقرة: 255). Tashkil is added for you. Never put your own retelling of an ayah inside quote marks and never write words that only sound like a verse.`;
 
+const LEVEL_RULES = `- easy: most people who like the topic get it right: the famous name, the main event, the best-known fact. Still a real question with believable wrong options, never a childish one that anybody answers without knowing the topic.
+- medium: a regular fan of the topic knows it. A casual player has to think, and at least two of the options look possible to them.
+- hard: a well-read fan knows it: a year, a number, a lesser-known name, a detail of a famous event, the second or third of something rather than the first. The wrong options are close (neighbouring years, people of the same era, cities of the same country), so a guess rarely lands. Still a fact anyone can look up: never a trick, never a figure nobody keeps in mind (an exact attendance, a minor statistic).`;
+
+interface WriterOptions {
+  /** Questions already written for this part, one line each, for the writer to avoid. */
+  avoid?: string[];
+  /** Most of the questions at this level, the rest spread over the others. */
+  wanted?: Level;
+  /** Every question at this level. */
+  only?: Level;
+  /** Kept questions of the topic at `only`, to show what it means here. */
+  examples?: Question[];
+}
+
 function writerBrief(
   topic: Topic,
   sub: number,
   count: number,
   out: string,
-  avoid: string[] = [],
-  wanted?: Level,
+  opts: WriterOptions = {},
 ): string {
+  const { avoid = [], wanted, only, examples = [] } = opts;
   const keys = Object.keys(topic.subtopics);
   const scope = topic.subtopics[keys[sub - 1]];
   const others = keys
@@ -578,9 +826,17 @@ function writerBrief(
     .join('\n');
   const easy = Math.round(count * 0.35);
   const hard = Math.round(count * 0.29);
-  const mix = wanted
-    ? `Most of them ${wanted.toLowerCase()}, the rest spread over the other two levels.`
-    : `${easy} easy, ${count - easy - hard} medium, ${hard} hard.`;
+  const mix = only
+    ? `Every one of them ${only.toLowerCase()}: the topic has enough easier questions, and players who pick ${only.toLowerCase()} get only these.`
+    : wanted
+      ? `Most of them ${wanted.toLowerCase()}, the rest spread over the other two levels.`
+      : `${easy} easy, ${count - easy - hard} medium, ${hard} hard.`;
+  const shown = examples.length
+    ? `
+Questions of this topic that readers judged ${only!.toLowerCase()}. Write at this level, about other facts:
+${examples.map((e) => `- ${e.q} → ${e.right}`).join('\n')}
+`
+    : '';
   return `You are writing trivia questions for Lamma, an Arabic trivia game played mostly by Egyptians.
 
 Topic: ${topic.title}
@@ -591,13 +847,11 @@ ${others}
 
 Write ${count} multiple-choice questions. ${mix}
 Your part is wide. Across its different people, places, dates, works and angles there is room for ${count} questions built on facts you are sure of, so aim for the full ${count} and keep looking for a new angle before you stop. Only when you truly cannot find another fact you are certain of, stop short: a shorter file is better than a guess. Never return an empty file: some names in your part may be unfamiliar, so write about what you know.
-- easy: most people who like the topic get it right.
-- medium: a fan of the topic knows it.
-- hard: only someone who knows the topic well gets it. Still a fact that can be looked up, never a detail nobody could know.
-
+${LEVEL_RULES}
+${shown}
 Rules for every question:
 1. Facts only, and only facts you are certain of. If you are not sure, write another question instead. A wrong answer key is the worst mistake you can make here.
-2. One option is right and three are wrong. The wrong ones are the same kind of thing as the right one (a year among years, a city among cities) and about as long, believable to someone who does not know, clearly wrong to someone who does. Never "all of the above" or "none of the above".
+2. One option is right and three are wrong. The wrong ones are the same kind of thing as the right one (a year among years, a city among cities) and about as long, believable to someone who does not know, clearly wrong to someone who does. Never "all of the above" or "none of the above". No giveaway: no wrong option that is absurd or of another kind, no wording that points at the answer.
 3. Nothing that changes with time: no "current", "latest", "so far", "this season", no records likely to be broken, nothing that happened after 2022.
 4. The question does not contain its answer and makes sense on its own.
 5. No two questions ask for the same fact. Spread over the whole of your part: different people, places, years and events. Vary the shape too: at most a fifth of the questions may follow one pattern (such as "how many …" or "in which year …").
@@ -609,7 +863,7 @@ Rules for every question:
 ${topic.strict ? STRICT_RULES : ''}${
     avoid.length
       ? `
-These questions are already written. Do not ask for the same facts again:
+These questions are already written. Do not ask for the same facts again, in other words or from the other end:
 ${avoid.map((q) => `- ${q}`).join('\n')}
 `
       : ''
@@ -617,12 +871,21 @@ ${avoid.map((q) => `- ${q}`).join('\n')}
 Output: write one UTF-8 JSON file at
 ${out}
 holding a single array of objects and nothing else:
-[{"q": "…؟", "right": "…", "wrong": ["…", "…", "…"], "level": "easy", "fact": "…"}]
+[{"q": "…؟", "right": "…", "wrong": ["…", "…", "…"], "level": "${only ? only.toLowerCase() : 'easy'}", "fact": "…"}]
 "level" is "easy", "medium" or "hard". Write the file with one Write call, then reply with only the number of questions in it.
 `;
 }
 
-function checkerBrief(a: string, b: string, x: string, y: string): string {
+const KNOWS_RULE = (topic: string) =>
+  `"knows": of Egyptian players who like «${topic}», how many would pick the right option: "most", "some" or "few". Judge the players, not yourself.`;
+
+function checkerBrief(
+  topic: Topic,
+  a: string,
+  b: string,
+  x: string,
+  y: string,
+): string {
   return `You are checking questions for an Arabic trivia game. A wrong answer shown to players is far worse than a good question dropped, so be strict. Work in two steps, in this order.
 
 Step 1: answer without the key.
@@ -630,8 +893,9 @@ Read ${a}
 It is an array of {"n", "q", "options": {"A", "B", "C", "D"}}. For each question, pick the option you believe is right, from what you know. Write
 ${x}
 as one JSON array with an entry for every question:
-[{"n": 1, "pick": "A", "sure": true, "flag": ""}]
+[{"n": 1, "pick": "A", "sure": true, "flag": "", "knows": "some"}]
 - "sure": true only when you know the answer. false when you are guessing, or when it can be argued.
+- ${KNOWS_RULE(topic.title)}
 - "flag": "" when the question is fine. Otherwise one of "two_right" (more than one option is right), "none_right", "ambiguous" (not clear what is asked), "dated" (the answer can change with time), "answer_in_question", "offensive", "policy" (it is about a religion other than Islam, a god or a myth, or a feast that is not Islamic; it names Israel or needs it to be a state; or it sets a real ayah of the Quran beside made-up wording that sounds like one).
 Do not open any other file before this one is written.
 
@@ -691,6 +955,132 @@ as one JSON array with an entry for every question, in the same order:
 - In doubt, the question goes. A good question lost costs little; one that breaks a rule costs the owner's trust.
 
 Write the file with one Write call, then reply with only two numbers: how many questions you read and how many go.
+`;
+}
+
+function levelBrief(topic: Topic, input: string, out: string): string {
+  return `You are judging how hard trivia questions are for Lamma, an Arabic trivia game played mostly by Egyptians. The topic is «${topic.title}».
+
+Read ${input}
+It is an array of {"n", "q", "options": {"A", "B", "C", "D"}, "key"}: "key" is the right option.
+
+Write ${out}
+as one JSON array with an entry for every question, in the same order:
+[{"n": 1, "knows": "some"}]
+- ${KNOWS_RULE(topic.title)}
+- "most": the famous name, the main event, the best-known fact; a player who likes the topic gets it without much thought.
+- "some": a regular fan knows it; a casual player has to think, and two options look possible.
+- "few": a well-read fan knows it: a year, a number, a lesser-known name, a detail.
+
+Write the file with one Write call, then reply with only the number of questions you judged.
+`;
+}
+
+function repeatsBrief(input: string, out: string): string {
+  return `You are looking for repeats in the questions of Lamma, an Arabic trivia game. Two questions repeat when a player who answered one has learnt the answer of the other: the same fact asked in other words, or asked from the other end. Two questions that share an answer but ask different facts do not repeat («ما عاصمة فرنسا؟ باريس» and «في أي مدينة برج إيفل؟ باريس»).
+
+Read ${input}
+It is an array of {"group", "n", "q", "right", "topic"}. Questions of one group share their answer; compare every question with the others of its group.
+
+Write ${out}
+as one JSON array with an entry for every question that repeats an earlier one of its group, and nothing for the others:
+[{"n": 7, "same_as": 3}]
+"same_as" is the "n" of the earlier question. Write [] when nothing repeats.
+
+Write the file with one Write call, then reply with only the number of repeats you found.
+`;
+}
+
+const PICTURE_RULES = `What a picture may show, with no exceptions:
+   - Never a living person, and never a person as the subject when the question only asks who it is.
+   - Never a copyrighted character, a logo, a crest, a film or game poster, a book cover, a screenshot.
+   - Never anything of a religion other than Islam as the subject: no statue or image of a god or goddess, no icon, no religious painting or scene. A church, a cathedral or a temple may be shown only as a building, for where it stands or who built it.
+   - Never a depiction of a prophet, a companion or the Prophet's family, in any form.
+   - Never nudity or a revealing picture: many paintings and statues have it, so choose another work. No alcohol.
+   - Never Israel's flag, map or emblem, nor a map that names Palestine's land otherwise. A map of Palestine names it Palestine.`;
+
+function pictureBrief(
+  topic: Topic,
+  level: Level,
+  count: number,
+  kinds: string[],
+  out: string,
+  avoid: string[],
+): string {
+  return `You are writing picture questions for Lamma, an Arabic trivia game played mostly by Egyptians. Each question shows one photo or drawing taken from Wikimedia Commons and asks about what it shows. A tool finds the pictures from what you write; a checker then looks at them.
+
+Topic: ${topic.title}
+Pictures of: ${kinds.join('; ')}
+
+Write ${count} picture questions, all ${level.toLowerCase()}.
+- easy: what most people who like the topic recognise at once (the Eiffel Tower, a lion, the flag of Brazil).
+- medium: what a regular fan recognises (the Treasury of Petra, a cheetah rather than a leopard, the flag of Portugal).
+- hard: what a well-read fan recognises: a lesser-known landmark, a precise species, the painter of a well-known painting. A hard question may ask one step beyond the name ("in which country is this?"). Its wrong options are close (landmarks of the same region, animals of the same family).
+
+Rules for every question:
+1. The picture and the question lead to one answer. Never a subject that looks like many others (a plain beach, a generic tower, a dish that has twins).
+2. The answer cannot be read in the picture: avoid subjects whose usual pictures carry their name (signs, captions, labels, shirts).
+3. ${PICTURE_RULES}
+4. One option is right and three are wrong, of the same kind, believable, clearly wrong to someone who knows. Never "all of the above" or "none of the above".
+5. Nothing that changes with time.
+6. The question in simple Arabic an Egyptian reads easily, at most 140 characters, and it does not contain its answer. Vary it: «ما اسم هذا المعلم؟»، «في أي مدينة يقع هذا المبنى؟»، «هذا علم أي دولة؟»، «من رسم هذه اللوحة؟»، «ما اسم هذا الحيوان؟». Options at most 60 characters. Western digits.
+7. ${HOUSE_RULES}
+8. "fact": one short sentence (at most 140 characters) that adds something certainly true about the answer, or "".
+9. Fields for the picture:
+   - "subject": in English, exactly what the picture must show ("Colosseum, Rome, exterior by day").
+   - "search": English words that find it on Wikimedia Commons ("Colosseum Rome exterior").
+   - "file": only when you know an exact Commons file that shows it ("File:Colosseo 2020.jpg"); otherwise leave it out.
+${
+  avoid.length
+    ? `
+These are already asked. Do not show the same subject again:
+${avoid.map((a) => `- ${a}`).join('\n')}
+`
+    : ''
+}
+Output: write one UTF-8 JSON file at
+${out}
+holding a single array of objects and nothing else:
+[{"subject": "…", "search": "…", "q": "…؟", "right": "…", "wrong": ["…", "…", "…"], "level": "${level.toLowerCase()}", "fact": "…"}]
+Write the file with one Write call, then reply with only the number of questions in it.
+`;
+}
+
+function imageCheckerBrief(
+  topic: Topic,
+  a: string,
+  b: string,
+  x: string,
+  y: string,
+): string {
+  return `You are checking picture questions for an Arabic trivia game. A wrong answer or an unsuitable picture shown to players is far worse than a good question dropped, so be strict. Work in two steps, in this order.
+
+Step 1: answer without the key.
+Read ${a}
+It is an array of {"n", "picture", "candidates", "q", "options": {"A", "B", "C", "D"}}. "picture" is an image file: open it with the Read tool. It shows the candidate pictures side by side, numbered 1 to "candidates". For each question:
+- Choose the candidate that shows its subject most clearly and breaks no rule below. 0 when none can be used.
+- Answer the question from that picture and the options, from what you know.
+Write
+${x}
+as one JSON array with an entry for every question:
+[{"n": 1, "candidate": 2, "pick": "A", "sure": true, "flag": "", "knows": "some"}]
+- "sure": true only when you know the answer from the picture. false when you are guessing, or when it can be argued.
+- ${KNOWS_RULE(topic.title)}
+- "flag": "" when the question and the chosen picture are fine. Otherwise one of "unclear" (no candidate shows one clear thing to answer from), "answer_in_picture" (a caption, sign, label or watermark in the picture gives the answer away), "policy" (see below), "two_right", "none_right", "ambiguous", "dated", "offensive".
+  When only some candidates break a rule, choose another one: flag only what the chosen candidate, or every candidate, breaks.
+- "policy" is any of: ${PICTURE_RULES.replace(/\n\s*- /g, ' ')} Also a question about a religion other than Islam, a god or a myth, a feast that is not Islamic, or one that names Israel or needs it to be a state.
+Do not open any other file before this one is written.
+
+Step 2: review with the key.
+Read ${b}
+It holds the same questions with the option the author marked as right ("key"), what the author meant the picture to show ("subject") and a "fact" shown to players after they answer. Write
+${y}
+as one JSON array with an entry for every question:
+[{"n": 1, "key_ok": true, "fact_ok": true}]
+- "key_ok": false when the marked option is wrong for the picture you chose, when you are not confident it is right, or when another option is right too.
+- "fact_ok": false when the fact is wrong, doubtful, can change with time or does not fit the question. true for an empty fact.
+
+Reply with only the number of questions you checked.
 `;
 }
 
@@ -803,25 +1193,39 @@ interface TopicState {
   waiting: Question[];
   /** Passed the checks; a reader has not judged them against the content rules yet. */
   unread: { question: Question; signs: PolicyHit[] }[];
+  /** Passed the checks with no reading of how many players know them. */
+  unleveled: Question[];
   drops: Map<string, number>;
   factsDropped: number;
+  /** Level changes a reader's sense of the level made: "EASY→HARD" → count. */
+  moved: Map<string, number>;
   /** Kept questions with a sign a reader let stand, and why. */
   let: Map<string, Let>;
 }
 
-function stateOf(manifest: Manifest): Map<string, TopicState> {
-  const { bySlug } = loadAll(manifest);
+function stateOf(
+  manifest: Manifest,
+  all: All = loadAll(manifest),
+): Map<string, TopicState> {
+  const { bySlug } = all;
   const out = new Map<string, TopicState>();
+  // A picture shows once in the catalogue: a shipped question keeps its own.
+  const fileUsed = new Map(shipped(manifest).files);
   for (const topic of manifest.topics) {
     const checks = loadChecks(topic.slug);
+    const imageChecks = loadChecks(topic.slug, 'img-check');
+    const candidates = loadCandidates(topic.slug);
+    const levels = loadLevels(topic.slug);
     const strict = topic.strict ? loadStrict(topic.slug) : null;
     const state: TopicState = {
       topic,
       kept: [],
       waiting: [],
       unread: [],
+      unleveled: [],
       drops: new Map(),
       factsDropped: 0,
+      moved: new Map(),
       let: new Map(),
     };
     out.set(topic.slug, state);
@@ -829,8 +1233,15 @@ function stateOf(manifest: Manifest): Map<string, TopicState> {
     const drop = (why: string) =>
       state.drops.set(why, (state.drops.get(why) ?? 0) + 1);
     const sound: Question[] = [];
-    for (const question of bySlug.get(topic.slug) ?? []) {
-      const verdict = checks.verdicts.get(question.id);
+    for (const written of bySlug.get(topic.slug) ?? []) {
+      let question = written;
+      const verdict = question.picture
+        ? imageChecks.verdicts.get(question.id)
+        : checks.verdicts.get(question.id);
+      if (question.picture && candidates[question.id]?.length === 0) {
+        drop('no free picture found');
+        continue;
+      }
       if (!verdict) {
         state.waiting.push(question);
         continue;
@@ -838,6 +1249,20 @@ function stateOf(manifest: Manifest): Map<string, TopicState> {
       if (!passed(verdict)) {
         drop(dropReason(verdict));
         continue;
+      }
+      if (question.picture) {
+        const media = candidates[question.id]?.[verdict.candidate! - 1];
+        if (!media) {
+          drop('chose a picture that is not a candidate');
+          continue;
+        }
+        const owner = fileUsed.get(media.title);
+        if (owner && owner !== question.id) {
+          drop('shows a picture another question shows');
+          continue;
+        }
+        fileUsed.set(media.title, question.id);
+        question = { ...question, media };
       }
       let factOk = verdict.factOk;
       if (strict) {
@@ -853,7 +1278,20 @@ function stateOf(manifest: Manifest): Map<string, TopicState> {
         factOk = factOk && second.factOk;
       }
       if (question.fact && !factOk) state.factsDropped += 1;
-      sound.push(factOk ? question : { ...question, fact: '' });
+      const knows = levels.verdicts.get(question.id) ?? verdict.knows;
+      if (!knows && !levels.pending.has(question.id))
+        state.unleveled.push(question);
+      const level = calibrated(question.level, knows);
+      if (level !== question.level) {
+        const move = `${question.level}→${level}`;
+        state.moved.set(move, (state.moved.get(move) ?? 0) + 1);
+      }
+      sound.push({
+        ...question,
+        level,
+        ...(knows && { knows }),
+        ...(!factOk && { fact: '' }),
+      });
     }
 
     const signs = signsOf(topic, sound);
@@ -901,12 +1339,132 @@ function stateOf(manifest: Manifest): Map<string, TopicState> {
   return out;
 }
 
-function topup(manifest: Manifest, args: Args): void {
-  const target = Number(args.options.target ?? 340);
-  for (const key of ['target', 'sub', 'per'])
+function numberOptions(args: Args, keys: string[]): void {
+  for (const key of keys)
     if (args.options[key] && !/^\d+$/.test(args.options[key]))
       throw new Error(`--${key} takes a number, not «${args.options[key]}»`);
+}
+
+/** The next free round number among files named `<letter><round>-…` in these folders. */
+function nextRound(letter: string, dirs: string[]): number {
+  const pattern = new RegExp(`^${letter}(\\d+)-`);
+  let last = 0;
+  for (const dir of dirs)
+    for (const f of filesOf(dir, pattern))
+      last = Math.max(last, Number(pattern.exec(f)![1]));
+  return last + 1;
+}
+
+/** `count` split into `parts` near-equal shares, the larger first. */
+const shares = (count: number, parts: number) =>
+  Array.from(
+    { length: parts },
+    (_, i) => Math.floor(count / parts) + (i < count % parts ? 1 : 0),
+  );
+
+/** Three kept questions a reader judged of this level, the same ones on every run. */
+function examplesOf(kept: Question[], level: Level): Question[] {
+  return kept
+    .filter((k) => k.level === level && k.knows === level && !k.picture)
+    .sort((a, b) => sha(`example:${a.id}`).compare(sha(`example:${b.id}`)))
+    .slice(0, 3);
+}
+
+/**
+ * Briefs that bring each level of a topic to `perLevel` kept questions: each
+ * brief asks one subtopic for one level, the topics folded into it included,
+ * with room for what the checks drop. A gap larger than a round of briefs
+ * holds is filled by running `topup` again once that round is checked.
+ */
+function topupLevels(
+  manifest: Manifest,
+  args: Args,
+  states: Map<string, TopicState>,
+): void {
+  const perLevel = Number(args.options['per-level']);
+  const jobs: Record<string, string[]> = {};
+  const short: string[] = [];
+  for (const topic of chosen(manifest, args.slugs)) {
+    if (topic.into) continue;
+    const whole = shipping(manifest, states, topic);
+    if (whole.waiting)
+      throw new Error(`${topic.slug}: check what is written first`);
+    const parts = [
+      topic,
+      ...manifest.topics.filter((t) => t.into === topic.slug && !t.retired),
+    ].flatMap((t) =>
+      Object.keys(t.subtopics).map((_, i) => ({ topic: t, sub: i + 1 })),
+    );
+    const rounds = new Map(
+      parts.map((p) => [
+        p.topic.slug,
+        nextRound('t', [
+          resolve(WORK, 'raw', p.topic.slug),
+          resolve(WORK, 'jobs/w', p.topic.slug),
+        ]),
+      ]),
+    );
+    const pictureShare = topic.pictures
+      ? (topic.pictures.share ?? PICTURE_SHARE)
+      : 0;
+    for (const level of LEVELS) {
+      if (topic.full?.includes(level)) continue;
+      const have = whole.kept.filter(
+        (k) => k.level === level && !k.picture,
+      ).length;
+      const textTarget = Math.round(perLevel * (1 - pictureShare));
+      const missing = textTarget - have;
+      if (missing <= 0) continue;
+      const want = Math.ceil(missing * HEADROOM);
+      const each = shares(want, parts.length).map((n) =>
+        Math.min(n, MAX_BRIEF),
+      );
+      if (each.reduce((a, b) => a + b, 0) < want)
+        short.push(`${topic.slug} ${level}`);
+      const examples = examplesOf(whole.kept, level);
+      parts.forEach((part, i) => {
+        if (each[i] <= 0) return;
+        const dir = resolve(WORK, 'raw', part.topic.slug);
+        const name = `t${rounds.get(part.topic.slug)}-${part.sub}-${LEVEL_LETTER[level]}`;
+        const written = loadRaw(part.topic.slug).questions.filter(
+          (w) => w.sub === part.sub,
+        );
+        const avoid = [
+          ...written.filter((w) => w.level === level),
+          ...written.filter((w) => w.level !== level),
+        ]
+          .slice(0, MAX_AVOID)
+          .map((w) => `${w.q} → ${w.right}`);
+        write(
+          resolve(WORK, 'jobs/w', part.topic.slug, `${name}.md`),
+          writerBrief(
+            part.topic,
+            part.sub,
+            each[i],
+            resolve(dir, `${name}.json`),
+            {
+              avoid,
+              only: level,
+              examples,
+            },
+          ),
+        );
+        (jobs[part.topic.slug] ??= []).push(name);
+      });
+    }
+  }
+  if (short.length)
+    console.error(
+      `More than one round is needed for: ${short.join(', ')}. Run topup again once this round is checked.`,
+    );
+  console.log(JSON.stringify({ root: WORK, jobs }));
+}
+
+function topup(manifest: Manifest, args: Args): void {
+  const target = Number(args.options.target ?? 340);
+  numberOptions(args, ['target', 'sub', 'per', 'per-level']);
   const states = stateOf(manifest);
+  if (args.options['per-level']) return topupLevels(manifest, args, states);
   const jobs: Record<string, string[]> = {};
   for (const topic of chosen(manifest, args.slugs)) {
     const state = states.get(topic.slug)!;
@@ -919,17 +1477,7 @@ function topup(manifest: Manifest, args: Args): void {
     if (only && !(only >= 1 && only <= subs.length))
       throw new Error(`${topic.slug}: no subtopic ${args.options.sub}`);
     const dir = resolve(WORK, 'raw', topic.slug);
-    const round =
-      1 +
-      Math.max(
-        0,
-        ...filesOf(dir, /^t\d+-\d+\.json$/).map((f) =>
-          Number(/^t(\d+)-/.exec(f)![1]),
-        ),
-        ...filesOf(resolve(WORK, 'jobs/w', topic.slug), /^t\d+-\d+\.md$/).map(
-          (f) => Number(/^t(\d+)-/.exec(f)![1]),
-        ),
-      );
+    const round = nextRound('t', [dir, resolve(WORK, 'jobs/w', topic.slug)]);
     const per = args.options.per
       ? Number(args.options.per)
       : Math.max(15, Math.ceil((missing * 1.7) / (only ? 1 : subs.length)));
@@ -946,14 +1494,10 @@ function topup(manifest: Manifest, args: Args): void {
       const name = `t${round}-${i + 1}`;
       write(
         resolve(WORK, 'jobs/w', topic.slug, `${name}.md`),
-        writerBrief(
-          topic,
-          i + 1,
-          per,
-          resolve(dir, `${name}.json`),
-          written.filter((w) => w.sub === i + 1).map((w) => w.q),
-          short,
-        ),
+        writerBrief(topic, i + 1, per, resolve(dir, `${name}.json`), {
+          avoid: written.filter((w) => w.sub === i + 1).map((w) => w.q),
+          wanted: short,
+        }),
       );
       jobs[topic.slug].push(name);
     });
@@ -970,7 +1514,8 @@ function prepareCheck(manifest: Manifest, args: Args): void {
     if (bad.length) console.error(`Unreadable batches: ${bad.join(', ')}`);
     const checks = loadChecks(topic.slug);
     const fresh = (bySlug.get(topic.slug) ?? []).filter(
-      (q) => !checks.verdicts.has(q.id) && !checks.pending.has(q.id),
+      (q) =>
+        !q.picture && !checks.verdicts.has(q.id) && !checks.pending.has(q.id),
     );
     const dir = resolve(WORK, 'check', topic.slug);
     const pending = [...checks.pendingChunks];
@@ -998,7 +1543,7 @@ function prepareCheck(manifest: Manifest, args: Args): void {
       writeJson(at('b'), review);
       write(
         resolve(WORK, 'jobs/c', topic.slug, `${j}.md`),
-        checkerBrief(at('a'), at('b'), at('x'), at('y')),
+        checkerBrief(topic, at('a'), at('b'), at('x'), at('y')),
       );
       pending.push(j);
     });
@@ -1110,20 +1655,361 @@ function preparePolicy(manifest: Manifest, args: Args): void {
   console.log(JSON.stringify({ root: WORK, jobs }));
 }
 
-/** At most MAX_ITEMS, trimmed from the fullest level so the mix stays even. */
-function capped(kept: Question[]): Question[] {
-  const byLevel = new Map(
-    LEVELS.map((level) => [level, kept.filter((k) => k.level === level)]),
-  );
-  let extra = kept.length - MAX_ITEMS;
-  while (extra > 0) {
-    const fullest = LEVELS.reduce((a, b) =>
-      byLevel.get(a)!.length >= byLevel.get(b)!.length ? a : b,
-    );
-    byLevel.get(fullest)!.pop();
-    extra -= 1;
+/** A row for a reader who sees the key, its options in the order the checkers saw them. */
+function keyedRow(question: Question, n: number) {
+  const { perm, options, keyLetter } = shownOptions(question);
+  return {
+    map: { n, id: question.id, perm },
+    row: { n, q: question.q, options, key: `${keyLetter}: ${question.right}` },
+  };
+}
+
+function prepareLevel(manifest: Manifest, args: Args): void {
+  const max = Number(args.options.chunk ?? 150);
+  const states = stateOf(manifest);
+  const jobs: Record<string, number[]> = {};
+  for (const topic of chosen(manifest, args.slugs)) {
+    const levels = loadLevels(topic.slug);
+    const fresh = states.get(topic.slug)!.unleveled.filter((q) => !q.picture);
+    const dir = resolve(WORK, 'level', topic.slug);
+    const pending = [...levels.pendingChunks];
+    chunksOf(fresh, max).forEach((chunk, i) => {
+      const j = levels.nextChunk + i;
+      const rows = chunk.map((question, index) =>
+        keyedRow(question, index + 1),
+      );
+      writeJson(
+        resolve(dir, `${j}.map.json`),
+        rows.map((r) => r.map),
+      );
+      writeJson(
+        resolve(dir, `${j}.in.json`),
+        rows.map((r) => r.row),
+      );
+      write(
+        resolve(WORK, 'jobs/l', topic.slug, `${j}.md`),
+        levelBrief(
+          topic,
+          resolve(dir, `${j}.in.json`),
+          resolve(dir, `${j}.out.json`),
+        ),
+      );
+      pending.push(j);
+    });
+    if (pending.length) jobs[topic.slug] = pending;
   }
-  return LEVELS.flatMap((level) => byLevel.get(level)!);
+  console.log(JSON.stringify({ root: WORK, jobs }));
+}
+
+/**
+ * Readers who look for one fact asked twice, across every topic: the
+ * questions that passed the checks, grouped by their answer. A group is read
+ * again, whole, when a question joins it.
+ */
+function prepareRepeats(manifest: Manifest, args: Args): void {
+  const max = Number(args.options.chunk ?? 150);
+  const states = stateOf(manifest);
+  const dir = resolve(WORK, 'repeats');
+  const read = new Set<string>();
+  const pending: number[] = [];
+  let next = 1;
+  for (const file of filesOf(dir, /^\d+\.map\.json$/)) {
+    const j = Number(file.split('.')[0]);
+    next = Math.max(next, j + 1);
+    for (const row of readJson<{ id: string }[]>(resolve(dir, file)) ?? [])
+      read.add(row.id);
+    if (!Array.isArray(readJson(resolve(dir, `${j}.out.json`))))
+      pending.push(j);
+  }
+  const wanted = new Set(chosen(manifest, args.slugs).map((t) => t.slug));
+  const titles = new Map(manifest.topics.map((t) => [t.slug, t.title]));
+  const groups = new Map<string, Question[]>();
+  for (const state of states.values())
+    for (const q of [...state.kept, ...state.unread.map((u) => u.question)])
+      if (!q.picture) indexed(groups, bare(q.right), q);
+  const due = [...groups.entries()]
+    .filter(
+      ([, g]) =>
+        g.length > 1 &&
+        g.some((q) => !read.has(q.id)) &&
+        g.some((q) => wanted.has(q.slug)),
+    )
+    .sort(([a], [b]) => a.localeCompare(b))
+    .flatMap(([, g]) => chunksOf(g, max).filter((slice) => slice.length > 1));
+  const chunks: Question[][][] = [];
+  let size = max;
+  for (const group of due) {
+    if (size + group.length > max) {
+      chunks.push([]);
+      size = 0;
+    }
+    chunks[chunks.length - 1].push(group);
+    size += group.length;
+  }
+  chunks.forEach((chunk, i) => {
+    const j = next + i;
+    const map: { n: number; id: string }[] = [];
+    const rows: unknown[] = [];
+    chunk.forEach((group, g) =>
+      group.forEach((q) => {
+        const n = map.length + 1;
+        map.push({ n, id: q.id });
+        rows.push({
+          group: g + 1,
+          n,
+          q: q.q,
+          right: q.right,
+          topic: titles.get(q.slug),
+        });
+      }),
+    );
+    writeJson(resolve(dir, `${j}.map.json`), map);
+    writeJson(resolve(dir, `${j}.in.json`), rows);
+    write(
+      resolve(WORK, 'jobs/r', `${j}.md`),
+      repeatsBrief(resolve(dir, `${j}.in.json`), resolve(dir, `${j}.out.json`)),
+    );
+    pending.push(j);
+  });
+  console.log(JSON.stringify({ root: WORK, jobs: { repeats: pending } }));
+}
+
+/**
+ * Briefs for picture questions, for topics with `pictures`: each level up to
+ * its share of `--per-level`, one brief per group of picture kinds so that
+ * two writers do not pick the same subjects.
+ */
+function imageBriefs(manifest: Manifest, args: Args): void {
+  numberOptions(args, ['per-level']);
+  const perLevel = Number(args.options['per-level'] ?? 0);
+  if (!perLevel) throw new Error('image-briefs needs --per-level N');
+  const states = stateOf(manifest);
+  const jobs: Record<string, string[]> = {};
+  for (const topic of chosen(manifest, args.slugs)) {
+    if (!topic.pictures || topic.into) continue;
+    const whole = shipping(manifest, states, topic);
+    if (whole.waiting)
+      throw new Error(`${topic.slug}: check what is written first`);
+    const share = topic.pictures.share ?? PICTURE_SHARE;
+    const kinds = topic.pictures.kinds;
+    const dir = resolve(WORK, 'raw', topic.slug);
+    const round = nextRound('p', [dir, resolve(WORK, 'jobs/i', topic.slug)]);
+    const avoid = loadRaw(topic.slug)
+      .questions.filter((q) => q.picture)
+      .slice(-MAX_AVOID)
+      .map((q) => `${q.picture!.subject} → ${q.right}`);
+    for (const level of LEVELS) {
+      if (topic.full?.includes(level)) continue;
+      const have = whole.kept.filter(
+        (k) => k.picture && k.level === level,
+      ).length;
+      const missing = Math.round(perLevel * share) - have;
+      if (missing <= 0) continue;
+      const want = Math.ceil(missing * PICTURE_HEADROOM);
+      const count = Math.min(kinds.length, Math.ceil(want / 30));
+      shares(want, count).forEach((n, k) => {
+        const name = `p${round}-${LEVEL_LETTER[level]}-${k + 1}`;
+        write(
+          resolve(WORK, 'jobs/i', topic.slug, `${name}.md`),
+          pictureBrief(
+            topic,
+            level,
+            Math.min(n, MAX_BRIEF),
+            kinds.filter((_, i) => i % count === k),
+            resolve(dir, `${name}.json`),
+            avoid,
+          ),
+        );
+        (jobs[topic.slug] ??= []).push(name);
+      });
+    }
+  }
+  console.log(JSON.stringify({ root: WORK, jobs }));
+}
+
+const usableFile = (f: CommonsFile, minWidth: number) =>
+  isFreeLicense(f.license) &&
+  /^image\/(jpeg|png|webp|svg\+xml|gif)$/.test(f.mime) &&
+  (f.mime === 'image/svg+xml' || f.width >= minWidth);
+
+/** The writer's own file first when it is free, then what a search finds. */
+async function candidatesFor(
+  spec: PictureSpec,
+  limit: number,
+): Promise<CommonsFile[]> {
+  const out: CommonsFile[] = [];
+  if (spec.file)
+    try {
+      const f = await commonsFile(spec.file, 800);
+      if (usableFile(f, 800)) out.push(f);
+    } catch {
+      // A file the writer misremembered: the search still runs.
+    }
+  for (const f of await searchPictures(spec.search, {
+    limit,
+    minWidth: 800,
+    width: 800,
+  }))
+    if (out.length < limit && !out.some((o) => o.title === f.title))
+      out.push(f);
+  return out;
+}
+
+const SHEET_CELL = 600;
+const SHEET_LABEL = 56;
+
+/**
+ * The candidates side by side, numbered under each, for a checker to look
+ * at in one read. Returns the candidates it could draw, in sheet order.
+ */
+async function writeSheet(
+  list: CommonsFile[],
+  path: string,
+): Promise<CommonsFile[]> {
+  const cells: Buffer[] = [];
+  const drawn: CommonsFile[] = [];
+  for (const f of list)
+    try {
+      cells.push(
+        await sharp(await download(f.url), { failOn: 'none', density: 150 })
+          .rotate()
+          .resize({
+            width: SHEET_CELL,
+            height: SHEET_CELL,
+            fit: 'contain',
+            background: '#ffffff',
+          })
+          .flatten({ background: '#ffffff' })
+          .png()
+          .toBuffer(),
+      );
+      drawn.push(f);
+    } catch (err) {
+      console.error(`  ${f.title}: ${(err as Error).message}`);
+    }
+  if (!cells.length) return [];
+  const gap = 16;
+  const label = (k: number) =>
+    Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${SHEET_CELL}" height="${SHEET_LABEL}"><text x="${SHEET_CELL / 2}" y="42" font-size="40" font-family="sans-serif" font-weight="bold" fill="#ffffff" text-anchor="middle">${k}</text></svg>`,
+    );
+  mkdirSync(dirname(path), { recursive: true });
+  await sharp({
+    create: {
+      width: cells.length * SHEET_CELL + (cells.length - 1) * gap,
+      height: SHEET_CELL + SHEET_LABEL,
+      channels: 3,
+      background: '#444444',
+    },
+  })
+    .composite(
+      cells.flatMap((input, i) => [
+        { input, left: i * (SHEET_CELL + gap), top: 0 },
+        { input: label(i + 1), left: i * (SHEET_CELL + gap), top: SHEET_CELL },
+      ]),
+    )
+    .jpeg({ quality: 80 })
+    .toFile(path);
+  return drawn;
+}
+
+/**
+ * Up to `--limit` freely licensed Commons pictures for every picture question
+ * that has none yet, and the sheet a checker looks at. A question with no
+ * candidate is kept as such (it is dropped); one whose search failed is
+ * tried again on the next run.
+ */
+async function fetchCandidates(manifest: Manifest, args: Args): Promise<void> {
+  numberOptions(args, ['limit']);
+  const limit = Math.min(3, Number(args.options.limit ?? 3));
+  const { bySlug } = loadAll(manifest);
+  let found = 0;
+  let none = 0;
+  let failed = 0;
+  for (const topic of chosen(manifest, args.slugs)) {
+    const questions = (bySlug.get(topic.slug) ?? []).filter((q) => q.picture);
+    if (!questions.length) continue;
+    const candidates = loadCandidates(topic.slug);
+    const todo = questions.filter((q) => !candidates[q.id]);
+    console.error(`${topic.slug}: ${todo.length} to fetch`);
+    for (const [i, question] of todo.entries()) {
+      try {
+        const list = await writeSheet(
+          await candidatesFor(question.picture!, limit),
+          sheetPath(topic.slug, question.id),
+        );
+        candidates[question.id] = list;
+        if (list.length) found += 1;
+        else none += 1;
+      } catch (err) {
+        failed += 1;
+        console.error(`  ${question.id}: ${(err as Error).message}`);
+      }
+      if (i % 10 === 9) writeJson(candidatesPath(topic.slug), candidates);
+    }
+    writeJson(candidatesPath(topic.slug), candidates);
+  }
+  console.log(
+    `${found} questions with candidates, ${none} with none, ${failed} failed (run again for those)`,
+  );
+}
+
+function prepareImageCheck(manifest: Manifest, args: Args): void {
+  const max = Number(args.options.chunk ?? 15);
+  const { bySlug } = loadAll(manifest);
+  const jobs: Record<string, number[]> = {};
+  for (const topic of chosen(manifest, args.slugs)) {
+    const candidates = loadCandidates(topic.slug);
+    const checks = loadChecks(topic.slug, 'img-check');
+    const fresh = (bySlug.get(topic.slug) ?? []).filter(
+      (q) =>
+        q.picture &&
+        candidates[q.id]?.length &&
+        !checks.verdicts.has(q.id) &&
+        !checks.pending.has(q.id),
+    );
+    const dir = resolve(WORK, 'img-check', topic.slug);
+    const pending = [...checks.pendingChunks];
+    chunksOf(fresh, max).forEach((chunk, i) => {
+      const j = checks.nextChunk + i;
+      const map: MapRow[] = [];
+      const blind: unknown[] = [];
+      const review: unknown[] = [];
+      chunk.forEach((question, index) => {
+        const n = index + 1;
+        const { perm, options, keyLetter } = shownOptions(question);
+        const picture = sheetPath(topic.slug, question.id);
+        map.push({ n, id: question.id, perm });
+        blind.push({
+          n,
+          picture,
+          candidates: candidates[question.id].length,
+          q: question.q,
+          options,
+        });
+        review.push({
+          n,
+          picture,
+          q: question.q,
+          options,
+          key: `${keyLetter}: ${question.right}`,
+          subject: question.picture!.subject,
+          fact: question.fact,
+        });
+      });
+      const at = (suffix: string) => resolve(dir, `${j}.${suffix}.json`);
+      writeJson(at('map'), map);
+      writeJson(at('a'), blind);
+      writeJson(at('b'), review);
+      write(
+        resolve(WORK, 'jobs/ic', topic.slug, `${j}.md`),
+        imageCheckerBrief(topic, at('a'), at('b'), at('x'), at('y')),
+      );
+      pending.push(j);
+    });
+    if (pending.length) jobs[topic.slug] = pending;
+  }
+  console.log(JSON.stringify({ root: WORK, jobs }));
 }
 
 function itemOf(question: Question) {
@@ -1135,7 +2021,9 @@ function itemOf(question: Question) {
   }));
   return {
     id: question.id,
-    prompt: { kind: 'text', text: question.q },
+    prompt: question.picture
+      ? { kind: 'image', mediaId: question.id, text: question.q }
+      : { kind: 'text', text: question.q },
     input: {
       kind: 'mcq',
       options,
@@ -1146,16 +2034,88 @@ function itemOf(question: Question) {
   };
 }
 
-/** The questions a topic ships, in the order of its file. */
-const shippedOf = (kept: Question[]) =>
-  capped([...kept].sort((a, b) => a.id.localeCompare(b.id))).sort((a, b) =>
-    a.id.localeCompare(b.id),
-  );
+const byId = (a: Question, b: Question) => a.id.localeCompare(b.id);
 
-function quizFile(manifest: Manifest, topic: Topic, kept: Question[]): string {
+const overPictured = (list: Question[]) =>
+  list.filter((q) => q.picture).length > list.length * BANK_MAX_PICTURE_SHARE;
+
+/**
+ * The questions a topic ships, in id order. Every kept question that ships
+ * now stays; new ones fill each level up to `perLevel` (all of them without
+ * it), and new pictures stop at their share of the level.
+ */
+function shipList(
+  slug: string,
+  kept: Question[],
+  ships: Map<string, string>,
+  perLevel?: number,
+): Question[] {
+  const out: Question[] = [];
+  for (const level of LEVELS) {
+    const all = kept.filter((k) => k.level === level).sort(byId);
+    const taken = all.filter((k) => ships.has(k.id));
+    const fresh = all.filter((k) => !ships.has(k.id));
+    const size = perLevel
+      ? Math.max(taken.length, Math.min(perLevel, all.length))
+      : all.length;
+    for (const q of fresh) {
+      if (taken.length >= size) break;
+      taken.push(q);
+    }
+    while (overPictured(taken)) {
+      let last = taken.length - 1;
+      while (last >= 0 && !(taken[last].picture && !ships.has(taken[last].id)))
+        last -= 1;
+      if (last < 0)
+        throw new Error(
+          `${slug}: its shipped ${level} questions are more than ${BANK_MAX_PICTURE_SHARE * 100}% pictures`,
+        );
+      taken.splice(last, 1);
+    }
+    out.push(...taken);
+  }
+  return out.sort(byId);
+}
+
+/** media.json of a topic: one record per picture question, its rendition sizes kept while the upload is the same. */
+function mediaFile(
+  list: Question[],
+  before: Map<string, CatalogMedia>,
+): CatalogMedia[] {
+  return list.flatMap((q) => {
+    if (!q.picture || !q.media) return [];
+    const m = q.media;
+    const old = before.get(q.id);
+    const same = old?.commons === m.title && old.sha1 === m.sha1;
+    return [
+      {
+        id: q.id,
+        commons: m.title,
+        source: m.page,
+        page: m.page,
+        license: m.license,
+        ...(m.author && { author: m.author }),
+        ...(creditRequired(m.license) && {
+          credit: commonsCredit(m.author, m.license),
+        }),
+        alt: q.picture.subject,
+        version: m.version,
+        sha1: m.sha1,
+        ...(same &&
+          old.width && {
+            width: old.width,
+            height: old.height,
+            bytes: old.bytes,
+          }),
+      },
+    ];
+  });
+}
+
+function quizFile(manifest: Manifest, topic: Topic, list: Question[]): string {
   // Every ayah as the mushaf writes it.
   const items = checkContent(
-    { doc: docOf(shippedOf(kept)), quranic: quranic(topic) },
+    { doc: docOf(list), quranic: quranic(topic) },
     quranIndex(),
   ).doc!.items;
   const head = {
@@ -1242,13 +2202,19 @@ function writeKept(path: string, shipped: KeptList, manifest: Manifest): void {
 }
 
 function assemble(manifest: Manifest, args: Args): void {
+  numberOptions(args, ['min', 'per-level']);
   const min = Number(args.options.min ?? 300);
+  const perLevel = args.options['per-level']
+    ? Number(args.options['per-level'])
+    : undefined;
   const outDir = resolve(ROOT, args.options.out ?? 'content/catalog');
-  const { loaded, repeats } = loadAll(manifest);
-  const states = stateOf(manifest);
+  const all = loadAll(manifest);
+  const { loaded, repeats } = all;
+  const states = stateOf(manifest, all);
+  const ships = shipped(manifest);
   const report: Record<string, unknown>[] = [];
   const keptList: KeptList = {};
-  let shipped = 0;
+  let topics = 0;
   let total = 0;
   for (const topic of chosen(manifest, args.slugs)) {
     const state = states.get(topic.slug)!;
@@ -1281,24 +2247,39 @@ function assemble(manifest: Manifest, args: Args): void {
     const raw = loaded.get(topic.slug)!;
     const rejected = [...raw.rejected.values()].reduce((a, b) => a + b, 0);
     const whole = shipping(manifest, states, topic);
-    const levels = LEVELS.map(
-      (level) => whole.kept.filter((k) => k.level === level).length,
-    );
-    const ships = !topic.into && !whole.waiting && whole.kept.length >= min;
-    if (ships) {
+    const ok = !topic.into && !whole.waiting && whole.kept.length >= min;
+    const list = ok
+      ? shipList(topic.slug, whole.kept, ships.ids, perLevel)
+      : whole.kept;
+    const count = (pick: (q: Question) => boolean) =>
+      LEVELS.map(
+        (level) => list.filter((q) => q.level === level && pick(q)).length,
+      ).join('/');
+    const listed = new Set(list.map((q) => q.id));
+    const left = [...ships.ids]
+      .filter(
+        ([id, slug]) =>
+          slug === topic.slug && !listed.has(id) && !manifest.exclude?.[id],
+      )
+      .map(([id]) => id);
+    if (ok) {
       write(
         resolve(outDir, topic.slug, 'quiz.json'),
-        quizFile(manifest, topic, whole.kept),
+        quizFile(manifest, topic, list),
       );
-      shipped += 1;
-      total += Math.min(whole.kept.length, MAX_ITEMS);
+      const media = mediaFile(list, ships.media.get(topic.slug) ?? new Map());
+      const mediaPath = resolve(outDir, topic.slug, 'media.json');
+      if (media.length) write(mediaPath, `${JSON.stringify(media, null, 2)}\n`);
+      else if (existsSync(mediaPath)) rmSync(mediaPath);
+      topics += 1;
+      total += list.length;
       keptList[topic.slug] = {};
       if (namedSigns.length)
         keptList[topic.slug][POLICY_KEPT_QUIZ] = {
           hits: namedSigns.map(policyKey),
           why: topic.kept!.trim(),
         };
-      for (const question of shippedOf(whole.kept)) {
+      for (const question of list) {
         const entry = whole.let.get(question.id);
         if (!entry) continue;
         if (!entry.why.trim())
@@ -1318,10 +2299,14 @@ function assemble(manifest: Manifest, args: Args): void {
       unread: state.unread.length,
       dropped: Object.fromEntries(state.drops),
       kept: state.kept.length,
-      ships: topic.into ? 0 : whole.kept.length,
-      levels: levels.join('/'),
+      ships: topic.into ? 0 : list.length,
+      levels: count(() => true),
+      pictures: count((q) => !!q.picture),
+      ...(state.moved.size && { moved: Object.fromEntries(state.moved) }),
+      ...(state.unleveled.length && { unleveled: state.unleveled.length }),
+      ...(left.length && { left }),
       factsDropped: state.factsDropped,
-      ok: ships,
+      ok,
       ...(raw.badFiles.length && { badFiles: raw.badFiles }),
     });
   }
@@ -1334,48 +2319,94 @@ function assemble(manifest: Manifest, args: Args): void {
   for (const r of report) {
     const into = typeof r.into === 'string' ? r.into : '';
     const mark = into ? 'part ' : r.ok ? 'ok   ' : 'SHORT';
-    const where = into ? `→ ${into}` : `(${String(r.levels)})`;
+    const where = into
+      ? `→ ${into}`
+      : `(${String(r.levels)}; pictures ${String(r.pictures)})`;
+    const left = Array.isArray(r.left)
+      ? `  SHIPPED BUT LEFT OUT ${r.left.length}`
+      : '';
     console.log(
-      `${mark} ${String(r.slug).padEnd(34)} ${String(into ? r.kept : r.ships).padStart(3)} ${where}  written ${String(r.written)}  waiting ${String(r.waiting)}`,
+      `${mark} ${String(r.slug).padEnd(34)} ${String(into ? r.kept : r.ships).padStart(4)} ${where}  written ${String(r.written)}  waiting ${String(r.waiting)}${left}`,
     );
   }
   console.log(
-    `${shipped} topics, ${total} questions → ${outDir}; details in ${resolve(WORK, 'report.json')}`,
+    `${topics} topics, ${total} questions → ${outDir}; details in ${resolve(WORK, 'report.json')}`,
   );
 }
 
 function sample(manifest: Manifest, args: Args): void {
   const n = Number(args.options.n ?? 10);
   const seed = args.options.seed ?? 'read';
+  const level = args.options.level
+    ? LEVEL_OF[args.options.level.toLowerCase()]
+    : undefined;
+  if (args.options.level && !level)
+    throw new Error('--level is easy, medium or hard');
+  const pictures = args.options.pictures === 'true';
   const states = stateOf(manifest);
   for (const topic of chosen(manifest, args.slugs)) {
     if (topic.into) continue;
-    const kept = shipping(manifest, states, topic).kept.sort((a, b) =>
-      sha(`${seed}:${a.id}`).compare(sha(`${seed}:${b.id}`)),
-    );
+    const kept = shipping(manifest, states, topic)
+      .kept.filter(
+        (q) => (!level || q.level === level) && (!pictures || q.picture),
+      )
+      .sort((a, b) => sha(`${seed}:${a.id}`).compare(sha(`${seed}:${b.id}`)));
     console.log(`\n## ${topic.slug} (${kept.length})`);
-    for (const q of kept.slice(0, n))
+    for (const q of kept.slice(0, n)) {
+      const shows = q.picture
+        ? `\n    ▣ ${q.picture.subject}: ${q.media?.title ?? '?'}\n      ${sheetPath(q.slug, q.id)}`
+        : '';
       console.log(
-        `[${q.level[0]}] ${q.q}\n    ✓ ${q.right}  ✗ ${q.wrong.join(' | ')}${q.fact ? `\n    → ${q.fact}` : ''}`,
+        `[${q.level[0]}] ${q.q}${shows}\n    ✓ ${q.right}  ✗ ${q.wrong.join(' | ')}${q.fact ? `\n    → ${q.fact}` : ''}`,
       );
+    }
   }
 }
 
-function main(): void {
+/** The work folder, the only copy of what writers and checkers left, without the picture previews. */
+function backup(_: Manifest, args: Args): void {
+  const label = (
+    args.options.label ?? new Date().toISOString().replace(/[:.]/g, '-')
+  ).replace(/[^\w.-]/g, '-');
+  const file = resolve(BACKUPS, `${label}.tgz`);
+  if (existsSync(file))
+    throw new Error(`${file} exists: choose another --label`);
+  mkdirSync(BACKUPS, { recursive: true });
+  execFileSync(
+    'tar',
+    ['-czf', file, '--exclude', 'bank/img', '-C', dirname(WORK), 'bank'],
+    { stdio: 'inherit' },
+  );
+  console.log(file);
+}
+
+async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const manifest = loadManifest();
-  const commands: Record<string, (m: Manifest, a: Args) => void> = {
+  const commands: Record<
+    string,
+    (m: Manifest, a: Args) => void | Promise<void>
+  > = {
     briefs,
     topup,
     'prepare-check': prepareCheck,
     'prepare-strict': prepareStrict,
+    'prepare-level': prepareLevel,
     'prepare-policy': preparePolicy,
+    'prepare-repeats': prepareRepeats,
+    'image-briefs': imageBriefs,
+    'fetch-candidates': fetchCandidates,
+    'prepare-image-check': prepareImageCheck,
     assemble,
     sample,
+    backup,
   };
   const run = commands[args.command];
   if (!run) throw new Error(`Commands: ${Object.keys(commands).join(', ')}`);
-  run(manifest, args);
+  await run(manifest, args);
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

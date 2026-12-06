@@ -247,6 +247,8 @@ export interface SeedOpts {
   players?: PlayerState[];
   /** Milliseconds since the question opened; sets qStart/qSeq like enterQuestion. */
   questionAgoMs?: number;
+  /** The quiz is a question bank. */
+  bank?: boolean;
 }
 
 /** Writes a running match straight into MatchState, skipping `start`. */
@@ -277,6 +279,7 @@ export async function seedMatch(k: EngineKit, o: SeedOpts = {}) {
     rules,
     doc,
     itemOrder: doc.items.filter((i) => !i.extra).map((i) => i.id),
+    ...(o.bank && { bank: true }),
   };
   const players = o.players ?? [player('u1'), player('u2')];
   await k.state.create(ctx, players);

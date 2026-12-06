@@ -45,7 +45,15 @@ import {
   sanitizeDocument,
 } from '../quiz/quiz-document';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
-import { bankPool, drawFromBank, roundDocument } from '../quiz/bank-draw';
+import {
+  bankPool,
+  drawFromBank,
+  liveSeen,
+  mergeSeen,
+  roundDocument,
+  type SeenMap,
+} from '../quiz/bank-draw';
+import { countLiveRound, playersSeen } from '../quiz/quiz-bank.service';
 import { MatchState, tallyVotes } from './match-state';
 import {
   PEER_FEED_MAX_PLAYERS,
@@ -110,6 +118,8 @@ interface RematchJob {
 }
 /** Gap between the podium leaving the screen and the next match's STARTING. */
 const REMATCH_DELAY_MS = 5000;
+/** How long a room remembers what it was dealt of a bank. */
+const BANK_ROOM_TTL_S = 24 * 3600;
 
 const RECAP_SYSTEM = `You are a witty trivia show host. Write a short, warm recap (2 sentences) of a finished match in the given locale and give each player a playful one-word-ish award title. Output JSON only: {"recap":"...","awards":[{"name":"...","title":"..."}]}.
 
@@ -380,6 +390,57 @@ export class MatchEngine {
         quiz.categoryId,
       ),
     );
+  }
+
+  private bankKey(roomId: string, quizId: string): string {
+    return `room:${roomId}:bank:${quizId}`;
+  }
+
+  /**
+   * What the people in the room were dealt of a bank: their own views, and
+   * this room's earlier matches on it (which also hold a match that never
+   * reached its podium).
+   */
+  private async roomSeen(
+    roomId: string,
+    quizId: string,
+    userIds: string[],
+  ): Promise<SeenMap> {
+    const [players, dealt] = await Promise.all([
+      playersSeen(this.prisma, [...new Set(userIds)], quizId),
+      this.redis.client.smembers(this.bankKey(roomId, quizId)),
+    ]);
+    return mergeSeen([
+      players,
+      Object.fromEntries((dealt ?? []).map((id) => [id, 1])),
+    ]);
+  }
+
+  private async noteDealt(roomId: string, quizId: string, itemIds: string[]) {
+    if (!itemIds.length) return;
+    const key = this.bankKey(roomId, quizId);
+    await this.redis.client.sadd(key, ...itemIds);
+    await this.redis.client.expire(key, BANK_ROOM_TTL_S);
+  }
+
+  /** The questions a bank match asked count toward every person's views of it, the host's too. */
+  private async countBankRound(ctx: MatchContext, players: PlayerState[]) {
+    if (!ctx.bank) return;
+    const asked = ctx.itemOrder.slice(0, Math.max(0, ctx.meta.itemIdx + 1));
+    const pick = ctx.finale?.difficulty
+      ? ctx.finale.candidates[ctx.finale.difficulty]
+      : null;
+    if (ctx.finale?.item && pick?.quizId === ctx.meta.quizId)
+      asked.push(ctx.finale.item.id);
+    const people = players
+      .filter((p) => !p.isBot)
+      .map((p) => p.userId)
+      .concat(ctx.meta.hostUserId);
+    try {
+      await countLiveRound(this.prisma, people, ctx.meta.quizId, asked);
+    } catch (err) {
+      this.logger.warn(`bank views: ${(err as Error).message}`);
+    }
   }
 
   private async emit(
@@ -707,13 +768,14 @@ export class MatchEngine {
       );
     const roomSettings = this.rooms.settingsOf(room);
     // Showdown pairs strangers, so it always plays the mode as written.
+    const difficultyChoice =
+      kind === 'SHOWDOWN'
+        ? undefined
+        : (opts.difficulty ?? roomSettings.nextDifficulty);
     const difficulty: DifficultyLevel =
       kind === 'SHOWDOWN'
         ? 'MEDIUM'
-        : resolveDifficultyChoice(
-            opts.difficulty ?? roomSettings.nextDifficulty,
-            this.rng,
-          );
+        : resolveDifficultyChoice(difficultyChoice, this.rng);
     // What the host chose for this match; a rematch finds it in the settings again.
     const chosen =
       kind === 'ROOM'
@@ -734,17 +796,31 @@ export class MatchEngine {
     if (rules.bingo.enabled && !bingoSz)
       throw new BadRequestException(coded('BINGO_POOL_TOO_SMALL'));
 
+    const members = await this.prisma.roomMember.findMany({
+      where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
+      orderBy: { joinedAt: 'asc' },
+      include: { user: { select: { id: true, name: true, avatarUrl: true } } },
+    });
+
     let itemOrder = doc.items.filter((i) => !i.extra).map((i) => i.id);
     const shuffled = rules.order === 'random' || !!doc.settings.shuffleItems;
     // A question bank is never played whole: a match is one round of its
-    // pool, the size the host asked for or the bank's own.
+    // pool, the size the host asked for or the bank's own. A level the host
+    // chose picks the questions; with none the round is mixed.
     const bankRound = !!quiz.drawCount && !rules.bingo.enabled;
     if (bankRound) {
       itemOrder = drawFromBank(
         bankPool(doc, quiz.difficulty),
-        {},
+        liveSeen(
+          await this.roomSeen(
+            roomId,
+            quiz.id,
+            members.map((m) => m.userId).concat(hostUserId),
+          ),
+        ),
         kind === 'LIVE5' ? 5 : (chosen.itemCount ?? quiz.drawCount ?? 0),
         this.rng,
+        difficultyChoice ? { level: difficulty } : {},
       );
       if (shuffled) itemOrder = shuffle(itemOrder);
     } else {
@@ -763,11 +839,6 @@ export class MatchEngine {
     const party = rules.party.enabled;
     const hostPlays = !party || rules.party.hostPlays;
     const lang = toLocale(roomSettings.lang ?? quiz.lang);
-    const members = await this.prisma.roomMember.findMany({
-      where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
-      orderBy: { joinedAt: 'asc' },
-      include: { user: { select: { id: true, name: true, avatarUrl: true } } },
-    });
     const connected = new Set(
       await this.redis.client.smembers(`room:${roomId}:connected`),
     );
@@ -879,9 +950,11 @@ export class MatchEngine {
       doc: bankRound ? roundDocument(doc, itemOrder) : doc,
       itemOrder,
       finale,
+      ...(bankRound && { bank: true }),
     };
     if (bingoSz) for (const p of players) this.dealCard(ctx, p, bingoSz);
     await this.state.create(ctx, players);
+    if (bankRound) await this.noteDealt(roomId, quiz.id, itemOrder);
     await this.rooms.setCurrentMatch(roomId, match.id);
     await this.rooms.setStatus(roomId, 'IN_MATCH');
     await this.prisma.mode.update({
@@ -1484,6 +1557,7 @@ export class MatchEngine {
         },
       }),
     ]);
+    await this.countBankRound(ctx, players);
     await this.rooms.setCurrentMatch(ctx.meta.roomId, null);
     await this.rooms.setStatus(ctx.meta.roomId, 'OPEN');
     for (const p of players)

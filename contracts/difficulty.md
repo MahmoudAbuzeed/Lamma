@@ -1,9 +1,11 @@
 # Difficulty levels (v0.10)
 
 A player picks a level when setting up a game: `EASY`, `MEDIUM`, `HARD` or `RANDOM`. The level is
-an **overlay on the mode's rules**, not a mode of its own and not a content filter: any mode
-(official or user-made) can be played at any level. `MEDIUM` is the mode exactly as written, which
-is what every play and match used before v0.10, so a client that sends nothing sees no change.
+an **overlay on the mode's rules**, not a mode of its own: any mode (official or user-made) can be
+played at any level. `MEDIUM` is the mode exactly as written, which is what every play and match
+used before v0.10, so a client that sends nothing sees no change. It filters content in one place
+only: a match on a question bank deals questions of the chosen level (see "Topic rounds in a
+match" below).
 
 The content tag a quiz or item carries (`EASY | MEDIUM | HARD | EXPERT`) is a different thing: it
 keeps scaling points through `scoring.difficultyMult`. When the server picks a quiz for the
@@ -79,6 +81,24 @@ One level is drawn uniformly per play or match, never per item.
 - Showdown and the Daily Dose always play MEDIUM.
 - Leaderboards stay keyed by (quiz, mode): harder levels are worth more through the base-points
   factor (max per item at MEDIUM content: EASY 1000 < MEDIUM 1250 < HARD 1625).
+
+## Topic rounds in a match (v0.27)
+
+A match on a question bank (`drawCount` set) whose start names a level, directly or through
+`settings.nextDifficulty`, deals a round of that level: `EASY`, `MEDIUM` or `HARD`, or what
+`RANDOM` drew. The order of choice:
+
+1. Questions none of the room's players has been dealt (their bank views, and what this room was
+   dealt in the last 24 hours), of the chosen level.
+2. The same, of the nearest level: `EASY` → `MEDIUM` → `HARD`; `MEDIUM` → `EASY` → `HARD`;
+   `HARD` → `MEDIUM` → `EASY`.
+3. Questions dealt once, in the same level order; then those dealt more often.
+
+The round is played easy items first, and every item keeps its own `difficulty`, so a round
+filled from a nearer level shows it. A start with no level (and Showdown, always `MEDIUM`) deals
+the mixed round of a solo play: a fifth hard, the rest shared by easy and medium. Timers and
+points follow the level through `applyDifficulty` as for any quiz. Solo plays of a bank are not
+filtered.
 
 ## Content preference
 

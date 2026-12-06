@@ -5,6 +5,8 @@ import {
   computeAnswerKeys,
   type QuizDocument,
 } from '../../src/quiz/quiz-document';
+import { bucketAssetId, renditionKey } from '../../src/catalog/catalog';
+import type { DifficultyLevel } from '../../src/mode/difficulty';
 import { TOPIC_TAG } from '../../src/quiz/bank-draw';
 import type { TestApp } from './app';
 import { Actor, asAdmin, client } from './actors';
@@ -222,7 +224,13 @@ export interface SeededBank {
  */
 export async function seedBank(
   prisma: PrismaClient,
-  opts: { items?: number; drawCount?: number; lang?: string } = {},
+  opts: {
+    items?: number;
+    drawCount?: number;
+    lang?: string;
+    /** Every question of this level shows a picture, stored as the catalogue seed stores a bank's. */
+    pictures?: DifficultyLevel;
+  } = {},
 ): Promise<SeededBank> {
   const doc = bankDoc(opts.items ?? 40);
   const drawCount = opts.drawCount ?? 10;
@@ -236,6 +244,7 @@ export async function seedBank(
       select: { id: true },
     }),
   ]);
+  if (opts.pictures) await withPictures(prisma, doc, opts.pictures, author.id);
   const json = doc as unknown as Prisma.InputJsonValue;
   const now = new Date();
   const quiz = await prisma.quiz.create({
@@ -272,6 +281,42 @@ export async function seedBank(
     select: { id: true },
   });
   return { id: quiz.id, version: 1, drawCount, doc };
+}
+
+/** Turns the questions of `level` into picture questions, with a READY asset each. */
+async function withPictures(
+  prisma: PrismaClient,
+  doc: QuizDocument,
+  level: DifficultyLevel,
+  ownerId: string,
+): Promise<void> {
+  const salt = randomBytes(4).toString('hex');
+  doc.media = [];
+  for (const item of doc.items) {
+    if (item.difficulty !== level) continue;
+    const id = `p${doc.media.length + 1}`;
+    const assetId = bucketAssetId(`File:e2e ${salt} ${item.id}.jpg`);
+    await prisma.mediaAsset.create({
+      data: {
+        id: assetId,
+        ownerId,
+        kind: 'IMAGE',
+        s3Key: renditionKey(assetId, '800'),
+        mime: 'image/webp',
+        bytes: 1000,
+        width: 800,
+        height: 600,
+        status: 'READY',
+        attribution: 'E2E Author, CC BY-SA 4.0, Wikimedia Commons',
+        variants: {
+          '800': renditionKey(assetId, '800'),
+          thumb: renditionKey(assetId, 'thumb'),
+        },
+      },
+    });
+    doc.media.push({ id, assetId, kind: 'image' });
+    item.prompt = { kind: 'image', mediaId: id, text: item.prompt.text };
+  }
 }
 
 /** Publishes `doc` as the next version of a seeded bank, as a re-seed of a changed file does. */

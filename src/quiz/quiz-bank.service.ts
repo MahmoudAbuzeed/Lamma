@@ -10,6 +10,7 @@ import {
   drawFromBank,
   markSeen,
   matchRound,
+  mergeSeen,
   pruneSeen,
   type BankProgress,
   type RoundMatch,
@@ -44,6 +45,58 @@ const ROW_SELECT = {
   prevVersion: true,
   prevItemIds: true,
 } satisfies Prisma.QuizBankProgressSelect;
+
+/** The views of a bank's questions over the players of one match: each at the most any of them saw it. */
+export async function playersSeen(
+  prisma: Pick<PrismaService, 'quizBankProgress'>,
+  userIds: string[],
+  quizId: string,
+): Promise<SeenMap> {
+  if (!userIds.length) return {};
+  const rows = await prisma.quizBankProgress.findMany({
+    where: { quizId, userId: { in: userIds } },
+    select: { seen: true },
+  });
+  return mergeSeen((rows ?? []).map((r) => asSeenMap(r.seen)));
+}
+
+/**
+ * The questions a live match asked count toward each player's views of the
+ * bank, as a solo round does. The round a player holds is left alone.
+ */
+export async function countLiveRound(
+  prisma: Pick<PrismaService, '$transaction'>,
+  userIds: string[],
+  quizId: string,
+  itemIds: string[],
+): Promise<void> {
+  if (!itemIds.length) return;
+  for (const userId of new Set(userIds))
+    await prisma.$transaction(async (tx) => {
+      const row = await lockRow(tx, userId, quizId);
+      await tx.quizBankProgress.update({
+        where: { userId_quizId: { userId, quizId } },
+        data: { seen: markSeen(asSeenMap(row?.seen), itemIds) },
+      });
+    });
+}
+
+/** The player's row of a bank, created when missing and locked until the transaction ends. */
+async function lockRow(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  quizId: string,
+) {
+  await tx.quizBankProgress.createMany({
+    data: [{ userId, quizId }],
+    skipDuplicates: true,
+  });
+  await tx.$queryRaw`SELECT id FROM "QuizBankProgress" WHERE "userId" = ${userId} AND "quizId" = ${quizId} FOR UPDATE`;
+  return tx.quizBankProgress.findUnique({
+    where: { userId_quizId: { userId, quizId } },
+    select: ROW_SELECT,
+  });
+}
 
 /**
  * Rounds of a question bank per player: one row holds what they were dealt
@@ -187,15 +240,7 @@ export class QuizBankService {
       });
       return { closed: false, seen: asSeenMap(row?.seen) };
     }
-    await tx.quizBankProgress.createMany({
-      data: [{ userId, quizId }],
-      skipDuplicates: true,
-    });
-    await tx.$queryRaw`SELECT id FROM "QuizBankProgress" WHERE "userId" = ${userId} AND "quizId" = ${quizId} FOR UPDATE`;
-    const row = await tx.quizBankProgress.findUnique({
-      where: key,
-      select: ROW_SELECT,
-    });
+    const row = await lockRow(tx, userId, quizId);
     const seen = asSeenMap(row?.seen);
     if (round.kind === 'open') {
       // Another send of this play got here first.

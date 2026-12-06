@@ -265,6 +265,13 @@
         "جغرافيا"
       ],
       "status": "FEATURED",
+      "pictures": {
+        "kinds": [
+          "landmarks of Egyptian cities",
+          "mosques, museums and monuments of Egypt",
+          "Egyptian nature: the Nile, oases, the Red Sea, Sinai"
+        ]
+      },
       "subtopics": {
         "governorates": "Governorates of Egypt, their capitals and what each is known for",
         "nile-water": "The Nile, its branches, lakes, the High Dam, Lake Nasser, the Suez Canal",
@@ -287,6 +294,12 @@
         "جغرافيا"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "flags of Arab countries, Palestine included",
+          "landmarks, mosques and city views of the Arab world"
+        ]
+      },
       "subtopics": {
         "capitals-cities": "Capitals and major cities of the Arab countries and what each is famous for",
         "flags-currencies": "Currencies, flags described in words, national symbols of the Arab countries",
@@ -309,6 +322,12 @@
         "جغرافيا"
       ],
       "status": "FEATURED",
+      "pictures": {
+        "kinds": [
+          "national flags",
+          "well-known landmarks of capital cities (ask for the capital or its country)"
+        ]
+      },
       "subtopics": {
         "europe": "Capitals of European countries",
         "asia": "Capitals of Asian countries",
@@ -331,6 +350,13 @@
         "جغرافيا"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "flags of African countries",
+          "African landmarks and natural wonders",
+          "African wild animals in their country of origin"
+        ]
+      },
       "subtopics": {
         "countries": "African countries, capitals and where they lie on the continent",
         "nature": "Rivers, lakes, mountains, deserts and waterfalls of Africa",
@@ -353,6 +379,12 @@
         "جغرافيا"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "flags of European countries",
+          "European landmarks and city views"
+        ]
+      },
       "subtopics": {
         "countries": "European countries, capitals and neighbours",
         "landmarks": "Famous landmarks and cities of Europe",
@@ -375,6 +407,12 @@
         "جغرافيا"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "flags of Asian countries",
+          "Asian landmarks and city views"
+        ]
+      },
       "subtopics": {
         "countries": "Asian countries, capitals and neighbours",
         "east": "East Asia: China, Japan, the Koreas, Mongolia",
@@ -398,6 +436,12 @@
         "جغرافيا"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "flags of countries of the Americas and Oceania",
+          "landmarks and natural wonders of the Americas and Oceania"
+        ]
+      },
       "subtopics": {
         "usa": "The United States: states, cities, landmarks and nature",
         "canada-mexico": "Canada and Mexico: provinces, cities, landmarks and nature",
@@ -420,6 +464,13 @@
         "جغرافيا"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "mountains",
+          "rivers and waterfalls",
+          "lakes, seas and coasts"
+        ]
+      },
       "subtopics": {
         "rivers": "Rivers of the world: where they rise, where they end, countries they cross",
         "mountains": "Mountains, ranges and volcanoes of the world",
@@ -442,6 +493,12 @@
         "سياحة"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "famous buildings and monuments",
+          "natural wonders"
+        ]
+      },
       "subtopics": {
         "ancient-wonders": "The seven wonders of the ancient world: where they stood, who built them, what happened to them",
         "new-wonders": "The new seven wonders and other famous wonders",
@@ -575,6 +632,12 @@
         "تاريخ"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "portraits of historical figures dead for a long time (never a prophet, a companion or anyone alive)",
+          "buildings tied to them"
+        ]
+      },
       "subtopics": {
         "conquerors": "Conquerors and kings: Alexander, Julius Caesar, Genghis Khan, Napoleon, Saladin",
         "scientists": "Scientists: Newton, Einstein, Marie Curie, Darwin, Galileo, Tesla, Pasteur",
@@ -597,6 +660,12 @@
         "علوم"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "historic machines and devices in museums",
+          "early versions of everyday inventions"
+        ]
+      },
       "subtopics": {
         "everyday": "Everyday inventions: the light bulb, the zip, the pen, glasses, the fridge, the watch",
         "transport": "Transport: the wheel, the steam engine, the car, the plane, the train, the bicycle, the submarine",
@@ -619,6 +688,13 @@
         "علوم"
       ],
       "status": "FEATURED",
+      "pictures": {
+        "kinds": [
+          "planets and moons",
+          "nebulae, galaxies and stars",
+          "rockets, space probes and space stations"
+        ]
+      },
       "subtopics": {
         "planets": "The planets of the solar system: order, sizes, moons, features",
         "sun-moon": "The Sun and the Moon: facts, phases, tides, eclipses",
@@ -641,6 +717,12 @@
         "علوم"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "anatomical drawings of organs and bones (no nudity)",
+          "cells and tissues under the microscope"
+        ]
+      },
       "subtopics": {
         "bones-muscles": "Bones, joints and muscles",
         "heart-blood": "The heart, blood, blood groups and vessels",
@@ -663,6 +745,14 @@
         "علوم"
       ],
       "status": "FEATURED",
+      "pictures": {
+        "kinds": [
+          "wild animals",
+          "birds",
+          "sea creatures",
+          "insects and reptiles"
+        ]
+      },
       "subtopics": {
         "mammals": "Mammals: families, habits and features",
         "birds": "Birds: species, migration, features and records",
@@ -685,6 +775,12 @@
         "بيئة"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "plants, flowers and trees",
+          "natural phenomena: volcanoes, glaciers, deserts, waterfalls"
+        ]
+      },
       "subtopics": {
         "plants": "Plants and trees: parts, photosynthesis, famous species",
         "weather": "Weather and climate: clouds, wind, rain, seasons, instruments",
@@ -707,6 +803,13 @@
         "كيمياء"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "laboratory equipment",
+          "samples of chemical elements and minerals",
+          "portraits of famous scientists dead for a long time"
+        ]
+      },
       "subtopics": {
         "elements": "Elements, symbols and the periodic table",
         "matter": "States of matter, mixtures, acids and bases, reactions",
@@ -1000,6 +1103,11 @@
         "طرب"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "musical instruments from around the world, Arab instruments included"
+        ]
+      },
       "subtopics": {
         "pop-legends": "Michael Jackson, Madonna, Whitney Houston, Elvis Presley, ABBA",
         "rock": "The Beatles, Queen, Pink Floyd, the Rolling Stones, Led Zeppelin, Nirvana",
@@ -1224,6 +1332,13 @@
         "مطابخ العالم"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "dishes of world cuisines",
+          "Egyptian and Arab dishes",
+          "fruits, vegetables and spices"
+        ]
+      },
       "subtopics": {
         "italian": "Italian food: pasta shapes, pizzas, cheeses, desserts",
         "asian": "Japanese, Chinese, Indian, Thai and Korean food",
@@ -1493,6 +1608,12 @@
         "علوم"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "dinosaur fossil skeletons in museums",
+          "scientific reconstructions of dinosaurs"
+        ]
+      },
       "subtopics": {
         "meat-eaters": "Meat-eating dinosaurs: Tyrannosaurus, Velociraptor, Spinosaurus, Allosaurus, Giganotosaurus",
         "plant-eaters": "Plant-eating dinosaurs: Triceratops, Stegosaurus, Brachiosaurus, Diplodocus, Ankylosaurus",
@@ -1515,6 +1636,13 @@
         "جغرافيا"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "Japanese castles, towers, bridges and city views",
+          "Japanese dishes",
+          "Japanese nature"
+        ]
+      },
       "subtopics": {
         "geography": "Geography of Japan: islands, cities, mountains, regions",
         "history": "History of Japan: samurai, shoguns, the Meiji era, emperors, the wars",
@@ -1537,6 +1665,12 @@
         "جغرافيا"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "American landmarks and city views",
+          "US national parks and natural wonders"
+        ]
+      },
       "subtopics": {
         "states": "States, their capitals, nicknames and biggest cities",
         "history": "History: the colonies, independence, the Civil War, the frontier, the moon landing",
@@ -1559,6 +1693,13 @@
         "رسم"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "famous paintings (no nudity, no religious scene)",
+          "Islamic architecture and decoration",
+          "famous buildings by known architects"
+        ]
+      },
       "subtopics": {
         "renaissance": "The Renaissance: Leonardo, Michelangelo, Raphael, Botticelli and their works",
         "modern": "Van Gogh, Monet, Picasso, Dali, Munch, Klimt and their works",
@@ -1708,6 +1849,12 @@
         "حيوانات أليفة"
       ],
       "status": "FEATURED",
+      "pictures": {
+        "kinds": [
+          "dog breeds",
+          "cat breeds"
+        ]
+      },
       "subtopics": {
         "cat-breeds": "Cat breeds: where they come from and what marks them",
         "dog-breeds": "Dog breeds: where they come from and what they were bred for",
@@ -1799,6 +1946,13 @@
         "قطارات"
       ],
       "status": "EDITOR_PICK",
+      "pictures": {
+        "kinds": [
+          "aircraft types",
+          "ships and boats",
+          "trains and locomotives"
+        ]
+      },
       "subtopics": {
         "planes": "Aeroplanes: how they fly, famous models, makers",
         "aviation-history": "History of flight: the Wright brothers, Lindbergh, Amelia Earhart, Concorde, the jet age",

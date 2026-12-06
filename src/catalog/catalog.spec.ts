@@ -11,6 +11,7 @@ import { JsonSchemaService } from '../common/schema/json-schema.service';
 import {
   attributionOf,
   BANK_MIN_POOL,
+  bucketAssetId,
   CATALOG_RENDITIONS,
   catalogAssetId,
   catalogProblems,
@@ -513,7 +514,11 @@ describe('a question bank in the catalogue', () => {
 
   it('seeds cleanly and carries the topic tag', () => {
     expect(problemsOf(bank())).toEqual([]);
-    expect(loadCatalog(root)[0].tags).toEqual(['topic', 'catalog:topic']);
+    expect(loadCatalog(root)[0].tags).toEqual([
+      'topic',
+      'party',
+      'catalog:topic',
+    ]);
   });
 
   it('keeps the topic tag for question banks', () => {
@@ -557,21 +562,109 @@ describe('a question bank in the catalogue', () => {
     ).toEqual(['topic: item q0: a question bank asks mcq questions only']);
   });
 
-  it('has no pictures and no bonus questions', () => {
+  it('has no bonus questions', () => {
     const withExtra = pool(40);
     withExtra[5] = mcq('q5', 'HARD', { extra: true });
     expect(problemsOf(bank({}, withExtra))).toEqual([
       'topic: item q5: a question bank has no extras',
     ]);
+  });
+
+  const record = (id: string, commons = `File:${id}.jpg`) => ({
+    id,
+    commons,
+    source: `https://upload.wikimedia.org/${id}.jpg`,
+    page: `https://commons.wikimedia.org/wiki/${commons}`,
+    license: 'Public domain',
+    alt: `what ${id} shows`,
+    version: '2020-01-01T00:00:00Z',
+    sha1: 'a'.repeat(40),
+    width: 800,
+    height: 533,
+    bytes: { '800': 40_000, thumb: 4_000 },
+  });
+  const pictured = (id: string, difficulty: string, mediaId: string) =>
+    mcq(id, difficulty, {
+      prompt: { kind: 'image', mediaId, text: 'The flag of which country?' },
+    });
+
+  it('shows pictures kept in the media bucket, under their Commons file', () => {
+    const items = pool(40);
+    items[0] = pictured('q0', 'EASY', 'flag-jp');
+    items[1] = pictured('q1', 'MEDIUM', 'flag-pe');
     expect(
-      problemsOf(bank(), [
+      problemsOf(bank({}, items), [record('flag-jp'), record('flag-pe')]),
+    ).toEqual([]);
+    const entry = loadCatalog(root)[0];
+    expect(entry.doc.media).toEqual([
+      { id: 'p1', assetId: bucketAssetId('File:flag-jp.jpg'), kind: 'image' },
+      { id: 'p2', assetId: bucketAssetId('File:flag-pe.jpg'), kind: 'image' },
+    ]);
+    expect(bucketAssetId('File:flag-jp.jpg')).toMatch(
+      /^cat-commons-[0-9a-f]{10}$/,
+    );
+  });
+
+  it('needs the whole record of a bucket picture, and no files in git', () => {
+    const items = pool(40);
+    items[0] = pictured('q0', 'EASY', 'pic');
+    expect(
+      problemsOf(bank({}, items), [
         { id: 'pic', source: 'https://x/pic.png', license: 'CC0' },
       ]),
-    ).toEqual(
-      expect.arrayContaining([
-        'topic: a question bank has no pictures (media.json)',
-      ]),
+    ).toEqual([
+      'topic: media pic must name its Wikimedia Commons file',
+      'topic: media pic has no Commons version and sha1 (content:bank assemble writes them)',
+      'topic: media pic has no renditions (run content:media build)',
+      'topic: media pic has no alt: say what the picture shows',
+    ]);
+  });
+
+  it('keeps pictures in the question, never in the options', () => {
+    const items = pool(40);
+    items[0] = mcq('q0', 'EASY', {
+      input: {
+        kind: 'mcq',
+        options: [
+          { id: 'q0a', text: 'A', mediaId: 'pic' },
+          { id: 'q0b', text: 'B' },
+        ],
+        correctOptionId: 'q0a',
+      },
+    });
+    expect(problemsOf(bank({}, items), [record('pic')])).toEqual([
+      'topic: item q0: a bank question is text, or a picture with text options',
+      'topic: media pic is not shown by any question',
+    ]);
+  });
+
+  it('keeps pictures to a share of each level, each shown once', () => {
+    // 13 hard questions: two pictures are more than 15% of them.
+    const items = pool(40);
+    items[2] = pictured('q2', 'HARD', 'a');
+    items[5] = pictured('q5', 'HARD', 'b');
+    items[0] = pictured('q0', 'EASY', 'c');
+    items[3] = pictured('q3', 'EASY', 'c');
+    expect(
+      problemsOf(bank({}, items), [record('a'), record('b'), record('c')]),
+    ).toEqual([
+      'topic: item q3 shows the same picture as q0',
+      "topic: at most 15% of a bank's HARD questions show a picture; it has 2 of 13",
+    ]);
+  });
+
+  it('checks a pool past the schema cap of 500 a slice at a time', () => {
+    const big = Array.from({ length: 620 }, (_, i) =>
+      mcq(`q${i}`, LEVELS[i % 3]),
     );
+    expect(problemsOf(bank({}, big))).toEqual([]);
+    big[555] = {
+      ...big[555],
+      prompt: { kind: 'text', text: 'x'.repeat(5000) },
+    };
+    expect(problemsOf(bank({}, big))).toEqual([
+      expect.stringMatching(/^topic: schema \/items\/555\/prompt\/text /),
+    ]);
   });
 
   it('gives every question a level and keeps each level present', () => {

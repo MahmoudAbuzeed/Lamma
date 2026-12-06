@@ -117,6 +117,36 @@ describe('question banks (e2e)', () => {
       expect(anon.body.bank).toMatchObject({ drawId: null, seen: 0 });
     });
 
+    it('sends the pictures of the round only, with their credit', async () => {
+      // Every hard question shows a picture: two of a mixed round of ten.
+      const pictured = await seedBank(t.prisma, {
+        items: 40,
+        drawCount: 10,
+        pictures: 'HARD',
+      });
+      extra.push(pictured);
+      expect(pictured.doc.media).toHaveLength(8);
+      const res = await read(pictured, await signUp(t));
+      expect(res.status).toBe(200);
+      const shown = (res.body.doc.items as Json[])
+        .filter((i) => i.prompt.kind === 'image')
+        .map((i) => i.prompt.mediaId as string)
+        .sort();
+      expect(shown).toHaveLength(2);
+      expect((res.body.doc.media as Json[]).map((m) => m.id).sort()).toEqual(
+        shown,
+      );
+      expect((res.body.preload as Json[]).map((p) => p.id).sort()).toEqual(
+        shown,
+      );
+      for (const entry of res.body.preload as Json[])
+        expect(entry).toMatchObject({
+          status: 'READY',
+          url: expect.any(String),
+          attribution: 'E2E Author, CC BY-SA 4.0, Wikimedia Commons',
+        });
+    });
+
     it('answers 401 to an expired token on a bank, so the app refreshes; an ordinary quiz stays open', async () => {
       const player = await signUp(t);
       const expired = await t.app

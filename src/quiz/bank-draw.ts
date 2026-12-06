@@ -75,7 +75,8 @@ function shuffled<T>(list: T[], rng: () => number): T[] {
  * One round: `count` ids, easy first. Questions never dealt come before any
  * dealt once, and those before any dealt twice, so a player goes through the
  * whole pool before a question returns; the level split is kept inside that
- * order, and a level that runs dry is filled from the others. Empty when
+ * order, and a level that runs dry is filled from the others. With
+ * `opts.level` the round is of that level only (`oneLevel`). Empty when
  * fewer than a round's minimum are left under the view limit.
  */
 export function drawFromBank(
@@ -83,6 +84,7 @@ export function drawFromBank(
   seen: SeenMap,
   count: number,
   rng: () => number = Math.random,
+  opts: { level?: DifficultyLevel } = {},
 ): string[] {
   const n = Math.max(1, Math.floor(count));
   const tiers: BankItem[][] = Array.from({ length: BANK_MAX_VIEWS }, () => []);
@@ -92,6 +94,11 @@ export function drawFromBank(
   }
   const available = tiers.reduce((sum, t) => sum + t.length, 0);
   if (available < Math.min(BANK_MIN_ROUND, n)) return [];
+  if (opts.level)
+    return easyFirst(
+      oneLevel(tiers, Math.min(n, available), opts.level, rng),
+      rng,
+    );
 
   const left = levelQuota(Math.min(n, available));
   const picked: BankItem[] = [];
@@ -127,10 +134,66 @@ export function drawFromBank(
     }
     picked.push(...mixed.filter((i) => taken.has(i.id)));
   }
+  return easyFirst(picked, rng);
+}
+
+/** The levels a round of one level is filled from, nearest first. */
+export const LEVEL_FALLBACK: Readonly<
+  Record<DifficultyLevel, readonly DifficultyLevel[]>
+> = {
+  EASY: ['EASY', 'MEDIUM', 'HARD'],
+  MEDIUM: ['MEDIUM', 'EASY', 'HARD'],
+  HARD: ['HARD', 'MEDIUM', 'EASY'],
+};
+
+/**
+ * A round of one level. A question never dealt comes before one dealt once
+ * whatever its level, so when the level runs out of fresh questions the
+ * round is filled from the nearest level before any question returns.
+ */
+function oneLevel(
+  tiers: BankItem[][],
+  need: number,
+  level: DifficultyLevel,
+  rng: () => number,
+): BankItem[] {
+  const picked: BankItem[] = [];
+  for (const tier of tiers) {
+    const mixed = shuffled(tier, rng);
+    for (const l of LEVEL_FALLBACK[level])
+      for (const item of mixed) {
+        if (picked.length >= need) return picked;
+        if (item.level === l) picked.push(item);
+      }
+  }
+  return picked;
+}
+
+function easyFirst(picked: BankItem[], rng: () => number): string[] {
   const rank = (i: BankItem) => LEVELS.indexOf(i.level);
   return shuffled(picked, rng)
     .sort((a, b) => rank(a) - rank(b))
     .map((i) => i.id);
+}
+
+/** The players of one match, as one reader: each question at the most any of them saw it. */
+export function mergeSeen(maps: SeenMap[]): SeenMap {
+  const out: SeenMap = {};
+  for (const map of maps)
+    for (const [id, n] of Object.entries(map))
+      out[id] = Math.max(out[id] ?? 0, n);
+  return out;
+}
+
+/**
+ * The map a live match draws with: what was seen still orders the draw, but
+ * no question is past the limit, so a room never finds a bank empty.
+ */
+export function liveSeen(seen: SeenMap): SeenMap {
+  const out: SeenMap = {};
+  for (const [id, n] of Object.entries(seen))
+    out[id] = Math.min(n, BANK_MAX_VIEWS - 1);
+  return out;
 }
 
 /** The document a player of this round receives: its questions only, in play order. */
@@ -139,7 +202,16 @@ export function roundDocument(
   itemIds: string[],
 ): QuizDocument {
   const byId = new Map(doc.items.map((i) => [i.id, i]));
-  return { ...doc, items: itemIds.flatMap((id) => byId.get(id) ?? []) };
+  const items = itemIds.flatMap((id) => byId.get(id) ?? []);
+  if (!doc.media) return { ...doc, items };
+  const used = new Set(
+    items.flatMap((i) => [
+      i.prompt?.mediaId,
+      i.mediaId,
+      ...(i.input?.options ?? []).map((o) => o.mediaId),
+    ]),
+  );
+  return { ...doc, items, media: doc.media.filter((m) => used.has(m.id)) };
 }
 
 /** Answer keys for this round only: the rest of the pool stays on the server. */

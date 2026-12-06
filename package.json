@@ -35,6 +35,7 @@
     "contracts:check": "ts-node -P tsconfig.seed.json tools/export-contracts.ts --check",
     "content:bank": "ts-node -P tsconfig.seed.json tools/content/build-bank.ts",
     "content:policy": "ts-node -P tsconfig.seed.json tools/content/policy-scan.ts",
+    "content:media": "ts-node -P tsconfig.seed.json tools/content/media-bucket.ts",
     "landing:preview": "ts-node -P tsconfig.seed.json tools/landing/preview.ts",
     "landing:assets": "node tools/landing/build-assets.mjs",
     "mail:preview": "ts-node -P tsconfig.seed.json tools/mail/preview.ts",

@@ -1498,5 +1498,108 @@ describe('socket match (e2e)', () => {
         await removeBank(t.prisma, bank);
       }
     }, 60_000);
+
+    it('deals the level the host picks, counts the round toward every player, and the next match brings new questions', async () => {
+      // bankDoc: 16 easy, 16 medium, 8 hard.
+      const bank = await seedBank(t.prisma, { items: 40, drawCount: 5 });
+      const levelOf = new Map(bank.doc.items.map((i) => [i.id, i.difficulty]));
+      const [host, rival] = await Promise.all([signUp(t), signUp(t)]);
+      const room = await openRoom(t, host, [rival], { title: 'Hard topic' });
+      const [hc, rc] = room.clients;
+      const round = async () => {
+        const started = await hc.emit('room:start', {
+          roomId: room.roomId,
+          quizId: bank.id,
+          modeId: 'classic',
+          difficulty: 'HARD',
+        });
+        expect(started.ok).toBe(true);
+        const matchId = started.matchId as string;
+        await Promise.all([
+          playMatch(t, hc, matchId, { delayMs: 100 }),
+          playMatch(t, rc, matchId, { delayMs: 150 }),
+        ]);
+        await waitPhase(hc, matchId, 'ENDED');
+        const match = await t.prisma.match.findUniqueOrThrow({
+          where: { id: matchId },
+          select: { itemOrder: true },
+        });
+        return match.itemOrder as string[];
+      };
+      const seenBy = async (who: Actor) => {
+        const res = await client(t, who).get('/me/bank-progress');
+        expect(res.status).toBe(200);
+        return (res.body.items as any[]).find((p) => p.quizId === bank.id);
+      };
+      try {
+        const first = await round();
+        expect(first.map((id) => levelOf.get(id))).toEqual(
+          Array(5).fill('HARD'),
+        );
+        for (const who of [host, rival])
+          expect(await seenBy(who)).toMatchObject({ seen: 5, total: 40 });
+
+        // Three hard questions are still new to both: the rest comes from medium.
+        const second = await round();
+        expect(second.filter((id) => first.includes(id))).toEqual([]);
+        expect(second.map((id) => levelOf.get(id)).sort()).toEqual([
+          'HARD',
+          'HARD',
+          'HARD',
+          'MEDIUM',
+          'MEDIUM',
+        ]);
+        for (const who of [host, rival])
+          expect(await seenBy(who)).toMatchObject({ seen: 10 });
+      } finally {
+        closeAll(hc, rc);
+        await removeBank(t.prisma, bank);
+      }
+    }, 90_000);
+
+    it('sends a picture question of a topic its picture in the preload', async () => {
+      const bank = await seedBank(t.prisma, {
+        items: 40,
+        drawCount: 5,
+        pictures: 'HARD',
+      });
+      const [host, rival] = await Promise.all([signUp(t), signUp(t)]);
+      const room = await openRoom(t, host, [rival], { title: 'Flags' });
+      const [hc, rc] = room.clients;
+      try {
+        const started = await hc.emit('room:start', {
+          roomId: room.roomId,
+          quizId: bank.id,
+          modeId: 'classic',
+          difficulty: 'HARD',
+        });
+        expect(started.ok).toBe(true);
+        const matchId = started.matchId as string;
+        const ev = await rc.waitFor(
+          'match:item',
+          (p) => p.matchId === matchId && p.itemIdx === 0,
+        );
+        expect(ev.item.prompt).toMatchObject({
+          kind: 'image',
+          mediaId: expect.any(String),
+        });
+        expect(ev.preload).toEqual([
+          expect.objectContaining({
+            id: ev.item.prompt.mediaId,
+            status: 'READY',
+            url: expect.any(String),
+            attribution: 'E2E Author, CC BY-SA 4.0, Wikimedia Commons',
+          }),
+        ]);
+        await Promise.all([
+          playMatch(t, hc, matchId, { delayMs: 100 }),
+          playMatch(t, rc, matchId, { delayMs: 150 }),
+        ]);
+        await waitPhase(hc, matchId, 'ENDED');
+      } finally {
+        closeAll(hc, rc);
+        await removeBank(t.prisma, bank);
+      }
+    }, 60_000);
   });
 });

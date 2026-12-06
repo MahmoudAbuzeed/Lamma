@@ -121,6 +121,8 @@ export interface MatchContext {
   doc: QuizDocument;
   itemOrder: string[];
   finale?: FinaleState | null;
+  /** The quiz is a question bank: the questions asked count toward the players' views of it. */
+  bank?: boolean;
 }
 
 export interface Standing {
