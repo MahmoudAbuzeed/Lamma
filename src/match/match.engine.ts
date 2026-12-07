@@ -945,6 +945,7 @@ export class MatchEngine {
     ms: number,
     itemIdx: number,
     roundIdx: number,
+    extra?: Record<string, unknown>,
   ): Promise<number> {
     const startedAt = Date.now();
     const endsAt = startedAt + ms;
@@ -975,6 +976,7 @@ export class MatchEngine {
       itemIdx,
       roundIdx,
       itemCount: ctx.meta.itemCount,
+      ...extra,
     });
     if (phase !== 'ENDED' && phase !== 'ABORTED')
       await this.schedule(
@@ -2821,7 +2823,26 @@ export class MatchEngine {
     await this.abort(ctx);
   }
 
-  async abort(ctx: MatchContext) {
+  /**
+   * Host: stop the running match for everyone. The room stays open and its
+   * members stay in it, back in the lobby; the scores so far are kept as
+   * for a match nobody came back to.
+   */
+  async end(matchId: string, userId: string): Promise<{ phase: Phase }> {
+    const ctx = await this.state.context(matchId);
+    if (!ctx) throw new NotFoundException(coded('MATCH_NOT_FOUND'));
+    if (ctx.meta.hostUserId !== userId)
+      throw new ForbiddenException(coded('NOT_HOST'));
+    if (['PODIUM', 'ENDED', 'ABORTED'].includes(ctx.meta.phase))
+      throw new BadRequestException(
+        coded('BAD_REQUEST', undefined, { details: ['wrong phase'] }),
+      );
+    await this.abort(ctx, userId);
+    const meta = await this.state.meta(matchId);
+    return { phase: meta?.phase ?? ctx.meta.phase };
+  }
+
+  async abort(ctx: MatchContext, endedBy?: string) {
     const seq = await this.enter(
       ctx,
       ctx.meta.phaseSeq,
@@ -2829,6 +2850,7 @@ export class MatchEngine {
       0,
       ctx.meta.itemIdx,
       ctx.meta.roundIdx,
+      endedBy ? { endedBy } : undefined,
     );
     if (!seq) return;
     const players = await this.state.players(ctx.meta.id);

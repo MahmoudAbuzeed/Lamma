@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.25.0
+# Lamma mobile handoff (Flutter) — v0.26.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.25.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.26.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -763,6 +763,11 @@ Rooms:
   the room to the earliest-joined connected player at once (`room:host_changed`) and the countdown
   goes on; the new host can turn it off. A match with nobody connected goes to `PAUSED` and to `ABORTED` after 60 s;
   when someone returns it resumes at the current item's ROUND_INTRO.
+- Back to the lobby: the match's host may stop it at any phase before PODIUM with
+  `match:end { matchId }` (ack `phase: 'ABORTED'`; `NOT_HOST` for anyone else). Everyone gets
+  `match:phase ABORTED` with `endedBy` (the host's userId); the room is OPEN again with every
+  member still in it, so close the match screen and show the lobby, where the host can start
+  another game. An ABORTED without `endedBy` is the pause timer's.
 - Synonyms accepted for other clients (keep sending the names above): `match:sync` =
   `match:resync`, `match:ping` = `room:ping`, a flat `room:settings { roomId?, …patch keys }` with
   `modeId` / `quizId` read as `nextModeId` / `nextQuizId`, and `GET /api/game/modes` = `GET /api/modes`.
@@ -1369,7 +1374,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
 | v0.24 | Sign in with a phone number: the entry point shows only while `phone_auth` is `true`, next to email, Google and Apple; a country picker from `phone/countries` (every country in production) whose `code` goes as `country`; `phone/start` with the number as typed and a resend countdown from `resendInSeconds` (or `params.seconds` of `PHONE_CODE_COOLDOWN`, whose `params.phone` opens the code screen); `phone/verify` with the E.164 `phone`, the 13+ line and `ageConfirmed: true`; a name asked for when `isNewUser` is `true`; a guest carried over with its bearer and `guestUserId`; `user.phone` shown and `user.email` `null` in the profile; every code of section 3.1 handled (`test/e2e/phone-auth.e2e-spec.ts`). |
-| v0.25 (current) | Content rules (section 11.6): a title naming Israel is refused on save and a document naming it on publish, each with `CONTENT_POLICY` and the label of its `code` beside the field; the draft read shows `policy` (errors, hints, ayah preview); a published ayah comes back vowelled and renders without clipping; `skipped` shown after a photo import; `PS` on the `world` and `arab-world` maps and no `IL` anywhere; a profile saved with country `IL` reads back `PS`; the Quran text's credit on the credits screen (`test/e2e/content-rules.e2e-spec.ts`). |
+| v0.26 (current) | Back to the lobby: the host's End game sends `match:end`, and every player's match screen closes on `match:phase ABORTED` with `endedBy`, leaving them in the room's lobby (`src/match/match.engine.spec.ts`, `src/realtime/game.gateway.spec.ts`). |
+| v0.25 | Content rules (section 11.6): a title naming Israel is refused on save and a document naming it on publish, each with `CONTENT_POLICY` and the label of its `code` beside the field; the draft read shows `policy` (errors, hints, ayah preview); a published ayah comes back vowelled and renders without clipping; `skipped` shown after a photo import; `PS` on the `world` and `arab-world` maps and no `IL` anywhere; a profile saved with country `IL` reads back `PS`; the Quran text's credit on the credits screen (`test/e2e/content-rules.e2e-spec.ts`). |
 | v0.23 | Question banks: a topic (`drawCount` on its card, `GET /quizzes?tag=topic`) deals a round of 10 questions on `GET /quizzes/:id`, the same round until it is played and another after; a play is scored against its round; no question comes to one player more than 3 times and a finished topic answers `doc: null` with `bank.finished`; progress per topic from `bank` and `GET me/bank-progress` (`test/e2e/quiz-bank.e2e-spec.ts`, `socket-match`). |
 | v0.21 | A party around a table: a wrong answer on a question scores 0 and the value stays spent (the finale keeps `±bet`); a player who has answered may move the answer to another unspent value with `match:wager` until answers close, and the others see `match:peer_answer` again; `voice_calls` in `feature-flags` hides the call UI on a server without LiveKit; an unnamed guest is `ضيف NNNN` or `Guest NNNN` (`test/e2e/socket-party-table.e2e-spec.ts`, `socket-party`, `auth`). |
 | v0.20 | Buying through the store, behind the flags: product ids from `subscription/plans` (`store.ios`), the store offered only when `subscription/me` lists `REVENUECAT` (a per-account preview while the flags are off), `subscription/sync` after a purchase and for restore, `passUntil` / `accessUntil`, and `subscription:changed` on every change (`test/e2e/subscription.e2e-spec.ts`). |

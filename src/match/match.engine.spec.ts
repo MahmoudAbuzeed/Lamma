@@ -2037,6 +2037,79 @@ describe('MatchEngine disconnect, pause and host migration', () => {
   });
 });
 
+describe('MatchEngine.end (host sends the room back to the lobby)', () => {
+  it('aborts a running match for everyone and keeps the room open', async () => {
+    const k = makeEngine();
+    await seedMatch(k, {
+      phaseSeq: 5,
+      players: [player('u1', { score: 30 }), player('u2', { score: 10 })],
+    });
+    expect(await k.engine.end('m1', 'u1')).toEqual({ phase: 'ABORTED' });
+    expect(await phaseOf(k)).toMatchObject({ phase: 'ABORTED', seq: 6 });
+    const phases = k.realtime.events('match:phase');
+    expect(phases.at(-1)!.payload).toMatchObject({
+      phase: 'ABORTED',
+      endedBy: 'u1',
+    });
+    expect(k.prisma.match.update).toHaveBeenCalledWith({
+      where: { id: 'm1' },
+      data: { status: 'ABORTED', endedAt: expect.any(Date) },
+    });
+    expect(k.prisma.matchPlayer.updateMany).toHaveBeenCalledWith({
+      where: { matchId: 'm1', userId: 'u1' },
+      data: { finalScore: 30, bestStreak: 0 },
+    });
+    expect(k.rooms.setCurrentMatch).toHaveBeenCalledWith('room-1', null);
+    expect(k.rooms.setStatus).toHaveBeenCalledWith('room-1', 'OPEN');
+    expect(k.queue.add).not.toHaveBeenCalled();
+  });
+
+  it('turns the pending phase job stale', async () => {
+    const k = makeEngine();
+    await seedMatch(k, { phaseSeq: 5 });
+    await k.engine.end('m1', 'u1');
+    await k.engine.advance('m1', 5);
+    expect(await phaseOf(k)).toMatchObject({ phase: 'ABORTED', seq: 6 });
+  });
+
+  it('is for the host only', async () => {
+    const k = makeEngine();
+    await seedMatch(k);
+    await expect(k.engine.end('m1', 'u2')).rejects.toMatchObject(
+      codeOf('NOT_HOST'),
+    );
+    await expect(k.engine.end('nope', 'u1')).rejects.toBeInstanceOf(
+      NotFoundException,
+    );
+    expect(await phaseOf(k)).toMatchObject({ phase: 'QUESTION' });
+  });
+
+  it.each(['PODIUM', 'ENDED', 'ABORTED'] as const)(
+    'is refused once the match is over (%s)',
+    async (phase) => {
+      const k = makeEngine();
+      await seedMatch(k, { phase });
+      await expect(k.engine.end('m1', 'u1')).rejects.toBeInstanceOf(
+        BadRequestException,
+      );
+      expect(k.prisma.match.update).not.toHaveBeenCalled();
+    },
+  );
+
+  it('a match the pause timer aborts carries no endedBy', async () => {
+    const k = makeEngine();
+    await seedMatch(k, {
+      phase: 'PAUSED',
+      phaseSeq: 7,
+      players: [player('u1', { connected: false })],
+    });
+    await k.engine.advance('m1', 7);
+    const last = k.realtime.events('match:phase').at(-1)!.payload as any;
+    expect(last.phase).toBe('ABORTED');
+    expect(last.endedBy).toBeUndefined();
+  });
+});
+
 describe('MatchEngine.setRole and late joiners', () => {
   it.each(['PODIUM', 'ENDED', 'ABORTED'] as const)(
     'ignores role changes in %s',

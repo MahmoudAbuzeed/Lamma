@@ -96,6 +96,7 @@ function setup() {
     onReconnect: jest.fn().mockResolvedValue(undefined),
     setRole: jest.fn().mockResolvedValue(undefined),
     next: jest.fn().mockResolvedValue({ phase: 'LOCKED' }),
+    end: jest.fn().mockResolvedValue({ phase: 'ABORTED' }),
     override: jest.fn().mockResolvedValue({ points: 3, score: 9 }),
     vote: jest.fn().mockResolvedValue({ ok: true }),
     focus: jest.fn().mockResolvedValue({ leftApp: true, forfeited: true }),
@@ -937,6 +938,21 @@ describe('GameGateway match and showdown handlers', () => {
     expect(k.engine.next).toHaveBeenLastCalledWith('m1', 'u1');
     k.engine.next.mockRejectedValue(new ForbiddenException(coded('NOT_HOST')));
     expect(errCode(await k.gw.next(s as any, { matchId: 'm1' }))).toBe(
+      'NOT_HOST',
+    );
+  });
+
+  it('match:end needs a matchId, forwards to the engine and maps its errors', async () => {
+    const k = setup();
+    const s = await connect(k);
+    expect(errCode(await k.gw.end(s as any, {} as any))).toBe('BAD_REQUEST');
+    expect(await k.gw.end(s as any, { matchId: 'm1' })).toEqual({
+      ok: true,
+      phase: 'ABORTED',
+    });
+    expect(k.engine.end).toHaveBeenCalledWith('m1', 'u1');
+    k.engine.end.mockRejectedValue(new ForbiddenException(coded('NOT_HOST')));
+    expect(errCode(await k.gw.end(s as any, { matchId: 'm1' }))).toBe(
       'NOT_HOST',
     );
   });

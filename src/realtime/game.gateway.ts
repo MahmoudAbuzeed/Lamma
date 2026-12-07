@@ -578,6 +578,26 @@ export class GameGateway
     }
   }
 
+  /** Host: stop the match for everyone; the room goes back to its lobby. */
+  @SubscribeMessage('match:end')
+  async end(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    if (!body?.matchId)
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['matchId required'],
+      });
+    try {
+      const res = await this.engine.end(body.matchId, client.data.userId);
+      return { ok: true, ...res };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
   @SubscribeMessage('match:override')
   async override(
     @ConnectedSocket() client: GameSocket,

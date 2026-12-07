@@ -3,6 +3,17 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.26.0 (2026-12-07)
+The host can stop a running game and take the room back to its lobby. A client that knows 0.25
+keeps working: it never sends the new event and reads the extra field as an ordinary ABORTED.
+
+- New client → server event: `match:end { matchId }` (the match's host, any mode, any phase
+  before PODIUM). The match enters ABORTED for everyone, final scores are written as for an
+  aborted match, and the room goes back to OPEN with every member still in it. Ack `phase`;
+  `NOT_HOST`, `MATCH_NOT_FOUND`, `BAD_REQUEST` (`wrong phase`).
+- `match:phase` ABORTED carries `endedBy` (the host's userId) when `match:end` caused it. An
+  ABORTED without it is still the pause timer's.
+
 ## 0.25.0 (2026-12-06)
 Lamma's three content rules, enforced by the server on everything written from now on and
 applied to what the catalogue already held. Religion is Islam only (nothing about another
