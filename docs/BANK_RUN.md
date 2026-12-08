@@ -1,15 +1,16 @@
-# Question banks: phase 1 run, where it stands and how to go on
+# Question banks: phases 1 and 2, where they stand and how to go on
 
 State on 2026-12-08. The bank rules themselves are in `content/README.md` ("Question banks") and
 the tool's header (`tools/content/build-bank.ts`). This file is the runbook for whoever continues
-phase 1, whether a person or a model.
+the approved phases.
 
 ## The goal and the owner's decisions
 
 - Every topic reaches **500 easy, 500 medium and 500 hard** questions in phase 1. The count
   includes what already ships. Phase *k* brings each level to *k* × 500, up to phase 10.
-- **Each phase runs only after Mahmoud approves it.** Phase 1 is approved and running. Phase 2
-  needs his go-ahead. Before phase 3, a bank's questions must move out of its single document,
+- **Each phase runs only after Mahmoud approves it.** Phases 1 and 2 are approved; phase 2 was
+  approved on 2026-12-08, with a target of **1000 easy / 1000 medium / 1000 hard**. Phase 1 is
+  still incomplete. Before phase 3, a bank's questions must move out of its single document,
   and that is its own approved step.
 - No question may repeat another, new or shipped. A shipped question is never dropped, except
   through `exclude` in `content/bank/topics.json` with its reason.
@@ -22,8 +23,8 @@ phase 1, whether a person or a model.
   two levels away. A harder reading is taken as it is. An easier reading moves the question one
   level only (HARD read as EASY plays MEDIUM).
 - The content rules (`CLAUDE.md`, "Content rules") hold for every question.
-- **Stop at 90% of the weekly usage limit:** start no new writer, checker or reader. Tell
-  Mahmoud and wait.
+- **Stop execution at 95% of the weekly usage limit** (updated by Mahmoud on 2026-12-08):
+  start no new writer, checker or reader, stop active bank jobs, save a checkpoint and report.
 
 ## Where everything is
 
@@ -55,24 +56,19 @@ lists every writer brief with no output yet.
 | topic-world-landmarks | 1500 (500/500/500), 188 pictures | done; pictures not yet uploaded |
 | topic-world-cup (+ egypt-national-team) | 1197 (403/352/442) | E+97, M+148, H+58 |
 | topic-european-football (+ champions-league, premier-league, spanish-football) | 1385 (493/404/488) | E+7, M+96, H+12 |
+| topic-football-legends (+ ahly-zamalek) | 1141 (437/377/327) | E+63, M+123, H+173 |
+| topic-olympics-sports | 1326 (456/489/381) | E+44, M+11, H+119 |
 
 **In progress:**
 
-- **topic-football-legends** (+ `topic-ahly-zamalek` folded in):
-  - football-legends is fully written, checked and through the content-rules reading.
-  - ahly-zamalek has 30 of 32 writer briefs done (`t1-3-h` and `t1-6-h` left). Its checks and
-    readings are not started.
-  - Next:
-    1. Finish the two writers.
-    2. `prepare-check topic-ahly-zamalek` and run the checkers.
-    3. `prepare-policy` and `prepare-level` for ahly-zamalek.
-    4. `prepare-repeats topic-football-legends topic-ahly-zamalek` and run the readers.
-    5. `assemble topic-football-legends`.
-- **topic-olympics-sports:** 10 of 24 phase-1 writer briefs are done. The 14 left are listed by
-  `status.js --todo`.
+- **Football legends and Olympics/sports:** first passes assembled, checked and backed up.
+  Both still need phase-1 top-ups as shown above. Every shipped ID was preserved except the
+  three existing football exclusions in `topics.json`; no new exclusions were added.
+- **Next phase-1 fold group:** `topic-egypt`, starting with `t2-1-e` in `p1-queue.txt`.
+  A writer round named `t2` is not the same as phase 2.
 
 **Not started:** every other live topic. Each has its phase-1 writer briefs written (about 24
-each), and 1,582 briefs in all are still to write.
+each), and 1,566 phase-1 briefs in all are still to write.
 
 **Not live:** `topic-egyptian-cinema` (with theatre-comedy and egyptian-series) and `topic-wwe`
 ship once they reach 300. `topic-greek-mythology` stays out under the content rules.
@@ -82,6 +78,23 @@ ship once they reach 300. `topic-greek-mythology` stays out under the content ru
 
 **Second round:** after the first pass of a topic, `topup --per-level 500 <slug>` writes briefs
 for its shortfall. World Cup and European football need one, as the table shows.
+
+## Starting phase 2
+
+Phase 2 starts with `topic-general-knowledge`, which has reached 500/500/500. Its target is
+1000 per level, including questions already shipped. Keep the unfinished phase-1 queue and
+outputs intact; phase-2 approval does not mean phase 1 is complete.
+
+`topup --per-level 1000 topic-general-knowledge` prepares the next writer round. Record only
+the newly generated briefs in `.data/bank/run/p2-queue.txt`; run every brief in a fresh context,
+with writers and blind checkers separate. Follow the same per-topic pipeline, using
+`assemble --per-level 1000 --out <scratch>` and a `phase2-<topic>` backup label. The tool caps
+one writer round at 60 questions per subtopic and level, so further rounds may be needed.
+
+Review the `full` proposal before expanding thin topics. Football's first pass added 734 catalog
+items from 1484 phase-1 questions written (about 49.5%); it has not been marked `full`.
+The picture target remains about 10% per level for picture topics. Uploads remain Mahmoud's
+step before a commit adding pictures. Phase 3 and the storage migration remain unapproved.
 
 ## Running one brief
 

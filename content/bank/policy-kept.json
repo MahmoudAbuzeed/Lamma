@@ -326,6 +326,14 @@
     "qf7af42b24cc2": {"hits":["other_religion:معبد"],"why":"an actor's name"}
   },
   "topic-football-legends": {
+    "q0c79bfcb4837": {"hits":["other_god:أساطير"],"why":"sports greats"},
+    "q47b5da6b2f59": {"hits":["other_god:أسطورة"],"why":"legend means a football great, not myth"},
+    "q51523aaad7c3": {"hits":["other_god:أسطورة"],"why":"a stadium named after a football great"},
+    "q5c44e20cd18e": {"hits":["other_god:أسطورة"],"why":"legend means a football great, not myth"},
+    "q6fbf239338a1": {"hits":["other_god:أسطورة"],"why":"a FIFA award name, not myth"},
+    "q84e4a1e0c57d": {"hits":["other_god:الأسطوري"],"why":"legendary goal, football sense only"},
+    "qb4825bb67415": {"hits":["other_god:أسطورة"],"why":"legend means a football great, not myth"},
+    "qbf5929fc2b46": {"hits":["other_god:أساطير"],"why":"sports greats"},
     "quiz": {"hits":["other_god:أساطير","other_god:أساطير"],"why":"the game's great players, a figure of speech; nothing about myths"}
   },
   "topic-general-knowledge": {
@@ -424,6 +432,8 @@
     "q46ceb9a4816c": {"hits":["other_religion:والمعابد"],"why":"a wood and its origin"}
   },
   "topic-olympics-sports": {
+    "q0fcd8a95ec8f": {"hits":["other_god:الأسطورية"],"why":"sports figure"},
+    "qfd02c21633ca": {"hits":["other_god:أساطير"],"why":"sports figure"},
     "q98af12638d49": {"hits":["other_religion:معبد"],"why":"circuit nickname, temple as a figure of speech"}
   },
   "topic-prophets-stories": {
