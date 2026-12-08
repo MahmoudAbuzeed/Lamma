@@ -23,7 +23,8 @@
  *   backup              the work folder into ~/Backups/lamma-bank (--label name)
  *
  * `topup` takes --sub <n> for one subtopic only and --per <k> for a fixed
- * number of questions a brief.
+ * number of questions a brief; with --per-level, --headroom <x> asks for x
+ * times each level's gap (1.3 by default) where many fall as repeats.
  *
  * A question is kept when a checker who did not see the key picked the same
  * option and was sure, nobody flagged it, and the reviewer who saw the key
@@ -32,7 +33,8 @@
  * make room: only a reader's `exclude` takes it out.
  *
  * Its level is the writer's, unless the checker's sense of how many players
- * know the answer lies two levels away: then it is the checker's.
+ * know the answer lies two levels away: then it is the checker's when that is
+ * harder, and one level easier than the writer's when that is easier.
  *
  * The content rules (src/content-policy) come last: a question that breaks
  * one for certain is dropped, one with a sign a reader must judge waits for
@@ -94,6 +96,8 @@ const HEADROOM = 1.3;
 const PICTURE_HEADROOM = 1.6;
 /** The most questions one writer is asked for; a larger gap takes more rounds. */
 const MAX_BRIEF = 60;
+/** A writer's run costs about the same for 2 questions as for 20: a small gap goes to fewer subtopics. */
+const MIN_BRIEF = 20;
 /** The most already-written questions a brief lists for the writer to avoid. */
 const MAX_AVOID = 500;
 /** A picture question's share of each level when its topic names none. */
@@ -487,62 +491,73 @@ function loadAll(manifest: Manifest): All {
   const ids = new Set<string>();
   const byAnswerWord = new Map<string, Asked[]>();
   const byQuestionWord = new Map<string, Asked[]>();
-  for (const topic of manifest.topics) {
-    const l = loadRaw(topic.slug);
-    loaded.set(topic.slug, l);
-    const kept: Question[] = [];
-    for (const question of l.questions) {
-      if (manifest.exclude?.[question.id]) continue;
-      if (question.picture) {
-        if (ids.has(question.id))
-          repeats.set(topic.slug, (repeats.get(topic.slug) ?? 0) + 1);
-        else {
-          ids.add(question.id);
-          kept.push(question);
-        }
-        continue;
-      }
-      const words = tokens(question.right);
-      // A one-character answer («8») has no words: it stands for itself.
-      const answer = words.size ? words : new Set([normalize(question.right)]);
-      const asked: Asked = {
-        text: `${question.q} → ${question.right}`,
-        question: tokens(question.q),
-        answer,
-      };
-      const twin =
-        [...answer]
-          .flatMap((word) => byAnswerWord.get(word) ?? [])
-          .find(
-            (other) =>
-              overlap(answer, other.answer) >= 0.5 &&
-              sameAsk(
-                asked.question,
-                other.question,
-                /^\d{1,2}$/.test(normalize(question.right)),
-              ),
-          ) ??
-        (byQuestionWord.get([...answer][0]) ?? []).find((other) =>
-          mirrored(asked, other),
-        );
-      if (ids.has(question.id) || twin) {
-        if (twin && process.env.BANK_SHOW_REPEATS)
-          console.error(`${asked.text}\n   = ${twin.text}`);
-        repeats.set(topic.slug, (repeats.get(topic.slug) ?? 0) + 1);
-        continue;
-      }
+  const ships = shipped(manifest).ids;
+
+  /** Whether the question stays: no other one has its id or asks its fact. */
+  const consider = (slug: string, question: Question): boolean => {
+    if (manifest.exclude?.[question.id]) return false;
+    const repeat = () => {
+      repeats.set(slug, (repeats.get(slug) ?? 0) + 1);
+      return false;
+    };
+    if (question.picture) {
+      if (ids.has(question.id)) return repeat();
       ids.add(question.id);
-      for (const word of answer) indexed(byAnswerWord, word, asked);
-      for (const word of asked.question) indexed(byQuestionWord, word, asked);
-      kept.push(question);
+      return true;
     }
-    bySlug.set(topic.slug, kept);
-  }
+    const words = tokens(question.right);
+    // A one-character answer («8») has no words: it stands for itself.
+    const answer = words.size ? words : new Set([normalize(question.right)]);
+    const asked: Asked = {
+      text: `${question.q} → ${question.right}`,
+      question: tokens(question.q),
+      answer,
+    };
+    const twin =
+      [...answer]
+        .flatMap((word) => byAnswerWord.get(word) ?? [])
+        .find(
+          (other) =>
+            overlap(answer, other.answer) >= 0.5 &&
+            sameAsk(
+              asked.question,
+              other.question,
+              /^\d{1,2}$/.test(normalize(question.right)),
+            ),
+        ) ??
+      (byQuestionWord.get([...answer][0]) ?? []).find((other) =>
+        mirrored(asked, other),
+      );
+    if (ids.has(question.id) || twin) {
+      if (twin && process.env.BANK_SHOW_REPEATS)
+        console.error(`${asked.text}\n   = ${twin.text}`);
+      return repeat();
+    }
+    ids.add(question.id);
+    for (const word of answer) indexed(byAnswerWord, word, asked);
+    for (const word of asked.question) indexed(byQuestionWord, word, asked);
+    return true;
+  };
+
+  for (const topic of manifest.topics)
+    loaded.set(topic.slug, loadRaw(topic.slug));
+  const keep = new Set<Question>();
+  // What ships is read first, so a new question that repeats it is the one
+  // left out, whichever topic each belongs to.
+  for (const first of [true, false])
+    for (const topic of manifest.topics)
+      for (const question of loaded.get(topic.slug)!.questions)
+        if (ships.has(question.id) === first && consider(topic.slug, question))
+          keep.add(question);
+  for (const topic of manifest.topics)
+    bySlug.set(
+      topic.slug,
+      loaded.get(topic.slug)!.questions.filter((q) => keep.has(q)),
+    );
 
   const order = new Map<string, number>();
   for (const list of bySlug.values())
     for (const q of list) order.set(q.id, order.size);
-  const ships = shipped(manifest).ids;
   const gone = new Set<string>();
   for (const [a, b] of loadRepeatPairs()) {
     if (!order.has(a) || !order.has(b)) continue;
@@ -724,13 +739,17 @@ const loadLevels = (slug: string) =>
 
 /**
  * The level a question is played at: the writer's, unless a reader who
- * judged how many players know the answer put it two levels away.
+ * judged how many players know the answer put it two levels away. Readers
+ * overrate what most players know, so a reader makes a question at most one
+ * level easier: HARD read as EASY plays as MEDIUM.
  */
 function calibrated(writer: Level, reader: Level | undefined): Level {
   if (!reader) return writer;
-  return Math.abs(LEVELS.indexOf(writer) - LEVELS.indexOf(reader)) >= 2
-    ? reader
-    : writer;
+  const w = LEVELS.indexOf(writer);
+  const r = LEVELS.indexOf(reader);
+  if (r - w >= 2) return reader;
+  if (w - r >= 2) return LEVELS[w - 1];
+  return writer;
 }
 
 const passed = (v: Verdict | undefined) =>
@@ -1382,6 +1401,11 @@ function topupLevels(
   states: Map<string, TopicState>,
 ): void {
   const perLevel = Number(args.options['per-level']);
+  const headroom = Number(args.options.headroom ?? HEADROOM);
+  if (!(headroom >= 1))
+    throw new Error(
+      `--headroom takes a number of 1 or more, not «${args.options.headroom}»`,
+    );
   const jobs: Record<string, string[]> = {};
   const short: string[] = [];
   for (const topic of chosen(manifest, args.slugs)) {
@@ -1415,10 +1439,25 @@ function topupLevels(
       const textTarget = Math.round(perLevel * (1 - pictureShare));
       const missing = textTarget - have;
       if (missing <= 0) continue;
-      const want = Math.ceil(missing * HEADROOM);
-      const each = shares(want, parts.length).map((n) =>
-        Math.min(n, MAX_BRIEF),
+      const want = Math.ceil(missing * headroom);
+      const used = Math.min(
+        parts.length,
+        Math.max(1, Math.ceil(want / MIN_BRIEF)),
       );
+      const haveIn = (p: (typeof parts)[number]) =>
+        whole.kept.filter(
+          (k) =>
+            k.level === level && k.slug === p.topic.slug && k.sub === p.sub,
+        ).length;
+      const rank = parts
+        .map((p, i) => ({ i, have: haveIn(p) }))
+        .sort((a, b) => a.have - b.have || a.i - b.i)
+        .map((r) => r.i);
+      const spread = shares(want, used);
+      const each = parts.map((_, i) => {
+        const at = rank.indexOf(i);
+        return at < used ? Math.min(spread[at], MAX_BRIEF) : 0;
+      });
       if (each.reduce((a, b) => a + b, 0) < want)
         short.push(`${topic.slug} ${level}`);
       const examples = examplesOf(whole.kept, level);
@@ -2058,8 +2097,11 @@ function shipList(
     const size = perLevel
       ? Math.max(taken.length, Math.min(perLevel, all.length))
       : all.length;
+    let pictures = taken.filter((q) => q.picture).length;
     for (const q of fresh) {
       if (taken.length >= size) break;
+      if (q.picture && pictures + 1 > size * BANK_MAX_PICTURE_SHARE) continue;
+      if (q.picture) pictures += 1;
       taken.push(q);
     }
     while (overPictured(taken)) {

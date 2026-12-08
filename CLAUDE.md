@@ -8,6 +8,8 @@ package.
 
 Read in this order when starting a session: `docs/TODO.md` (what is done and what is open),
 `docs/ARCHITECTURE.md` (how it fits together), `docs/MOBILE_HANDOFF.md` (what the app relies on).
+The question-bank growth run (phases of 500 per level) has its state and runbook in
+`docs/BANK_RUN.md`.
 
 ## Stack
 

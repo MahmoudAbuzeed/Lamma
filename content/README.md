@@ -205,7 +205,9 @@ moving the ids of its older questions.
 **Levels.** A writer's brief asks for one level and shows three questions of the topic a reader
 judged of that level. Every checker and `prepare-level` reader also says how many Egyptian
 players who like the topic would know the answer (most, some, few: easy, medium, hard). The
-writer's level stands unless that reading is two levels away; then the reader's is used. The
+writer's level stands unless that reading is two levels away; then a harder reading is used as
+it is, and an easier one moves the question one level only (HARD read as EASY plays MEDIUM),
+since readers overrate what most players know. The
 `assemble` report shows the moves (`moved`).
 
 **What ships stays.** `assemble` never drops a question that is in `content/catalog`, so no
