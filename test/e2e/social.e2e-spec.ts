@@ -6,6 +6,7 @@ import { connect, GameClient } from '../kit/socket';
 export const COVERS = [
   'DELETE /social/block/{userId}',
   'DELETE /social/friends/{userId}',
+  'GET /social/blocked',
   'GET /social/friends',
   'GET /social/presence',
   'GET /social/requests',
@@ -61,6 +62,7 @@ describe('social (e2e)', () => {
   describe('auth', () => {
     it.each([
       ['get', '/social/friends'],
+      ['get', '/social/blocked'],
       ['get', '/social/requests'],
       ['post', '/social/requests'],
       ['post', `/social/requests/${randomUUID()}/accept`],
@@ -340,6 +342,29 @@ describe('social (e2e)', () => {
       expect(res.status).toBe(200);
       expect(res.body).toEqual({ blocked: false });
       expect((await sendRequest(b, a)).body.status).toBe('PENDING');
+    });
+
+    it('lists the people I blocked, newest first, and only mine', async () => {
+      const [a, b, c] = await users(3);
+      expect((await client(t, a).get('/social/blocked')).body).toEqual([]);
+      await client(t, a).post(`/social/block/${b.id}`);
+      await client(t, a).post(`/social/block/${c.id}`);
+      const res = await client(t, a).get('/social/blocked');
+      expect(res.status).toBe(200);
+      expect(res.body.map((u: any) => u.id)).toEqual([c.id, b.id]);
+      expect(res.body[0]).toMatchObject({ id: c.id, name: expect.any(String) });
+      expect((await client(t, b).get('/social/blocked')).body).toEqual([]);
+
+      await client(t, a).delete(`/social/block/${c.id}`);
+      expect(
+        (await client(t, a).get('/social/blocked')).body.map((u: any) => u.id),
+      ).toEqual([b.id]);
+    });
+
+    it('refuses blocking yourself', async () => {
+      const [a] = await users(1);
+      const res = await client(t, a).post(`/social/block/${a.id}`);
+      expect(res.status).toBe(400);
     });
   });
 

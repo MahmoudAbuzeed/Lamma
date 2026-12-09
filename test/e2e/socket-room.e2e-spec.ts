@@ -215,6 +215,33 @@ describe('socket rooms (e2e)', () => {
       expect(j2).toMatchObject({ ok: false, error: { code: 'ROOM_FULL' } });
     });
 
+    it('a block keeps two players out of the same room, either way', async () => {
+      const [h, p, blockedByHost, blocker] = await users(4);
+      const r2 = await room(h, [p]);
+      await client(t, h).post(`/social/block/${blockedByHost.id}`);
+      await client(t, blocker).post(`/social/block/${p.id}`);
+      for (const a of [blockedByHost, blocker]) {
+        const c = await conn(a);
+        const ack = await c.emit('room:join', {
+          roomId: r2.roomId,
+          inviteCode: r2.code,
+        });
+        expect(ack).toMatchObject({
+          ok: false,
+          error: { code: 'ROOM_UNAVAILABLE' },
+        });
+      }
+
+      // Unblocked, the door opens again.
+      await client(t, h).delete(`/social/block/${blockedByHost.id}`);
+      const c = await conn(blockedByHost);
+      const ack = await c.emit('room:join', {
+        roomId: r2.roomId,
+        inviteCode: r2.code,
+      });
+      expect(ack.ok).toBe(true);
+    });
+
     it('joining another room leaves the first one', async () => {
       const [h1, h2, p] = await users(3);
       const a = await room(h1, [p]);
