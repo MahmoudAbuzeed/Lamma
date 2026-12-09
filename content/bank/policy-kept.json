@@ -221,6 +221,17 @@
     "qfb7883aa241f": {"hits":["other_god:الأسطوري"],"why":"a game creature"}
   },
   "topic-egypt": {
+    "q39c2fccd8974": {"hits": ["other_religion:قديس"], "why": "geographic place name"},
+    "q3f6a09bad0bf": {"hits": ["other_religion:بالدير"], "why": "archaeological discovery date"},
+    "q5327c1c29bd2": {"hits": ["other_religion:لمعبد"], "why": "museum opening date"},
+    "q67046a37ff1e": {"hits": ["other_religion:بمعبد"], "why": "animal mummies at a site"},
+    "q8408540125d0": {"hits": ["other_religion:معبد", "other_religion:معبد", "other_religion:معبد", "other_religion:معبد", "other_religion:معبد"], "why": "archaeological site names"},
+    "q8bc290f0f85e": {"hits": ["other_religion:والدير"], "why": "novel title"},
+    "qca55b1fa067a": {"hits": ["other_religion:المعبد", "other_religion:معبد", "other_religion:معبد", "other_religion:معبد", "other_religion:معبد", "other_religion:معبد"], "why": "discovery site and date"},
+    "qe4ee7c84151b": {"hits": ["other_religion:دير"], "why": "architecture award"},
+    "qe50c03322cc9": {"hits": ["other_religion:الدير"], "why": "film director and location"},
+    "qf6611ca9a50f": {"hits": ["other_religion:المعبد", "other_religion:معبد"], "why": "mosque location"},
+    "qf6edccd81d77": {"hits": ["other_religion:بدير"], "why": "historical transport scene"},
     "q0de76053c140": {"hits":["other_religion:معبد"],"why":"who built the temple"},
     "q0ffb6147fec6": {"hits":["other_religion:معبد"],"why":"a king's name"},
     "q2c048977110c": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"an organization that moved the temple"},

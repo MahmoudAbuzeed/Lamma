@@ -58,14 +58,19 @@ lists every writer brief with no output yet.
 | topic-european-football (+ champions-league, premier-league, spanish-football) | 1385 (493/404/488) | E+7, M+96, H+12 |
 | topic-football-legends (+ ahly-zamalek) | 1141 (437/377/327) | E+63, M+123, H+173 |
 | topic-olympics-sports | 1326 (456/489/381) | E+44, M+11, H+119 |
+| topic-egypt | 1266 (443/419/404) | E+57, M+81, H+96 |
 
 **In progress:**
 
 - **Football legends and Olympics/sports:** first passes assembled, checked and backed up.
   Both still need phase-1 top-ups as shown above. Every shipped ID was preserved except the
   three existing football exclusions in `topics.json`; no new exclusions were added.
-- **Phase-1 fold group in progress:** `topic-egypt`, its 24 `t2` writer briefs in
-  `p1-queue.txt`. A writer round named `t2` is not the same as phase 2.
+- **Egypt:** first pass assembled and checked, with 931 new questions from 1321 drafts.
+  All 335 nonexcluded existing IDs remain; the two existing exclusions correct the Salah
+  Jahin and Sayed Darwish birthplace questions. Seventeen existing questions receive only
+  the approved difficulty calibration. Top-ups and the picture track remain.
+- **The phase-1 queue continues with** `topic-arab-world`, starting at `t1-1-e` in
+  `p1-queue.txt`. Writer round numbers are separate from phase numbers.
 
 **Not started:** every other live topic. Each has its phase-1 writer briefs prepared (about 24
 each); `status.js --todo` gives the current remaining queue.
@@ -77,7 +82,8 @@ ship once they reach 300. `topic-greek-mythology` stays out under the content ru
 `image-briefs` → `fetch-candidates` → `prepare-image-check` → the text checks.
 
 **Second round:** after the first pass of a topic, `topup --per-level 500 <slug>` writes briefs
-for its shortfall. World Cup and European football need one, as the table shows.
+for its shortfall. Start with World Cup and European football, then the other short banks in
+the table and the remaining queue.
 
 ## Starting phase 2
 
