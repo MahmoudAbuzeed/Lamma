@@ -16,7 +16,7 @@ import {
 } from '../kit/live';
 import { MatchState } from '../../src/match/match-state';
 import type { QuizDocument } from '../../src/quiz/quiz-document';
-import { approveQuiz, taxonomy } from '../kit/content';
+import { approveQuiz } from '../kit/content';
 import { mcqDoc } from '../kit/engine';
 
 /** Socket-only suite: the REST routes it touches are declared by rooms/modes/quiz files. */
@@ -40,14 +40,41 @@ describe('socket party mode (e2e)', () => {
   let restorePhases: () => void;
   let mcq1: FixtureQuiz;
   let neighbourId: string;
+  let categoryId: string | undefined;
+  let originalCategory:
+    { categoryId: string | null; subcategoryId: string | null } | undefined;
 
   beforeAll(async () => {
     t = await createTestApp();
     restorePhases = fastPhases();
     mcq1 = await fixtureQuiz(t, 'mcq-1');
-    // mcq-1 is played whole below, so its finale comes from another quiz of its category.
+    // Keep finale selection independent of the seeded catalogue's size.
+    const category = await t.prisma.category.create({
+      data: {
+        slug: `party-finale-${randomUUID()}`,
+        nameAr: 'نهائي الحفلة',
+        nameEn: 'Party finale',
+      },
+    });
+    categoryId = category.id;
+    const sub = await t.prisma.subcategory.create({
+      data: {
+        categoryId,
+        slug: 'finale',
+        nameAr: 'نهائي الحفلة',
+        nameEn: 'Party finale',
+      },
+    });
+    originalCategory = await t.prisma.quiz.findUniqueOrThrow({
+      where: { id: mcq1.id },
+      select: { categoryId: true, subcategoryId: true },
+    });
+    await t.prisma.quiz.update({
+      where: { id: mcq1.id },
+      data: { categoryId, subcategoryId: sub.id },
+    });
+    // mcq-1 is played whole, leaving this neighbour as its finale source.
     const author = await signUp(t);
-    const sub = (await taxonomy(t)).subcategory('general-knowledge');
     const draft = await client(t, author).post('/studio/quizzes', {
       title: `Party finale neighbour ${randomUUID().slice(0, 8)}`,
       format: 'MULTIPLE_CHOICE',
@@ -72,6 +99,13 @@ describe('socket party mode (e2e)', () => {
   });
   afterAll(async () => {
     await quiesce(t);
+    if (originalCategory)
+      await t.prisma.quiz.update({
+        where: { id: mcq1.id },
+        data: originalCategory,
+      });
+    if (categoryId)
+      await t.prisma.category.delete({ where: { id: categoryId } });
     restorePhases();
     await t.close();
   });

@@ -1,6 +1,6 @@
 # Question banks: phases 1 and 2, where they stand and how to go on
 
-State on 2026-12-08. The bank rules themselves are in `content/README.md` ("Question banks") and
+State on 2026-12-09. The bank rules themselves are in `content/README.md` ("Question banks") and
 the tool's header (`tools/content/build-bank.ts`). This file is the runbook for whoever continues
 the approved phases.
 
@@ -46,13 +46,13 @@ the approved phases.
 readings done, and the shipped count (easy/medium/hard). `node .data/bank/run/status.js --todo`
 lists every writer brief with no output yet.
 
-## Status on 2026-12-08
+## Status on 2026-12-09
 
 **In the catalogue (this commit):**
 
 | Topic | Questions (E/M/H) | Short of 500 |
 |---|---|---|
-| topic-general-knowledge | 1500 (500/500/500) | done |
+| topic-general-knowledge | 3000 (1000/1000/1000) | phases 1 and 2 done |
 | topic-world-landmarks | 1500 (500/500/500), 188 pictures | done; pictures not yet uploaded |
 | topic-world-cup (+ egypt-national-team) | 1197 (403/352/442) | E+97, M+148, H+58 |
 | topic-european-football (+ champions-league, premier-league, spanish-football) | 1385 (493/404/488) | E+7, M+96, H+12 |
@@ -64,11 +64,11 @@ lists every writer brief with no output yet.
 - **Football legends and Olympics/sports:** first passes assembled, checked and backed up.
   Both still need phase-1 top-ups as shown above. Every shipped ID was preserved except the
   three existing football exclusions in `topics.json`; no new exclusions were added.
-- **Next phase-1 fold group:** `topic-egypt`, starting with `t2-1-e` in `p1-queue.txt`.
-  A writer round named `t2` is not the same as phase 2.
+- **Phase-1 fold group in progress:** `topic-egypt`, its 24 `t2` writer briefs in
+  `p1-queue.txt`. A writer round named `t2` is not the same as phase 2.
 
-**Not started:** every other live topic. Each has its phase-1 writer briefs written (about 24
-each), and 1,566 phase-1 briefs in all are still to write.
+**Not started:** every other live topic. Each has its phase-1 writer briefs prepared (about 24
+each); `status.js --todo` gives the current remaining queue.
 
 **Not live:** `topic-egyptian-cinema` (with theatre-comedy and egyptian-series) and `topic-wwe`
 ship once they reach 300. `topic-greek-mythology` stays out under the content rules.
@@ -81,8 +81,16 @@ for its shortfall. World Cup and European football need one, as the table shows.
 
 ## Starting phase 2
 
-Phase 2 starts with `topic-general-knowledge`, which has reached 500/500/500. Its target is
-1000 per level, including questions already shipped. Keep the unfinished phase-1 queue and
+General knowledge completed phase 2 on 2026-12-09: 3000 questions (1000 per level), with all
+1500 previously shipped IDs retained and no new exclusions. Two writer rounds produced 2271
+questions: 533 fell as repeats, 195 at the checks, 4 under the content rules and 11 as unusable;
+1443 entered the catalogue, 85 remain as checked reserves, and 57 older reserves filled the
+remaining places. The policy patch added nine entries. Policy scan: 0 certain hits / 0 open;
+all 164 catalogue tests passed. Local seed checks cover all 62 topic banks, preserve the prior
+published version and confirm that a second seed changes no quiz identity, version or item.
+
+Phase 2 started with `topic-general-knowledge` after it reached 500/500/500, targeting
+1000 per level including shipped questions. Keep the unfinished phase-1 queue and
 outputs intact; phase-2 approval does not mean phase 1 is complete.
 
 `topup --per-level 1000 topic-general-knowledge` prepares the next writer round. Record only

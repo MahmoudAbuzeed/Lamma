@@ -337,6 +337,15 @@
     "quiz": {"hits":["other_god:أساطير","other_god:أساطير"],"why":"the game's great players, a figure of speech; nothing about myths"}
   },
   "topic-general-knowledge": {
+    "q283a863aeb7b": {"hits": ["other_religion:دير"], "why": "«دير» is part of the architect’s name."},
+    "q35de24b71ec0": {"hits": ["other_religion:دير"], "why": "a date"},
+    "q3f2afb79be33": {"hits": ["other_religion:دير"], "why": "an architect's name"},
+    "q4af6a8028bce": {"hits": ["other_religion:الصليب"], "why": "Cross stitch is a sewing stitch here."},
+    "q5932c564455e": {"hits": ["other_religion:بوثنيا"], "why": "a geographic name"},
+    "q84293cfe4042": {"hits": ["other_god:أسطورة"], "why": "«Legend» is a sports metaphor here."},
+    "q8872f590ef1d": {"hits": ["other_religion:كنيسة"], "why": "a building's history"},
+    "qa39e155636ee": {"hits": ["other_religion:دير"], "why": "«دير» is part of the athlete’s name."},
+    "qda5739849d22": {"hits": ["other_religion:دير"], "why": "«دير» is part of the designer’s name."},
     "q04ab03d4c1f1": {"hits":["other_god:أسطورة"],"why":"legend means sports star, no myth"},
     "q23b5dd836c8b": {"hits":["other_religion:معابد","other_religion:معابد","other_religion:معبد","other_religion:معبد","other_religion:معبد"],"why":"ancient Egyptian temple sites as places"},
     "q265576f5f2ae": {"hits":["other_religion:كنيسة"],"why":"who built the building"},
