@@ -257,6 +257,26 @@ describe('SocialService', () => {
       });
     });
 
+    it('refuses to block yourself', async () => {
+      await expect(svc.block(ME, ME)).rejects.toMatchObject({
+        response: { code: 'BAD_REQUEST' },
+      });
+      expect(prisma.friendship.create).not.toHaveBeenCalled();
+    });
+
+    it('blocked lists only the people you blocked', async () => {
+      prisma.friendship.findMany.mockResolvedValue([
+        { addressee: { id: THEM, name: 'Them' } },
+      ]);
+      await expect(svc.blocked(ME)).resolves.toEqual([
+        { id: THEM, name: 'Them' },
+      ]);
+      expect(prisma.friendship.findMany.mock.calls[0][0].where).toEqual({
+        requesterId: ME,
+        status: 'BLOCKED',
+      });
+    });
+
     it('unblock only removes your own block', async () => {
       await expect(svc.unblock(ME, THEM)).resolves.toEqual({ blocked: false });
       expect(prisma.friendship.deleteMany.mock.calls[0][0].where).toEqual({

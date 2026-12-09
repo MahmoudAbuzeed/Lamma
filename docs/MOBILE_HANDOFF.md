@@ -350,7 +350,7 @@ Route index (request bodies in `contracts/openapi.json`, response shapes in the 
 | Studio | `GET/POST studio/quizzes`, `GET/DELETE studio/quizzes/:id`, `PUT …/draft`, `POST …/publish`, `POST …/ai-draft`, `GET …/analytics`, `GET/POST …/collaborators`, `DELETE …/collaborators/:userId`, `GET …/versions`, `GET …/versions/:n`, `POST …/versions/:n/restore`; `POST studio/imports/parse`, `imports/document`, `imports/photo`, `imports/voice`; `POST studio/aliases`, `studio/grid/slots`, `studio/grid/clues`, `studio/images/:mediaId/suggest`; `GET studio/voices`, `POST studio/tts` |
 | Media | `POST media/presign`, `media/:id/complete`; `GET/DELETE media/:id`; `GET media/:id/avatar` |
 | Rooms and matches | `POST rooms`, `GET rooms/mine`, `rooms/public`, `rooms/code/:code`, `rooms/:id`; `POST rooms/:id/invites`, `rooms/:id/start`, `rooms/:id/close`; `GET invites/:code`; `GET matches/:id`; `POST rooms/:id/livekit/token`, `rooms/:id/livekit/mute`, `rooms/:id/livekit/kick` |
-| Social and push | `GET social/friends`, `DELETE social/friends/:userId`, `GET/POST social/requests`, `POST social/requests/:id/accept`, `…/decline`, `POST/DELETE social/block/:userId`, `GET social/users`, `social/presence`, `POST social/invite-link`, `social/invite-link/:code/accept`; `POST push/devices`, `DELETE push/devices/:token` |
+| Social and push | `GET social/friends`, `DELETE social/friends/:userId`, `GET/POST social/requests`, `POST social/requests/:id/accept`, `…/decline`, `GET social/blocked`, `POST/DELETE social/block/:userId`, `GET social/users`, `social/presence`, `POST social/invite-link`, `social/invite-link/:code/accept`; `POST push/devices`, `DELETE push/devices/:token` |
 | Gamification | `GET me/progress`, `me/streak`, `me/badges`, `leagues/me`, `POST leagues/preference`, `GET daily` |
 | Curation (curators, editors) | `GET curation/me`, `curation/queue`, `POST curation/quizzes/:id/pick`, `DELETE curation/quizzes/:id/pick/:type`, `POST curation/apply` |
 | Subscription (flag-off) | `GET subscription/plans`, `subscription/me`, `POST subscription/checkout`, `subscription/cancel` |
@@ -1242,7 +1242,8 @@ or `{ userId }` → `{ status: PENDING|ACCEPTED, friend }` (ACCEPTED when they h
 you; 404 `USER_NOT_FOUND` when neither field matches, `CANNOT_FRIEND_SELF`, 403 `USER_BLOCKED`,
 60 per hour), `POST /api/social/requests/:id/accept|decline` (accept → `{ status, friend }`, 404
 `FRIEND_REQUEST_NOT_FOUND`), `DELETE /api/social/friends/:userId`,
-`POST/DELETE /api/social/block/:userId`, `GET /api/social/users?q=` (a `q` under two characters
+`POST/DELETE /api/social/block/:userId` (blocking yourself is 400 `BAD_REQUEST`), `GET /api/social/blocked`
+(the people I blocked, newest first: a bare array of users), `GET /api/social/users?q=` (a `q` under two characters
 returns `[]`), `GET /api/social/presence?ids=a,b`. Socket events `social:friend_request
 { from: { id, name }, serverNow }` (no request id: fetch `GET /api/social/requests` to accept) and
 `social:friend_accepted` arrive live. Invite links: `POST /api/social/invite-link` →
@@ -1415,7 +1416,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | Code | Where | Meaning |
 |---|---|---|
 | `UNAUTHORIZED`, `RATE_LIMITED`, `BAD_REQUEST` | sockets | not authenticated (wait for `hello`), per-socket bucket exceeded, invalid payload |
-| `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`, `MODE_NOT_APPLICABLE` | rooms | host-only action (also `match:next` / `match:override`), invite needed, capacity reached, a match already runs, nobody connected (party: no player besides the referee), mode not valid for the quiz format |
+| `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_UNAVAILABLE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`, `MODE_NOT_APPLICABLE` | rooms | host-only action (also `match:next` / `match:override`), invite needed, a block stands with someone in the room (either side; say only that the room cannot be joined), capacity reached, a match already runs, nobody connected (party: no player besides the referee), mode not valid for the quiz format |
 | `MODE_LIVE_ONLY` | solo plays | the mode (party) is only played in a room |
 | `BANK_ROUND_MISMATCH` | solo plays | a play of a question bank answers more questions than a round holds (`params.max`) |
 | `ROOMS_OFF`, `SHOWDOWN_OFF`, `LIVEKIT_OFF`, `MODE_BUILDER_OFF`, `FEATURE_UNAVAILABLE` | flags / config | feature disabled; hide the entry point |

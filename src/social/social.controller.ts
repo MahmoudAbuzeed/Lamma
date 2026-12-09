@@ -65,6 +65,12 @@ export class SocialController {
     return this.social.remove(userId, friendId);
   }
 
+  @Get('blocked')
+  @ApiOperation({ summary: 'The people I blocked, newest first' })
+  blocked(@CurrentUser('id') userId: string) {
+    return this.social.blocked(userId);
+  }
+
   @Post('block/:userId')
   block(@CurrentUser('id') userId: string, @Param('userId') targetId: string) {
     return this.social.block(userId, targetId);

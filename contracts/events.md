@@ -11,7 +11,7 @@ Every client → server event takes an ack `(res) => void`:
 `message` is in the socket user's locale (read once at connect; reconnect after changing it);
 switch on `code`.
 Codes you will meet: `UNAUTHORIZED`, `RATE_LIMITED` (20 events/s, 5 answers/s per socket),
-`BAD_REQUEST`, `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`,
+`BAD_REQUEST`, `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_UNAVAILABLE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`,
 `MODE_NOT_APPLICABLE`, `SHOWDOWN_OFF`, `ROOMS_OFF`, the specific `*_NOT_FOUND` codes, and
 `ERROR` for an unexpected server failure.
 

@@ -27,6 +27,11 @@ export const liveErrors = defineMessages({
     ar: 'هذه الغرفة خاصة وتحتاج إلى دعوة.',
     en: 'This room is private.',
   },
+  ROOM_UNAVAILABLE: {
+    'ar-EG': 'مش هتقدر تدخل الروم ده.',
+    ar: 'لا يمكنك الانضمام إلى هذه الغرفة.',
+    en: "You can't join this room.",
+  },
   ROOM_FULL: {
     'ar-EG': 'الروم كامل.',
     ar: 'الغرفة ممتلئة.',

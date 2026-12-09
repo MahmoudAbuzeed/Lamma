@@ -7413,6 +7413,41 @@
         ]
       }
     },
+    "/api/social/blocked": {
+      "get": {
+        "operationId": "SocialController_blocked",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The people I blocked, newest first",
+        "tags": [
+          "social"
+        ]
+      }
+    },
     "/api/social/block/{userId}": {
       "post": {
         "operationId": "SocialController_block",

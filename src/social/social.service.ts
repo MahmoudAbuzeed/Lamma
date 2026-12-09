@@ -155,6 +155,8 @@ export class SocialService {
   }
 
   async block(userId: string, targetId: string) {
+    if (targetId === userId)
+      throw new BadRequestException(coded('BAD_REQUEST'));
     await this.prisma.friendship.deleteMany({
       where: {
         OR: [
@@ -167,6 +169,16 @@ export class SocialService {
       data: { requesterId: userId, addresseeId: targetId, status: 'BLOCKED' },
     });
     return { blocked: true };
+  }
+
+  /** The people [userId] blocked, newest first. */
+  async blocked(userId: string) {
+    const rows = await this.prisma.friendship.findMany({
+      where: { requesterId: userId, status: 'BLOCKED' },
+      include: { addressee: { select: USER_SELECT } },
+      orderBy: { createdAt: 'desc' },
+    });
+    return rows.map((f) => f.addressee);
   }
 
   async unblock(userId: string, targetId: string) {

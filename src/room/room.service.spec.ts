@@ -411,6 +411,36 @@ describe('RoomService', () => {
       );
     });
 
+    it('refuses a newcomer when a block stands with someone in the room', async () => {
+      joinRoom({ visibility: 'PUBLIC' });
+      prisma.friendship.findFirst.mockResolvedValue({ id: 'f1' });
+      await expect(svc.join('u1', ROOM)).rejects.toMatchObject({
+        response: { code: 'ROOM_UNAVAILABLE' },
+      });
+      // Either side's block counts, and only active members are asked about.
+      const where = prisma.friendship.findFirst.mock.calls[0][0].where;
+      expect(where.status).toBe('BLOCKED');
+      expect(where.OR).toEqual([
+        { requesterId: 'u1', addresseeId: { in: [HOST] } },
+        { addresseeId: 'u1', requesterId: { in: [HOST] } },
+      ]);
+      expect(prisma.roomMember.upsert).not.toHaveBeenCalled();
+    });
+
+    it('admits a newcomer with no block in the room', async () => {
+      joinRoom({ visibility: 'PUBLIC' });
+      prisma.friendship.findFirst.mockResolvedValue(null);
+      await svc.join('u1', ROOM);
+      expect(prisma.roomMember.upsert).toHaveBeenCalled();
+    });
+
+    it('never turns away a member already in the room', async () => {
+      joinRoom({ members: [member(HOST, 'HOST'), member('u1', 'PLAYER')] });
+      prisma.friendship.findFirst.mockResolvedValue({ id: 'f1' });
+      await svc.join('u1', ROOM);
+      expect(prisma.friendship.findFirst).not.toHaveBeenCalled();
+    });
+
     it('refuses a private room without a code', async () => {
       joinRoom();
       await expect(svc.join('u1', ROOM)).rejects.toMatchObject({

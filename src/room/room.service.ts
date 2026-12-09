@@ -426,6 +426,15 @@ export class RoomService {
       throw new NotFoundException(coded('ROOM_NOT_FOUND'));
     const existing = room.members.find((m) => m.userId === userId);
     if (!existing) {
+      // Someone in the room blocked the joiner, or the joiner blocked them: the
+      // two never share a room again. The code does not say which side, or who.
+      if (
+        await this.blockedAcross(
+          userId,
+          room.members.map((m) => m.userId),
+        )
+      )
+        throw new ForbiddenException(coded('ROOM_UNAVAILABLE'));
       if (room.visibility === 'PRIVATE') {
         const ok =
           inviteCode &&
@@ -463,6 +472,23 @@ export class RoomService {
     }
     await this.markConnected(roomId, userId, true);
     return this.state(roomId, userId);
+  }
+
+  /** Whether [userId] and any of [others] have blocked one another. */
+  private async blockedAcross(userId: string, others: string[]) {
+    const ids = others.filter((id) => id !== userId);
+    if (!ids.length) return false;
+    const block = await this.prisma.friendship.findFirst({
+      where: {
+        status: 'BLOCKED',
+        OR: [
+          { requesterId: userId, addresseeId: { in: ids } },
+          { addresseeId: userId, requesterId: { in: ids } },
+        ],
+      },
+      select: { id: true },
+    });
+    return block != null;
   }
 
   async leave(

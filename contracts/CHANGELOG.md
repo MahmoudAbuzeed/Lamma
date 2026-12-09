@@ -3,6 +3,19 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.28.0 (2026-12-09)
+A block reaches rooms. A client that knows 0.27 keeps working: it meets one new error code and
+never calls the new route.
+
+- Joining a room (`room:join`, `POST /rooms/:id/join`) is refused with 403 `ROOM_UNAVAILABLE`
+  when the joiner and anyone already in the room have blocked one another, in either direction.
+  The code does not say who blocked whom. A member already in the room is never turned away, and
+  a block made in a room removes nobody from it (the host still kicks).
+- New route: `GET /social/blocked`, the people I blocked, newest first, as a bare array of users
+  (`id`, `name`, `username`, `avatarUrl`, `country`, `xp`), for an unblock screen. Unblocking is
+  `DELETE /social/block/:userId`, as before.
+- `POST /social/block/:userId` with my own id is 400 `BAD_REQUEST`.
+
 ## 0.27.0 (2026-12-08)
 Topics in party mode, by level. No route, event or schema changes shape: a client that knows 0.26
 keeps working, and a room that names no level plays the mixed round it played before.
