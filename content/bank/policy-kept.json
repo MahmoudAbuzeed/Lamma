@@ -143,6 +143,14 @@
     "q004e18e6120a": {"hits":["other_religion:الأسقف"],"why":"a ceiling, not a bishop"}
   },
   "topic-arab-world": {
+    "q1561091a6d0e": {"hits": ["israel_implied:عبري"], "why": "a town name in Oman"},
+    "q520ee6e18e43": {"hits": ["other_religion:دير"], "why": "an architectural award name"},
+    "q6c12a97f265b": {"hits": ["other_religion:الأسقف"], "why": "roofs of houses"},
+    "q716bb1b59b80": {"hits": ["other_religion:دير"], "why": "a Somali rainy-season name"},
+    "qd0f162d05d87": {"hits": ["other_religion:دير"], "why": "a Somali rainy-season name"},
+    "qd6fd151a0a32": {"hits": ["other_religion:ودير"], "why": "Somali rainy-season names"},
+    "qf7152faab077": {"hits": ["israel_implied:عبري"], "why": "a town name in Oman"},
+    "qfa197aa5e3ea": {"hits": ["other_religion:أسقف"], "why": "roofs of traditional houses"},
     "q076740667323": {"hits":["other_religion:مسيحية"],"why":"a medieval Nubian kingdom, history"},
     "q31e762570c99": {"hits":["other_religion:المعابد"],"why":"where Baalbek stands; fact names the temple of Jupiter, dropped"},
     "q3ae05d5c3204": {"hits":["other_religion:الدير","other_religion:المسيحية","other_religion:دير"],"why":"where a monastery stands"},

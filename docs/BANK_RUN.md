@@ -1,6 +1,6 @@
 # Question banks: phases 1 and 2, where they stand and how to go on
 
-State on 2026-12-09. The bank rules themselves are in `content/README.md` ("Question banks") and
+State on 2026-12-10. The bank rules themselves are in `content/README.md` ("Question banks") and
 the tool's header (`tools/content/build-bank.ts`). This file is the runbook for whoever continues
 the approved phases.
 
@@ -46,7 +46,7 @@ the approved phases.
 readings done, and the shipped count (easy/medium/hard). `node .data/bank/run/status.js --todo`
 lists every writer brief with no output yet.
 
-## Status on 2026-12-09
+## Status on 2026-12-10
 
 **In the catalogue (this commit):**
 
@@ -59,6 +59,7 @@ lists every writer brief with no output yet.
 | topic-football-legends (+ ahly-zamalek) | 1141 (437/377/327) | E+63, M+123, H+173 |
 | topic-olympics-sports | 1326 (456/489/381) | E+44, M+11, H+119 |
 | topic-egypt | 1266 (443/419/404) | E+57, M+81, H+96 |
+| topic-arab-world | 1299 (448/426/425) | E+52, M+74, H+75 |
 
 **In progress:**
 
@@ -69,7 +70,10 @@ lists every writer brief with no output yet.
   All 335 nonexcluded existing IDs remain; the two existing exclusions correct the Salah
   Jahin and Sayed Darwish birthplace questions. Seventeen existing questions receive only
   the approved difficulty calibration. Top-ups and the picture track remain.
-- **The phase-1 queue continues with** `topic-arab-world`, starting at `t1-1-e` in
+- **Arab world:** first pass assembled and checked, with 943 new questions from 1284
+  drafts. All 356 existing IDs remain; no exclusions were added. Nineteen existing questions
+  receive only the approved difficulty calibration. Top-ups and pictures remain.
+- **The phase-1 queue continues with** `topic-world-capitals`, starting at `t1-1-e` in
   `p1-queue.txt`. Writer round numbers are separate from phase numbers.
 
 **Not started:** every other live topic. Each has its phase-1 writer briefs prepared (about 24
