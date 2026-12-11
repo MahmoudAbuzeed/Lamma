@@ -30,6 +30,9 @@
     "sp12": {"hits":["other_god:أوليمبوس"],"why":"a mountain's name on Mars"}
   },
   "topic-africa": {
+    "q747b122d8dee": {"hits": ["other_religion:دير"], "why": "a city name"},
+    "q9fa3e03f6928": {"hits": ["other_religion:كدير"], "why": "a runner's name"},
+    "qaf9f580d78ff": {"hits": ["other_religion:معابد"], "why": "where the temples were moved"},
     "q0e3327da2a87": {"hits":["other_religion:الكنايس","other_religion:كنيسة"],"why":"a number of rock-hewn churches"},
     "q337c3ef37077": {"hits":["other_religion:الكنيسة","other_religion:الكنيسة","other_religion:كنائس"],"why":"which district the church stands in"},
     "q3847903847e0": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"a king's statues at the temple"},
@@ -200,6 +203,9 @@
     "qfefca8d9866c": {"hits":["other_religion:دير"],"why":"plain fact, passing religious word"}
   },
   "topic-asia": {
+    "q2f4ad084a144": {"hits": ["other_religion:سيخ", "other_religion:للسيخ"], "why": "a cooking method"},
+    "q3d91e24ac413": {"hits": ["other_god:الأسطورة"], "why": "a film title"},
+    "qe65a56362034": {"hits": ["other_god:بيجاسوس"], "why": "an airline brand"},
     "q5c6dbd29ab55": {"hits":["other_religion:معبد","other_religion:معبد"],"why":"who built a monument"},
     "q73d71762601d": {"hits":["other_religion:صليب"],"why":"flag of Vietnam; cross only a wrong option"},
     "q78a3548fb859": {"hits":["other_religion:معبد","other_religion:معبد"],"why":"a dynasty that built a temple"},
@@ -286,6 +292,13 @@
     "qe11b5f5a5978": {"hits":["other_religion:شنتورك"],"why":"a Turkish player's surname"}
   },
   "topic-europe": {
+    "q181c39ee11e5": {"hits": ["other_religion:دير"], "why": "a scientist's name"},
+    "q27cb0adcb9ef": {"hits": ["other_religion:وأسقف"], "why": "glass roofs are architectural details"},
+    "q96f72c02b9ee": {"hits": ["other_feast:هولي"], "why": "a scientist's name"},
+    "qb1c6544dfd2e": {"hits": ["other_religion:كاتدرائية"], "why": "where the cathedral stands"},
+    "qc4fcfdd6152e": {"hits": ["other_religion:بوثنيا"], "why": "a geographic name"},
+    "qcf38f950aaf1": {"hits": ["other_religion:الفاتيكان"], "why": "the Vatican as a place"},
+    "qfd608c3758e6": {"hits": ["other_religion:دير", "other_religion:دير"], "why": "a player's name"},
     "q142a88748dfd": {"hits":["other_religion:كاتدرائية"],"why":"a year of building"},
     "q16798324da09": {"hits":["other_religion:دير"],"why":"where Parliament meets"},
     "q26acfc329f31": {"hits":["other_religion:وأسقف","other_religion:وأسقف"],"why":"a political fact of a state's heads"},

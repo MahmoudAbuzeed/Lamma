@@ -61,6 +61,9 @@ lists every writer brief with no output yet.
 | topic-egypt | 1266 (443/419/404) | E+57, M+81, H+96 |
 | topic-arab-world | 1299 (448/426/425) | E+52, M+74, H+75 |
 | topic-world-capitals | 1139 (244/442/453) | E+256, M+58, H+47 |
+| topic-africa | 1337 (420/417/500) | E+80, M+83 |
+| topic-asia | 1355 (443/412/500) | E+57, M+88 |
+| topic-europe | 1283 (394/405/484) | E+106, M+95, H+16 |
 
 **In progress:**
 
@@ -80,7 +83,20 @@ lists every writer brief with no output yet.
   calibration. Future writer scopes now cover city geography, historical capital changes,
   transport and cultural landmarks, keeping all eight subtopic keys and their order.
   Top-ups and pictures remain.
-- **The phase-1 queue continues with** `topic-africa`, starting at `t1-1-e` in
+- **Africa:** first pass assembled, with 996 new questions from 1313 drafts.
+  All 341 existing IDs remain; no exclusions were added. Checks dropped 35, repeats 250
+  and format checks seven; 25 checked questions remain in reserve. Twenty-three existing
+  questions receive only the approved difficulty calibration. Easy/medium top-ups and
+  pictures remain.
+- **Asia:** first pass assembled, with 946 new questions from 1225 drafts.
+  All 409 existing IDs remain; no exclusions were added. Checks dropped 24, repeats 250
+  and format checks five. Thirty existing questions receive only the approved difficulty
+  calibration. Easy/medium top-ups and pictures remain.
+- **Europe:** first pass assembled, with 929 new questions from 1295 drafts.
+  All 354 existing IDs remain; no exclusions were added. Checks dropped 62, repeats 302
+  and format checks two. Nineteen existing questions receive only the approved difficulty
+  calibration. Top-ups and pictures remain.
+- **The phase-1 queue continues with** `topic-americas-oceania`, starting at `t1-1-e` in
   `p1-queue.txt`. Writer round numbers are separate from phase numbers.
 
 **Not started:** every other live topic. Each has its phase-1 writer briefs prepared (about 24
@@ -166,6 +182,15 @@ b() { npx ts-node -P tsconfig.seed.json tools/content/build-bank.ts "$@" 2>&1 | 
 10. Checks: `npm run content:policy` must report 0 certain hits and 0 open, and
     `npx jest src/catalog` must pass.
 11. Back up: `b backup --label phase1-<topic>`.
+
+The restored work folder also includes `python3 .data/bank/run/review-topic.py <parent>`.
+After the whole group's writers finish, it runs steps 2–5 with a fresh context per brief,
+three model workers, protected writer hashes and the 95% weekly cutoff. Policy and level
+preparation run in parallel. A malformed output is archived and retried once in a fresh
+stronger-model context; a second failure stops the queue. Valid outputs are reused.
+It stops at scratch assembly: inspect the existing IDs and read the additive policy diff,
+then complete steps 6–11. Full pre-commit checks may cover a batch of completed topics;
+the per-topic content checks, seed verification and backups still run for every topic.
 
 Fold groups (`into`):
 - egypt-national-team → world-cup
