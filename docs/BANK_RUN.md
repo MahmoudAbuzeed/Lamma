@@ -1,6 +1,6 @@
 # Question banks: phases 1 and 2, where they stand and how to go on
 
-State on 2026-12-10. The bank rules themselves are in `content/README.md` ("Question banks") and
+State on 2026-12-11. The bank rules themselves are in `content/README.md` ("Question banks") and
 the tool's header (`tools/content/build-bank.ts`). This file is the runbook for whoever continues
 the approved phases.
 
@@ -46,7 +46,7 @@ the approved phases.
 readings done, and the shipped count (easy/medium/hard). `node .data/bank/run/status.js --todo`
 lists every writer brief with no output yet.
 
-## Status on 2026-12-10
+## Status on 2026-12-11
 
 **In the catalogue (this commit):**
 
@@ -60,6 +60,7 @@ lists every writer brief with no output yet.
 | topic-olympics-sports | 1326 (456/489/381) | E+44, M+11, H+119 |
 | topic-egypt | 1266 (443/419/404) | E+57, M+81, H+96 |
 | topic-arab-world | 1299 (448/426/425) | E+52, M+74, H+75 |
+| topic-world-capitals | 1139 (244/442/453) | E+256, M+58, H+47 |
 
 **In progress:**
 
@@ -73,7 +74,13 @@ lists every writer brief with no output yet.
 - **Arab world:** first pass assembled and checked, with 943 new questions from 1284
   drafts. All 356 existing IDs remain; no exclusions were added. Nineteen existing questions
   receive only the approved difficulty calibration. Top-ups and pictures remain.
-- **The phase-1 queue continues with** `topic-world-capitals`, starting at `t1-1-e` in
+- **World capitals:** first pass assembled, with 757 new questions from 1073 drafts.
+  All 382 existing IDs remain; no exclusions were added. Checks dropped 105, repeats 200
+  and format checks 11. Thirty-three existing questions receive only the approved level
+  calibration. Future writer scopes now cover city geography, historical capital changes,
+  transport and cultural landmarks, keeping all eight subtopic keys and their order.
+  Top-ups and pictures remain.
+- **The phase-1 queue continues with** `topic-africa`, starting at `t1-1-e` in
   `p1-queue.txt`. Writer round numbers are separate from phase numbers.
 
 **Not started:** every other live topic. Each has its phase-1 writer briefs prepared (about 24

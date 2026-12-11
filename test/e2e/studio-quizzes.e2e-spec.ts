@@ -482,11 +482,9 @@ describe('studio quizzes (e2e)', () => {
       );
     });
 
-    let reviewedDoc: QuizDocument;
-
     it('with the AI on, the pre-review leaves notes and an admin lists the quiz', async () => {
       t.ai.respondWith(() => ({ verdict: 'pass', issues: [], summary: 'ok' }));
-      reviewedDoc = classicDoc();
+      const reviewedDoc = classicDoc();
       for (const i of reviewedDoc.items)
         i.prompt.text = `${i.prompt.text} ${pid()}`;
       const pub = await published(await signUp(t), reviewedDoc, {
@@ -508,8 +506,17 @@ describe('studio quizzes (e2e)', () => {
       expect((row.reviewNotes as Json).duplicateOf).toBeUndefined();
 
       const admin = await asAdmin(t);
-      const queue = await as(admin).get('/admin/review-queue');
-      expect(queue.body.items.map((q: Json) => q.id)).toContain(pub.id);
+      const queuedIds = new Set<string>();
+      let cursor: string | null = null;
+      do {
+        const queue = await as(admin).get(
+          `/admin/review-queue${cursor ? `?cursor=${cursor}` : ''}`,
+        );
+        expect(queue.status).toBe(200);
+        for (const q of queue.body.items) queuedIds.add(q.id);
+        cursor = queue.body.nextCursor;
+      } while (cursor && !queuedIds.has(pub.id));
+      expect(queuedIds.has(pub.id)).toBe(true);
       const item = await as(admin).get(`/admin/review-queue/${pub.id}`);
       expect(item.status).toBe(200);
       expect(item.body.doc.items[0].answer.canonical).toBe(
@@ -521,7 +528,10 @@ describe('studio quizzes (e2e)', () => {
 
     it('a pre-review flags a duplicate of a live quiz even when the AI passes it', async () => {
       t.ai.respondWith(() => ({ verdict: 'pass', issues: [] }));
-      const pub = await published(await signUp(t), reviewedDoc, {
+      const doc = classicDoc();
+      for (const i of doc.items) i.prompt.text = `${i.prompt.text} ${pid()}`;
+      const original = await published(await signUp(t), doc);
+      const pub = await published(await signUp(t), doc, {
         inReview: true,
       });
       const row = await waitFor(
@@ -534,9 +544,7 @@ describe('studio quizzes (e2e)', () => {
       );
       expect(row.status).toBe('REVIEW');
       expect((row.reviewNotes as Json).verdict).toBe('flag');
-      expect((row.reviewNotes as Json).duplicateOf.id).toEqual(
-        expect.any(String),
-      );
+      expect((row.reviewNotes as Json).duplicateOf.id).toBe(original.id);
     });
 
     it('a flagged pre-review keeps the quiz in REVIEW with notes', async () => {

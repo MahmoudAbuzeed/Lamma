@@ -344,14 +344,14 @@
         ]
       },
       "subtopics": {
-        "europe": "Capitals of European countries",
-        "asia": "Capitals of Asian countries",
-        "africa": "Capitals of African countries",
-        "americas": "Capitals of North, Central and South American countries",
-        "oceania-islands": "Capitals of Oceania and island countries around the world",
-        "tricky": "Capitals people get wrong: Australia, Canada, Brazil, Turkey, Switzerland, New Zealand, South Africa, Nigeria, Morocco",
-        "reverse": "Given the capital, name the country; capitals that share a name with something else",
-        "facts": "Facts about capital cities: rivers they stand on, old names, highest, northernmost, capitals that moved long ago"
+        "europe": "European national capitals, including European island countries: capital names and city geography such as rivers, coasts, terrain, islands and districts",
+        "asia": "Asian national capitals, including Asian island countries: capital names and city geography such as rivers, coasts, terrain, islands and districts",
+        "africa": "African national capitals, including African island countries: capital names and city geography such as rivers, coasts, terrain, islands and districts",
+        "americas": "National capitals of North, Central and South America and the Caribbean: capital names and city geography such as rivers, coasts, terrain, islands and districts",
+        "oceania-islands": "Oceanian and Pacific national capitals, including Australia and New Zealand: capital names and city geography such as rivers, coasts, terrain, islands and districts",
+        "tricky": "Historical national capitals, capital relocations and former capital-city names; only changes completed by 2022",
+        "reverse": "Transport and utilities in national capitals: airports, metro, railways, bridges and urban infrastructure; stable facts and historical events through 2022",
+        "facts": "Cultural landmarks and public spaces in national capitals: museums, palaces, monuments, parks and notable architecture; exclude transport infrastructure"
       }
     },
     {

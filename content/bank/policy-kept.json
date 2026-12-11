@@ -567,6 +567,8 @@
     "qbbd46fca6d3a": {"hits":["other_religion:دير"],"why":"false alarm, a surname"}
   },
   "topic-world-capitals": {
+    "q01b620839a8f": {"hits": ["other_religion:دير"], "why": "an architect's name"},
+    "qf6354c35c43a": {"hits": ["other_religion:الأسقف"], "why": "where the colorful roof is"},
     "q1de0349d2959": {"hits":["other_religion:البوذي","other_religion:معبد"],"why":"where the temple stands"},
     "q28045f9adf12": {"hits":["other_religion:الكنائس","other_religion:كنيسة"],"why":"where the basilica stands"},
     "q3a43ce8beda9": {"hits":["other_religion:القديس"],"why":"a capital"},
