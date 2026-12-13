@@ -79,8 +79,12 @@ apart from the one file that reads the Quran text; it is not ported: the app rea
   for its admins (`aud: lamma-admin`); `AdminGuard` verifies it against Architecto's JWKS and acts
   through the admin's own Lamma user (`StaffIdentity`, `src/admin/staff/`), so audit rows and
   picks name a real user. That token opens `/api/admin/*` only. Packs the admins make are
-  authored by «لمّة» (`src/admin/content/`) and published with the status they choose; the launch
-  catalogue is read-only there because the seed republishes its files on every start.
+  authored by «لمّة» (`src/admin/content/`) and published with the status they choose. The launch
+  catalogue's documents are read-only there because the seed republishes its files on every
+  start; its questions are found, rewritten and taken out one at a time instead
+  (`/admin/questions`): each change is a `CatalogQuestionEdit` row that publishes the quiz's next
+  version and that the seed applies over the files, under one advisory lock per slug
+  (`src/catalog/catalog-publish.ts`, `src/catalog/question-edits.ts`).
 - A question bank ("topic") is a catalogue quiz with `Quiz.drawCount` set: its document is a pool
   of text-only multiple-choice questions (`itemCount`), and a play is one round of `drawCount`
   of them. `bank-draw.ts` (pure) deals a round: questions the player was never dealt first, then

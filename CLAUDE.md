@@ -123,6 +123,11 @@ site/           the landing page's static files and the emails' pictures (site/m
   writes tashkil). Never use `normalize()` to look for words (it folds «آلة» and «إله» together)
   and never edit the Quran text. `contracts/content-rules.json` is written by
   `contracts:export`. `npm run db:content-audit` reads a live database (dry run unless `--apply`).
+- **Catalogue edits from the admin pages.** Admins rewrite and remove catalogue questions as
+  `CatalogQuestionEdit` rows (slug + item id); the seed applies them over content/catalog on
+  every start (`chooseSeedEntry`), under the per-slug advisory lock the admin routes take
+  (`lockCatalogSlug`). A database can therefore publish a bank that differs from its file: look at
+  the rows before reading a seeded document as the file's.
 - **Feature flags.** `isEnabled(key)` treats a missing flag as on; anything that charges money or
   calls a paid provider uses `isExplicitlyEnabled` (fail-closed). Flags cache for 30 s per task.
 - **Payments.** A store event is applied once: by the provider's event id, and a purchase by its

@@ -201,6 +201,18 @@ export function loadCatalog(root: string): CatalogEntry[] {
     .map((slug) => loadEntry(dir, slug));
 }
 
+/** One quiz under `<root>/content/catalog`; null when its folder has no quiz.json. */
+export function loadCatalogEntry(
+  root: string,
+  slug: string,
+): CatalogEntry | null {
+  const dir = resolve(root, CATALOG_DIR);
+  return /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) &&
+    existsSync(resolve(dir, slug, 'quiz.json'))
+    ? loadEntry(dir, slug)
+    : null;
+}
+
 function loadEntry(dir: string, slug: string): CatalogEntry {
   const file = JSON.parse(
     readFileSync(resolve(dir, slug, 'quiz.json'), 'utf8'),
@@ -392,10 +404,22 @@ export function stalePolicyKept(
   return out;
 }
 
+export interface CatalogCheckOptions {
+  /** What readers let stand in this quiz; read from `POLICY_KEPT_PATH` when absent. */
+  kept?: PolicyKept[string];
+  /**
+   * Reads the content rules on these questions only (with the title,
+   * description and tags): the rest of a quiz read before is unchanged, and
+   * reading a pool of thousands takes most of a second.
+   */
+  policyItems?: readonly string[];
+}
+
 export function catalogProblems(
   entry: CatalogEntry,
   root: string,
   schemaErrors: (doc: unknown) => string[],
+  opts: CatalogCheckOptions = {},
 ): string[] {
   const { slug, file, media, doc } = entry;
   const out: string[] = [];
@@ -419,7 +443,15 @@ export function catalogProblems(
   for (const e of validateDocumentSemantics(doc)) add(e);
   for (const id of promptsThatAreAnswers(doc))
     add(`item ${id} shows its own answer as its prompt; give a clue instead`);
-  for (const p of policyProblems(entry, loadPolicyKept(root)[slug])) add(p);
+  const policyItems = opts.policyItems && new Set(opts.policyItems);
+  const read = policyItems
+    ? {
+        ...entry,
+        doc: { ...doc, items: doc.items.filter((i) => policyItems.has(i.id)) },
+      }
+    : entry;
+  for (const p of policyProblems(read, opts.kept ?? loadPolicyKept(root)[slug]))
+    add(p);
 
   const ids = new Set<string>();
   for (const m of media) {

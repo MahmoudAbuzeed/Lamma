@@ -3,6 +3,30 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.29.0 (2026-12-13)
+Admin routes only: catalogue questions are found, rewritten and taken out from the admin pages.
+Nothing the app calls changes; a client that knows 0.28 keeps working.
+
+- `GET /admin/questions`: catalogue questions (content/catalog) by their words (`q`: the
+  question, its choices, answer or explanation, or a question id; tashkil, tatweel and the forms
+  of alef, yaa and taa marbuta are ignored), by quiz (`quizId`) and level (`difficulty`), 30 a
+  page (`page` from 0). `state=edited` lists the ones an admin rewrote, `state=removed` the ones
+  taken out. Each row: `quizId`, `quizTitle`, `slug`, `format`, `bank`, `index`, `item` (as
+  players get it), `pictures` (`id`, `assetId`, `url`) and `edit` (`removed`, `reason`,
+  `policyKept`, `original`, `editedAt`, `editedBy`, `setAside`) or null; with `total`, `page`
+  and `pageSize`.
+- `PUT /admin/questions/:quizId/:itemId` `{ item, reason?, keep? }` rewrites a question and
+  `DELETE /admin/questions/:quizId/:itemId` `{ reason? }` takes it out; each publishes the quiz's
+  next version at once, and the seed applies the change over the files on every start.
+  `POST /admin/questions/:quizId/:itemId/restore` gives the question back as the files have it.
+  Each answers `{ question, publishedVersion }` (null when nothing was published).
+- A question keeps its id and its pictures (`400 QUESTION_PICTURES_FIXED`). What would stop the
+  quiz from seeding refuses the change: `400 INVALID_DOCUMENT` with the problems in `errors` (two
+  questions alike, a bank left with fewer than 31 questions or too few of a level), `400
+  CONTENT_POLICY` for what the content rules refuse, and `400 CONTENT_NEEDS_READING` for a sign
+  a reader must judge, which `keep: true` lets stand. A quiz outside the catalogue is `409
+  NOT_CATALOG_QUIZ`; an id not in its files is `404 QUESTION_NOT_FOUND`.
+
 ## 0.28.0 (2026-12-09)
 A block reaches rooms. A client that knows 0.27 keeps working: it meets one new error code and
 never calls the new route.

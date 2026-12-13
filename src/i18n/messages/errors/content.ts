@@ -139,6 +139,27 @@ export const contentErrors = defineMessages({
     ar: 'هذا الاختبار من الكتالوج: يُعدَّل في content/catalog/{slug}/quiz.json.',
     en: 'This quiz comes from the catalogue; edit content/catalog/{slug}/quiz.json instead.',
   },
+  NOT_CATALOG_QUIZ: {
+    'ar-EG': 'هنا بتتعدل أسئلة الكتالوج بس؛ عدّل الكويز ده من المحرر بتاعه.',
+    ar: 'تُعدَّل هنا أسئلة الكتالوج فقط؛ عدّل هذا الاختبار من محرره.',
+    en: 'Only catalogue questions are edited here; edit this quiz in its own editor.',
+  },
+  QUESTION_NOT_FOUND: {
+    'ar-EG': 'السؤال ده مش موجود.',
+    ar: 'هذا السؤال غير موجود.',
+    en: 'Question not found.',
+  },
+  QUESTION_PICTURES_FIXED: {
+    'ar-EG': 'صورة السؤال مش بتتغير من هنا؛ عدّل الكلام والاختيارات بس.',
+    ar: 'لا يمكن تغيير صورة السؤال هنا؛ عدّل النص والاختيارات فقط.',
+    en: "A question's picture cannot change here; edit its words and choices.",
+  },
+  CONTENT_NEEDS_READING: {
+    'ar-EG':
+      'فيه كلمات محتاجة حد يراجعها: بص على الأماكن المتعلّم عليها، ولو مناسبة أكّد إنها تفضل.',
+    ar: 'بعض الكلمات تحتاج إلى حكم قارئ: راجع المواضع المشار إليها، وأكّد إبقاءها إن كانت مناسبة.',
+    en: "Some words need a reader's judgement: read the places marked and confirm to keep them.",
+  },
   DAILY_DAY_STARTED: {
     'ar-EG': 'اليوم ده بدأ خلاص؛ غيّر كويز يوم جاي.',
     ar: 'هذا اليوم بدأ بالفعل؛ غيّر اختبار يوم قادم.',

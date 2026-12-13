@@ -92,6 +92,7 @@ model User {
   picks                Pick[]
   curatorAssignments   CuratorAssignment[]
   editorAssignments    EditorAssignment[]
+  catalogQuestionEdits CatalogQuestionEdit[]
 }
 
 // An admin of another product (Architecto) acting as a Lamma admin. Each one gets
@@ -595,6 +596,32 @@ model Quiz {
   @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "Quiz_title_trgm_idx")
   @@index([description(ops: raw("gin_trgm_ops"))], type: Gin, map: "Quiz_description_trgm_idx")
   @@index([tags], type: Gin, map: "Quiz_tags_idx")
+}
+
+// An admin's change to one question of a catalogue quiz (content/catalog): the
+// question taken out, or written anew. The seed applies these over the files on
+// every start, so a change made in the admin pages outlives deploys. The quiz is
+// found by its slug, as the seed finds it; deleting the row gives the question
+// back as the files have it.
+model CatalogQuestionEdit {
+  id         String   @id @default(uuid())
+  slug       String
+  itemId     String
+  removed    Boolean  @default(false)
+  // The question as the admin wrote it, its pictures named by asset id; null when removed.
+  item       Json?
+  // The question as the files had it at the last change: shown for a removed question.
+  original   Json
+  // Content-rule signs on this question the admin read and let stand (`code:term`).
+  policyKept String[] @default([])
+  reason     String?
+  // The row outlives its admin's account.
+  editedById String?
+  editedBy   User?    @relation(fields: [editedById], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([slug, itemId])
 }
 
 // One player's way through one question bank: what they were dealt, how often,

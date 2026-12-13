@@ -59,7 +59,25 @@ What a re-seed does with a quiz that already exists:
 - a changed document publishes the next version (a match already running keeps its version);
 - changed metadata is updated in place;
 - the status, plays, ratings and comments are never touched;
-- the format cannot change (make a new slug instead).
+- the format cannot change (make a new slug instead);
+- what admins changed in the admin pages is applied over the files (below).
+
+### Questions changed in the admin pages
+
+Admins find any catalogue question in the admin pages (`/admin/lamma/questions`), rewrite it or
+take it out, and undo either. The files are never touched: each change is a
+`CatalogQuestionEdit` row in that database (by slug and item id), applied at once (the quiz's next
+version is published) and again by the seed on every start, so it outlives deploys. A question
+keeps its id and its pictures; a change that would keep the quiz from seeding is refused, as are
+words the content rules refuse, and a sign for a reader's judgement needs the admin to confirm
+it (the row keeps it like `policy-kept.json` does).
+
+When the files move on, the seed still applies every change it can (`chooseSeedEntry` in
+`src/catalog/question-edits.ts`): an edit whose words a new question in the files now uses is set
+aside and logged, and the admin pages mark it; a removal always stays. A change to a question that
+left the files does nothing. The deploy's check (`npm run db:catalog:verify`) compares a bank
+with the same result, so admin changes never read as a stale seed. To make a change part of the files, write it into `quiz.json` (or
+`exclude` it in `content/bank/topics.json` for a bank) and undo it in the admin pages.
 
 Facts must be certain and stable: no "current coach", no disputed claims, no invented quotes.
 

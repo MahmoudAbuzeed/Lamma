@@ -10,35 +10,27 @@ import {
   CATALOG_TAG_PREFIX,
   CatalogEntry,
   catalogAssetId,
-  catalogProblems,
   loadCatalog,
   mediaAssetId,
   readRenditionMeta,
   renditionKey,
   renditionPath,
 } from '../src/catalog/catalog';
-import { JsonSchemaService } from '../src/common/schema/json-schema.service';
+import {
+  CATALOG_TX,
+  catalogDocFields,
+  lockCatalogSlug,
+  publishCatalogVersion,
+  stableJson,
+} from '../src/catalog/catalog-publish';
+import { chooseSeedEntry } from '../src/catalog/question-edits';
 import { StorageDriver, storageFromSettings } from '../src/media/storage';
-import { computeAnswerKeys, QuizDocument } from '../src/quiz/quiz-document';
-import { estimateSeconds } from '../src/quiz/estimate';
-import { contentHash } from '../src/studio/draft-coerce';
+import { computeAnswerKeys } from '../src/quiz/quiz-document';
+import { catalogCheck } from './catalog-check';
 import { repoRoot } from './paths';
 import { CATALOG_AUTHOR_EMAIL } from './seed-system-users';
 
-/** Key order made stable, so a document read back from the database compares equal. */
-function stable(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`;
-  if (value && typeof value === 'object')
-    return `{${Object.keys(value)
-      .sort()
-      .filter((k) => (value as Record<string, unknown>)[k] !== undefined)
-      .map(
-        (k) =>
-          `${JSON.stringify(k)}:${stable((value as Record<string, unknown>)[k])}`,
-      )
-      .join(',')}}`;
-  return JSON.stringify(value);
-}
+type Db = Prisma.TransactionClient;
 
 /**
  * Seeds the launch catalogue (content/catalog) into this database: the same
@@ -51,9 +43,15 @@ function stable(value: unknown): string {
  * - Status, plays, ratings and comments are never touched once a quiz exists:
  *   curators own the status in production.
  * - A quiz with a problem is skipped and logged; the rest still seed.
+ * - Admins' changes to questions (`CatalogQuestionEdit`, made in the admin
+ *   pages) are applied over the files, under the lock the admin pages take;
+ *   `chooseSeedEntry` says what happens when the files moved on since.
  */
-export async function seedCatalog(prisma: PrismaClient): Promise<void> {
-  const root = repoRoot();
+export async function seedCatalog(
+  prisma: PrismaClient,
+  opts: { root?: string } = {},
+): Promise<void> {
+  const root = opts.root ?? repoRoot();
   const entries = loadCatalog(root);
   if (!entries.length) {
     console.log('No catalogue quizzes under content/catalog');
@@ -68,7 +66,6 @@ export async function seedCatalog(prisma: PrismaClient): Promise<void> {
   if (!author)
     throw new Error('Catalogue author missing: seed system users first.');
 
-  const schema = new JsonSchemaService();
   const storage = storageFromSettings((key) => process.env[key]);
   if (storage) await storage.init();
   const [categories, classic] = await Promise.all([
@@ -79,35 +76,49 @@ export async function seedCatalog(prisma: PrismaClient): Promise<void> {
     }),
   ]);
 
+  const { kept, check } = catalogCheck(root);
+
   let created = 0;
   let updated = 0;
   let skipped = 0;
-  for (const entry of entries) {
-    const problems = catalogProblems(entry, root, (doc) =>
-      schema.validate('quiz-document', doc),
-    );
-    const bank = entry.file.drawCount != null;
-    if (entry.media.length && !bank && !storage)
-      problems.push(
-        `${entry.slug}: no media storage configured for its pictures`,
+  for (const file of entries) {
+    const bank = file.file.drawCount != null;
+    if (file.media.length && !bank && !storage) {
+      console.error(
+        `Catalogue quiz skipped:\n  ${file.slug}: no media storage configured for its pictures`,
       );
-    if (problems.length) {
-      console.error(`Catalogue quiz skipped:\n  ${problems.join('\n  ')}`);
       skipped += 1;
       continue;
     }
-    if (bank) await seedBucketMedia(prisma, entry, author.id);
-    else if (storage) await seedMedia(prisma, storage, root, entry, author.id);
-    const category = categories.find((c) => c.slug === entry.file.category);
+    const category = categories.find((c) => c.slug === file.file.category);
     const subcategory = category?.subcategories.find(
-      (s) => s.slug === entry.file.subcategory,
+      (s) => s.slug === file.file.subcategory,
     );
-    const result = await seedQuiz(prisma, entry, {
-      authorId: author.id,
-      categoryId: category?.id ?? null,
-      subcategoryId: subcategory?.id ?? null,
-      defaultModeId: classic?.id ?? null,
-    });
+    const result = await prisma.$transaction(async (tx) => {
+      await lockCatalogSlug(tx, file.slug);
+      const edits = await tx.catalogQuestionEdit.findMany({
+        where: { slug: file.slug },
+        select: { itemId: true, removed: true, item: true, policyKept: true },
+      });
+      const choice = chooseSeedEntry(file, edits, kept[file.slug], check);
+      for (const note of choice.notes) console.warn(`Catalogue: ${note}`);
+      if (choice.problems.length) {
+        console.error(
+          `Catalogue quiz skipped:\n  ${choice.problems.join('\n  ')}`,
+        );
+        return 'skipped' as const;
+      }
+      const { entry } = choice;
+      if (bank) await seedBucketMedia(tx, entry, author.id);
+      else if (storage) await seedMedia(tx, storage, root, entry, author.id);
+      return seedQuiz(tx, entry, {
+        authorId: author.id,
+        categoryId: category?.id ?? null,
+        subcategoryId: subcategory?.id ?? null,
+        defaultModeId: classic?.id ?? null,
+      });
+    }, CATALOG_TX);
+    if (result === 'skipped') skipped += 1;
     if (result === 'created') created += 1;
     if (result === 'updated') updated += 1;
   }
@@ -118,7 +129,7 @@ export async function seedCatalog(prisma: PrismaClient): Promise<void> {
 }
 
 async function seedMedia(
-  prisma: PrismaClient,
+  prisma: Db,
   storage: StorageDriver,
   root: string,
   entry: CatalogEntry,
@@ -167,7 +178,7 @@ async function seedMedia(
  * never touches storage (thousands of HEAD requests on every container start).
  */
 async function seedBucketMedia(
-  prisma: PrismaClient,
+  prisma: Db,
   entry: CatalogEntry,
   ownerId: string,
 ): Promise<void> {
@@ -204,7 +215,7 @@ interface QuizRefs {
 }
 
 async function seedQuiz(
-  prisma: PrismaClient,
+  prisma: Db,
   entry: CatalogEntry,
   refs: QuizRefs,
 ): Promise<'created' | 'updated' | 'unchanged'> {
@@ -224,15 +235,8 @@ async function seedQuiz(
           entry.media.find((m) => m.id === file.cover) ?? { id: file.cover },
         )
       : null,
-    itemCount: doc.items.length,
     drawCount: file.drawCount ?? null,
-    // A question bank is played a round at a time, never its whole pool.
-    estimatedSeconds: estimateSeconds(
-      file.drawCount
-        ? { ...doc, items: doc.items.slice(0, file.drawCount) }
-        : doc,
-    ),
-    contentHash: contentHash(doc),
+    ...catalogDocFields(entry),
   };
   const json = doc as unknown as Prisma.InputJsonValue;
   const existing = await prisma.quiz.findFirst({
@@ -301,9 +305,9 @@ async function seedQuiz(
     },
     select: { doc: true },
   });
-  const docChanged = stable(published?.doc) !== stable(doc);
+  const docChanged = stableJson(published?.doc) !== stableJson(doc);
   const metaChanged =
-    stable({
+    stableJson({
       title: existing.title,
       description: existing.description,
       lang: existing.lang,
@@ -314,7 +318,7 @@ async function seedQuiz(
       coverMediaId: existing.coverMediaId,
       drawCount: existing.drawCount,
     }) !==
-    stable({
+    stableJson({
       title: fields.title,
       description: fields.description,
       lang: fields.lang,
@@ -330,49 +334,6 @@ async function seedQuiz(
     await prisma.quiz.update({ where: { id: existing.id }, data: fields });
     return 'updated';
   }
-  await publishNextVersion(prisma, existing, doc, fields);
+  await publishCatalogVersion(prisma, existing.id, doc, fields);
   return 'updated';
-}
-
-/** The next version, published the way `QuizService.publish` does it. */
-async function publishNextVersion(
-  prisma: PrismaClient,
-  quiz: { id: string; draftVersion: number },
-  doc: QuizDocument,
-  fields: Prisma.QuizUncheckedUpdateInput,
-): Promise<void> {
-  const json = doc as unknown as Prisma.InputJsonValue;
-  const version = quiz.draftVersion;
-  const next = version + 1;
-  await prisma.$transaction([
-    prisma.quizVersion.upsert({
-      where: { quizId_version: { quizId: quiz.id, version } },
-      update: {
-        doc: json,
-        answerKeys: computeAnswerKeys(doc) as unknown as Prisma.InputJsonValue,
-        itemCount: doc.items.length,
-        publishedAt: new Date(),
-      },
-      create: {
-        quizId: quiz.id,
-        version,
-        doc: json,
-        answerKeys: computeAnswerKeys(doc) as unknown as Prisma.InputJsonValue,
-        itemCount: doc.items.length,
-        publishedAt: new Date(),
-      },
-    }),
-    prisma.quizVersion.create({
-      data: {
-        quizId: quiz.id,
-        version: next,
-        doc: json,
-        itemCount: doc.items.length,
-      },
-    }),
-    prisma.quiz.update({
-      where: { id: quiz.id },
-      data: { ...fields, publishedVersion: version, draftVersion: next },
-    }),
-  ]);
 }

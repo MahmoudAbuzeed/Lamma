@@ -6,6 +6,11 @@ jest.mock('./catalog', () => ({
   ...jest.requireActual('./catalog'),
   loadCatalog: jest.fn(),
 }));
+// The entries here are bare: the seed's checks are not what is under test.
+const check = jest.fn((): string[] => []);
+jest.mock('../../prisma/catalog-check', () => ({
+  catalogCheck: () => ({ kept: {}, check }),
+}));
 
 describe('published bank verification', () => {
   const doc = {
@@ -14,6 +19,7 @@ describe('published bank verification', () => {
   };
   let findMany: jest.Mock;
   let findUnique: jest.Mock;
+  let edits: jest.Mock;
   let prisma: PrismaClient;
 
   beforeEach(() => {
@@ -34,10 +40,13 @@ describe('published bank verification', () => {
       },
     ]);
     findUnique = jest.fn().mockResolvedValue({ doc, itemCount: 1 });
+    edits = jest.fn().mockResolvedValue([]);
     prisma = {
       quiz: { findMany },
       quizVersion: { findUnique },
+      catalogQuestionEdit: { findMany: edits },
     } as unknown as PrismaClient;
+    check.mockReset().mockReturnValue([]);
     jest.spyOn(console, 'log').mockImplementation(() => undefined);
   });
 
@@ -71,6 +80,60 @@ describe('published bank verification', () => {
       expect(findUnique).not.toHaveBeenCalled();
     },
   );
+
+  describe('a bank whose questions admins changed', () => {
+    const two = {
+      ...doc,
+      items: [
+        ...doc.items,
+        { id: 'two', difficulty: 'HARD', prompt: { text: 'Silly' } },
+      ],
+    };
+    beforeEach(() => {
+      (loadCatalog as jest.Mock).mockReturnValue([
+        {
+          slug: 'topic-first',
+          file: { format: 'MULTIPLE_CHOICE', drawCount: 10 },
+          doc: two,
+          media: [],
+        },
+      ]);
+      edits.mockResolvedValue([
+        { itemId: 'two', removed: true, item: null, policyKept: [] },
+      ]);
+    });
+
+    it('is compared with the files and those changes, as the seed publishes it', async () => {
+      await expect(verifyCatalog(prisma)).resolves.toBeUndefined();
+      expect(edits).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { slug: 'topic-first' } }),
+      );
+      expect(check).toHaveBeenCalled();
+    });
+
+    it('is stale when it still has a question an admin removed', async () => {
+      findMany.mockResolvedValue([
+        {
+          id: 'quiz',
+          format: 'MULTIPLE_CHOICE',
+          drawCount: 10,
+          itemCount: 2,
+          publishedVersion: 4,
+        },
+      ]);
+      findUnique.mockResolvedValue({ doc: two, itemCount: 2 });
+      await expect(verifyCatalog(prisma)).rejects.toThrow(
+        'published bank differs',
+      );
+    });
+
+    it('is stale when the seed could not publish it', async () => {
+      check.mockReturnValue(['too few HARD']);
+      await expect(verifyCatalog(prisma)).rejects.toThrow(
+        "the seed keeps the database's version",
+      );
+    });
+  });
 
   it('rejects an empty catalogue', async () => {
     (loadCatalog as jest.Mock).mockReturnValue([]);

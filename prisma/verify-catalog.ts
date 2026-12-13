@@ -5,17 +5,42 @@ import {
   catalogBankOwners,
 } from '../src/catalog/bank-ownership';
 import { CATALOG_TAG_PREFIX, loadCatalog } from '../src/catalog/catalog';
+import { chooseSeedEntry } from '../src/catalog/question-edits';
+import { catalogCheck } from './catalog-check';
 import { repoRoot } from './paths';
 
-/** Read the published bank versions back: a successful startup alone does not prove seeding. */
+/**
+ * Read the published bank versions back: a successful startup alone does not
+ * prove seeding. A bank whose questions admins changed is compared with what
+ * the seed publishes for it: the files with those changes (`chooseSeedEntry`).
+ */
 export async function verifyCatalog(prisma: PrismaClient): Promise<void> {
-  const entries = loadCatalog(repoRoot()).filter((e) =>
-    e.slug.startsWith('topic-'),
-  );
-  if (!entries.length) throw new Error('No question banks found in the image');
-  assertUniqueBankOwners(catalogBankOwners(entries));
+  const root = repoRoot();
+  const files = loadCatalog(root).filter((e) => e.slug.startsWith('topic-'));
+  if (!files.length) throw new Error('No question banks found in the image');
+  assertUniqueBankOwners(catalogBankOwners(files));
+  let checker: ReturnType<typeof catalogCheck> | undefined;
   let total = 0;
-  for (const entry of entries) {
+  for (const file of files) {
+    const edits = await prisma.catalogQuestionEdit.findMany({
+      where: { slug: file.slug },
+      select: { itemId: true, removed: true, item: true, policyKept: true },
+    });
+    let entry = file;
+    if (edits.length) {
+      checker ??= catalogCheck(root);
+      const choice = chooseSeedEntry(
+        file,
+        edits,
+        checker.kept[file.slug],
+        checker.check,
+      );
+      if (choice.problems.length)
+        throw new Error(
+          `${file.slug}: the seed keeps the database's version: ${choice.problems.join('; ')}`,
+        );
+      entry = choice.entry;
+    }
     const quizzes = await prisma.quiz.findMany({
       where: { tags: { has: `${CATALOG_TAG_PREFIX}${entry.slug}` } },
       select: {
@@ -56,10 +81,10 @@ export async function verifyCatalog(prisma: PrismaClient): Promise<void> {
     }
     total += entry.doc.items.length;
     console.log(
-      `${entry.slug}: ${entry.doc.items.length} questions (${levels.EASY}/${levels.MEDIUM}/${levels.HARD}), published v${quiz.publishedVersion}`,
+      `${entry.slug}: ${entry.doc.items.length} questions (${levels.EASY}/${levels.MEDIUM}/${levels.HARD}), published v${quiz.publishedVersion}${edits.length ? `, ${edits.length} admin changes` : ''}`,
     );
   }
   console.log(
-    `Verified published question banks: ${entries.length} banks, ${total} questions; all match the image catalogue`,
+    `Verified published question banks: ${files.length} banks, ${total} questions; all match the image catalogue`,
   );
 }
