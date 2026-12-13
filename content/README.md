@@ -229,6 +229,9 @@ Two more keys in `topics.json`:
 - `"into": "<slug>"` on a topic folds its questions into another topic, for a subject too thin to
   reach 300 on its own (the Champions League, the Premier League and La Liga make one topic).
 - `"exclude": { "<item id>": "why" }` drops a question a reader found wrong after the checks.
+  At the manifest root it applies to every topic. On a bank topic it applies only to that
+  bank, including folded source topics, so a duplicate copy can be removed while its
+  original shipped copy keeps its ID and history elsewhere.
 - `"retired": true` takes a whole topic out (Greek mythology, under the content rules). The
   topic stays in the file: its questions still count as repeats, so a twin of one of them in
   another topic does not come back unchecked. Its folder under `content/catalog` is deleted,
@@ -239,3 +242,7 @@ Two more keys in `topics.json`:
 
 The rule that decides what counts as a repeat must stay as it is once questions are checked: a
 change brings back questions no checker has seen, and `assemble` holds a topic until they are.
+
+Shipped status belongs to an ID in its actual bank. A fresh batch in another topic cannot
+inherit it by using the same ID. Assembly stops before writing a bank if an unexcluded
+shipped ID is missing; both catalogue tests and the seed reject IDs shared by topic banks.

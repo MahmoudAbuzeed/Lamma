@@ -70,6 +70,11 @@ while :; do
   sleep 5
 done
 
+# Startup keeps serving if seeding fails. Read the published documents back so
+# a healthy API cannot silently leave this release's question banks unseeded.
+log "verify published question banks against the image catalogue"
+docker compose exec -T api node dist/prisma/tasks/verify-catalog.js
+
 echo "$TAG" > "$APP_DIR/.deployed"
 docker image prune -af >/dev/null || true
 log "deployed $TAG"

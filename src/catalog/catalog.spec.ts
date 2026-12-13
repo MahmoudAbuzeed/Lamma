@@ -5,6 +5,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'fs';
+import { assertUniqueBankOwners, catalogBankOwners } from './bank-ownership';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
@@ -699,6 +700,12 @@ describe('the launch catalogue in content/catalog', () => {
 
   it('has quizzes', () => {
     expect(entries.length).toBeGreaterThan(0);
+  });
+
+  it('never publishes the same question ID in different topic banks', () => {
+    expect(() =>
+      assertUniqueBankOwners(catalogBankOwners(entries)),
+    ).not.toThrow();
   });
 
   it.each(entries.map((e) => [e.slug, e] as const))(

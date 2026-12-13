@@ -1,6 +1,10 @@
 import { Prisma, PrismaClient } from '@prisma/client';
 import { readFileSync } from 'fs';
 import {
+  assertUniqueBankOwners,
+  catalogBankOwners,
+} from '../src/catalog/bank-ownership';
+import {
   attributionOf,
   CATALOG_RENDITIONS,
   CATALOG_TAG_PREFIX,
@@ -55,6 +59,8 @@ export async function seedCatalog(prisma: PrismaClient): Promise<void> {
     console.log('No catalogue quizzes under content/catalog');
     return;
   }
+  // Fail before changing a quiz or media row if bank ownership is ambiguous.
+  assertUniqueBankOwners(catalogBankOwners(entries));
   const author = await prisma.user.findUnique({
     where: { email: CATALOG_AUTHOR_EMAIL },
     select: { id: true },

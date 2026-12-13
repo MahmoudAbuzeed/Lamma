@@ -179,6 +179,9 @@
     },
     {
       "slug": "topic-football-legends",
+      "exclude": {
+        "q6b40136ccecf": "Duplicate question: keep the earliest shipped copy in topic-world-cup (82ecb7e); remove only this bank copy."
+      },
       "title": "أساطير الكرة",
       "description": "ميسي ورونالدو ومارادونا وبيليه، والخطيب وأبو تريكة: مين عمل إيه وإمتى؟",
       "category": "sports",
@@ -271,6 +274,9 @@
     },
     {
       "slug": "topic-egypt",
+      "exclude": {
+        "q231d45454893": "Duplicate question: keep the earliest shipped copy in topic-world-landmarks (5003de1); remove only this bank copy."
+      },
       "title": "مصر من الإسكندرية لأسوان",
       "description": "محافظات ومدن ونيل وصحرا: تعرف بلدك قد إيه؟",
       "category": "geography",
@@ -328,6 +334,11 @@
     },
     {
       "slug": "topic-world-capitals",
+      "exclude": {
+        "q61bc12475399": "Duplicate question: keep the earliest shipped copy in topic-general-knowledge (82ecb7e); remove only this bank copy.",
+        "q6a295026652a": "Duplicate question: keep the earliest shipped copy in topic-general-knowledge (028e9a8); remove only this bank copy.",
+        "qe5f4d6d0120c": "Duplicate question: keep the earliest shipped copy in topic-world-wars (028e9a8); remove only this bank copy."
+      },
       "title": "عواصم العالم",
       "description": "عاصمة أستراليا سيدني؟ فكّر تاني. عواصم من كل قارة.",
       "category": "geography",
@@ -356,6 +367,10 @@
     },
     {
       "slug": "topic-africa",
+      "exclude": {
+        "q9aa84d68bdc9": "Duplicate question: keep the earliest shipped copy in topic-rivers-mountains-seas (028e9a8); remove only this bank copy.",
+        "qe8f39b9e8a05": "Duplicate question: keep the earliest shipped copy in topic-general-knowledge (9c67955); remove only this bank copy."
+      },
       "title": "أفريقيا",
       "description": "القارة السمرا: 54 دولة، أطول نهر، أكبر صحرا، وحكايات كتير.",
       "category": "geography",
@@ -385,6 +400,11 @@
     },
     {
       "slug": "topic-europe",
+      "exclude": {
+        "q9d9f6fd60646": "Duplicate question: keep the earliest shipped copy in topic-general-knowledge (9c67955); remove only this bank copy.",
+        "qb35ed71a6522": "Duplicate question: keep the earliest shipped copy in topic-world-landmarks (5003de1); remove only this bank copy.",
+        "qdb0b3aa3f7ea": "Duplicate question: keep the earliest shipped copy in topic-general-knowledge (9c67955); remove only this bank copy."
+      },
       "title": "أوروبا",
       "description": "من لشبونة لموسكو: دول ومدن وأنهار ومعالم القارة العجوز.",
       "category": "geography",
@@ -441,6 +461,9 @@
     },
     {
       "slug": "topic-americas-oceania",
+      "exclude": {
+        "qa0445ece961b": "Duplicate question: keep the earliest shipped copy in topic-usa (2196a91); remove only this bank copy."
+      },
       "title": "الأمريكتين وأستراليا",
       "description": "من ألاسكا للأرجنتين، وعدّي على أستراليا في السكة.",
       "category": "geography",
@@ -499,6 +522,9 @@
     },
     {
       "slug": "topic-world-landmarks",
+      "exclude": {
+        "q7f59a11cf977": "Duplicate question: keep the earliest shipped copy in topic-strange-facts (028e9a8); remove only this bank copy."
+      },
       "title": "معالم وعجايب العالم",
       "description": "أهرامات وأبراج وقصور: لفّ الدنيا وأنت قاعد.",
       "category": "geography",
@@ -1367,6 +1393,11 @@
     },
     {
       "slug": "topic-general-knowledge",
+      "exclude": {
+        "q800ded616e2a": "Duplicate question: keep the earliest shipped copy in topic-money (028e9a8); remove only this bank copy.",
+        "qb6a0db7e4c81": "Duplicate question: keep the earliest shipped copy in topic-strange-facts (028e9a8); remove only this bank copy.",
+        "qc631e008d30d": "Duplicate question: keep the earliest shipped copy in topic-strange-facts (028e9a8); remove only this bank copy."
+      },
       "title": "معلومات عامة",
       "description": "شوية من كل حاجة: اللي بيعرف كل حاجة يتفضل.",
       "category": "miscellaneous",

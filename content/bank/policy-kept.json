@@ -47,6 +47,8 @@
     "qf5ce2b24cec0": {"hits":["other_religion:الدير","other_religion:المعبد","other_religion:معبد"],"why":"who built the temple"}
   },
   "topic-americas-oceania": {
+    "q2f676eb7bb75": {"hits": ["other_religion:الراهب"], "why": "a seal species name"},
+    "q2ffd694ee1b6": {"hits": ["other_religion:الصليب"], "why": "a constellation name"},
     "q0a2d273c1d61": {"hits":["other_religion:بمعبد","other_religion:معبد"],"why":"where an ancient city stands"},
     "q209818d86621": {"hits":["other_religion:معبد"],"why":"who built a monument"},
     "q8f70c21f038f": {"hits":["other_religion:الأسقف"],"why":"where an opera house stands"}
@@ -536,6 +538,12 @@
     "q551bcdfdc3f6": {"hits":["other_religion:البابا"],"why":"a date for a calendar reform; pope only names the issuer"}
   },
   "topic-rivers-mountains-seas": {
+    "q64a847982c1e": {"hits": ["other_religion:بوثنيا"], "why": "geographic name"},
+    "q67debcfdd437": {"hits": ["other_religion:بوثنيا"], "why": "geographic name"},
+    "qaed841cc3ebd": {"hits": ["other_religion:بوثنيا"], "why": "geographic name"},
+    "qd89735485449": {"hits": ["other_religion:معابد", "other_religion:معابد"], "why": "temples as locations"},
+    "qdc1e68b1a699": {"hits": ["other_religion:بوثنيا"], "why": "geographic name"},
+    "qe8a290ca56bc": {"hits": ["other_religion:بوثنيا"], "why": "geographic name"},
     "q47608ecc66fb": {"hits":["other_religion:الصليب"],"why":"a mountain's name; cross only in a wrong option's place name"},
     "qad65d01cb414": {"hits":["other_religion:معابد"],"why":"an island's rank by size"},
     "qc13a137abfd4": {"hits":["other_religion:هندوستان"],"why":"an island's old name"},

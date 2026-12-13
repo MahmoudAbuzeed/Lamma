@@ -53,6 +53,15 @@ import {
 import { homedir } from 'os';
 import { dirname, resolve } from 'path';
 import sharp from 'sharp';
+import {
+  assertBankIdsPreserved,
+  assertUniqueBankOwners,
+  bankExclusion,
+  BankOwners,
+  ownsBankItem,
+  registerBankOwner,
+  shippedQuestionsFirst,
+} from '../../src/catalog/bank-ownership';
 import { normalize } from '../../src/answer-match/normalize';
 import {
   BANK_MAX_PICTURE_SHARE,
@@ -137,6 +146,8 @@ interface Topic {
    * survived. `topup` writes no more briefs for them.
    */
   full?: Level[];
+  /** Explicit removals from this bank only, including questions folded into it. */
+  exclude?: Record<string, string>;
   /** Picture questions: what kinds of picture fit, and their share of each level. */
   pictures?: { kinds: string[]; share?: number };
   subtopics: Record<string, string>;
@@ -263,8 +274,8 @@ function loadManifest(): Manifest {
 }
 
 interface Shipped {
-  /** Question id → the topic whose quiz.json holds it. */
-  ids: Map<string, string>;
+  /** Question id → every bank whose quiz.json holds it, after explicit exclusions. */
+  ids: BankOwners;
   /** Commons file → the question that shows it. */
   files: Map<string, string>;
   /** Topic → its media.json records, by question id. */
@@ -281,13 +292,16 @@ function shipped(manifest: Manifest): Shipped {
     const file = readJson<{ doc?: { items?: { id: string }[] } }>(
       resolve(CATALOG, topic.slug, 'quiz.json'),
     );
-    for (const item of file?.doc?.items ?? []) out.ids.set(item.id, topic.slug);
+    for (const item of file?.doc?.items ?? [])
+      if (!bankExclusion(manifest, topic.slug, item.id))
+        registerBankOwner(out.ids, item.id, topic.slug);
     const media =
       readJson<CatalogMedia[]>(resolve(CATALOG, topic.slug, 'media.json')) ??
       [];
     out.media.set(topic.slug, new Map(media.map((m) => [m.id, m])));
     for (const m of media) if (m.commons) out.files.set(m.commons, m.id);
   }
+  assertUniqueBankOwners(out.ids);
   shippedCache = out;
   return out;
 }
@@ -495,7 +509,7 @@ function loadAll(manifest: Manifest): All {
 
   /** Whether the question stays: no other one has its id or asks its fact. */
   const consider = (slug: string, question: Question): boolean => {
-    if (manifest.exclude?.[question.id]) return false;
+    if (bankExclusion(manifest, slug, question.id)) return false;
     const repeat = () => {
       repeats.set(slug, (repeats.get(slug) ?? 0) + 1);
       return false;
@@ -544,11 +558,12 @@ function loadAll(manifest: Manifest): All {
   const keep = new Set<Question>();
   // What ships is read first, so a new question that repeats it is the one
   // left out, whichever topic each belongs to.
-  for (const first of [true, false])
-    for (const topic of manifest.topics)
-      for (const question of loaded.get(topic.slug)!.questions)
-        if (ships.has(question.id) === first && consider(topic.slug, question))
-          keep.add(question);
+  for (const question of shippedQuestionsFirst(
+    manifest,
+    manifest.topics.flatMap((topic) => loaded.get(topic.slug)!.questions),
+    ships,
+  ))
+    if (consider(question.slug, question)) keep.add(question);
   for (const topic of manifest.topics)
     bySlug.set(
       topic.slug,
@@ -2086,14 +2101,14 @@ const overPictured = (list: Question[]) =>
 function shipList(
   slug: string,
   kept: Question[],
-  ships: Map<string, string>,
+  ships: BankOwners,
   perLevel?: number,
 ): Question[] {
   const out: Question[] = [];
   for (const level of LEVELS) {
     const all = kept.filter((k) => k.level === level).sort(byId);
-    const taken = all.filter((k) => ships.has(k.id));
-    const fresh = all.filter((k) => !ships.has(k.id));
+    const taken = all.filter((k) => ownsBankItem(ships, slug, k.id));
+    const fresh = all.filter((k) => !ownsBankItem(ships, slug, k.id));
     const size = perLevel
       ? Math.max(taken.length, Math.min(perLevel, all.length))
       : all.length;
@@ -2106,7 +2121,10 @@ function shipList(
     }
     while (overPictured(taken)) {
       let last = taken.length - 1;
-      while (last >= 0 && !(taken[last].picture && !ships.has(taken[last].id)))
+      while (
+        last >= 0 &&
+        !(taken[last].picture && !ownsBankItem(ships, slug, taken[last].id))
+      )
         last -= 1;
       if (last < 0)
         throw new Error(
@@ -2300,11 +2318,14 @@ function assemble(manifest: Manifest, args: Args): void {
     const listed = new Set(list.map((q) => q.id));
     const left = [...ships.ids]
       .filter(
-        ([id, slug]) =>
-          slug === topic.slug && !listed.has(id) && !manifest.exclude?.[id],
+        ([id, owners]) =>
+          owners.has(topic.slug) &&
+          !listed.has(id) &&
+          !bankExclusion(manifest, topic.slug, id),
       )
       .map(([id]) => id);
     if (ok) {
+      assertBankIdsPreserved(manifest, ships.ids, topic.slug, listed);
       write(
         resolve(outDir, topic.slug, 'quiz.json'),
         quizFile(manifest, topic, list),

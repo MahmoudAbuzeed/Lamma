@@ -1,6 +1,6 @@
 # Question banks: phases 1 and 2, where they stand and how to go on
 
-State on 2026-12-11. The bank rules themselves are in `content/README.md` ("Question banks") and
+State on 2026-12-13. The bank rules themselves are in `content/README.md` ("Question banks") and
 the tool's header (`tools/content/build-bank.ts`). This file is the runbook for whoever continues
 the approved phases.
 
@@ -46,27 +46,47 @@ the approved phases.
 readings done, and the shipped count (easy/medium/hard). `node .data/bank/run/status.js --todo`
 lists every writer brief with no output yet.
 
-## Status on 2026-12-11
+## Status on 2026-12-13
 
 **In the catalogue (this commit):**
 
 | Topic | Questions (E/M/H) | Short of 500 |
 |---|---|---|
 | topic-general-knowledge | 3000 (1000/1000/1000) | phases 1 and 2 done |
-| topic-world-landmarks | 1500 (500/500/500), 188 pictures | done; pictures not yet uploaded |
+| topic-world-landmarks | 1500 (500/500/500), 188 pictures | done; existing pictures unchanged in this batch |
 | topic-world-cup (+ egypt-national-team) | 1197 (403/352/442) | E+97, M+148, H+58 |
 | topic-european-football (+ champions-league, premier-league, spanish-football) | 1385 (493/404/488) | E+7, M+96, H+12 |
-| topic-football-legends (+ ahly-zamalek) | 1141 (437/377/327) | E+63, M+123, H+173 |
+| topic-football-legends (+ ahly-zamalek) | 1140 (437/376/327) | E+63, M+124, H+173 |
 | topic-olympics-sports | 1326 (456/489/381) | E+44, M+11, H+119 |
-| topic-egypt | 1266 (443/419/404) | E+57, M+81, H+96 |
+| topic-egypt | 1265 (443/418/404) | E+57, M+82, H+96 |
 | topic-arab-world | 1299 (448/426/425) | E+52, M+74, H+75 |
-| topic-world-capitals | 1139 (244/442/453) | E+256, M+58, H+47 |
-| topic-africa | 1337 (420/417/500) | E+80, M+83 |
+| topic-world-capitals | 1136 (242/441/453) | E+258, M+59, H+47 |
+| topic-africa | 1335 (419/416/500) | E+81, M+84 |
 | topic-asia | 1355 (443/412/500) | E+57, M+88 |
-| topic-europe | 1283 (394/405/484) | E+106, M+95, H+16 |
+| topic-europe | 1280 (391/405/484) | E+109, M+95, H+16 |
+| topic-americas-oceania | 1363 (461/402/500) | E+39, M+98 |
+| topic-rivers-mountains-seas | 1303 (425/405/473) | E+75, M+95, H+27 |
 
 **In progress:**
 
+- **Duplicate-ID repair completed on 2026-12-13.** The assembler now treats shipped
+  ownership as bank-specific and stops before writing if an unexcluded shipped ID is lost.
+  Fifteen duplicate memberships have explicit bank-scoped exclusions; the earliest shipped
+  copy remains in each canonical bank. All 66 existing global exclusions are unchanged.
+  The 62 banks now contain **38,157 globally unique question IDs** (39,132 catalogue items
+  including hand-made quizzes). All earlier unique IDs survive somewhere in their canonical
+  bank; no hand-made quiz or Quran text changed. Local seed verification preserves all old
+  published records, identities and curator status; reseeding changes nothing.
+  General knowledge and world landmarks refill 3 and 1 removed copies from checked text
+  reserves. Their completed per-level targets remain met. No picture IDs or media manifests
+  changed in this release, so there is no new media to upload. Full evidence and the explicit
+  keeper/removal plan are in `.data/bank/run/duplicate-repair-20261213/`.
+- **Rivers/mountains/seas:** first pass now assembled: 1,303 (425/405/473), adding 981
+  questions from 1,326 drafts. Repeats dropped 331, checks 9, format checks 5; no new policy
+  drops or exclusions. All 322 previous IDs remain; 19 old questions receive only approved
+  difficulty calibration. Six policy approvals were added by an additive patch.
+- The historical first-pass figures below predate duplicate cleanup. The table above gives
+  the current counts; topic-scoped exclusions in the manifest explain the removals.
 - **Football legends and Olympics/sports:** first passes assembled, checked and backed up.
   Both still need phase-1 top-ups as shown above. Every shipped ID was preserved except the
   three existing football exclusions in `topics.json`; no new exclusions were added.
@@ -96,8 +116,14 @@ lists every writer brief with no output yet.
   All 354 existing IDs remain; no exclusions were added. Checks dropped 62, repeats 302
   and format checks two. Nineteen existing questions receive only the approved difficulty
   calibration. Top-ups and pictures remain.
-- **The phase-1 queue continues with** `topic-americas-oceania`, starting at `t1-1-e` in
-  `p1-queue.txt`. Writer round numbers are separate from phase numbers.
+- **Americas/Oceania:** first pass after cleanup: 1,363 (461/402/500), adding 963
+  questions from 1,237 drafts. Final provenance: checks dropped 25, repeats 225, format
+  checks 5; 19 checked reserves remain. All 400 earlier IDs remain; its one duplicate copy
+  is explicitly excluded in favor of the USA bank. Twenty-two earlier questions receive
+  only approved difficulty calibration. Easy/medium top-ups and pictures remain.
+- **The phase-1 queue continues with** `topic-ancient-egypt`, starting with its missing
+  `t4` writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
+  No further writers started during the seed/release repair.
 
 **Not started:** every other live topic. Each has its phase-1 writer briefs prepared (about 24
 each); `status.js --todo` gives the current remaining queue.
@@ -210,3 +236,9 @@ Fold groups (`into`):
   first. Without it, those pictures show broken.
 - Commit only when Mahmoud asks. Put no AI attribution anywhere (`CLAUDE.md`).
 - Run the checks in `CLAUDE.md`. Any change to `contracts/` needs a `VERSION` bump.
+
+The box release runs `node dist/prisma/tasks/verify-catalog.js` after startup. This is
+read-only: it compares every current published bank document, count and draw setting with
+the catalogue inside the image and fails the release check on a missing, duplicate or stale
+bank. Locally use `npm run db:catalog:verify` against the intended database. Container
+startup still runs migrations and the normal seed; the verifier does not seed or modify data.

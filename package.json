@@ -24,6 +24,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
     "db:seed": "prisma db seed",
+    "db:catalog:verify": "ts-node -P tsconfig.seed.json prisma/tasks/verify-catalog.ts",
     "db:seed:fixtures": "ts-node -P tsconfig.seed.json prisma/tasks/seed-fixtures.ts",
     "db:clean-test-content": "ts-node -P tsconfig.seed.json prisma/tasks/clean-test-content.ts",
     "db:content-audit": "ts-node -P tsconfig.seed.json prisma/tasks/content-policy-audit.ts",
