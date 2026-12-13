@@ -50,18 +50,20 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 62 live banks, only general knowledge and world landmarks meet
-500 in every level. The current deficit is 55,401 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 54,590 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. Ancient Egypt's `t4` first pass is complete;
-resume with modern Egypt, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. Ancient and modern Egypt's `t4` first passes are complete;
+resume with Islamic history, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
+Including the two applicable banks not yet live, the deficit is 57,590; their rows are in
+`p1-all-topic-gaps-20261213.json`. Current totals: 39,888 bank questions, 40,863 catalogue items.
 
 **In the catalogue (this commit):**
 
 | Topic | Questions (E/M/H) | Short of 500 |
 |---|---|---|
-| topic-general-knowledge | 3000 (1000/1000/1000) | phases 1 and 2 done |
+| topic-general-knowledge | 2978 (990/992/996) | phase 1 done; phase-2 refills deferred |
 | topic-world-landmarks | 1500 (500/500/500), 188 pictures | done; existing pictures unchanged in this batch |
 | topic-world-cup (+ egypt-national-team) | 1197 (403/352/442) | E+97, M+148, H+58 |
 | topic-european-football (+ champions-league, premier-league, spanish-football) | 1385 (493/404/488) | E+7, M+96, H+12 |
@@ -76,6 +78,7 @@ are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
 | topic-americas-oceania | 1363 (461/402/500) | E+39, M+98 |
 | topic-rivers-mountains-seas | 1303 (425/405/473) | E+75, M+95, H+27 |
 | topic-ancient-egypt | 1280 (361/460/459) | E+139, M+40, H+41 |
+| topic-modern-egypt | 1189 (397/405/387) | E+103, M+95, H+113 |
 
 **In progress:**
 
@@ -138,9 +141,22 @@ are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
   the fact in reverse. The later copy has an explicit bank-scoped exclusion; a checked HARD
   text reserve keeps landmarks at 500 per level with the same 188 pictures. Repeat rules
   are unchanged. The policy patch adds 67 approvals and preserves all older entries. Local
-  seed/history/idempotence checks pass for both banks. The current catalogue has 39,099
-  bank questions (40,074 items including fixed quizzes).
-- **The phase-1 queue continues with** `topic-modern-egypt` and its missing
+  seed/history/idempotence checks pass for both banks.
+- **Modern Egypt:** first pass complete: 1,189 (397/405/387), +811 from 1,274 drafts.
+  Drops: 313 repeats, 144 checking failures, three policy failures and three unusable drafts;
+  no reserves. All 378 earlier IDs remain; 23 receive only approved level calibration.
+  No new policy approvals, pictures or modern-Egypt exclusions. Content checks pass with
+  zero certain hits/open signs and 212 catalogue tests. The three-bank seed batch preserves
+  all 62 quiz identities and complete previous published records; only these three banks
+  advance, and a second seed changes nothing. Top-ups remain.
+- **Legacy repeat cleanup:** independent reviews confirmed 29 old repeats and kept ten
+  distinct pairs. Explicit exclusions remove seven later landmarks copies and 22 general
+  knowledge copies, retaining their earlier questions elsewhere. Seven checked text reserves
+  keep landmarks at 500 per level with the same 188 pictures. General knowledge stays above
+  the phase-1 target; its phase-2 refill gaps are 10/8/4 and wait until phase 1 is covered.
+  Fifteen unreleased duplicate or flawed reserve questions are explicitly excluded too.
+  No repeat-matching thresholds or existing policy approvals changed.
+- **The phase-1 queue continues with** `topic-islamic-history` and its missing
   writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 
@@ -166,6 +182,8 @@ questions: 533 fell as repeats, 195 at the checks, 4 under the content rules and
 remaining places. The policy patch added nine entries. Policy scan: 0 certain hits / 0 open;
 all 164 catalogue tests passed. Local seed checks cover all 62 topic banks, preserve the prior
 published version and confirm that a second seed changes no quiz identity, version or item.
+The 2026-12-13 legacy cleanup subsequently removed 22 confirmed repeat copies, leaving
+990/992/996. Restore its phase-2 shortfall only after the remaining phase-1 coverage.
 
 Phase 2 started with `topic-general-knowledge` after it reached 500/500/500, targeting
 1000 per level including shipped questions. Keep the unfinished phase-1 queue and
@@ -195,16 +213,16 @@ the web. Up to about 20 agents ran at once.
 An output counts as done when its file exists and parses as JSON. A writer cut off mid-job
 usually wrote nothing, so run it again.
 
-A preflight found 40 old published-question pairs matched by the text heuristic. Independent
-review classified 33 as the same fact, six as distinct and one as an overbroad religious-history
-claim requiring the precise wording. The source now protects already shipped IDs against
+A preflight found 40 old published-question pairs matched by the text heuristic. Two independent
+reviews confirmed 29 repeats, retained ten distinct pairs and deferred one overbroad religious-history
+claim to the complete Seerah pipeline. The source now protects already shipped IDs against
 heuristic similarity; it leaves `sameAsk`/`mirrored` and all fresh-candidate rules unchanged.
-Six regressions cover existing distinct events, new repeats, explicit exclusions, folded
-ownership and ID collisions. Global preservation preflight now reports zero missing IDs.
+Regressions cover existing distinct events, new repeats, explicit exclusions, folded
+ownership, ID collisions and deferring new pictures without losing shipped ones.
 Before finalizing later topics, review `.data/bank/run/published-pair-canonical-plan-20261213.json`:
-apply confirmed removals explicitly to their owning bank and rebuild it through scratch;
-never discard the six distinct pairs. Keep any earliest-copy exception and its source reason
-in the manifest. No legacy-pair plans beyond the Turin museum correction have been applied yet.
+the 29 approved removals are applied; four proposals rejected by the second reader must stay.
+Keep any earliest-copy exception and its source reason in the manifest. Only the ambiguous
+Seerah firstborn claim remains pending; do not prepare its repeats before its whole group is checked.
 
 ## Per-topic pipeline
 
@@ -242,8 +260,12 @@ b() { npx ts-node -P tsconfig.seed.json tools/content/build-bank.ts "$@" 2>&1 | 
 The restored work folder also includes `python3 .data/bank/run/review-topic.py <parent>`.
 After the whole group's writers finish, it runs steps 2–5 with a fresh context per brief,
 three model workers, protected writer hashes and the 95% weekly cutoff. Policy and level
-preparation run in parallel. A malformed output is archived and retried once in a fresh
-stronger-model context; a second failure stops the queue. Valid outputs are reused.
+preparation run in parallel. Writers, blind/strict checkers and new repeat readers use Sol 6.1;
+policy and level readers use Luna. The runner can use fewer workers via `BANK_MAX_WORKERS=1..3`
+when an independent review occupies a slot. A malformed output is archived and retried once in
+a fresh Sol context; a second failure stops the queue. Valid outputs are reused.
+`--no-new-pictures` preserves shipped pictures and fills from checked text while new picture
+candidates wait for the image track and upload.
 It stops at scratch assembly: inspect the existing IDs and read the additive policy diff,
 then complete steps 6–11. Full pre-commit checks may cover a batch of completed topics;
 the per-topic content checks, seed verification and backups still run for every topic.

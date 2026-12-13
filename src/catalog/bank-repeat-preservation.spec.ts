@@ -9,6 +9,8 @@ interface Question {
   slug: string;
   q: string;
   right: string;
+  level?: 'EASY' | 'MEDIUM' | 'HARD';
+  picture?: { subject: string };
 }
 interface Manifest {
   topics: { slug: string; into?: string; exclude?: Record<string, string> }[];
@@ -16,11 +18,25 @@ interface Manifest {
 
 // Exercise the tool's real matching and ordering, replacing only disk inputs.
 // No bank files or checker outputs are read or written by this fixture.
-function dedupe(): (
-  manifest: Manifest,
-  questions: Question[],
-  owners: BankOwners,
-) => Map<string, Question[]> {
+function dedupe(): {
+  parse: (argv: string[]) => {
+    command: string;
+    slugs: string[];
+    options: Record<string, string>;
+  };
+  filter: (
+    manifest: Manifest,
+    questions: Question[],
+    owners: BankOwners,
+  ) => Map<string, Question[]>;
+  ship: (
+    slug: string,
+    kept: Question[],
+    owners: BankOwners,
+    perLevel: number,
+    noNewPictures?: boolean,
+  ) => Question[];
+} {
   const file = resolve(__dirname, '../../tools/content/build-bank.ts');
   const source = readFileSync(file, 'utf8');
   const main = /\nmain\(\)\.catch\(\(err\) => \{[\s\S]*?\n\}\);\s*$/;
@@ -37,12 +53,12 @@ function dedupe(): (
   const run = new Script(
     compiled +
       `
-    module.exports = (manifest, questions, owners) => {
+    module.exports = { parse: parseArgs, ship: shipList, filter: (manifest, questions, owners) => {
       loadRaw = slug => ({ questions: questions.filter(q => q.slug === slug), badFiles: [] });
       shipped = () => ({ ids: owners, files: new Map(), media: new Map() });
       loadRepeatPairs = () => [];
       return loadAll(manifest).bySlug;
-    };
+    }};
   `,
   );
   run.runInNewContext({
@@ -75,11 +91,13 @@ describe('shipped questions in the bank repeat filter', () => {
     right: 'بورسعيد',
   };
   const manifest: Manifest = { topics: [{ slug: before }, { slug: after }] };
-  let filter: ReturnType<typeof dedupe>;
+  let filter: ReturnType<typeof dedupe>['filter'];
+  let ship: ReturnType<typeof dedupe>['ship'];
+  let parse: ReturnType<typeof dedupe>['parse'];
   let owners: BankOwners;
 
   beforeAll(() => {
-    filter = dedupe();
+    ({ filter, ship, parse } = dedupe());
   });
   beforeEach(() => {
     owners = new Map();
@@ -132,5 +150,50 @@ describe('shipped questions in the bank repeat filter', () => {
     const result = filter(manifest, [copy, statue], owners);
     expect(result.get(before)).toEqual([statue]);
     expect(result.get(after)).toEqual([]);
+  });
+
+  it('can refill from checked text while keeping every existing picture', () => {
+    const existing = {
+      ...statue,
+      level: 'EASY' as const,
+      picture: { subject: 'existing' },
+    };
+    const freshPicture = { ...existing, id: 'a-picture' };
+    const freshText = { ...landing, slug: before, level: 'EASY' as const };
+    const candidates = [existing, freshPicture, freshText];
+    const enoughText = Array.from({ length: 8 }, (_, n) => ({
+      ...freshText,
+      id: 'z-text-' + n,
+    }));
+    const selected = ship(
+      before,
+      [...candidates, ...enoughText],
+      owners,
+      10,
+      true,
+    );
+    expect(selected).toHaveLength(10);
+    expect(selected).toContainEqual(existing);
+    expect(selected).not.toContainEqual(freshPicture);
+    expect(selected).toContainEqual(freshText);
+    expect(candidates).toContainEqual(freshPicture);
+  });
+
+  it('retains explicit bank scoping when the picture flag precedes a slug', () => {
+    expect(parse(['assemble', '--no-new-pictures', before])).toEqual({
+      command: 'assemble',
+      slugs: [before],
+      options: { 'no-new-pictures': 'true' },
+    });
+  });
+
+  it('keeps the default picture selection when no deferral is requested', () => {
+    const fresh = { ...statue, level: 'EASY' as const };
+    const picture = { ...fresh, id: 'a-picture', picture: { subject: 'new' } };
+    const candidates = [
+      picture,
+      ...Array.from({ length: 9 }, (_, n) => ({ ...fresh, id: 'text-' + n })),
+    ];
+    expect(ship(before, candidates, new Map(), 10)).toContainEqual(picture);
   });
 });

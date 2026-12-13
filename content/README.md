@@ -234,6 +234,8 @@ question left out (`left`). `assemble --per-level N` trims only new questions, t
 `topup --per-level N` writes briefs for what each level lacks, spread over the subtopics of the
 topic and of the topics folded into it, with room for what the checks drop; a gap larger than a
 round of briefs (60 questions a brief) takes another `topup` once the round is checked.
+`assemble --no-new-pictures` fills from checked text while preserving shipped pictures; new
+picture candidates remain in reserve for a later media upload.
 `"full": ["HARD"]` on a topic stops briefs for a level that has run out of new facts.
 
 A new topic is read once more, whole, before it is assembled (`assemble --out <dir>` first, then

@@ -18,7 +18,7 @@
  *   fetch-candidates    up to three free Commons pictures per picture question, and a sheet to look at
  *   prepare-image-check checkers who look at the pictures (--chunk 15)
  *   assemble            content/catalog/<slug>/ for topics with --min questions
- *                       (--per-level N trims new questions, --out dir)
+ *                       (--per-level N trims new questions, --out dir, --no-new-pictures)
  *   sample              kept questions to read                   (--n 10, --level hard, --seed text)
  *   backup              the work folder into ~/Backups/lamma-bank (--label name)
  *
@@ -1138,6 +1138,8 @@ function parseArgs(argv: string[]): Args {
   const options: Record<string, string> = {};
   for (let i = 0; i < rest.length; i++) {
     if (!rest[i].startsWith('--')) slugs.push(rest[i]);
+    else if (rest[i] === '--no-new-pictures')
+      options['no-new-pictures'] = 'true';
     else if (rest[i + 1] && !rest[i + 1].startsWith('--'))
       options[rest[i].slice(2)] = rest[++i];
     else options[rest[i].slice(2)] = 'true';
@@ -2109,15 +2111,18 @@ function shipList(
   kept: Question[],
   ships: BankOwners,
   perLevel?: number,
+  noNewPictures = false,
 ): Question[] {
   const out: Question[] = [];
   for (const level of LEVELS) {
     const all = kept.filter((k) => k.level === level).sort(byId);
     const taken = all.filter((k) => ownsBankItem(ships, slug, k.id));
-    const fresh = all.filter((k) => !ownsBankItem(ships, slug, k.id));
+    const fresh = all.filter(
+      (k) => !ownsBankItem(ships, slug, k.id) && !(noNewPictures && k.picture),
+    );
     const size = perLevel
-      ? Math.max(taken.length, Math.min(perLevel, all.length))
-      : all.length;
+      ? Math.max(taken.length, Math.min(perLevel, taken.length + fresh.length))
+      : taken.length + fresh.length;
     let pictures = taken.filter((q) => q.picture).length;
     for (const q of fresh) {
       if (taken.length >= size) break;
@@ -2315,8 +2320,18 @@ function assemble(manifest: Manifest, args: Args): void {
     const whole = shipping(manifest, states, topic);
     const ok = !topic.into && !whole.waiting && whole.kept.length >= min;
     const list = ok
-      ? shipList(topic.slug, whole.kept, ships.ids, perLevel)
+      ? shipList(
+          topic.slug,
+          whole.kept,
+          ships.ids,
+          perLevel,
+          args.options['no-new-pictures'] === 'true',
+        )
       : whole.kept;
+    if (ok && list.length < min)
+      throw new Error(
+        `${topic.slug}: only ${list.length} questions can ship; minimum is ${min}`,
+      );
     const count = (pick: (q: Question) => boolean) =>
       LEVELS.map(
         (level) => list.filter((q) => q.level === level && pick(q)).length,
