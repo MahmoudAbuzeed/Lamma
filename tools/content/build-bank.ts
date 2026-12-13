@@ -57,6 +57,7 @@ import {
   assertBankIdsPreserved,
   assertUniqueBankOwners,
   bankExclusion,
+  bankOwner,
   BankOwners,
   ownsBankItem,
   registerBankOwner,
@@ -457,6 +458,7 @@ interface Asked {
   text: string;
   question: Set<string>;
   answer: Set<string>;
+  published: boolean;
 }
 
 /**
@@ -526,6 +528,7 @@ function loadAll(manifest: Manifest): All {
       text: `${question.q} → ${question.right}`,
       question: tokens(question.q),
       answer,
+      published: ownsBankItem(ships, bankOwner(manifest, slug), question.id),
     };
     const twin =
       [...answer]
@@ -542,7 +545,10 @@ function loadAll(manifest: Manifest): All {
       (byQuestionWord.get([...answer][0]) ?? []).find((other) =>
         mirrored(asked, other),
       );
-    if (ids.has(question.id) || twin) {
+    // Heuristic similarity cannot silently remove an existing published ID.
+    // Confirmed legacy repeats need explicit exclusions, as reader pairs do.
+    const publishedTwin = asked.published && twin?.published;
+    if (ids.has(question.id) || (twin && !publishedTwin)) {
       if (twin && process.env.BANK_SHOW_REPEATS)
         console.error(`${asked.text}\n   = ${twin.text}`);
       return repeat();

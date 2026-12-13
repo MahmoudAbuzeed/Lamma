@@ -48,6 +48,15 @@ lists every writer brief with no output yet.
 
 ## Status on 2026-12-13
 
+Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
+existing checks allow. Of 62 live banks, only general knowledge and world landmarks meet
+500 in every level. The current deficit is 55,401 accepted questions. The admin catalogue
+also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
+Three fresh worker contexts run in parallel. Ancient Egypt's `t4` first pass is complete;
+resume with modern Egypt, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
+are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
+
 **In the catalogue (this commit):**
 
 | Topic | Questions (E/M/H) | Short of 500 |
@@ -66,6 +75,7 @@ lists every writer brief with no output yet.
 | topic-europe | 1280 (391/405/484) | E+109, M+95, H+16 |
 | topic-americas-oceania | 1363 (461/402/500) | E+39, M+98 |
 | topic-rivers-mountains-seas | 1303 (425/405/473) | E+75, M+95, H+27 |
+| topic-ancient-egypt | 1280 (361/460/459) | E+139, M+40, H+41 |
 
 **In progress:**
 
@@ -73,7 +83,7 @@ lists every writer brief with no output yet.
   ownership as bank-specific and stops before writing if an unexcluded shipped ID is lost.
   Fifteen duplicate memberships have explicit bank-scoped exclusions; the earliest shipped
   copy remains in each canonical bank. All 66 existing global exclusions are unchanged.
-  The 62 banks now contain **38,157 globally unique question IDs** (39,132 catalogue items
+  At that repair checkpoint the 62 banks contained **38,157 globally unique question IDs** (39,132 catalogue items
   including hand-made quizzes). All earlier unique IDs survive somewhere in their canonical
   bank; no hand-made quiz or Quran text changed. Local seed verification preserves all old
   published records, identities and curator status; reseeding changes nothing.
@@ -121,9 +131,18 @@ lists every writer brief with no output yet.
   checks 5; 19 checked reserves remain. All 400 earlier IDs remain; its one duplicate copy
   is explicitly excluded in favor of the USA bank. Twenty-two earlier questions receive
   only approved difficulty calibration. Easy/medium top-ups and pictures remain.
-- **The phase-1 queue continues with** `topic-ancient-egypt`, starting with its missing
-  `t4` writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
-  No further writers started during the seed/release repair.
+- **Ancient Egypt:** first pass complete: 1,280 (361/460/459), +942 from 1,241 drafts.
+  Drops: 197 repeats, 72 checking failures, 29 policy failures and one unusable draft; no
+  reserves. All 338 original IDs remain, with only 11 approved level calibrations. A guard
+  caught an older museum-location question displaced by a later landmarks question asking
+  the fact in reverse. The later copy has an explicit bank-scoped exclusion; a checked HARD
+  text reserve keeps landmarks at 500 per level with the same 188 pictures. Repeat rules
+  are unchanged. The policy patch adds 67 approvals and preserves all older entries. Local
+  seed/history/idempotence checks pass for both banks. The current catalogue has 39,099
+  bank questions (40,074 items including fixed quizzes).
+- **The phase-1 queue continues with** `topic-modern-egypt` and its missing
+  writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
+  No further writer group starts until the preceding group passes its topic gates and backup.
 
 **Not started:** every other live topic. Each has its phase-1 writer briefs prepared (about 24
 each); `status.js --todo` gives the current remaining queue.
@@ -175,6 +194,17 @@ the web. Up to about 20 agents ran at once.
 
 An output counts as done when its file exists and parses as JSON. A writer cut off mid-job
 usually wrote nothing, so run it again.
+
+A preflight found 40 old published-question pairs matched by the text heuristic. Independent
+review classified 33 as the same fact, six as distinct and one as an overbroad religious-history
+claim requiring the precise wording. The source now protects already shipped IDs against
+heuristic similarity; it leaves `sameAsk`/`mirrored` and all fresh-candidate rules unchanged.
+Six regressions cover existing distinct events, new repeats, explicit exclusions, folded
+ownership and ID collisions. Global preservation preflight now reports zero missing IDs.
+Before finalizing later topics, review `.data/bank/run/published-pair-canonical-plan-20261213.json`:
+apply confirmed removals explicitly to their owning bank and rebuild it through scratch;
+never discard the six distinct pairs. Keep any earliest-copy exception and its source reason
+in the manifest. No legacy-pair plans beyond the Turin museum correction have been applied yet.
 
 ## Per-topic pipeline
 
@@ -239,6 +269,10 @@ Fold groups (`into`):
 
 The box release runs `node dist/prisma/tasks/verify-catalog.js` after startup. This is
 read-only: it compares every current published bank document, count and draw setting with
-the catalogue inside the image and fails the release check on a missing, duplicate or stale
+the effective catalogue inside the image, including `CatalogQuestionEdit` rows and fails the release check on a missing, duplicate or stale
 bank. Locally use `npm run db:catalog:verify` against the intended database. Container
 startup still runs migrations and the normal seed; the verifier does not seed or modify data.
+
+Question-level admin edits and removals are preserved by the current seed and verifier.
+The gap report counts versioned files; also verify effective per-level counts on release.
+Do not undo an admin removal just to reach the question target.

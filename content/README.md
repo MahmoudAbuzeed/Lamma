@@ -264,3 +264,6 @@ change brings back questions no checker has seen, and `assemble` holds a topic u
 Shipped status belongs to an ID in its actual bank. A fresh batch in another topic cannot
 inherit it by using the same ID. Assembly stops before writing a bank if an unexcluded
 shipped ID is missing; both catalogue tests and the seed reject IDs shared by topic banks.
+A text-similarity match between two already shipped IDs keeps both pending an explicit
+exclusion; it cannot silently delete history. Confirmed legacy repeats are removed by a
+reasoned bank exclusion. The matching rules for fresh questions stay the same.

@@ -523,6 +523,7 @@
     {
       "slug": "topic-world-landmarks",
       "exclude": {
+        "q22fae08aef74": "Duplicate museum-location fact asked in reverse: keep the earlier shipped q3c912cb4dea9 in topic-ancient-egypt (028e9a8); remove only this later copy (82ecb7e).",
         "q7f59a11cf977": "Duplicate question: keep the earliest shipped copy in topic-strange-facts (028e9a8); remove only this bank copy."
       },
       "title": "معالم وعجايب العالم",
