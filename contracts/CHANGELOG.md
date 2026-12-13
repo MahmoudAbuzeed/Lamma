@@ -3,6 +3,22 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.30.0 (2026-12-13)
+Admin routes only: how much content Lamma holds and how it divides. Nothing the app calls
+changes; a client that knows 0.29 keeps working.
+
+- `GET /admin/content/stats` counts what players get (published versions, the admins' changes
+  included). `catalog`: `quizzes`, `topics` (question banks), `questions`, `levels` (`EASY`,
+  `MEDIUM`, `HARD`; expert content counts as hard), `topicBanks` and `fixedQuizzes` (each
+  `quizzes`, `questions`), `pictures` (questions that show one), `edited` and `removed` (by an
+  admin); `byLanguage`, `byFormat` and `byAnswerType` (`input.kind`), largest first;
+  `byCategory`, every category in its order with its `subcategories` (each `quizzes`, `topics`,
+  `questions`, `levels`; a last row with a null id for quizzes filed under none); `byQuiz`, each
+  catalogue quiz with `slug`, `lang`, `format`, `status`, `topic`, `drawCount`, `categoryId`,
+  `subcategoryId`, `questions`, `levels`, `pictures`, `edited`, `removed` and `plays`, most
+  questions first. `outsideCatalog`: the published quizzes outside it (`quizzes`, `questions`,
+  `aiMade`, `bySource` house / ai / players, `byStatus`).
+
 ## 0.29.0 (2026-12-13)
 Admin routes only: catalogue questions are found, rewritten and taken out from the admin pages.
 Nothing the app calls changes; a client that knows 0.28 keeps working.

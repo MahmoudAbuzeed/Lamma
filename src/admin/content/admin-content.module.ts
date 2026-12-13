@@ -11,18 +11,22 @@ import { AdminMediaService } from './admin-media.service';
 import { AdminQuestionController } from './admin-question.controller';
 import { AdminQuestionService } from './admin-question.service';
 import { CatalogFiles } from './catalog-files';
+import { AdminContentStatsController } from './admin-content-stats.controller';
+import { AdminContentStatsService } from './admin-content-stats.service';
 
-/** Quizzes, house packs, catalogue questions, studio helpers and uploads for the admin pages. */
+/** Quizzes, house packs, catalogue questions and their counts, studio helpers and uploads for the admin pages. */
 @Module({
   imports: [QuizModule, CurationModule, StudioModule, MediaModule, AdminModule],
   controllers: [
     AdminQuizController,
     AdminQuestionController,
+    AdminContentStatsController,
     AdminStudioController,
   ],
   providers: [
     AdminQuizService,
     AdminQuestionService,
+    AdminContentStatsService,
     AdminMediaService,
     CatalogFiles,
   ],

@@ -85,6 +85,10 @@ apart from the one file that reads the Quran text; it is not ported: the app rea
   (`/admin/questions`): each change is a `CatalogQuestionEdit` row that publishes the quiz's next
   version and that the seed applies over the files, under one advisory lock per slug
   (`src/catalog/catalog-publish.ts`, `src/catalog/question-edits.ts`).
+  `GET /admin/content/stats` counts the content from the published versions (catalogue by
+  category, topic, level, language, format and answer type; the quizzes outside it by source and
+  status), adding up in `src/admin/content/content-stats.ts` (pure); about 70 ms over the whole
+  catalogue, so it is read live.
 - A question bank ("topic") is a catalogue quiz with `Quiz.drawCount` set: its document is a pool
   of text-only multiple-choice questions (`itemCount`), and a play is one round of `drawCount`
   of them. `bank-draw.ts` (pure) deals a round: questions the player was never dealt first, then

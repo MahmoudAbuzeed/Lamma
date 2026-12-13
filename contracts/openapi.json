@@ -5808,6 +5808,41 @@
         ]
       }
     },
+    "/api/admin/content/stats": {
+      "get": {
+        "operationId": "AdminContentStatsController_stats",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "How many questions the catalogue holds, by category, topic, level, language, format and answer type; and the quizzes outside it",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/admin/studio/imports/parse": {
       "post": {
         "operationId": "AdminStudioController_parse",
