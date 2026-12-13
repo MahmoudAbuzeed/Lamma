@@ -1,13 +1,16 @@
 import { PickType, QuizFormat, QuizStatus } from '@prisma/client';
-import { Transform } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   IsArray,
   IsEnum,
   IsIn,
+  IsInt,
   IsOptional,
   IsString,
   IsUUID,
+  Max,
   MaxLength,
+  Min,
   ValidateIf,
 } from 'class-validator';
 import { IsLocale } from '../../../i18n';
@@ -70,6 +73,14 @@ export class AdminQuizListQuery {
   @IsOptional()
   @IsString()
   cursor?: string;
+
+  /** Rows a page, 30 when absent: the whole catalogue (about 120) fits in one page of 200. */
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(200)
+  limit?: number;
 }
 
 export const ADMIN_PUBLISH_STATUSES = [

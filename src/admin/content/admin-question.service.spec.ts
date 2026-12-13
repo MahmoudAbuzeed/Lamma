@@ -6,6 +6,7 @@ import { JsonSchemaService } from '../../common/schema/json-schema.service';
 import type { Item } from '../../quiz/quiz-document';
 import { AdminQuestionService } from './admin-question.service';
 import { CatalogFiles } from './catalog-files';
+import { indexQuestions, type IndexedQuiz } from './catalog-index';
 
 const SLUG = 'topic-spec';
 const LEVELS = ['EASY', 'EASY', 'MEDIUM', 'MEDIUM', 'HARD'] as const;
@@ -23,10 +24,28 @@ const question = (i: number, text = `السؤال رقم ${i}؟`): Item => ({
 
 const ITEMS = Array.from({ length: 32 }, (_, i) => question(i));
 
+/** The spec bank as the catalogue index holds it. */
+const indexed = (items: Item[], version = 3): IndexedQuiz => ({
+  id: 'quiz-1',
+  title: 'Spec bank',
+  slug: SLUG,
+  lang: 'ar-EG',
+  format: 'MULTIPLE_CHOICE',
+  status: 'LAB',
+  drawCount: 10,
+  difficulty: 'MEDIUM',
+  categoryId: null,
+  subcategoryId: null,
+  plays: 0,
+  publishedVersion: version,
+  questions: indexQuestions(items, 'MEDIUM'),
+});
+
 describe('AdminQuestionService', () => {
   let root: string;
   let prisma: ReturnType<typeof makePrisma>;
   let audit: { log: jest.Mock };
+  let index: { quizzes: jest.Mock; items: jest.Mock };
   let svc: AdminQuestionService;
   let rows: any[];
   let published: unknown;
@@ -103,12 +122,14 @@ describe('AdminQuestionService', () => {
       mediaAsset: { findMany: jest.fn().mockResolvedValue([]) },
     });
     audit = { log: jest.fn() };
+    index = { quizzes: jest.fn().mockResolvedValue([]), items: jest.fn() };
     svc = new AdminQuestionService(
       prisma as never,
       audit as never,
       { urlFor: jest.fn().mockResolvedValue('') } as never,
       new JsonSchemaService(),
       CatalogFiles.at(root),
+      index as never,
     );
   });
 
@@ -275,53 +296,92 @@ describe('AdminQuestionService', () => {
   });
 
   describe('search', () => {
-    it('reads published questions with their edits and pictures', async () => {
-      (prisma.$queryRaw as jest.Mock)
-        .mockResolvedValueOnce([
-          {
-            quizId: 'quiz-1',
-            quizTitle: 'Spec bank',
-            slug: SLUG,
-            format: 'MULTIPLE_CHOICE',
-            drawCount: 10,
-            item: { ...ITEMS[1], prompt: { kind: 'image', mediaId: 'p1' } },
-            index: 1,
-            total: 1,
-          },
-        ])
-        .mockResolvedValueOnce([
-          {
-            quizId: 'quiz-1',
-            media: [{ id: 'p1', assetId: 'cat-commons-x', kind: 'image' }],
-          },
-        ]);
-      (prisma.catalogQuestionEdit.findMany as jest.Mock).mockResolvedValueOnce([
+    /** The index answers with [items]; reading the page's questions gives them back. */
+    const serve = (items: Item[]) => {
+      index.quizzes.mockResolvedValue([indexed(items)]);
+      index.items.mockImplementation(
+        (refs: Array<{ quizId: string; index: number }>) =>
+          Promise.resolve(
+            new Map(
+              refs.map((r) => [`${r.quizId}/${r.index}`, items[r.index]]),
+            ),
+          ),
+      );
+    };
+
+    it('filters the index by words, level and edits, and reads only the page', async () => {
+      const items = ITEMS.map((it, i) =>
+        i === 4
+          ? {
+              ...it,
+              prompt: {
+                kind: 'image' as const,
+                mediaId: 'p1',
+                text: it.prompt.text,
+              },
+            }
+          : it,
+      );
+      serve(items);
+      (prisma.$queryRaw as jest.Mock).mockResolvedValueOnce([
         {
-          slug: SLUG,
-          itemId: 'q1',
-          removed: false,
-          item: ITEMS[1],
-          original: ITEMS[1],
-          policyKept: [],
-          reason: null,
-          updatedAt: new Date(),
-          editedBy: null,
+          quizId: 'quiz-1',
+          media: [{ id: 'p1', assetId: 'cat-commons-x', kind: 'image' }],
         },
       ]);
+      (prisma.catalogQuestionEdit.findMany as jest.Mock)
+        // The rewritten questions…
+        .mockResolvedValueOnce([
+          { slug: SLUG, itemId: 'q4' },
+          { slug: SLUG, itemId: 'q9' },
+        ])
+        // …and the page's edits.
+        .mockResolvedValueOnce([
+          {
+            slug: SLUG,
+            itemId: 'q4',
+            removed: false,
+            item: ITEMS[4],
+            original: ITEMS[4],
+            policyKept: [],
+            reason: null,
+            updatedAt: new Date(),
+            editedBy: null,
+          },
+        ]);
       (prisma.mediaAsset.findMany as jest.Mock).mockResolvedValueOnce([
         { id: 'cat-commons-x', s3Key: 'k', variants: { '800': 'k800' } },
       ]);
       const res = await svc.search({
-        q: 'سؤال',
+        q: 'السُّؤال رقم 4',
         difficulty: 'HARD',
         state: 'edited',
       });
       expect(res).toMatchObject({ total: 1, page: 0, pageSize: 30 });
+      expect(index.items).toHaveBeenCalledWith([
+        { quizId: 'quiz-1', version: 3, index: 4 },
+      ]);
       expect(res.items[0]).toMatchObject({
+        index: 4,
         bank: true,
         pictures: [{ id: 'p1', assetId: 'cat-commons-x', url: null }],
         edit: { setAside: true },
       });
+    });
+
+    it('pages what matches, finds a question by its id and keeps to one quiz', async () => {
+      serve(ITEMS);
+      const second = await svc.search({ page: 1 });
+      expect(second).toMatchObject({ total: 32, page: 1 });
+      expect(second.items.map((q) => q.item.id)).toEqual(['q30', 'q31']);
+      expect(
+        (await svc.search({ q: 'q7' })).items.map((q) => q.item.id),
+      ).toEqual(['q7']);
+      expect(await svc.search({ quizId: 'other' })).toMatchObject({
+        items: [],
+        total: 0,
+      });
+      expect(prisma.$queryRaw).not.toHaveBeenCalled();
     });
 
     it('filters removed questions by quiz, level and words', async () => {

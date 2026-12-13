@@ -105,15 +105,16 @@ export class AdminQuizService {
           ? [{ updatedAt: 'desc' }, { id: 'asc' }]
           : [{ createdAt: 'desc' }, { id: 'asc' }];
 
+    const limit = q.limit ?? PAGE;
     const rows = await this.prisma.quiz.findMany({
       where: and.length ? { AND: and } : {},
       orderBy,
-      take: PAGE + 1,
+      take: limit + 1,
       ...(q.cursor && { cursor: { id: q.cursor }, skip: 1 }),
       select: ROW_SELECT,
     });
-    const hasMore = rows.length > PAGE;
-    const page = hasMore ? rows.slice(0, PAGE) : rows;
+    const hasMore = rows.length > limit;
+    const page = hasMore ? rows.slice(0, limit) : rows;
     return {
       items: page.map((r) => this.row(r)),
       nextCursor: hasMore ? page[page.length - 1].id : null,

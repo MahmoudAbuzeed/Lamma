@@ -47,12 +47,11 @@ import type { Item, QuizDocument } from '../../quiz/quiz-document';
 import { catalogSlugOf } from './admin-quiz.service';
 import { CatalogFiles } from './catalog-files';
 import {
-  foldSearch,
-  foldSql,
-  ITEM_TEXT_SQL,
-  itemText,
-  likeAnywhere,
-} from './question-search';
+  CatalogIndex,
+  type IndexedQuestion,
+  type IndexedQuiz,
+} from './catalog-index';
+import { foldSearch, itemText } from './question-search';
 import type {
   AdminQuestionSearchQuery,
   QuestionState,
@@ -133,7 +132,6 @@ interface LiveRow {
   drawCount: number | null;
   item: Item;
   index: number;
-  total: number;
 }
 
 const asEdit = (row: {
@@ -162,6 +160,7 @@ export class AdminQuestionService {
     private readonly media: MediaService,
     private readonly schema: JsonSchemaService,
     private readonly files: CatalogFiles,
+    private readonly index: CatalogIndex,
   ) {}
 
   // ─── Search ───────────────────────────────────────────────────────
@@ -176,49 +175,54 @@ export class AdminQuestionService {
     return { ...result, page, pageSize: PAGE };
   }
 
+  /**
+   * The questions players get, from the in-memory index (filtered and paged
+   * there); only the page's questions are read from their documents.
+   */
   private async searchLive(
     query: AdminQuestionSearchQuery,
     state: QuestionState,
     page: number,
   ) {
     const term = searchTerm(query.q, 200);
-    const where: Prisma.Sql[] = [];
-    if (query.difficulty)
-      where.push(
-        Prisma.sql`difficulty = ANY(${contentDifficultiesFor(query.difficulty)})`,
-      );
-    if (term)
-      where.push(
-        Prisma.sql`(item->>'id' = ${term} OR ${foldSql(ITEM_TEXT_SQL)} LIKE ${likeAnywhere(term)})`,
-      );
-    if (state === 'edited')
-      where.push(Prisma.sql`EXISTS (
-        SELECT 1 FROM "CatalogQuestionEdit" ce
-        WHERE ce.slug = items.slug AND ce."itemId" = items.item->>'id' AND NOT ce.removed)`);
-
-    const rows = await this.prisma.$queryRaw<LiveRow[]>`
-      WITH quizzes AS (
-        SELECT q.id, q.title, q.format, q."drawCount", q.difficulty, q."publishedVersion",
-          (SELECT substr(t, ${CATALOG_TAG_PREFIX.length + 1}::int) FROM unnest(q.tags) AS t
-            WHERE t LIKE ${`${CATALOG_TAG_PREFIX}%`} LIMIT 1) AS slug
-        FROM "Quiz" q
-        WHERE q.status <> 'REMOVED' AND q."publishedVersion" > 0
-          AND EXISTS (SELECT 1 FROM unnest(q.tags) AS t WHERE t LIKE ${`${CATALOG_TAG_PREFIX}%`})
-          ${query.quizId ? Prisma.sql`AND q.id = ${query.quizId}` : Prisma.empty}
-      ), items AS (
-        SELECT z.id AS "quizId", z.title AS "quizTitle", z.slug, z.format, z."drawCount",
-          e.item, (e.idx - 1)::int AS "index",
-          COALESCE(e.item->>'difficulty', z.difficulty::text) AS difficulty
-        FROM quizzes z
-        JOIN "QuizVersion" v ON v."quizId" = z.id AND v.version = z."publishedVersion"
-        CROSS JOIN LATERAL jsonb_array_elements(v.doc->'items') WITH ORDINALITY AS e(item, idx)
-      )
-      SELECT "quizId", "quizTitle", slug, format, "drawCount", item, "index",
-        count(*) OVER()::int AS total
-      FROM items
-      ${where.length ? Prisma.sql`WHERE ${Prisma.join(where, ' AND ')}` : Prisma.empty}
-      ORDER BY "quizTitle", "quizId", "index"
-      LIMIT ${PAGE} OFFSET ${page * PAGE}`;
+    const folded = term ? foldSearch(term) : '';
+    const [quizzes, edited] = await Promise.all([
+      this.index.quizzes(),
+      state === 'edited' ? this.editedKeys() : null,
+    ]);
+    const found: Array<{ quiz: IndexedQuiz; question: IndexedQuestion }> = [];
+    for (const quiz of quizzes) {
+      if (query.quizId && quiz.id !== query.quizId) continue;
+      for (const question of quiz.questions) {
+        if (query.difficulty && question.level !== query.difficulty) continue;
+        if (edited && !edited.has(`${quiz.slug}/${question.id}`)) continue;
+        if (term && question.id !== term && !question.text.includes(folded))
+          continue;
+        found.push({ quiz, question });
+      }
+    }
+    const pageRows = found.slice(page * PAGE, (page + 1) * PAGE);
+    const items = await this.index.items(
+      pageRows.map((r) => ({
+        quizId: r.quiz.id,
+        version: r.quiz.publishedVersion,
+        index: r.question.index,
+      })),
+    );
+    const rows: LiveRow[] = [];
+    for (const { quiz, question } of pageRows) {
+      const item = items.get(`${quiz.id}/${question.index}`);
+      if (item)
+        rows.push({
+          quizId: quiz.id,
+          quizTitle: quiz.title,
+          slug: quiz.slug,
+          format: quiz.format,
+          drawCount: quiz.drawCount,
+          item,
+          index: question.index,
+        });
+    }
 
     const [edits, media] = await Promise.all([
       this.editsFor(rows.map((r) => ({ slug: r.slug, itemId: r.item.id }))),
@@ -246,8 +250,17 @@ export class AdminQuestionService {
           edit: edit ? this.editView(edit, r.item, media.get(r.quizId)) : null,
         };
       }),
-      total: rows[0]?.total ?? 0,
+      total: found.length,
     };
+  }
+
+  /** `slug/itemId` of every question an admin rewrote (a few hundred at most). */
+  private async editedKeys(): Promise<Set<string>> {
+    const rows = await this.prisma.catalogQuestionEdit.findMany({
+      where: { removed: false },
+      select: { slug: true, itemId: true },
+    });
+    return new Set(rows.map((r) => `${r.slug}/${r.itemId}`));
   }
 
   /** Questions taken out: a few hundred rows at most, filtered here. */

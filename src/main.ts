@@ -127,6 +127,10 @@ export function configureApp(app: NestExpressApplication): RedisIoAdapter {
   app.enableCors({
     origin: corsOrigins ? corsOrigins.split(',').map((s) => s.trim()) : true,
     credentials: true,
+    // Browsers ask before every cross-site call with a bearer token (the
+    // Architecto admin pages); without this they forget the answer after 5 s,
+    // doubling the round trips. Chrome keeps it at most 2 h.
+    maxAge: 7200,
   });
 
   const ioAdapter = new RedisIoAdapter(app, app.get(RedisService));

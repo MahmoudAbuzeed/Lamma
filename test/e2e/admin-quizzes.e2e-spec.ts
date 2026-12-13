@@ -246,6 +246,19 @@ describe('admin quizzes and house packs (e2e)', () => {
     expectCode(await as().get('/admin/quizzes?status=NOPE'), 400);
   });
 
+  it('serves pages of the size asked, up to 200', async () => {
+    const one = await as().get('/admin/quizzes?limit=1');
+    expect(one.status).toBe(200);
+    expect(one.body.items).toHaveLength(1);
+    expect(one.body.nextCursor).toBe(one.body.items[0].id);
+    const next = await as().get(
+      `/admin/quizzes?limit=1&cursor=${one.body.nextCursor}`,
+    );
+    expect(next.body.items[0].id).not.toBe(one.body.items[0].id);
+    expectCode(await as().get('/admin/quizzes?limit=201'), 400);
+    expectCode(await as().get('/admin/quizzes?limit=0'), 400);
+  });
+
   describe('studio helpers', () => {
     it('turns pasted lines into a document', async () => {
       const parsed = await as().post('/admin/studio/imports/parse', {

@@ -11,6 +11,7 @@ import { AdminMediaService } from './admin-media.service';
 import { AdminQuestionController } from './admin-question.controller';
 import { AdminQuestionService } from './admin-question.service';
 import { CatalogFiles } from './catalog-files';
+import { CatalogIndex } from './catalog-index';
 import { AdminContentStatsController } from './admin-content-stats.controller';
 import { AdminContentStatsService } from './admin-content-stats.service';
 
@@ -29,6 +30,7 @@ import { AdminContentStatsService } from './admin-content-stats.service';
     AdminContentStatsService,
     AdminMediaService,
     CatalogFiles,
+    CatalogIndex,
   ],
 })
 export class AdminContentModule {}

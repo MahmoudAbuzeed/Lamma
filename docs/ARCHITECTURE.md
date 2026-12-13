@@ -87,8 +87,13 @@ apart from the one file that reads the Quran text; it is not ported: the app rea
   (`src/catalog/catalog-publish.ts`, `src/catalog/question-edits.ts`).
   `GET /admin/content/stats` counts the content from the published versions (catalogue by
   category, topic, level, language, format and answer type; the quizzes outside it by source and
-  status), adding up in `src/admin/content/content-stats.ts` (pure); about 70 ms over the whole
-  catalogue, so it is read live.
+  status), adding up in `src/admin/content/content-stats.ts` (pure). Both it and the question
+  search read `CatalogIndex` (`src/admin/content/catalog-index.ts`): each published catalogue
+  question's id, place, level, answer type, picture and folded text, about 15 MB per API
+  instance, built on the first read (about 0.6 s) and kept per published version; every read
+  checks the versions with one small query and re-reads only documents published since, so an
+  admin's change or a deploy shows at once on every instance. Only the shown page's questions are
+  read from their documents.
 - A question bank ("topic") is a catalogue quiz with `Quiz.drawCount` set: its document is a pool
   of text-only multiple-choice questions (`itemCount`), and a play is one round of `drawCount`
   of them. `bank-draw.ts` (pure) deals a round: questions the player was never dealt first, then

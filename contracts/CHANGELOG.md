@@ -3,6 +3,16 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.31.0 (2026-12-13)
+Admin routes only; nothing the app calls changes.
+
+- `GET /admin/quizzes` takes `limit` (1 to 200, 30 when absent): the whole catalogue comes in
+  one page (`source=catalog&limit=200`).
+- `GET /admin/questions` and `GET /admin/content/stats` answer as before, from an in-memory
+  index of the published catalogue (a search took about 300 ms of database time, now a few
+  milliseconds). Questions are ordered by quiz title as Arabic sorts it, then by their place.
+- CORS preflight answers carry `Access-Control-Max-Age: 7200`.
+
 ## 0.30.0 (2026-12-13)
 Admin routes only: how much content Lamma holds and how it divides. Nothing the app calls
 changes; a client that knows 0.29 keeps working.
