@@ -69,6 +69,12 @@ Tests, three layers, all in CI:
   (`workerIdleMemoryLimit` in `test/jest-e2e.json`). In one process every suite's app stays in
   memory (45 to 70 MB each), and the whole run passes the 2 GB heap of the CI runner, so
   `npm run test:e2e` must not get `--runInBand` back; a single file may still be run with it.
+- **CI runs none of this for a content-only push.** A push whose changes since the last commit
+  CI passed on `main` are all under `content/` or in `docs/BANK_RUN.md` (a question-bank commit)
+  ends green in under a minute and deploys, so its green run says nothing about the bank: a
+  bank is checked by the bank run before it commits and by `verify-catalog` at the release
+  (the deploy turns red; the API keeps serving the catalogue it had). The decision is the
+  `scope` step in `ci.yml`, and every later step carries its `if`.
 
 `tools/smoke-real-services.ts` needs real keys in the API's environment and is run by the user.
 `npm run ref:play` is the mobile developer's reference client (not run in CI; the e2e suite
