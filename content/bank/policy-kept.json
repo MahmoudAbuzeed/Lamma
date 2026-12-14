@@ -1,4 +1,12 @@
 {
+  "topic-egyptian-cinema": {
+    "q2917db7a5b4a": {"hits": ["other_religion:الدير", "other_religion:دير"], "why": "The options are archaeological place names"},
+    "q8a2b7422aecf": {"hits": ["other_god:الأسطورة"], "why": "series title, not a deity"},
+    "q93dd7a4dd5dd": {"hits": ["other_religion:بدير"], "why": "a surname"},
+    "qa4e6d0e4cc68": {"hits": ["other_religion:الدير"], "why": "Deir el-Bahari is a place name"},
+    "qb1b6f2dc8f51": {"hits": ["other_religion:بدير"], "why": "a surname"},
+    "qfeccadd77369": {"hits": ["other_religion:بدير"], "why": "a surname"}
+  },
   "topic-technology": {
     "q00e03231d939": {"hits": ["other_god:أوليمبوس"], "why": "brand name, not a deity"}
   },
