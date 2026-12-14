@@ -217,6 +217,7 @@
     "qfd2025d4cc36": {"hits":["other_religion:معبد"],"why":"a number"}
   },
   "topic-animals": {
+    "qc9de541d3e06": {"hits": ["other_religion:الراهب"], "why": "animal name only"},
     "q004e18e6120a": {"hits":["other_religion:الأسقف"],"why":"a ceiling, not a bishop"}
   },
   "topic-arab-world": {
@@ -561,6 +562,8 @@
     "q20d9bfdf2ba9": {"hits":["other_god:أسطورية"],"why":"fruit type"}
   },
   "topic-nature": {
+    "qb6b02d19ba73": {"hits": ["other_religion:كالدير", "other_religion:كالدير"], "why": "a place name"},
+    "qf2943674025e": {"hits": ["other_religion:كنيسة"], "why": "where the church stands"},
     "q46ceb9a4816c": {"hits":["other_religion:والمعابد"],"why":"a wood and its origin"}
   },
   "topic-olympics-sports": {

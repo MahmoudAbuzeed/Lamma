@@ -28,6 +28,8 @@ the approved phases.
   material supports it). Keep believable options and the assigned difficulty. No invented
   anecdotes or forced jokes; religious topics remain respectful. This applies to unfinished
   and future writer briefs from 2026-12-14, without rewriting completed outputs.
+  Humour belongs in the true fact; all three wrong choices must stay believable. Blind
+  checkers explicitly reject absurd options, mismatched categories and giveaway wording.
 - **Stop execution at 95% of the weekly usage limit** (updated by Mahmoud on 2026-12-08):
   start no new writer, checker or reader, stop active bank jobs, save a checkpoint and report.
 
@@ -55,14 +57,14 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 62 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 48,770 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 48,087 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. The human body's first pass is complete;
-resume with animals, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. Nature's first pass is complete;
+resume with physics and chemistry, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the two applicable banks not yet live, the deficit is 51,770; their rows are in
-`p1-all-topic-gaps-20261213.json`. Current totals: 45,708 bank questions, 46,683 catalogue items.
+Including the two applicable banks not yet live, the deficit is 51,087; their rows are in
+`p1-all-topic-gaps-20261213.json`. Current totals: 46,391 bank questions, 47,366 catalogue items.
 These are file counts. Production readback for `4df2e6c` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
@@ -93,6 +95,8 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
 | topic-inventions | 1099 (375/368/356) | E+125, M+132, H+144 |
 | topic-space | 1160 (376/363/421) | E+124, M+137, H+79 |
 | topic-human-body | 1122 (369/363/390) | E+131, M+137, H+110 |
+| topic-animals | 602 (183/192/227) | E+317, M+308, H+273 |
+| topic-nature | 816 (216/307/293) | E+284, M+193, H+207 |
 
 **In progress:**
 
@@ -224,7 +228,23 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
   edits. One additive policy approval covers a wrist-flexion word. Media build has zero
   failures, policy scan zero certain/open hits and 215 catalogue tests pass. Isolated seed
   preserves prior published questions and all bank identities; a second seed is unchanged.
-- **The phase-1 queue continues with** `topic-animals` and its missing
+- **Animals:** first pass complete: 602 (183/192/227), +268 from 1,217 drafts.
+  Drops: eight unusable, 114 repeats, 827 checking failures and no policy failures; no reserves
+  or exclusions. An extra fresh blind review rejected giveaway distractors after the initial
+  scratch pass; all drafts and earlier verdicts remain unchanged. Future text and picture
+  checkers now explicitly enforce believable wrong options. All 334 earlier IDs remain,
+  with ten approved level calibrations and no other edits. One additive policy approval
+  covers an animal name. Media build has zero failures, policy scan zero certain/open hits
+  and 215 catalogue tests pass. Isolated seed preserves prior published questions and all
+  bank identities; a second seed is unchanged.
+- **Nature:** first pass complete: 816 (216/307/293), +415 from 1,255 drafts.
+  Drops: 33 unusable, 198 repeats, 609 checking failures and no policy failures; no reserves
+  or exclusions. All 401 earlier IDs remain, with 27 approved level calibrations and no
+  other edits. Two additive policy approvals cover a facility name and a church as a place.
+  Media build has zero failures, policy scan zero certain/open hits and 215 catalogue tests
+  pass. Isolated seed preserves prior published questions and all bank identities; a second
+  seed is unchanged.
+- **The phase-1 queue continues with** `topic-physics-chemistry` and its missing
   writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 
@@ -342,6 +362,8 @@ checking; valid rows in the same JSON file are retained. A writer file with only
 wrong levels, malformed JSON and checker audit failures still stop or retry as before.
 `--no-new-pictures` preserves shipped pictures and fills from checked text while new picture
 candidates wait for the image track and upload.
+Writer and checker briefs are self-contained: use their own inputs, not memories, old run
+logs or other jobs' outputs.
 It stops at scratch assembly: inspect the existing IDs and read the additive policy diff,
 then complete steps 6–11. Full pre-commit checks may cover a batch of completed topics;
 the per-topic content checks, seed verification and backups still run for every topic.
@@ -378,6 +400,6 @@ Do not undo an admin removal just to reach the question target.
 Production confirmation remains pending. CI for `2b27a46` failed and its deployment was
 skipped; earlier releases were blocked before tests by GitHub account billing or spending
 limits. The last verified production count is 39,887 effective bank questions from `4df2e6c`.
-The pushed catalogue at `d6dfbb4` contains 44,982 questions, including upstream `e535285`;
-this human body batch adds another 726 locally. Verify the latest CI and effective seed counts
+The pushed catalogue at `80af639` contains 45,708 questions, including upstream `3dd804e`;
+this animals and nature batch adds another 683 locally. Verify the latest CI and effective seed counts
 before claiming these file counts are live.

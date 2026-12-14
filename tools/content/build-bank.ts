@@ -850,7 +850,7 @@ interface WriterOptions {
   examples?: Question[];
 }
 
-const ENTERTAINMENT_RULES = `Lamma is an entertainment game. Where the topic allows, include a mix of amusing real facts, unexpected everyday details and playful questions in natural Egyptian-readable Arabic. Aim for roughly one in five questions to have that appeal when certain facts support it. Let the fact provide the humour; never invent a story, use a rumour or force a joke to reach a quota. Keep the assigned difficulty and believable same-kind options. A short surprising detail in "fact" is welcome. Avoid ridicule, stereotypes and jokes about religion, tragedy or suffering; keep religious topics respectful.`;
+const ENTERTAINMENT_RULES = `Lamma is an entertainment game. Where the topic allows, include a mix of amusing real facts, unexpected everyday details and playful questions in natural Egyptian-readable Arabic. Aim for roughly one in five questions to have that appeal when certain facts support it. Let the fact provide the humour; never invent a story, use a rumour or force a joke to reach a quota. Keep the assigned difficulty and believable same-kind options. Never use joke answers, imaginary anatomy or impossible mechanisms as wrong choices. If the question narrows a category, all four choices must fit it: a bird-of-prey question must not put one eagle beside a duck, canary and pigeon. Avoid a defining word in an answer that simply repeats the clue. A short surprising detail in "fact" is welcome. Avoid ridicule, stereotypes and jokes about religion, tragedy or suffering; keep religious topics respectful.`;
 
 function writerBrief(
   topic: Topic,
@@ -880,6 +880,7 @@ ${examples.map((e) => `- ${e.q} → ${e.right}`).join('\n')}
 `
     : '';
   return `You are writing trivia questions for Lamma, an Arabic trivia game played mostly by Egyptians.
+This brief is self-contained. Do not read old memories, run logs or other jobs' outputs. Previous questions you need to avoid are included in this brief.
 
 Topic: ${topic.title}
 Your part of the topic, and nothing outside it: ${scope}
@@ -930,6 +931,7 @@ function checkerBrief(
   y: string,
 ): string {
   return `You are checking questions for an Arabic trivia game. A wrong answer shown to players is far worse than a good question dropped, so be strict. Work in two steps, in this order.
+This brief is self-contained. Do not read memories, run logs, the catalogue or other jobs' inputs or outputs. Use this brief and its specified input files.
 
 Step 1: answer without the key.
 For an auditable order, read the input files with separate shell cat calls and write each output using its literal path. Finish the blind file before reading the key; never rewrite the blind file after seeing the key.
@@ -950,6 +952,7 @@ ${y}
 as one JSON array with an entry for every question:
 [{"n": 1, "key_ok": true, "fact_ok": true}]
 - "key_ok": false when the marked option is wrong, when you are not confident it is right, or when another option is right too.
+- Also set "key_ok" false when any wrong option is absurd, of a different kind or a giveaway. All three wrong options must be believable to someone who does not know the fact; playful wording does not excuse joke answers. For example, reject "a magnet in its belly" as an explanation of how a fly sticks to a surface. Keep the humour in the true fact.
 - Also set "key_ok" false if the question clearly falls outside the topic «${topic.title}» and its parts: ${Object.values(topic.subtopics).join('; ')}. A true fact from an unrelated topic does not belong in this bank.
 - "fact_ok": false when the fact is wrong, doubtful, can change with time or does not fit the question. true for an empty fact.
 
@@ -1124,6 +1127,7 @@ ${y}
 as one JSON array with an entry for every question:
 [{"n": 1, "key_ok": true, "fact_ok": true}]
 - "key_ok": false when the marked option is wrong for the picture you chose, when you are not confident it is right, or when another option is right too.
+- Also set "key_ok" false when any wrong option is absurd, of a different kind or a giveaway. All three wrong options must be believable to someone who does not know the fact; playful wording does not excuse joke answers. Keep the humour in the true fact.
 - "fact_ok": false when the fact is wrong, doubtful, can change with time or does not fit the question. true for an empty fact.
 
 Reply with only the number of questions you checked.
