@@ -23,6 +23,11 @@ the approved phases.
   two levels away. A harder reading is taken as it is. An easier reading moves the question one
   level only (HARD read as EASY plays MEDIUM).
 - The content rules (`CLAUDE.md`, "Content rules") hold for every question.
+- The app is for entertainment: include amusing true facts, surprising details and playful
+  Egyptian-readable questions where the topic suits them (roughly one in five when certain
+  material supports it). Keep believable options and the assigned difficulty. No invented
+  anecdotes or forced jokes; religious topics remain respectful. This applies to unfinished
+  and future writer briefs from 2026-12-14, without rewriting completed outputs.
 - **Stop execution at 95% of the weekly usage limit** (updated by Mahmoud on 2026-12-08):
   start no new writer, checker or reader, stop active bank jobs, save a checkpoint and report.
 
@@ -50,14 +55,14 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 62 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 52,561 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 51,605 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. World wars' first pass is complete;
-resume with ancient civilizations, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. Ancient civilizations' first pass is complete;
+resume with history makers, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the two applicable banks not yet live, the deficit is 55,561; their rows are in
-`p1-all-topic-gaps-20261213.json`. Current totals: 41,917 bank questions, 42,892 catalogue items.
+Including the two applicable banks not yet live, the deficit is 54,605; their rows are in
+`p1-all-topic-gaps-20261213.json`. Current totals: 42,873 bank questions, 43,848 catalogue items.
 These are file counts. Production readback for `4df2e6c` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
@@ -83,6 +88,7 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
 | topic-modern-egypt | 1189 (397/405/387) | E+103, M+95, H+113 |
 | topic-islamic-history | 1346 (405/441/500) | E+95, M+59 |
 | topic-world-wars | 1456 (488/468/500) | E+12, M+32 |
+| topic-ancient-civilizations | 1317 (475/465/377) | E+25, M+35, H+123 |
 
 **In progress:**
 
@@ -175,7 +181,15 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
   and a ship's name. Policy scan has zero certain/open hits; 212 catalogue tests pass.
   Isolated seed advances only this bank, preserves all earlier published questions and
   identities, and changes nothing on a second run. Easy/medium top-ups remain.
-- **The phase-1 queue continues with** `topic-ancient-civilizations` and its missing
+- **Ancient civilizations:** first pass complete: 1,317 (475/465/377), +956 from 1,409 drafts.
+  Drops: 15 unusable, 183 repeats, 246 checking failures and nine policy failures; no reserves.
+  All 361 earlier IDs remain, with 14 approved level calibrations and no exclusions or pictures.
+  Five additive policy approvals cover historical sites. All 14 fresh blind-order audits pass;
+  an attempt that rewrote blind answers after reading the key was rejected and replaced in a
+  fresh context. Policy scan has zero certain/open hits; 212 catalogue tests pass. Isolated seed
+  preserves all prior published questions and bank identities, with an unchanged second run.
+  Top-ups of 25 easy, 35 medium and 123 hard remain.
+- **The phase-1 queue continues with** `topic-history-makers` and its missing
   writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 
@@ -279,8 +293,11 @@ b() { npx ts-node -P tsconfig.seed.json tools/content/build-bank.ts "$@" 2>&1 | 
 The restored work folder also includes `python3 .data/bank/run/review-topic.py <parent>`.
 After the whole group's writers finish, it runs steps 2–5 with a fresh context per brief,
 three model workers, protected writer hashes and the 95% weekly cutoff. Policy and level
-preparation run in parallel. Writers, blind/strict checkers and new repeat readers use Sol 6.1;
-policy and level readers use Luna. The runner can use fewer workers via `BANK_MAX_WORKERS=1..3`
+preparation run in parallel. After Sol 6.1 capacity stalls on 2026-12-14, unfinished writers
+use Luna; independent blind/strict checkers, repeat readers and retries use Sol 6.2.
+Policy and level readers use Luna. Set `BANK_BRIEF_MODEL=gpt-6-luna`,
+`BANK_REVIEW_MODEL=gpt-6.2-sol` and `BANK_BRIEF_RETRY_MODEL=gpt-6.2-sol` when resuming
+`grow-topic.py`. Completed outputs are reused unchanged. The runner can use fewer workers via `BANK_MAX_WORKERS=1..3`
 when an independent review occupies a slot. A malformed output is archived and retried once in
 a fresh Sol context; a second failure stops the queue. Valid outputs are reused.
 `--no-new-pictures` preserves shipped pictures and fills from checked text while new picture
@@ -317,3 +334,11 @@ startup still runs migrations and the normal seed; the verifier does not seed or
 Question-level admin edits and removals are preserved by the current seed and verifier.
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
+
+Release `984ceef` is pending: GitHub CI run `49240931145` never started its test job because
+the account's payments failed or its spending limit needs to be increased; deployment was
+skipped. The last verified production count is 39,887 effective bank questions from `4df2e6c`;
+the 2,029 accepted Islamic history and world wars additions are committed and pushed but are
+not yet verified in production. The ancient civilizations batch adds a further 956 accepted
+questions locally. Resolve the GitHub billing block before rerunning CI; verify the latest
+effective bank counts after release.

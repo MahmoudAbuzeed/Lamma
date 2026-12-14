@@ -850,6 +850,8 @@ interface WriterOptions {
   examples?: Question[];
 }
 
+const ENTERTAINMENT_RULES = `Lamma is an entertainment game. Where the topic allows, include a mix of amusing real facts, unexpected everyday details and playful questions in natural Egyptian-readable Arabic. Aim for roughly one in five questions to have that appeal when certain facts support it. Let the fact provide the humour; never invent a story, use a rumour or force a joke to reach a quota. Keep the assigned difficulty and believable same-kind options. A short surprising detail in "fact" is welcome. Avoid ridicule, stereotypes and jokes about religion, tragedy or suffering; keep religious topics respectful.`;
+
 function writerBrief(
   topic: Topic,
   sub: number,
@@ -900,6 +902,7 @@ Rules for every question:
 8. No politics of today, nothing sectarian, offensive or sexual.
 9. ${HOUSE_RULES}
 10. "fact": one short sentence (at most 140 characters) that adds something interesting about the answer and is certainly true. Use "" when you have nothing certain to add.
+11. ${ENTERTAINMENT_RULES}
 ${topic.strict ? STRICT_RULES : ''}${
     avoid.length
       ? `
@@ -929,6 +932,7 @@ function checkerBrief(
   return `You are checking questions for an Arabic trivia game. A wrong answer shown to players is far worse than a good question dropped, so be strict. Work in two steps, in this order.
 
 Step 1: answer without the key.
+For an auditable order, read the input files with separate shell cat calls and write each output using its literal path. Finish the blind file before reading the key; never rewrite the blind file after seeing the key.
 Read ${a}
 It is an array of {"n", "q", "options": {"A", "B", "C", "D"}}. For each question, pick the option you believe is right, from what you know. Write
 ${x}
@@ -946,6 +950,7 @@ ${y}
 as one JSON array with an entry for every question:
 [{"n": 1, "key_ok": true, "fact_ok": true}]
 - "key_ok": false when the marked option is wrong, when you are not confident it is right, or when another option is right too.
+- Also set "key_ok" false if the question clearly falls outside the topic «${topic.title}» and its parts: ${Object.values(topic.subtopics).join('; ')}. A true fact from an unrelated topic does not belong in this bank.
 - "fact_ok": false when the fact is wrong, doubtful, can change with time or does not fit the question. true for an empty fact.
 
 Reply with only the number of questions you checked.
@@ -1066,6 +1071,7 @@ Rules for every question:
 6. The question in simple Arabic an Egyptian reads easily, at most 140 characters, and it does not contain its answer. Vary it: «ما اسم هذا المعلم؟»، «في أي مدينة يقع هذا المبنى؟»، «هذا علم أي دولة؟»، «من رسم هذه اللوحة؟»، «ما اسم هذا الحيوان؟». Options at most 60 characters. Western digits.
 7. ${HOUSE_RULES}
 8. "fact": one short sentence (at most 140 characters) that adds something certainly true about the answer, or "".
+   ${ENTERTAINMENT_RULES}
 9. Fields for the picture:
    - "subject": in English, exactly what the picture must show ("Colosseum, Rome, exterior by day").
    - "search": English words that find it on Wikimedia Commons ("Colosseum Rome exterior").
