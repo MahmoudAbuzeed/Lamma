@@ -1,6 +1,6 @@
 # Question banks: phases 1 and 2, where they stand and how to go on
 
-State on 2026-12-13. The bank rules themselves are in `content/README.md` ("Question banks") and
+State on 2026-12-14. The bank rules themselves are in `content/README.md` ("Question banks") and
 the tool's header (`tools/content/build-bank.ts`). This file is the runbook for whoever continues
 the approved phases.
 
@@ -46,18 +46,20 @@ the approved phases.
 readings done, and the shipped count (easy/medium/hard). `node .data/bank/run/status.js --todo`
 lists every writer brief with no output yet.
 
-## Status on 2026-12-13
+## Status on 2026-12-14
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 62 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 54,590 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 52,561 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. Ancient and modern Egypt's `t4` first passes are complete;
-resume with Islamic history, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. World wars' first pass is complete;
+resume with ancient civilizations, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the two applicable banks not yet live, the deficit is 57,590; their rows are in
-`p1-all-topic-gaps-20261213.json`. Current totals: 39,888 bank questions, 40,863 catalogue items.
+Including the two applicable banks not yet live, the deficit is 55,561; their rows are in
+`p1-all-topic-gaps-20261213.json`. Current totals: 41,917 bank questions, 42,892 catalogue items.
+These are file counts. Production readback for `4df2e6c` has one admin removal in Asia
+(442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
 **In the catalogue (this commit):**
 
@@ -79,6 +81,8 @@ Including the two applicable banks not yet live, the deficit is 57,590; their ro
 | topic-rivers-mountains-seas | 1303 (425/405/473) | E+75, M+95, H+27 |
 | topic-ancient-egypt | 1280 (361/460/459) | E+139, M+40, H+41 |
 | topic-modern-egypt | 1189 (397/405/387) | E+103, M+95, H+113 |
+| topic-islamic-history | 1346 (405/441/500) | E+95, M+59 |
+| topic-world-wars | 1456 (488/468/500) | E+12, M+32 |
 
 **In progress:**
 
@@ -156,7 +160,22 @@ Including the two applicable banks not yet live, the deficit is 57,590; their ro
   the phase-1 target; its phase-2 refill gaps are 10/8/4 and wait until phase 1 is covered.
   Fifteen unreleased duplicate or flawed reserve questions are explicitly excluded too.
   No repeat-matching thresholds or existing policy approvals changed.
-- **The phase-1 queue continues with** `topic-islamic-history` and its missing
+- **Islamic history:** first pass complete: 1,346 (405/441/500), +978 from 1,333 drafts.
+  Checks dropped 42 and repeats 310; no format or policy drops, with three checked reserves.
+  All 368 earlier IDs remain, with 18 approved level calibrations and no new exclusions.
+  Seven new policy approvals cover places, battle names, personal names and architectural
+  ceilings. The first policy output missed a required reason and was rejected; only the fresh
+  validated replacement is used. Policy scan has zero certain/open hits; 212 catalogue tests
+  pass. Isolated seed advances only this bank, preserves its previous published questions
+  and all bank identities, and changes nothing on a second run. Easy/medium top-ups remain.
+- **World wars:** first pass complete: 1,456 (488/468/500), +1,051 from 1,334 drafts.
+  Drops: 191 repeats, 20 checking failures and three unusable drafts; no policy drops.
+  There are 69 checked reserves. All 405 earlier IDs remain, with 24 approved level
+  calibrations and no exclusions. Two additive policy approvals cover a church's location
+  and a ship's name. Policy scan has zero certain/open hits; 212 catalogue tests pass.
+  Isolated seed advances only this bank, preserves all earlier published questions and
+  identities, and changes nothing on a second run. Easy/medium top-ups remain.
+- **The phase-1 queue continues with** `topic-ancient-civilizations` and its missing
   writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 

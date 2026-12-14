@@ -498,6 +498,13 @@
     "qfbdd16f1e10f": {"hits":["other_religion:بوذي","other_religion:معبد"],"why":"an archaeological find"}
   },
   "topic-islamic-history": {
+    "q337336ab549e": {"hits": ["other_religion:دير", "other_religion:دير", "other_religion:دير"], "why": "burial location"},
+    "q623a633ce068": {"hits": ["other_religion:الأسقف"], "why": "architectural ceilings and decoration"},
+    "q6929da5d117f": {"hits": ["other_religion:معبد"], "why": "a person name"},
+    "q6b88ae7e0b1b": {"hits": ["other_religion:مسيح"], "why": "a historical person name"},
+    "q87d8cccd99c9": {"hits": ["other_religion:دير"], "why": "historical battle name"},
+    "qd251dc26c33a": {"hits": ["other_religion:دير"], "why": "historical battle name"},
+    "qd52ed212b99a": {"hits": ["other_religion:المسيحي"], "why": "a historical person name"},
     "q0db5bc567cb4": {"hits":["other_religion:المسيحيين"],"why":"Ottoman recruitment system, history"},
     "q86a09a2e22d0": {"hits":["other_religion:البطريرك"],"why":"Umar's conquest of Jerusalem, history"},
     "q9fd336a0baaf": {"hits":["other_religion:كاتدرائية","other_religion:لكاتدرائية"],"why":"a minaret's builder and place"},
@@ -855,6 +862,8 @@
     "qd68bea8e6e73": {"hits":["other_religion:الكاهنة"],"why":"a character's job"}
   },
   "topic-world-wars": {
+    "q4ceb8da7542f": {"hits": ["other_religion:كنيستها"], "why": "where the church stands"},
+    "q6c7ec1d4d20b": {"hits": ["other_god:ميدوسا"], "why": "a ship's name"},
     "q010687b1756e": {"hits":["other_religion:القديس","other_religion:كاتدرائية"],"why":"where a cathedral stood"},
     "q054bbbf00341": {"hits":["other_religion:الدير","other_religion:دير","other_religion:كاتدرائية"],"why":"where a monastery stood"},
     "q18ffde5b1789": {"hits":["other_religion:الصليب"],"why":"army Hitler served in; a medal's name"},

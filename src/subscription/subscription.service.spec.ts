@@ -1557,6 +1557,8 @@ describe('SubscriptionService', () => {
   });
 
   describe('reconcile', () => {
+    afterEach(() => jest.restoreAllMocks());
+
     const locked = () =>
       ((prisma as any).withAdvisoryLock = jest.fn(
         (_a: number, _b: number, fn: () => Promise<void>) =>
@@ -1564,6 +1566,8 @@ describe('SubscriptionService', () => {
       ));
 
     it('expires a pass that ended and periods that ended six hours ago, under the cron lock, and tells each user', async () => {
+      const now = Date.now();
+      jest.spyOn(Date, 'now').mockReturnValue(now);
       locked();
       prisma.subscription.findMany.mockResolvedValue([
         { id: 's1', userId: 'u1', planSlug: 'pro', status: 'ACTIVE' },
@@ -1575,7 +1579,6 @@ describe('SubscriptionService', () => {
           passUntil: new Date(Date.now() + DAY),
         },
       ]);
-      const before = Date.now();
       await svc.reconcile();
       expect((prisma as any).withAdvisoryLock).toHaveBeenCalledWith(
         71,
@@ -1586,12 +1589,9 @@ describe('SubscriptionService', () => {
       expect(where.status).toEqual({ in: ['ACTIVE', 'CANCELLED', 'PAST_DUE'] });
       const [late, pass] = where.OR;
       const cutoff = late.currentPeriodEnd.lt.getTime();
-      expect(before - cutoff).toBeGreaterThanOrEqual(6 * 3600 * 1000 - 5);
-      expect(before - cutoff).toBeLessThan(6 * 3600 * 1000 + 1000);
+      expect(cutoff).toBe(now - 6 * 3600 * 1000);
       expect(pass.billingCycle).toBe('DAYS');
-      expect(
-        Math.abs(pass.currentPeriodEnd.lt.getTime() - before),
-      ).toBeLessThan(1000);
+      expect(pass.currentPeriodEnd.lt.getTime()).toBe(now);
       expect(prisma.subscription.updateMany).toHaveBeenCalledWith({
         where: { id: { in: ['s1', 's2'] } },
         data: { status: 'EXPIRED' },
