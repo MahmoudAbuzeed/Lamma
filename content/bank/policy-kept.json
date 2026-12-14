@@ -6,7 +6,7 @@
   "egypt-landmarks-slideshow": {
     "s6": {"hits":["other_religion:معبد"],"why":"the landmark's own name; the question is which place this is"},
     "s7": {"hits":["other_religion:معبد"],"why":"the landmark's own name; the question is which place this is"},
-    "s8": {"hits":["other_religion:معبد","other_religion:Temple"],"why":"the landmark's own name; the question is which place this is"},
+    "s8": {"hits":["other_religion:معبد"],"why":"the landmark's own name; the question is which place this is"},
     "s9": {"hits":["other_religion:معبد"],"why":"the landmark's own name; the question is which place this is"}
   },
   "egyptian-league": {
@@ -21,10 +21,10 @@
     "p8": {"hits":["other_religion:كنيسة"],"why":"a building's history: what it was and what it is"}
   },
   "general-knowledge-1": {
-    "q10": {"hits":["other_religion:الفاتيكان","other_religion:Vatican"],"why":"the smallest state by area, a geography fact"}
+    "q10": {"hits":["other_religion:الفاتيكان"],"why":"the smallest state by area, a geography fact"}
   },
   "msa-general-knowledge": {
-    "q14": {"hits":["other_religion:الفاتيكان","other_religion:Vatican"],"why":"the smallest state by area, a geography fact"}
+    "q14": {"hits":["other_religion:الفاتيكان"],"why":"the smallest state by area, a geography fact"}
   },
   "space-quiz": {
     "sp12": {"hits":["other_god:أوليمبوس"],"why":"a mountain's name on Mars"}

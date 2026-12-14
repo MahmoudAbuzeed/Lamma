@@ -1,6 +1,6 @@
 {
   "title": "عواصم الدول العربية",
-  "description": "التنتين وعشرين دولة عربية: اكتب عاصمة كل دولة.",
+  "description": "التنتين وعشرين دولة عربية: اختار عاصمة كل دولة.",
   "lang": "ar-EG",
   "format": "CLASSIC",
   "category": "geography",
@@ -19,31 +19,42 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 240,
-      "shuffleItems": true
+      "shuffleItems": true,
+      "layout": "paged"
     },
     "items": [
       {
         "id": "c1",
         "prompt": {
           "kind": "text",
-          "text": "مصر"
+          "text": "عاصمة مصر إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "القاهرة",
-          "aliases": [
-            "Cairo",
-            "كايرو"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c1a",
+              "text": "الجيزة"
+            },
+            {
+              "id": "c1b",
+              "text": "أسيوط"
+            },
+            {
+              "id": "c1c",
+              "text": "القاهرة"
+            },
+            {
+              "id": "c1d",
+              "text": "المنصورة"
+            }
+          ],
+          "correctOptionId": "c1c"
         },
         "difficulty": "EASY"
       },
@@ -51,16 +62,29 @@
         "id": "c2",
         "prompt": {
           "kind": "text",
-          "text": "السعودية"
+          "text": "عاصمة السعودية إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الرياض",
-          "aliases": [
-            "Riyadh"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c2a",
+              "text": "جدة"
+            },
+            {
+              "id": "c2b",
+              "text": "الرياض"
+            },
+            {
+              "id": "c2c",
+              "text": "الدمام"
+            },
+            {
+              "id": "c2d",
+              "text": "أبها"
+            }
+          ],
+          "correctOptionId": "c2b"
         },
         "difficulty": "EASY"
       },
@@ -68,16 +92,29 @@
         "id": "c3",
         "prompt": {
           "kind": "text",
-          "text": "العراق"
+          "text": "عاصمة العراق إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "بغداد",
-          "aliases": [
-            "Baghdad"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c3a",
+              "text": "بغداد"
+            },
+            {
+              "id": "c3b",
+              "text": "البصرة"
+            },
+            {
+              "id": "c3c",
+              "text": "الموصل"
+            },
+            {
+              "id": "c3d",
+              "text": "كربلاء"
+            }
+          ],
+          "correctOptionId": "c3a"
         },
         "difficulty": "EASY"
       },
@@ -85,17 +122,29 @@
         "id": "c4",
         "prompt": {
           "kind": "text",
-          "text": "سوريا"
+          "text": "عاصمة سوريا إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "دمشق",
-          "aliases": [
-            "الشام",
-            "Damascus"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c4a",
+              "text": "حلب"
+            },
+            {
+              "id": "c4b",
+              "text": "حمص"
+            },
+            {
+              "id": "c4c",
+              "text": "دمشق"
+            },
+            {
+              "id": "c4d",
+              "text": "اللاذقية"
+            }
+          ],
+          "correctOptionId": "c4c"
         },
         "difficulty": "EASY"
       },
@@ -103,16 +152,29 @@
         "id": "c5",
         "prompt": {
           "kind": "text",
-          "text": "لبنان"
+          "text": "عاصمة لبنان إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "بيروت",
-          "aliases": [
-            "Beirut"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c5a",
+              "text": "صيدا"
+            },
+            {
+              "id": "c5b",
+              "text": "زحلة"
+            },
+            {
+              "id": "c5c",
+              "text": "بيروت"
+            },
+            {
+              "id": "c5d",
+              "text": "صور"
+            }
+          ],
+          "correctOptionId": "c5c"
         },
         "difficulty": "EASY"
       },
@@ -120,17 +182,29 @@
         "id": "c6",
         "prompt": {
           "kind": "text",
-          "text": "الإمارات"
+          "text": "عاصمة الإمارات إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أبوظبي",
-          "aliases": [
-            "أبو ظبي",
-            "Abu Dhabi"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c6a",
+              "text": "دبي"
+            },
+            {
+              "id": "c6b",
+              "text": "أبوظبي"
+            },
+            {
+              "id": "c6c",
+              "text": "الشارقة"
+            },
+            {
+              "id": "c6d",
+              "text": "العين"
+            }
+          ],
+          "correctOptionId": "c6b"
         },
         "difficulty": "EASY"
       },
@@ -138,18 +212,29 @@
         "id": "c7",
         "prompt": {
           "kind": "text",
-          "text": "الكويت"
+          "text": "عاصمة الكويت إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الكويت",
-          "aliases": [
-            "مدينة الكويت",
-            "Kuwait City",
-            "Kuwait"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c7a",
+              "text": "الجهراء"
+            },
+            {
+              "id": "c7b",
+              "text": "حولي"
+            },
+            {
+              "id": "c7c",
+              "text": "الكويت"
+            },
+            {
+              "id": "c7d",
+              "text": "السالمية"
+            }
+          ],
+          "correctOptionId": "c7c"
         },
         "difficulty": "EASY"
       },
@@ -157,17 +242,29 @@
         "id": "c8",
         "prompt": {
           "kind": "text",
-          "text": "تونس"
+          "text": "عاصمة تونس إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "تونس",
-          "aliases": [
-            "مدينة تونس",
-            "Tunis"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c8a",
+              "text": "صفاقس"
+            },
+            {
+              "id": "c8b",
+              "text": "مدينة تونس"
+            },
+            {
+              "id": "c8c",
+              "text": "سوسة"
+            },
+            {
+              "id": "c8d",
+              "text": "القيروان"
+            }
+          ],
+          "correctOptionId": "c8b"
         },
         "difficulty": "EASY"
       },
@@ -175,18 +272,29 @@
         "id": "c9",
         "prompt": {
           "kind": "text",
-          "text": "الجزائر"
+          "text": "عاصمة الجزائر إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الجزائر",
-          "aliases": [
-            "مدينة الجزائر",
-            "الجزائر العاصمة",
-            "Algiers"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c9a",
+              "text": "وهران"
+            },
+            {
+              "id": "c9b",
+              "text": "قسنطينة"
+            },
+            {
+              "id": "c9c",
+              "text": "الجزائر"
+            },
+            {
+              "id": "c9d",
+              "text": "عنابة"
+            }
+          ],
+          "correctOptionId": "c9c"
         },
         "difficulty": "EASY"
       },
@@ -194,16 +302,29 @@
         "id": "c10",
         "prompt": {
           "kind": "text",
-          "text": "قطر"
+          "text": "عاصمة قطر إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الدوحة",
-          "aliases": [
-            "Doha"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c10a",
+              "text": "الريان"
+            },
+            {
+              "id": "c10b",
+              "text": "الوكرة"
+            },
+            {
+              "id": "c10c",
+              "text": "الخور"
+            },
+            {
+              "id": "c10d",
+              "text": "الدوحة"
+            }
+          ],
+          "correctOptionId": "c10d"
         },
         "difficulty": "EASY"
       },
@@ -211,16 +332,29 @@
         "id": "c11",
         "prompt": {
           "kind": "text",
-          "text": "الأردن"
+          "text": "عاصمة الأردن إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "عمّان",
-          "aliases": [
-            "Amman"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c11a",
+              "text": "إربد"
+            },
+            {
+              "id": "c11b",
+              "text": "الزرقاء"
+            },
+            {
+              "id": "c11c",
+              "text": "العقبة"
+            },
+            {
+              "id": "c11d",
+              "text": "عمّان"
+            }
+          ],
+          "correctOptionId": "c11d"
         },
         "difficulty": "MEDIUM"
       },
@@ -228,17 +362,29 @@
         "id": "c12",
         "prompt": {
           "kind": "text",
-          "text": "ليبيا"
+          "text": "عاصمة ليبيا إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "طرابلس",
-          "aliases": [
-            "طرابلس الغرب",
-            "Tripoli"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c12a",
+              "text": "بنغازي"
+            },
+            {
+              "id": "c12b",
+              "text": "سرت"
+            },
+            {
+              "id": "c12c",
+              "text": "مصراتة"
+            },
+            {
+              "id": "c12d",
+              "text": "طرابلس"
+            }
+          ],
+          "correctOptionId": "c12d"
         },
         "difficulty": "MEDIUM"
       },
@@ -246,18 +392,29 @@
         "id": "c13",
         "prompt": {
           "kind": "text",
-          "text": "اليمن"
+          "text": "عاصمة اليمن إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "صنعاء",
-          "aliases": [
-            "صنعا",
-            "Sanaa",
-            "Sana'a"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c13a",
+              "text": "صنعاء"
+            },
+            {
+              "id": "c13b",
+              "text": "تعز"
+            },
+            {
+              "id": "c13c",
+              "text": "الحديدة"
+            },
+            {
+              "id": "c13d",
+              "text": "المكلا"
+            }
+          ],
+          "correctOptionId": "c13a"
         },
         "difficulty": "MEDIUM",
         "explanation": "صنعاء هي العاصمة حسب الدستور اليمني."
@@ -266,16 +423,29 @@
         "id": "c14",
         "prompt": {
           "kind": "text",
-          "text": "السودان"
+          "text": "عاصمة السودان إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الخرطوم",
-          "aliases": [
-            "Khartoum"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c14a",
+              "text": "كسلا"
+            },
+            {
+              "id": "c14b",
+              "text": "الخرطوم"
+            },
+            {
+              "id": "c14c",
+              "text": "الأبيض"
+            },
+            {
+              "id": "c14d",
+              "text": "نيالا"
+            }
+          ],
+          "correctOptionId": "c14b"
         },
         "difficulty": "MEDIUM"
       },
@@ -283,16 +453,29 @@
         "id": "c15",
         "prompt": {
           "kind": "text",
-          "text": "البحرين"
+          "text": "عاصمة البحرين إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "المنامة",
-          "aliases": [
-            "Manama"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c15a",
+              "text": "المحرق"
+            },
+            {
+              "id": "c15b",
+              "text": "الرفاع"
+            },
+            {
+              "id": "c15c",
+              "text": "المنامة"
+            },
+            {
+              "id": "c15d",
+              "text": "مدينة عيسى"
+            }
+          ],
+          "correctOptionId": "c15c"
         },
         "difficulty": "MEDIUM"
       },
@@ -300,16 +483,29 @@
         "id": "c16",
         "prompt": {
           "kind": "text",
-          "text": "عُمان"
+          "text": "عاصمة عُمان إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "مسقط",
-          "aliases": [
-            "Muscat"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c16a",
+              "text": "صلالة"
+            },
+            {
+              "id": "c16b",
+              "text": "صحار"
+            },
+            {
+              "id": "c16c",
+              "text": "مسقط"
+            },
+            {
+              "id": "c16d",
+              "text": "صور"
+            }
+          ],
+          "correctOptionId": "c16c"
         },
         "difficulty": "MEDIUM"
       },
@@ -317,16 +513,29 @@
         "id": "c17",
         "prompt": {
           "kind": "text",
-          "text": "المغرب"
+          "text": "عاصمة المغرب إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الرباط",
-          "aliases": [
-            "Rabat"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c17a",
+              "text": "الرباط"
+            },
+            {
+              "id": "c17b",
+              "text": "الدار البيضاء"
+            },
+            {
+              "id": "c17c",
+              "text": "طنجة"
+            },
+            {
+              "id": "c17d",
+              "text": "أكادير"
+            }
+          ],
+          "correctOptionId": "c17a"
         },
         "difficulty": "MEDIUM"
       },
@@ -334,17 +543,29 @@
         "id": "c18",
         "prompt": {
           "kind": "text",
-          "text": "فلسطين"
+          "text": "عاصمة فلسطين إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "القدس",
-          "aliases": [
-            "القدس الشريف",
-            "Jerusalem"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c18a",
+              "text": "القدس"
+            },
+            {
+              "id": "c18b",
+              "text": "نابلس"
+            },
+            {
+              "id": "c18c",
+              "text": "الخليل"
+            },
+            {
+              "id": "c18d",
+              "text": "غزة"
+            }
+          ],
+          "correctOptionId": "c18a"
         },
         "difficulty": "MEDIUM",
         "explanation": "القدس عاصمة دولة فلسطين حسب إعلان الاستقلال سنة 1988."
@@ -353,17 +574,29 @@
         "id": "c19",
         "prompt": {
           "kind": "text",
-          "text": "الصومال"
+          "text": "عاصمة الصومال إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "مقديشو",
-          "aliases": [
-            "مقديشيو",
-            "Mogadishu"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c19a",
+              "text": "كيسمايو"
+            },
+            {
+              "id": "c19b",
+              "text": "مقديشو"
+            },
+            {
+              "id": "c19c",
+              "text": "بربرة"
+            },
+            {
+              "id": "c19d",
+              "text": "مركا"
+            }
+          ],
+          "correctOptionId": "c19b"
         },
         "difficulty": "MEDIUM"
       },
@@ -371,16 +604,29 @@
         "id": "c20",
         "prompt": {
           "kind": "text",
-          "text": "موريتانيا"
+          "text": "عاصمة موريتانيا إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "نواكشوط",
-          "aliases": [
-            "Nouakchott"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c20a",
+              "text": "نواذيبو"
+            },
+            {
+              "id": "c20b",
+              "text": "أطار"
+            },
+            {
+              "id": "c20c",
+              "text": "نواكشوط"
+            },
+            {
+              "id": "c20d",
+              "text": "روصو"
+            }
+          ],
+          "correctOptionId": "c20c"
         },
         "difficulty": "HARD"
       },
@@ -388,17 +634,29 @@
         "id": "c21",
         "prompt": {
           "kind": "text",
-          "text": "جيبوتي"
+          "text": "عاصمة جيبوتي إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "جيبوتي",
-          "aliases": [
-            "مدينة جيبوتي",
-            "Djibouti"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c21a",
+              "text": "مدينة جيبوتي"
+            },
+            {
+              "id": "c21b",
+              "text": "تاجورة"
+            },
+            {
+              "id": "c21c",
+              "text": "علي صبيح"
+            },
+            {
+              "id": "c21d",
+              "text": "أوبوك"
+            }
+          ],
+          "correctOptionId": "c21a"
         },
         "difficulty": "HARD"
       },
@@ -406,16 +664,29 @@
         "id": "c22",
         "prompt": {
           "kind": "text",
-          "text": "جزر القمر"
+          "text": "عاصمة جزر القمر إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "موروني",
-          "aliases": [
-            "Moroni"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "c22a",
+              "text": "موتسامودو"
+            },
+            {
+              "id": "c22b",
+              "text": "موروني"
+            },
+            {
+              "id": "c22c",
+              "text": "فومبوني"
+            },
+            {
+              "id": "c22d",
+              "text": "دومويني"
+            }
+          ],
+          "correctOptionId": "c22b"
         },
         "difficulty": "HARD"
       }

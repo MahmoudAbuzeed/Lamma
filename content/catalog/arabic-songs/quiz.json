@@ -38,11 +38,9 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 300,
       "layout": "paged"
@@ -52,21 +50,29 @@
         "id": "q1",
         "prompt": {
           "kind": "text",
-          "text": "«أنت عمري»"
+          "text": "مين بيغني «أنت عمري»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أم كلثوم",
-          "aliases": [
-            "ام كلثوم",
-            "الست",
-            "كوكب الشرق",
-            "Umm Kulthum",
-            "Om Kalthoum",
-            "Oum Kalthoum"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "ليلى مراد"
+            },
+            {
+              "id": "q1b",
+              "text": "أم كلثوم"
+            },
+            {
+              "id": "q1c",
+              "text": "فايزة أحمد"
+            },
+            {
+              "id": "q1d",
+              "text": "نجاة الصغيرة"
+            }
+          ],
+          "correctOptionId": "q1b"
         },
         "difficulty": "EASY",
         "explanation": "لحن محمد عبد الوهاب سنة 1964."
@@ -75,19 +81,29 @@
         "id": "q2",
         "prompt": {
           "kind": "text",
-          "text": "«قارئة الفنجان»"
+          "text": "مين بيغني «قارئة الفنجان»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "عبد الحليم حافظ",
-          "aliases": [
-            "عبدالحليم حافظ",
-            "عبد الحليم",
-            "العندليب",
-            "Abdel Halim Hafez"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "عبد الحليم حافظ"
+            },
+            {
+              "id": "q2b",
+              "text": "محمد رشدي"
+            },
+            {
+              "id": "q2c",
+              "text": "كارم محمود"
+            },
+            {
+              "id": "q2d",
+              "text": "محرم فؤاد"
+            }
+          ],
+          "correctOptionId": "q2a"
         },
         "difficulty": "MEDIUM",
         "explanation": "كلمات نزار قباني ولحن محمد الموجي."
@@ -96,18 +112,29 @@
         "id": "q3",
         "prompt": {
           "kind": "text",
-          "text": "«زهرة المدائن»"
+          "text": "مين بيغني «زهرة المدائن»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "فيروز",
-          "aliases": [
-            "Fairuz",
-            "Fairouz",
-            "Fayrouz"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "فيروز"
+            },
+            {
+              "id": "q3b",
+              "text": "صباح"
+            },
+            {
+              "id": "q3c",
+              "text": "سميرة توفيق"
+            },
+            {
+              "id": "q3d",
+              "text": "ماري جبران"
+            }
+          ],
+          "correctOptionId": "q3a"
         },
         "difficulty": "MEDIUM",
         "explanation": "من تأليف وتلحين الأخوين رحباني."
@@ -116,17 +143,29 @@
         "id": "q4",
         "prompt": {
           "kind": "text",
-          "text": "«تملي معاك»"
+          "text": "مين بيغني «تملي معاك»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "عمرو دياب",
-          "aliases": [
-            "Amr Diab",
-            "الهضبة"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "هشام عباس"
+            },
+            {
+              "id": "q4b",
+              "text": "عمرو دياب"
+            },
+            {
+              "id": "q4c",
+              "text": "محمد فؤاد"
+            },
+            {
+              "id": "q4d",
+              "text": "مصطفى قمر"
+            }
+          ],
+          "correctOptionId": "q4b"
         },
         "difficulty": "EASY"
       },
@@ -134,19 +173,29 @@
         "id": "q5",
         "prompt": {
           "kind": "text",
-          "text": "«جرح تاني»"
+          "text": "مين بتغني «جرح تاني»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "شيرين",
-          "aliases": [
-            "شيرين عبد الوهاب",
-            "شيرين عبدالوهاب",
-            "Sherine",
-            "Sherine Abdel Wahab"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "أنغام"
+            },
+            {
+              "id": "q5b",
+              "text": "آمال ماهر"
+            },
+            {
+              "id": "q5c",
+              "text": "شيرين"
+            },
+            {
+              "id": "q5d",
+              "text": "أصالة"
+            }
+          ],
+          "correctOptionId": "q5c"
         },
         "difficulty": "MEDIUM"
       },
@@ -154,18 +203,29 @@
         "id": "q6",
         "prompt": {
           "kind": "text",
-          "text": "«الأماكن»"
+          "text": "مين بيغني «الأماكن»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "محمد عبده",
-          "aliases": [
-            "Mohammed Abdu",
-            "Mohamed Abdo",
-            "فنان العرب"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "ماجد المهندس"
+            },
+            {
+              "id": "q6b",
+              "text": "راشد الماجد"
+            },
+            {
+              "id": "q6c",
+              "text": "محمد عبده"
+            },
+            {
+              "id": "q6d",
+              "text": "رابح صقر"
+            }
+          ],
+          "correctOptionId": "q6c"
         },
         "difficulty": "MEDIUM"
       },
@@ -173,18 +233,29 @@
         "id": "q7",
         "prompt": {
           "kind": "text",
-          "text": "«3 دقات»"
+          "text": "مين بيغني «3 دقات»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أبو",
-          "aliases": [
-            "ابو",
-            "أبو ويسرا",
-            "Abu"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "تامر عاشور"
+            },
+            {
+              "id": "q7b",
+              "text": "محمد حماقي"
+            },
+            {
+              "id": "q7c",
+              "text": "رامي صبري"
+            },
+            {
+              "id": "q7d",
+              "text": "أبو"
+            }
+          ],
+          "correctOptionId": "q7d"
         },
         "difficulty": "MEDIUM",
         "explanation": "غناها مع يسرا سنة 2017."
@@ -193,18 +264,29 @@
         "id": "q8",
         "prompt": {
           "kind": "text",
-          "text": "«بشرة خير»"
+          "text": "مين بيغني «بشرة خير»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "حسين الجسمي",
-          "aliases": [
-            "الجسمي",
-            "Hussain Al Jassmi",
-            "Hussein Al Jasmi"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "حسين الجسمي"
+            },
+            {
+              "id": "q8b",
+              "text": "ماجد المهندس"
+            },
+            {
+              "id": "q8c",
+              "text": "وائل كفوري"
+            },
+            {
+              "id": "q8d",
+              "text": "عاصي الحلاني"
+            }
+          ],
+          "correctOptionId": "q8a"
         },
         "difficulty": "EASY"
       },
@@ -212,18 +294,29 @@
         "id": "q9",
         "prompt": {
           "kind": "text",
-          "text": "«لولاكي»"
+          "text": "مين بيغني «لولاكي»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "علي حميدة",
-          "aliases": [
-            "على حميدة",
-            "Ali Hemeida",
-            "Ali Hamida"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "إيهاب توفيق"
+            },
+            {
+              "id": "q9b",
+              "text": "علي حميدة"
+            },
+            {
+              "id": "q9c",
+              "text": "هاني شاكر"
+            },
+            {
+              "id": "q9d",
+              "text": "مدحت صالح"
+            }
+          ],
+          "correctOptionId": "q9b"
         },
         "difficulty": "MEDIUM",
         "explanation": "سنة 1988."
@@ -232,17 +325,29 @@
         "id": "q10",
         "prompt": {
           "kind": "text",
-          "text": "«علّي صوتك بالغنا» من فيلم «المصير»"
+          "text": "مين بيغني «علّي صوتك بالغنا» من فيلم «المصير»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "محمد منير",
-          "aliases": [
-            "منير",
-            "Mohamed Mounir"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "حكيم"
+            },
+            {
+              "id": "q10b",
+              "text": "محمد منير"
+            },
+            {
+              "id": "q10c",
+              "text": "محمد فؤاد"
+            },
+            {
+              "id": "q10d",
+              "text": "مصطفى قمر"
+            }
+          ],
+          "correctOptionId": "q10b"
         },
         "difficulty": "MEDIUM"
       },
@@ -250,18 +355,29 @@
         "id": "q11",
         "prompt": {
           "kind": "text",
-          "text": "«الربيع» (أدي الربيع عاد من تاني)"
+          "text": "مين بيغني «الربيع» (أدي الربيع عاد من تاني)؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "فريد الأطرش",
-          "aliases": [
-            "فريد الاطرش",
-            "Farid al-Atrash",
-            "Farid El Atrache"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "محمد فوزي"
+            },
+            {
+              "id": "q11b",
+              "text": "كارم محمود"
+            },
+            {
+              "id": "q11c",
+              "text": "محمد قنديل"
+            },
+            {
+              "id": "q11d",
+              "text": "فريد الأطرش"
+            }
+          ],
+          "correctOptionId": "q11d"
         },
         "difficulty": "HARD"
       },
@@ -269,16 +385,29 @@
         "id": "q12",
         "prompt": {
           "kind": "text",
-          "text": "«حلوة يا بلدي»"
+          "text": "مين بتغني «حلوة يا بلدي»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "داليدا",
-          "aliases": [
-            "Dalida"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "نجاة"
+            },
+            {
+              "id": "q12b",
+              "text": "داليدا"
+            },
+            {
+              "id": "q12c",
+              "text": "هدى سلطان"
+            },
+            {
+              "id": "q12d",
+              "text": "ميادة الحناوي"
+            }
+          ],
+          "correctOptionId": "q12b"
         },
         "difficulty": "MEDIUM"
       },
@@ -286,19 +415,29 @@
         "id": "q13",
         "prompt": {
           "kind": "text",
-          "text": "«من غير ليه»"
+          "text": "مين بيغني «من غير ليه»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "محمد عبد الوهاب",
-          "aliases": [
-            "عبد الوهاب",
-            "محمد عبدالوهاب",
-            "Mohammed Abdel Wahab",
-            "Mohamed Abdel Wahab"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "محمد عبد الوهاب"
+            },
+            {
+              "id": "q13b",
+              "text": "محمد قنديل"
+            },
+            {
+              "id": "q13c",
+              "text": "كارم محمود"
+            },
+            {
+              "id": "q13d",
+              "text": "محمد فوزي"
+            }
+          ],
+          "correctOptionId": "q13a"
         },
         "difficulty": "HARD",
         "explanation": "غناها ولحنها بنفسه في آخر أيامه."
@@ -307,17 +446,29 @@
         "id": "q14",
         "prompt": {
           "kind": "text",
-          "text": "«يا طيور»"
+          "text": "مين بتغني «يا طيور»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أسمهان",
-          "aliases": [
-            "اسمهان",
-            "Asmahan"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "ليلى مراد"
+            },
+            {
+              "id": "q14b",
+              "text": "ماري كويني"
+            },
+            {
+              "id": "q14c",
+              "text": "فايزة أحمد"
+            },
+            {
+              "id": "q14d",
+              "text": "أسمهان"
+            }
+          ],
+          "correctOptionId": "q14d"
         },
         "difficulty": "HARD",
         "explanation": "لحن محمد القصبجي."
@@ -326,17 +477,29 @@
         "id": "q15",
         "prompt": {
           "kind": "text",
-          "text": "«الحلوة دي قامت تعجن في البدرية»"
+          "text": "مين بيغني «الحلوة دي قامت تعجن في البدرية»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "سيد درويش",
-          "aliases": [
-            "Sayed Darwish",
-            "Sayyid Darwish"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "سيد درويش"
+            },
+            {
+              "id": "q15b",
+              "text": "صالح عبد الحي"
+            },
+            {
+              "id": "q15c",
+              "text": "زكريا أحمد"
+            },
+            {
+              "id": "q15d",
+              "text": "عبد الحي حلمي"
+            }
+          ],
+          "correctOptionId": "q15a"
         },
         "difficulty": "HARD",
         "explanation": "من ألحانه وغناه، وغناها بعده كتير."
@@ -345,19 +508,29 @@
         "id": "q16",
         "prompt": {
           "kind": "text",
-          "text": "«بنت الجيران»"
+          "text": "مين بيغني «بنت الجيران»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "حسن شاكوش",
-          "aliases": [
-            "شاكوش",
-            "عمر كمال",
-            "حسن شاكوش وعمر كمال",
-            "Hassan Shakosh"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "حمو بيكا"
+            },
+            {
+              "id": "q16b",
+              "text": "مروان موسى"
+            },
+            {
+              "id": "q16c",
+              "text": "ويجز"
+            },
+            {
+              "id": "q16d",
+              "text": "حسن شاكوش"
+            }
+          ],
+          "correctOptionId": "q16d"
         },
         "difficulty": "EASY",
         "explanation": "غناها مع عمر كمال."
@@ -366,17 +539,29 @@
         "id": "q17",
         "prompt": {
           "kind": "text",
-          "text": "«آه ونص»"
+          "text": "مين بتغني «آه ونص»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "نانسي عجرم",
-          "aliases": [
-            "نانسي",
-            "Nancy Ajram"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "إليسا"
+            },
+            {
+              "id": "q17b",
+              "text": "نانسي عجرم"
+            },
+            {
+              "id": "q17c",
+              "text": "هيفاء وهبي"
+            },
+            {
+              "id": "q17d",
+              "text": "روبي"
+            }
+          ],
+          "correctOptionId": "q17b"
         },
         "difficulty": "EASY"
       },
@@ -384,16 +569,29 @@
         "id": "q18",
         "prompt": {
           "kind": "text",
-          "text": "«قدك المياس»"
+          "text": "مين بيغني «قدك المياس»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "صباح فخري",
-          "aliases": [
-            "Sabah Fakhri"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "وائل كفوري"
+            },
+            {
+              "id": "q18b",
+              "text": "كاظم الساهر"
+            },
+            {
+              "id": "q18c",
+              "text": "راغب علامة"
+            },
+            {
+              "id": "q18d",
+              "text": "صباح فخري"
+            }
+          ],
+          "correctOptionId": "q18d"
         },
         "difficulty": "HARD",
         "explanation": "موشح حلبي قديم اشتهر بصوته."
@@ -402,19 +600,29 @@
         "id": "q19",
         "prompt": {
           "kind": "text",
-          "text": "«زحمة يا دنيا زحمة»"
+          "text": "مين بيغني «زحمة يا دنيا زحمة»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أحمد عدوية",
-          "aliases": [
-            "عدوية",
-            "احمد عدويه",
-            "Ahmed Adaweya",
-            "Ahmed Adawiya"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "أحمد عدوية"
+            },
+            {
+              "id": "q19b",
+              "text": "حسن الأسمر"
+            },
+            {
+              "id": "q19c",
+              "text": "عبد الباسط حمودة"
+            },
+            {
+              "id": "q19d",
+              "text": "محمد رشدي"
+            }
+          ],
+          "correctOptionId": "q19a"
         },
         "difficulty": "MEDIUM"
       },
@@ -422,16 +630,29 @@
         "id": "q20",
         "prompt": {
           "kind": "text",
-          "text": "«يا حبيبتي يا مصر»"
+          "text": "مين بتغني «يا حبيبتي يا مصر»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "شادية",
-          "aliases": [
-            "Shadia"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "فايزة أحمد"
+            },
+            {
+              "id": "q20b",
+              "text": "ميادة الحناوي"
+            },
+            {
+              "id": "q20c",
+              "text": "شادية"
+            },
+            {
+              "id": "q20d",
+              "text": "سعاد محمد"
+            }
+          ],
+          "correctOptionId": "q20c"
         },
         "difficulty": "MEDIUM",
         "explanation": "لحن بليغ حمدي."

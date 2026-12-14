@@ -21,11 +21,9 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 330,
       "layout": "paged"
@@ -38,10 +36,26 @@
           "text": "Which country won the 2010 FIFA World Cup in South Africa?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Spain"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "Netherlands"
+            },
+            {
+              "id": "q1b",
+              "text": "Spain"
+            },
+            {
+              "id": "q1c",
+              "text": "Germany"
+            },
+            {
+              "id": "q1d",
+              "text": "Brazil"
+            }
+          ],
+          "correctOptionId": "q1b"
         },
         "difficulty": "EASY"
       },
@@ -52,10 +66,26 @@
           "text": "Which country won the 2014 FIFA World Cup in Brazil?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Germany"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "Argentina"
+            },
+            {
+              "id": "q2b",
+              "text": "Netherlands"
+            },
+            {
+              "id": "q2c",
+              "text": "Colombia"
+            },
+            {
+              "id": "q2d",
+              "text": "Germany"
+            }
+          ],
+          "correctOptionId": "q2d"
         },
         "difficulty": "EASY"
       },
@@ -66,10 +96,26 @@
           "text": "Which country won the 2018 FIFA World Cup in Russia?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "France"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "Croatia"
+            },
+            {
+              "id": "q3b",
+              "text": "Belgium"
+            },
+            {
+              "id": "q3c",
+              "text": "England"
+            },
+            {
+              "id": "q3d",
+              "text": "France"
+            }
+          ],
+          "correctOptionId": "q3d"
         },
         "difficulty": "EASY"
       },
@@ -80,10 +126,26 @@
           "text": "Which country won the 2022 FIFA World Cup in Qatar?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Argentina"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "France"
+            },
+            {
+              "id": "q4b",
+              "text": "Croatia"
+            },
+            {
+              "id": "q4c",
+              "text": "Argentina"
+            },
+            {
+              "id": "q4d",
+              "text": "Brazil"
+            }
+          ],
+          "correctOptionId": "q4c"
         },
         "difficulty": "EASY"
       },
@@ -94,13 +156,26 @@
           "text": "Who scored the \"Goal of the Century\" against England at the 1986 World Cup?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Diego Maradona",
-          "aliases": [
-            "Maradona"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "Jorge Valdano"
+            },
+            {
+              "id": "q5b",
+              "text": "Diego Maradona"
+            },
+            {
+              "id": "q5c",
+              "text": "Jorge Burruchaga"
+            },
+            {
+              "id": "q5d",
+              "text": "Mario Kempes"
+            }
+          ],
+          "correctOptionId": "q5b"
         },
         "difficulty": "EASY"
       },
@@ -111,10 +186,26 @@
           "text": "Which country hosted and won the first FIFA World Cup in 1930?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Uruguay"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "Uruguay"
+            },
+            {
+              "id": "q6b",
+              "text": "Argentina"
+            },
+            {
+              "id": "q6c",
+              "text": "Brazil"
+            },
+            {
+              "id": "q6d",
+              "text": "Chile"
+            }
+          ],
+          "correctOptionId": "q6a"
         },
         "difficulty": "MEDIUM"
       },
@@ -125,14 +216,26 @@
           "text": "Which Brazilian won the World Cup three times as a player (1958, 1962 and 1970)?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Pelé",
-          "aliases": [
-            "Pele",
-            "Edson Arantes do Nascimento"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "Pelé"
+            },
+            {
+              "id": "q7b",
+              "text": "Garrincha"
+            },
+            {
+              "id": "q7c",
+              "text": "Zico"
+            },
+            {
+              "id": "q7d",
+              "text": "Romário"
+            }
+          ],
+          "correctOptionId": "q7a"
         },
         "difficulty": "MEDIUM"
       },
@@ -143,10 +246,26 @@
           "text": "Which country won the 1966 World Cup on home soil?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "England"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "Italy"
+            },
+            {
+              "id": "q8b",
+              "text": "England"
+            },
+            {
+              "id": "q8c",
+              "text": "Brazil"
+            },
+            {
+              "id": "q8d",
+              "text": "West Germany"
+            }
+          ],
+          "correctOptionId": "q8b"
         },
         "difficulty": "MEDIUM"
       },
@@ -157,10 +276,26 @@
           "text": "In 2022, which country became the first African team to reach a World Cup semi-final?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Morocco"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "Morocco"
+            },
+            {
+              "id": "q9b",
+              "text": "Senegal"
+            },
+            {
+              "id": "q9c",
+              "text": "Ghana"
+            },
+            {
+              "id": "q9d",
+              "text": "Cameroon"
+            }
+          ],
+          "correctOptionId": "q9a"
         },
         "difficulty": "MEDIUM"
       },
@@ -171,15 +306,26 @@
           "text": "Which French player scored a hat-trick in the 2022 World Cup final?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Kylian Mbappé",
-          "aliases": [
-            "Mbappé",
-            "Mbappe",
-            "Kylian Mbappe"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "Kylian Mbappé"
+            },
+            {
+              "id": "q10b",
+              "text": "Antoine Griezmann"
+            },
+            {
+              "id": "q10c",
+              "text": "Olivier Giroud"
+            },
+            {
+              "id": "q10d",
+              "text": "Karim Benzema"
+            }
+          ],
+          "correctOptionId": "q10a"
         },
         "difficulty": "MEDIUM"
       },
@@ -190,10 +336,26 @@
           "text": "Which country co-hosted the 2002 World Cup with South Korea?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Japan"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "China"
+            },
+            {
+              "id": "q11b",
+              "text": "Japan"
+            },
+            {
+              "id": "q11c",
+              "text": "Thailand"
+            },
+            {
+              "id": "q11d",
+              "text": "Australia"
+            }
+          ],
+          "correctOptionId": "q11b"
         },
         "difficulty": "MEDIUM"
       },
@@ -204,13 +366,26 @@
           "text": "Which France captain was sent off in the 2006 World Cup final?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Zinedine Zidane",
-          "aliases": [
-            "Zidane"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "Thierry Henry"
+            },
+            {
+              "id": "q12b",
+              "text": "Zinedine Zidane"
+            },
+            {
+              "id": "q12c",
+              "text": "Patrick Vieira"
+            },
+            {
+              "id": "q12d",
+              "text": "Fabien Barthez"
+            }
+          ],
+          "correctOptionId": "q12b"
         },
         "difficulty": "MEDIUM"
       },
@@ -221,10 +396,26 @@
           "text": "Uruguay beat which host nation in the deciding match of the 1950 World Cup, the \"Maracanazo\"?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Brazil"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "Argentina"
+            },
+            {
+              "id": "q13b",
+              "text": "Spain"
+            },
+            {
+              "id": "q13c",
+              "text": "Brazil"
+            },
+            {
+              "id": "q13d",
+              "text": "Italy"
+            }
+          ],
+          "correctOptionId": "q13c"
         },
         "difficulty": "HARD"
       },
@@ -235,13 +426,26 @@
           "text": "Which French striker scored 13 goals at the 1958 World Cup?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Just Fontaine",
-          "aliases": [
-            "Fontaine"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "Raymond Kopa"
+            },
+            {
+              "id": "q14b",
+              "text": "Just Fontaine"
+            },
+            {
+              "id": "q14c",
+              "text": "Michel Platini"
+            },
+            {
+              "id": "q14d",
+              "text": "Jean-Pierre Papin"
+            }
+          ],
+          "correctOptionId": "q14b"
         },
         "difficulty": "HARD"
       },
@@ -252,15 +456,26 @@
           "text": "Which country won the first European Championship in 1960?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Soviet Union",
-          "aliases": [
-            "USSR",
-            "the Soviet Union",
-            "U.S.S.R."
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "Yugoslavia"
+            },
+            {
+              "id": "q15b",
+              "text": "Spain"
+            },
+            {
+              "id": "q15c",
+              "text": "Soviet Union"
+            },
+            {
+              "id": "q15d",
+              "text": "Czechoslovakia"
+            }
+          ],
+          "correctOptionId": "q15c"
         },
         "difficulty": "HARD"
       }

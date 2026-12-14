@@ -22,11 +22,9 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 300,
       "layout": "paged"
@@ -39,14 +37,26 @@
           "text": "عاصمة أستراليا؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "كانبرا",
-          "aliases": [
-            "كانبيرا",
-            "Canberra"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "سيدني"
+            },
+            {
+              "id": "q1b",
+              "text": "ملبورن"
+            },
+            {
+              "id": "q1c",
+              "text": "كانبرا"
+            },
+            {
+              "id": "q1d",
+              "text": "بريزبين"
+            }
+          ],
+          "correctOptionId": "q1c"
         },
         "difficulty": "MEDIUM",
         "explanation": "مش سيدني زي ما ناس كتير فاكرة."
@@ -58,15 +68,26 @@
           "text": "عاصمة كندا؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أوتاوا",
-          "aliases": [
-            "اوتاوا",
-            "أوتوا",
-            "Ottawa"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "تورنتو"
+            },
+            {
+              "id": "q2b",
+              "text": "أوتاوا"
+            },
+            {
+              "id": "q2c",
+              "text": "مونتريال"
+            },
+            {
+              "id": "q2d",
+              "text": "فانكوفر"
+            }
+          ],
+          "correctOptionId": "q2b"
         },
         "difficulty": "MEDIUM"
       },
@@ -77,14 +98,26 @@
           "text": "عاصمة تركيا؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أنقرة",
-          "aliases": [
-            "انقرة",
-            "Ankara"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "إسطنبول"
+            },
+            {
+              "id": "q3b",
+              "text": "أنقرة"
+            },
+            {
+              "id": "q3c",
+              "text": "إزمير"
+            },
+            {
+              "id": "q3d",
+              "text": "أنطاليا"
+            }
+          ],
+          "correctOptionId": "q3b"
         },
         "difficulty": "MEDIUM",
         "explanation": "إسطنبول أكبر مدينة، بس العاصمة أنقرة."
@@ -96,13 +129,26 @@
           "text": "عاصمة المغرب؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الرباط",
-          "aliases": [
-            "Rabat"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "الدار البيضاء"
+            },
+            {
+              "id": "q4b",
+              "text": "طنجة"
+            },
+            {
+              "id": "q4c",
+              "text": "أكادير"
+            },
+            {
+              "id": "q4d",
+              "text": "الرباط"
+            }
+          ],
+          "correctOptionId": "q4d"
         },
         "difficulty": "EASY"
       },
@@ -113,13 +159,26 @@
           "text": "عاصمة السعودية؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الرياض",
-          "aliases": [
-            "Riyadh"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "جدة"
+            },
+            {
+              "id": "q5b",
+              "text": "الرياض"
+            },
+            {
+              "id": "q5c",
+              "text": "الدمام"
+            },
+            {
+              "id": "q5d",
+              "text": "أبها"
+            }
+          ],
+          "correctOptionId": "q5b"
         },
         "difficulty": "EASY"
       },
@@ -130,15 +189,26 @@
           "text": "عاصمة الإمارات؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أبوظبي",
-          "aliases": [
-            "أبو ظبي",
-            "ابوظبي",
-            "Abu Dhabi"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "دبي"
+            },
+            {
+              "id": "q6b",
+              "text": "الشارقة"
+            },
+            {
+              "id": "q6c",
+              "text": "أبوظبي"
+            },
+            {
+              "id": "q6d",
+              "text": "العين"
+            }
+          ],
+          "correctOptionId": "q6c"
         },
         "difficulty": "EASY"
       },
@@ -149,14 +219,26 @@
           "text": "عاصمة البرازيل؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "برازيليا",
-          "aliases": [
-            "Brasilia",
-            "Brasília"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "برازيليا"
+            },
+            {
+              "id": "q7b",
+              "text": "ريو دي جانيرو"
+            },
+            {
+              "id": "q7c",
+              "text": "ساو باولو"
+            },
+            {
+              "id": "q7d",
+              "text": "سلفادور"
+            }
+          ],
+          "correctOptionId": "q7a"
         },
         "difficulty": "HARD",
         "explanation": "اتبنت مخصوص عشان تبقى عاصمة سنة 1960."
@@ -168,15 +250,26 @@
           "text": "عاصمة سويسرا؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "برن",
-          "aliases": [
-            "بيرن",
-            "Bern",
-            "Berne"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "برن"
+            },
+            {
+              "id": "q8b",
+              "text": "زيورخ"
+            },
+            {
+              "id": "q8c",
+              "text": "جنيف"
+            },
+            {
+              "id": "q8d",
+              "text": "بازل"
+            }
+          ],
+          "correctOptionId": "q8a"
         },
         "difficulty": "HARD"
       },
@@ -187,13 +280,26 @@
           "text": "عاصمة السودان؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الخرطوم",
-          "aliases": [
-            "Khartoum"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "كسلا"
+            },
+            {
+              "id": "q9b",
+              "text": "الأبيض"
+            },
+            {
+              "id": "q9c",
+              "text": "نيالا"
+            },
+            {
+              "id": "q9d",
+              "text": "الخرطوم"
+            }
+          ],
+          "correctOptionId": "q9d"
         },
         "difficulty": "EASY"
       },
@@ -204,13 +310,26 @@
           "text": "عاصمة سلطنة عمان؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "مسقط",
-          "aliases": [
-            "Muscat"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "صلالة"
+            },
+            {
+              "id": "q10b",
+              "text": "صحار"
+            },
+            {
+              "id": "q10c",
+              "text": "مسقط"
+            },
+            {
+              "id": "q10d",
+              "text": "صور"
+            }
+          ],
+          "correctOptionId": "q10c"
         },
         "difficulty": "MEDIUM"
       },
@@ -221,14 +340,26 @@
           "text": "عاصمة نيجيريا؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أبوجا",
-          "aliases": [
-            "ابوجا",
-            "Abuja"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "لاجوس"
+            },
+            {
+              "id": "q11b",
+              "text": "أبوجا"
+            },
+            {
+              "id": "q11c",
+              "text": "كانو"
+            },
+            {
+              "id": "q11d",
+              "text": "إبادان"
+            }
+          ],
+          "correctOptionId": "q11b"
         },
         "difficulty": "HARD",
         "explanation": "لاجوس أكبر مدينة، بس العاصمة أبوجا."
@@ -240,14 +371,26 @@
           "text": "عاصمة الأردن؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "عمّان",
-          "aliases": [
-            "عمان",
-            "Amman"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "إربد"
+            },
+            {
+              "id": "q12b",
+              "text": "الزرقاء"
+            },
+            {
+              "id": "q12c",
+              "text": "العقبة"
+            },
+            {
+              "id": "q12d",
+              "text": "عمّان"
+            }
+          ],
+          "correctOptionId": "q12d"
         },
         "difficulty": "EASY"
       },
@@ -258,13 +401,26 @@
           "text": "أكبر دولة عربية في المساحة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الجزائر",
-          "aliases": [
-            "Algeria"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "السعودية"
+            },
+            {
+              "id": "q13b",
+              "text": "السودان"
+            },
+            {
+              "id": "q13c",
+              "text": "ليبيا"
+            },
+            {
+              "id": "q13d",
+              "text": "الجزائر"
+            }
+          ],
+          "correctOptionId": "q13d"
         },
         "difficulty": "MEDIUM",
         "explanation": "وهي كمان أكبر دولة في أفريقيا."
@@ -276,14 +432,26 @@
           "text": "أنهي دولة شكلها على الخريطة زي الجزمة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "إيطاليا",
-          "aliases": [
-            "ايطاليا",
-            "Italy"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "اليونان"
+            },
+            {
+              "id": "q14b",
+              "text": "إسبانيا"
+            },
+            {
+              "id": "q14c",
+              "text": "فرنسا"
+            },
+            {
+              "id": "q14d",
+              "text": "إيطاليا"
+            }
+          ],
+          "correctOptionId": "q14d"
         },
         "difficulty": "EASY"
       },
@@ -294,17 +462,26 @@
           "text": "عاصمة نيوزيلندا؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "ويلينجتون",
-          "aliases": [
-            "ولنجتون",
-            "ويلنجتون",
-            "ويلنغتون",
-            "ولينغتون",
-            "Wellington"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "أوكلاند"
+            },
+            {
+              "id": "q15b",
+              "text": "كرايستشيرش"
+            },
+            {
+              "id": "q15c",
+              "text": "دنيدن"
+            },
+            {
+              "id": "q15d",
+              "text": "ويلينجتون"
+            }
+          ],
+          "correctOptionId": "q15d"
         },
         "difficulty": "HARD"
       },
@@ -315,13 +492,26 @@
           "text": "عاصمة العراق؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "بغداد",
-          "aliases": [
-            "Baghdad"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "البصرة"
+            },
+            {
+              "id": "q16b",
+              "text": "الموصل"
+            },
+            {
+              "id": "q16c",
+              "text": "كربلاء"
+            },
+            {
+              "id": "q16d",
+              "text": "بغداد"
+            }
+          ],
+          "correctOptionId": "q16d"
         },
         "difficulty": "EASY"
       },
@@ -332,14 +522,26 @@
           "text": "عاصمة موريتانيا؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "نواكشوط",
-          "aliases": [
-            "نواكشط",
-            "Nouakchott"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "نواذيبو"
+            },
+            {
+              "id": "q17b",
+              "text": "أطار"
+            },
+            {
+              "id": "q17c",
+              "text": "نواكشوط"
+            },
+            {
+              "id": "q17d",
+              "text": "روصو"
+            }
+          ],
+          "correctOptionId": "q17c"
         },
         "difficulty": "HARD"
       },
@@ -350,14 +552,26 @@
           "text": "عاصمة كوريا الجنوبية؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "سول",
-          "aliases": [
-            "سيول",
-            "Seoul"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "بوسان"
+            },
+            {
+              "id": "q18b",
+              "text": "إنتشون"
+            },
+            {
+              "id": "q18c",
+              "text": "دايجو"
+            },
+            {
+              "id": "q18d",
+              "text": "سول"
+            }
+          ],
+          "correctOptionId": "q18d"
         },
         "difficulty": "MEDIUM"
       },
@@ -368,13 +582,26 @@
           "text": "أنهي دولة عاصمتها لشبونة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "البرتغال",
-          "aliases": [
-            "Portugal"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "البرتغال"
+            },
+            {
+              "id": "q19b",
+              "text": "إسبانيا"
+            },
+            {
+              "id": "q19c",
+              "text": "إيطاليا"
+            },
+            {
+              "id": "q19d",
+              "text": "اليونان"
+            }
+          ],
+          "correctOptionId": "q19a"
         },
         "difficulty": "MEDIUM"
       },
@@ -385,13 +612,26 @@
           "text": "أنهي دولة عاصمتها نيروبي؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "كينيا",
-          "aliases": [
-            "Kenya"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "تنزانيا"
+            },
+            {
+              "id": "q20b",
+              "text": "كينيا"
+            },
+            {
+              "id": "q20c",
+              "text": "أوغندا"
+            },
+            {
+              "id": "q20d",
+              "text": "إثيوبيا"
+            }
+          ],
+          "correctOptionId": "q20b"
         },
         "difficulty": "MEDIUM"
       }

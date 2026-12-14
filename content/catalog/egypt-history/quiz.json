@@ -38,11 +38,9 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 300,
       "layout": "paged"
@@ -55,17 +53,26 @@
           "text": "مين الملك اللي وحّد مصر العليا والسفلى وأسس أول أسرة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "مينا",
-          "aliases": [
-            "نارمر",
-            "مينا نارمر",
-            "الملك مينا",
-            "Menes",
-            "Narmer"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "أحمس"
+            },
+            {
+              "id": "q1b",
+              "text": "مينا"
+            },
+            {
+              "id": "q1c",
+              "text": "سنفرو"
+            },
+            {
+              "id": "q1d",
+              "text": "منتوحتب"
+            }
+          ],
+          "correctOptionId": "q1b"
         },
         "difficulty": "EASY"
       },
@@ -76,15 +83,26 @@
           "text": "الهرم الأكبر في الجيزة اتبنى للملك مين؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "خوفو",
-          "aliases": [
-            "خيوبس",
-            "Khufu",
-            "Cheops"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "خفرع"
+            },
+            {
+              "id": "q2b",
+              "text": "منكاورع"
+            },
+            {
+              "id": "q2c",
+              "text": "خوفو"
+            },
+            {
+              "id": "q2d",
+              "text": "سنفرو"
+            }
+          ],
+          "correctOptionId": "q2c"
         },
         "difficulty": "EASY"
       },
@@ -95,15 +113,26 @@
           "text": "هرم سقارة المدرج، أقدم هرم، اتبنى للملك مين؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "زوسر",
-          "aliases": [
-            "جسر",
-            "Djoser",
-            "Zoser"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "خوفو"
+            },
+            {
+              "id": "q3b",
+              "text": "زوسر"
+            },
+            {
+              "id": "q3c",
+              "text": "أوناس"
+            },
+            {
+              "id": "q3d",
+              "text": "سنوسرت"
+            }
+          ],
+          "correctOptionId": "q3b"
         },
         "difficulty": "HARD",
         "explanation": "المهندس اللي صممه إيمحوتب."
@@ -115,16 +144,26 @@
           "text": "الملك الصغير اللي مقبرته اتلقت كاملة تقريبًا سنة 1922؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "توت عنخ آمون",
-          "aliases": [
-            "توت عنخ امون",
-            "توت",
-            "Tutankhamun",
-            "Tutankhamen"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "توت عنخ آمون"
+            },
+            {
+              "id": "q4b",
+              "text": "إخناتون"
+            },
+            {
+              "id": "q4c",
+              "text": "أمنحتب الثالث"
+            },
+            {
+              "id": "q4d",
+              "text": "سيتي الأول"
+            }
+          ],
+          "correctOptionId": "q4a"
         },
         "difficulty": "EASY",
         "explanation": "اكتشفها هوارد كارتر في وادي الملوك."
@@ -136,13 +175,26 @@
           "text": "الملكة اللي حكمت مصر كفرعون ومعبدها في الدير البحري؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "حتشبسوت",
-          "aliases": [
-            "Hatshepsut"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "نفرتاري"
+            },
+            {
+              "id": "q5b",
+              "text": "نفرتيتي"
+            },
+            {
+              "id": "q5c",
+              "text": "كليوباترا"
+            },
+            {
+              "id": "q5d",
+              "text": "حتشبسوت"
+            }
+          ],
+          "correctOptionId": "q5d"
         },
         "difficulty": "MEDIUM"
       },
@@ -153,17 +205,26 @@
           "text": "مين الملك اللي بنى معبد أبو سمبل؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "رمسيس الثاني",
-          "aliases": [
-            "رمسيس التاني",
-            "رمسيس",
-            "Ramesses II",
-            "Ramses II",
-            "Ramses"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "سيتي الأول"
+            },
+            {
+              "id": "q6b",
+              "text": "رمسيس الثالث"
+            },
+            {
+              "id": "q6c",
+              "text": "رمسيس الثاني"
+            },
+            {
+              "id": "q6d",
+              "text": "مرنبتاح"
+            }
+          ],
+          "correctOptionId": "q6c"
         },
         "difficulty": "MEDIUM"
       },
@@ -174,15 +235,26 @@
           "text": "مين فكّ رموز الهيروغليفي بفضل حجر رشيد؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "شامبليون",
-          "aliases": [
-            "جان فرانسوا شامبليون",
-            "شامبوليون",
-            "Champollion"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "شامبليون"
+            },
+            {
+              "id": "q7b",
+              "text": "هوارد كارتر"
+            },
+            {
+              "id": "q7c",
+              "text": "أوغست مارييت"
+            },
+            {
+              "id": "q7d",
+              "text": "فلندرز بيتري"
+            }
+          ],
+          "correctOptionId": "q7a"
         },
         "difficulty": "MEDIUM",
         "explanation": "أعلن ده سنة 1822."
@@ -194,15 +266,26 @@
           "text": "آخر ملكة حكمت مصر أيام البطالمة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "كليوباترا",
-          "aliases": [
-            "كليوباترا السابعة",
-            "كيلوباترا",
-            "Cleopatra"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "برنيس الثالثة"
+            },
+            {
+              "id": "q8b",
+              "text": "أرسينوي الثانية"
+            },
+            {
+              "id": "q8c",
+              "text": "نفرتيتي"
+            },
+            {
+              "id": "q8d",
+              "text": "كليوباترا"
+            }
+          ],
+          "correctOptionId": "q8d"
         },
         "difficulty": "EASY"
       },
@@ -213,14 +296,26 @@
           "text": "مين القائد اللي فتح مصر في عهد عمر بن الخطاب؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "عمرو بن العاص",
-          "aliases": [
-            "عمرو ابن العاص",
-            "Amr ibn al-As"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "خالد بن الوليد"
+            },
+            {
+              "id": "q9b",
+              "text": "عمرو بن العاص"
+            },
+            {
+              "id": "q9c",
+              "text": "أبو عبيدة بن الجراح"
+            },
+            {
+              "id": "q9d",
+              "text": "سعد بن أبي وقاص"
+            }
+          ],
+          "correctOptionId": "q9b"
         },
         "difficulty": "EASY"
       },
@@ -231,15 +326,26 @@
           "text": "مين القائد اللي بنى مدينة القاهرة للفاطميين؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "جوهر الصقلي",
-          "aliases": [
-            "جوهر",
-            "جوهر الصقلى",
-            "Jawhar al-Siqilli"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "أحمد بن طولون"
+            },
+            {
+              "id": "q10b",
+              "text": "كافور الإخشيدي"
+            },
+            {
+              "id": "q10c",
+              "text": "جوهر الصقلي"
+            },
+            {
+              "id": "q10d",
+              "text": "محمد بن طغج الإخشيد"
+            }
+          ],
+          "correctOptionId": "q10c"
         },
         "difficulty": "HARD",
         "explanation": "سنة 969 ميلادي."
@@ -251,17 +357,26 @@
           "text": "الجامع الأزهر اتبنى أيام أنهي دولة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الفاطمية",
-          "aliases": [
-            "الدولة الفاطمية",
-            "الفاطميين",
-            "الفاطميون",
-            "Fatimid",
-            "Fatimids"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "الأيوبية"
+            },
+            {
+              "id": "q11b",
+              "text": "المملوكية"
+            },
+            {
+              "id": "q11c",
+              "text": "الطولونية"
+            },
+            {
+              "id": "q11d",
+              "text": "الفاطمية"
+            }
+          ],
+          "correctOptionId": "q11d"
         },
         "difficulty": "MEDIUM"
       },
@@ -272,15 +387,26 @@
           "text": "مين بنى قلعة الجبل في القاهرة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "صلاح الدين الأيوبي",
-          "aliases": [
-            "صلاح الدين",
-            "صلاح الدين الايوبي",
-            "Saladin"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "عمرو بن العاص"
+            },
+            {
+              "id": "q12b",
+              "text": "صلاح الدين الأيوبي"
+            },
+            {
+              "id": "q12c",
+              "text": "أحمد بن طولون"
+            },
+            {
+              "id": "q12d",
+              "text": "كافور الإخشيدي"
+            }
+          ],
+          "correctOptionId": "q12b"
         },
         "difficulty": "MEDIUM"
       },
@@ -291,16 +417,26 @@
           "text": "الحملة الفرنسية على مصر سنة 1798 كانت بقيادة مين؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "نابليون بونابرت",
-          "aliases": [
-            "نابليون",
-            "بونابرت",
-            "Napoleon",
-            "Napoleon Bonaparte"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "هوراشيو نيلسون"
+            },
+            {
+              "id": "q13b",
+              "text": "نابليون بونابرت"
+            },
+            {
+              "id": "q13c",
+              "text": "لويس السادس عشر"
+            },
+            {
+              "id": "q13d",
+              "text": "فرديناند دي ليسبس"
+            }
+          ],
+          "correctOptionId": "q13b"
         },
         "difficulty": "EASY"
       },
@@ -311,15 +447,26 @@
           "text": "مين اللي بيسموه «مؤسس مصر الحديثة»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "محمد علي",
-          "aliases": [
-            "محمد علي باشا",
-            "Muhammad Ali",
-            "Mohamed Ali"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "إبراهيم باشا"
+            },
+            {
+              "id": "q14b",
+              "text": "الخديوي سعيد"
+            },
+            {
+              "id": "q14c",
+              "text": "الخديوي توفيق"
+            },
+            {
+              "id": "q14d",
+              "text": "محمد علي"
+            }
+          ],
+          "correctOptionId": "q14d"
         },
         "difficulty": "EASY"
       },
@@ -330,11 +477,26 @@
           "text": "قناة السويس اتفتحت للملاحة سنة كام؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "1869",
-          "aliases": []
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "1867"
+            },
+            {
+              "id": "q15b",
+              "text": "1871"
+            },
+            {
+              "id": "q15c",
+              "text": "1875"
+            },
+            {
+              "id": "q15d",
+              "text": "1869"
+            }
+          ],
+          "correctOptionId": "q15d"
         },
         "difficulty": "MEDIUM"
       },
@@ -345,14 +507,26 @@
           "text": "مين كان زعيم ثورة 1919؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "سعد زغلول",
-          "aliases": [
-            "سعد باشا زغلول",
-            "Saad Zaghloul"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "مصطفى كامل"
+            },
+            {
+              "id": "q16b",
+              "text": "مصطفى النحاس"
+            },
+            {
+              "id": "q16c",
+              "text": "سعد زغلول"
+            },
+            {
+              "id": "q16d",
+              "text": "أحمد عرابي"
+            }
+          ],
+          "correctOptionId": "q16c"
         },
         "difficulty": "EASY"
       },
@@ -363,13 +537,26 @@
           "text": "مين أول رئيس لجمهورية مصر؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "محمد نجيب",
-          "aliases": [
-            "Mohamed Naguib"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "جمال عبد الناصر"
+            },
+            {
+              "id": "q17b",
+              "text": "أنور السادات"
+            },
+            {
+              "id": "q17c",
+              "text": "محمد نجيب"
+            },
+            {
+              "id": "q17d",
+              "text": "حسني مبارك"
+            }
+          ],
+          "correctOptionId": "q17c"
         },
         "difficulty": "MEDIUM",
         "explanation": "بقى رئيس لما اتعلنت الجمهورية سنة 1953."
@@ -381,11 +568,26 @@
           "text": "عبد الناصر أمّم قناة السويس سنة كام؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "1956",
-          "aliases": []
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "1952"
+            },
+            {
+              "id": "q18b",
+              "text": "1954"
+            },
+            {
+              "id": "q18c",
+              "text": "1956"
+            },
+            {
+              "id": "q18d",
+              "text": "1958"
+            }
+          ],
+          "correctOptionId": "q18c"
         },
         "difficulty": "MEDIUM"
       },
@@ -396,11 +598,26 @@
           "text": "حرب أكتوبر وعبور القناة كانوا سنة كام؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "1973",
-          "aliases": []
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "1973"
+            },
+            {
+              "id": "q19b",
+              "text": "1967"
+            },
+            {
+              "id": "q19c",
+              "text": "1970"
+            },
+            {
+              "id": "q19d",
+              "text": "1975"
+            }
+          ],
+          "correctOptionId": "q19a"
         },
         "difficulty": "EASY"
       },
@@ -411,14 +628,26 @@
           "text": "في معركة عين جالوت سنة 1260 المماليك هزموا مين؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "المغول",
-          "aliases": [
-            "التتار",
-            "Mongols"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "الصليبيين"
+            },
+            {
+              "id": "q20b",
+              "text": "الفاطميين"
+            },
+            {
+              "id": "q20c",
+              "text": "البيزنطيين"
+            },
+            {
+              "id": "q20d",
+              "text": "المغول"
+            }
+          ],
+          "correctOptionId": "q20d"
         },
         "difficulty": "MEDIUM",
         "explanation": "بقيادة السلطان قطز."

@@ -19,30 +19,42 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 150,
-      "shuffleItems": true
+      "shuffleItems": true,
+      "layout": "paged"
     },
     "items": [
       {
         "id": "g1",
         "prompt": {
           "kind": "text",
-          "text": "الدقهلية"
+          "text": "عاصمة محافظة الدقهلية إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "المنصورة",
-          "aliases": [
-            "Mansoura"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "g1a",
+              "text": "طلخا"
+            },
+            {
+              "id": "g1b",
+              "text": "المنصورة"
+            },
+            {
+              "id": "g1c",
+              "text": "ميت غمر"
+            },
+            {
+              "id": "g1d",
+              "text": "دكرنس"
+            }
+          ],
+          "correctOptionId": "g1b"
         },
         "difficulty": "EASY"
       },
@@ -50,16 +62,29 @@
         "id": "g2",
         "prompt": {
           "kind": "text",
-          "text": "الغربية"
+          "text": "عاصمة محافظة الغربية إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "طنطا",
-          "aliases": [
-            "Tanta"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "g2a",
+              "text": "المحلة الكبرى"
+            },
+            {
+              "id": "g2b",
+              "text": "طنطا"
+            },
+            {
+              "id": "g2c",
+              "text": "كفر الزيات"
+            },
+            {
+              "id": "g2d",
+              "text": "زفتى"
+            }
+          ],
+          "correctOptionId": "g2b"
         },
         "difficulty": "EASY"
       },
@@ -67,16 +92,29 @@
         "id": "g3",
         "prompt": {
           "kind": "text",
-          "text": "الشرقية"
+          "text": "عاصمة محافظة الشرقية إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الزقازيق",
-          "aliases": [
-            "Zagazig"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "g3a",
+              "text": "بلبيس"
+            },
+            {
+              "id": "g3b",
+              "text": "الزقازيق"
+            },
+            {
+              "id": "g3c",
+              "text": "العاشر من رمضان"
+            },
+            {
+              "id": "g3d",
+              "text": "أبو كبير"
+            }
+          ],
+          "correctOptionId": "g3b"
         },
         "difficulty": "EASY"
       },
@@ -84,16 +122,29 @@
         "id": "g4",
         "prompt": {
           "kind": "text",
-          "text": "البحر الأحمر"
+          "text": "عاصمة محافظة البحر الأحمر إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الغردقة",
-          "aliases": [
-            "Hurghada"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "g4a",
+              "text": "سفاجا"
+            },
+            {
+              "id": "g4b",
+              "text": "القصير"
+            },
+            {
+              "id": "g4c",
+              "text": "مرسى علم"
+            },
+            {
+              "id": "g4d",
+              "text": "الغردقة"
+            }
+          ],
+          "correctOptionId": "g4d"
         },
         "difficulty": "EASY"
       },
@@ -101,16 +152,29 @@
         "id": "g5",
         "prompt": {
           "kind": "text",
-          "text": "مطروح"
+          "text": "عاصمة محافظة مطروح إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "مرسى مطروح",
-          "aliases": [
-            "Marsa Matruh"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "g5a",
+              "text": "سيدي براني"
+            },
+            {
+              "id": "g5b",
+              "text": "السلوم"
+            },
+            {
+              "id": "g5c",
+              "text": "العلمين"
+            },
+            {
+              "id": "g5d",
+              "text": "مرسى مطروح"
+            }
+          ],
+          "correctOptionId": "g5d"
         },
         "difficulty": "EASY"
       },
@@ -118,16 +182,29 @@
         "id": "g6",
         "prompt": {
           "kind": "text",
-          "text": "البحيرة"
+          "text": "عاصمة محافظة البحيرة إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "دمنهور",
-          "aliases": [
-            "Damanhur"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "g6a",
+              "text": "كفر الدوار"
+            },
+            {
+              "id": "g6b",
+              "text": "رشيد"
+            },
+            {
+              "id": "g6c",
+              "text": "إدكو"
+            },
+            {
+              "id": "g6d",
+              "text": "دمنهور"
+            }
+          ],
+          "correctOptionId": "g6d"
         },
         "difficulty": "MEDIUM"
       },
@@ -135,17 +212,29 @@
         "id": "g7",
         "prompt": {
           "kind": "text",
-          "text": "المنوفية"
+          "text": "عاصمة محافظة المنوفية إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "شبين الكوم",
-          "aliases": [
-            "شبين",
-            "Shibin El Kom"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "g7a",
+              "text": "شبين الكوم"
+            },
+            {
+              "id": "g7b",
+              "text": "منوف"
+            },
+            {
+              "id": "g7c",
+              "text": "أشمون"
+            },
+            {
+              "id": "g7d",
+              "text": "قويسنا"
+            }
+          ],
+          "correctOptionId": "g7a"
         },
         "difficulty": "MEDIUM"
       },
@@ -153,17 +242,29 @@
         "id": "g8",
         "prompt": {
           "kind": "text",
-          "text": "القليوبية"
+          "text": "عاصمة محافظة القليوبية إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "بنها",
-          "aliases": [
-            "Banha",
-            "Benha"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "g8a",
+              "text": "شبرا الخيمة"
+            },
+            {
+              "id": "g8b",
+              "text": "بنها"
+            },
+            {
+              "id": "g8c",
+              "text": "قليوب"
+            },
+            {
+              "id": "g8d",
+              "text": "الخانكة"
+            }
+          ],
+          "correctOptionId": "g8b"
         },
         "difficulty": "MEDIUM"
       },
@@ -171,17 +272,29 @@
         "id": "g9",
         "prompt": {
           "kind": "text",
-          "text": "شمال سيناء"
+          "text": "عاصمة محافظة شمال سيناء إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "العريش",
-          "aliases": [
-            "Arish",
-            "El Arish"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "g9a",
+              "text": "بئر العبد"
+            },
+            {
+              "id": "g9b",
+              "text": "العريش"
+            },
+            {
+              "id": "g9c",
+              "text": "الشيخ زويد"
+            },
+            {
+              "id": "g9d",
+              "text": "رفح"
+            }
+          ],
+          "correctOptionId": "g9b"
         },
         "difficulty": "MEDIUM"
       },
@@ -189,17 +302,29 @@
         "id": "g10",
         "prompt": {
           "kind": "text",
-          "text": "الوادي الجديد"
+          "text": "عاصمة محافظة الوادي الجديد إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الخارجة",
-          "aliases": [
-            "Kharga",
-            "El Kharga"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "g10a",
+              "text": "الخارجة"
+            },
+            {
+              "id": "g10b",
+              "text": "الداخلة"
+            },
+            {
+              "id": "g10c",
+              "text": "الفرافرة"
+            },
+            {
+              "id": "g10d",
+              "text": "بلاط"
+            }
+          ],
+          "correctOptionId": "g10a"
         },
         "difficulty": "HARD"
       },
@@ -207,17 +332,29 @@
         "id": "g11",
         "prompt": {
           "kind": "text",
-          "text": "جنوب سيناء"
+          "text": "عاصمة محافظة جنوب سيناء إيه؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الطور",
-          "aliases": [
-            "طور سيناء",
-            "El Tor"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "g11a",
+              "text": "شرم الشيخ"
+            },
+            {
+              "id": "g11b",
+              "text": "دهب"
+            },
+            {
+              "id": "g11c",
+              "text": "سانت كاترين"
+            },
+            {
+              "id": "g11d",
+              "text": "الطور"
+            }
+          ],
+          "correctOptionId": "g11d"
         },
         "difficulty": "HARD",
         "explanation": "عاصمة جنوب سيناء الطور، مش شرم الشيخ."

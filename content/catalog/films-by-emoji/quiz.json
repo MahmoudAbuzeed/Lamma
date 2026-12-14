@@ -1,6 +1,6 @@
 {
   "title": "أفلام بالإيموجي",
-  "description": "كل سؤال شوية إيموجي بيحكوا فيلم: عالمي ولا مصري، اكتب اسمه.",
+  "description": "كل سؤال شوية إيموجي بيحكوا فيلم: عالمي ولا مصري، اختار اسمه.",
   "lang": "ar-EG",
   "format": "CLASSIC",
   "category": "just-for-fun",
@@ -20,17 +20,12 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 300,
       "shuffleItems": true,
-      "typedMatching": {
-        "fuzzy": true
-      },
       "layout": "paged"
     },
     "items": [
@@ -41,15 +36,26 @@
           "text": "🦁👑"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الأسد الملك",
-          "aliases": [
-            "The Lion King",
-            "Lion King",
-            "ليون كينج"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e1a",
+              "text": "الأسد الملك"
+            },
+            {
+              "id": "e1b",
+              "text": "بامبي"
+            },
+            {
+              "id": "e1c",
+              "text": "طرزان"
+            },
+            {
+              "id": "e1d",
+              "text": "كتاب الأدغال"
+            }
+          ],
+          "correctOptionId": "e1a"
         },
         "difficulty": "EASY"
       },
@@ -60,14 +66,26 @@
           "text": "🚢🧊💔"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "تايتانيك",
-          "aliases": [
-            "تيتانيك",
-            "Titanic"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e2a",
+              "text": "بيرل هاربر"
+            },
+            {
+              "id": "e2b",
+              "text": "جاوز"
+            },
+            {
+              "id": "e2c",
+              "text": "ذا نوت بوك"
+            },
+            {
+              "id": "e2d",
+              "text": "تايتانيك"
+            }
+          ],
+          "correctOptionId": "e2d"
         },
         "difficulty": "EASY"
       },
@@ -78,14 +96,26 @@
           "text": "🦖🦕🏝️"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "جوراسيك بارك",
-          "aliases": [
-            "الحديقة الجوراسية",
-            "Jurassic Park"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e3a",
+              "text": "كينج كونج"
+            },
+            {
+              "id": "e3b",
+              "text": "غودزيلا"
+            },
+            {
+              "id": "e3c",
+              "text": "عصر الجليد"
+            },
+            {
+              "id": "e3d",
+              "text": "جوراسيك بارك"
+            }
+          ],
+          "correctOptionId": "e3d"
         },
         "difficulty": "MEDIUM"
       },
@@ -96,14 +126,26 @@
           "text": "🐠🔍"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "البحث عن نيمو",
-          "aliases": [
-            "نيمو",
-            "Finding Nemo"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e4a",
+              "text": "شارك تيل"
+            },
+            {
+              "id": "e4b",
+              "text": "الحورية الصغيرة"
+            },
+            {
+              "id": "e4c",
+              "text": "البحث عن نيمو"
+            },
+            {
+              "id": "e4d",
+              "text": "هابي فيت"
+            }
+          ],
+          "correctOptionId": "e4c"
         },
         "difficulty": "EASY"
       },
@@ -114,15 +156,26 @@
           "text": "🐼🥋"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "كونغ فو باندا",
-          "aliases": [
-            "كونج فو باندا",
-            "كونغفو باندا",
-            "Kung Fu Panda"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e5a",
+              "text": "بيج هيرو 6"
+            },
+            {
+              "id": "e5b",
+              "text": "مدغشقر"
+            },
+            {
+              "id": "e5c",
+              "text": "سلاحف النينجا"
+            },
+            {
+              "id": "e5d",
+              "text": "كونغ فو باندا"
+            }
+          ],
+          "correctOptionId": "e5d"
         },
         "difficulty": "EASY"
       },
@@ -133,15 +186,26 @@
           "text": "❄️👸⛄"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "فروزن",
-          "aliases": [
-            "ملكة الثلج",
-            "ملكة الثلوج",
-            "Frozen"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e6a",
+              "text": "الجميلة والوحش"
+            },
+            {
+              "id": "e6b",
+              "text": "سندريلا"
+            },
+            {
+              "id": "e6c",
+              "text": "رابونزل"
+            },
+            {
+              "id": "e6d",
+              "text": "فروزن"
+            }
+          ],
+          "correctOptionId": "e6d"
         },
         "difficulty": "MEDIUM"
       },
@@ -152,14 +216,26 @@
           "text": "🤠🧸🚀"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "حكاية لعبة",
-          "aliases": [
-            "توي ستوري",
-            "Toy Story"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e7a",
+              "text": "كارز"
+            },
+            {
+              "id": "e7b",
+              "text": "حكاية لعبة"
+            },
+            {
+              "id": "e7c",
+              "text": "شركة المرعبين"
+            },
+            {
+              "id": "e7d",
+              "text": "حياة حشرة"
+            }
+          ],
+          "correctOptionId": "e7b"
         },
         "difficulty": "HARD"
       },
@@ -170,16 +246,26 @@
           "text": "🕷️🕸️🦸"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "سبايدر مان",
-          "aliases": [
-            "سبايدرمان",
-            "الرجل العنكبوت",
-            "Spider-Man",
-            "Spiderman"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e8a",
+              "text": "باتمان"
+            },
+            {
+              "id": "e8b",
+              "text": "سوبرمان"
+            },
+            {
+              "id": "e8c",
+              "text": "أيرون مان"
+            },
+            {
+              "id": "e8d",
+              "text": "سبايدر مان"
+            }
+          ],
+          "correctOptionId": "e8d"
         },
         "difficulty": "EASY"
       },
@@ -190,14 +276,26 @@
           "text": "🧞🐒🏜️"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "علاء الدين",
-          "aliases": [
-            "علاء الدين والمصباح السحري",
-            "Aladdin"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e9a",
+              "text": "علي بابا"
+            },
+            {
+              "id": "e9b",
+              "text": "سندباد"
+            },
+            {
+              "id": "e9c",
+              "text": "علاء الدين"
+            },
+            {
+              "id": "e9d",
+              "text": "أمير فارس"
+            }
+          ],
+          "correctOptionId": "e9c"
         },
         "difficulty": "MEDIUM"
       },
@@ -208,13 +306,26 @@
           "text": "🧙⚡👓"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "هاري بوتر",
-          "aliases": [
-            "Harry Potter"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e10a",
+              "text": "سيد الخواتم"
+            },
+            {
+              "id": "e10b",
+              "text": "هاري بوتر"
+            },
+            {
+              "id": "e10c",
+              "text": "نارنيا"
+            },
+            {
+              "id": "e10d",
+              "text": "ستاردست"
+            }
+          ],
+          "correctOptionId": "e10b"
         },
         "difficulty": "EASY"
       },
@@ -225,13 +336,26 @@
           "text": "☠️⛵🌊"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "قراصنة الكاريبي",
-          "aliases": [
-            "Pirates of the Caribbean"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e11a",
+              "text": "جزيرة الكنز"
+            },
+            {
+              "id": "e11b",
+              "text": "بيتر بان"
+            },
+            {
+              "id": "e11c",
+              "text": "هوك"
+            },
+            {
+              "id": "e11d",
+              "text": "قراصنة الكاريبي"
+            }
+          ],
+          "correctOptionId": "e11d"
         },
         "difficulty": "MEDIUM"
       },
@@ -242,13 +366,26 @@
           "text": "💣🥙"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الإرهاب والكباب",
-          "aliases": [
-            "الإرهاب و الكباب"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e12a",
+              "text": "الإرهاب والكباب"
+            },
+            {
+              "id": "e12b",
+              "text": "طيور الظلام"
+            },
+            {
+              "id": "e12c",
+              "text": "اللعب مع الكبار"
+            },
+            {
+              "id": "e12d",
+              "text": "الهلفوت"
+            }
+          ],
+          "correctOptionId": "e12a"
         },
         "difficulty": "MEDIUM"
       },
@@ -259,13 +396,26 @@
           "text": "🍯⚫"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "عسل إسود",
-          "aliases": [
-            "عسل أسود"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e13a",
+              "text": "ألف مبروك"
+            },
+            {
+              "id": "e13b",
+              "text": "آسف على الإزعاج"
+            },
+            {
+              "id": "e13c",
+              "text": "إكس لارج"
+            },
+            {
+              "id": "e13d",
+              "text": "عسل إسود"
+            }
+          ],
+          "correctOptionId": "e13d"
         },
         "difficulty": "EASY"
       },
@@ -276,13 +426,26 @@
           "text": "🐘🔵"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الفيل الأزرق",
-          "aliases": [
-            "فيل أزرق"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e14a",
+              "text": "الجزيرة"
+            },
+            {
+              "id": "e14b",
+              "text": "الفيل الأزرق"
+            },
+            {
+              "id": "e14c",
+              "text": "تراب الماس"
+            },
+            {
+              "id": "e14d",
+              "text": "كيرة والجن"
+            }
+          ],
+          "correctOptionId": "e14b"
         },
         "difficulty": "EASY"
       },
@@ -293,13 +456,26 @@
           "text": "😴🍯"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "النوم في العسل",
-          "aliases": [
-            "نوم في العسل"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e15a",
+              "text": "شمس الزناتي"
+            },
+            {
+              "id": "e15b",
+              "text": "بخيت وعديلة"
+            },
+            {
+              "id": "e15c",
+              "text": "الواد سيد الشغال"
+            },
+            {
+              "id": "e15d",
+              "text": "النوم في العسل"
+            }
+          ],
+          "correctOptionId": "e15d"
         },
         "difficulty": "MEDIUM"
       },
@@ -310,13 +486,26 @@
           "text": "👨⬆️🌳"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أبي فوق الشجرة",
-          "aliases": [
-            "أبويا فوق الشجرة"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e16a",
+              "text": "أبي فوق الشجرة"
+            },
+            {
+              "id": "e16b",
+              "text": "الخطايا"
+            },
+            {
+              "id": "e16c",
+              "text": "حكاية حب"
+            },
+            {
+              "id": "e16d",
+              "text": "معبودة الجماهير"
+            }
+          ],
+          "correctOptionId": "e16a"
         },
         "difficulty": "MEDIUM"
       },
@@ -327,13 +516,26 @@
           "text": "🦹🐕🐕"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "اللص والكلاب",
-          "aliases": [
-            "اللص و الكلاب"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e17a",
+              "text": "بداية ونهاية"
+            },
+            {
+              "id": "e17b",
+              "text": "القاهرة 30"
+            },
+            {
+              "id": "e17c",
+              "text": "اللص والكلاب"
+            },
+            {
+              "id": "e17d",
+              "text": "ميرامار"
+            }
+          ],
+          "correctOptionId": "e17c"
         },
         "difficulty": "HARD"
       },
@@ -344,13 +546,26 @@
           "text": "🧶👧👧"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "غزل البنات",
-          "aliases": [
-            "غزل بنات"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e18a",
+              "text": "غزل البنات"
+            },
+            {
+              "id": "e18b",
+              "text": "ليلة الدخلة"
+            },
+            {
+              "id": "e18c",
+              "text": "إشاعة حب"
+            },
+            {
+              "id": "e18d",
+              "text": "حب في الزنزانة"
+            }
+          ],
+          "correctOptionId": "e18a"
         },
         "difficulty": "HARD"
       },
@@ -361,14 +576,26 @@
           "text": "👰1️⃣3️⃣"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الزوجة 13",
-          "aliases": [
-            "الزوجة رقم 13",
-            "الزوجة تلاتاشر"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e19a",
+              "text": "الزوجة الثانية"
+            },
+            {
+              "id": "e19b",
+              "text": "العروسة"
+            },
+            {
+              "id": "e19c",
+              "text": "الزوجة 13"
+            },
+            {
+              "id": "e19d",
+              "text": "زوجة رجل مهم"
+            }
+          ],
+          "correctOptionId": "e19c"
         },
         "difficulty": "HARD"
       },
@@ -379,14 +606,26 @@
           "text": "👳🎓🇺🇸"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "صعيدي في الجامعة الأمريكية",
-          "aliases": [
-            "صعيدي في الجامعه الامريكيه",
-            "صعيدي في الجامعة الأمريكانية"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "e20a",
+              "text": "إسماعيلية رايح جاي"
+            },
+            {
+              "id": "e20b",
+              "text": "همام في أمستردام"
+            },
+            {
+              "id": "e20c",
+              "text": "صعيدي في الجامعة الأمريكية"
+            },
+            {
+              "id": "e20d",
+              "text": "فول الصين العظيم"
+            }
+          ],
+          "correctOptionId": "e20c"
         },
         "difficulty": "MEDIUM"
       }

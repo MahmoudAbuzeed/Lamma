@@ -33,11 +33,9 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 300,
       "layout": "paged"
@@ -50,15 +48,26 @@
           "text": "أكبر قارة في العالم في المساحة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "آسيا",
-          "aliases": [
-            "اسيا",
-            "قارة آسيا",
-            "Asia"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "أفريقيا"
+            },
+            {
+              "id": "q1b",
+              "text": "آسيا"
+            },
+            {
+              "id": "q1c",
+              "text": "أوروبا"
+            },
+            {
+              "id": "q1d",
+              "text": "أمريكا الشمالية"
+            }
+          ],
+          "correctOptionId": "q1b"
         },
         "difficulty": "EASY"
       },
@@ -69,14 +78,26 @@
           "text": "أنهي كوكب بيسموه «الكوكب الأحمر»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "المريخ",
-          "aliases": [
-            "Mars",
-            "مارس"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "الزهرة"
+            },
+            {
+              "id": "q2b",
+              "text": "زحل"
+            },
+            {
+              "id": "q2c",
+              "text": "المريخ"
+            },
+            {
+              "id": "q2d",
+              "text": "عطارد"
+            }
+          ],
+          "correctOptionId": "q2c"
         },
         "difficulty": "EASY",
         "explanation": "لونه أحمر بسبب أكسيد الحديد اللي في تربته."
@@ -88,14 +109,26 @@
           "text": "السنة الكبيسة فيها كام يوم؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "366",
-          "aliases": [
-            "تلتمية ستة وستين",
-            "ثلاثمائة وستة وستون"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "365"
+            },
+            {
+              "id": "q3b",
+              "text": "366"
+            },
+            {
+              "id": "q3c",
+              "text": "364"
+            },
+            {
+              "id": "q3d",
+              "text": "368"
+            }
+          ],
+          "correctOptionId": "q3b"
         },
         "difficulty": "EASY",
         "explanation": "بيتزود يوم 29 فبراير."
@@ -107,13 +140,26 @@
           "text": "الصيغة الكيميائية للمية؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "H2O",
-          "aliases": [
-            "H₂O"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "CO2"
+            },
+            {
+              "id": "q4b",
+              "text": "H2O"
+            },
+            {
+              "id": "q4c",
+              "text": "NaCl"
+            },
+            {
+              "id": "q4d",
+              "text": "H2O2"
+            }
+          ],
+          "correctOptionId": "q4b"
         },
         "difficulty": "EASY",
         "explanation": "ذرتين هيدروجين وذرة أكسجين."
@@ -125,14 +171,26 @@
           "text": "أكبر حيوان عايش في العالم؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الحوت الأزرق",
-          "aliases": [
-            "حوت أزرق",
-            "Blue whale"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "الفيل الأفريقي"
+            },
+            {
+              "id": "q5b",
+              "text": "الحوت العنبري"
+            },
+            {
+              "id": "q5c",
+              "text": "الحوت الأزرق"
+            },
+            {
+              "id": "q5d",
+              "text": "الحوت الأحدب"
+            }
+          ],
+          "correctOptionId": "q5c"
         },
         "difficulty": "EASY"
       },
@@ -143,16 +201,26 @@
           "text": "فريق كورة القدم بيلعب بكام لاعب جوه الملعب؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "11",
-          "aliases": [
-            "احداشر",
-            "حداشر",
-            "أحد عشر",
-            "eleven"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "9"
+            },
+            {
+              "id": "q6b",
+              "text": "11"
+            },
+            {
+              "id": "q6c",
+              "text": "10"
+            },
+            {
+              "id": "q6d",
+              "text": "12"
+            }
+          ],
+          "correctOptionId": "q6b"
         },
         "difficulty": "EASY"
       },
@@ -163,17 +231,26 @@
           "text": "مين كتب رواية «الحرب والسلام»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "تولستوي",
-          "aliases": [
-            "ليو تولستوي",
-            "ليف تولستوي",
-            "تولستوى",
-            "Tolstoy",
-            "Leo Tolstoy"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "تولستوي"
+            },
+            {
+              "id": "q7b",
+              "text": "دوستويفسكي"
+            },
+            {
+              "id": "q7c",
+              "text": "تشيخوف"
+            },
+            {
+              "id": "q7d",
+              "text": "تورجنيف"
+            }
+          ],
+          "correctOptionId": "q7a"
         },
         "difficulty": "MEDIUM",
         "explanation": "الكاتب الروسي ليو تولستوي."
@@ -185,18 +262,26 @@
           "text": "أطول عضمة في جسم الإنسان؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "عظمة الفخذ",
-          "aliases": [
-            "الفخذ",
-            "الفخد",
-            "عضمة الفخد",
-            "عظم الفخذ",
-            "عضمة الفخذ",
-            "Femur"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "عظمة الساق"
+            },
+            {
+              "id": "q8b",
+              "text": "عظمة العضد"
+            },
+            {
+              "id": "q8c",
+              "text": "عظمة الفخذ"
+            },
+            {
+              "id": "q8d",
+              "text": "عظمة الترقوة"
+            }
+          ],
+          "correctOptionId": "q8c"
         },
         "difficulty": "MEDIUM"
       },
@@ -207,14 +292,26 @@
           "text": "أكبر عضو في جسم الإنسان؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الجلد",
-          "aliases": [
-            "جلد",
-            "Skin"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "الكبد"
+            },
+            {
+              "id": "q9b",
+              "text": "الرئة"
+            },
+            {
+              "id": "q9c",
+              "text": "القلب"
+            },
+            {
+              "id": "q9d",
+              "text": "الجلد"
+            }
+          ],
+          "correctOptionId": "q9d"
         },
         "difficulty": "MEDIUM"
       },
@@ -225,15 +322,26 @@
           "text": "أكتر غاز موجود في الهوا اللي حوالينا؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "النيتروجين",
-          "aliases": [
-            "نيتروجين",
-            "النتروجين",
-            "Nitrogen"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "النيتروجين"
+            },
+            {
+              "id": "q10b",
+              "text": "الأكسجين"
+            },
+            {
+              "id": "q10c",
+              "text": "الأرجون"
+            },
+            {
+              "id": "q10d",
+              "text": "الهيدروجين"
+            }
+          ],
+          "correctOptionId": "q10a"
         },
         "difficulty": "MEDIUM",
         "explanation": "حوالي 78% من الغلاف الجوي نيتروجين."
@@ -245,17 +353,26 @@
           "text": "مين رسم لوحة «ليلة النجوم»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "فان جوخ",
-          "aliases": [
-            "فان غوخ",
-            "فان كوخ",
-            "فينسنت فان جوخ",
-            "Van Gogh",
-            "Vincent van Gogh"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "بيكاسو"
+            },
+            {
+              "id": "q11b",
+              "text": "كلود مونيه"
+            },
+            {
+              "id": "q11c",
+              "text": "سلفادور دالي"
+            },
+            {
+              "id": "q11d",
+              "text": "فان جوخ"
+            }
+          ],
+          "correctOptionId": "q11d"
         },
         "difficulty": "MEDIUM"
       },
@@ -266,15 +383,26 @@
           "text": "المية بتغلي عند كام درجة مئوية (عند سطح البحر)؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "100",
-          "aliases": [
-            "مية",
-            "مائة",
-            "مئة"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "90"
+            },
+            {
+              "id": "q12b",
+              "text": "110"
+            },
+            {
+              "id": "q12c",
+              "text": "100"
+            },
+            {
+              "id": "q12d",
+              "text": "120"
+            }
+          ],
+          "correctOptionId": "q12c"
         },
         "difficulty": "EASY"
       },
@@ -285,15 +413,26 @@
           "text": "اللغة الرسمية في البرازيل؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "البرتغالية",
-          "aliases": [
-            "البرتغالي",
-            "برتغالي",
-            "Portuguese"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "البرتغالية"
+            },
+            {
+              "id": "q13b",
+              "text": "الإسبانية"
+            },
+            {
+              "id": "q13c",
+              "text": "الإنجليزية"
+            },
+            {
+              "id": "q13d",
+              "text": "الفرنسية"
+            }
+          ],
+          "correctOptionId": "q13a"
         },
         "difficulty": "MEDIUM",
         "explanation": "البرازيل كانت مستعمرة برتغالية."
@@ -305,11 +444,26 @@
           "text": "اليوم فيه كام دقيقة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "1440",
-          "aliases": []
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "1240"
+            },
+            {
+              "id": "q14b",
+              "text": "1400"
+            },
+            {
+              "id": "q14c",
+              "text": "1440"
+            },
+            {
+              "id": "q14d",
+              "text": "1640"
+            }
+          ],
+          "correctOptionId": "q14c"
         },
         "difficulty": "HARD",
         "explanation": "24 ساعة × 60 دقيقة."
@@ -321,18 +475,26 @@
           "text": "مين صاحب نظرية النسبية؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أينشتاين",
-          "aliases": [
-            "أينشتين",
-            "ألبرت أينشتاين",
-            "ألبرت أينشتين",
-            "اينشتاين",
-            "Einstein",
-            "Albert Einstein"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "إسحاق نيوتن"
+            },
+            {
+              "id": "q15b",
+              "text": "نيلز بور"
+            },
+            {
+              "id": "q15c",
+              "text": "أينشتاين"
+            },
+            {
+              "id": "q15d",
+              "text": "ماكس بلانك"
+            }
+          ],
+          "correctOptionId": "q15c"
         },
         "difficulty": "EASY"
       },
@@ -343,13 +505,26 @@
           "text": "أكبر دولة في العالم في المساحة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "روسيا",
-          "aliases": [
-            "Russia"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "روسيا"
+            },
+            {
+              "id": "q16b",
+              "text": "كندا"
+            },
+            {
+              "id": "q16c",
+              "text": "الصين"
+            },
+            {
+              "id": "q16d",
+              "text": "أمريكا"
+            }
+          ],
+          "correctOptionId": "q16a"
         },
         "difficulty": "EASY"
       },
@@ -360,14 +535,26 @@
           "text": "الألماس بيتكون من أنهي عنصر؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الكربون",
-          "aliases": [
-            "كربون",
-            "Carbon"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "السيليكون"
+            },
+            {
+              "id": "q17b",
+              "text": "الأكسجين"
+            },
+            {
+              "id": "q17c",
+              "text": "الكربون"
+            },
+            {
+              "id": "q17d",
+              "text": "الكبريت"
+            }
+          ],
+          "correctOptionId": "q17c"
         },
         "difficulty": "MEDIUM"
       },
@@ -378,16 +565,26 @@
           "text": "النبات بيمتص أنهي غاز عشان يعمل البناء الضوئي؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "ثاني أكسيد الكربون",
-          "aliases": [
-            "تاني أكسيد الكربون",
-            "ثاني اكسيد الكربون",
-            "CO2",
-            "Carbon dioxide"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "ثاني أكسيد الكربون"
+            },
+            {
+              "id": "q18b",
+              "text": "الأكسجين"
+            },
+            {
+              "id": "q18c",
+              "text": "النيتروجين"
+            },
+            {
+              "id": "q18d",
+              "text": "الميثان"
+            }
+          ],
+          "correctOptionId": "q18a"
         },
         "difficulty": "MEDIUM"
       },
@@ -398,17 +595,26 @@
           "text": "مين كتب رواية «البؤساء»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "فيكتور هوجو",
-          "aliases": [
-            "فيكتور هوغو",
-            "فيكتور هيجو",
-            "هوجو",
-            "Victor Hugo",
-            "Hugo"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "ألكسندر دوما"
+            },
+            {
+              "id": "q19b",
+              "text": "إميل زولا"
+            },
+            {
+              "id": "q19c",
+              "text": "بلزاك"
+            },
+            {
+              "id": "q19d",
+              "text": "فيكتور هوجو"
+            }
+          ],
+          "correctOptionId": "q19d"
         },
         "difficulty": "HARD",
         "explanation": "الكاتب الفرنسي فيكتور هوجو، سنة 1862."
@@ -420,15 +626,26 @@
           "text": "قوس قزح فيه كام لون؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "7",
-          "aliases": [
-            "سبعة",
-            "سبع",
-            "seven"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "5"
+            },
+            {
+              "id": "q20b",
+              "text": "6"
+            },
+            {
+              "id": "q20c",
+              "text": "7"
+            },
+            {
+              "id": "q20d",
+              "text": "8"
+            }
+          ],
+          "correctOptionId": "q20c"
         },
         "difficulty": "EASY"
       }

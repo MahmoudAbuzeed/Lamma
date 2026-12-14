@@ -1,6 +1,6 @@
 {
   "title": "معالم مصر بالصور",
-  "description": "عشر صور لأشهر أماكن في مصر: اكتب اسم كل مكان.",
+  "description": "عشر صور لأشهر أماكن في مصر: اختار اسم كل مكان.",
   "lang": "ar-EG",
   "format": "SLIDESHOW",
   "category": "geography",
@@ -21,11 +21,9 @@
     "version": 1,
     "format": "SLIDESHOW",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 180,
       "shuffleItems": true
@@ -39,19 +37,28 @@
           "text": "المكان ده اسمه إيه؟"
         },
         "input": {
-          "kind": "typed"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "s1a",
+              "text": "تمثالا ممنون"
+            },
+            {
+              "id": "s1b",
+              "text": "وادي الملوك"
+            },
+            {
+              "id": "s1c",
+              "text": "قلعة صلاح الدين"
+            },
+            {
+              "id": "s1d",
+              "text": "الأهرامات"
+            }
+          ],
+          "correctOptionId": "s1d"
         },
         "mediaId": "l01",
-        "answer": {
-          "canonical": "الأهرامات",
-          "aliases": [
-            "أهرامات الجيزة",
-            "أهرام الجيزة",
-            "الأهرام",
-            "الهرم",
-            "Pyramids"
-          ]
-        },
         "difficulty": "EASY",
         "explanation": "أهرامات الجيزة."
       },
@@ -63,16 +70,28 @@
           "text": "المكان ده اسمه إيه؟"
         },
         "input": {
-          "kind": "typed"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "s2a",
+              "text": "أبو الهول"
+            },
+            {
+              "id": "s2b",
+              "text": "تمثال رمسيس الثاني"
+            },
+            {
+              "id": "s2c",
+              "text": "تمثالا ممنون"
+            },
+            {
+              "id": "s2d",
+              "text": "تمثال أخناتون"
+            }
+          ],
+          "correctOptionId": "s2a"
         },
         "mediaId": "l02",
-        "answer": {
-          "canonical": "أبو الهول",
-          "aliases": [
-            "تمثال أبو الهول",
-            "Sphinx"
-          ]
-        },
         "difficulty": "EASY",
         "explanation": "تمثال أبو الهول في الجيزة."
       },
@@ -84,16 +103,28 @@
           "text": "المكان ده اسمه إيه؟"
         },
         "input": {
-          "kind": "typed"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "s3a",
+              "text": "برج القاهرة"
+            },
+            {
+              "id": "s3b",
+              "text": "برج الأيقونة"
+            },
+            {
+              "id": "s3c",
+              "text": "برج العرب"
+            },
+            {
+              "id": "s3d",
+              "text": "برج الإسكندرية"
+            }
+          ],
+          "correctOptionId": "s3a"
         },
         "mediaId": "l03",
-        "answer": {
-          "canonical": "برج القاهرة",
-          "aliases": [
-            "برج الجزيرة",
-            "Cairo Tower"
-          ]
-        },
         "difficulty": "EASY",
         "explanation": "برج القاهرة في جزيرة الزمالك."
       },
@@ -105,16 +136,28 @@
           "text": "المكان ده اسمه إيه؟"
         },
         "input": {
-          "kind": "typed"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "s4a",
+              "text": "قلعة صلاح الدين"
+            },
+            {
+              "id": "s4b",
+              "text": "قلعة قايتباي"
+            },
+            {
+              "id": "s4c",
+              "text": "قلعة جزيرة فرعون"
+            },
+            {
+              "id": "s4d",
+              "text": "قلعة نخل"
+            }
+          ],
+          "correctOptionId": "s4b"
         },
         "mediaId": "l04",
-        "answer": {
-          "canonical": "قلعة قايتباي",
-          "aliases": [
-            "قايتباي",
-            "Qaitbay"
-          ]
-        },
         "difficulty": "MEDIUM",
         "explanation": "قلعة قايتباي في الإسكندرية."
       },
@@ -126,20 +169,28 @@
           "text": "المكان ده اسمه إيه؟"
         },
         "input": {
-          "kind": "typed"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "s5a",
+              "text": "جامع السلطان حسن"
+            },
+            {
+              "id": "s5b",
+              "text": "جامع عمرو بن العاص"
+            },
+            {
+              "id": "s5c",
+              "text": "جامع محمد علي"
+            },
+            {
+              "id": "s5d",
+              "text": "جامع الرفاعي"
+            }
+          ],
+          "correctOptionId": "s5c"
         },
         "mediaId": "l05",
-        "answer": {
-          "canonical": "جامع محمد علي",
-          "aliases": [
-            "مسجد محمد علي",
-            "جامع محمد علي باشا",
-            "قلعة صلاح الدين",
-            "قلعة صلاح الدين الأيوبي",
-            "القلعة",
-            "Muhammad Ali Mosque"
-          ]
-        },
         "difficulty": "MEDIUM",
         "explanation": "جامع محمد علي جوه قلعة صلاح الدين في القاهرة."
       },
@@ -151,18 +202,28 @@
           "text": "المكان ده اسمه إيه؟"
         },
         "input": {
-          "kind": "typed"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "s6a",
+              "text": "معبد دندرة"
+            },
+            {
+              "id": "s6b",
+              "text": "معبد أبو سمبل"
+            },
+            {
+              "id": "s6c",
+              "text": "معبد كوم أمبو"
+            },
+            {
+              "id": "s6d",
+              "text": "معبد الرامسيوم"
+            }
+          ],
+          "correctOptionId": "s6b"
         },
         "mediaId": "l06",
-        "answer": {
-          "canonical": "معبد أبو سمبل",
-          "aliases": [
-            "أبو سمبل",
-            "أبو سنبل",
-            "معبد أبو سنبل",
-            "Abu Simbel"
-          ]
-        },
         "difficulty": "MEDIUM",
         "explanation": "معبد أبو سمبل الكبير في أسوان."
       },
@@ -174,16 +235,28 @@
           "text": "المكان ده اسمه إيه؟"
         },
         "input": {
-          "kind": "typed"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "s7a",
+              "text": "معبد الكرنك"
+            },
+            {
+              "id": "s7b",
+              "text": "معبد حتشبسوت"
+            },
+            {
+              "id": "s7c",
+              "text": "معبد مدينة هابو"
+            },
+            {
+              "id": "s7d",
+              "text": "معبد إدفو"
+            }
+          ],
+          "correctOptionId": "s7a"
         },
         "mediaId": "l07",
-        "answer": {
-          "canonical": "معبد الكرنك",
-          "aliases": [
-            "الكرنك",
-            "Karnak"
-          ]
-        },
         "difficulty": "HARD",
         "explanation": "صالة الأعمدة الكبيرة في معبد الكرنك بالأقصر."
       },
@@ -195,15 +268,28 @@
           "text": "المكان ده اسمه إيه؟"
         },
         "input": {
-          "kind": "typed"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "s8a",
+              "text": "معبد إسنا"
+            },
+            {
+              "id": "s8b",
+              "text": "معبد كوم أمبو"
+            },
+            {
+              "id": "s8c",
+              "text": "معبد إدفو"
+            },
+            {
+              "id": "s8d",
+              "text": "معبد الأقصر"
+            }
+          ],
+          "correctOptionId": "s8d"
         },
         "mediaId": "l08",
-        "answer": {
-          "canonical": "معبد الأقصر",
-          "aliases": [
-            "Luxor Temple"
-          ]
-        },
         "difficulty": "HARD",
         "explanation": "مدخل معبد الأقصر والمسلة اللي قدامه."
       },
@@ -215,17 +301,28 @@
           "text": "المكان ده اسمه إيه؟"
         },
         "input": {
-          "kind": "typed"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "s9a",
+              "text": "معبد كلابشة"
+            },
+            {
+              "id": "s9b",
+              "text": "معبد فيلة"
+            },
+            {
+              "id": "s9c",
+              "text": "معبد دندرة"
+            },
+            {
+              "id": "s9d",
+              "text": "معبد كوم أمبو"
+            }
+          ],
+          "correctOptionId": "s9b"
         },
         "mediaId": "l09",
-        "answer": {
-          "canonical": "معبد فيلة",
-          "aliases": [
-            "فيلة",
-            "جزيرة فيلة",
-            "Philae"
-          ]
-        },
         "difficulty": "HARD",
         "explanation": "معبد فيلة في أسوان، اتنقل حجر حجر لجزيرة أجيليكا بعد بناء السد العالي."
       },
@@ -237,18 +334,28 @@
           "text": "المكان ده اسمه إيه؟"
         },
         "input": {
-          "kind": "typed"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "s10a",
+              "text": "جامع الحاكم بأمر الله"
+            },
+            {
+              "id": "s10b",
+              "text": "جامع ابن طولون"
+            },
+            {
+              "id": "s10c",
+              "text": "جامع الحسين"
+            },
+            {
+              "id": "s10d",
+              "text": "الجامع الأزهر"
+            }
+          ],
+          "correctOptionId": "s10d"
         },
         "mediaId": "l10",
-        "answer": {
-          "canonical": "الجامع الأزهر",
-          "aliases": [
-            "الأزهر",
-            "جامع الأزهر",
-            "مسجد الأزهر",
-            "Al-Azhar"
-          ]
-        },
         "difficulty": "HARD",
         "explanation": "صحن الجامع الأزهر في القاهرة."
       }

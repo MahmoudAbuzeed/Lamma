@@ -1,6 +1,6 @@
 {
   "title": "مباني مشهورة حوالين العالم",
-  "description": "من الوصف اعرف المبنى، وكل إجابة صح تفتحلك صورته.",
+  "description": "من الوصف اعرف المبنى، وبعد ما تختار تشوف صورته.",
   "lang": "ar-EG",
   "format": "PICTURE_BOX",
   "category": "geography",
@@ -24,11 +24,9 @@
     "version": 1,
     "format": "PICTURE_BOX",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 180
     },
@@ -40,14 +38,26 @@
           "text": "أشهر ناطحة سحاب في دبي، طولها أكتر من 800 متر"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "برج خليفة",
-          "aliases": [
-            "برج دبي",
-            "Burj Khalifa"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "p1a",
+              "text": "أبراج الإمارات"
+            },
+            {
+              "id": "p1b",
+              "text": "برج خليفة"
+            },
+            {
+              "id": "p1c",
+              "text": "برج شنغهاي"
+            },
+            {
+              "id": "p1d",
+              "text": "برج تايبيه 101"
+            }
+          ],
+          "correctOptionId": "p1b"
         },
         "mediaId": "b01",
         "difficulty": "EASY"
@@ -59,14 +69,26 @@
           "text": "البرج الحديد اللي بقى رمز باريس"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "برج إيفل",
-          "aliases": [
-            "Eiffel Tower",
-            "Eiffel"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "p2a",
+              "text": "برج إيفل"
+            },
+            {
+              "id": "p2b",
+              "text": "برج مونبارناس"
+            },
+            {
+              "id": "p2c",
+              "text": "برج طوكيو"
+            },
+            {
+              "id": "p2d",
+              "text": "برج بلاكبول"
+            }
+          ],
+          "correctOptionId": "p2a"
         },
         "mediaId": "b02",
         "difficulty": "EASY"
@@ -78,14 +100,26 @@
           "text": "ضريح من الرخام الأبيض في مدينة أجرا في الهند"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "تاج محل",
-          "aliases": [
-            "التاج محل",
-            "Taj Mahal"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "p3a",
+              "text": "ضريح همايون"
+            },
+            {
+              "id": "p3b",
+              "text": "قلعة آغرا"
+            },
+            {
+              "id": "p3c",
+              "text": "البوابة الهندية"
+            },
+            {
+              "id": "p3d",
+              "text": "تاج محل"
+            }
+          ],
+          "correctOptionId": "p3d"
         },
         "mediaId": "b03",
         "difficulty": "EASY"
@@ -97,17 +131,26 @@
           "text": "مدرج روماني قديم في روما، كانت بتتعمل فيه مصارعة المجالدين"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الكولوسيوم",
-          "aliases": [
-            "الكوليسيوم",
-            "الكولوسيم",
-            "الكوليزيوم",
-            "مدرج الكولوسيوم",
-            "Colosseum"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "p4a",
+              "text": "البانثيون"
+            },
+            {
+              "id": "p4b",
+              "text": "مدرج فيرونا"
+            },
+            {
+              "id": "p4c",
+              "text": "حمامات كاراكلا"
+            },
+            {
+              "id": "p4d",
+              "text": "الكولوسيوم"
+            }
+          ],
+          "correctOptionId": "p4d"
         },
         "mediaId": "b04",
         "difficulty": "MEDIUM"
@@ -119,16 +162,26 @@
           "text": "برج أجراس مايل في إيطاليا"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "برج بيزا المائل",
-          "aliases": [
-            "برج بيزا",
-            "برج بيزا المايل",
-            "Leaning Tower of Pisa",
-            "Pisa"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "p5a",
+              "text": "برج جيوتو"
+            },
+            {
+              "id": "p5b",
+              "text": "برج سان ماركو"
+            },
+            {
+              "id": "p5c",
+              "text": "برج مانجيا"
+            },
+            {
+              "id": "p5d",
+              "text": "برج بيزا المائل"
+            }
+          ],
+          "correctOptionId": "p5d"
         },
         "mediaId": "b05",
         "difficulty": "EASY"
@@ -140,15 +193,26 @@
           "text": "مبنى سقفه شبه الأشرعة، على الميناء في أكبر مدينة في أستراليا"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "دار أوبرا سيدني",
-          "aliases": [
-            "أوبرا سيدني",
-            "دار الأوبرا في سيدني",
-            "Sydney Opera House"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "p6a",
+              "text": "جسر ميناء سيدني"
+            },
+            {
+              "id": "p6b",
+              "text": "برج سيدني"
+            },
+            {
+              "id": "p6c",
+              "text": "دار أوبرا سيدني"
+            },
+            {
+              "id": "p6d",
+              "text": "دار أوبرا أوسلو"
+            }
+          ],
+          "correctOptionId": "p6c"
         },
         "mediaId": "b06",
         "difficulty": "MEDIUM"
@@ -160,17 +224,26 @@
           "text": "برجين توأم في كوالالمبور، بينهم كوبري معلق"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أبراج بتروناس",
-          "aliases": [
-            "برجا بتروناس",
-            "برجي بتروناس",
-            "بتروناس",
-            "أبراج بيتروناس",
-            "Petronas Towers"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "p7a",
+              "text": "أبراج بتروناس"
+            },
+            {
+              "id": "p7b",
+              "text": "برج مرديكا"
+            },
+            {
+              "id": "p7c",
+              "text": "برجا التجارة العالمي"
+            },
+            {
+              "id": "p7d",
+              "text": "برجا الكويت"
+            }
+          ],
+          "correctOptionId": "p7a"
         },
         "mediaId": "b07",
         "difficulty": "MEDIUM"
@@ -182,15 +255,26 @@
           "text": "في إسطنبول: اتبنت كنيسة، وبقت جامع، وبعدين متحف، ورجعت جامع سنة 2020"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "آيا صوفيا",
-          "aliases": [
-            "أيا صوفيا",
-            "Hagia Sophia",
-            "Ayasofya"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "p8a",
+              "text": "جامع السلطان أحمد"
+            },
+            {
+              "id": "p8b",
+              "text": "جامع السليمانية"
+            },
+            {
+              "id": "p8c",
+              "text": "قصر طوب كابي"
+            },
+            {
+              "id": "p8d",
+              "text": "آيا صوفيا"
+            }
+          ],
+          "correctOptionId": "p8d"
         },
         "mediaId": "b08",
         "difficulty": "MEDIUM"
@@ -202,16 +286,26 @@
           "text": "برج الساعة الشهير اللي جنب البرلمان البريطاني في لندن"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "بيج بن",
-          "aliases": [
-            "بج بن",
-            "ساعة بيج بن",
-            "برج إليزابيث",
-            "Big Ben"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "p9a",
+              "text": "برج لندن"
+            },
+            {
+              "id": "p9b",
+              "text": "برج شارد"
+            },
+            {
+              "id": "p9c",
+              "text": "عين لندن"
+            },
+            {
+              "id": "p9d",
+              "text": "بيج بن"
+            }
+          ],
+          "correctOptionId": "p9d"
         },
         "mediaId": "b09",
         "difficulty": "EASY"
@@ -223,14 +317,26 @@
           "text": "فندق في دبي شكله زي شراع مركب، مبني على جزيرة صناعية"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "برج العرب",
-          "aliases": [
-            "فندق برج العرب",
-            "Burj Al Arab"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "p10a",
+              "text": "جميرا بيتش"
+            },
+            {
+              "id": "p10b",
+              "text": "برج العرب"
+            },
+            {
+              "id": "p10c",
+              "text": "مارينا باي ساندز"
+            },
+            {
+              "id": "p10d",
+              "text": "فيرمونت دبي"
+            }
+          ],
+          "correctOptionId": "p10b"
         },
         "mediaId": "b10",
         "difficulty": "MEDIUM"

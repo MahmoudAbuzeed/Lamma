@@ -20,11 +20,9 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 360,
       "layout": "paged"
@@ -37,13 +35,26 @@
           "text": "What is the largest ocean on Earth?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Pacific",
-          "aliases": [
-            "Pacific Ocean"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "Atlantic"
+            },
+            {
+              "id": "q1b",
+              "text": "Pacific"
+            },
+            {
+              "id": "q1c",
+              "text": "Indian"
+            },
+            {
+              "id": "q1d",
+              "text": "Arctic"
+            }
+          ],
+          "correctOptionId": "q1b"
         },
         "difficulty": "EASY"
       },
@@ -54,13 +65,26 @@
           "text": "How many days are there in a leap year?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "366",
-          "aliases": [
-            "three hundred sixty-six"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "365"
+            },
+            {
+              "id": "q2b",
+              "text": "360"
+            },
+            {
+              "id": "q2c",
+              "text": "367"
+            },
+            {
+              "id": "q2d",
+              "text": "366"
+            }
+          ],
+          "correctOptionId": "q2d"
         },
         "difficulty": "EASY"
       },
@@ -71,14 +95,26 @@
           "text": "Who painted the Mona Lisa?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Leonardo da Vinci",
-          "aliases": [
-            "da Vinci",
-            "Leonardo"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "Leonardo da Vinci"
+            },
+            {
+              "id": "q3b",
+              "text": "Michelangelo"
+            },
+            {
+              "id": "q3c",
+              "text": "Raphael"
+            },
+            {
+              "id": "q3d",
+              "text": "Botticelli"
+            }
+          ],
+          "correctOptionId": "q3a"
         },
         "difficulty": "EASY"
       },
@@ -89,10 +125,26 @@
           "text": "In which city is the Eiffel Tower?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Paris"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "London"
+            },
+            {
+              "id": "q4b",
+              "text": "Rome"
+            },
+            {
+              "id": "q4c",
+              "text": "Berlin"
+            },
+            {
+              "id": "q4d",
+              "text": "Paris"
+            }
+          ],
+          "correctOptionId": "q4d"
         },
         "difficulty": "EASY"
       },
@@ -103,13 +155,26 @@
           "text": "How many sides does a hexagon have?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "6",
-          "aliases": [
-            "six"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "5"
+            },
+            {
+              "id": "q5b",
+              "text": "6"
+            },
+            {
+              "id": "q5c",
+              "text": "7"
+            },
+            {
+              "id": "q5d",
+              "text": "8"
+            }
+          ],
+          "correctOptionId": "q5b"
         },
         "difficulty": "EASY"
       },
@@ -120,15 +185,26 @@
           "text": "What is the highest mountain on Earth above sea level?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Mount Everest",
-          "aliases": [
-            "Everest",
-            "Mt Everest",
-            "Mt. Everest"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "K2"
+            },
+            {
+              "id": "q6b",
+              "text": "Mount Kilimanjaro"
+            },
+            {
+              "id": "q6c",
+              "text": "Mount Denali"
+            },
+            {
+              "id": "q6d",
+              "text": "Mount Everest"
+            }
+          ],
+          "correctOptionId": "q6d"
         },
         "difficulty": "EASY"
       },
@@ -139,13 +215,26 @@
           "text": "Who wrote \"Romeo and Juliet\"?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "William Shakespeare",
-          "aliases": [
-            "Shakespeare"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "William Shakespeare"
+            },
+            {
+              "id": "q7b",
+              "text": "Charles Dickens"
+            },
+            {
+              "id": "q7c",
+              "text": "Christopher Marlowe"
+            },
+            {
+              "id": "q7d",
+              "text": "John Milton"
+            }
+          ],
+          "correctOptionId": "q7a"
         },
         "difficulty": "EASY"
       },
@@ -156,13 +245,26 @@
           "text": "Who developed the theory of relativity?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Albert Einstein",
-          "aliases": [
-            "Einstein"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "Albert Einstein"
+            },
+            {
+              "id": "q8b",
+              "text": "Isaac Newton"
+            },
+            {
+              "id": "q8c",
+              "text": "Niels Bohr"
+            },
+            {
+              "id": "q8d",
+              "text": "Max Planck"
+            }
+          ],
+          "correctOptionId": "q8a"
         },
         "difficulty": "EASY"
       },
@@ -173,13 +275,26 @@
           "text": "What gas do plants take in from the air for photosynthesis?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "carbon dioxide",
-          "aliases": [
-            "CO2"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "nitrogen"
+            },
+            {
+              "id": "q9b",
+              "text": "carbon dioxide"
+            },
+            {
+              "id": "q9c",
+              "text": "hydrogen"
+            },
+            {
+              "id": "q9d",
+              "text": "methane"
+            }
+          ],
+          "correctOptionId": "q9b"
         },
         "difficulty": "MEDIUM"
       },
@@ -190,10 +305,26 @@
           "text": "What is the chemical symbol for gold?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Au"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "Au"
+            },
+            {
+              "id": "q10b",
+              "text": "Ag"
+            },
+            {
+              "id": "q10c",
+              "text": "Fe"
+            },
+            {
+              "id": "q10d",
+              "text": "Cu"
+            }
+          ],
+          "correctOptionId": "q10a"
         },
         "difficulty": "MEDIUM"
       },
@@ -204,10 +335,26 @@
           "text": "What is the capital of Canada?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Ottawa"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "Toronto"
+            },
+            {
+              "id": "q11b",
+              "text": "Ottawa"
+            },
+            {
+              "id": "q11c",
+              "text": "Montreal"
+            },
+            {
+              "id": "q11d",
+              "text": "Vancouver"
+            }
+          ],
+          "correctOptionId": "q11b"
         },
         "difficulty": "MEDIUM",
         "explanation": "Toronto is the biggest city, but Ottawa is the capital."
@@ -219,13 +366,26 @@
           "text": "What is the currency of Japan?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "yen",
-          "aliases": [
-            "Japanese yen"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "yuan"
+            },
+            {
+              "id": "q12b",
+              "text": "won"
+            },
+            {
+              "id": "q12c",
+              "text": "yen"
+            },
+            {
+              "id": "q12d",
+              "text": "baht"
+            }
+          ],
+          "correctOptionId": "q12c"
         },
         "difficulty": "MEDIUM"
       },
@@ -236,15 +396,26 @@
           "text": "What is the smallest country in the world by area?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Vatican City",
-          "aliases": [
-            "Vatican",
-            "the Vatican",
-            "Vatican City State"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "Monaco"
+            },
+            {
+              "id": "q13b",
+              "text": "San Marino"
+            },
+            {
+              "id": "q13c",
+              "text": "Liechtenstein"
+            },
+            {
+              "id": "q13d",
+              "text": "Vatican City"
+            }
+          ],
+          "correctOptionId": "q13d"
         },
         "difficulty": "MEDIUM"
       },
@@ -255,13 +426,26 @@
           "text": "What is the hardest natural substance?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "diamond",
-          "aliases": [
-            "diamonds"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "quartz"
+            },
+            {
+              "id": "q14b",
+              "text": "diamond"
+            },
+            {
+              "id": "q14c",
+              "text": "topaz"
+            },
+            {
+              "id": "q14d",
+              "text": "corundum"
+            }
+          ],
+          "correctOptionId": "q14b"
         },
         "difficulty": "MEDIUM"
       },
@@ -272,13 +456,26 @@
           "text": "What is the largest hot desert in the world?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Sahara",
-          "aliases": [
-            "Sahara Desert"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "Kalahari"
+            },
+            {
+              "id": "q15b",
+              "text": "Gobi"
+            },
+            {
+              "id": "q15c",
+              "text": "Sahara"
+            },
+            {
+              "id": "q15d",
+              "text": "Namib"
+            }
+          ],
+          "correctOptionId": "q15c"
         },
         "difficulty": "MEDIUM",
         "explanation": "Antarctica is larger, but it is a cold desert."
@@ -290,13 +487,26 @@
           "text": "Which gas makes up most of Earth's atmosphere?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "nitrogen",
-          "aliases": [
-            "N2"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "oxygen"
+            },
+            {
+              "id": "q16b",
+              "text": "argon"
+            },
+            {
+              "id": "q16c",
+              "text": "nitrogen"
+            },
+            {
+              "id": "q16d",
+              "text": "carbon dioxide"
+            }
+          ],
+          "correctOptionId": "q16c"
         },
         "difficulty": "HARD",
         "explanation": "About 78% of the air is nitrogen."
@@ -308,14 +518,26 @@
           "text": "How many bones are there in the adult human body?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "206",
-          "aliases": [
-            "two hundred six",
-            "two hundred and six"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "196"
+            },
+            {
+              "id": "q17b",
+              "text": "212"
+            },
+            {
+              "id": "q17c",
+              "text": "226"
+            },
+            {
+              "id": "q17d",
+              "text": "206"
+            }
+          ],
+          "correctOptionId": "q17d"
         },
         "difficulty": "HARD"
       },
@@ -326,14 +548,26 @@
           "text": "What is the longest bone in the human body?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "femur",
-          "aliases": [
-            "thigh bone",
-            "thighbone"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "femur"
+            },
+            {
+              "id": "q18b",
+              "text": "tibia"
+            },
+            {
+              "id": "q18c",
+              "text": "humerus"
+            },
+            {
+              "id": "q18d",
+              "text": "fibula"
+            }
+          ],
+          "correctOptionId": "q18a"
         },
         "difficulty": "HARD"
       }

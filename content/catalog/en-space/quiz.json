@@ -20,11 +20,9 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 300,
       "layout": "paged"
@@ -37,10 +35,26 @@
           "text": "What is the largest planet in the Solar System?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Jupiter"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "Saturn"
+            },
+            {
+              "id": "q1b",
+              "text": "Neptune"
+            },
+            {
+              "id": "q1c",
+              "text": "Jupiter"
+            },
+            {
+              "id": "q1d",
+              "text": "Uranus"
+            }
+          ],
+          "correctOptionId": "q1c"
         },
         "difficulty": "EASY"
       },
@@ -51,10 +65,26 @@
           "text": "Which planet is known as the Red Planet?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Mars"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "Mercury"
+            },
+            {
+              "id": "q2b",
+              "text": "Venus"
+            },
+            {
+              "id": "q2c",
+              "text": "Mars"
+            },
+            {
+              "id": "q2d",
+              "text": "Saturn"
+            }
+          ],
+          "correctOptionId": "q2c"
         },
         "difficulty": "EASY"
       },
@@ -65,13 +95,26 @@
           "text": "Who was the first person to walk on the Moon?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Neil Armstrong",
-          "aliases": [
-            "Armstrong"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "Buzz Aldrin"
+            },
+            {
+              "id": "q3b",
+              "text": "Alan Shepard"
+            },
+            {
+              "id": "q3c",
+              "text": "Neil Armstrong"
+            },
+            {
+              "id": "q3d",
+              "text": "John Glenn"
+            }
+          ],
+          "correctOptionId": "q3c"
         },
         "difficulty": "EASY"
       },
@@ -82,13 +125,26 @@
           "text": "What is the name of the galaxy that contains our Solar System?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Milky Way",
-          "aliases": [
-            "Milky Way Galaxy"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "Andromeda"
+            },
+            {
+              "id": "q4b",
+              "text": "Sombrero"
+            },
+            {
+              "id": "q4c",
+              "text": "Whirlpool"
+            },
+            {
+              "id": "q4d",
+              "text": "Milky Way"
+            }
+          ],
+          "correctOptionId": "q4d"
         },
         "difficulty": "EASY"
       },
@@ -99,10 +155,26 @@
           "text": "Which planet is famous for its bright rings?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Saturn"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "Mars"
+            },
+            {
+              "id": "q5b",
+              "text": "Venus"
+            },
+            {
+              "id": "q5c",
+              "text": "Saturn"
+            },
+            {
+              "id": "q5d",
+              "text": "Mercury"
+            }
+          ],
+          "correctOptionId": "q5c"
         },
         "difficulty": "EASY"
       },
@@ -113,13 +185,26 @@
           "text": "How many planets are in the Solar System?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "8",
-          "aliases": [
-            "eight"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "7"
+            },
+            {
+              "id": "q6b",
+              "text": "8"
+            },
+            {
+              "id": "q6c",
+              "text": "9"
+            },
+            {
+              "id": "q6d",
+              "text": "10"
+            }
+          ],
+          "correctOptionId": "q6b"
         },
         "difficulty": "EASY",
         "explanation": "Pluto has been a dwarf planet since 2006."
@@ -131,14 +216,26 @@
           "text": "What is the closest star to Earth?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Sun",
-          "aliases": [
-            "the Sun",
-            "Sol"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "Sun"
+            },
+            {
+              "id": "q7b",
+              "text": "Polaris"
+            },
+            {
+              "id": "q7c",
+              "text": "Sirius"
+            },
+            {
+              "id": "q7d",
+              "text": "Vega"
+            }
+          ],
+          "correctOptionId": "q7a"
         },
         "difficulty": "MEDIUM"
       },
@@ -149,10 +246,26 @@
           "text": "In what year did humans first land on the Moon?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "1969"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "1965"
+            },
+            {
+              "id": "q8b",
+              "text": "1967"
+            },
+            {
+              "id": "q8c",
+              "text": "1969"
+            },
+            {
+              "id": "q8d",
+              "text": "1971"
+            }
+          ],
+          "correctOptionId": "q8c"
         },
         "difficulty": "MEDIUM",
         "explanation": "Apollo 11."
@@ -164,14 +277,26 @@
           "text": "Who was the first human in space?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Yuri Gagarin",
-          "aliases": [
-            "Gagarin",
-            "Yury Gagarin"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "Yuri Gagarin"
+            },
+            {
+              "id": "q9b",
+              "text": "Alan Shepard"
+            },
+            {
+              "id": "q9c",
+              "text": "Gherman Titov"
+            },
+            {
+              "id": "q9d",
+              "text": "John Glenn"
+            }
+          ],
+          "correctOptionId": "q9a"
         },
         "difficulty": "MEDIUM",
         "explanation": "In 1961."
@@ -183,14 +308,26 @@
           "text": "Which famous space telescope was launched in 1990?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Hubble",
-          "aliases": [
-            "Hubble Space Telescope",
-            "Hubble Telescope"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "Chandra"
+            },
+            {
+              "id": "q10b",
+              "text": "Spitzer"
+            },
+            {
+              "id": "q10c",
+              "text": "Kepler"
+            },
+            {
+              "id": "q10d",
+              "text": "Hubble"
+            }
+          ],
+          "correctOptionId": "q10d"
         },
         "difficulty": "MEDIUM"
       },
@@ -201,10 +338,26 @@
           "text": "What is the smallest planet in the Solar System?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Mercury"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "Mercury"
+            },
+            {
+              "id": "q11b",
+              "text": "Mars"
+            },
+            {
+              "id": "q11c",
+              "text": "Venus"
+            },
+            {
+              "id": "q11d",
+              "text": "Neptune"
+            }
+          ],
+          "correctOptionId": "q11a"
         },
         "difficulty": "MEDIUM"
       },
@@ -215,10 +368,26 @@
           "text": "Which is the hottest planet in the Solar System?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Venus"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "Mercury"
+            },
+            {
+              "id": "q12b",
+              "text": "Venus"
+            },
+            {
+              "id": "q12c",
+              "text": "Mars"
+            },
+            {
+              "id": "q12d",
+              "text": "Jupiter"
+            }
+          ],
+          "correctOptionId": "q12b"
         },
         "difficulty": "HARD",
         "explanation": "Its thick atmosphere traps heat, so it is hotter than Mercury."
@@ -230,10 +399,26 @@
           "text": "What is the largest moon of Saturn?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Titan"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "Rhea"
+            },
+            {
+              "id": "q13b",
+              "text": "Enceladus"
+            },
+            {
+              "id": "q13c",
+              "text": "Titan"
+            },
+            {
+              "id": "q13d",
+              "text": "Iapetus"
+            }
+          ],
+          "correctOptionId": "q13c"
         },
         "difficulty": "HARD"
       },
@@ -244,14 +429,26 @@
           "text": "What is the nearest large spiral galaxy to the Milky Way?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Andromeda",
-          "aliases": [
-            "Andromeda Galaxy",
-            "M31"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "Whirlpool"
+            },
+            {
+              "id": "q14b",
+              "text": "Sombrero"
+            },
+            {
+              "id": "q14c",
+              "text": "Pinwheel"
+            },
+            {
+              "id": "q14d",
+              "text": "Andromeda"
+            }
+          ],
+          "correctOptionId": "q14d"
         },
         "difficulty": "HARD"
       }

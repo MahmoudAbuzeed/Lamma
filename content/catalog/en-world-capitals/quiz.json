@@ -19,11 +19,9 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 300,
       "layout": "paged"
@@ -36,10 +34,26 @@
           "text": "What is the capital of France?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Paris"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "Brussels"
+            },
+            {
+              "id": "q1b",
+              "text": "Paris"
+            },
+            {
+              "id": "q1c",
+              "text": "Lyon"
+            },
+            {
+              "id": "q1d",
+              "text": "Madrid"
+            }
+          ],
+          "correctOptionId": "q1b"
         },
         "difficulty": "EASY"
       },
@@ -50,10 +64,26 @@
           "text": "What is the capital of Japan?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Tokyo"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "Osaka"
+            },
+            {
+              "id": "q2b",
+              "text": "Tokyo"
+            },
+            {
+              "id": "q2c",
+              "text": "Seoul"
+            },
+            {
+              "id": "q2d",
+              "text": "Beijing"
+            }
+          ],
+          "correctOptionId": "q2b"
         },
         "difficulty": "EASY"
       },
@@ -64,13 +94,26 @@
           "text": "What is the capital of Italy?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Rome",
-          "aliases": [
-            "Roma"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "Milan"
+            },
+            {
+              "id": "q3b",
+              "text": "Rome"
+            },
+            {
+              "id": "q3c",
+              "text": "Madrid"
+            },
+            {
+              "id": "q3d",
+              "text": "Vienna"
+            }
+          ],
+          "correctOptionId": "q3b"
         },
         "difficulty": "EASY"
       },
@@ -81,13 +124,26 @@
           "text": "What is the capital of Russia?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Moscow",
-          "aliases": [
-            "Moskva"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "Kyiv"
+            },
+            {
+              "id": "q4b",
+              "text": "Minsk"
+            },
+            {
+              "id": "q4c",
+              "text": "Warsaw"
+            },
+            {
+              "id": "q4d",
+              "text": "Moscow"
+            }
+          ],
+          "correctOptionId": "q4d"
         },
         "difficulty": "EASY"
       },
@@ -98,10 +154,26 @@
           "text": "What is the capital of Germany?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Berlin"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "Berlin"
+            },
+            {
+              "id": "q5b",
+              "text": "Vienna"
+            },
+            {
+              "id": "q5c",
+              "text": "Prague"
+            },
+            {
+              "id": "q5d",
+              "text": "Munich"
+            }
+          ],
+          "correctOptionId": "q5a"
         },
         "difficulty": "EASY"
       },
@@ -112,10 +184,26 @@
           "text": "What is the capital of Egypt?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Cairo"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "Tunis"
+            },
+            {
+              "id": "q6b",
+              "text": "Amman"
+            },
+            {
+              "id": "q6c",
+              "text": "Cairo"
+            },
+            {
+              "id": "q6d",
+              "text": "Tripoli"
+            }
+          ],
+          "correctOptionId": "q6c"
         },
         "difficulty": "EASY"
       },
@@ -126,10 +214,26 @@
           "text": "What is the capital of Morocco?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Rabat"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "Casablanca"
+            },
+            {
+              "id": "q7b",
+              "text": "Algiers"
+            },
+            {
+              "id": "q7c",
+              "text": "Nouakchott"
+            },
+            {
+              "id": "q7d",
+              "text": "Rabat"
+            }
+          ],
+          "correctOptionId": "q7d"
         },
         "difficulty": "MEDIUM",
         "explanation": "Casablanca is the largest city, but Rabat is the capital."
@@ -141,10 +245,26 @@
           "text": "What is the capital of Turkey?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Ankara"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "Istanbul"
+            },
+            {
+              "id": "q8b",
+              "text": "Izmir"
+            },
+            {
+              "id": "q8c",
+              "text": "Tehran"
+            },
+            {
+              "id": "q8d",
+              "text": "Ankara"
+            }
+          ],
+          "correctOptionId": "q8d"
         },
         "difficulty": "MEDIUM",
         "explanation": "Istanbul is the largest city, but Ankara is the capital."
@@ -156,10 +276,26 @@
           "text": "What is the capital of Australia?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Canberra"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "Sydney"
+            },
+            {
+              "id": "q9b",
+              "text": "Melbourne"
+            },
+            {
+              "id": "q9c",
+              "text": "Wellington"
+            },
+            {
+              "id": "q9d",
+              "text": "Canberra"
+            }
+          ],
+          "correctOptionId": "q9d"
         },
         "difficulty": "MEDIUM"
       },
@@ -170,10 +306,26 @@
           "text": "What is the capital of Canada?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Ottawa"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "Toronto"
+            },
+            {
+              "id": "q10b",
+              "text": "Montreal"
+            },
+            {
+              "id": "q10c",
+              "text": "Ottawa"
+            },
+            {
+              "id": "q10d",
+              "text": "Washington"
+            }
+          ],
+          "correctOptionId": "q10c"
         },
         "difficulty": "MEDIUM"
       },
@@ -184,13 +336,26 @@
           "text": "What is the capital of Brazil?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Brasília",
-          "aliases": [
-            "Brasilia"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "Rio de Janeiro"
+            },
+            {
+              "id": "q11b",
+              "text": "São Paulo"
+            },
+            {
+              "id": "q11c",
+              "text": "Lima"
+            },
+            {
+              "id": "q11d",
+              "text": "Brasília"
+            }
+          ],
+          "correctOptionId": "q11d"
         },
         "difficulty": "MEDIUM"
       },
@@ -201,10 +366,26 @@
           "text": "What is the capital of Argentina?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Buenos Aires"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "Montevideo"
+            },
+            {
+              "id": "q12b",
+              "text": "Santiago"
+            },
+            {
+              "id": "q12c",
+              "text": "Asunción"
+            },
+            {
+              "id": "q12d",
+              "text": "Buenos Aires"
+            }
+          ],
+          "correctOptionId": "q12d"
         },
         "difficulty": "MEDIUM"
       },
@@ -215,10 +396,26 @@
           "text": "What is the capital of Pakistan?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Islamabad"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "Karachi"
+            },
+            {
+              "id": "q13b",
+              "text": "Lahore"
+            },
+            {
+              "id": "q13c",
+              "text": "Dhaka"
+            },
+            {
+              "id": "q13d",
+              "text": "Islamabad"
+            }
+          ],
+          "correctOptionId": "q13d"
         },
         "difficulty": "MEDIUM"
       },
@@ -229,13 +426,26 @@
           "text": "What is the capital of Vietnam?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Hanoi",
-          "aliases": [
-            "Ha Noi"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "Hanoi"
+            },
+            {
+              "id": "q14b",
+              "text": "Ho Chi Minh City"
+            },
+            {
+              "id": "q14c",
+              "text": "Bangkok"
+            },
+            {
+              "id": "q14d",
+              "text": "Vientiane"
+            }
+          ],
+          "correctOptionId": "q14a"
         },
         "difficulty": "MEDIUM"
       },
@@ -246,10 +456,26 @@
           "text": "What is the capital of Kenya?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Nairobi"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "Mombasa"
+            },
+            {
+              "id": "q15b",
+              "text": "Kampala"
+            },
+            {
+              "id": "q15c",
+              "text": "Nairobi"
+            },
+            {
+              "id": "q15d",
+              "text": "Addis Ababa"
+            }
+          ],
+          "correctOptionId": "q15c"
         },
         "difficulty": "MEDIUM"
       },
@@ -260,10 +486,26 @@
           "text": "What is the capital of South Korea?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Seoul"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "Busan"
+            },
+            {
+              "id": "q16b",
+              "text": "Seoul"
+            },
+            {
+              "id": "q16c",
+              "text": "Incheon"
+            },
+            {
+              "id": "q16d",
+              "text": "Pyongyang"
+            }
+          ],
+          "correctOptionId": "q16b"
         },
         "difficulty": "MEDIUM"
       },
@@ -274,13 +516,26 @@
           "text": "What is the capital of Portugal?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Lisbon",
-          "aliases": [
-            "Lisboa"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "Porto"
+            },
+            {
+              "id": "q17b",
+              "text": "Madrid"
+            },
+            {
+              "id": "q17c",
+              "text": "Lisbon"
+            },
+            {
+              "id": "q17d",
+              "text": "Barcelona"
+            }
+          ],
+          "correctOptionId": "q17c"
         },
         "difficulty": "MEDIUM"
       },
@@ -291,10 +546,26 @@
           "text": "What is the capital of Nigeria?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Abuja"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "Lagos"
+            },
+            {
+              "id": "q18b",
+              "text": "Kano"
+            },
+            {
+              "id": "q18c",
+              "text": "Accra"
+            },
+            {
+              "id": "q18d",
+              "text": "Abuja"
+            }
+          ],
+          "correctOptionId": "q18d"
         },
         "difficulty": "HARD",
         "explanation": "It replaced Lagos as the capital in 1991."
@@ -306,10 +577,26 @@
           "text": "What is the capital of New Zealand?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Wellington"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "Auckland"
+            },
+            {
+              "id": "q19b",
+              "text": "Wellington"
+            },
+            {
+              "id": "q19c",
+              "text": "Christchurch"
+            },
+            {
+              "id": "q19d",
+              "text": "Canberra"
+            }
+          ],
+          "correctOptionId": "q19b"
         },
         "difficulty": "HARD"
       },
@@ -320,10 +607,26 @@
           "text": "What is the capital of Finland?"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Helsinki"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "Stockholm"
+            },
+            {
+              "id": "q20b",
+              "text": "Oslo"
+            },
+            {
+              "id": "q20c",
+              "text": "Helsinki"
+            },
+            {
+              "id": "q20d",
+              "text": "Tallinn"
+            }
+          ],
+          "correctOptionId": "q20c"
         },
         "difficulty": "HARD"
       }

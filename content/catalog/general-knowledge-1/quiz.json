@@ -15,11 +15,9 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 300,
       "layout": "paged"
@@ -32,14 +30,26 @@
           "text": "أطول نهر في أفريقيا؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "النيل",
-          "aliases": [
-            "نهر النيل",
-            "Nile"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "النيل"
+            },
+            {
+              "id": "q1b",
+              "text": "الكونغو"
+            },
+            {
+              "id": "q1c",
+              "text": "النيجر"
+            },
+            {
+              "id": "q1d",
+              "text": "الزامبيزي"
+            }
+          ],
+          "correctOptionId": "q1a"
         },
         "difficulty": "EASY",
         "explanation": "بيعدّي في 11 دولة قبل ما يصب في البحر المتوسط."
@@ -51,13 +61,26 @@
           "text": "عاصمة اليابان؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "طوكيو",
-          "aliases": [
-            "Tokyo"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "أوساكا"
+            },
+            {
+              "id": "q2b",
+              "text": "سول"
+            },
+            {
+              "id": "q2c",
+              "text": "طوكيو"
+            },
+            {
+              "id": "q2d",
+              "text": "بكين"
+            }
+          ],
+          "correctOptionId": "q2c"
         },
         "difficulty": "EASY",
         "explanation": "قبل طوكيو كانت عاصمة اليابان كيوتو."
@@ -69,14 +92,26 @@
           "text": "أكبر كوكب في المجموعة الشمسية؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "المشتري",
-          "aliases": [
-            "Jupiter",
-            "جوبيتر"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "زحل"
+            },
+            {
+              "id": "q3b",
+              "text": "نبتون"
+            },
+            {
+              "id": "q3c",
+              "text": "أورانوس"
+            },
+            {
+              "id": "q3d",
+              "text": "المشتري"
+            }
+          ],
+          "correctOptionId": "q3d"
         },
         "difficulty": "EASY"
       },
@@ -87,15 +122,26 @@
           "text": "المسدس الهندسي ليه كام ضلع؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "6",
-          "aliases": [
-            "ستة",
-            "ست",
-            "six"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "6"
+            },
+            {
+              "id": "q4b",
+              "text": "5"
+            },
+            {
+              "id": "q4c",
+              "text": "7"
+            },
+            {
+              "id": "q4d",
+              "text": "8"
+            }
+          ],
+          "correctOptionId": "q4a"
         },
         "difficulty": "EASY"
       },
@@ -106,17 +152,26 @@
           "text": "مين رسم لوحة الموناليزا؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "ليوناردو دافنشي",
-          "aliases": [
-            "دافنشي",
-            "دا فينشي",
-            "ليوناردو دا فينشي",
-            "Leonardo da Vinci",
-            "da Vinci"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "ليوناردو دافنشي"
+            },
+            {
+              "id": "q5b",
+              "text": "رافائيل"
+            },
+            {
+              "id": "q5c",
+              "text": "مايكل أنجلو"
+            },
+            {
+              "id": "q5d",
+              "text": "بوتيتشيلي"
+            }
+          ],
+          "correctOptionId": "q5a"
         },
         "difficulty": "MEDIUM"
       },
@@ -127,17 +182,26 @@
           "text": "أكبر محيط في العالم؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "المحيط الهادي",
-          "aliases": [
-            "الهادي",
-            "المحيط الهادئ",
-            "الهادئ",
-            "Pacific",
-            "Pacific Ocean"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "المحيط الأطلسي"
+            },
+            {
+              "id": "q6b",
+              "text": "المحيط الهندي"
+            },
+            {
+              "id": "q6c",
+              "text": "المحيط الهادي"
+            },
+            {
+              "id": "q6d",
+              "text": "المحيط المتجمد الشمالي"
+            }
+          ],
+          "correctOptionId": "q6c"
         },
         "difficulty": "MEDIUM"
       },
@@ -148,11 +212,26 @@
           "text": "الرمز الكيميائي للدهب؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "Au",
-          "aliases": []
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "Ag"
+            },
+            {
+              "id": "q7b",
+              "text": "Fe"
+            },
+            {
+              "id": "q7c",
+              "text": "Cu"
+            },
+            {
+              "id": "q7d",
+              "text": "Au"
+            }
+          ],
+          "correctOptionId": "q7d"
         },
         "difficulty": "MEDIUM",
         "explanation": "من الكلمة اللاتينية aurum."
@@ -164,14 +243,26 @@
           "text": "أسرع حيوان بري؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الفهد",
-          "aliases": [
-            "الشيتا",
-            "Cheetah"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "الأسد"
+            },
+            {
+              "id": "q8b",
+              "text": "الحصان"
+            },
+            {
+              "id": "q8c",
+              "text": "الغزال"
+            },
+            {
+              "id": "q8d",
+              "text": "الفهد"
+            }
+          ],
+          "correctOptionId": "q8d"
         },
         "difficulty": "EASY"
       },
@@ -182,15 +273,26 @@
           "text": "الأخطبوط عنده كام قلب؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "3",
-          "aliases": [
-            "تلاتة",
-            "ثلاثة",
-            "three"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "2"
+            },
+            {
+              "id": "q9b",
+              "text": "4"
+            },
+            {
+              "id": "q9c",
+              "text": "3"
+            },
+            {
+              "id": "q9d",
+              "text": "8"
+            }
+          ],
+          "correctOptionId": "q9c"
         },
         "difficulty": "HARD",
         "explanation": "قلب رئيسي بيضخ الدم للجسم وقلبين للخياشيم."
@@ -202,15 +304,26 @@
           "text": "أصغر دولة في العالم في المساحة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الفاتيكان",
-          "aliases": [
-            "مدينة الفاتيكان",
-            "دولة الفاتيكان",
-            "Vatican"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "الفاتيكان"
+            },
+            {
+              "id": "q10b",
+              "text": "موناكو"
+            },
+            {
+              "id": "q10c",
+              "text": "سان مارينو"
+            },
+            {
+              "id": "q10d",
+              "text": "ليختنشتاين"
+            }
+          ],
+          "correctOptionId": "q10a"
         },
         "difficulty": "MEDIUM",
         "explanation": "مساحتها أقل من نص كيلومتر مربع."
@@ -222,15 +335,26 @@
           "text": "أعلى جبل في العالم؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "إيفرست",
-          "aliases": [
-            "جبل إيفرست",
-            "افرست",
-            "Everest"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "كي تو"
+            },
+            {
+              "id": "q11b",
+              "text": "إيفرست"
+            },
+            {
+              "id": "q11c",
+              "text": "كانشينجونجا"
+            },
+            {
+              "id": "q11d",
+              "text": "لوتسي"
+            }
+          ],
+          "correctOptionId": "q11b"
         },
         "difficulty": "EASY"
       },
@@ -241,17 +365,26 @@
           "text": "أول إنسان مشي على سطح القمر؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "نيل أرمسترونج",
-          "aliases": [
-            "أرمسترونج",
-            "نيل أرمسترونغ",
-            "أرمسترونغ",
-            "Neil Armstrong",
-            "Armstrong"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "بز ألدرين"
+            },
+            {
+              "id": "q12b",
+              "text": "نيل أرمسترونج"
+            },
+            {
+              "id": "q12c",
+              "text": "يوري جاجارين"
+            },
+            {
+              "id": "q12d",
+              "text": "جون جلن"
+            }
+          ],
+          "correctOptionId": "q12b"
         },
         "difficulty": "MEDIUM",
         "explanation": "في رحلة أبولو 11 سنة 1969."
@@ -263,13 +396,26 @@
           "text": "أي عضو في جسم الإنسان بيضخ الدم؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "القلب",
-          "aliases": [
-            "Heart"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "الكبد"
+            },
+            {
+              "id": "q13b",
+              "text": "الرئة"
+            },
+            {
+              "id": "q13c",
+              "text": "القلب"
+            },
+            {
+              "id": "q13d",
+              "text": "الكلى"
+            }
+          ],
+          "correctOptionId": "q13c"
         },
         "difficulty": "EASY"
       },
@@ -280,15 +426,26 @@
           "text": "أكبر صحراء حارة في العالم؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الصحراء الكبرى",
-          "aliases": [
-            "الصحرا الكبرى",
-            "الصحراء الأفريقية الكبرى",
-            "Sahara"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "الصحراء الكبرى"
+            },
+            {
+              "id": "q14b",
+              "text": "صحراء كالاهاري"
+            },
+            {
+              "id": "q14c",
+              "text": "صحراء جوبي"
+            },
+            {
+              "id": "q14d",
+              "text": "الربع الخالي"
+            }
+          ],
+          "correctOptionId": "q14a"
         },
         "difficulty": "MEDIUM",
         "explanation": "القارة القطبية الجنوبية أكبر منها، بس صحراء باردة."
@@ -300,14 +457,26 @@
           "text": "العملة الرسمية في اليابان؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الين",
-          "aliases": [
-            "ين الياباني",
-            "Yen"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "اليوان"
+            },
+            {
+              "id": "q15b",
+              "text": "الوون"
+            },
+            {
+              "id": "q15c",
+              "text": "الين"
+            },
+            {
+              "id": "q15d",
+              "text": "الباهت"
+            }
+          ],
+          "correctOptionId": "q15c"
         },
         "difficulty": "MEDIUM"
       },
@@ -318,15 +487,26 @@
           "text": "مين كتب مسرحية «روميو وجولييت»؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "شكسبير",
-          "aliases": [
-            "وليام شكسبير",
-            "Shakespeare",
-            "William Shakespeare"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "تشارلز ديكنز"
+            },
+            {
+              "id": "q16b",
+              "text": "كريستوفر مارلو"
+            },
+            {
+              "id": "q16c",
+              "text": "جون ميلتون"
+            },
+            {
+              "id": "q16d",
+              "text": "شكسبير"
+            }
+          ],
+          "correctOptionId": "q16d"
         },
         "difficulty": "EASY"
       },
@@ -337,11 +517,26 @@
           "text": "جسم الإنسان البالغ فيه كام عظمة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "206",
-          "aliases": []
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "204"
+            },
+            {
+              "id": "q17b",
+              "text": "212"
+            },
+            {
+              "id": "q17c",
+              "text": "226"
+            },
+            {
+              "id": "q17d",
+              "text": "206"
+            }
+          ],
+          "correctOptionId": "q17d"
         },
         "difficulty": "HARD"
       },
@@ -352,13 +547,26 @@
           "text": "أقرب كوكب للشمس؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "عطارد",
-          "aliases": [
-            "Mercury"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "الزهرة"
+            },
+            {
+              "id": "q18b",
+              "text": "المريخ"
+            },
+            {
+              "id": "q18c",
+              "text": "عطارد"
+            },
+            {
+              "id": "q18d",
+              "text": "الأرض"
+            }
+          ],
+          "correctOptionId": "q18c"
         },
         "difficulty": "MEDIUM"
       }

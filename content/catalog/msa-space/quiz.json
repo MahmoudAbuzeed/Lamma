@@ -20,11 +20,9 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 300,
       "layout": "paged"
@@ -37,13 +35,26 @@
           "text": "ما أكبر كوكب في المجموعة الشمسية؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "المشتري",
-          "aliases": [
-            "Jupiter"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "زحل"
+            },
+            {
+              "id": "q1b",
+              "text": "نبتون"
+            },
+            {
+              "id": "q1c",
+              "text": "المشتري"
+            },
+            {
+              "id": "q1d",
+              "text": "أورانوس"
+            }
+          ],
+          "correctOptionId": "q1c"
         },
         "difficulty": "EASY"
       },
@@ -54,13 +65,26 @@
           "text": "ما الكوكب الملقّب بالكوكب الأحمر؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "المريخ",
-          "aliases": [
-            "Mars"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "عطارد"
+            },
+            {
+              "id": "q2b",
+              "text": "الزهرة"
+            },
+            {
+              "id": "q2c",
+              "text": "المريخ"
+            },
+            {
+              "id": "q2d",
+              "text": "زحل"
+            }
+          ],
+          "correctOptionId": "q2c"
         },
         "difficulty": "EASY"
       },
@@ -71,19 +95,26 @@
           "text": "من أول إنسان مشى على سطح القمر؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "نيل أرمسترونغ",
-          "aliases": [
-            "أرمسترونغ",
-            "آرمسترونغ",
-            "أرمسترونج",
-            "نيل آرمسترونغ",
-            "نيل ارمسترونج",
-            "Neil Armstrong",
-            "Armstrong"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "نيل أرمسترونغ"
+            },
+            {
+              "id": "q3b",
+              "text": "باز ألدرين"
+            },
+            {
+              "id": "q3c",
+              "text": "مايكل كولينز"
+            },
+            {
+              "id": "q3d",
+              "text": "آلان شيبرد"
+            }
+          ],
+          "correctOptionId": "q3a"
         },
         "difficulty": "EASY"
       },
@@ -94,16 +125,26 @@
           "text": "ما اسم المجرة التي تنتمي إليها مجموعتنا الشمسية؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "درب التبانة",
-          "aliases": [
-            "درب اللبانة",
-            "سكة التبانة",
-            "الطريق اللبني",
-            "Milky Way"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "أندروميدا"
+            },
+            {
+              "id": "q4b",
+              "text": "الدوامة"
+            },
+            {
+              "id": "q4c",
+              "text": "المثلثة"
+            },
+            {
+              "id": "q4d",
+              "text": "درب التبانة"
+            }
+          ],
+          "correctOptionId": "q4d"
         },
         "difficulty": "EASY"
       },
@@ -114,13 +155,26 @@
           "text": "ما الكوكب المشهور بحلقاته الواضحة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "زحل",
-          "aliases": [
-            "Saturn"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "المريخ"
+            },
+            {
+              "id": "q5b",
+              "text": "الزهرة"
+            },
+            {
+              "id": "q5c",
+              "text": "زحل"
+            },
+            {
+              "id": "q5d",
+              "text": "عطارد"
+            }
+          ],
+          "correctOptionId": "q5c"
         },
         "difficulty": "EASY"
       },
@@ -131,16 +185,26 @@
           "text": "كم كوكبًا في المجموعة الشمسية؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "8",
-          "aliases": [
-            "ثمانية",
-            "ثمان",
-            "ثماني",
-            "ثمانية كواكب"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "7"
+            },
+            {
+              "id": "q6b",
+              "text": "9"
+            },
+            {
+              "id": "q6c",
+              "text": "8"
+            },
+            {
+              "id": "q6d",
+              "text": "10"
+            }
+          ],
+          "correctOptionId": "q6c"
         },
         "difficulty": "EASY",
         "explanation": "صار بلوتو كوكبًا قزمًا منذ سنة 2006."
@@ -152,13 +216,26 @@
           "text": "ما أقرب نجم إلى الأرض؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الشمس",
-          "aliases": [
-            "Sun"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "النجم القطبي"
+            },
+            {
+              "id": "q7b",
+              "text": "الشعرى اليمانية"
+            },
+            {
+              "id": "q7c",
+              "text": "النسر الواقع"
+            },
+            {
+              "id": "q7d",
+              "text": "الشمس"
+            }
+          ],
+          "correctOptionId": "q7d"
         },
         "difficulty": "MEDIUM"
       },
@@ -169,10 +246,26 @@
           "text": "في أي عام هبط الإنسان على سطح القمر أول مرة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "1969"
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "1965"
+            },
+            {
+              "id": "q8b",
+              "text": "1967"
+            },
+            {
+              "id": "q8c",
+              "text": "1971"
+            },
+            {
+              "id": "q8d",
+              "text": "1969"
+            }
+          ],
+          "correctOptionId": "q8d"
         },
         "difficulty": "MEDIUM",
         "explanation": "في مهمة أبولو 11."
@@ -184,17 +277,26 @@
           "text": "من أول إنسان صعد إلى الفضاء؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "يوري غاغارين",
-          "aliases": [
-            "غاغارين",
-            "جاجارين",
-            "يوري جاجارين",
-            "Yuri Gagarin",
-            "Gagarin"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "يوري غاغارين"
+            },
+            {
+              "id": "q9b",
+              "text": "آلان شيبرد"
+            },
+            {
+              "id": "q9c",
+              "text": "جون غلين"
+            },
+            {
+              "id": "q9d",
+              "text": "غيرمان تيتوف"
+            }
+          ],
+          "correctOptionId": "q9a"
         },
         "difficulty": "MEDIUM",
         "explanation": "كان ذلك سنة 1961."
@@ -206,15 +308,26 @@
           "text": "ما اسم التلسكوب الفضائي الشهير الذي أُطلق سنة 1990؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "هابل",
-          "aliases": [
-            "تلسكوب هابل",
-            "مرصد هابل",
-            "Hubble"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "كبلر"
+            },
+            {
+              "id": "q10b",
+              "text": "سبيتزر"
+            },
+            {
+              "id": "q10c",
+              "text": "تشاندرا"
+            },
+            {
+              "id": "q10d",
+              "text": "هابل"
+            }
+          ],
+          "correctOptionId": "q10d"
         },
         "difficulty": "MEDIUM"
       },
@@ -225,13 +338,26 @@
           "text": "ما أصغر كواكب المجموعة الشمسية؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "عطارد",
-          "aliases": [
-            "Mercury"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "عطارد"
+            },
+            {
+              "id": "q11b",
+              "text": "المريخ"
+            },
+            {
+              "id": "q11c",
+              "text": "الزهرة"
+            },
+            {
+              "id": "q11d",
+              "text": "نبتون"
+            }
+          ],
+          "correctOptionId": "q11a"
         },
         "difficulty": "MEDIUM"
       },
@@ -242,13 +368,26 @@
           "text": "ما أسخن كواكب المجموعة الشمسية؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "الزهرة",
-          "aliases": [
-            "Venus"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "عطارد"
+            },
+            {
+              "id": "q12b",
+              "text": "المريخ"
+            },
+            {
+              "id": "q12c",
+              "text": "الزهرة"
+            },
+            {
+              "id": "q12d",
+              "text": "المشتري"
+            }
+          ],
+          "correctOptionId": "q12c"
         },
         "difficulty": "HARD",
         "explanation": "غلافها الكثيف يحبس الحرارة فتفوق حرارتها حرارة عطارد."
@@ -260,13 +399,26 @@
           "text": "ما اسم أكبر أقمار كوكب زحل؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "تيتان",
-          "aliases": [
-            "Titan"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "ريا"
+            },
+            {
+              "id": "q13b",
+              "text": "تيتان"
+            },
+            {
+              "id": "q13c",
+              "text": "إنسيلادوس"
+            },
+            {
+              "id": "q13d",
+              "text": "يابيتوس"
+            }
+          ],
+          "correctOptionId": "q13b"
         },
         "difficulty": "HARD"
       },
@@ -277,16 +429,26 @@
           "text": "ما اسم أقرب مجرة حلزونية كبيرة إلى درب التبانة؟"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "أندروميدا",
-          "aliases": [
-            "المرأة المسلسلة",
-            "مجرة المرأة المسلسلة",
-            "مجرة أندروميدا",
-            "Andromeda"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "الدوامة"
+            },
+            {
+              "id": "q14b",
+              "text": "أندروميدا"
+            },
+            {
+              "id": "q14c",
+              "text": "السومبريرو"
+            },
+            {
+              "id": "q14d",
+              "text": "الدولاب"
+            }
+          ],
+          "correctOptionId": "q14b"
         },
         "difficulty": "HARD"
       }

@@ -20,11 +20,9 @@
     "version": 1,
     "format": "CLASSIC",
     "settings": {
-      "defaultInput": "typed",
+      "defaultInput": "mcq",
       "allowedInputs": [
-        "typed",
-        "handwriting",
-        "voice"
+        "mcq"
       ],
       "timeLimitSec": 300,
       "layout": "paged"
@@ -37,13 +35,26 @@
           "text": "«اللي اختشوا...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "ماتوا",
-          "aliases": [
-            "ماتو"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "هربوا"
+            },
+            {
+              "id": "q1b",
+              "text": "سافروا"
+            },
+            {
+              "id": "q1c",
+              "text": "ناموا"
+            },
+            {
+              "id": "q1d",
+              "text": "ماتوا"
+            }
+          ],
+          "correctOptionId": "q1d"
         },
         "difficulty": "EASY"
       },
@@ -54,11 +65,26 @@
           "text": "«القرد في عين أمه...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "غزال",
-          "aliases": []
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "غزال"
+            },
+            {
+              "id": "q2b",
+              "text": "أسد"
+            },
+            {
+              "id": "q2c",
+              "text": "قمر"
+            },
+            {
+              "id": "q2d",
+              "text": "حمامة"
+            }
+          ],
+          "correctOptionId": "q2a"
         },
         "difficulty": "EASY"
       },
@@ -69,14 +95,26 @@
           "text": "«اللي على راسه بطحة...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "بيحسس عليها",
-          "aliases": [
-            "يحسس عليها",
-            "بيحسس عليه"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "بيداري عليها"
+            },
+            {
+              "id": "q3b",
+              "text": "بيداويها"
+            },
+            {
+              "id": "q3c",
+              "text": "بيحسس عليها"
+            },
+            {
+              "id": "q3d",
+              "text": "بيغطيها"
+            }
+          ],
+          "correctOptionId": "q3c"
         },
         "difficulty": "MEDIUM"
       },
@@ -87,14 +125,26 @@
           "text": "«الباب اللي يجيلك منه الريح...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "سده واستريح",
-          "aliases": [
-            "سدو واستريح",
-            "سده وارتاح"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "سده واستريح"
+            },
+            {
+              "id": "q4b",
+              "text": "افتحه واتهنى"
+            },
+            {
+              "id": "q4c",
+              "text": "سيبه واتدفى"
+            },
+            {
+              "id": "q4d",
+              "text": "عدّي منه واستريح"
+            }
+          ],
+          "correctOptionId": "q4a"
         },
         "difficulty": "EASY"
       },
@@ -105,13 +155,26 @@
           "text": "«اللي يعيش ياما...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "يشوف ياما",
-          "aliases": [
-            "ياما يشوف"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "يسمع ياما"
+            },
+            {
+              "id": "q5b",
+              "text": "يحزن ياما"
+            },
+            {
+              "id": "q5c",
+              "text": "يتعب ياما"
+            },
+            {
+              "id": "q5d",
+              "text": "يشوف ياما"
+            }
+          ],
+          "correctOptionId": "q5d"
         },
         "difficulty": "EASY"
       },
@@ -122,17 +185,26 @@
           "text": "«يا واخد القرد على ماله...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "يروح المال ويفضل القرد على حاله",
-          "aliases": [
-            "يروح المال ويبقى القرد على حاله",
-            "بكرة يروح المال ويفضل القرد على حاله",
-            "بكرة يروح المال ويبقى القرد على حاله",
-            "بكره يروح المال ويقعد القرد على حاله",
-            "يروح المال ويقعد القرد على حاله"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "يضيع المال ويفضل الهم على باله"
+            },
+            {
+              "id": "q6b",
+              "text": "يروح العمر وتفضل النية على حالها"
+            },
+            {
+              "id": "q6c",
+              "text": "يروح المال ويفضل القرد على حاله"
+            },
+            {
+              "id": "q6d",
+              "text": "يخسر المال ويكسب القرد كمان"
+            }
+          ],
+          "correctOptionId": "q6c"
         },
         "difficulty": "HARD"
       },
@@ -143,14 +215,26 @@
           "text": "«إن جالك الطوفان...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "حط ابنك تحت رجليك",
-          "aliases": [
-            "حط ابنك تحت رجلك",
-            "حط ولدك تحت رجليك"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "حط ابنك فوق رقبتك"
+            },
+            {
+              "id": "q7b",
+              "text": "حط ابنك تحت رجليك"
+            },
+            {
+              "id": "q7c",
+              "text": "شيل ابنك على كتفك"
+            },
+            {
+              "id": "q7d",
+              "text": "خد ابنك في حضنك"
+            }
+          ],
+          "correctOptionId": "q7b"
         },
         "difficulty": "MEDIUM"
       },
@@ -161,16 +245,26 @@
           "text": "«إن كان حبيبك عسل...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "ماتلحسوش كله",
-          "aliases": [
-            "ما تلحسوش كله",
-            "متلحسوش كله",
-            "ماتلحسهوش كله",
-            "ما تاكلوش كله"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "ماتلحسوش كله"
+            },
+            {
+              "id": "q8b",
+              "text": "ماتبعدش عنه"
+            },
+            {
+              "id": "q8c",
+              "text": "ماتسيبوش لحد"
+            },
+            {
+              "id": "q8d",
+              "text": "ماتحكيش عنه"
+            }
+          ],
+          "correctOptionId": "q8a"
         },
         "difficulty": "MEDIUM"
       },
@@ -181,11 +275,26 @@
           "text": "«الضرب في الميت...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "حرام",
-          "aliases": []
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "خسارة"
+            },
+            {
+              "id": "q9b",
+              "text": "حرام"
+            },
+            {
+              "id": "q9c",
+              "text": "ضياع"
+            },
+            {
+              "id": "q9d",
+              "text": "وقاحة"
+            }
+          ],
+          "correctOptionId": "q9b"
         },
         "difficulty": "EASY"
       },
@@ -196,14 +305,26 @@
           "text": "«اقلب القدرة على فمها...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "تطلع البنت لأمها",
-          "aliases": [
-            "تطلع البت لأمها",
-            "تطلع البنت لامها"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "تطلع الطبخة حلوة"
+            },
+            {
+              "id": "q10b",
+              "text": "تطلع البنت لأمها"
+            },
+            {
+              "id": "q10c",
+              "text": "تفضل الدنيا هادية"
+            },
+            {
+              "id": "q10d",
+              "text": "تبان الحقيقة"
+            }
+          ],
+          "correctOptionId": "q10b"
         },
         "difficulty": "EASY"
       },
@@ -214,14 +335,26 @@
           "text": "«اللي حضّر العفريت...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "يصرفه",
-          "aliases": [
-            "لازم يصرفه",
-            "هو اللي يصرفه"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "يستحمله"
+            },
+            {
+              "id": "q11b",
+              "text": "يصرفه"
+            },
+            {
+              "id": "q11c",
+              "text": "يخبيه"
+            },
+            {
+              "id": "q11d",
+              "text": "يخاف منه"
+            }
+          ],
+          "correctOptionId": "q11b"
         },
         "difficulty": "MEDIUM"
       },
@@ -232,17 +365,26 @@
           "text": "«جت الحزينة تفرح...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "ملقتلهاش مطرح",
-          "aliases": [
-            "مالقتلهاش مطرح",
-            "ما لقتلهاش مطرح",
-            "ملقيتلهاش مطرح",
-            "ما لقيتلهاش مطرح",
-            "ملقتش مطرح"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "ماحدش فرح معاها"
+            },
+            {
+              "id": "q12b",
+              "text": "ملقتلهاش جار"
+            },
+            {
+              "id": "q12c",
+              "text": "ملقتلهاش مطرح"
+            },
+            {
+              "id": "q12d",
+              "text": "ما لقتش دموع"
+            }
+          ],
+          "correctOptionId": "q12c"
         },
         "difficulty": "HARD"
       },
@@ -253,11 +395,26 @@
           "text": "«ابن الوز...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "عوام",
-          "aliases": []
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "طيار"
+            },
+            {
+              "id": "q13b",
+              "text": "ماهر"
+            },
+            {
+              "id": "q13c",
+              "text": "ثقيل"
+            },
+            {
+              "id": "q13d",
+              "text": "عوام"
+            }
+          ],
+          "correctOptionId": "q13d"
         },
         "difficulty": "EASY"
       },
@@ -268,15 +425,26 @@
           "text": "«يا بخت من بات مغلوب...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "ولا باتش غالب",
-          "aliases": [
-            "وما باتش غالب",
-            "ولا بات غالب",
-            "ومباتش غالب"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "ولا باتش جعان"
+            },
+            {
+              "id": "q14b",
+              "text": "ولا باتش غالب"
+            },
+            {
+              "id": "q14c",
+              "text": "وصحي مبسوط"
+            },
+            {
+              "id": "q14d",
+              "text": "وبكرة يغلب"
+            }
+          ],
+          "correctOptionId": "q14b"
         },
         "difficulty": "MEDIUM"
       },
@@ -287,15 +455,26 @@
           "text": "«إن فاتك الميري...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "اتمرمغ في ترابه",
-          "aliases": [
-            "اتمرغ في ترابه",
-            "تمرمغ في ترابه",
-            "اتمرمغ فى ترابه"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "اتعلق بأذياله"
+            },
+            {
+              "id": "q15b",
+              "text": "اتمسح في بابه"
+            },
+            {
+              "id": "q15c",
+              "text": "اتشقلب في أرضه"
+            },
+            {
+              "id": "q15d",
+              "text": "اتمرمغ في ترابه"
+            }
+          ],
+          "correctOptionId": "q15d"
         },
         "difficulty": "HARD",
         "explanation": "الميري يعني الشغل في الحكومة."
@@ -307,14 +486,26 @@
           "text": "«طباخ السم...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "بيدوقه",
-          "aliases": [
-            "يدوقه",
-            "بيدوقو"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "بيشربه"
+            },
+            {
+              "id": "q16b",
+              "text": "بيشمه"
+            },
+            {
+              "id": "q16c",
+              "text": "بيدوقه"
+            },
+            {
+              "id": "q16d",
+              "text": "بيخبيه"
+            }
+          ],
+          "correctOptionId": "q16c"
         },
         "difficulty": "MEDIUM"
       },
@@ -325,17 +516,26 @@
           "text": "«اللي بيته من إزاز...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "ميحدفش الناس بالطوب",
-          "aliases": [
-            "مايحدفش الناس بالطوب",
-            "ما يحدفش الناس بالطوب",
-            "مايرميش الناس بالطوب",
-            "ميرميش الناس بالطوب",
-            "ما يرميش الناس بالطوب"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "ميدخلش بيوت الناس"
+            },
+            {
+              "id": "q17b",
+              "text": "ميقعدش في الشمس"
+            },
+            {
+              "id": "q17c",
+              "text": "ميحدفش الناس بالطوب"
+            },
+            {
+              "id": "q17d",
+              "text": "يسد شبابيكه بالليل"
+            }
+          ],
+          "correctOptionId": "q17c"
         },
         "difficulty": "MEDIUM"
       },
@@ -346,13 +546,26 @@
           "text": "«على قد لحافك...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "مد رجليك",
-          "aliases": [
-            "مد رجلك"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "نام مرتاح"
+            },
+            {
+              "id": "q18b",
+              "text": "غطي راسك"
+            },
+            {
+              "id": "q18c",
+              "text": "اقفل شباكك"
+            },
+            {
+              "id": "q18d",
+              "text": "مد رجليك"
+            }
+          ],
+          "correctOptionId": "q18d"
         },
         "difficulty": "EASY"
       },
@@ -363,16 +576,26 @@
           "text": "«إيد لوحدها...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "ماتسقفش",
-          "aliases": [
-            "ما تسقفش",
-            "متسقفش",
-            "متصقفش",
-            "ماتصقفش"
-          ]
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "ماتسقفش"
+            },
+            {
+              "id": "q19b",
+              "text": "ماتشيلش"
+            },
+            {
+              "id": "q19c",
+              "text": "ماتحاربش"
+            },
+            {
+              "id": "q19d",
+              "text": "ماتكسبش"
+            }
+          ],
+          "correctOptionId": "q19a"
         },
         "difficulty": "EASY"
       },
@@ -383,11 +606,26 @@
           "text": "«اللي ياكل على ضرسه...»"
         },
         "input": {
-          "kind": "typed"
-        },
-        "answer": {
-          "canonical": "ينفع نفسه",
-          "aliases": []
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "ينفع نفسه"
+            },
+            {
+              "id": "q20b",
+              "text": "يشبع غيره"
+            },
+            {
+              "id": "q20c",
+              "text": "يتعب ضرسه"
+            },
+            {
+              "id": "q20d",
+              "text": "يكسر ضرسه"
+            }
+          ],
+          "correctOptionId": "q20a"
         },
         "difficulty": "HARD"
       }
