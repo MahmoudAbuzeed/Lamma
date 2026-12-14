@@ -377,11 +377,13 @@ export function policyProblems(
 /**
  * Entries of the kept list that keep nothing: a quiz or an item that is
  * gone, or a sign that is no longer found. A stale entry would let the same
- * words back in unread.
+ * words back in unread. Approvals for documented item exclusions remain in
+ * the file, but cannot authorize that item returning to the catalogue.
  */
 export function stalePolicyKept(
   entries: CatalogEntry[],
   kept: PolicyKept,
+  excluded: Record<string, Record<string, string>> = {},
 ): string[] {
   const bySlug = new Map(entries.map((e) => [e.slug, e]));
   const out: string[] = [];
@@ -392,10 +394,14 @@ export function stalePolicyKept(
       continue;
     }
     const { signs } = readPolicy(entry, items);
+    const present = new Set(entry.doc.items.map((item) => item.id));
     for (const [where, kept] of Object.entries(items)) {
+      const exclusion = excluded[slug]?.[where]?.trim();
+      if (exclusion && present.has(where))
+        out.push(`${slug}: ${where} is excluded but still in the catalogue`);
       const found = signs.get(where) ?? [];
       for (const key of new Set(kept.hits))
-        if (!found.includes(key))
+        if (!(exclusion && !present.has(where)) && !found.includes(key))
           out.push(`${slug}: ${where} no longer has «${key}»`);
       if (!kept.why?.trim())
         out.push(`${slug}: ${where} is kept without a why`);

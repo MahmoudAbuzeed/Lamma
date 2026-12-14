@@ -393,6 +393,48 @@ describe('catalogue', () => {
       ]);
     });
 
+    it('retains approval records after an explicit item exclusion', () => {
+      write('church', asking('أين يوجد هذا المبنى؟'));
+      const approvals = {
+        church: { gone: { hits: ['other_religion:كنيسة'], why: 'a place' } },
+      };
+      keep(approvals);
+      expect(
+        stalePolicyKept(loadCatalog(root), loadPolicyKept(root), {
+          church: { gone: 'Removed under the content rules' },
+        }),
+      ).toEqual([]);
+      expect(loadPolicyKept(root)).toEqual(approvals);
+    });
+
+    it('does not let an old approval restore an excluded question', () => {
+      write('church', asking('في أي مدينة تقع كنيسة نوتردام؟'));
+      keep({
+        church: { a: { hits: ['other_religion:كنيسة'], why: 'a place' } },
+      });
+      expect(
+        stalePolicyKept(loadCatalog(root), loadPolicyKept(root), {
+          church: { a: 'Removed under the content rules' },
+        }),
+      ).toEqual(['church: a is excluded but still in the catalogue']);
+    });
+
+    it('requires a reason and the correct quiz for an inactive approval', () => {
+      write('church', asking('أين يوجد هذا المبنى؟'));
+      keep({
+        church: { gone: { hits: ['other_religion:كنيسة'], why: 'a place' } },
+      });
+      const cases: Record<string, Record<string, string>>[] = [
+        { church: { gone: '' } },
+        { other: { gone: 'Another quiz' } },
+      ];
+      for (const exclusions of cases) {
+        expect(
+          stalePolicyKept(loadCatalog(root), loadPolicyKept(root), exclusions),
+        ).toEqual(['church: gone no longer has «other_religion:كنيسة»']);
+      }
+    });
+
     it('wants an ayah written as the mushaf writes it', () => {
       write('bare', asking('في أي سورة جاء قوله تعالى: «إنا أعطيناك الكوثر»؟'));
       const [problem, ...rest] = problems();
@@ -766,8 +808,22 @@ describe('the launch catalogue in content/catalog', () => {
     ).toEqual([]);
   });
 
-  it('lists as kept by a reader only what is there to keep', () => {
-    expect(stalePolicyKept(entries, loadPolicyKept(root))).toEqual([]);
+  it('keeps approvals for present signs or documented item exclusions', () => {
+    const manifest = JSON.parse(
+      readFileSync(resolve(root, 'content/bank/topics.json'), 'utf8'),
+    ) as {
+      exclude?: Record<string, string>;
+      topics: { slug: string; exclude?: Record<string, string> }[];
+    };
+    const excluded = Object.fromEntries(
+      manifest.topics.map((topic) => [
+        topic.slug,
+        { ...manifest.exclude, ...topic.exclude },
+      ]),
+    );
+    expect(stalePolicyKept(entries, loadPolicyKept(root), excluded)).toEqual(
+      [],
+    );
   });
 
   it('never reuses a slug across languages or titles twice in one language', () => {

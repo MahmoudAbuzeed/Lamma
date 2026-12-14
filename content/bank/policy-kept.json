@@ -477,6 +477,14 @@
     "q5a27c9297345": {"hits":["other_god:باندورا"],"why":"a psychologist's name"}
   },
   "topic-history-makers": {
+    "q3f330cd49351": {"hits": ["other_religion:الأسقف"], "why": "a trial city"},
+    "q685fba356f4d": {"hits": ["other_religion:كاتدرائية"], "why": "a coronation place"},
+    "q872f8edab260": {"hits": ["other_religion:معبد", "other_religion:معبد"], "why": "legal institutions"},
+    "qbc79096542fe": {"hits": ["other_religion:كنيسة"], "why": "an art commission and place"},
+    "qc8f5838a6a34": {"hits": ["israel_implied:العبري", "israel_implied:العبري"], "why": "a calendar type"},
+    "qc9c544ab4d42": {"hits": ["israel_implied:العبرية"], "why": "a language in a historical fact"},
+    "qda5b43747fcd": {"hits": ["other_religion:كاتدرائية"], "why": "a coronation city"},
+    "qe453580ba08b": {"hits": ["other_religion:كاتدرائية"], "why": "a coronation city"},
     "q11bb0b74f62c": {"hits":["other_religion:دير","other_religion:دير"],"why":"which city holds the painting"},
     "q63c6a160bd3e": {"hits":["other_religion:كاتدرائية"],"why":"where she is buried"},
     "q7e4a3f9c78f1": {"hits":["other_religion:القديس","other_religion:دير","other_religion:كاتدرائية","other_religion:كاتدرائية","other_religion:للدير"],"why":"where he is buried"},

@@ -55,14 +55,14 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 62 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 51,605 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 50,940 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. Ancient civilizations' first pass is complete;
-resume with history makers, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. History makers' first pass is complete;
+resume with inventions, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the two applicable banks not yet live, the deficit is 54,605; their rows are in
-`p1-all-topic-gaps-20261213.json`. Current totals: 42,873 bank questions, 43,848 catalogue items.
+Including the two applicable banks not yet live, the deficit is 53,940; their rows are in
+`p1-all-topic-gaps-20261213.json`. Current totals: 43,538 bank questions, 44,513 catalogue items.
 These are file counts. Production readback for `4df2e6c` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
@@ -89,6 +89,7 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
 | topic-islamic-history | 1346 (405/441/500) | E+95, M+59 |
 | topic-world-wars | 1456 (488/468/500) | E+12, M+32 |
 | topic-ancient-civilizations | 1317 (475/465/377) | E+25, M+35, H+123 |
+| topic-history-makers | 1063 (325/355/383) | E+175, M+145, H+117 |
 
 **In progress:**
 
@@ -189,7 +190,20 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
   fresh context. Policy scan has zero certain/open hits; 212 catalogue tests pass. Isolated seed
   preserves all prior published questions and bank identities, with an unchanged second run.
   Top-ups of 25 easy, 35 medium and 123 hard remain.
-- **The phase-1 queue continues with** `topic-history-makers` and its missing
+- **History makers:** first pass complete: 1,063 (325/355/383), adding 673 new questions
+  from 1,248 drafts and removing eight old IDs with explicit reasons. New drafts lost 32
+  unusable rows, 241 repeats, 292 checking failures and ten policy failures (three explicit
+  exclusions plus seven reader failures); no reserves remain. Seven old questions concern
+  prohibited religious art, mythology or other religious subjects; one repeats Marie Curie's
+  burial location. The earlier copy remains, confirmed by independent reader 592 and Git
+  introduction order. All 390 other old IDs remain, with 24 level calibrations and one
+  explanation-only policy removal under a reviewed plan. Every question now needs a policy
+  reading (`policy: true`); 14 additional independent readings caught unflagged subjects.
+  Eight policy approvals were added without changing old lines. The validator permits unused
+  approvals only for absent, explicitly excluded IDs with reasons; it rejects their return.
+  Media build has zero failures, policy scan zero certain/open hits and 215 catalogue tests
+  pass. Isolated seed preserves all earlier versions and identities; a second seed is stable.
+- **The phase-1 queue continues with** `topic-inventions` and its missing
   writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 
@@ -283,7 +297,9 @@ b() { npx ts-node -P tsconfig.seed.json tools/content/build-bank.ts "$@" 2>&1 | 
 7. Copy `/tmp/asm/<parent>/quiz.json` (and `media.json`) into `content/catalog/<parent>/`.
 8. Take only the new entries of `/tmp/asm.policy-kept.json`, as a patch:
    `diff -u content/bank/policy-kept.json /tmp/asm.policy-kept.json | patch -p0 content/bank/policy-kept.json`.
-   Read the diff first. It must only add lines.
+   Read the diff first. It must only add lines. If assembly omits old approvals for excluded
+   items, preserve those original records and build the patch from new entries only.
+   Stale-approval validation accepts such records only while the explicitly excluded item is absent.
 9. For a picture topic, run `npm run content:media -- build <parent>`, which renders the sizes
    into `.data/catalog-media`. Wikimedia sometimes answers 429: retry later.
 10. Checks: `npm run content:policy` must report 0 certain hits and 0 open, and
@@ -335,10 +351,10 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Release `984ceef` is pending: GitHub CI run `49240931145` never started its test job because
+Release `9009121` is pending: GitHub CI run `49254520777` never started its test job because
 the account's payments failed or its spending limit needs to be increased; deployment was
 skipped. The last verified production count is 39,887 effective bank questions from `4df2e6c`;
-the 2,029 accepted Islamic history and world wars additions are committed and pushed but are
-not yet verified in production. The ancient civilizations batch adds a further 956 accepted
-questions locally. Resolve the GitHub billing block before rerunning CI; verify the latest
+the 2,985 accepted additions in `984ceef` and `9009121` are pushed but are not verified in
+production. The history makers batch adds 673 new questions and excludes eight old ones
+locally. Resolve the GitHub billing block before rerunning CI; verify the latest
 effective bank counts after release.

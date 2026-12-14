@@ -685,6 +685,20 @@
         "تاريخ"
       ],
       "status": "EDITOR_PICK",
+      "policy": true,
+      "exclude": {
+        "q5883ea614712": "Non-Islamic religious art: the question concerns Michelangelo’s Moses sculpture and papal tomb; the historical-place exception does not permit religious-art questions.",
+        "q2fc8c8b0352b": "Non-Islamic religious art: the question concerns Michelangelo’s Moses sculpture and papal tomb; the historical-place exception does not permit religious-art questions.",
+        "q5b5f796525eb": "Non-Islamic religious art: the question concerns Michelangelo’s Moses sculpture and papal tomb; the historical-place exception does not permit religious-art questions.",
+        "q11bb0b74f62c": "Non-Islamic religious art: the Last Supper painting is the subject, even when the answer is its city. https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/",
+        "qadc2c8bbcf55": "Non-Islamic religious art: the biblical Sistine Chapel ceiling paintings are the subject, even when asking their artist. https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta.html",
+        "q7425cec085fe": "Non-Islamic religious art: Michelangelo’s biblical David sculpture is the subject; independent full-policy reader rejected it.",
+        "q3a1196a5be59": "Non-Islamic religious art: Michelangelo’s biblical David sculpture is the subject, even when asking its museum; independent full-policy reader rejected it.",
+        "q2e8e47f95d36": "Greek mythology: asks who told the Atlantis myth; independent full-policy reader rejected it. https://academic.oup.com/edited-volume/61673/chapter-abstract/548548173",
+        "qbae56b04c91e": "Other-religion clergy/saint as subject: asks about the Catholic missionary Mother Teresa; independent full-policy reader rejected it. https://www.nobelpeaceprize.org/laureates/1979",
+        "qa24c6b6b224e": "Other-religion literature as subject: Siddhartha centers on Buddhist spirituality; independent full-policy reader rejected it. https://www.penguinrandomhouse.com/books/643052/siddhartha-by-hermann-hesse/",
+        "qb6201c24f729": "Repeats q63c6a160bd3e: Marie Curie’s burial location at the Pantheon. Both first ship in 028e9a810433ac0538efdf7ef73a1093471bae17; retain the earlier item (index 169 versus 309). Independent repeat reader 592 confirms the same fact."
+      },
       "pictures": {
         "kinds": [
           "portraits of historical figures dead for a long time (never a prophet, a companion or anyone alive)",
