@@ -38,7 +38,36 @@ export interface ModeRules {
    * finale question with a free wager closes the match.
    */
   party: PartyRules;
+  /**
+   * Aflam (أفلام): two teams take turns; the other team names a film in
+   * secret to one player, who acts it on camera without a word while their
+   * own team guesses. Live only, with no quiz behind it.
+   */
+  aflam: AflamRules;
 }
+
+export interface AflamRules {
+  enabled: boolean;
+  /** Points a team needs; the match ends once both teams have had as many turns. */
+  targetScore: number;
+  /** How long the other team has to name the title before the server does. */
+  pickSeconds: number;
+  actSeconds: number;
+  resultSeconds: number;
+  /** Guessers are told the kind, the origin and the number of words. */
+  hints: boolean;
+}
+
+export const DEFAULT_AFLAM: AflamRules = {
+  enabled: false,
+  targetScore: 10,
+  pickSeconds: 45,
+  actSeconds: 120,
+  resultSeconds: 8,
+  hints: true,
+};
+
+export const AFLAM_MODE_SLUG = 'aflam';
 
 /**
  * How a party match is paced. `referee` (also what a missing key means) is the
@@ -99,6 +128,7 @@ export const DEFAULT_RULES: ModeRules = {
   bingo: { enabled: false, size: 5 },
   tolerance: { sliderPct: 5, mapKm: 100 },
   party: DEFAULT_PARTY,
+  aflam: DEFAULT_AFLAM,
 };
 
 type DeepPartial<T> = {
@@ -133,6 +163,7 @@ export function mergeRules(partial: DeepPartial<ModeRules> = {}): ModeRules {
       ...partial.party,
       finale: { ...base.party.finale, ...partial.party?.finale },
     },
+    aflam: { ...base.aflam, ...partial.aflam },
   };
 }
 
@@ -192,6 +223,18 @@ export function validateRuleCombination(
     ];
     for (const [name, on] of clashes)
       if (on) errors.push(`party is incompatible with ${name}`);
+  }
+  if (rules.aflam.enabled) {
+    const clashes: Array<[string, boolean]> = [
+      ['party', rules.party.enabled],
+      ['wager', rules.wager.enabled],
+      ['buzzer', rules.buzzer.enabled],
+      ['bingo', rules.bingo.enabled],
+      ['suddenDeath', rules.suddenDeath],
+      ['minefield', rules.minefield.enabled],
+    ];
+    for (const [name, on] of clashes)
+      if (on) errors.push(`aflam is incompatible with ${name}`);
   }
   return errors;
 }
@@ -346,5 +389,19 @@ export const OFFICIAL_MODES: OfficialMode[] = [
       hints: 'never',
     },
     applicableFormats: ALL_FORMATS,
+  },
+  {
+    slug: AFLAM_MODE_SLUG,
+    name: 'Aflam',
+    description:
+      'Two teams: act a film on camera without a word while your team guesses.',
+    rules: {
+      timer: { kind: 'none', seconds: 300 },
+      hints: 'never',
+      // Always two teams; a side holds as many players as the room seats.
+      team: { enabled: true, size: 4 },
+      aflam: { enabled: true },
+    },
+    applicableFormats: [],
   },
 ];

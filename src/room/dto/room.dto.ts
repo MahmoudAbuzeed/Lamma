@@ -20,6 +20,10 @@ import {
   ITEM_SECONDS_RANGE,
   PARTY_FLOWS,
 } from '../../match/start-options';
+import {
+  ACT_SECONDS_RANGE,
+  TARGET_SCORE_RANGE,
+} from '../../match/aflam/aflam-rules';
 
 export class RoomSettingsDto {
   /** `null` asks for no player limit (plans that allow it). */
@@ -47,6 +51,16 @@ export class RoomSettingsDto {
   nextItemSeconds?: number | null;
   @IsOptional() @IsIn(PARTY_FLOWS) nextPartyFlow?: PartyFlow | null;
   @IsOptional() @IsBoolean() nextHostPlays?: boolean | null;
+  @IsOptional()
+  @IsInt()
+  @Min(TARGET_SCORE_RANGE.min)
+  @Max(TARGET_SCORE_RANGE.max)
+  nextTargetScore?: number | null;
+  @IsOptional()
+  @IsInt()
+  @Min(ACT_SECONDS_RANGE.min)
+  @Max(ACT_SECONDS_RANGE.max)
+  nextActSeconds?: number | null;
 }
 
 export class CreateRoomDto {
@@ -57,7 +71,8 @@ export class CreateRoomDto {
 }
 
 export class StartMatchDto {
-  @IsString() quizId: string;
+  /** Every mode but Aflam plays a quiz. */
+  @IsOptional() @IsString() quizId?: string;
   @IsString() modeId: string;
   @IsOptional() @IsIn(['ROOM', 'LIVE5']) kind?: 'ROOM' | 'LIVE5';
   /** Falls back to settings.nextDifficulty, then MEDIUM; RANDOM is drawn at start. */
@@ -75,6 +90,17 @@ export class StartMatchDto {
   itemSeconds?: number;
   @IsOptional() @IsIn(PARTY_FLOWS) partyFlow?: PartyFlow;
   @IsOptional() @IsBoolean() hostPlays?: boolean;
+  /** Aflam only; each falls back to its `next…` room setting, then to the mode. */
+  @IsOptional()
+  @IsInt()
+  @Min(TARGET_SCORE_RANGE.min)
+  @Max(TARGET_SCORE_RANGE.max)
+  targetScore?: number;
+  @IsOptional()
+  @IsInt()
+  @Min(ACT_SECONDS_RANGE.min)
+  @Max(ACT_SECONDS_RANGE.max)
+  actSeconds?: number;
 }
 
 export class CreateInviteDto {

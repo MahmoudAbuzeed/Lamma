@@ -7,6 +7,7 @@ import {
 import { FeatureFlagService } from './feature-flag.service';
 
 export const VOICE_CALLS_FLAG = 'voice_calls';
+export const AFLAM_FLAG = 'aflam';
 
 interface PublicFlag {
   key: string;
@@ -52,6 +53,13 @@ export class FeatureFlagController {
         // Fail-closed like the routes: a missing row is off.
         enabled: (stored) =>
           stored?.enabled === true && this.phoneCodes.canSend(),
+      },
+      {
+        key: AFLAM_FLAG,
+        label: 'Aflam: two-team film charades over video',
+        // Played on camera, so it is off where there is no call to join.
+        enabled: (stored) =>
+          stored?.enabled === true && this.calls.isConfigured(),
       },
     ];
     for (const flag of computed) {

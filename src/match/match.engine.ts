@@ -55,6 +55,8 @@ import {
 } from '../quiz/bank-draw';
 import { countLiveRound, playersSeen } from '../quiz/quiz-bank.service';
 import { MatchState, tallyVotes } from './match-state';
+import { AflamEngine, type AflamActorJob } from './aflam/aflam.engine';
+import { aflamTitles } from './aflam/aflam-titles';
 import {
   PEER_FEED_MAX_PLAYERS,
   sampleItems,
@@ -195,6 +197,8 @@ export class MatchEngine {
   /** Draws RANDOM levels; tests pin it. */
   rng: () => number = Math.random;
   private botUserId: string | null = null;
+  /** The phases of a match that plays no quiz (the `aflam` mode). */
+  readonly aflam: AflamEngine;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -209,7 +213,35 @@ export class MatchEngine {
     private readonly rooms: RoomService,
     private readonly state: MatchState,
   ) {
-    this.queues.worker<AdvanceJob | BotJob | CheckJob | RematchJob>(
+    this.aflam = new AflamEngine({
+      prisma: this.prisma,
+      redis: this.redis.client,
+      flags: this.flags,
+      state: this.state,
+      realtime: this.realtime,
+      rooms: this.rooms,
+      titles: aflamTitles,
+      ayahIndex: quranIndex,
+      rng: () => this.rng(),
+      enter: (ctx, expectedSeq, phase, ms, itemIdx, roundIdx, extra) =>
+        this.enter(ctx, expectedSeq, phase, ms, itemIdx, roundIdx, extra),
+      emit: (ctx, event, payload) => this.emit(ctx, event, payload),
+      emitTo: (ctx, userIds, event, payload) =>
+        this.emitTo(ctx, userIds, event, payload),
+      scheduleActorCheck: (job, delayMs) =>
+        this.schedule(
+          job.matchId,
+          'aflamcheck',
+          job,
+          delayMs,
+          `${job.matchId}-aflamcheck-${job.expectedSeq}`,
+        ),
+      abort: (ctx) => this.abort(ctx),
+      finished: (matchId, results) => this.runFinishHooks(matchId, results),
+    });
+    this.queues.worker<
+      AdvanceJob | BotJob | CheckJob | RematchJob | AflamActorJob
+    >(
       QUEUES.MATCH_PHASE,
       async (job) => {
         switch (job.name) {
@@ -226,6 +258,8 @@ export class MatchEngine {
             return this.abortCheck((job.data as CheckJob).matchId);
           case 'rematch':
             return this.rematch(job.data as RematchJob);
+          case 'aflamcheck':
+            return this.aflam.actorCheck(job.data as AflamActorJob);
           default:
             return;
         }
@@ -511,7 +545,8 @@ export class MatchEngine {
 
   private async schedule(
     matchId: string,
-    name: 'advance' | 'bot' | 'hostcheck' | 'abortcheck' | 'rematch',
+    name:
+      'advance' | 'bot' | 'hostcheck' | 'abortcheck' | 'rematch' | 'aflamcheck',
     data: object,
     delay: number,
     jobId: string,
@@ -701,7 +736,8 @@ export class MatchEngine {
     hostUserId: string,
     roomId: string,
     opts: {
-      quizId: string;
+      /** Every mode but Aflam plays a quiz. */
+      quizId?: string;
       modeId: string;
       kind?: MatchKind;
       startingMs?: number;
@@ -711,6 +747,9 @@ export class MatchEngine {
       itemSeconds?: number;
       partyFlow?: PartyFlow;
       hostPlays?: boolean;
+      /** Aflam only. */
+      targetScore?: number;
+      actSeconds?: number;
     },
   ): Promise<{ matchId: string }> {
     if (!this.flags.isEnabled('rooms'))
@@ -718,6 +757,21 @@ export class MatchEngine {
     const room = await this.rooms.assertHost(hostUserId, roomId);
     if (await this.rooms.currentMatchId(roomId))
       throw new BadRequestException(coded('MATCH_RUNNING'));
+
+    const kind: MatchKind = opts.kind ?? 'ROOM';
+    const mode = await this.modes.getBySlugOrId(
+      kind === 'LIVE5' ? 'live-5' : opts.modeId,
+    );
+    const modeRules = this.modes.rulesOf(mode);
+    if (modeRules.aflam.enabled) {
+      if (kind !== 'ROOM')
+        throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
+      return this.aflam.start(hostUserId, roomId, room, mode, modeRules, opts);
+    }
+    if (!opts.quizId)
+      throw new BadRequestException(
+        coded('BAD_REQUEST', undefined, { details: ['quizId is required'] }),
+      );
 
     const quiz = await this.prisma.quiz.findUnique({
       where: { id: opts.quizId },
@@ -749,10 +803,6 @@ export class MatchEngine {
     if (!version) throw new NotFoundException(coded('QUIZ_VERSION_MISSING'));
     const doc = version.doc as unknown as QuizDocument;
 
-    const kind: MatchKind = opts.kind ?? 'ROOM';
-    const mode = await this.modes.getBySlugOrId(
-      kind === 'LIVE5' ? 'live-5' : opts.modeId,
-    );
     if (!mode.applicableFormats.includes(quiz.format))
       throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
     if (opts.difficulty !== undefined && !isDifficultyChoice(opts.difficulty))
@@ -787,7 +837,7 @@ export class MatchEngine {
           }
         : {};
     const rules = withStartOptions(
-      applyDifficulty(this.modes.rulesOf(mode), difficulty),
+      applyDifficulty(modeRules, difficulty),
       chosen,
     );
     const bingoSz = rules.bingo.enabled
@@ -1066,6 +1116,8 @@ export class MatchEngine {
     const ctx = await this.state.context(matchId);
     if (!ctx || ctx.meta.phaseSeq !== expectedSeq) return;
     const m = ctx.meta;
+    if (ctx.rules.aflam.enabled && m.phase !== 'PODIUM' && m.phase !== 'PAUSED')
+      return this.aflam.advance(ctx, expectedSeq);
     switch (m.phase) {
       case 'STARTING':
         return this.enterRoundIntro(ctx, expectedSeq, 0);
@@ -1588,19 +1640,26 @@ export class MatchEngine {
         { matchId: ctx.meta.id },
         { jobId: `recap-${ctx.meta.id}` },
       );
+    this.runFinishHooks(
+      ctx.meta.id,
+      standings
+        .filter((s) => !s.isBot)
+        .map((s) => ({
+          userId: s.userId,
+          score: s.score,
+          rank: s.rank,
+          xp: xpBy.get(s.userId) ?? 0,
+        })),
+    );
+  }
+
+  private runFinishHooks(
+    matchId: string,
+    results: Array<{ userId: string; score: number; rank: number; xp: number }>,
+  ) {
     this.afterFinish.forEach(
       (hook) =>
-        void hook(
-          ctx.meta.id,
-          standings
-            .filter((s) => !s.isBot)
-            .map((s) => ({
-              userId: s.userId,
-              score: s.score,
-              rank: s.rank,
-              xp: xpBy.get(s.userId) ?? 0,
-            })),
-        ).catch((err: Error) =>
+        void hook(matchId, results).catch((err: Error) =>
           this.logger.warn(`finish hook: ${err.message}`),
         ),
     );
@@ -2432,6 +2491,7 @@ export class MatchEngine {
   async snapshot(matchId: string, userId?: string) {
     const ctx = await this.state.context(matchId);
     if (!ctx) throw new NotFoundException(coded('MATCH_NOT_FOUND'));
+    if (ctx.rules.aflam.enabled) return this.aflam.snapshot(ctx, userId);
     const m = ctx.meta;
     const players = await this.state.players(matchId);
     const { standings, teams } = this.standings(players, ctx.rules);
@@ -2658,6 +2718,7 @@ export class MatchEngine {
       );
       if (seq) await this.state.setPaused(matchId, Date.now(), before);
     }
+    if (ctx.rules.aflam.enabled) await this.aflam.onDisconnect(ctx, userId);
     if (ctx.meta.hostUserId === userId) {
       await this.schedule(
         matchId,
@@ -2674,6 +2735,7 @@ export class MatchEngine {
     if (!ctx) return;
     await this.state.updatePlayer(matchId, userId, { connected: true });
     if (ctx.meta.phase !== 'PAUSED') return;
+    if (ctx.rules.aflam.enabled) return this.aflam.resume(ctx);
     switch (
       resumeTarget(
         ctx.meta.pausedPhase,
@@ -2737,18 +2799,26 @@ export class MatchEngine {
       this.dealCard(ctx, p, sz);
       this.sendCard(ctx, p);
     }
+    if (ctx.rules.aflam.enabled && asPlayer)
+      p.team = await this.aflam.seatNewcomer(matchId, userId);
     await this.state.savePlayer(matchId, p);
     if (asPlayer)
       await this.prisma.matchPlayer.upsert({
         where: { matchId_userId: { matchId, userId } },
         update: {},
-        create: { matchId, userId, joinedAtItem: p.joinedAtItem },
+        create: {
+          matchId,
+          userId,
+          joinedAtItem: p.joinedAtItem,
+          ...(p.team !== null && { team: p.team }),
+        },
       });
     await this.emit(ctx, 'match:player_joined', {
       userId,
       name: p.name,
       avatarUrl: p.avatarUrl,
       role: p.role,
+      ...(p.team !== null && { team: p.team }),
       joinedAtItem: p.joinedAtItem,
     });
   }
@@ -2859,16 +2929,24 @@ export class MatchEngine {
         this.dealCard(ctx, existing, sz);
         this.sendCard(ctx, existing);
       }
+      if (ctx.rules.aflam.enabled && existing.team === null)
+        existing.team = await this.aflam.seatNewcomer(matchId, userId);
       await this.prisma.matchPlayer.upsert({
         where: { matchId_userId: { matchId, userId } },
         update: {},
-        create: { matchId, userId, joinedAtItem: existing.joinedAtItem },
+        create: {
+          matchId,
+          userId,
+          joinedAtItem: existing.joinedAtItem,
+          ...(existing.team !== null && { team: existing.team }),
+        },
       });
     }
     await this.state.savePlayer(matchId, existing);
     await this.emit(ctx, 'match:role_changed', {
       userId,
       role,
+      ...(existing.team !== null && { team: existing.team }),
       joinedAtItem: existing.joinedAtItem,
     });
   }
@@ -2944,6 +3022,7 @@ export class MatchEngine {
     ]);
     await this.rooms.setCurrentMatch(ctx.meta.roomId, null);
     await this.rooms.setStatus(ctx.meta.roomId, 'OPEN');
+    if (ctx.rules.aflam.enabled) await this.aflam.release(ctx);
   }
 
   /** The PAUSED timer doubles as the abort check. */
@@ -3055,7 +3134,8 @@ export class MatchEngine {
         room: { select: { lang: true } },
       },
     });
-    if (!match || !this.ai.isAvailable()) return;
+    const quiz = match?.quiz;
+    if (!match || !quiz || !this.ai.isAvailable()) return;
     const summary = match.players
       .filter((p) => !p.isBot)
       .sort((a, b) => (a.finalRank ?? 99) - (b.finalRank ?? 99))
@@ -3071,7 +3151,7 @@ export class MatchEngine {
       }>({
         purpose: 'match_recap',
         system: RECAP_SYSTEM,
-        user: `Locale: ${localeLabel(match.room?.lang ?? match.quiz.lang)}\nQuiz: ${match.quiz.title}\nResults:\n${summary}`,
+        user: `Locale: ${localeLabel(match.room?.lang ?? quiz.lang)}\nQuiz: ${quiz.title}\nResults:\n${summary}`,
         tier: 'light',
         maxTokens: 400,
         temperature: 0.8,

@@ -1,4 +1,5 @@
 import {
+  AFLAM_FLAG,
   FeatureFlagController,
   VOICE_CALLS_FLAG,
 } from './feature-flag.controller';
@@ -50,7 +51,7 @@ describe('FeatureFlagController', () => {
     'adds voice_calls, on only where LiveKit is configured (configured: %s)',
     async (livekit, enabled) => {
       const res = await make([row('rooms', true)], livekit).getAll();
-      expect(res).toHaveLength(3);
+      expect(res).toHaveLength(4);
       expect(res[1]).toEqual({
         key: VOICE_CALLS_FLAG,
         enabled,
@@ -80,7 +81,7 @@ describe('FeatureFlagController', () => {
           category: 'modules',
         },
       ]);
-      expect(res).toHaveLength(3);
+      expect(res).toHaveLength(4);
     },
   );
 
@@ -118,7 +119,29 @@ describe('FeatureFlagController', () => {
         category: 'modules',
       });
       expect(res.filter((f) => f.key === PHONE_AUTH_FLAG)).toHaveLength(1);
-      expect(res).toHaveLength(3);
+      expect(res).toHaveLength(4);
+    },
+  );
+
+  // Shipped ahead of the app's screens, and played on camera.
+  it.each([
+    [undefined, true, false],
+    [true, true, true],
+    [true, false, false],
+    [false, true, false],
+  ])(
+    'aflam with a stored row %s and LiveKit configured %s reads %s',
+    async (stored, livekit, enabled) => {
+      const res = await make(
+        [
+          row('rooms', true),
+          ...(stored === undefined ? [] : [row(AFLAM_FLAG, stored)]),
+        ],
+        livekit,
+      ).getAll();
+      const aflam = res.filter((f) => f.key === AFLAM_FLAG);
+      expect(aflam).toHaveLength(1);
+      expect(aflam[0]).toMatchObject({ enabled, category: 'modules' });
     },
   );
 });

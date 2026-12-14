@@ -8,7 +8,12 @@ import { Prisma, QuizFormat } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { FeatureFlagService } from '../feature-flag/feature-flag.service';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
-import { ModeRules, mergeRules, validateRuleCombination } from './mode-rules';
+import {
+  AFLAM_MODE_SLUG,
+  ModeRules,
+  mergeRules,
+  validateRuleCombination,
+} from './mode-rules';
 import { CreateModeDto, UpdateModeDto } from './dto/mode.dto';
 import { localizeMode } from './mode-i18n';
 import { coded } from '../i18n';
@@ -52,7 +57,11 @@ export class ModeService {
       ],
       take: 100,
     });
-    return rows.map((m) => localizeMode(m, locale));
+    // Aflam is shown once its switch is on; `room:start` answers AFLAM_OFF until then.
+    const aflam = this.flags.isExplicitlyEnabled('aflam');
+    return rows
+      .filter((m) => aflam || m.slug !== AFLAM_MODE_SLUG)
+      .map((m) => localizeMode(m, locale));
   }
 
   async mine(userId: string) {
@@ -91,6 +100,8 @@ export class ModeService {
     const schemaErrors = this.schema.validate('mode-rules', rules);
     const comboErrors = validateRuleCombination(rules, formats);
     const errors = [...schemaErrors, ...comboErrors];
+    // Aflam plays no quiz, so no rule set a creator writes can turn it on.
+    if (rules.aflam.enabled) errors.push('aflam is an official mode only');
     if (errors.length) {
       throw new BadRequestException(
         coded('INVALID_MODE', undefined, { errors }),

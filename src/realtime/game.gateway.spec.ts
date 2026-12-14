@@ -83,8 +83,22 @@ function setup() {
     currentMatchId: jest.fn().mockResolvedValue(null),
     markConnected: jest.fn().mockResolvedValue(undefined),
     onMemberGoneDuringRematch: jest.fn().mockResolvedValue(null),
+    setTeam: jest.fn().mockResolvedValue({ u1: 0 }),
+  };
+  const aflam = {
+    suggest: jest.fn().mockResolvedValue({
+      status: 'ok',
+      titles: [{ id: 'af001', title: 'اللمبي', kind: 'film', origin: 'arab' }],
+      reshufflesLeft: 2,
+    }),
+    pick: jest.fn().mockResolvedValue({ status: 'picked' }),
+    guess: jest.fn().mockResolvedValue({ status: 'wrong' }),
+    correct: jest.fn().mockResolvedValue({ status: 'ok' }),
+    pass: jest.fn().mockResolvedValue({ status: 'ok' }),
+    override: jest.fn().mockResolvedValue({ status: 'ok', scores: [1, 0] }),
   };
   const engine = {
+    aflam,
     start: jest.fn().mockResolvedValue({ matchId: 'm1' }),
     answer: jest.fn().mockResolvedValue({ status: 'accepted', serverMs: 10 }),
     buzz: jest.fn().mockResolvedValue({ status: 'won' }),
@@ -751,6 +765,56 @@ describe('GameGateway room handlers', () => {
     });
   });
 
+  it('room:start starts Aflam without a quiz and passes its options through', async () => {
+    const k = setup();
+    const s = await connect(k);
+    await k.gw.start(s as any, {
+      roomId: 'room-1',
+      modeId: 'aflam',
+      targetScore: 7,
+      actSeconds: 90,
+    });
+    expect(k.engine.start).toHaveBeenCalledWith('u1', 'room-1', {
+      modeId: 'aflam',
+      targetScore: 7,
+      actSeconds: 90,
+    });
+  });
+
+  it('room:team takes a side for the caller, or for another member when the host says', async () => {
+    const k = setup();
+    const s = await connect(k);
+    for (const body of [undefined, {}, { roomId: 'room-1' }, { team: 0 }])
+      expect(errCode(await k.gw.team(s as any, body as any))).toBe(
+        'BAD_REQUEST',
+      );
+    expect(await k.gw.team(s as any, { roomId: 'room-1', team: 1 })).toEqual({
+      ok: true,
+      teams: { u1: 0 },
+    });
+    expect(k.rooms.setTeam).toHaveBeenLastCalledWith(
+      'u1',
+      'room-1',
+      1,
+      undefined,
+    );
+    await k.gw.team(s as any, { roomId: 'room-1', team: null, userId: 'u2' });
+    expect(k.rooms.setTeam).toHaveBeenLastCalledWith(
+      'u1',
+      'room-1',
+      null,
+      'u2',
+    );
+    k.rooms.setTeam.mockRejectedValue(
+      new ForbiddenException(coded('NOT_HOST')),
+    );
+    expect(
+      errCode(
+        await k.gw.team(s as any, { roomId: 'room-1', team: 0, userId: 'u2' }),
+      ),
+    ).toBe('NOT_HOST');
+  });
+
   it('room:leave hands a running match to the new room host at once', async () => {
     const k = setup();
     k.rooms.currentMatchId.mockResolvedValue('m1');
@@ -1124,5 +1188,146 @@ describe('GameGateway match and showdown handlers', () => {
       cancelled: true,
     });
     expect(k.showdown.cancel).toHaveBeenCalledWith('u1');
+  });
+});
+
+describe('GameGateway Aflam handlers', () => {
+  const turn = { matchId: 'm1', turnIdx: 2 };
+  const handlers = [
+    'aflamSuggest',
+    'aflamPick',
+    'aflamGuess',
+    'aflamCorrect',
+    'aflamPass',
+    'aflamOverride',
+  ] as const;
+
+  it.each(handlers)('%s needs a match and a whole turn number', async (h) => {
+    const k = setup();
+    const s = await connect(k);
+    // Five bodies: a guess draws on the answer bucket, which holds five.
+    for (const body of [
+      undefined,
+      { matchId: 'm1' },
+      { matchId: 'm1', turnIdx: '2' },
+      { matchId: 'm1', turnIdx: 1.5 },
+      { matchId: 7, turnIdx: 2 },
+    ]) {
+      const ack: any = await (k.gw[h] as any)(s, body);
+      expect(errCode(ack)).toBe('BAD_REQUEST');
+      expect(ack.error.details).toEqual(['matchId, turnIdx required']);
+    }
+    for (const fn of Object.values(k.engine.aflam))
+      expect(fn).not.toHaveBeenCalled();
+  });
+
+  it('match:aflam_suggest returns the new titles', async () => {
+    const k = setup();
+    const s = await connect(k);
+    expect(await k.gw.aflamSuggest(s as any, turn)).toMatchObject({
+      ok: true,
+      status: 'ok',
+      reshufflesLeft: 2,
+    });
+    expect(k.engine.aflam.suggest).toHaveBeenCalledWith('m1', 'u1', 2);
+  });
+
+  it('match:aflam_pick takes a listed title or a typed one, never both', async () => {
+    const k = setup();
+    const s = await connect(k);
+    const none: any = await k.gw.aflamPick(s as any, turn);
+    expect(errCode(none)).toBe('BAD_REQUEST');
+    expect(none.error.details).toEqual(['titleId or title required']);
+    expect(
+      await k.gw.aflamPick(s as any, {
+        ...turn,
+        titleId: 'af001',
+        title: 'ignored',
+      }),
+    ).toEqual({ ok: true, status: 'picked' });
+    expect(k.engine.aflam.pick).toHaveBeenLastCalledWith('m1', 'u1', {
+      turnIdx: 2,
+      titleId: 'af001',
+    });
+    await k.gw.aflamPick(s as any, {
+      ...turn,
+      title: 'فيلم',
+      kind: 'play',
+      origin: 'arab',
+    });
+    expect(k.engine.aflam.pick).toHaveBeenLastCalledWith('m1', 'u1', {
+      turnIdx: 2,
+      title: 'فيلم',
+      kind: 'play',
+      origin: 'arab',
+    });
+  });
+
+  it('match:aflam_guess needs text and shares the answer bucket', async () => {
+    const k = setup();
+    const s = await connect(k);
+    expect(errCode(await k.gw.aflamGuess(s as any, turn as any))).toBe(
+      'BAD_REQUEST',
+    );
+    expect(
+      await k.gw.aflamGuess(s as any, { ...turn, text: 'اللمبي' }),
+    ).toEqual({ ok: true, status: 'wrong' });
+    expect(k.engine.aflam.guess).toHaveBeenCalledWith('m1', 'u1', {
+      turnIdx: 2,
+      text: 'اللمبي',
+    });
+    const acks = [];
+    for (let i = 0; i < 6; i++)
+      acks.push(await k.gw.aflamGuess(s as any, { ...turn, text: 'x' }));
+    expect(acks.map(errCode)).toContain('RATE_LIMITED');
+  });
+
+  it('match:aflam_correct passes the named guesser only when it is a string', async () => {
+    const k = setup();
+    const s = await connect(k);
+    expect(
+      await k.gw.aflamCorrect(s as any, { ...turn, userId: 'u2' }),
+    ).toEqual({ ok: true, status: 'ok' });
+    expect(k.engine.aflam.correct).toHaveBeenLastCalledWith('m1', 'u1', {
+      turnIdx: 2,
+      userId: 'u2',
+    });
+    await k.gw.aflamCorrect(s as any, { ...turn, userId: 9 } as any);
+    expect(k.engine.aflam.correct).toHaveBeenLastCalledWith('m1', 'u1', {
+      turnIdx: 2,
+    });
+  });
+
+  it('match:aflam_pass and match:aflam_override forward to the engine', async () => {
+    const k = setup();
+    const s = await connect(k);
+    expect(await k.gw.aflamPass(s as any, turn)).toEqual({
+      ok: true,
+      status: 'ok',
+    });
+    expect(k.engine.aflam.pass).toHaveBeenCalledWith('m1', 'u1', {
+      turnIdx: 2,
+    });
+    expect(
+      await k.gw.aflamOverride(s as any, { ...turn, guessed: false }),
+    ).toEqual({ ok: true, status: 'ok', scores: [1, 0] });
+    expect(k.engine.aflam.override).toHaveBeenCalledWith('m1', 'u1', {
+      turnIdx: 2,
+      guessed: false,
+    });
+  });
+
+  it.each(handlers)('%s maps an engine error to a coded ack', async (h) => {
+    const k = setup();
+    const s = await connect(k);
+    for (const fn of Object.values(k.engine.aflam))
+      fn.mockRejectedValue(new NotFoundException(coded('MATCH_NOT_FOUND')));
+    const ack = await (k.gw[h] as any)(s, {
+      ...turn,
+      titleId: 'af001',
+      text: 'x',
+      guessed: true,
+    });
+    expect(errCode(ack)).toBe('MATCH_NOT_FOUND');
   });
 });

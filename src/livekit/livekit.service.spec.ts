@@ -43,7 +43,11 @@ describe('LivekitService', () => {
   let prisma: PrismaMock;
   let flags: ReturnType<typeof makeFlags>;
   let realtime: ReturnType<typeof makeRealtime>;
-  let rooms: { settingsOf: jest.Mock; assertHost: jest.Mock };
+  let rooms: {
+    settingsOf: jest.Mock;
+    assertHost: jest.Mock;
+    silencedIn: jest.Mock;
+  };
   let entitlements: { limitsFor: jest.Mock };
   const make = (env: Record<string, unknown> = ENV) =>
     new LivekitService(
@@ -67,6 +71,7 @@ describe('LivekitService', () => {
         ...(r.settings ?? {}),
       })),
       assertHost: jest.fn().mockResolvedValue({}),
+      silencedIn: jest.fn().mockResolvedValue(null),
     };
     entitlements = {
       limitsFor: jest.fn().mockResolvedValue({ maxVideoHeight: 720 }),
@@ -121,7 +126,7 @@ describe('LivekitService', () => {
         roomName: 'room-r1',
         canPublish: true,
         videoAllowed: true,
-        policy: { maxVideoHeight: 720, simulcast: true },
+        policy: { maxVideoHeight: 720, stageVideoHeight: 720, simulcast: true },
       });
       const claims = await new TokenVerifier(KEY, SECRET).verify(res.token);
       expect(claims.sub).toBe('u1');
@@ -152,6 +157,37 @@ describe('LivekitService', () => {
       });
     });
 
+    it('lets a player on the free plan publish the stage stream at 720', async () => {
+      asMember('PLAYER');
+      entitlements.limitsFor.mockResolvedValue({ maxVideoHeight: 360 });
+      const res = await make().token('u1', ROOM);
+      expect(res.policy).toMatchObject({
+        maxVideoHeight: 360,
+        stageVideoHeight: 720,
+      });
+      entitlements.limitsFor.mockResolvedValue({ maxVideoHeight: 1080 });
+      expect((await make().token('u1', ROOM)).policy.stageVideoHeight).toBe(
+        1080,
+      );
+    });
+
+    it('gives the actor on stage in Aflam the camera and no microphone', async () => {
+      asMember('PLAYER');
+      rooms.silencedIn.mockResolvedValue('u1');
+      const res = await make().token('u1', ROOM);
+      expect(res).toMatchObject({ canPublish: true, videoAllowed: true });
+      const claims = await new TokenVerifier(KEY, SECRET).verify(res.token);
+      expect(claims.video?.canPublishSources).toEqual(['camera']);
+      expect(rooms.silencedIn).toHaveBeenCalledWith(ROOM);
+      // Someone else on stage changes nothing for this member.
+      rooms.silencedIn.mockResolvedValue('u2');
+      const other = await make().token('u1', ROOM);
+      const otherClaims = await new TokenVerifier(KEY, SECRET).verify(
+        other.token,
+      );
+      expect(otherClaims.video?.canPublishSources).toBeUndefined();
+    });
+
     // Audio-only grants pass the string 'microphone' where the SDK needs
     // TrackSource.MICROPHONE, so toJwt() throws. Flip to `it` once fixed.
     it('limits a spectator to listening', async () => {
@@ -160,7 +196,7 @@ describe('LivekitService', () => {
       expect(res).toMatchObject({
         canPublish: false,
         videoAllowed: false,
-        policy: { maxVideoHeight: 0 },
+        policy: { maxVideoHeight: 0, stageVideoHeight: 0 },
       });
       const claims = await new TokenVerifier(KEY, SECRET).verify(res.token);
       expect(claims.video?.canPublish).toBe(false);

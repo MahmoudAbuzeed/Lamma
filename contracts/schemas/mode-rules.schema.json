@@ -140,6 +140,20 @@
           }
         }
       }
+    },
+    "aflam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "targetScore", "pickSeconds", "actSeconds", "resultSeconds", "hints"],
+      "description": "Aflam (two-team film charades over video), the official mode `aflam` only: no quiz is played and no user-made mode may enable it. Teams take turns; the other team names a title in secret (pickSeconds, then the server names one), one player acts it on camera without a word (actSeconds) while their team guesses, and the result shows for resultSeconds. A guessed title is one point; the match ends when a team has targetScore and both teams have had the same number of turns. hints: guessers are told the kind, the origin and the number of words. targetScore and actSeconds are set per match by the start options (room:start targetScore / actSeconds, settings.nextTargetScore / nextActSeconds). Optional so rules stored before 0.33.0 stay valid; a missing block means the defaults (enabled false). The server always writes it. See events.md, \"Aflam\".",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "targetScore": { "type": "integer", "minimum": 3, "maximum": 30 },
+        "pickSeconds": { "type": "integer", "minimum": 10, "maximum": 120 },
+        "actSeconds": { "type": "integer", "minimum": 30, "maximum": 300 },
+        "resultSeconds": { "type": "integer", "minimum": 3, "maximum": 30 },
+        "hints": { "type": "boolean" }
+      }
     }
   }
 }

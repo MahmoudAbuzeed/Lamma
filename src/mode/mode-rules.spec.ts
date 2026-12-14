@@ -1,6 +1,8 @@
 import type { QuizFormat } from '@prisma/client';
 import {
+  AFLAM_MODE_SLUG,
   ALL_FORMATS,
+  DEFAULT_AFLAM,
   DEFAULT_RULES,
   DEFAULT_SCORING,
   ModeRules,
@@ -219,6 +221,43 @@ describe('validateRuleCombination', () => {
     ).toEqual([]);
   });
 
+  it('carries the aflam defaults and merges over them', () => {
+    expect(mergeRules().aflam).toEqual(DEFAULT_AFLAM);
+    expect(
+      mergeRules({ aflam: { enabled: true, targetScore: 5 } }).aflam,
+    ).toEqual({ ...DEFAULT_AFLAM, enabled: true, targetScore: 5 });
+  });
+
+  it.each([
+    ['party', { ...perItem, party: { enabled: true } }],
+    ['wager', { ...perItem, wager: { enabled: true, min: 1 } }],
+    ['buzzer', { ...perItem, buzzer: { enabled: true } }],
+    ['suddenDeath', { suddenDeath: true }],
+    ['minefield', { minefield: { enabled: true } }],
+  ] as Array<[string, Parameters<typeof mergeRules>[0]]>)(
+    'rejects aflam with %s',
+    (name, partial) => {
+      expect(
+        validateRuleCombination(
+          mergeRules({ ...partial, aflam: { enabled: true } }),
+          ['CLASSIC'],
+        ),
+      ).toContain(`aflam is incompatible with ${name}`);
+    },
+  );
+
+  it('rejects aflam with bingo and accepts the official aflam rules', () => {
+    expect(
+      validateRuleCombination(
+        mergeRules({ bingo: { enabled: true }, aflam: { enabled: true } }),
+        ['CLICKABLE'],
+      ),
+    ).toEqual(['aflam is incompatible with bingo']);
+    const aflam = OFFICIAL_MODES.find((m) => m.slug === AFLAM_MODE_SLUG)!;
+    expect(aflam.applicableFormats).toEqual([]);
+    expect(validateRuleCombination(mergeRules(aflam.rules), [])).toEqual([]);
+  });
+
   it('reports every broken rule at once', () => {
     const rules: ModeRules = mergeRules({
       timer: { kind: 'quiz' },
@@ -274,7 +313,9 @@ describe('OFFICIAL_MODES', () => {
   it.each(OFFICIAL_MODES.map((m) => [m.slug, m] as const))(
     '%s is a valid combination for its formats',
     (_slug, mode) => {
-      expect(mode.applicableFormats.length).toBeGreaterThan(0);
+      // Aflam plays no quiz, so it fits no format.
+      if (mode.slug !== AFLAM_MODE_SLUG)
+        expect(mode.applicableFormats.length).toBeGreaterThan(0);
       for (const f of mode.applicableFormats) {
         expect(ALL_FORMATS).toContain(f);
       }

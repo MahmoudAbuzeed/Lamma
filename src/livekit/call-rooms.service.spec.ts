@@ -87,10 +87,28 @@ describe('CallRoomsService', () => {
     ).resolves.toBeUndefined();
   });
 
+  it('silence leaves a member the camera alone and survives a LiveKit outage', async () => {
+    await make().silence(ROOM, 'u1');
+    expect(mockRoomClient.updateParticipant).toHaveBeenCalledWith(
+      'room-r1',
+      'u1',
+      {
+        permission: expect.objectContaining({
+          canPublish: true,
+          canSubscribe: true,
+          canPublishSources: [TrackSource.CAMERA],
+        }),
+      },
+    );
+    mockRoomClient.updateParticipant.mockRejectedValue(new Error('not found'));
+    await expect(make().silence(ROOM, 'u1')).resolves.toBeUndefined();
+  });
+
   it('does nothing without LiveKit', async () => {
     const off = make({});
     await off.remove(ROOM, 'u1');
     await off.close(ROOM);
+    await off.silence(ROOM, 'u1');
     await off.setPublish(ROOM, 'u1', { canPublish: true, video: true });
     expect(mockRoomClient.removeParticipant).not.toHaveBeenCalled();
     expect(mockRoomClient.deleteRoom).not.toHaveBeenCalled();

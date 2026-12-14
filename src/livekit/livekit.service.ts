@@ -23,6 +23,12 @@ import { coded } from '../i18n';
 import { recordServerEvent } from '../analytics/server-events';
 
 /**
+ * The height a player on stage (the actor of an Aflam turn) may publish at,
+ * whatever their plan: one stream at a time is drawn large for the whole room.
+ */
+export const STAGE_VIDEO_HEIGHT = 720;
+
+/**
  * Audio/video rooms. The backend only mints tokens and controls rooms; media
  * flows between phones and LiveKit. One LiveKit room per social room so the
  * call survives "play again".
@@ -86,6 +92,9 @@ export class LivekitService {
       canPublish &&
       settings.videoEnabled &&
       this.flags.isEnabled('video_rooms');
+    // The actor on stage in Aflam plays without a word: a token minted during
+    // the turn must not hand the microphone back.
+    const silenced = video && (await this.rooms.silencedIn(roomId)) === userId;
     const at = new AccessToken(this.apiKey, this.apiSecret, {
       identity: userId,
       name: member.user.name,
@@ -102,7 +111,11 @@ export class LivekitService {
       canSubscribe: true,
       canPublishData: false,
       canUpdateOwnMetadata: false,
-      canPublishSources: video ? undefined : [TrackSource.MICROPHONE],
+      canPublishSources: silenced
+        ? [TrackSource.CAMERA]
+        : video
+          ? undefined
+          : [TrackSource.MICROPHONE],
     });
     const token = await at.toJwt();
     recordServerEvent(this.prisma, 'call_join', userId, { roomId, video });
@@ -119,6 +132,9 @@ export class LivekitService {
       videoAllowed: video,
       policy: {
         maxVideoHeight: video ? limits.maxVideoHeight : 0,
+        stageVideoHeight: video
+          ? Math.max(limits.maxVideoHeight, STAGE_VIDEO_HEIGHT)
+          : 0,
         simulcast: true,
         adaptiveStream: true,
         dynacast: true,

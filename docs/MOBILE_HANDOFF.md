@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.32.0
+# Lamma mobile handoff (Flutter) — v0.33.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.32.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.33.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -19,7 +19,7 @@ What you receive:
 | `tools/reference-client`, `test/e2e/*.e2e-spec.ts` | Headless TypeScript clients that do everything the app does: the reference client plays every fixture, and the e2e suites (one per area, plus `socket-room`, `socket-match`, `socket-showdown`) show the exact request and event order for every route. |
 
 Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth (3.1 phone sign-in) · 4 REST conventions and
-route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes · 8 Realtime · 9
+route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes · 8 Realtime (8.1 Aflam) · 9
 Audio/video · 10 Media · 11 Studio (11.6 content rules) · 12 Social, push, presence · 13 Gamification · 14
 Monetization plumbing · 15 Observability · 16 Recommended Flutter architecture · 17 Acceptance
 checklist · Appendix A error codes · Appendix B a room match, event by event.
@@ -87,7 +87,7 @@ npm run start:dev                                         # http://localhost:310
   event. Build the UI so those states are normal, not errors.
 - Feature flags: `GET /api/feature-flags` (public, no auth). Fetch at startup and after sign-in.
   Treat a missing flag as **on**, except `subscription`, `payment_revenuecat`, `payment_paymob`,
-  `coins_store`, `gifting`, `ai_packs` and `phone_auth`, which are **off** unless explicitly `true`. Flags you will switch UI
+  `coins_store`, `gifting`, `ai_packs`, `phone_auth` and `aflam`, which are **off** unless explicitly `true`. Flags you will switch UI
   on: `rooms`, `video_rooms`, `public_rooms`, `showdown`, `studio`, `mode_builder`, `playlists`,
   `daily_dose`, `leagues`, `badges`, `push`, `guest_play`, `ai_drafts`, `ai_packs`, `ai_host`,
   `ai_referee`, `handwriting_input`, `voice_input`, `audio_prompts`, `video_prompts`,
@@ -97,6 +97,9 @@ npm run start:dev                                         # http://localhost:310
   for a token.
   `phone_auth` is worked out too: `true` only when an admin turned it on **and** the server can
   send a code. With it `false`, hide the phone entry point (section 3.1).
+  `aflam` is worked out the same way: `true` only when an admin turned it on **and** the server
+  has video calls. With it `false`, the Aflam mode is not in `GET modes` and has no entry point
+  (section 8.1).
   The server enforces them too: with the flag off, `playlists/*` (`playlists`), `me/badges`
   (`badges`), `leagues/me` and `leagues/preference` (`leagues`), `daily` (`daily_dose`) and the
   recognition fallbacks (`handwriting_input`, `voice_input`) answer 403 `FEATURE_UNAVAILABLE`;
@@ -662,8 +665,13 @@ locale; user-made modes come back as written. Only published modes can be fetche
 draft (created with `publish: false`) is visible in `GET /api/modes/mine` only, and anywhere else
 its id answers 404 `MODE_NOT_FOUND`. Official slugs:
 `classic`, `minefield`, `forced-order`, `random-order`, `sudden-death`, `speed-run`,
-`wager-party`, `buzzer`, `live-5`, `showdown`, `trivia-bingo`, `party`. Rules schema:
-`contracts/schemas/mode-rules.schema.json`.
+`wager-party`, `buzzer`, `live-5`, `showdown`, `trivia-bingo`, `party`, and `aflam` while its
+flag is on. Rules schema: `contracts/schemas/mode-rules.schema.json`.
+
+`aflam` plays no quiz (`applicableFormats: []`): choosing it skips the quiz picker, and a list
+filtered by `format` never shows it. It is live-only and for two sides over video; its rules
+block is `aflam: { enabled, targetScore, pickSeconds, actSeconds, resultSeconds, hints }`, and
+the Mode Builder cannot turn it on. The whole game is in section 8.1.
 
 `party` is live-only (solo plays answer 400 `MODE_LIVE_ONLY`): the host referees instead of
 playing, every player spends the confidence values 1..itemCount once each, the host paces each
@@ -749,10 +757,11 @@ Rooms:
   to everyone through `room:settings_changed`; `room:start` still names the quiz and mode;
   `nextDifficulty` is `EASY | MEDIUM | HARD | RANDOM`), and the start options of the next match
   `nextItemCount` / `nextItemSeconds` / `nextPartyFlow` / `nextHostPlays` (nullable; described with
-  `room:start` below)
+  `room:start` below), and for Aflam `nextTargetScore` (3–30) / `nextActSeconds` (30–300)
+  (nullable; section 8.1)
   (`contracts/schemas/room-settings.schema.json`).
 - Join with `room:join { roomId }` or `{ code, inviteCode? }` → `{ snapshot: RoomState, match }`.
-  `RoomState` = `{ room, players[], spectators[], scheduledRematch, me: { role } }`; members beyond `maxPlayers` or
+  `RoomState` = `{ room, players[], spectators[], scheduledRematch, teams, me: { role } }` (`teams` is `{ userId: 0 | 1 }`, the sides players took for Aflam, section 8.1; `{}` in a room that never played it); members beyond `maxPlayers` or
   arriving during a match with `allowLateJoin` off become spectators. A room with no limit
   (`maxPlayers: null`) still stops seating players at a server ceiling the app is not told
   (100 by default); show such a room as having no limit and expect late arrivals as spectators.
@@ -949,6 +958,139 @@ and play as above. A `quizId` that is not public or not a Showdown format is 404
 nothing arrives, so give up after your own timeout and offer to try again. The first correct answer per item wins it; a later correct answer is acked `beaten`
 with zero points. `showdown:cancel {}` leaves the queue.
 
+### 8.1 Aflam (أفلام): film charades over video
+
+The Egyptian party game «أفلام» (also «بدون كلام»): two sides. One side names a film, a play or a
+series in secret to one player of the other side; that player acts it on camera without a word,
+and their own side has to say the title before the time is up. A guessed title is a point; the
+sides alternate and the actor changes every turn; the first side to the target wins. The server
+runs the turns, keeps the title secret, checks typed guesses and takes the actor's microphone.
+The app draws the stage. `contracts/events.md` ("Aflam") has every payload;
+`test/e2e/socket-aflam.e2e-spec.ts` plays a whole game with four clients.
+
+**Where it shows.** Only while `aflam` is `true` in `GET feature-flags`: the mode is then in
+`GET modes` (`slug: 'aflam'`). It needs a room with video (`settings.videoEnabled`; so a private
+room of at most 12 players) and four connected players, two on each side.
+
+**Lobby.**
+- Two columns, side 0 and side 1 (the server has no names for them; «الفريق الأول» and
+  «الفريق التاني» are the app's). A player taps a column: `room:team { roomId, team }`
+  (`team: null` leaves it). The host may move anyone: `room:team { roomId, team, userId }`.
+  Everyone gets `room:teams_changed { teams }`; after a reconnect read `RoomState.teams`.
+  A player with no side is put on the smaller one at the start, so sides are optional.
+- The host chooses the target (3 to 30, 10 when not chosen) and the time on stage (30 to 300
+  seconds, 120 when not chosen). Put them in the room settings (`nextTargetScore`,
+  `nextActSeconds`) so the lobby shows them to everyone, or send them with the start.
+- Start: `room:start { roomId, modeId: 'aflam', targetScore?, actSeconds?, difficulty? }`, no
+  `quizId` (REST: `POST rooms/:id/start` with the same body). `difficulty` decides how well
+  known the suggested titles are. Refusals: `AFLAM_OFF` (re-read the flags),
+  `AFLAM_NEEDS_VIDEO` (the room has no video), `AFLAM_TEAMS` (a side has fewer than two
+  connected players: say who is missing), `BAD_REQUEST` (a value out of range).
+- Ask for the camera permission before the start: every player will be on stage.
+
+**The game, event by event.**
+1. `match:started` with `quiz: null`, `teams: [{ team, score, members }]`, `players[]` with
+   `team`, and `aflam: { firstTeam, targetScore, scores }`. `STARTING` runs 3 s.
+2. `match:phase AFLAM_PICK` with `aflam: { turnIdx, team, actorUserId, pickingTeam, scores,
+   targetScore }`: `team` is the side on stage, `pickingTeam` the side that names the title.
+   The players of `pickingTeam` also get `match:aflam_suggestions { turnIdx, titles, reshufflesLeft }`.
+3. One of them picks: `match:aflam_pick { matchId, turnIdx, titleId }`, or types a title of
+   their own `{ matchId, turnIdx, title, kind?, origin? }`. Ack `picked`; `taken` when a
+   teammate was first; `refused` with `reason` (`length`: 2 to 60 characters; `policy`: the
+   content rules of section 11.6; `unknown_title`). `match:aflam_suggest` brings six other
+   titles, three times a turn (`limit` after that). With no pick in `pickSeconds` (45) the
+   server picks one of the six.
+4. `match:phase AFLAM_ACT` with `aflam.prepMs` and `aflam.hint`. The actor and the players of
+   `pickingTeam` get `match:aflam_secret { turnIdx, title, kind, origin, pickedBy, source }`;
+   nobody else is sent the title. The stage time starts at `startedAt + prepMs` and ends at `endsAt`.
+5. The turn ends by the first of: a teammate's typed guess the server accepts
+   (`match:aflam_guess { matchId, turnIdx, text }` → `correct`), the actor's
+   `match:aflam_correct { matchId, turnIdx, userId? }` (their side said it aloud; `userId` is
+   the teammate who said it, when the actor names one), the actor's `match:aflam_pass`, or the
+   clock. A wrong typed guess is acked `wrong` and shown to the room as
+   `match:aflam_guessed { turnIdx, userId, text }`.
+6. `match:phase AFLAM_RESULT` with `aflam: { …, title, kind, origin, source, pickedBy, outcome,
+   guessedBy, ms, scores }`: `outcome` is `guessed` (one point), `timeout`, `passed` or
+   `forfeit`. It runs `resultSeconds` (8), then the next turn starts at step 2 with the sides swapped.
+7. When a side holds the target and both sides have played the same number of turns:
+   `match:podium` with `aflam: { winnerTeam, scores, turns }`, awards `best_actor`,
+   `quick_scene`, `sharp_eye`, and `xp`; then `ENDED` and the room is back in its lobby with the
+   sides kept. Level on points at that moment, each side plays once more.
+
+**What each player sees.** `aflam.actorUserId`, `aflam.team` and the player's own side give the
+part; the snapshot says it outright as `aflam.myPart`.
+
+| Phase | Actor | Actor's side (guessers) | Other side (pickers) | Spectators |
+|---|---|---|---|---|
+| `AFLAM_PICK` | "Your turn to act" and the countdown | "They are choosing a title" | The six titles as cards (title, kind, origin), "other titles" (`reshufflesLeft`), "write your own" with kind and origin chips | "Choosing a title" |
+| `AFLAM_ACT`, first `prepMs` | The title card, large | "Reading the title" | The title card | "Reading the title" |
+| `AFLAM_ACT`, on stage | Own camera preview, the title kept small, «صح» and «باس» buttons, a muted-microphone mark that cannot be toggled | The stage, the hint strip, a text box for a typed guess | The stage, the title, the wrong guesses as they come | The stage, the hint strip, the wrong guesses |
+| `AFLAM_RESULT` | The title, the outcome and both scores against the target, for everyone. The host also gets "counted wrong?" (below) | | | |
+
+**The stage.** During `AFLAM_ACT` the actor's camera is the screen: draw that one tile large
+and wide (16:9 across the full width, in landscape the whole screen behind the controls), and
+everyone else as a strip of small tiles. Ask LiveKit for the actor's track at its highest
+simulcast layer and the thumbnails at their lowest (video quality and dimensions on the track
+publication), and put the tiles back at `AFLAM_RESULT`. The actor's app raises its own capture
+to `policy.stageVideoHeight` (720 for every plan; from the call token, section 9) while on
+stage and goes back to `policy.maxVideoHeight` after. An actor whose camera is off sees a
+prompt to turn it on: a turn nobody can see cannot be guessed.
+
+**Silence.** The server takes the actor's microphone for the turn and gives it back when the
+result shows: the local participant's permissions change in the call (section 9), the published
+microphone track is dropped by LiveKit, and after the turn the app may publish it again without
+rejoining. Do not offer the mute button to the actor meanwhile. A call token asked for during
+the turn is camera-only as well.
+
+**The picking side talks in secret.** During `AFLAM_PICK` the players of `pickingTeam` agree
+on a title aloud. The server does not separate the audio: for that phase the app of every
+player on the acting side (the actor included) stops playing the audio tracks of the
+`pickingTeam` players (volume zero or unsubscribe), shows "they are choosing", and plays them
+again at `AFLAM_ACT`. Spectators may keep listening; they never get the title in writing.
+
+**Guessing.** Both ways count. Aloud: the side shouts, the actor taps «صح»
+(`match:aflam_correct`; the app may ask "who said it?" and send that teammate as `userId`).
+In writing: a teammate types the title (`match:aflam_guess`); the server compares it with the
+title and its known spellings with the Arabic folding of section 6 and forgives one typo. The
+acks `not_guesser`, `not_actor`, `not_picker` mean the button was shown to the wrong part;
+`late` means the phase moved on: drop the action and follow `match:phase`.
+
+**Hints.** With `rules.aflam.hints` on (the default) the guessers and spectators get
+`hint: { kind: 'film' | 'play' | 'series', origin: 'arab' | 'foreign' | null, words }` and the
+app shows it as a strip («فيلم · عربي · ٣ كلمات»): finger signals are hard to read on a phone
+tile. A typed title carries the kind and origin its picker chose (`film` and `null` when they
+chose none). Offer a short guide sheet of the usual signals as well (the kind of work, Arab or
+foreign, the number of words on the fingers, which word is being acted).
+
+**The host puts a result right.** During `AFLAM_RESULT` the host has two buttons, "they got
+it" and "they did not": `match:aflam_override { matchId, turnIdx, guessed }` → `{ status,
+scores }`. The room receives `match:phase AFLAM_RESULT` again with a new `phaseSeq`,
+`aflam.corrected: true`, `aflam.overriddenBy` and the corrected `outcome` and `scores`: replace
+the card and restart its countdown from the new `endsAt`. `unchanged`: the result already said
+that. A forfeited turn cannot be corrected.
+
+**Leaving and coming back.**
+- `room:join` after a reconnect returns the `match` snapshot with `aflam: { firstTeam,
+  targetScore, scores, winnerTeam, myTeam, myPart, turn, prepMs, hint, secret, suggestions,
+  result, turns }`. Build the screen from `phase` and `myPart`: `secret` is filled only for
+  the actor and the side that named the title, `suggestions` only for that side during
+  `AFLAM_PICK`, `result` during `AFLAM_RESULT`.
+- An actor who is disconnected for 15 s on stage forfeits the turn (`outcome: 'forfeit'`); so
+  does a side with nobody connected when its turn comes.
+- When every player is gone the match pauses as any match does. The first player back resumes
+  it: `match:phase STARTING` with `aflam: { resumed: true, scores, targetScore }` for 5 s, then
+  the interrupted turn is played again from `AFLAM_PICK` (the same `turnIdx`, a new title).
+- A player who joins late, or a spectator the host promotes, is put on the side with fewer
+  players (`team` on `match:player_joined` / `match:role_changed`) and has that side's part at once.
+- `room:team` answers `MATCH_RUNNING` during a match: sides change in the lobby only.
+- The host's `match:end` stops the game as in any mode; six turns in a row that nobody touched
+  abort it. There is no auto-rematch for Aflam: the host starts the next game from the lobby.
+
+**After the game.** `standings[].rank` is 1 for every player of the winning side and 2 for the
+others, and `standings[].score` is the titles that player got across as an actor. XP is 20 for
+playing, 30 more for winning and 5 per title got across (at most 100), and `progress` follows
+the podium as after every live match. Titles are not repeated in a room for a day.
+
 ## 9. Audio/video
 
 `POST /api/rooms/:id/livekit/token` → `{ url, token, roomName, canPublish, videoAllowed, policy }`
@@ -956,7 +1098,9 @@ with zero points. `showdown:cancel {}` leaves the queue.
 Connect with `livekit_client` using `url` and `token`. Players publish microphone (and camera
 when `videoAllowed`), spectators only subscribe. `policy` carries the plan's limits
 (`maxVideoHeight` 360 free / 720 Pro, simulcast, adaptive stream, dynacast) and the rule to
-drop to audio-only after 5 s of poor connection quality. The LiveKit room is per social room
+drop to audio-only after 5 s of poor connection quality; `policy.stageVideoHeight` (720, or the
+plan's height when that is more) is what a player may publish at while they are the actor of an
+Aflam turn (section 8.1). The LiveKit room is per social room
 (`room-<roomId>`) and survives rematches, so keep the call up between matches. Public rooms and
 rooms with no player limit (`maxPlayers: null`) are audio-only. Host controls: `POST /api/rooms/:id/livekit/mute { userId? }` (everyone when omitted)
 and `POST /api/rooms/:id/livekit/kick { userId }`; the socket event `media:muted` tells the
@@ -971,7 +1115,8 @@ and the host closing the room disconnect you from LiveKit (`PARTICIPANT_REMOVED`
 Hang up yourself as you leave, and treat either reason as a normal end, not an error. A role
 change reaches a member already in the call as a LiveKit permission update
 (`ParticipantPermissionsUpdated`): a new spectator's tracks are unpublished, a new player may
-publish without rejoining. A camera can be drawn once its track is subscribed, which comes after
+publish without rejoining. The actor of an Aflam turn gets the same kind of update: camera only
+for the turn, microphone and camera again after it. A camera can be drawn once its track is subscribed, which comes after
 `TrackPublished`: build video tiles from `TrackSubscribed`, and list participants again after a
 reconnect.
 
@@ -1404,7 +1549,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
-| v0.32 (current) | The code of phone sign-in by SMS: every line that says where the code went is worded from `channel` (`sms` or `whatsapp`), read from `phone/countries` before the player asks, from the answer of `phone/start`, and from `params.channel` of `PHONE_CODE_COOLDOWN`; no screen names WhatsApp while the server says `sms`; the code box is a one-time-code field (`test/e2e/phone-auth.e2e-spec.ts`, "the channel"). |
+| v0.33 (current) | Aflam (section 8.1), shown only while `aflam` is `true`: sides taken in the lobby with `room:team`; a game started with no quiz; the six titles and a typed title for the side that picks; the title on the actor's and the pickers' screens and on no other before the result; the actor's tile large and wide, their microphone off for the turn; typed guesses, «صح» and «باس»; the hint strip; the host's correction redrawing the result; the picking side's audio not played to the acting side during `AFLAM_PICK`; the right screen for each part after a reconnect; the podium by side (`test/e2e/socket-aflam.e2e-spec.ts`). |
+| v0.32 | The code of phone sign-in by SMS: every line that says where the code went is worded from `channel` (`sms` or `whatsapp`), read from `phone/countries` before the player asks, from the answer of `phone/start`, and from `params.channel` of `PHONE_CODE_COOLDOWN`; no screen names WhatsApp while the server says `sms`; the code box is a one-time-code field (`test/e2e/phone-auth.e2e-spec.ts`, "the channel"). |
 | v0.24 | Sign in with a phone number: the entry point shows only while `phone_auth` is `true`, next to email, Google and Apple; a country picker from `phone/countries` (every country in production) whose `code` goes as `country`; `phone/start` with the number as typed and a resend countdown from `resendInSeconds` (or `params.seconds` of `PHONE_CODE_COOLDOWN`, whose `params.phone` opens the code screen); `phone/verify` with the E.164 `phone`, the 13+ line and `ageConfirmed: true`; a name asked for when `isNewUser` is `true`; a guest carried over with its bearer and `guestUserId`; `user.phone` shown and `user.email` `null` in the profile; every code of section 3.1 handled (`test/e2e/phone-auth.e2e-spec.ts`). |
 | v0.27 | Topics at parties: the party picker lists topics (`tag=party`); the level picker is shown for them and its choice goes into `settings.nextDifficulty`, so a round of a topic is of that level and a rematch keeps it; a topic's picture question shows its picture and credit; `me/bank-progress` refreshed after a match (`test/e2e/quiz-bank.e2e-spec.ts`, `socket-match`). |
 | v0.26 | Back to the lobby: the host's End game sends `match:end`, and every player's match screen closes on `match:phase ABORTED` with `endedBy`, leaving them in the room's lobby (`src/match/match.engine.spec.ts`, `src/realtime/game.gateway.spec.ts`). |
@@ -1437,6 +1583,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `MODE_LIVE_ONLY` | solo plays | the mode (party) is only played in a room |
 | `BANK_ROUND_MISMATCH` | solo plays | a play of a question bank answers more questions than a round holds (`params.max`) |
 | `ROOMS_OFF`, `SHOWDOWN_OFF`, `LIVEKIT_OFF`, `MODE_BUILDER_OFF`, `FEATURE_UNAVAILABLE` | flags / config | feature disabled; hide the entry point |
+| `AFLAM_OFF`, `AFLAM_NEEDS_VIDEO`, `AFLAM_TEAMS` | Aflam (section 8.1) | the flag is off (hide the mode; re-read `feature-flags`); the room has no video; a side has fewer than two connected players |
 | `ROOM_SIZE_PLAN`, `AI_DRAFT_QUOTA`, `PAYMENTS_OFF` | plan | needs Pro, or checkout is not open yet |
 | `CHECKOUT_TARGET_REQUIRED`, `PLAN_NOT_FOUND`, `PASS_NOT_FOUND`, `NO_ACTIVE_SUBSCRIPTION`, `MANAGE_IN_STORE` | subscription | send `planSlug` or `passSlug`; unknown plan; unknown day pass; nothing to cancel; cancel in the store |
 | `GUEST_RESTRICTED`, `PUBLISH_QUOTA`, `INVALID_DOCUMENT`, `INVALID_MODE`, `COLLABORATOR_LIMIT` | studio | sign in to publish; monthly limit; validation `errors[]`; max 10 collaborators |

@@ -82,6 +82,23 @@ describe('ModeService', () => {
     });
   });
 
+  it('lists Aflam only once its switch is on', async () => {
+    const rows = [
+      mode({ id: 'a', slug: 'aflam', isOfficial: true, status: 'PUBLISHED' }),
+      mode({ id: 'c', slug: 'classic', isOfficial: true, status: 'PUBLISHED' }),
+      mode({ id: 'u', status: 'PUBLISHED' }),
+    ];
+    for (const [flags, ids] of [
+      [{}, ['c', 'u']],
+      [{ aflam: false }, ['c', 'u']],
+      [{ aflam: true }, ['a', 'c', 'u']],
+    ] as const) {
+      const { service, prisma } = setup(flags);
+      prisma.mode.findMany.mockResolvedValue(rows);
+      expect((await service.list()).map((m) => m.id)).toEqual(ids);
+    }
+  });
+
   it('mine lists the author modes that are not removed', async () => {
     const { service, prisma } = setup();
     prisma.mode.findMany.mockResolvedValue([mode()]);
@@ -153,6 +170,21 @@ describe('ModeService', () => {
         expect(body.errors).toContain(
           'bingo applies to CLICKABLE quizzes only',
         );
+      }
+    });
+
+    it('never lets a creator turn Aflam on', () => {
+      const { service } = setup();
+      try {
+        service.buildRules({ aflam: { enabled: true } }, ['CLASSIC'] as never);
+        throw new Error('expected a rejection');
+      } catch (e) {
+        const res = (e as BadRequestException).getResponse() as {
+          code: string;
+          errors: string[];
+        };
+        expect(res.code).toBe('INVALID_MODE');
+        expect(res.errors).toContain('aflam is an official mode only');
       }
     });
 

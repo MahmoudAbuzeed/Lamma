@@ -81,7 +81,12 @@ describe('RoomService', () => {
   let realtime: ReturnType<typeof makeRealtime>;
   let entitlements: { limitsFor: jest.Mock };
   let push: { send: jest.Mock };
-  let calls: { remove: jest.Mock; close: jest.Mock; setPublish: jest.Mock };
+  let calls: {
+    remove: jest.Mock;
+    close: jest.Mock;
+    setPublish: jest.Mock;
+    silence: jest.Mock;
+  };
   let svc: RoomService;
 
   beforeEach(() => {
@@ -97,6 +102,7 @@ describe('RoomService', () => {
       remove: jest.fn().mockResolvedValue(undefined),
       close: jest.fn().mockResolvedValue(undefined),
       setPublish: jest.fn().mockResolvedValue(undefined),
+      silence: jest.fn().mockResolvedValue(undefined),
     };
     svc = new RoomService(
       prisma as never,
@@ -345,6 +351,216 @@ describe('RoomService', () => {
         await expect(svc.byCode('x')).rejects.toBeInstanceOf(NotFoundException);
       },
     );
+  });
+
+  describe('Aflam settings', () => {
+    beforeEach(() => {
+      prisma.room.create.mockResolvedValue(roomRow());
+      prisma.room.findUnique.mockResolvedValue(roomRow());
+    });
+
+    it('keeps the target and the stage time of the next match, nulls included, and rejects values out of range', async () => {
+      await svc.create(HOST, {
+        settings: { nextTargetScore: 7, nextActSeconds: 90 },
+      });
+      expect(prisma.room.create.mock.calls[0][0].data.settings).toMatchObject({
+        nextTargetScore: 7,
+        nextActSeconds: 90,
+      });
+      await svc.create(HOST, {
+        settings: { nextTargetScore: null, nextActSeconds: null },
+      });
+      expect(prisma.room.create.mock.calls[1][0].data.settings).toMatchObject({
+        nextTargetScore: null,
+        nextActSeconds: null,
+      });
+      for (const [key, value] of [
+        ['nextTargetScore', 2],
+        ['nextTargetScore', 31],
+        ['nextTargetScore', 4.5],
+        ['nextActSeconds', 29],
+        ['nextActSeconds', 301],
+      ] as const) {
+        const err = await svc
+          .create(HOST, { settings: { [key]: value } })
+          .catch((e) => e);
+        expect(err).toBeInstanceOf(BadRequestException);
+        expect(err.response.code).toBe('INVALID_ROOM_SETTINGS');
+        expect(err.response.errors.join(' ')).toContain(`/${key}`);
+      }
+    });
+  });
+
+  describe('Aflam sides', () => {
+    const lobby = (over: Record<string, unknown> = {}) =>
+      prisma.room.findUnique.mockResolvedValue({
+        hostUserId: HOST,
+        status: 'LOBBY',
+        ...over,
+      });
+    const players = (...ids: string[]) =>
+      prisma.roomMember.findMany.mockResolvedValue(
+        ids.map((userId) => ({ userId })),
+      );
+    const asMember = (role: string | null) =>
+      prisma.roomMember.findFirst.mockResolvedValue(role ? { role } : null);
+
+    it('a player takes a side, changes it and leaves it; the room is told each time', async () => {
+      lobby();
+      asMember('PLAYER');
+      players(HOST, 'p2');
+      await expect(svc.setTeam('p2', ROOM, 1)).resolves.toEqual({ p2: 1 });
+      await expect(svc.setTeam('p2', ROOM, 0)).resolves.toEqual({ p2: 0 });
+      expect(await svc.teamsOf(ROOM)).toEqual({ p2: 0 });
+      await expect(svc.setTeam('p2', ROOM, null)).resolves.toEqual({});
+      const told = realtime.events('room:teams_changed');
+      expect(told.map((e: any) => e.payload.teams)).toEqual([
+        { p2: 1 },
+        { p2: 0 },
+        {},
+      ]);
+      expect(told[0].to).toBe(`room:${ROOM}`);
+      expect(redis.client.expire).toHaveBeenCalledWith(
+        `room:${ROOM}:teams`,
+        24 * 3600,
+      );
+    });
+
+    it('only the host places someone else', async () => {
+      lobby();
+      asMember('PLAYER');
+      players(HOST, 'p2', 'p3');
+      await expect(svc.setTeam('p2', ROOM, 0, 'p3')).rejects.toMatchObject({
+        response: { code: 'NOT_HOST' },
+      });
+      await expect(svc.setTeam(HOST, ROOM, 1, 'p3')).resolves.toEqual({
+        p3: 1,
+      });
+    });
+
+    it('refuses a side that is not one, a closed room, a running match, a stranger and a spectator', async () => {
+      lobby();
+      asMember('PLAYER');
+      await expect(svc.setTeam(HOST, ROOM, 2 as never)).rejects.toMatchObject({
+        response: { code: 'BAD_REQUEST' },
+      });
+      asMember(null);
+      await expect(svc.setTeam('x', ROOM, 0)).rejects.toMatchObject({
+        response: { code: 'JOIN_ROOM_FIRST' },
+      });
+      asMember('SPECTATOR');
+      await expect(svc.setTeam('s1', ROOM, 0)).rejects.toMatchObject({
+        response: { code: 'BAD_REQUEST' },
+      });
+      asMember('PLAYER');
+      await redis.client.set(`room:${ROOM}:match`, 'm-1');
+      await expect(svc.setTeam(HOST, ROOM, 0)).rejects.toMatchObject({
+        response: { code: 'MATCH_RUNNING' },
+      });
+      lobby({ status: 'CLOSED' });
+      await expect(svc.setTeam(HOST, ROOM, 0)).rejects.toMatchObject({
+        response: { code: 'ROOM_NOT_FOUND' },
+      });
+      prisma.room.findUnique.mockResolvedValue(null);
+      await expect(svc.setTeam(HOST, ROOM, 0)).rejects.toBeInstanceOf(
+        NotFoundException,
+      );
+      expect(realtime.events('room:teams_changed')).toHaveLength(0);
+    });
+
+    it('tells the room the sides of its players only, and ignores a stored value that is no side', async () => {
+      lobby();
+      asMember('PLAYER');
+      players(HOST, 'p2');
+      await redis.client.hset(`room:${ROOM}:teams`, { gone: '1', odd: '7' });
+      await expect(svc.setTeam(HOST, ROOM, 0)).resolves.toEqual({
+        [HOST]: 0,
+      });
+      expect(await svc.teamsOf(ROOM)).toEqual({ [HOST]: 0, gone: 1 });
+    });
+
+    it('the room state carries the sides of its players', async () => {
+      prisma.room.findUnique.mockResolvedValue(
+        roomRow({
+          members: [
+            member(HOST, 'HOST'),
+            member('p2', 'PLAYER'),
+            member('s1', 'SPECTATOR'),
+          ],
+        }),
+      );
+      await svc.saveTeams(ROOM, { [HOST]: 0, p2: 1, s1: 1, left: 0 });
+      await svc.saveTeams(ROOM, {});
+      expect((await svc.state(ROOM)).teams).toEqual({ [HOST]: 0, p2: 1 });
+    });
+
+    it('a member who leaves, is kicked or becomes a spectator has no side any more', async () => {
+      await svc.saveTeams(ROOM, { a: 0, b: 1, c: 0, d: 1 });
+      prisma.room.findUnique.mockResolvedValue({
+        hostUserId: HOST,
+        status: 'LOBBY',
+        settings: {},
+        visibility: 'PRIVATE',
+      });
+      await svc.leave('a', ROOM);
+      await svc.kick(HOST, ROOM, 'b');
+      await svc.promote(HOST, ROOM, 'c', 'SPECTATOR');
+      prisma.roomMember.count.mockResolvedValue(1);
+      await svc.promote(HOST, ROOM, 'd', 'PLAYER');
+      expect(await svc.teamsOf(ROOM)).toEqual({ d: 1 });
+    });
+  });
+
+  describe('Aflam: the actor is silent', () => {
+    const asMember = (role: string | null, settings: object = {}) =>
+      prisma.roomMember.findFirst.mockResolvedValue(
+        role ? { role, room: { settings } } : null,
+      );
+
+    it('takes the microphone for a while and knows who has none', async () => {
+      expect(await svc.silencedIn(ROOM)).toBe(null);
+      await svc.silence(ROOM, 'u1', 163.2);
+      expect(await svc.silencedIn(ROOM)).toBe('u1');
+      expect(redis.client.set).toHaveBeenCalledWith(
+        `room:${ROOM}:silenced`,
+        'u1',
+        'EX',
+        164,
+      );
+      expect(calls.silence).toHaveBeenCalledWith(ROOM, 'u1');
+      await svc.silence(ROOM, 'u1', 0);
+      expect(redis.client.set).toHaveBeenLastCalledWith(
+        `room:${ROOM}:silenced`,
+        'u1',
+        'EX',
+        1,
+      );
+    });
+
+    it('gives it back as the role and the room allow', async () => {
+      await svc.silence(ROOM, 'u1', 60);
+      asMember('PLAYER', { videoEnabled: true });
+      await svc.unsilence(ROOM, 'u1');
+      expect(await svc.silencedIn(ROOM)).toBe(null);
+      asMember('SPECTATOR', { videoEnabled: true });
+      await svc.unsilence(ROOM, 'u1');
+      flags.set('video_rooms', false);
+      asMember('PLAYER', { videoEnabled: true });
+      await svc.unsilence(ROOM, 'u1');
+      expect(calls.setPublish.mock.calls).toEqual([
+        [ROOM, 'u1', { canPublish: true, video: true }],
+        [ROOM, 'u1', { canPublish: false, video: true }],
+        [ROOM, 'u1', { canPublish: true, video: false }],
+      ]);
+    });
+
+    it('leaves another actor silent, and does nothing for a member who left', async () => {
+      await svc.silence(ROOM, 'u2', 60);
+      asMember(null);
+      await svc.unsilence(ROOM, 'u1');
+      expect(await svc.silencedIn(ROOM)).toBe('u2');
+      expect(calls.setPublish).not.toHaveBeenCalled();
+    });
   });
 
   describe('state', () => {

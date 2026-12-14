@@ -21,6 +21,8 @@ import { recordServerEvent } from '../analytics/server-events';
 import { voiceById } from '../tts/voices';
 import type { DifficultyChoice } from '../mode/difficulty';
 import type { PartyFlow } from '../mode/mode-rules';
+import type { AflamTeam } from '../match/aflam/aflam.types';
+import { isAflamTeam } from '../match/aflam/aflam-turns';
 
 export interface RoomSettings {
   /** Player seats; `null` is no limit, which the server ceiling still bounds. */
@@ -41,6 +43,9 @@ export interface RoomSettings {
   nextItemSeconds?: number | null;
   nextPartyFlow?: PartyFlow | null;
   nextHostPlays?: boolean | null;
+  /** Start options of the next Aflam match. */
+  nextTargetScore?: number | null;
+  nextActSeconds?: number | null;
 }
 
 export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
@@ -94,6 +99,8 @@ export interface RoomState {
   };
   players: RoomPlayer[];
   spectators: RoomPlayer[];
+  /** The side each player chose for Aflam; a player who chose none is absent. */
+  teams: Record<string, AflamTeam>;
   /** The auto-rematch countdown in progress, so a client that rejoins can show it. */
   scheduledRematch: ScheduledRematch | null;
   me?: { role: MemberRole };
@@ -292,6 +299,136 @@ export class RoomService {
     return newHost;
   }
 
+  /** The side each member chose for Aflam, as stored (members who left included). */
+  async teamsOf(roomId: string): Promise<Record<string, AflamTeam>> {
+    const stored = await this.redis.client.hgetall(`room:${roomId}:teams`);
+    const teams: Record<string, AflamTeam> = {};
+    for (const [userId, raw] of Object.entries(stored ?? {})) {
+      const team = Number(raw);
+      if (isAflamTeam(team)) teams[userId] = team;
+    }
+    return teams;
+  }
+
+  /** Writes the sides a match was started with over the lobby's choices. */
+  async saveTeams(roomId: string, teams: Record<string, AflamTeam>) {
+    const key = `room:${roomId}:teams`;
+    const sides: Record<string, string> = {};
+    for (const [userId, team] of Object.entries(teams))
+      sides[userId] = String(team);
+    if (!Object.keys(sides).length) return;
+    await this.redis.client.hset(key, sides);
+    await this.redis.client.expire(key, 24 * 3600);
+  }
+
+  private async clearTeam(roomId: string, userId: string) {
+    await this.redis.client.hdel(`room:${roomId}:teams`, userId);
+  }
+
+  /**
+   * Puts a player on a side for the next Aflam match, or on none with `null`.
+   * Players choose their own side; the host may place anyone.
+   */
+  async setTeam(
+    byUserId: string,
+    roomId: string,
+    team: AflamTeam | null,
+    userId: string = byUserId,
+  ): Promise<Record<string, AflamTeam>> {
+    if (team !== null && !isAflamTeam(team))
+      throw new BadRequestException(
+        coded('BAD_REQUEST', undefined, { details: ['team must be 0 or 1'] }),
+      );
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: { hostUserId: true, status: true },
+    });
+    if (!room || room.status === 'CLOSED')
+      throw new NotFoundException(coded('ROOM_NOT_FOUND'));
+    if (userId !== byUserId && room.hostUserId !== byUserId)
+      throw new ForbiddenException(coded('NOT_HOST'));
+    // The sides of a running match were fixed when it started.
+    if (await this.currentMatchId(roomId))
+      throw new BadRequestException(coded('MATCH_RUNNING'));
+    const member = await this.prisma.roomMember.findFirst({
+      where: { roomId, userId, leftAt: null },
+      select: { role: true },
+    });
+    if (!member) throw new NotFoundException(coded('JOIN_ROOM_FIRST'));
+    if (member.role === 'SPECTATOR')
+      throw new BadRequestException(
+        coded('BAD_REQUEST', undefined, {
+          details: ['spectators have no team'],
+        }),
+      );
+    const key = `room:${roomId}:teams`;
+    if (team === null) await this.redis.client.hdel(key, userId);
+    else {
+      await this.redis.client.hset(key, userId, String(team));
+      await this.redis.client.expire(key, 24 * 3600);
+    }
+    const teams = await this.playerTeams(roomId);
+    this.realtime.toRoom(roomId, 'room:teams_changed', {
+      teams,
+      serverNow: Date.now(),
+    });
+    return teams;
+  }
+
+  /** The chosen sides of the members who are players now. */
+  private async playerTeams(
+    roomId: string,
+  ): Promise<Record<string, AflamTeam>> {
+    const [stored, members] = await Promise.all([
+      this.teamsOf(roomId),
+      this.prisma.roomMember.findMany({
+        where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
+        select: { userId: true },
+      }),
+    ]);
+    const teams: Record<string, AflamTeam> = {};
+    for (const m of members)
+      if (m.userId in stored) teams[m.userId] = stored[m.userId];
+    return teams;
+  }
+
+  /** The member whose microphone is taken for now: the actor on stage in Aflam. */
+  async silencedIn(roomId: string): Promise<string | null> {
+    return this.redis.client.get(`room:${roomId}:silenced`);
+  }
+
+  /**
+   * Aflam: takes the actor's microphone for the turn. The key outlives the
+   * turn by a little so a call token minted meanwhile is camera-only too.
+   */
+  async silence(roomId: string, userId: string, seconds: number) {
+    await this.redis.client.set(
+      `room:${roomId}:silenced`,
+      userId,
+      'EX',
+      Math.max(1, Math.ceil(seconds)),
+    );
+    void this.calls.silence(roomId, userId);
+  }
+
+  /** Gives a silenced member the microphone back, as their role allows. */
+  async unsilence(roomId: string, userId: string) {
+    const key = `room:${roomId}:silenced`;
+    if ((await this.redis.client.get(key)) === userId)
+      await this.redis.client.del(key);
+    const member = await this.prisma.roomMember.findFirst({
+      where: { roomId, userId, leftAt: null },
+      select: { role: true, room: { select: { settings: true } } },
+    });
+    if (!member) return;
+    void this.calls.setPublish(roomId, userId, {
+      canPublish: member.role !== 'SPECTATOR',
+      video:
+        this.settingsOf(member.room).videoEnabled &&
+        this.flags.isEnabled('video_rooms'),
+    });
+  }
+
   async currentMatchId(roomId: string): Promise<string | null> {
     return this.redis.client.get(`room:${roomId}:match`);
   }
@@ -386,6 +523,10 @@ export class RoomService {
     const me = userId
       ? room.members.find((m) => m.userId === userId)
       : undefined;
+    const chosen = await this.teamsOf(roomId);
+    const teams: Record<string, AflamTeam> = {};
+    for (const p of players)
+      if (p.userId in chosen) teams[p.userId] = chosen[p.userId];
     return {
       room: {
         id: room.id,
@@ -402,6 +543,7 @@ export class RoomService {
       },
       players,
       spectators,
+      teams,
       scheduledRematch: await this.pendingRematch(roomId),
       ...(me && { me: { role: me.role } }),
     };
@@ -505,6 +647,7 @@ export class RoomService {
       where: { roomId, userId, leftAt: null },
       data: { leftAt: new Date() },
     });
+    await this.clearTeam(roomId, userId);
     void this.calls.remove(roomId, userId);
     const handedTo = await this.onMemberGoneDuringRematch(roomId, userId);
     if (handedTo) return { left: true, newHostUserId: handedTo };
@@ -612,6 +755,7 @@ export class RoomService {
       data: { leftAt: new Date() },
     });
     await this.markConnected(roomId, userId, false);
+    await this.clearTeam(roomId, userId);
     void this.calls.remove(roomId, userId);
     this.realtime.toRoom(roomId, 'room:player_left', {
       userId,
@@ -642,6 +786,7 @@ export class RoomService {
       where: { roomId_userId: { roomId, userId } },
       data: { role },
     });
+    if (role === 'SPECTATOR') await this.clearTeam(roomId, userId);
     void this.calls.setPublish(roomId, userId, {
       canPublish: role !== 'SPECTATOR',
       video: settings.videoEnabled && this.flags.isEnabled('video_rooms'),
@@ -662,6 +807,8 @@ export class RoomService {
     await this.redis.client.del(
       `room:${roomId}:connected`,
       `room:${roomId}:match`,
+      `room:${roomId}:teams`,
+      `room:${roomId}:silenced`,
     );
     void this.calls.close(roomId);
     this.realtime.toRoom(roomId, 'room:closed', {

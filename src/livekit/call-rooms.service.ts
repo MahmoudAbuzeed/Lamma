@@ -73,4 +73,23 @@ export class CallRoomsService {
       })
       .catch(() => undefined);
   }
+
+  /**
+   * Aflam: the member on stage keeps the camera and loses the microphone
+   * (LiveKit unpublishes the track at once) until `setPublish` gives it back.
+   */
+  async silence(roomId: string, userId: string): Promise<void> {
+    if (!this.client) return;
+    await this.client
+      .updateParticipant(this.roomName(roomId), userId, {
+        permission: {
+          canSubscribe: true,
+          canPublish: true,
+          canPublishData: false,
+          canUpdateMetadata: false,
+          canPublishSources: [TrackSource.CAMERA],
+        },
+      })
+      .catch(() => undefined);
+  }
 }

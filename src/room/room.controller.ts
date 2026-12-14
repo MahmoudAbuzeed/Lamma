@@ -120,6 +120,8 @@ export class RoomController {
       itemSeconds: dto.itemSeconds,
       partyFlow: dto.partyFlow,
       hostPlays: dto.hostPlays,
+      targetScore: dto.targetScore,
+      actSeconds: dto.actSeconds,
     });
     runInBackground(
       this.push.notifyMatchStarting(id, res.matchId),

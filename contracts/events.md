@@ -12,7 +12,8 @@ Every client → server event takes an ack `(res) => void`:
 switch on `code`.
 Codes you will meet: `UNAUTHORIZED`, `RATE_LIMITED` (20 events/s, 5 answers/s per socket),
 `BAD_REQUEST`, `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_UNAVAILABLE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`,
-`MODE_NOT_APPLICABLE`, `SHOWDOWN_OFF`, `ROOMS_OFF`, the specific `*_NOT_FOUND` codes, and
+`MODE_NOT_APPLICABLE`, `SHOWDOWN_OFF`, `ROOMS_OFF`, `AFLAM_OFF`, `AFLAM_TEAMS`, `AFLAM_NEEDS_VIDEO`,
+the specific `*_NOT_FOUND` codes, and
 `ERROR` for an unexpected server failure.
 
 Match events carry `matchId`, `seq` (monotonic per match) and `serverNow`. Drop any match
@@ -29,7 +30,8 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 | `room:settings` | `{ roomId, patch: Partial<RoomSettings> }` (host; also accepted: the patch keys flat on the body, `roomId` defaulting to the joined room, and `modeId`/`quizId` for `nextModeId`/`nextQuizId`; turning `autoRematch` off during a countdown cancels it at once with `room:rematch_cancelled` `disabled`; the patch may carry `nextDifficulty: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM' \| null`, the start options of the next match `nextItemCount: 1..100 \| null`, `nextItemSeconds: 5..120 \| null`, `nextPartyFlow: 'referee' \| 'table' \| null` and `nextHostPlays: boolean \| null`, and `maxPlayers: null` for no player limit on a plan that allows it) | `settings` |
 | `room:kick` | `{ roomId, userId }` (host) | — |
 | `room:promote` | `{ roomId, userId, role: 'PLAYER' \| 'SPECTATOR' }` (host) | `role` |
-| `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM', itemCount?, itemSeconds?, partyFlow?: 'referee' \| 'table', hostPlays? }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`. On a question bank a named level also chooses the round's questions ("Topic rounds in a match" there); with none the round is mixed. The four start options each fall back to their `settings.next…` key, then to the quiz and the mode as written; see "Start options" below. A malformed one answers `BAD_REQUEST` with `details`) | `matchId` |
+| `room:team` | `{ roomId, team: 0 \| 1 \| null, userId? }` in the lobby: a player takes a side for the next Aflam match, or leaves it with `null`. `userId` names another player and is the host's only. The room hears `room:teams_changed` | `teams: { userId: 0 \| 1 }` (the room's players who have a side); `BAD_REQUEST` (a side that is not 0, 1 or null; a spectator), `NOT_HOST`, `MATCH_RUNNING`, `JOIN_ROOM_FIRST`, `ROOM_NOT_FOUND` |
+| `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM', itemCount?, itemSeconds?, partyFlow?: 'referee' \| 'table', hostPlays? }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`. On a question bank a named level also chooses the round's questions ("Topic rounds in a match" there); with none the round is mixed. The four start options each fall back to their `settings.next…` key, then to the quiz and the mode as written; see "Start options" below. A malformed one answers `BAD_REQUEST` with `details`. **Aflam**: `{ roomId, modeId: 'aflam', targetScore?: 3..30, actSeconds?: 30..300, difficulty? }` with no `quizId`; see "Aflam" below. Every other mode answers `BAD_REQUEST` (`details: ['quizId is required']`) without one) | `matchId` |
 | `room:ping` | `{ t?, rtt? }` — send your measured RTT so the server credits up to 150 ms on answers (`match:ping` is the same event) | `t, serverNow` |
 | `media:state` | `{ roomId, mic, cam }` (UI mirror only) | — |
 | `match:answer` | `{ matchId, itemIdx, seq, answerId: uuid, payload, wager? }` — `seq` is the `phaseSeq` of the QUESTION phase. Party: `wager` is the confidence value for this item (integer 1..itemCount, not yet spent), sent with the answer instead of a `match:wager` before it; ignored on the finale item | `status: 'accepted' \| 'dup' \| 'late' \| 'wrong_phase' \| 'locked' \| 'not_player' \| 'beaten' \| 'bad_wager'`, `serverMs`. `bad_wager` (the value is out of range or spent; nothing was stored, send again) comes with `remaining: number[]`. A party answer that carried `wager`, and every answer in the table flow, also returns `wager` (the stake it was scored against) and, on a main item, `remaining` (the values still unspent). Table flow: `peers: [{ userId, payload, wager }]`, the answers already in (absent in a room of more than 12 players). A `dup` returns the same extras for the answer that was stored first |
@@ -39,6 +41,12 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 | `match:next` | `{ matchId, phaseSeq? }` (party host) in QUESTION (closes the answers), REVEAL, LEADERBOARD, FINALE_VOTE or FINALE_WAGER, and in the table flow also LOCKED (shows the answer). Send the `phaseSeq` of the phase the button belongs to: when that phase is already over the call does nothing and acks the current phase, so a repeated tap cannot skip a step | `phase` (the phase entered, or the current one for a stale `phaseSeq`); `NOT_HOST`, `BAD_REQUEST` (`details: ['wrong phase']` or `['not a party match']`) |
 | `match:end` | `{ matchId }` (host, any mode, in any phase before PODIUM) — stops the match for everyone: it enters ABORTED with `endedBy` set, the scores so far are kept as for an aborted match, and the room goes back to OPEN with every member still in it, so the lobby shows again and the host can start another game | `phase` (`ABORTED`); `NOT_HOST`, `MATCH_NOT_FOUND`, `BAD_REQUEST` (`details: ['wrong phase']` once the match is at PODIUM, ENDED or ABORTED) |
 | `match:override` | `{ matchId, itemIdx, userId, isCorrect }` (party host, during that item's REVEAL) — flips a verdict and rescores it: the stake when correct, 0 when wrong, `±bet` on the finale item. In the table flow the host may flip their own row | `points, score` (the player's new values); `NOT_HOST`, `BAD_REQUEST` (`wrong phase`, `no such answer`, and outside the table flow `cannot override your own answer`) |
+| `match:aflam_suggest` | `{ matchId, turnIdx }` (Aflam, a player of the side that names the title, during AFLAM_PICK): six other titles, at most three times a turn. The whole side gets the new `match:aflam_suggestions` | `status: 'ok' \| 'limit' \| 'late' \| 'not_picker'`; `ok` comes with `titles` and `reshufflesLeft` |
+| `match:aflam_pick` | `{ matchId, turnIdx, titleId }` (one of the titles on offer) or `{ matchId, turnIdx, title, kind?: 'film' \| 'play' \| 'series', origin?: 'arab' \| 'foreign' }` (a title of their own, 2 to 60 characters; `kind` is `film` when absent). The first pick of the side stands | `status: 'picked' \| 'taken' \| 'late' \| 'not_picker' \| 'refused'`; `refused` comes with `reason: 'length' \| 'policy' \| 'unknown_title'`. `taken`: a teammate picked first. `BAD_REQUEST` (`details: ['titleId or title required']`) |
+| `match:aflam_guess` | `{ matchId, turnIdx, text }` (a teammate of the actor, during AFLAM_ACT; at most 80 characters; counts in the answer rate limit) | `status: 'correct' \| 'wrong' \| 'late' \| 'not_guesser' \| 'refused'` (`refused` with `reason: 'length' \| 'policy'`). `correct` ends the turn; a `wrong` guess is shown to the room with `match:aflam_guessed` |
+| `match:aflam_correct` | `{ matchId, turnIdx, userId? }` (the actor, during AFLAM_ACT): their side said the title aloud. `userId` credits the teammate who said it | `status: 'ok' \| 'late' \| 'not_actor'` |
+| `match:aflam_pass` | `{ matchId, turnIdx }` (the actor, during AFLAM_ACT): gives the turn up for no point | `status: 'ok' \| 'late' \| 'not_actor'` |
+| `match:aflam_override` | `{ matchId, turnIdx, guessed: boolean }` (host, during that turn's AFLAM_RESULT): puts the result right. The room gets AFLAM_RESULT again with a new `phaseSeq`, `corrected: true` and a full result time | `status: 'ok' \| 'unchanged' \| 'late'`, `scores: [number, number]`; `NOT_HOST`, `BAD_REQUEST` (`guessed` is not a boolean; the turn was a forfeit) |
 | `match:vote` | `{ matchId, difficulty: 'EASY' \| 'MEDIUM' \| 'HARD' }` (players, during FINALE_VOTE; a second vote replaces the first) | `accepted` |
 | `match:resync` | `{ matchId, lastSeq? }` (`match:sync` is the same event) | `snapshot: MatchSnapshot` |
 | `match:media_ready` | `{ matchId, itemIdx }` after preloading the item's media | — |
@@ -61,13 +69,17 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `room:host_changed` | `{ hostUserId, serverNow }` |
 | `room:settings_changed` | `{ settings, serverNow }` |
 | `room:role_changed` | `{ userId, role, serverNow }` |
+| `room:teams_changed` | `{ teams: { userId: 0 \| 1 }, serverNow }` (a player took or left a side with `room:team`; replace the lobby's sides with it. The same map is `RoomState.teams`) |
 | `room:kicked` | `{ roomId }` (to the kicked user) |
 | `room:closed` | `{ roomId, serverNow }` |
 | `room:rematch_scheduled` | `{ roomId, afterMatchId, quizId, modeId, difficulty, startsAt, serverNow }` (settings.autoRematch; show a countdown to `startsAt`; `difficulty` is the room's choice, RANDOM is drawn again at the start) |
 | `room:rematch_cancelled` | `{ roomId, reason: 'disabled' \| 'host_away' \| 'not_enough_players' \| 'start_failed', serverNow }` (sent as soon as the cause happens: the host turns `autoRematch` off, fewer than two connected players remain, or the host goes away with no connected player to take over; a host who goes away during the countdown otherwise hands the room over at once (`room:host_changed`) and the countdown goes on) |
 | `match:pending` | `{ matchId, roomId, serverNow }` (to each player directly; join the room now) |
-| `match:started` | `{ quiz: { id, title, format, itemCount }, mode: { id, slug, name }, rules, difficulty, players: Standing[], itemTimeMs, hostUserId, finale }` (`difficulty` is the resolved level, `EASY \| MEDIUM \| HARD`; `rules` and `itemTimeMs` are the effective ones with the level applied; official mode `name` in the room `lang`; in a party match with `hostPlays` off the host referees and is not in `players`; `finale` says whether a finale question will be played) |
-| `match:phase` | `{ phase, phaseSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount, endedBy? }` (`endedBy` only on ABORTED, and only when the host stopped the match with `match:end`: that host's userId. Go back to the room's lobby then; an ABORTED without it is the pause timer's) |
+| `match:started` | `{ quiz: { id, title, format, itemCount }, mode: { id, slug, name }, rules, difficulty, players: Standing[], itemTimeMs, hostUserId, finale }` (`difficulty` is the resolved level, `EASY \| MEDIUM \| HARD`; `rules` and `itemTimeMs` are the effective ones with the level applied; official mode `name` in the room `lang`; in a party match with `hostPlays` off the host referees and is not in `players`; `finale` says whether a finale question will be played. Aflam: `quiz` is `null`, `players[]` and the snapshot's `standings[]` carry `team` and a player's own titles as `score`, `teams` is `[{ team, score, members: userId[] }]` and the event adds `aflam: { firstTeam, targetScore, scores }`) |
+| `match:phase` | `{ phase, phaseSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount, endedBy? }` (`endedBy` only on ABORTED, and only when the host stopped the match with `match:end`: that host's userId. Go back to the room's lobby then; an ABORTED without it is the pause timer's. Aflam phases carry `aflam`; see "Aflam" below) |
+| `match:aflam_suggestions` | `{ turnIdx, titles: [{ id, title, kind, origin }], reshufflesLeft }` (to the players of the side that names the title only: when AFLAM_PICK opens and after each `match:aflam_suggest`) |
+| `match:aflam_secret` | `{ turnIdx, title, kind, origin, pickedBy: userId \| null, source: 'list' \| 'typed' \| 'auto' }` (to the side that named the title and to the actor only, when AFLAM_ACT opens. `auto`: nobody picked in time and the server chose. Nobody else gets the title before AFLAM_RESULT) |
+| `match:aflam_guessed` | `{ turnIdx, userId, text }` (to the room: a typed guess that was wrong) |
 | `match:item` | `{ itemIdx, item: SanitizedItem, timeLimitMs, preload: PreloadEntry[], pool?, buckets?, regions?, image?, mapAssetId?, finale?, difficulty? }` (sent in ROUND_INTRO; the party finale item is sent with its QUESTION phase instead, with `itemIdx = itemCount`, `finale: true` and the voted `difficulty`). Each `PreloadEntry` is `{ id, assetId, kind, status, url, variants, width, height, durationMs, attribution }`; `attribution` is the credit the picture's licence asks for, or null |
 | `match:answer_count` | `{ itemIdx, answered, total }` (table flow: plus `userId`, the player whose answer just came in) |
 | `match:peer_answer` | `{ itemIdx, userId, payload, wager }` (table flow, rooms of up to 12 players: sent only to the players who have already answered this item, and to a host who referees without playing; never carries a verdict. It can arrive before your own `match:answer` ack, and again for the same player with a new `wager` when they change their value with `match:wager`: replace that player's row by `userId`) |
@@ -78,15 +90,15 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `match:player_eliminated` | `{ userId, itemIdx }` (minefield, sudden death) |
 | `match:bingo_card` | `{ matchId, size, cells: poolOptionId[], marked, lines, serverNow }` (to each player directly at start, on late join and on promotion; Trivia Bingo only; also in the snapshot as `bingo`) |
 | `match:bingo` | `{ userId, itemIdx, lines, marked }` (`marked` is a count here; a player completed a line; the match goes to PODIUM after this item's reveal) |
-| `match:player_joined` | `{ userId, name, avatarUrl, role, joinedAtItem }` (late joiner) |
-| `match:role_changed` | `{ userId, role, joinedAtItem }` (host promoted a spectator or demoted a player mid-match; a promoted player scores from `joinedAtItem` on) |
+| `match:player_joined` | `{ userId, name, avatarUrl, role, joinedAtItem, team? }` (late joiner; `team` in an Aflam match: the side with fewer players) |
+| `match:role_changed` | `{ userId, role, joinedAtItem, team? }` (host promoted a spectator or demoted a player mid-match; a promoted player scores from `joinedAtItem` on; `team` as above) |
 | `match:reveal` | `{ itemIdx, correct: Reveal, explanation, perPlayer: [{ userId, payload, isCorrect, ms, points, streak, wager? }] }` (`correct` carries `mediaId` when the item has a picture: the PICTURE_BOX box to uncover; `explanation` is only sent here, never in `match:item`; `wager` is the stake in party matches) |
 | `match:answer_corrected` | `{ itemIdx, userId, isCorrect, points, score, byUserId }` (party: the host flipped a verdict during REVEAL; `score` is that player's new total) |
 | `match:finale_vote` | `{ tally: { EASY, MEDIUM, HARD }, voted, total }` (party: when FINALE_VOTE opens and after every vote; table flow: a vote also carries `userId` and `difficulty`, who cast it and for what) |
 | `match:finale` | `{ difficulty, tally }` (party: FINALE_WAGER begins; `difficulty` is the majority vote, a tie with MEDIUM settles there, EASY/HARD settles on HARD, no votes means MEDIUM, then the nearest level with a candidate item) |
 | `match:finale_wagers` | `{ wagered, total, userId }` after each bet, then `{ wagered, total, wagers: [{ userId, wager, score }] }` once everyone has bet or the bet time is up (table flow; `wagers` lists every ranked player in standings order, `0` for a player who placed none; from then on bets are closed) |
 | `match:leaderboard` | `{ standings: Standing[], teams, roundIdx }` |
-| `match:podium` | `{ standings, teams, awards: [{ key, userId, name, value }], xp: { userId: number }, recapPending }` |
+| `match:podium` | `{ standings, teams, awards: [{ key, userId, name, value }], xp: { userId: number }, recapPending }` (Aflam adds `aflam: { winnerTeam, scores, turns }`; its award keys are `best_actor` (titles got across), `quick_scene` (milliseconds of the fastest guessed title) and `sharp_eye` (titles named); `recapPending` is false) |
 | `match:recap` | `{ recap, awards: [{ name, title }] }` (AI, later; only when configured) |
 | `match:host_line` | `{ text, mood, audioUrl \| null }` (the room `lang`, voiced by `settings.hostVoice` or that language's default) |
 | `media:state` | `{ userId, mic, cam, serverNow }` |
@@ -133,6 +145,14 @@ STARTING → ROUND_INTRO → QUESTION(itemTimeMs; ends early when every player a
   → FINALE_WAGER again (a new phaseSeq; the bets are shown and closed, host-paced)
   → QUESTION(the finale item) → LOCKED(host-paced) → REVEAL(host-paced) → PODIUM → ENDED
 Without a finale item: last REVEAL → PODIUM.
+
+Aflam (rules.aflam.enabled): no quiz and none of the phases above between STARTING and PODIUM.
+STARTING(3s) → per turn: AFLAM_PICK(pickSeconds, 45; ends at the first pick)
+  → AFLAM_ACT(prepMs 5s to read the title, then actSeconds, 120; ends at a correct guess,
+    the actor's match:aflam_correct or match:aflam_pass, or on time)
+  → AFLAM_RESULT(resultSeconds, 8; again from the start after a host's match:aflam_override)
+  → the next turn, the sides alternating … → PODIUM(15s) → ENDED
+After a pause: STARTING(5s, aflam.resumed) → the interrupted turn again from AFLAM_PICK.
 ```
 
 - `itemTimeMs` = `rules.timer.seconds × 1000` for per-item modes, otherwise the quiz timer
@@ -208,3 +228,60 @@ Without a finale item: last REVEAL → PODIUM.
   have bet) and `wagers: [{ userId, wager, score }] | null` (`null` until the bets are shown).
   Before REVEAL `myAnswer` is `{ answerId, payload, serverMs, wager }` only: the verdict is the
   host's to show. Reset your event filter with the snapshot's `seq`.
+
+## Aflam
+
+«أفلام» (film charades, «بدون كلام»): two sides; the other side names a title in secret, one
+player acts it on camera without a word, their own side guesses. Official mode `aflam`
+(`rules.aflam = { enabled, targetScore, pickSeconds, actSeconds, resultSeconds, hints }`, with
+`rules.team.enabled`). The mode is listed by `GET /modes` and the game can be started only while
+the public flag `aflam` is on (`GET /feature-flags`; it is on when the server's switch is on and
+its video calls are configured); otherwise `room:start` answers `AFLAM_OFF`.
+
+- **Before the start.** The room needs video (`settings.videoEnabled`, else `AFLAM_NEEDS_VIDEO`).
+  Players take sides with `room:team`; at the start a player with no side goes to the smaller
+  one. Each side needs two connected players (`AFLAM_TEAMS`). `targetScore` and `actSeconds`
+  fall back to `settings.nextTargetScore` / `settings.nextActSeconds`, then to the mode
+  (10 points, 120 seconds). `difficulty` chooses how well known the suggested titles are. The
+  side that plays first is drawn (`aflam.firstTeam`). There is no auto-rematch.
+- **`match:phase.aflam`.** Every Aflam phase but STARTING carries `turnIdx` (also `itemIdx`;
+  `roundIdx` is `floor(turnIdx / 2)`, `itemCount` is 0), `team` (the side on stage),
+  `actorUserId`, `pickingTeam`, `scores: [side 0, side 1]` and `targetScore`. AFLAM_ACT adds
+  `prepMs` (the actor reads the title for that long; the stage time `actSeconds` starts after
+  it, and `endsAt` covers both) and `hint: { kind, origin, words } | null` (what the guessers
+  may know; null when `rules.aflam.hints` is off). AFLAM_RESULT adds `title, kind, origin,
+  source, pickedBy, outcome: 'guessed' | 'timeout' | 'passed' | 'forfeit', guessedBy: userId |
+  null, ms` (time on stage), and after a host's correction `corrected: true, overriddenBy`.
+  STARTING carries `aflam` only after a pause: `{ resumed: true, scores, targetScore }`.
+- **A turn.** The actor is the connected player of the side who has acted least (their seat
+  breaks a tie). The other side gets `match:aflam_suggestions`; any of its players picks or
+  types a title (`match:aflam_pick`), and with no pick in time the server chooses one of the
+  six on offer. A typed title that breaks the content rules (`contracts/content-rules.json`) is
+  `refused` (`policy`). The title then goes to that side and the actor
+  (`match:aflam_secret`); teammates guess aloud (the actor confirms with
+  `match:aflam_correct`) or in writing (`match:aflam_guess`, checked by the server with the
+  Arabic folding of `answer-match.md` and one typo forgiven). A guessed title is one point for
+  the side; time up, a pass and a forfeit are none. A side with nobody connected to act
+  forfeits its turn, and so does an actor who stays disconnected for 15 seconds on stage.
+- **The call.** While a player acts, the server takes their microphone in the call and gives
+  it back when the turn ends: their LiveKit permission becomes camera-only (the SDK reports it
+  as a permissions update on the local participant), and a call token they ask for in that
+  time is camera-only too (`canPublishSources: ['camera']`). The actor may publish their camera
+  at `policy.stageVideoHeight` (720, from `POST /rooms/{id}/livekit/token`) whatever their
+  plan, and goes back to `policy.maxVideoHeight` when the turn ends.
+- **Winning.** The match ends when a side holds `targetScore` and both sides have played the
+  same number of turns; level on points at that moment, each side plays once more. A match
+  whose last six turns nobody touched (no pick, no guess, no tap) is aborted.
+- **Results.** `match:podium.aflam = { winnerTeam: 0 | 1, scores, turns: [{ turnIdx, team,
+  actorUserId, title, source, outcome, guessedBy, ms }] }`. `standings[].rank` is 1 for the
+  winning side and 2 for the other; `score` is the titles that player got across as an actor.
+  XP: 20 for playing, 30 more for winning, 5 per title got across, at most 100.
+- **Snapshot.** The common keys are the ones every match has (`quizId` and `item` are null,
+  `itemTimeMs` is the stage time) plus `aflam: { firstTeam, targetScore, scores, winnerTeam,
+  myTeam, myPart: 'actor' | 'guesser' | 'picker' | 'watcher' | null, turn: { turnIdx, team,
+  actorUserId, pickingTeam } | null, prepMs, hint, secret, suggestions, result, turns }`.
+  `secret` (the `match:aflam_secret` fields) is set only for the actor and the side that named
+  the title, during AFLAM_ACT; `suggestions: { titles, reshufflesLeft }` only for that side
+  during AFLAM_PICK; `result` (the AFLAM_RESULT fields) during AFLAM_RESULT; `turns` lists the
+  finished turns. A spectator is a `watcher`; a player who joins late is seated on the side
+  with fewer players and has that side's part at once.

@@ -360,13 +360,40 @@ export class GameGateway
     }
   }
 
+  /** A player takes a side for Aflam (`team: null` leaves it); the host may place anyone. */
+  @SubscribeMessage('room:team')
+  async team(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody()
+    body: { roomId: string; team: 0 | 1 | null; userId?: string },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    if (!body?.roomId || body.team === undefined)
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['roomId, team required'],
+      });
+    try {
+      const teams = await this.rooms.setTeam(
+        client.data.userId,
+        body.roomId,
+        body.team,
+        typeof body.userId === 'string' ? body.userId : undefined,
+      );
+      return { ok: true, teams };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
   @SubscribeMessage('room:start')
   async start(
     @ConnectedSocket() client: GameSocket,
     @MessageBody()
     body: {
       roomId: string;
-      quizId: string;
+      /** Every mode but Aflam plays a quiz. */
+      quizId?: string;
       modeId: string;
       kind?: 'ROOM' | 'LIVE5';
       difficulty?: DifficultyChoice;
@@ -374,6 +401,8 @@ export class GameGateway
       itemSeconds?: number;
       partyFlow?: PartyFlow;
       hostPlays?: boolean;
+      targetScore?: number;
+      actSeconds?: number;
     },
   ): Promise<Ack> {
     const g = this.guard(client);
@@ -388,6 +417,8 @@ export class GameGateway
         itemSeconds: body.itemSeconds,
         partyFlow: body.partyFlow,
         hostPlays: body.hostPlays,
+        targetScore: body.targetScore,
+        actSeconds: body.actSeconds,
       });
       runInBackground(
         this.push.notifyMatchStarting(body.roomId, res.matchId),
@@ -627,6 +658,157 @@ export class GameGateway
           itemIdx: body.itemIdx,
           userId: body.userId,
           isCorrect: body.isCorrect,
+        })),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  // ─── Aflam ────────────────────────────────────────────────────────
+
+  private aflamBody(
+    client: GameSocket,
+    body: { matchId?: unknown; turnIdx?: unknown } | undefined,
+  ): Ack | null {
+    if (typeof body?.matchId === 'string' && Number.isInteger(body.turnIdx))
+      return null;
+    return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+      details: ['matchId, turnIdx required'],
+    });
+  }
+
+  @SubscribeMessage('match:aflam_suggest')
+  async aflamSuggest(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; turnIdx: number },
+  ): Promise<Ack> {
+    const g = this.guard(client) ?? this.aflamBody(client, body);
+    if (g) return g;
+    try {
+      return {
+        ok: true,
+        ...(await this.engine.aflam.suggest(
+          body.matchId,
+          client.data.userId,
+          body.turnIdx,
+        )),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  @SubscribeMessage('match:aflam_pick')
+  async aflamPick(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody()
+    body: {
+      matchId: string;
+      turnIdx: number;
+      titleId?: string;
+      title?: string;
+      kind?: string;
+      origin?: string;
+    },
+  ): Promise<Ack> {
+    const g = this.guard(client) ?? this.aflamBody(client, body);
+    if (g) return g;
+    if (typeof body.titleId !== 'string' && typeof body.title !== 'string')
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['titleId or title required'],
+      });
+    try {
+      return {
+        ok: true,
+        ...(await this.engine.aflam.pick(body.matchId, client.data.userId, {
+          turnIdx: body.turnIdx,
+          ...(typeof body.titleId === 'string'
+            ? { titleId: body.titleId }
+            : { title: body.title, kind: body.kind, origin: body.origin }),
+        })),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  @SubscribeMessage('match:aflam_guess')
+  async aflamGuess(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; turnIdx: number; text: string },
+  ): Promise<Ack> {
+    const g = this.guard(client, true) ?? this.aflamBody(client, body);
+    if (g) return g;
+    if (typeof body.text !== 'string')
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['text required'],
+      });
+    try {
+      return {
+        ok: true,
+        ...(await this.engine.aflam.guess(body.matchId, client.data.userId, {
+          turnIdx: body.turnIdx,
+          text: body.text,
+        })),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  @SubscribeMessage('match:aflam_correct')
+  async aflamCorrect(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; turnIdx: number; userId?: string },
+  ): Promise<Ack> {
+    const g = this.guard(client) ?? this.aflamBody(client, body);
+    if (g) return g;
+    try {
+      return {
+        ok: true,
+        ...(await this.engine.aflam.correct(body.matchId, client.data.userId, {
+          turnIdx: body.turnIdx,
+          ...(typeof body.userId === 'string' && { userId: body.userId }),
+        })),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  @SubscribeMessage('match:aflam_pass')
+  async aflamPass(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; turnIdx: number },
+  ): Promise<Ack> {
+    const g = this.guard(client) ?? this.aflamBody(client, body);
+    if (g) return g;
+    try {
+      return {
+        ok: true,
+        ...(await this.engine.aflam.pass(body.matchId, client.data.userId, {
+          turnIdx: body.turnIdx,
+        })),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  @SubscribeMessage('match:aflam_override')
+  async aflamOverride(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; turnIdx: number; guessed: boolean },
+  ): Promise<Ack> {
+    const g = this.guard(client) ?? this.aflamBody(client, body);
+    if (g) return g;
+    try {
+      return {
+        ok: true,
+        ...(await this.engine.aflam.override(body.matchId, client.data.userId, {
+          turnIdx: body.turnIdx,
+          guessed: body.guessed,
         })),
       };
     } catch (err) {

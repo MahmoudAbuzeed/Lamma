@@ -19,6 +19,8 @@
     "nextItemCount": { "type": ["integer", "null"], "minimum": 1, "maximum": 100, "description": "How many of the quiz's items the next match plays, drawn at room:start; more than the quiz has plays them all. Missing or null means all." },
     "nextItemSeconds": { "type": ["integer", "null"], "minimum": 5, "maximum": 120, "description": "Seconds per item for the next match, replacing the mode's own; only modes with a per-item timer use it. Missing or null means the mode's timer at the chosen level." },
     "nextPartyFlow": { "enum": ["referee", "table", null], "description": "How the next party match is paced (rules.party.flow); only party modes use it. Missing or null means the mode's own flow (referee)." },
-    "nextHostPlays": { "type": ["boolean", "null"], "description": "Whether the host answers in the next party match (rules.party.hostPlays); only party modes use it. Missing or null means the mode's own value." }
+    "nextHostPlays": { "type": ["boolean", "null"], "description": "Whether the host answers in the next party match (rules.party.hostPlays); only party modes use it. Missing or null means the mode's own value." },
+    "nextTargetScore": { "type": ["integer", "null"], "minimum": 3, "maximum": 30, "description": "Points a team needs to win the next Aflam match (rules.aflam.targetScore); only the aflam mode uses it. Missing or null means the mode's own value (10)." },
+    "nextActSeconds": { "type": ["integer", "null"], "minimum": 30, "maximum": 300, "description": "Seconds an actor has on stage in the next Aflam match (rules.aflam.actSeconds); only the aflam mode uses it. Missing or null means the mode's own value (120)." }
   }
 }

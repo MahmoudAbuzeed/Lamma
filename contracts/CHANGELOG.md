@@ -3,6 +3,39 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.33.0 (2026-12-14)
+Aflam («أفلام», film charades over video): a live mode for two sides that plays no quiz.
+Additions only, behind the `aflam` flag, which is seeded off: until it is turned on the mode
+is not listed and cannot be started. With the flag off an app on 0.32 still receives four new
+keys, each to be ignored: `rules.aflam` (`enabled: false`) in every mode's and match's rules,
+`teams: {}` in `RoomState`, `policy.stageVideoHeight` in the call token and the `aflam` row of
+`GET /feature-flags`. One error code moves, on a request the app does not send (a quiz mode
+started over REST without a `quizId`; see the third point).
+
+- Official mode `aflam`: `rules.aflam = { enabled, targetScore, pickSeconds, actSeconds,
+  resultSeconds, hints }` (`schemas/mode-rules.schema.json`), `applicableFormats: []`. A
+  player-made mode cannot turn it on. `GET /modes` lists it only while the flag is on.
+- `GET /feature-flags` gains the computed key `aflam`: on when the server's switch is on and
+  its video calls are configured.
+- `room:start` and `POST /rooms/{id}/start` take `{ modeId: 'aflam', targetScore?, actSeconds?,
+  difficulty? }` with no `quizId`. `quizId` is therefore optional in the body, and every other
+  mode started without one answers 400 `BAD_REQUEST` with `details: ['quizId is required']`
+  on both routes (the REST route answered 400 `VALIDATION` before). New codes: `AFLAM_OFF`
+  (403), `AFLAM_NEEDS_VIDEO` (400), `AFLAM_TEAMS` (400).
+- Room settings gain `nextTargetScore` (3..30 or null) and `nextActSeconds` (30..300 or null)
+  (`schemas/room-settings.schema.json`). `RoomState` gains `teams: { userId: 0 | 1 }`.
+- New client events: `room:team`, `match:aflam_suggest`, `match:aflam_pick`,
+  `match:aflam_guess`, `match:aflam_correct`, `match:aflam_pass`, `match:aflam_override`.
+- New server events: `room:teams_changed`, `match:aflam_suggestions`, `match:aflam_secret`,
+  `match:aflam_guessed`. New phases `AFLAM_PICK`, `AFLAM_ACT`, `AFLAM_RESULT`; `match:phase`,
+  `match:started`, `match:podium` and the snapshot carry an `aflam` object in an Aflam match,
+  where `quiz` / `quizId` are null. `match:player_joined` and `match:role_changed` gain `team`
+  in an Aflam match.
+- While a player acts, their call permission and any call token they request are camera-only.
+- `POST /rooms/{id}/livekit/token`: `policy` gains `stageVideoHeight` (720, or the plan's
+  height when that is more; 0 without video): what the actor of an Aflam turn may publish at.
+- `events.md` has the whole flow under "Aflam".
+
 ## 0.32.0 (2026-12-14)
 Phone sign-in can send its code by SMS, and production starts that way. The two calls are the
 same; `channel` now has two values and is named in more places. Additions only: a client that

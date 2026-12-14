@@ -154,6 +154,11 @@ export function makeRooms() {
     markConnected: jest.fn().mockResolvedValue(undefined),
     setPendingRematch: jest.fn().mockResolvedValue(undefined),
     takePendingRematch: jest.fn().mockResolvedValue(true),
+    teamsOf: jest.fn().mockResolvedValue({}),
+    saveTeams: jest.fn().mockResolvedValue(undefined),
+    silence: jest.fn().mockResolvedValue(undefined),
+    unsilence: jest.fn().mockResolvedValue(undefined),
+    silencedIn: jest.fn().mockResolvedValue(null),
   };
 }
 

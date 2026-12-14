@@ -565,9 +565,11 @@ describe('rooms (e2e)', () => {
       const unknownField = await start(h, { ...ok, turbo: true });
       expect(unknownField.status).toBe(400);
       expect(unknownField.body.code).toBe('VALIDATION');
+      // Only Aflam starts without a quiz; the engine says so once it knows the mode.
       const missing = await start(h, { modeId: 'classic' });
       expect(missing.status).toBe(400);
-      expect(missing.body.code).toBe('VALIDATION');
+      expect(missing.body.code).toBe('BAD_REQUEST');
+      expect(missing.body.details).toEqual(['quizId is required']);
       const badKind = await start(h, { ...ok, kind: 'SHOWDOWN' });
       expect(badKind.body.code).toBe('VALIDATION');
 

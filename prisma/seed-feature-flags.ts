@@ -78,6 +78,13 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     category: 'modules',
     enabled: false,
   },
+  // Shipped ahead of the app's screens: read with isExplicitlyEnabled (missing → OFF).
+  {
+    key: 'aflam',
+    label: 'Aflam: two-team film charades over video',
+    category: 'modules',
+    enabled: false,
+  },
   // AI
   {
     key: 'ai_enabled',

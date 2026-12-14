@@ -13,6 +13,9 @@ export type Phase =
   | 'LEADERBOARD'
   | 'FINALE_VOTE'
   | 'FINALE_WAGER'
+  | 'AFLAM_PICK'
+  | 'AFLAM_ACT'
+  | 'AFLAM_RESULT'
   | 'PODIUM'
   | 'ENDED'
   | 'PAUSED'
@@ -46,6 +49,13 @@ export const PHASE_MS = {
   LEADERBOARD: 5000,
   PODIUM: 15000,
 } as const;
+/**
+ * Aflam. PREP: the actor reads the title for this long before the stage clock
+ * runs. ACTOR_GRACE: how long an actor whose socket dropped may be away
+ * before the turn is given up. RESUME: the countdown before a paused match
+ * goes on, so the players who are a moment behind are back for their turn.
+ */
+export const AFLAM_MS = { PREP: 5000, ACTOR_GRACE: 15_000, RESUME: 5000 };
 export const ROUND_SIZE = 5;
 export const PAUSE_ABORT_MS = 60_000;
 export const HOST_CHECK_MS = 15_000;
@@ -54,6 +64,7 @@ export const BOT_MIN_DELAY_MS = 1500;
 export interface MatchMeta {
   id: string;
   roomId: string;
+  /** Empty for a match that plays no quiz (Aflam). */
   quizId: string;
   quizVersion: number;
   modeId: string;

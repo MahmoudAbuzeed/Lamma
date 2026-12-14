@@ -2,7 +2,7 @@
 
 Backend-only repo for **Lamma** (لمّة), an ad-free, Arabic-first social trivia platform (Sporcle
 parity: ten quiz formats, user-created quizzes and modes, Showdown 1v1, live audio/video rooms
-with an AI host, gamification, flag-off monetization). The Flutter app lives in a separate repo
+with an AI host, Aflam film charades over video, gamification, flag-off monetization). The Flutter app lives in a separate repo
 owned by a teammate and is built only from `docs/MOBILE_HANDOFF.md` + the versioned `contracts/`
 package.
 
@@ -178,6 +178,13 @@ site/           the landing page's static files and the emails' pictures (site/m
   refresh, expired or bad token counts as anonymous), per IP otherwise, plus per-route
   `@Throttle`. A bare `@SkipThrottle()` skips nothing because the throttlers are named: use
   `@SkipThrottle(SKIP_ALL_THROTTLERS)`.
+- **Aflam** (`src/match/aflam`, flag `aflam`, fail-closed): a match with no quiz, so
+  `Match.quizId` and `match.quiz` may be null wherever a match is read. A turn ends only by
+  entering `AFLAM_RESULT` (the `phaseSeq` compare-and-set is what scores once; a host
+  correction re-enters it), and a turn's record changes only through `AflamState.casTurn`. The
+  title on stage is sent with `emitTo` to the side that named it and the actor, never to the
+  room before the result; anything new that carries it must keep that. Typed titles and
+  guesses pass `checkContent`; `content/aflam/titles.json` is checked by `aflam-titles.spec.ts`.
 - **Socket.IO adapter channels are scoped per Redis DB** (`redis-io.adapter.ts`); pub/sub is
   global across DBs, so without it a test app shutting down disconnects a dev server's sockets.
 - **Prettier reflows code**, so after any scripted/exact-string edit re-verify with grep; CI runs

@@ -169,6 +169,12 @@
       "./src/mode/bingo.ts": {
         "lines": 90
       },
+      "./src/match/aflam/aflam-rules.ts": {
+        "lines": 90
+      },
+      "./src/match/aflam/aflam-turns.ts": {
+        "lines": 90
+      },
       "./src/scoring/scoring.ts": {
         "lines": 90
       },

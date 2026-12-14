@@ -66,6 +66,7 @@ describe('livekit (e2e)', () => {
         videoAllowed: true,
         policy: {
           maxVideoHeight: 360,
+          stageVideoHeight: 720,
           simulcast: true,
           adaptiveStream: true,
           dynacast: true,

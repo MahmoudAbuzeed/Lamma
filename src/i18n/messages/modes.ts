@@ -106,4 +106,10 @@ export const modes = defineMessages({
     ar: 'نقاط ثقة من 1 إلى عدد الأسئلة، والمضيف هو الحكم، وسؤال حسم بالرهان في النهاية.',
     en: 'Confidence points 1..N, a referee host and a wagered finale.',
   },
+  'aflam.name': { 'ar-EG': 'أفلام', ar: 'أفلام', en: 'Aflam' },
+  'aflam.description': {
+    'ar-EG': 'فريقين: مثّل الفيلم قدام الكاميرا من غير ولا كلمة وفريقك يخمّن.',
+    ar: 'فريقان: مثِّل الفيلم أمام الكاميرا دون كلمة واحدة وفريقك يخمّن.',
+    en: 'Two teams: act a film on camera without a word while your team guesses.',
+  },
 });

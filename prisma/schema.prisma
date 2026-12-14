@@ -87,6 +87,9 @@ model User {
   roomMemberships      RoomMember[]
   matchPlayers         MatchPlayer[]
   answers              Answer[]
+  aflamActed           AflamTurn[]         @relation("AflamActor")
+  aflamPicked          AflamTurn[]         @relation("AflamPicker")
+  aflamGuessed         AflamTurn[]         @relation("AflamGuesser")
   staffIdentity        StaffIdentity?
   bankProgress         QuizBankProgress[]
   picks                Pick[]
@@ -1102,8 +1105,9 @@ model Match {
   id          String        @id @default(uuid())
   roomId      String?
   room        Room?         @relation(fields: [roomId], references: [id], onDelete: SetNull)
-  quizId      String
-  quiz        Quiz          @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  // Null for a match that plays no quiz (Aflam); `quizVersion` is 0 then.
+  quizId      String?
+  quiz        Quiz?         @relation(fields: [quizId], references: [id], onDelete: Cascade)
   quizVersion Int
   modeId      String
   mode        Mode          @relation(fields: [modeId], references: [id], onDelete: Cascade)
@@ -1120,10 +1124,41 @@ model Match {
   recap       Json?
   players     MatchPlayer[]
   answers     Answer[]
+  aflamTurns  AflamTurn[]
   createdAt   DateTime      @default(now())
 
   @@index([roomId, createdAt])
   @@index([status, createdAt])
+}
+
+// One finished turn of an Aflam match, written when its result shows.
+model AflamTurn {
+  id          String   @id @default(uuid())
+  matchId     String
+  match       Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  turnIdx     Int
+  team        Int
+  // Null when the acting team had nobody to send on stage (a forfeit).
+  actorId     String?
+  actor       User?    @relation("AflamActor", fields: [actorId], references: [id], onDelete: SetNull)
+  // Null when the server named the title.
+  pickedById  String?
+  pickedBy    User?    @relation("AflamPicker", fields: [pickedById], references: [id], onDelete: SetNull)
+  // The entry of content/aflam/titles.json, when the title came from the list.
+  titleId     String?
+  title       String?
+  // list | typed | auto
+  source      String?
+  // guessed | timeout | passed | forfeit
+  outcome     String
+  // The teammate who named the title, when the server or the actor knows.
+  guessedById String?
+  guessedBy   User?    @relation("AflamGuesser", fields: [guessedById], references: [id], onDelete: SetNull)
+  // Milliseconds on stage until the turn ended.
+  ms          Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@unique([matchId, turnIdx])
 }
 
 model MatchPlayer {

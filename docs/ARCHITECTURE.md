@@ -161,6 +161,7 @@ apart from the one file that reads the Quran text; it is not ported: the app rea
 ```
 LOBBY → STARTING → ROUND_INTRO → QUESTION → LOCKED → REVEAL → (LEADERBOARD every 5) → … → PODIUM → ENDED
 party: … → last REVEAL → FINALE_VOTE → FINALE_WAGER → QUESTION(itemIdx = itemCount) → LOCKED → REVEAL → PODIUM
+aflam: STARTING → [AFLAM_PICK → AFLAM_ACT → AFLAM_RESULT] per turn → PODIUM (no quiz, no question phases)
 side states: PAUSED (everyone gone ≤ 60 s), ABORTED
 ```
 
@@ -190,6 +191,26 @@ side states: PAUSED (everyone gone ≤ 60 s), ABORTED
   with a Lua compare-and-set on its JSON string (`match-finale.ts` holds the pure helpers) and
   upserts the `Answer` row by its id; the paused phase is remembered so a reconnect resumes the
   finale where it stopped.
+- Aflam (`rules.aflam`, `src/match/aflam/`): film charades for two sides over video, a `Match`
+  with no quiz (`Match.quizId` null, `quizVersion` 0, an empty stub document in the context).
+  `MatchEngine` keeps the lifecycle (start, pause, abort, host migration, podium hooks) and hands
+  the Aflam phases to `AflamEngine`, a plain class it constructs with its own `enter`, `emit`
+  and `emitTo`. `itemIdx` is the turn number. Each turn is one JSON record in the hash
+  `match:{id}:aflam` (`turn:{n}`), changed only by compare-and-set on its raw value, and stamped
+  with the `phaseSeq` it was opened from (`epoch`), so racing callers share one record and a
+  turn replayed after a pause gets a fresh one. A turn ends by entering AFLAM_RESULT: that
+  transition is the claim, so of a typed guess, the actor's tap and the timer only one scores,
+  and a host's correction re-enters AFLAM_RESULT through the same door. The point is `+1` on the
+  actor's `PlayerState.score`; a side's points are the sum of its players'. The title goes only
+  to the side that named it and the actor (`emitTo`, and the snapshot by part) until the result.
+  The rules that decide anything are pure (`aflam-rules.ts`, `aflam-turns.ts`: sides, the next
+  actor, the win rule, guesses, hints, XP, awards); titles come from `content/aflam/titles.json`
+  (checked by a spec against the content rules) and a typed title or guess passes
+  `checkContent`. `AflamTurn` rows are written at each result, `MatchPlayer` ranks and XP at the
+  podium. While a player acts, `RoomService.silence` records them in `room:{id}:silenced` and
+  `CallRoomsService.silence` makes their LiveKit permission camera-only; the token route reads
+  the same key. Sides chosen in the lobby live in `room:{id}:teams`. Behind the fail-closed
+  `aflam` flag.
 - The AI host speaks through `host-lines.ts` (templated lines per locale `ar-EG`/`ar`/`en` and
   moment, in the room `lang`) rendered by
   Azure TTS and cached per text; a Haiku recap job runs after the podium when the AI is on.
@@ -204,7 +225,7 @@ side states: PAUSED (everyone gone ≤ 60 s), ABORTED
 
 | Queue | Producer → consumer |
 |---|---|
-| `match-phase` | engine timers, bot answers, host checks, abort checks, auto-rematch |
+| `match-phase` | engine timers, bot answers, host checks, abort checks, auto-rematch, the check on an Aflam actor who dropped off stage (`aflamcheck`) |
 | `match-recap` | podium → Haiku recap → `match:recap` event |
 | `showdown` | matchmaking ticks |
 | `media-process` | upload complete → image/audio processing + moderation |
@@ -221,7 +242,10 @@ the quota refunded, READY past `expiresAt` → EXPIRED).
 
 ## 7. Redis key families
 
-`match:*` (engine), `room:{id}:connected` / `room:{id}:match`, `presence:{userId}` (60 s TTL),
+`match:*` (engine; `match:{id}:aflam` and `match:{id}:aflam:turns` for an Aflam match),
+`room:{id}:connected` / `room:{id}:match`, `room:{id}:teams` (sides taken for Aflam),
+`room:{id}:silenced` (the Aflam actor on stage, for the length of the turn),
+`room:{id}:aflam:used` (titles a room played, 24 h), `presence:{userId}` (60 s TTL),
 `showdown:*` (queues), `throttle:*` (rate limits), `auth:deny:{jti}` / `auth:revoked:{userId}`
 (refresh rotation and logout-everywhere), `auth:phone:{code,fails,lock,cooldown,sent}:{phoneHash}`
 and `auth:phone:ip:{ipHash}` (a phone sign-in code as a peppered digest, its wrong attempts and

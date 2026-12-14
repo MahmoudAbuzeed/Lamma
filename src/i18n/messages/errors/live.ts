@@ -52,6 +52,21 @@ export const liveErrors = defineMessages({
     ar: 'لا يوجد لاعبون متصلون.',
     en: 'No connected players.',
   },
+  AFLAM_OFF: {
+    'ar-EG': 'لعبة أفلام مش متاحة دلوقتي.',
+    ar: 'لعبة أفلام غير متاحة حاليًا.',
+    en: 'Aflam is unavailable.',
+  },
+  AFLAM_TEAMS: {
+    'ar-EG': 'كل فريق محتاج لاعبين على الأقل.',
+    ar: 'يحتاج كل فريق إلى لاعبَين على الأقل.',
+    en: 'Each team needs at least two players.',
+  },
+  AFLAM_NEEDS_VIDEO: {
+    'ar-EG': 'لعبة أفلام محتاجة روم الفيديو فيه شغال.',
+    ar: 'تحتاج لعبة أفلام إلى غرفة يعمل فيها الفيديو.',
+    en: 'Aflam needs a room with video on.',
+  },
   SHOWDOWN_OFF: {
     'ar-EG': 'شو داون مش متاح دلوقتي.',
     ar: 'شو داون غير متاح حاليًا.',
