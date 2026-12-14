@@ -55,14 +55,14 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 62 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 50,940 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 50,250 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. History makers' first pass is complete;
-resume with inventions, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. Inventions' first pass is complete;
+resume with space, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the two applicable banks not yet live, the deficit is 53,940; their rows are in
-`p1-all-topic-gaps-20261213.json`. Current totals: 43,538 bank questions, 44,513 catalogue items.
+Including the two applicable banks not yet live, the deficit is 53,250; their rows are in
+`p1-all-topic-gaps-20261213.json`. Current totals: 44,228 bank questions, 45,203 catalogue items.
 These are file counts. Production readback for `4df2e6c` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
@@ -90,6 +90,7 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
 | topic-world-wars | 1456 (488/468/500) | E+12, M+32 |
 | topic-ancient-civilizations | 1317 (475/465/377) | E+25, M+35, H+123 |
 | topic-history-makers | 1063 (325/355/383) | E+175, M+145, H+117 |
+| topic-inventions | 1099 (375/368/356) | E+125, M+132, H+144 |
 
 **In progress:**
 
@@ -203,7 +204,13 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
   approvals only for absent, explicitly excluded IDs with reasons; it rejects their return.
   Media build has zero failures, policy scan zero certain/open hits and 215 catalogue tests
   pass. Isolated seed preserves all earlier versions and identities; a second seed is stable.
-- **The phase-1 queue continues with** `topic-inventions` and its missing
+- **Inventions:** first pass complete: 1,099 (375/368/356), +690 from 1,242 drafts.
+  Drops: 15 unusable, 128 repeats and 409 checking failures; no policy failures or reserves.
+  All 409 earlier IDs remain, with 14 approved level calibrations and no exclusions or other
+  edits. One additive policy approval covers a surname. Media build has zero failures,
+  policy scan zero certain/open hits and 215 catalogue tests pass. Isolated seed preserves
+  prior published questions and all bank identities; a second seed is unchanged.
+- **The phase-1 queue continues with** `topic-space` and its missing
   writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 
@@ -316,6 +323,9 @@ Policy and level readers use Luna. Set `BANK_BRIEF_MODEL=gpt-6-luna`,
 `grow-topic.py`. Completed outputs are reused unchanged. The runner can use fewer workers via `BANK_MAX_WORKERS=1..3`
 when an independent review occupies a slot. A malformed output is archived and retried once in
 a fresh Sol context; a second failure stops the queue. Valid outputs are reused.
+Writer rows with repeated answer choices are left for the bank cleaner to reject before
+checking; valid rows in the same JSON file are retained. A writer file with only repeated-choice rows,
+wrong levels, malformed JSON and checker audit failures still stop or retry as before.
 `--no-new-pictures` preserves shipped pictures and fills from checked text while new picture
 candidates wait for the image track and upload.
 It stops at scratch assembly: inspect the existing IDs and read the additive policy diff,
@@ -351,10 +361,9 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Release `9009121` is pending: GitHub CI run `49254520777` never started its test job because
-the account's payments failed or its spending limit needs to be increased; deployment was
-skipped. The last verified production count is 39,887 effective bank questions from `4df2e6c`;
-the 2,985 accepted additions in `984ceef` and `9009121` are pushed but are not verified in
-production. The history makers batch adds 673 new questions and excludes eight old ones
-locally. Resolve the GitHub billing block before rerunning CI; verify the latest
-effective bank counts after release.
+Release `2b27a46` is pending: CI run `49266270043` failed and deployment `49266286243`
+was skipped. The previous two releases were blocked before tests by GitHub account billing
+or spending limits. The last verified production count is 39,887 effective bank questions
+from `4df2e6c`. The pushed catalogue contains 43,538 questions; this inventions batch adds
+a further 690 locally. Resolve the external CI block before rerunning it and verify the
+latest effective bank counts after release.
