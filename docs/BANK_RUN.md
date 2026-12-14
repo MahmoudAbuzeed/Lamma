@@ -57,14 +57,14 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 62 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 48,087 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 47,592 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. Nature's first pass is complete;
-resume with physics and chemistry, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. Physics and chemistry's first pass is complete;
+resume with technology, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the two applicable banks not yet live, the deficit is 51,087; their rows are in
-`p1-all-topic-gaps-20261213.json`. Current totals: 46,391 bank questions, 47,366 catalogue items.
+Including the two applicable banks not yet live, the deficit is 50,592; their rows are in
+`p1-all-topic-gaps-20261213.json`. Current totals: 46,886 bank questions, 47,861 catalogue items.
 These are file counts. Production readback for `4df2e6c` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
@@ -97,6 +97,7 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
 | topic-human-body | 1122 (369/363/390) | E+131, M+137, H+110 |
 | topic-animals | 602 (183/192/227) | E+317, M+308, H+273 |
 | topic-nature | 816 (216/307/293) | E+284, M+193, H+207 |
+| topic-physics-chemistry | 912 (279/323/310) | E+221, M+177, H+190 |
 
 **In progress:**
 
@@ -244,7 +245,14 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
   Media build has zero failures, policy scan zero certain/open hits and 215 catalogue tests
   pass. Isolated seed preserves prior published questions and all bank identities; a second
   seed is unchanged.
-- **The phase-1 queue continues with** `topic-physics-chemistry` and its missing
+- **Physics and chemistry:** first pass complete: 912 (279/323/310), +495 from 1,227 drafts.
+  Drops: 19 unusable, 159 repeats, 554 checking failures and no question-level policy failures;
+  no reserves or exclusions. One new mythology-origin explanation is omitted; the elemental
+  atomic-number question remains. All 417 earlier IDs remain, with 37 approved level
+  calibrations and no other edits. There are no new policy approvals. Media build has zero
+  failures, policy scan zero certain/open hits and 215 catalogue tests pass. Isolated seed
+  preserves prior published questions and all bank identities; a second seed is unchanged.
+- **The phase-1 queue continues with** `topic-technology` and its missing
   writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 
@@ -365,8 +373,13 @@ candidates wait for the image track and upload.
 Writer and checker briefs are self-contained: use their own inputs, not memories, old run
 logs or other jobs' outputs.
 It stops at scratch assembly: inspect the existing IDs and read the additive policy diff,
-then complete steps 6–11. Full pre-commit checks may cover a batch of completed topics;
-the per-topic content checks, seed verification and backups still run for every topic.
+then complete steps 6–11. The per-topic media, policy, catalogue, seed-history and
+idempotence checks and backups still run for every topic. For content-only updates, reuse
+the full application validation of unchanged code; verify that only `content/` and
+`docs/BANK_RUN.md` differ from that validated base. Application or tool-code changes need
+the checks in `CLAUDE.md`. CI independently measures from its last successful main commit
+and skips its full suite only for eligible content-only changes. The full local gate and
+CI for `12b4579` passed, so it is the current code-validation base.
 
 Fold groups (`into`):
 - egypt-national-team → world-cup
@@ -397,9 +410,10 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production confirmation remains pending. CI for `2b27a46` failed and its deployment was
-skipped; earlier releases were blocked before tests by GitHub account billing or spending
-limits. The last verified production count is 39,887 effective bank questions from `4df2e6c`.
-The pushed catalogue at `80af639` contains 45,708 questions, including upstream `3dd804e`;
-this animals and nature batch adds another 683 locally. Verify the latest CI and effective seed counts
-before claiming these file counts are live.
+Production release `12b4579` is verified: 62 published banks, 46,390 questions, all matching
+its effective image catalogue. CI `49353768912` and deployment `49357450418` succeeded;
+the read-only verifier ran on the production API container at 2026-12-14 18:20:50 UTC.
+The release files contain 46,391 questions. Asia's one existing admin removal is preserved
+(442 easy in production versus 443 in its file); no other per-level difference was found.
+This physics and chemistry batch adds another 495 locally. Confirm the next release's
+published catalogue before claiming those additional questions are live.
