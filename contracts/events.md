@@ -13,6 +13,7 @@ switch on `code`.
 Codes you will meet: `UNAUTHORIZED`, `RATE_LIMITED` (20 events/s, 5 answers/s per socket),
 `BAD_REQUEST`, `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_UNAVAILABLE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`,
 `MODE_NOT_APPLICABLE`, `SHOWDOWN_OFF`, `ROOMS_OFF`, `AFLAM_OFF`, `AFLAM_TEAMS`, `AFLAM_NEEDS_VIDEO`,
+`TEAMS_OFF`, `TEAM_EMPTY`, `NOT_CAPTAIN`, `CONTENT_POLICY`,
 the specific `*_NOT_FOUND` codes, and
 `ERROR` for an unexpected server failure.
 
@@ -30,11 +31,14 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 | `room:settings` | `{ roomId, patch: Partial<RoomSettings> }` (host; also accepted: the patch keys flat on the body, `roomId` defaulting to the joined room, and `modeId`/`quizId` for `nextModeId`/`nextQuizId`; turning `autoRematch` off during a countdown cancels it at once with `room:rematch_cancelled` `disabled`; the patch may carry `nextDifficulty: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM' \| null`, the start options of the next match `nextItemCount: 1..100 \| null`, `nextItemSeconds: 5..120 \| null`, `nextPartyFlow: 'referee' \| 'table' \| null` and `nextHostPlays: boolean \| null`, and `maxPlayers: null` for no player limit on a plan that allows it) | `settings` |
 | `room:kick` | `{ roomId, userId }` (host) | — |
 | `room:promote` | `{ roomId, userId, role: 'PLAYER' \| 'SPECTATOR' }` (host) | `role` |
-| `room:team` | `{ roomId, team: 0 \| 1 \| null, userId? }` in the lobby: a player takes a side for the next Aflam match, or leaves it with `null`. `userId` names another player and is the host's only. The room hears `room:teams_changed` | `teams: { userId: 0 \| 1 }` (the room's players who have a side); `BAD_REQUEST` (a side that is not 0, 1 or null; a spectator), `NOT_HOST`, `MATCH_RUNNING`, `JOIN_ROOM_FIRST`, `ROOM_NOT_FOUND` |
+| `room:team` | `{ roomId, team: 0 \| 1 \| null, userId? }` in the lobby: a player takes a side for the next match played in two teams (Aflam, Teams), or leaves it with `null`. `userId` names another player and is the host's only. The room hears `room:teams_changed` | `teams: { userId: 0 \| 1 }` (the room's players who have a side); `BAD_REQUEST` (a side that is not 0, 1 or null; a spectator), `NOT_HOST`, `MATCH_RUNNING`, `JOIN_ROOM_FIRST`, `ROOM_NOT_FOUND` |
+| `room:teams` | `{ roomId, action: 'shuffle' \| 'clear' }` (host, in the lobby). `shuffle` deals every player a side at random, the sides level or one apart; `clear` takes everyone off their side. The room hears `room:teams_changed` | `teams`, `teamInfo` (as in `room:teams_changed`); `BAD_REQUEST`, `NOT_HOST`, `MATCH_RUNNING`, `ROOM_NOT_FOUND` |
+| `room:team_edit` | `{ roomId, team: 0 \| 1, name?: string \| null, captainId?: userId }` in the lobby, from that side's captain or the host; at least one of `name` and `captainId`. `name` (at most 24 characters after trimming; `null` or empty goes back to the default) names the side; `captainId` (a player of that side) hands the armband over. The room hears `room:teams_changed` | `teams`, `teamInfo`; `NOT_CAPTAIN` (neither that side's captain nor the host), `CONTENT_POLICY` (the name breaks `contracts/content-rules.json`; `errors: [{ rule, code, path: 'name', term?, message }]`), `BAD_REQUEST` (`details`: a name too long, a `captainId` who is not a player of that side, a `team` that is not 0 or 1), `MATCH_RUNNING`, `ROOM_NOT_FOUND` |
 | `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM', itemCount?, itemSeconds?, partyFlow?: 'referee' \| 'table', hostPlays? }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`. On a question bank a named level also chooses the round's questions ("Topic rounds in a match" there); with none the round is mixed. The four start options each fall back to their `settings.next…` key, then to the quiz and the mode as written; see "Start options" below. A malformed one answers `BAD_REQUEST` with `details`. **Aflam**: `{ roomId, modeId: 'aflam', targetScore?: 3..30, actSeconds?: 30..300, difficulty? }` with no `quizId`; see "Aflam" below. Every other mode answers `BAD_REQUEST` (`details: ['quizId is required']`) without one) | `matchId` |
 | `room:ping` | `{ t?, rtt? }` — send your measured RTT so the server credits up to 150 ms on answers (`match:ping` is the same event) | `t, serverNow` |
 | `media:state` | `{ roomId, mic, cam }` (UI mirror only) | — |
-| `match:answer` | `{ matchId, itemIdx, seq, answerId: uuid, payload, wager? }` — `seq` is the `phaseSeq` of the QUESTION phase. Party: `wager` is the confidence value for this item (integer 1..itemCount, not yet spent), sent with the answer instead of a `match:wager` before it; ignored on the finale item | `status: 'accepted' \| 'dup' \| 'late' \| 'wrong_phase' \| 'locked' \| 'not_player' \| 'beaten' \| 'bad_wager'`, `serverMs`. `bad_wager` (the value is out of range or spent; nothing was stored, send again) comes with `remaining: number[]`. A party answer that carried `wager`, and every answer in the table flow, also returns `wager` (the stake it was scored against) and, on a main item, `remaining` (the values still unspent). Table flow: `peers: [{ userId, payload, wager }]`, the answers already in (absent in a room of more than 12 players). A `dup` returns the same extras for the answer that was stored first |
+| `match:answer` | `{ matchId, itemIdx, seq, answerId: uuid, payload, wager? }` — `seq` is the `phaseSeq` of the QUESTION phase. Party: `wager` is the confidence value for this item (integer 1..itemCount, not yet spent), sent with the answer instead of a `match:wager` before it; ignored on the finale item | `status: 'accepted' \| 'dup' \| 'late' \| 'wrong_phase' \| 'locked' \| 'not_player' \| 'beaten' \| 'bad_wager' \| 'not_captain'`, `serverMs`. Teams: this is the captain locking the team's one answer; anyone else gets `not_captain` and nothing is stored, and a second lock for the same question is a `dup` (see "Teams" below). `bad_wager` (the value is out of range or spent; nothing was stored, send again) comes with `remaining: number[]`. A party answer that carried `wager`, and every answer in the table flow, also returns `wager` (the stake it was scored against) and, on a main item, `remaining` (the values still unspent). Table flow: `peers: [{ userId, payload, wager }]`, the answers already in (absent in a room of more than 12 players). A `dup` returns the same extras for the answer that was stored first |
+| `match:suggest` | `{ matchId, itemIdx, seq, payload }` (Teams, during QUESTION; `seq` and `payload` as in `match:answer`; `payload: null` takes the caller's proposal back). A member proposes an answer to their own side; a later proposal replaces the earlier one. Counts in the answer rate limit; a payload over 2048 characters of JSON is `BAD_REQUEST` | `status: 'accepted' \| 'wrong_phase' \| 'not_player' \| 'locked' \| 'team_locked'`. `team_locked`: the side has already answered this question. `locked`: the caller left the app on this question. `wrong_phase` also in a match that is not a Teams match |
 | `match:focus` | `{ matchId, focused: boolean, awayMs? }`: the app went to the background (`focused: false`; send it on the move to hidden, not on inactive, which a call banner or Control Center also causes) or came back (`focused: true`, `awayMs` = how long it was away). See "Leaving the app" below | `leftApp, forfeited`: what the server holds for the caller on the current item (`forfeited` is never true in a party) |
 | `match:buzz` | `{ matchId, itemIdx }` (buzzer modes) | `status: 'won' \| 'lost' \| 'wrong_phase' \| 'locked'` |
 | `match:wager` | `{ matchId, itemIdx, points }` during ROUND_INTRO/QUESTION before answering (party table flow: also after answering, while QUESTION is open) | `accepted, wager` (the bet as clamped to `min ≤ wager ≤ min(max, max(score, min))`). Party: during QUESTION the confidence pick, an integer 1..itemCount not yet spent (ack adds `remaining: number[]`); during FINALE_WAGER the finale bet, `0 ≤ points ≤ max(score, itemCount)`. Table flow: after answering, while QUESTION is open, a new unspent value replaces the one sent with the answer; the answer keeps its verdict and is rescored, `remaining` counts the new value as spent, and `match:peer_answer` is sent again with the new `wager`. The value the answer already carries is accepted and changes nothing. From LOCKED on, on the finale item, and for a spent or out-of-range value it is `accepted: false` and the answer keeps its value |
@@ -69,19 +73,23 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `room:host_changed` | `{ hostUserId, serverNow }` |
 | `room:settings_changed` | `{ settings, serverNow }` |
 | `room:role_changed` | `{ userId, role, serverNow }` |
-| `room:teams_changed` | `{ teams: { userId: 0 \| 1 }, serverNow }` (a player took or left a side with `room:team`; replace the lobby's sides with it. The same map is `RoomState.teams`) |
+| `room:teams_changed` | `{ teams: { userId: 0 \| 1 }, teamInfo: [{ team: 0 \| 1, name: string \| null, color: 'red' \| 'blue', captainId: userId \| null }], serverNow }` (the sides changed: `room:team`, `room:teams`, `room:team_edit`, or a member with a side left, was kicked or became a spectator. Replace the lobby's sides with it. `teamInfo` always has both sides, side 0 first; a null `name` shows the default for its `color`; `captainId` is the captain the side chose while they still sit on it, else its first player by join time, null for a side with nobody. The same values are `RoomState.teams` and `RoomState.teamInfo`) |
 | `room:kicked` | `{ roomId }` (to the kicked user) |
 | `room:closed` | `{ roomId, serverNow }` |
 | `room:rematch_scheduled` | `{ roomId, afterMatchId, quizId, modeId, difficulty, startsAt, serverNow }` (settings.autoRematch; show a countdown to `startsAt`; `difficulty` is the room's choice, RANDOM is drawn again at the start) |
 | `room:rematch_cancelled` | `{ roomId, reason: 'disabled' \| 'host_away' \| 'not_enough_players' \| 'start_failed', serverNow }` (sent as soon as the cause happens: the host turns `autoRematch` off, fewer than two connected players remain, or the host goes away with no connected player to take over; a host who goes away during the countdown otherwise hands the room over at once (`room:host_changed`) and the countdown goes on) |
 | `match:pending` | `{ matchId, roomId, serverNow }` (to each player directly; join the room now) |
-| `match:started` | `{ quiz: { id, title, format, itemCount }, mode: { id, slug, name }, rules, difficulty, players: Standing[], itemTimeMs, hostUserId, finale }` (`difficulty` is the resolved level, `EASY \| MEDIUM \| HARD`; `rules` and `itemTimeMs` are the effective ones with the level applied; official mode `name` in the room `lang`; in a party match with `hostPlays` off the host referees and is not in `players`; `finale` says whether a finale question will be played. Aflam: `quiz` is `null`, `players[]` and the snapshot's `standings[]` carry `team` and a player's own titles as `score`, `teams` is `[{ team, score, members: userId[] }]` and the event adds `aflam: { firstTeam, targetScore, scores }`) |
+| `match:started` | `{ quiz: { id, title, format, itemCount }, mode: { id, slug, name }, rules, difficulty, players: Standing[], itemTimeMs, hostUserId, finale }` (`difficulty` is the resolved level, `EASY \| MEDIUM \| HARD`; `rules` and `itemTimeMs` are the effective ones with the level applied; official mode `name` in the room `lang`; in a party match with `hostPlays` off the host referees and is not in `players`; `finale` says whether a finale question will be played. Aflam: `quiz` is `null`, `players[]` and the snapshot's `standings[]` carry `team` and a player's own titles as `score`, `teams` is `[{ team, score, members: userId[] }]` and the event adds `aflam: { firstTeam, targetScore, scores }`. Teams: `players[]` carry `team` and the event adds `teams: TeamRow[]`, see "Teams" below) |
 | `match:phase` | `{ phase, phaseSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount, endedBy? }` (`endedBy` only on ABORTED, and only when the host stopped the match with `match:end`: that host's userId. Go back to the room's lobby then; an ABORTED without it is the pause timer's. Aflam phases carry `aflam`; see "Aflam" below) |
 | `match:aflam_suggestions` | `{ turnIdx, titles: [{ id, title, kind, origin }], reshufflesLeft }` (to the players of the side that names the title only: when AFLAM_PICK opens and after each `match:aflam_suggest`) |
 | `match:aflam_secret` | `{ turnIdx, title, kind, origin, pickedBy: userId \| null, source: 'list' \| 'typed' \| 'auto' }` (to the side that named the title and to the actor only, when AFLAM_ACT opens. `auto`: nobody picked in time and the server chose. Nobody else gets the title before AFLAM_RESULT) |
 | `match:aflam_guessed` | `{ turnIdx, userId, text }` (to the room: a typed guess that was wrong) |
 | `match:item` | `{ itemIdx, item: SanitizedItem, timeLimitMs, preload: PreloadEntry[], pool?, buckets?, regions?, image?, mapAssetId?, finale?, difficulty? }` (sent in ROUND_INTRO; the party finale item is sent with its QUESTION phase instead, with `itemIdx = itemCount`, `finale: true` and the voted `difficulty`). Each `PreloadEntry` is `{ id, assetId, kind, status, url, variants, width, height, durationMs, attribution }`; `attribution` is the credit the picture's licence asks for, or null |
-| `match:answer_count` | `{ itemIdx, answered, total }` (table flow: plus `userId`, the player whose answer just came in) |
+| `match:answer_count` | `{ itemIdx, answered, total }` (table flow: plus `userId`, the player whose answer just came in. Teams: both numbers count sides, not players) |
+| `match:team_suggestion` | `{ itemIdx, team, userId, payload }` (Teams: to the other players of `team` only, when a member proposes with `match:suggest`; `payload: null` means that member has no proposal any more. Replace that member's row by `userId`) |
+| `match:team_locked` | `{ itemIdx, team, byUserId }` (Teams: to the room, when a side's captain locked its answer. It never carries the answer) |
+| `match:team_answer` | `{ itemIdx, team, byUserId, payload }` (Teams: to the other players of `team` only, with what their captain locked) |
+| `match:teams` | `{ teams: TeamRow[] }` (Teams: the table changed outside a reveal: the armband moved, a player joined late, a player was promoted or demoted. Replace the table with it) |
 | `match:peer_answer` | `{ itemIdx, userId, payload, wager }` (table flow, rooms of up to 12 players: sent only to the players who have already answered this item, and to a host who referees without playing; never carries a verdict. It can arrive before your own `match:answer` ack, and again for the same player with a new `wager` when they change their value with `match:wager`: replace that player's row by `userId`) |
 | `match:answers` | `{ itemIdx, answers: [{ userId, payload \| null, wager \| null }], answered, total }` (table flow: to the room when LOCKED begins, every ranked player with what they sent, `null` for none; replace your list with it. Sent again if an answer that was already on its way is accepted) |
 | `match:left_app` | `{ itemIdx, userId, forfeited }` (to the whole room: a player left the app while this item's question was open and before answering; once per player and item. `forfeited`: the question is lost to them, in every match but a party, where the host judges. Show the mark to everyone) |
@@ -90,17 +98,17 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `match:player_eliminated` | `{ userId, itemIdx }` (minefield, sudden death) |
 | `match:bingo_card` | `{ matchId, size, cells: poolOptionId[], marked, lines, serverNow }` (to each player directly at start, on late join and on promotion; Trivia Bingo only; also in the snapshot as `bingo`) |
 | `match:bingo` | `{ userId, itemIdx, lines, marked }` (`marked` is a count here; a player completed a line; the match goes to PODIUM after this item's reveal) |
-| `match:player_joined` | `{ userId, name, avatarUrl, role, joinedAtItem, team? }` (late joiner; `team` in an Aflam match: the side with fewer players) |
+| `match:player_joined` | `{ userId, name, avatarUrl, role, joinedAtItem, team? }` (late joiner; `team` in an Aflam or Teams match: the side with fewer players) |
 | `match:role_changed` | `{ userId, role, joinedAtItem, team? }` (host promoted a spectator or demoted a player mid-match; a promoted player scores from `joinedAtItem` on; `team` as above) |
-| `match:reveal` | `{ itemIdx, correct: Reveal, explanation, perPlayer: [{ userId, payload, isCorrect, ms, points, streak, wager? }] }` (`correct` carries `mediaId` when the item has a picture: the PICTURE_BOX box to uncover; `explanation` is only sent here, never in `match:item`; `wager` is the stake in party matches) |
+| `match:reveal` | `{ itemIdx, correct: Reveal, explanation, perPlayer: [{ userId, payload, isCorrect, ms, points, streak, wager? }] }` (`correct` carries `mediaId` when the item has a picture: the PICTURE_BOX box to uncover; `explanation` is only sent here, never in `match:item`; `wager` is the stake in party matches. Teams adds `perTeam: [{ team, byUserId \| null, auto, payload, isCorrect, ms, points, streak }]`, both sides, side 0 first, and `perPlayer[]` is what each member proposed, with `points` and `streak` always 0; see "Teams" below) |
 | `match:answer_corrected` | `{ itemIdx, userId, isCorrect, points, score, byUserId }` (party: the host flipped a verdict during REVEAL; `score` is that player's new total) |
 | `match:finale_vote` | `{ tally: { EASY, MEDIUM, HARD }, voted, total }` (party: when FINALE_VOTE opens and after every vote; table flow: a vote also carries `userId` and `difficulty`, who cast it and for what) |
 | `match:finale` | `{ difficulty, tally }` (party: FINALE_WAGER begins; `difficulty` is the majority vote, a tie with MEDIUM settles there, EASY/HARD settles on HARD, no votes means MEDIUM, then the nearest level with a candidate item) |
 | `match:finale_wagers` | `{ wagered, total, userId }` after each bet, then `{ wagered, total, wagers: [{ userId, wager, score }] }` once everyone has bet or the bet time is up (table flow; `wagers` lists every ranked player in standings order, `0` for a player who placed none; from then on bets are closed) |
-| `match:leaderboard` | `{ standings: Standing[], teams, roundIdx }` |
-| `match:podium` | `{ standings, teams, awards: [{ key, userId, name, value }], xp: { userId: number }, recapPending }` (Aflam adds `aflam: { winnerTeam, scores, turns }`; its award keys are `best_actor` (titles got across), `quick_scene` (milliseconds of the fastest guessed title) and `sharp_eye` (titles named); `recapPending` is false) |
+| `match:leaderboard` | `{ standings: Standing[], teams, roundIdx }` (`teams` is null unless the mode has teams; Teams: `TeamRow[]`) |
+| `match:podium` | `{ standings, teams, awards: [{ key, userId, name, value }], xp: { userId: number }, recapPending }` (Aflam adds `aflam: { winnerTeam, scores, turns }`; its award keys are `best_actor` (titles got across), `quick_scene` (milliseconds of the fastest guessed title) and `sharp_eye` (titles named); `recapPending` is false. Teams: `teams` is `TeamRow[]` and the award keys are `team_brain`, `unheard` and `sharpshooter`, see "Teams" below) |
 | `match:recap` | `{ recap, awards: [{ name, title }] }` (AI, later; only when configured) |
-| `match:host_line` | `{ text, mood, audioUrl \| null }` (the room `lang`, voiced by `settings.hostVoice` or that language's default) |
+| `match:host_line` | `{ text, mood, audioUrl \| null }` (the room `lang`, voiced by `settings.hostVoice` or that language's default. `mood` is one of `start`, `correct`, `wrong`, `streak`, `nobody`, `leaderboard`, `podium`, `last_place`, and in a Teams match also `team_correct`, `team_both`, `team_podium`, `draw`) |
 | `media:state` | `{ userId, mic, cam, serverNow }` |
 | `media:participant` | `{ userId, joined, serverNow }` (from LiveKit webhooks) |
 | `media:muted` | `{ byHost, userId \| null, serverNow }` |
@@ -285,3 +293,77 @@ its video calls are configured); otherwise `room:start` answers `AFLAM_OFF`.
   during AFLAM_PICK; `result` (the AFLAM_RESULT fields) during AFLAM_RESULT; `turns` lists the
   finished turns. A spectator is a `watcher`; a player who joins late is seated on the side
   with fewer players and has that side's part at once.
+
+## Teams
+
+Two teams answer a quiz together: every member proposes, only teammates see it, and the captain
+locks the team's one answer. Official mode `teams` (`rules.team = { enabled: true, size: 2,
+answer: 'captain' }`, a per-item timer of 30 seconds, every quiz format). A mode is a Teams mode
+when `rules.team.enabled && rules.team.answer === 'captain'`; a missing `answer`, or `'each'`,
+is the older team rule where players answer alone and a team's score is the sum of its
+members' (`teams: [{ team, score, members }]`). Teams modes are listed by `GET /modes`, can be
+built by creators and can be started only while the public flag `team_play` is on
+(`GET /feature-flags`); otherwise `room:start` answers `TEAMS_OFF`. They are live only
+(`MODE_LIVE_ONLY` for a solo play) and room matches only.
+
+- **Sides.** Side 0 is `red`, side 1 is `blue` (`color` is the only thing the server says
+  about the look). Players take a side with `room:team`, the host places anyone, deals with
+  `room:teams` `shuffle` or empties with `clear`. The first player of a side is its captain
+  until the side hands the armband over with `room:team_edit`, which also names the side. At
+  the start a player with no side goes to the smaller one, players who are connected first.
+  Each side needs at least one connected player (`TEAM_EMPTY`). The sides stay the room's for
+  the next match.
+- **`TeamRow`.** `{ team: 0 | 1, name: string | null, color: 'red' | 'blue', captainId: userId |
+  null, score, rank: 1 | 2, streak, members: userId[] }`. Always both sides, side 0 first;
+  `members` are the side's players in seat order. `rank` is 1 for the side ahead (points, then
+  best streak, then right answers, then less time on them) and 1 for both when nothing
+  separates them. Sent in `match:started.teams`, `match:teams`, `match:leaderboard.teams`,
+  `match:podium.teams` and the snapshot's `teams`. `standings[]` (and
+  `match:started.players[]`) list the players with their team's `score`, `rank` and `streak`:
+  nobody scores alone.
+- **A question.** The phases and their times are the common ones. During QUESTION a member
+  sends `match:suggest`; the other players of the side get `match:team_suggestion`. The
+  captain sends `match:answer`: it is final, the room gets `match:team_locked` (who locked,
+  never what), the teammates get `match:team_answer` (what). `match:answer_count` counts sides.
+  The question closes as soon as every side that still has a connected player who may answer
+  has locked. A lock that arrives within LOCKED is still taken, as for any answer.
+- **No lock.** When answers close, a side that did not lock is held to the answer most of its
+  members proposed (typed text is compared as `answer-match.md` folds it); level answers go to
+  the captain's, else to the one proposed first. It is scored at the slowest speed
+  (`ms = itemTimeMs`) and marked `auto: true`. A side with no proposal scores nothing and its
+  streak ends.
+- **Reveal.** `match:reveal.perTeam[]` has each side's answer: `byUserId` (who locked it, or
+  whose proposal was sent; null for a side with none), `auto`, `payload`, `isCorrect`, `ms`,
+  `points` (what the side made on this item) and `streak` (the side's streak after it).
+  `perPlayer[]` has one row per player with what they proposed (`payload: null` for nothing),
+  whether it was right, and `points: 0`, `streak: 0`. A captain's lock is also their proposal.
+- **The captain away.** A captain whose socket drops, who leaves the app while the question is
+  open, or who is made a spectator, hands the armband to the next connected teammate in seat
+  order at once (`match:teams`); with nobody to take it, it stays, and the next question
+  gives it to a teammate who is there. It does not go back by itself.
+- **Leaving the app** during an open question before the side has answered costs that member
+  their say on it (`match:left_app` with `forfeited: true`, `match:suggest` → `locked`); their
+  proposal is withdrawn (`match:team_suggestion` with `payload: null`).
+- **Late players.** A player who joins during the match, or a spectator the host promotes, is
+  seated on the side with fewer players (`match:player_joined.team` /
+  `match:role_changed.team`, then `match:teams`).
+- **Podium.** `standings[].score` and `rank` are the team's, `xp` is the usual formula on the
+  team's points, the same for every member. A level match is a draw: both sides have `rank` 1.
+  Awards: `team_brain` (the most right proposals, at least two; `value` is their number),
+  `unheard` (right most often while their team's answer was not; `value` is how often) and
+  `sharpshooter` (the highest share of right proposals among players with at least three;
+  `value` is the percent).
+- **Snapshot.** The common keys, with `teams: TeamRow[]`, `standings` as above and `answered`
+  counting sides, plus `myTeam: 0 | 1 | null` (null for a spectator), `teamsLocked: (0 | 1)[]`
+  (the sides that have answered the current question), `teamSuggestions: [{ userId, payload }]`
+  (the caller's own side only, the caller's included), `teamAnswer: { byUserId, auto, payload,
+  serverMs } | null` (the caller's side's answer; `isCorrect` and `points` are added during
+  REVEAL) and `teamReveal: { perTeam, perPlayer } | null` (the `match:reveal` rows, during
+  REVEAL). `myAnswer` is always null. A question asked again after a pause keeps the answers
+  it had: `match:team_locked` and `match:team_answer` are sent again after its `match:item`.
+- **The call.** While QUESTION is open each team talks in private; from LOCKED on the room is
+  one call again. The server does not move anybody: every client hides its own microphone
+  from the players who are not on its side, through LiveKit's track subscription permissions
+  (enforced by the LiveKit server for what that client publishes), and opens it again when the
+  phase changes. The participant identity in the call is the userId. See the app handoff for
+  the calls.

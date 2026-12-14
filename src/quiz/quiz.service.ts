@@ -34,7 +34,7 @@ import { QueueService } from '../queue/queue.service';
 import { QUEUES } from '../queue/queue.constants';
 import { GamificationService } from '../gamification/gamification.service';
 import { scorePlay, PlayScoreItem } from '../scoring/scoring';
-import type { ModeRules } from '../mode/mode-rules';
+import { isTeamPlay, type ModeRules } from '../mode/mode-rules';
 import { applyDifficulty, contentDifficultiesFor } from '../mode/difficulty';
 import {
   bingoSize,
@@ -1052,7 +1052,7 @@ export class QuizService {
     }
     const difficulty = dto.difficulty ?? 'MEDIUM';
     const rules = applyDifficulty(this.modes.rulesOf(mode), difficulty);
-    if (rules.party.enabled)
+    if (rules.party.enabled || isTeamPlay(rules))
       throw new BadRequestException(coded('MODE_LIVE_ONLY'));
     const card = this.bingoCardFor(doc, rules, dto.cardSeed);
     const marked = new Set<string>();

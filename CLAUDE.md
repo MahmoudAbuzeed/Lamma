@@ -185,6 +185,15 @@ site/           the landing page's static files and the emails' pictures (site/m
   title on stage is sent with `emitTo` to the side that named it and the actor, never to the
   room before the result; anything new that carries it must keep that. Typed titles and
   guesses pass `checkContent`; `content/aflam/titles.json` is checked by `aflam-titles.spec.ts`.
+- **Teams** (`src/match/team-play`, flag `team_play`, fail-closed; a mode is one when
+  `isTeamPlay(rules)`, `team.answer: 'captain'`): the teams score, not the players, so
+  `PlayerState.score` stays 0 and anything that ranks or pays reads `TeamPlayEngine.table`. A
+  side has one answer per question (`HSETNX`; the captain's lock, else what `settle` picks at
+  REVEAL), and one `Answer` row under whoever sent it. A proposal and a locked payload go
+  with `emitTo` to that side only until the reveal; anything new that carries one must keep
+  that. Sides, captains and names are Redis only (`room:{id}:teams`, shared with Aflam, and
+  `room:{id}:team-info`). Team names pass `checkContent`. Private team voice is the app's
+  (LiveKit track subscription permissions); the server moves nobody.
 - **Socket.IO adapter channels are scoped per Redis DB** (`redis-io.adapter.ts`); pub/sub is
   global across DBs, so without it a test app shutting down disconnects a dev server's sockets.
 - **Prettier reflows code**, so after any scripted/exact-string edit re-verify with grep; CI runs

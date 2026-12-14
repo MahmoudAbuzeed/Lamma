@@ -26,7 +26,7 @@ export interface ModeRules {
   revealAtEnd: boolean;
   scoring: ScoringConfig;
   wager: { enabled: boolean; min: number; max: number };
-  team: { enabled: boolean; size: number };
+  team: TeamRules;
   buzzer: { enabled: boolean; lockoutAfterWrong: boolean };
   suddenDeath: boolean;
   bingo: { enabled: boolean; size: number };
@@ -44,6 +44,35 @@ export interface ModeRules {
    * own team guesses. Live only, with no quiz behind it.
    */
   aflam: AflamRules;
+}
+
+/**
+ * How a team answers. `each` (also what a missing key means): players sit on
+ * teams of `size` and answer alone; a team's score is the sum of its members'.
+ * `captain`: two teams the room forms in the lobby, each giving one answer per
+ * question. Every member suggests, only teammates see it, and the captain
+ * locks the team's answer; `size` is not read.
+ */
+export type TeamAnswer = 'each' | 'captain';
+
+export interface TeamRules {
+  enabled: boolean;
+  size: number;
+  answer?: TeamAnswer;
+}
+
+export const TEAM_ANSWERS: readonly TeamAnswer[] = ['each', 'captain'];
+export const TEAMS_MODE_SLUG = 'teams';
+/** Read with `isExplicitlyEnabled`: a database that was never seeded keeps it off. */
+export const TEAM_PLAY_FLAG = 'team_play';
+
+/** Two teams that each give one answer (`team.answer: 'captain'`). */
+export function isTeamPlay(rules: ModeRules): boolean {
+  return (
+    rules.team.enabled &&
+    rules.team.answer === 'captain' &&
+    !rules.aflam.enabled
+  );
 }
 
 export interface AflamRules {
@@ -224,6 +253,21 @@ export function validateRuleCombination(
     for (const [name, on] of clashes)
       if (on) errors.push(`party is incompatible with ${name}`);
   }
+  if (rules.team.enabled && rules.team.answer === 'captain') {
+    if (rules.timer.kind !== 'perItem')
+      errors.push('a captain-answer team mode requires a per-item timer');
+    const clashes: Array<[string, boolean]> = [
+      ['wager', rules.wager.enabled],
+      ['buzzer', rules.buzzer.enabled],
+      ['bingo', rules.bingo.enabled],
+      ['suddenDeath', rules.suddenDeath],
+      ['minefield', rules.minefield.enabled],
+      ['aflam', rules.aflam.enabled],
+    ];
+    for (const [name, on] of clashes)
+      if (on)
+        errors.push(`a captain-answer team mode is incompatible with ${name}`);
+  }
   if (rules.aflam.enabled) {
     const clashes: Array<[string, boolean]> = [
       ['party', rules.party.enabled],
@@ -387,6 +431,18 @@ export const OFFICIAL_MODES: OfficialMode[] = [
       timer: { kind: 'perItem', seconds: 30 },
       party: { enabled: true },
       hints: 'never',
+    },
+    applicableFormats: ALL_FORMATS,
+  },
+  {
+    slug: TEAMS_MODE_SLUG,
+    name: 'Teams',
+    description:
+      'Two teams: everyone suggests, the captain locks one answer for the team.',
+    rules: {
+      timer: { kind: 'perItem', seconds: 30 },
+      hints: 'never',
+      team: { enabled: true, size: 2, answer: 'captain' },
     },
     applicableFormats: ALL_FORMATS,
   },

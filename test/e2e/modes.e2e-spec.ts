@@ -2,7 +2,11 @@ import { createTestApp, resetThrottles, TestApp } from '../kit/app';
 import { Actor, asAdmin, client, setFlags, signUp } from '../kit/actors';
 import { expectCode, publishQuiz } from '../kit/content';
 import { JsonSchemaService } from '../../src/common/schema/json-schema.service';
-import { AFLAM_MODE_SLUG, OFFICIAL_MODES } from '../../src/mode/mode-rules';
+import {
+  AFLAM_MODE_SLUG,
+  OFFICIAL_MODES,
+  TEAMS_MODE_SLUG,
+} from '../../src/mode/mode-rules';
 
 export const COVERS = [
   'GET /modes',
@@ -70,10 +74,12 @@ describe('modes (e2e)', () => {
       const rows = res.body as Array<Record<string, any>>;
       rows.forEach(expectMode);
       const officialSlugs = rows.filter((m) => m.isOfficial).map((m) => m.slug);
-      // Aflam is listed only while its flag is on, and the flag is seeded off.
+      // Aflam and Teams are listed only while their flags are on, and both are seeded off.
       expect(officialSlugs.sort()).toEqual(
         OFFICIAL_MODES.map((m) => m.slug)
-          .filter((slug) => slug !== AFLAM_MODE_SLUG)
+          .filter(
+            (slug) => slug !== AFLAM_MODE_SLUG && slug !== TEAMS_MODE_SLUG,
+          )
           .sort(),
       );
       const firstUser = rows.findIndex((m) => !m.isOfficial);

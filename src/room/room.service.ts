@@ -23,6 +23,18 @@ import type { DifficultyChoice } from '../mode/difficulty';
 import type { PartyFlow } from '../mode/mode-rules';
 import type { AflamTeam } from '../match/aflam/aflam.types';
 import { isAflamTeam } from '../match/aflam/aflam-turns';
+import {
+  TEAM_NAME_MAX,
+  TEAM_SIDES,
+  cleanTeamName,
+  shuffleSides,
+  teamInfo,
+  teamNameProblem,
+} from '../match/team-play/team-play';
+import type { TeamInfo } from '../match/team-play/team-play.types';
+import { checkContent } from '../content-policy/content-policy';
+import { violationOf } from '../content-policy/policy-report';
+import { quranIndex } from '../content-policy/quran-corpus';
 
 export interface RoomSettings {
   /** Player seats; `null` is no limit, which the server ceiling still bounds. */
@@ -99,8 +111,10 @@ export interface RoomState {
   };
   players: RoomPlayer[];
   spectators: RoomPlayer[];
-  /** The side each player chose for Aflam; a player who chose none is absent. */
+  /** The side each player chose (Aflam, Teams); a player who chose none is absent. */
   teams: Record<string, AflamTeam>;
+  /** Both sides' names and captains; a null name shows the colour's default. */
+  teamInfo: TeamInfo[];
   /** The auto-rematch countdown in progress, so a client that rejoins can show it. */
   scheduledRematch: ScheduledRematch | null;
   me?: { role: MemberRole };
@@ -321,13 +335,16 @@ export class RoomService {
     await this.redis.client.expire(key, 24 * 3600);
   }
 
+  /** Takes a member off their side; the room is told when they held one. */
   private async clearTeam(roomId: string, userId: string) {
-    await this.redis.client.hdel(`room:${roomId}:teams`, userId);
+    const held = await this.redis.client.hdel(`room:${roomId}:teams`, userId);
+    if (held) await this.tellRoster(roomId);
   }
 
   /**
-   * Puts a player on a side for the next Aflam match, or on none with `null`.
-   * Players choose their own side; the host may place anyone.
+   * Puts a player on a side for the next match played in two teams (Aflam,
+   * Teams), or on none with `null`. Players choose their own side; the host
+   * may place anyone.
    */
   async setTeam(
     byUserId: string,
@@ -367,29 +384,135 @@ export class RoomService {
       await this.redis.client.hset(key, userId, String(team));
       await this.redis.client.expire(key, 24 * 3600);
     }
-    const teams = await this.playerTeams(roomId);
-    this.realtime.toRoom(roomId, 'room:teams_changed', {
-      teams,
-      serverNow: Date.now(),
-    });
-    return teams;
+    return (await this.tellRoster(roomId)).teams;
   }
 
-  /** The chosen sides of the members who are players now. */
-  private async playerTeams(
+  /** The chosen sides of the members who are players now, and those players in seat order. */
+  private async roster(
     roomId: string,
-  ): Promise<Record<string, AflamTeam>> {
+  ): Promise<{ teams: Record<string, AflamTeam>; order: string[] }> {
     const [stored, members] = await Promise.all([
       this.teamsOf(roomId),
       this.prisma.roomMember.findMany({
         where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
+        orderBy: { joinedAt: 'asc' },
         select: { userId: true },
       }),
     ]);
     const teams: Record<string, AflamTeam> = {};
     for (const m of members)
       if (m.userId in stored) teams[m.userId] = stored[m.userId];
-    return teams;
+    return { teams, order: members.map((m) => m.userId) };
+  }
+
+  /** Sends the sides as they are now to the room. */
+  private async tellRoster(roomId: string) {
+    const { teams, order } = await this.roster(roomId);
+    const info = teamInfo(order, teams, await this.storedTeamInfo(roomId));
+    this.realtime.toRoom(roomId, 'room:teams_changed', {
+      teams,
+      teamInfo: info,
+      serverNow: Date.now(),
+    });
+    return { teams, teamInfo: info };
+  }
+
+  /** The name and the captain each side chose, as stored; null where it chose none. */
+  async storedTeamInfo(roomId: string): Promise<{
+    names: Array<string | null>;
+    captains: Array<string | null>;
+  }> {
+    const h =
+      (await this.redis.client.hgetall(`room:${roomId}:team-info`)) ?? {};
+    return {
+      names: TEAM_SIDES.map((team) => h[`name:${team}`] || null),
+      captains: TEAM_SIDES.map((team) => h[`captain:${team}`] || null),
+    };
+  }
+
+  /** A room whose sides may be arranged: open, with no match running. */
+  private async lobbyOf(roomId: string) {
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: { hostUserId: true, status: true },
+    });
+    if (!room || room.status === 'CLOSED')
+      throw new NotFoundException(coded('ROOM_NOT_FOUND'));
+    if (await this.currentMatchId(roomId))
+      throw new BadRequestException(coded('MATCH_RUNNING'));
+    return room;
+  }
+
+  /**
+   * Names a side or hands its armband over, for the next match two teams
+   * answer together. The side's captain and the host may; an empty name goes
+   * back to the default.
+   */
+  async editTeam(
+    byUserId: string,
+    roomId: string,
+    team: AflamTeam,
+    patch: { name?: string | null; captainId?: string },
+  ) {
+    const bad = (...details: string[]) =>
+      new BadRequestException(coded('BAD_REQUEST', undefined, { details }));
+    if (!isAflamTeam(team)) throw bad('team must be 0 or 1');
+    const room = await this.lobbyOf(roomId);
+    const { teams, order } = await this.roster(roomId);
+    const stored = await this.storedTeamInfo(roomId);
+    const captainId = teamInfo(order, teams, stored)[team].captainId;
+    if (byUserId !== room.hostUserId && byUserId !== captainId)
+      throw new ForbiddenException(coded('NOT_CAPTAIN'));
+    const key = `room:${roomId}:team-info`;
+    if (patch.name !== undefined) {
+      const name = cleanTeamName(patch.name);
+      if (!name) await this.redis.client.hdel(key, `name:${team}`);
+      else {
+        const problem = teamNameProblem(name, quranIndex());
+        if (problem === 'length')
+          throw bad(`name must be at most ${TEAM_NAME_MAX} characters`);
+        if (problem === 'policy')
+          throw new BadRequestException(
+            coded('CONTENT_POLICY', undefined, {
+              errors: checkContent({ title: name }, quranIndex()).blocked.map(
+                (hit) => violationOf({ ...hit, path: 'name' }),
+              ),
+            }),
+          );
+        await this.redis.client.hset(key, `name:${team}`, name);
+      }
+    }
+    if (patch.captainId !== undefined) {
+      if (teams[patch.captainId] !== team)
+        throw bad('captainId must be a player of that team');
+      await this.redis.client.hset(key, `captain:${team}`, patch.captainId);
+    }
+    await this.redis.client.expire(key, 24 * 3600);
+    return this.tellRoster(roomId);
+  }
+
+  /** The host deals every player a side at random, or takes everyone off theirs. */
+  async arrangeTeams(
+    hostId: string,
+    roomId: string,
+    action: 'shuffle' | 'clear',
+  ) {
+    if (action !== 'shuffle' && action !== 'clear')
+      throw new BadRequestException(
+        coded('BAD_REQUEST', undefined, {
+          details: ['action must be shuffle or clear'],
+        }),
+      );
+    const room = await this.lobbyOf(roomId);
+    if (room.hostUserId !== hostId)
+      throw new ForbiddenException(coded('NOT_HOST'));
+    const key = `room:${roomId}:teams`;
+    await this.redis.client.del(key);
+    if (action === 'shuffle') {
+      const { order } = await this.roster(roomId);
+      await this.saveTeams(roomId, shuffleSides(order));
+    }
+    return this.tellRoster(roomId);
   }
 
   /** The member whose microphone is taken for now: the actor on stage in Aflam. */
@@ -527,6 +650,11 @@ export class RoomService {
     const teams: Record<string, AflamTeam> = {};
     for (const p of players)
       if (p.userId in chosen) teams[p.userId] = chosen[p.userId];
+    const info = teamInfo(
+      players.map((p) => p.userId),
+      teams,
+      await this.storedTeamInfo(roomId),
+    );
     return {
       room: {
         id: room.id,
@@ -544,6 +672,7 @@ export class RoomService {
       players,
       spectators,
       teams,
+      teamInfo: info,
       scheduledRematch: await this.pendingRematch(roomId),
       ...(me && { me: { role: me.role } }),
     };
@@ -808,6 +937,7 @@ export class RoomService {
       `room:${roomId}:connected`,
       `room:${roomId}:match`,
       `room:${roomId}:teams`,
+      `room:${roomId}:team-info`,
       `room:${roomId}:silenced`,
     );
     void this.calls.close(roomId);

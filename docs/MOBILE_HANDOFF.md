@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.33.0
+# Lamma mobile handoff (Flutter) — v0.34.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.33.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.34.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -19,7 +19,7 @@ What you receive:
 | `tools/reference-client`, `test/e2e/*.e2e-spec.ts` | Headless TypeScript clients that do everything the app does: the reference client plays every fixture, and the e2e suites (one per area, plus `socket-room`, `socket-match`, `socket-showdown`) show the exact request and event order for every route. |
 
 Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth (3.1 phone sign-in) · 4 REST conventions and
-route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes · 8 Realtime (8.1 Aflam) · 9
+route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes · 8 Realtime (8.1 Aflam, 8.2 Teams) · 9
 Audio/video · 10 Media · 11 Studio (11.6 content rules) · 12 Social, push, presence · 13 Gamification · 14
 Monetization plumbing · 15 Observability · 16 Recommended Flutter architecture · 17 Acceptance
 checklist · Appendix A error codes · Appendix B a room match, event by event.
@@ -665,8 +665,15 @@ locale; user-made modes come back as written. Only published modes can be fetche
 draft (created with `publish: false`) is visible in `GET /api/modes/mine` only, and anywhere else
 its id answers 404 `MODE_NOT_FOUND`. Official slugs:
 `classic`, `minefield`, `forced-order`, `random-order`, `sudden-death`, `speed-run`,
-`wager-party`, `buzzer`, `live-5`, `showdown`, `trivia-bingo`, `party`, and `aflam` while its
-flag is on. Rules schema: `contracts/schemas/mode-rules.schema.json`.
+`wager-party`, `buzzer`, `live-5`, `showdown`, `trivia-bingo`, `party`, and `aflam` and `teams`
+while their flags are on. Rules schema: `contracts/schemas/mode-rules.schema.json`.
+
+`teams` is live-only (solo plays answer 400 `MODE_LIVE_ONLY`) and plays any quiz: two teams,
+every member proposes an answer, the captain locks the team's one. Its rules are
+`team: { enabled: true, size: 2, answer: 'captain' }` with a per-item timer. A mode is a Teams
+mode when `rules.team.enabled && rules.team.answer === 'captain'` (test that, not the slug:
+creators can build their own); it excludes wager, buzzer, bingo, suddenDeath, minefield and
+party. The whole game is in section 8.2.
 
 `aflam` plays no quiz (`applicableFormats: []`): choosing it skips the quiz picker, and a list
 filtered by `format` never shows it. It is live-only and for two sides over video; its rules
@@ -761,7 +768,7 @@ Rooms:
   (nullable; section 8.1)
   (`contracts/schemas/room-settings.schema.json`).
 - Join with `room:join { roomId }` or `{ code, inviteCode? }` → `{ snapshot: RoomState, match }`.
-  `RoomState` = `{ room, players[], spectators[], scheduledRematch, teams, me: { role } }` (`teams` is `{ userId: 0 | 1 }`, the sides players took for Aflam, section 8.1; `{}` in a room that never played it); members beyond `maxPlayers` or
+  `RoomState` = `{ room, players[], spectators[], scheduledRematch, teams, teamInfo, me: { role } }` (`teams` is `{ userId: 0 | 1 }`, the sides players took for Aflam or Teams, sections 8.1 and 8.2, `{}` in a room that never played them; `teamInfo` is `[{ team, name, color, captainId }]`, both sides, section 8.2); members beyond `maxPlayers` or
   arriving during a match with `allowLateJoin` off become spectators. A room with no limit
   (`maxPlayers: null`) still stops seating players at a server ceiling the app is not told
   (100 by default); show such a room as having no limit and expect late arrivals as spectators.
@@ -843,9 +850,11 @@ Match loop:
   `last_place`), where `mood` is the key in brackets; play `audioUrl` when present (Azure voice, cached), otherwise show the text with
   the host character. The host speaks the room `lang` for everyone; the voice is that language's
   default or `settings.hostVoice` (validated against `GET /api/studio/voices`).
-- Team mode (`rules.team.enabled`): players are assigned round-robin to teams at start
-  (`match:started.players[].team`); podium and leaderboard carry `teams[] { team, score, members }`.
-  Late joiners and promoted players have `team: null` and count towards team 0.
+- Teams where players answer alone (`rules.team.enabled` with no `answer`, or `answer: 'each'`):
+  players are assigned round-robin to teams at start (`match:started.players[].team`); podium
+  and leaderboard carry `teams[] { team, score, members }`. Late joiners and promoted players
+  have `team: null` and count towards team 0. The game where a team answers together
+  (`answer: 'captain'`) is section 8.2 and shares none of this.
 - Trivia Bingo live: each player receives a private `match:bingo_card { size, cells, marked, lines }`
   (also in the snapshot as `bingo`); correct taps on a card cell mark it; `match:bingo { userId, lines }`
   announces a completed line and the match goes to PODIUM after that item's reveal.
@@ -1090,6 +1099,135 @@ that. A forfeited turn cannot be corrected.
 others, and `standings[].score` is the titles that player got across as an actor. XP is 20 for
 playing, 30 more for winning and 5 per title got across (at most 100), and `progress` follows
 the podium as after every live match. Titles are not repeated in a room for a day.
+
+### 8.2 Teams (فريقين): two teams answer together
+
+Two teams play the same quiz at the same time. Each question opens a huddle: every member
+proposes an answer that only their teammates see, and the captain locks the team's one answer.
+Both teams can score on every question. A team that did not lock in time is held to what most
+of its members proposed. The server keeps each team's proposals and answer away from the other
+team until the reveal; the app draws the lobby, the huddle and the team table, and keeps each
+team's voice private while a question is open. `contracts/events.md` ("Teams") has every
+payload; `test/e2e/socket-teams.e2e-spec.ts` plays a whole match with four clients.
+
+**Where it shows.** Only while `team_play` is `true` in `GET feature-flags`: Teams modes are
+then in `GET modes` (the official one is `slug: 'teams'`). It plays any quiz in a room, needs
+no video, and at least one connected player on each side (two players is a legal match, one
+against one, each their own captain).
+
+**Lobby.** Shown when the host has chosen a Teams mode
+(`rules.team.enabled && rules.team.answer === 'captain'`).
+- Two panels and a bench. Side 0 is red and side 1 is blue: `teamInfo[].color` says so, the
+  shades are the app's. A side's `name` is null until somebody names it: show the app's own
+  default («الفريق الأحمر» / «الفريق الأزرق», "Red team" / "Blue team").
+- A player taps a panel: `room:team { roomId, team }` (`team: null` goes back to the bench).
+  The host moves anyone with `room:team { roomId, team, userId }`, deals everybody at random
+  with `room:teams { roomId, action: 'shuffle' }` and empties both panels with `'clear'`.
+- The captain is `teamInfo[team].captainId`: the first player who took the side, until the
+  side hands the armband over. The captain, or the host, sends
+  `room:team_edit { roomId, team, name }` to name the side (at most 24 characters;
+  `CONTENT_POLICY` when the content rules refuse it, with `errors[]` whose `path` is `name`,
+  shown as for any typed text, section 11.6) and `room:team_edit { roomId, team, captainId }` to hand the armband to a teammate.
+  Anyone else gets `NOT_CAPTAIN`: show the edit controls to the captain and the host only.
+- Every change comes to the room as one event with the whole roster:
+  `room:teams_changed { teams, teamInfo }`. Replace both with it; after a reconnect read
+  `RoomState.teams` and `RoomState.teamInfo`. A member with a side who leaves, is kicked or
+  becomes a spectator also triggers it.
+- Start: `room:start { roomId, quizId, modeId, itemCount?, itemSeconds?, difficulty? }` as for
+  any quiz mode. Players still on the bench are dealt to the smaller side. Refusals:
+  `TEAMS_OFF` (re-read the flags), `TEAM_EMPTY` (a side has nobody connected: say which),
+  and every refusal of a normal start. Sides cannot be changed during a match
+  (`MATCH_RUNNING`); they are kept for the next one, so a rematch starts with the same teams.
+
+**The match, event by event.**
+1. `match:started` with `teams: TeamRow[]` and `players[]` carrying `team`.
+   `TeamRow = { team, name, color, captainId, score, rank, streak, members[] }`, always both
+   sides, side 0 first. Keep it as the table and replace it whenever `match:teams`,
+   `match:leaderboard.teams` or `match:podium.teams` arrives.
+2. `match:item`, `match:phase ROUND_INTRO`, `match:phase QUESTION` as in any match.
+3. **Huddle** (QUESTION). Every member, the captain included, sees the question and the answer
+   input. Choosing or typing an answer sends
+   `match:suggest { matchId, itemIdx, seq, payload }` with the same `payload` an answer would
+   carry; sending again replaces it, `payload: null` withdraws it. Acks: `accepted`,
+   `team_locked` (the captain has already answered: close the input), `locked` (this player
+   left the app on this question), `wrong_phase`, `not_player`. Teammates get
+   `match:team_suggestion { itemIdx, team, userId, payload }`: draw each member's proposal
+   beside their avatar and count equal proposals (the captain decides, the count is advice).
+   The sender gets no echo, so draw the own proposal from the ack.
+4. **Lock.** Only the captain has the lock button. It sends the usual
+   `match:answer { matchId, itemIdx, seq, answerId, payload }`, with any payload: their own
+   proposal or a teammate's. It is final. Acks: `accepted`, `dup` (the team had already
+   answered), `not_captain` (the armband moved: read `match:teams`), `late`, `wrong_phase`.
+   The room gets `match:team_locked { itemIdx, team, byUserId }` (show "locked" on that
+   team's side of the screen; it never says what), the teammates get
+   `match:team_answer { itemIdx, team, byUserId, payload }` (show the locked answer and close
+   the input), and `match:answer_count { answered, total }` counts sides.
+5. The question closes when both sides have locked, or when the time is up. A lock sent in the
+   last moment still counts within LOCKED, as any answer does.
+6. `match:reveal` with `perTeam[]` (each side's answer: `byUserId`, `auto`, `payload`,
+   `isCorrect`, `ms`, `points`, `streak`) and `perPlayer[]` (what every player proposed and
+   whether it was right; `points` is always 0). `auto: true` means nobody locked and the server
+   sent the most proposed answer: say so ("sent for you"). `byUserId: null` with
+   `payload: null` is a side that had nothing to send. This is the screen for "Ahmed had it":
+   a member whose proposal was right while the team's answer was wrong is visible here.
+7. Every five questions `match:leaderboard { standings, teams }`; at the end
+   `match:podium { standings, teams, awards, xp }`. Draw the team table from `teams`; every
+   member's `standings[]` row carries the team's `score` and `rank`. Both `rank: 1` is a draw.
+   Awards are per player: `team_brain` (most right proposals), `unheard` (right while the
+   team's answer was not) and `sharpshooter` (percent of right proposals).
+
+**What changes during a match.**
+- `match:teams { teams }` replaces the table: the armband moved, somebody joined late, or the
+  host promoted or demoted somebody. The lock button belongs to whoever `captainId` names now.
+- A captain whose connection drops, or who leaves the app while the question is open, passes
+  the armband to the next connected teammate at once and does not get it back by returning.
+- A member who leaves the app during an open question, before the team has answered, loses
+  their say on it (`match:left_app` with `forfeited: true`, as in every mode); their proposal
+  disappears for the teammates (`match:team_suggestion` with `payload: null`).
+- A player who joins late, or a spectator the host promotes, is put on the side with fewer
+  players (`team` on `match:player_joined` / `match:role_changed`, then `match:teams`).
+- Spectators see the question, both `match:team_locked` marks and the reveal, and no proposal.
+- The snapshot (`room:join`, `match:resync`) has the table and, for the caller's own side
+  only, what was proposed and locked: `myTeam`, `teamsLocked`, `teamSuggestions`,
+  `teamAnswer`, and `teamReveal` during REVEAL. `myAnswer` is always null in a Teams match.
+- The host line `mood` may be `team_correct`, `team_both`, `team_podium` or `draw` beside the
+  common ones; the text already names the team.
+
+**Private team voice.** While `QUESTION` is open each team must hear only itself; from `LOCKED`
+on the whole room is one call again. The server does not move anybody between calls: each
+client restricts who may subscribe to its own microphone, and the LiveKit server enforces that
+for the tracks this client publishes, so a team's talk cannot be pulled by a client of the
+other side. With `livekit_client` (2.13), where the participant identity is the userId:
+
+```dart
+// match:phase QUESTION in a Teams match, for a player on a side
+room.localParticipant?.setTrackSubscriptionPermissions(
+  allParticipantsAllowed: false,
+  trackPermissions: [
+    for (final userId in myTeam.members.where((id) => id != me))
+      ParticipantTrackPermission(userId, true, null),
+    // Everyone else keeps the camera and loses the microphone.
+    for (final userId in everyoneElseInTheCall)
+      ParticipantTrackPermission(userId, false, cameraTrackSids),
+  ],
+);
+
+// every other phase, match:podium, a match that ended or was aborted, leaving the room
+room.localParticipant?.setTrackSubscriptionPermissions(allParticipantsAllowed: true);
+```
+
+- `cameraTrackSids` are the sids of the local camera publications (an empty list, or leaving
+  those participants out, when there is no camera). Permissions given per track do not cover
+  a track published later: send the permissions again after publishing the camera.
+- Send them again on `match:teams` and on `media:participant` (somebody joined the call) while
+  a question is open, and after the call reconnects (the SDK does not keep them across a new
+  connection). `myTeam.members` comes from the table in step 1.
+- Spectators publish nothing and are in nobody's list of teammates, so they hear neither team
+  during a question. A player who is not on a side yet (none should exist after the start)
+  opens their microphone to nobody.
+- The host character's lines are played from `audioUrl` by each app, not through the call, so
+  they are not affected.
+- Tell the players: a small "team only" mark on the microphone while the huddle is on.
 
 ## 9. Audio/video
 
@@ -1549,7 +1687,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
-| v0.33 (current) | Aflam (section 8.1), shown only while `aflam` is `true`: sides taken in the lobby with `room:team`; a game started with no quiz; the six titles and a typed title for the side that picks; the title on the actor's and the pickers' screens and on no other before the result; the actor's tile large and wide, their microphone off for the turn; typed guesses, «صح» and «باس»; the hint strip; the host's correction redrawing the result; the picking side's audio not played to the acting side during `AFLAM_PICK`; the right screen for each part after a reconnect; the podium by side (`test/e2e/socket-aflam.e2e-spec.ts`). |
+| v0.34 (current) | Teams (section 8.2), shown only while `team_play` is `true`: two panels and a bench in the lobby (`room:team`, the host's shuffle and clear, the captain's name and hand-over with `room:team_edit`), drawn from `room:teams_changed { teams, teamInfo }`; the huddle (`match:suggest`, teammates' proposals from `match:team_suggestion`); the lock button for the captain only (`match:answer`, `not_captain`); the other side shown as locked without its answer; the reveal with `perTeam` and the members' proposals; the team table from `TeamRow[]`, a draw when both ranks are 1; the armband following `match:teams`; each team's microphone private while QUESTION is open (`test/e2e/socket-teams.e2e-spec.ts`). |
+| v0.33 | Aflam (section 8.1), shown only while `aflam` is `true`: sides taken in the lobby with `room:team`; a game started with no quiz; the six titles and a typed title for the side that picks; the title on the actor's and the pickers' screens and on no other before the result; the actor's tile large and wide, their microphone off for the turn; typed guesses, «صح» and «باس»; the hint strip; the host's correction redrawing the result; the picking side's audio not played to the acting side during `AFLAM_PICK`; the right screen for each part after a reconnect; the podium by side (`test/e2e/socket-aflam.e2e-spec.ts`). |
 | v0.32 | The code of phone sign-in by SMS: every line that says where the code went is worded from `channel` (`sms` or `whatsapp`), read from `phone/countries` before the player asks, from the answer of `phone/start`, and from `params.channel` of `PHONE_CODE_COOLDOWN`; no screen names WhatsApp while the server says `sms`; the code box is a one-time-code field (`test/e2e/phone-auth.e2e-spec.ts`, "the channel"). |
 | v0.24 | Sign in with a phone number: the entry point shows only while `phone_auth` is `true`, next to email, Google and Apple; a country picker from `phone/countries` (every country in production) whose `code` goes as `country`; `phone/start` with the number as typed and a resend countdown from `resendInSeconds` (or `params.seconds` of `PHONE_CODE_COOLDOWN`, whose `params.phone` opens the code screen); `phone/verify` with the E.164 `phone`, the 13+ line and `ageConfirmed: true`; a name asked for when `isNewUser` is `true`; a guest carried over with its bearer and `guestUserId`; `user.phone` shown and `user.email` `null` in the profile; every code of section 3.1 handled (`test/e2e/phone-auth.e2e-spec.ts`). |
 | v0.27 | Topics at parties: the party picker lists topics (`tag=party`); the level picker is shown for them and its choice goes into `settings.nextDifficulty`, so a round of a topic is of that level and a rematch keeps it; a topic's picture question shows its picture and credit; `me/bank-progress` refreshed after a match (`test/e2e/quiz-bank.e2e-spec.ts`, `socket-match`). |
@@ -1580,17 +1719,18 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 |---|---|---|
 | `UNAUTHORIZED`, `RATE_LIMITED`, `BAD_REQUEST` | sockets | not authenticated (wait for `hello`), per-socket bucket exceeded, invalid payload |
 | `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_UNAVAILABLE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`, `MODE_NOT_APPLICABLE` | rooms | host-only action (also `match:next` / `match:override`), invite needed, a block stands with someone in the room (either side; say only that the room cannot be joined), capacity reached, a match already runs, nobody connected (party: no player besides the referee), mode not valid for the quiz format |
-| `MODE_LIVE_ONLY` | solo plays | the mode (party) is only played in a room |
+| `MODE_LIVE_ONLY` | solo plays | the mode (party, Teams) is only played in a room |
 | `BANK_ROUND_MISMATCH` | solo plays | a play of a question bank answers more questions than a round holds (`params.max`) |
 | `ROOMS_OFF`, `SHOWDOWN_OFF`, `LIVEKIT_OFF`, `MODE_BUILDER_OFF`, `FEATURE_UNAVAILABLE` | flags / config | feature disabled; hide the entry point |
 | `AFLAM_OFF`, `AFLAM_NEEDS_VIDEO`, `AFLAM_TEAMS` | Aflam (section 8.1) | the flag is off (hide the mode; re-read `feature-flags`); the room has no video; a side has fewer than two connected players |
+| `TEAMS_OFF`, `TEAM_EMPTY`, `NOT_CAPTAIN` | Teams (section 8.2) | the flag is off (hide the mode; re-read `feature-flags`); a side has no connected player; only that side's captain or the host may name the side or hand its armband over |
 | `ROOM_SIZE_PLAN`, `AI_DRAFT_QUOTA`, `PAYMENTS_OFF` | plan | needs Pro, or checkout is not open yet |
 | `CHECKOUT_TARGET_REQUIRED`, `PLAN_NOT_FOUND`, `PASS_NOT_FOUND`, `NO_ACTIVE_SUBSCRIPTION`, `MANAGE_IN_STORE` | subscription | send `planSlug` or `passSlug`; unknown plan; unknown day pass; nothing to cancel; cancel in the store |
 | `GUEST_RESTRICTED`, `PUBLISH_QUOTA`, `INVALID_DOCUMENT`, `INVALID_MODE`, `COLLABORATOR_LIMIT` | studio | sign in to publish; monthly limit; validation `errors[]`; max 10 collaborators |
 | `PRIVATE_QUIZ_CAP`, `QUIZ_CURATED`, `QUIZ_MODERATED` | private packs | 50 private packs kept; a picked quiz cannot go private; a moderated quiz keeps its status |
 | `BINGO_CARD_REQUIRED`, `BINGO_POOL_TOO_SMALL`, `MODE_NOT_BINGO` | Bingo | deal a card first; pool under 2×2; wrong mode |
 | `DISPUTE_LIMIT`, `NOT_TYPED` | referee | 20 per day; only typed items |
-| `CONTENT_POLICY` | studio, AI helpers | section 11.6: the text breaks a content rule; `errors[]` says where (`rule`, `code`, `path`, `itemId?`, `term?`) |
+| `CONTENT_POLICY` | studio, AI helpers, team names | section 11.6: the text breaks a content rule; `errors[]` says where (`rule`, `code`, `path`, `itemId?`, `term?`) |
 | `AI_UNAVAILABLE`, `SPEECH_UNAVAILABLE` | AI / speech | provider off or down; show the manual path |
 | `AI_PACKS_OFF`, `AI_PACK_PENDING`, `PACK_NOT_FOUND`, `QUIZ_NOT_IN_PACK`, `CATEGORY_NOT_FOUND` | AI packs | flag off (hide the entry point); a pack is already being built (show it); not yours or expired; feedback for a quiz outside the pack; unknown `categoryId` |
 | `INVALID_ROOM_SETTINGS`, `PUBLIC_ROOMS_OFF`, `CANNOT_KICK_SELF`, `JOIN_ROOM_FIRST`, `INVITE_EXPIRED`, `MATCH_NOT_FOUND`, `QUIZ_HAS_NO_ITEMS` | rooms and matches | settings `errors[]`; public rooms off; host kicked themselves; invite from outside the room; dead invite or friend link; unknown match; quiz without items |

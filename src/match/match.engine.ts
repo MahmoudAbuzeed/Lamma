@@ -25,7 +25,13 @@ import { MediaService } from '../media/media.service';
 import { TtsService } from '../tts/tts.service';
 import { AiService } from '../ai/ai.service';
 import { RoomService } from '../room/room.service';
-import { ModeRules, isTable, type PartyFlow } from '../mode/mode-rules';
+import {
+  ModeRules,
+  TEAM_PLAY_FLAG,
+  isTable,
+  isTeamPlay,
+  type PartyFlow,
+} from '../mode/mode-rules';
 import {
   applyDifficulty,
   isDifficultyChoice,
@@ -57,6 +63,8 @@ import { countLiveRound, playersSeen } from '../quiz/quiz-bank.service';
 import { MatchState, tallyVotes } from './match-state';
 import { AflamEngine, type AflamActorJob } from './aflam/aflam.engine';
 import { aflamTitles } from './aflam/aflam-titles';
+import { TeamPlayEngine } from './team-play/team-play.engine';
+import type { TeamRow } from './team-play/team-play.types';
 import {
   PEER_FEED_MAX_PLAYERS,
   sampleItems,
@@ -144,7 +152,8 @@ export type AnswerStatus =
   | 'locked'
   | 'not_player'
   | 'beaten'
-  | 'bad_wager';
+  | 'bad_wager'
+  | 'not_captain';
 
 /** One player's answer as the others see it before the reveal: no verdict. */
 export interface PeerAnswer {
@@ -199,6 +208,8 @@ export class MatchEngine {
   private botUserId: string | null = null;
   /** The phases of a match that plays no quiz (the `aflam` mode). */
   readonly aflam: AflamEngine;
+  /** What a team does instead of a player in a match two teams answer together. */
+  readonly teamPlay: TeamPlayEngine;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -238,6 +249,18 @@ export class MatchEngine {
         ),
       abort: (ctx) => this.abort(ctx),
       finished: (matchId, results) => this.runFinishHooks(matchId, results),
+    });
+    this.teamPlay = new TeamPlayEngine({
+      redis: this.redis.client,
+      state: this.state,
+      rooms: this.rooms,
+      emit: (ctx, event, payload) => this.emit(ctx, event, payload),
+      emitTo: (ctx, userIds, event, payload) =>
+        this.emitTo(ctx, userIds, event, payload),
+      lock: (ctx, expectedSeq) => this.enterLocked(ctx, expectedSeq),
+      itemTimeMs: (rules, itemCount) => this.itemTimeMs(rules, itemCount),
+      itemAt: (ctx, idx) => this.itemAt(ctx, idx),
+      docAt: (ctx, idx) => this.docAt(ctx, idx),
     });
     this.queues.worker<
       AdvanceJob | BotJob | CheckJob | RematchJob | AflamActorJob
@@ -618,6 +641,19 @@ export class MatchEngine {
     };
   }
 
+  /** The standings and the team table of a running match, whoever scores in it. */
+  private async board(
+    ctx: MatchContext,
+    players: PlayerState[],
+  ): Promise<{
+    standings: Standing[];
+    teams?: Array<{ team: number; score: number; members: string[] }>;
+  }> {
+    return isTeamPlay(ctx.rules)
+      ? this.teamPlay.table(ctx.meta.id, players)
+      : this.standings(players, ctx.rules);
+  }
+
   private bingoSizeOf(ctx: MatchContext): number {
     return ctx.rules.bingo.enabled
       ? bingoSize((ctx.doc.pool ?? []).length, ctx.rules.bingo.size)
@@ -768,6 +804,13 @@ export class MatchEngine {
         throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
       return this.aflam.start(hostUserId, roomId, room, mode, modeRules, opts);
     }
+    const teamPlay = isTeamPlay(modeRules);
+    if (teamPlay) {
+      if (!this.flags.isExplicitlyEnabled(TEAM_PLAY_FLAG))
+        throw new ForbiddenException(coded('TEAMS_OFF'));
+      if (kind !== 'ROOM')
+        throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
+    }
     if (!opts.quizId)
       throw new BadRequestException(
         coded('BAD_REQUEST', undefined, { details: ['quizId is required'] }),
@@ -892,15 +935,25 @@ export class MatchEngine {
     const connected = new Set(
       await this.redis.client.smembers(`room:${roomId}:connected`),
     );
+    // Two teams that answer together sit as the lobby placed them.
+    const seats = teamPlay
+      ? await this.teamPlay.seats(
+          roomId,
+          members.map((m) => m.userId),
+          connected,
+        )
+      : null;
     const players: PlayerState[] = members.map((m, i) => ({
       userId: m.userId,
       name: m.user.name,
       avatarUrl: m.user.avatarUrl,
       // The party referee keeps a seat (host checks, presence) but never scores.
       role: !hostPlays && m.userId === hostUserId ? 'SPECTATOR' : 'PLAYER',
-      team: rules.team.enabled
-        ? i % Math.max(2, Math.ceil(members.length / rules.team.size))
-        : null,
+      team: seats
+        ? seats.teams[m.userId]
+        : rules.team.enabled
+          ? i % Math.max(2, Math.ceil(members.length / rules.team.size))
+          : null,
       connected: connected.has(m.userId),
       isBot: false,
       joinedAtItem: 0,
@@ -1004,6 +1057,7 @@ export class MatchEngine {
     };
     if (bingoSz) for (const p of players) this.dealCard(ctx, p, bingoSz);
     await this.state.create(ctx, players);
+    if (seats) await this.teamPlay.begin(match.id, roomId, seats);
     if (bankRound) await this.noteDealt(roomId, quiz.id, itemOrder);
     await this.rooms.setCurrentMatch(roomId, match.id);
     await this.rooms.setStatus(roomId, 'IN_MATCH');
@@ -1028,6 +1082,9 @@ export class MatchEngine {
           serverNow: Date.now(),
         });
     for (const p of players) if (p.card && !p.isBot) this.sendCard(ctx, p);
+    const opening = seats
+      ? this.teamPlay.openingTable(seats, players)
+      : this.standings(players, rules);
     await this.emit(ctx, 'match:started', {
       quiz: {
         id: quiz.id,
@@ -1042,7 +1099,8 @@ export class MatchEngine {
       },
       rules,
       difficulty,
-      players: this.standings(players, rules).standings,
+      players: opening.standings,
+      ...(seats && { teams: opening.teams }),
       itemTimeMs: this.itemTimeMs(rules, itemOrder.length),
       hostUserId,
       finale: !!finale,
@@ -1206,6 +1264,11 @@ export class MatchEngine {
       image: ctx.doc.image,
       mapAssetId: ctx.doc.mapAssetId,
     });
+    if (isTeamPlay(ctx.rules))
+      await this.teamPlay.openItem(
+        ctx,
+        players.map((p) => ({ ...p, lockedOut: false })),
+      );
   }
 
   private async enterQuestion(
@@ -1248,6 +1311,8 @@ export class MatchEngine {
         `${ctx.meta.id}-bot-${p.userId}-${ctx.meta.itemIdx}`,
       );
     }
+    // A question asked again after a pause may have both answers already.
+    if (isTeamPlay(ctx.rules)) await this.teamPlay.closeIfDone(ctx, players);
     return seq;
   }
 
@@ -1277,6 +1342,7 @@ export class MatchEngine {
     if (!seq) return;
     const idx = ctx.meta.itemIdx;
     const item = this.itemAt(ctx, idx);
+    if (isTeamPlay(ctx.rules)) return this.revealTeams(ctx, idx, item);
     const consumesPick =
       ctx.rules.party.enabled && !this.isFinaleItem(ctx, idx);
     const [answers, players] = await Promise.all([
@@ -1338,6 +1404,48 @@ export class MatchEngine {
         });
       else if (star) await this.hostSay(ctx, 'correct', { name: star.name });
     }
+  }
+
+  /** REVEAL of a match two teams answer together: each side's one answer. */
+  private async revealTeams(ctx: MatchContext, idx: number, item: Item) {
+    const players = await this.state.players(ctx.meta.id);
+    await this.teamPlay.settle(ctx, idx, players);
+    const { perTeam, perPlayer, answers } = await this.teamPlay.revealRows(
+      ctx,
+      idx,
+      players,
+    );
+    await this.emit(ctx, 'match:reveal', {
+      itemIdx: idx,
+      correct: revealFor(item),
+      explanation: item.explanation ?? null,
+      perPlayer,
+      perTeam,
+    });
+    // One row per side, under whoever locked it.
+    const rows = Object.values(answers).map((a) => ({
+      id: a.answerId,
+      matchId: ctx.meta.id,
+      userId: a.by,
+      itemIdx: idx,
+      payload: a.payload as Prisma.InputJsonValue,
+      isCorrect: a.isCorrect,
+      latencyMs: a.serverMs,
+      points: a.points,
+      streakAtTime: a.streakAfter,
+    }));
+    if (rows.length)
+      await this.prisma.answer.createMany({ data: rows, skipDuplicates: true });
+
+    const right = perTeam.filter((row) => row.isCorrect);
+    if (!right.length) return this.hostSay(ctx, 'nobody');
+    if (right.length > 1) return this.hostSay(ctx, 'team_both');
+    const { teams } = await this.teamPlay.table(ctx.meta.id, players);
+    const side = teams.find((row) => row.team === right[0].team);
+    if (side)
+      await this.hostSay(ctx, 'team_correct', {
+        name: this.teamPlay.nameOf(side, toLocale(ctx.meta.lang)),
+      });
   }
 
   /** The value a player who stays silent on a main item spends. */
@@ -1406,13 +1514,20 @@ export class MatchEngine {
     );
     if (!seq) return;
     const players = await this.state.players(ctx.meta.id);
-    const { standings, teams } = this.standings(players, ctx.rules);
+    const { standings, teams } = await this.board(ctx, players);
     await this.emit(ctx, 'match:leaderboard', {
       standings,
       teams: teams ?? null,
       roundIdx: ctx.meta.roundIdx,
     });
-    if (standings[0])
+    if (isTeamPlay(ctx.rules)) {
+      const leader = (teams as TeamRow[]).filter((row) => row.rank === 1);
+      // Level teams have no leader to name.
+      if (leader.length === 1)
+        await this.hostSay(ctx, 'leaderboard', {
+          leader: this.teamPlay.nameOf(leader[0], toLocale(ctx.meta.lang)),
+        });
+    } else if (standings[0])
       await this.hostSay(ctx, 'leaderboard', { leader: standings[0].name });
   }
 
@@ -1564,18 +1679,34 @@ export class MatchEngine {
     );
     if (!seq) return;
     const players = await this.state.players(ctx.meta.id);
-    const { standings, teams } = this.standings(players, ctx.rules);
-    const answers = await this.prisma.answer.findMany({
-      where: { matchId: ctx.meta.id },
-      select: { userId: true, isCorrect: true, latencyMs: true },
-    });
-    const awards = this.awards(players, answers);
+    const teamPlay = isTeamPlay(ctx.rules);
+    const { standings, teams } = await this.board(ctx, players);
+    const answers = teamPlay
+      ? []
+      : await this.prisma.answer.findMany({
+          where: { matchId: ctx.meta.id },
+          select: { userId: true, isCorrect: true, latencyMs: true },
+        });
+    const awards = teamPlay
+      ? await this.teamPlay.awards(ctx, players)
+      : this.awards(players, answers);
+    // A member of a team finishes with what the team made.
+    const teamBest = teamPlay
+      ? await this.teamPlay.bestStreaks(ctx.meta.id)
+      : null;
+    const made = new Map(standings.map((s) => [s.userId, s.score]));
     const xpBy = new Map<string, number>();
     for (const p of players)
       if (p.role === 'PLAYER' && !p.isBot)
         xpBy.set(
           p.userId,
-          Math.min(200, Math.max(5, Math.round(p.score / 50))),
+          Math.min(
+            200,
+            Math.max(
+              5,
+              Math.round((teamPlay ? (made.get(p.userId) ?? 0) : p.score) / 50),
+            ),
+          ),
         );
 
     await this.prisma.$transaction([
@@ -1585,8 +1716,9 @@ export class MatchEngine {
           data: {
             finalScore: s.score,
             finalRank: s.rank,
-            bestStreak:
-              players.find((p) => p.userId === s.userId)?.bestStreak ?? 0,
+            bestStreak: teamBest
+              ? (teamBest[s.team ?? -1] ?? 0)
+              : (players.find((p) => p.userId === s.userId)?.bestStreak ?? 0),
             xpAwarded: xpBy.get(s.userId) ?? 0,
           },
         }),
@@ -1627,12 +1759,21 @@ export class MatchEngine {
       recapPending: this.ai.isAvailable(),
     });
     await this.scheduleRematch(ctx);
-    if (standings[0])
-      await this.hostSay(ctx, 'podium', { winner: standings[0].name });
-    if (standings.length > 2)
-      await this.hostSay(ctx, 'last_place', {
-        name: standings[standings.length - 1].name,
-      });
+    if (teamPlay) {
+      const first = (teams as TeamRow[]).filter((row) => row.rank === 1);
+      if (first.length === 1)
+        await this.hostSay(ctx, 'team_podium', {
+          winner: this.teamPlay.nameOf(first[0], toLocale(ctx.meta.lang)),
+        });
+      else await this.hostSay(ctx, 'draw');
+    } else {
+      if (standings[0])
+        await this.hostSay(ctx, 'podium', { winner: standings[0].name });
+      if (standings.length > 2)
+        await this.hostSay(ctx, 'last_place', {
+          name: standings[standings.length - 1].name,
+        });
+    }
     if (this.ai.isAvailable())
       await this.queues.add(
         QUEUES.RECAP,
@@ -1806,6 +1947,17 @@ export class MatchEngine {
       Date.now() - qStart - Math.min(rttMs / 2, 150),
     );
     if (serverMs > itemTimeMs + PHASE_MS.LOCKED) return { status: 'late' };
+    if (isTeamPlay(ctx.rules))
+      return this.teamPlay.answer(
+        ctx,
+        player,
+        {
+          itemIdx: dto.itemIdx,
+          answerId: dto.answerId,
+          payload: dto.payload,
+        },
+        serverMs,
+      );
 
     const party = ctx.rules.party.enabled;
     const table = isTable(ctx.rules);
@@ -2097,7 +2249,14 @@ export class MatchEngine {
     );
     if (dto.focused && Date.now() - awayMs < qStart)
       return result(await noted());
-    if (await this.state.answerRaw(matchId, m.itemIdx, userId))
+    const teamPlay = isTeamPlay(ctx.rules);
+    // Nothing is left to protect once the answer is in: the player's own, or
+    // their team's.
+    if (
+      teamPlay
+        ? await this.teamPlay.hasAnswered(ctx, player)
+        : await this.state.answerRaw(matchId, m.itemIdx, userId)
+    )
       return result(await noted());
     if (!(await this.state.markLeftApp(matchId, m.itemIdx, userId)))
       return result(true);
@@ -2120,6 +2279,13 @@ export class MatchEngine {
       userId,
       forfeited: !party,
     });
+    if (teamPlay) {
+      // Their proposal no longer counts, and a captain cannot lock from outside.
+      await this.teamPlay.forget(ctx, userId);
+      await this.teamPlay.handover(ctx, userId);
+      await this.teamPlay.closeIfDone(ctx);
+      return result(true);
+    }
     if (!party) {
       const [players, answers] = await Promise.all([
         this.state.players(matchId),
@@ -2494,7 +2660,8 @@ export class MatchEngine {
     if (ctx.rules.aflam.enabled) return this.aflam.snapshot(ctx, userId);
     const m = ctx.meta;
     const players = await this.state.players(matchId);
-    const { standings, teams } = this.standings(players, ctx.rules);
+    const teamPlay = isTeamPlay(ctx.rules);
+    const { standings, teams } = await this.board(ctx, players);
     const inItem =
       ['ROUND_INTRO', 'QUESTION', 'LOCKED', 'REVEAL'].includes(m.phase) &&
       m.itemIdx >= 0;
@@ -2539,6 +2706,7 @@ export class MatchEngine {
       answered: Object.keys(answers).length,
       ...(table &&
         (await this.tableSnapshot(ctx, players, answers, inItem, me))),
+      ...(teamPlay && (await this.teamPlay.snapshot(ctx, players, me, inItem))),
       picksUsed: Object.values(me?.picks ?? {}),
       myWager: me?.wager ?? 0,
       myLockedOut: me?.lockedOut ?? false,
@@ -2719,6 +2887,11 @@ export class MatchEngine {
       if (seq) await this.state.setPaused(matchId, Date.now(), before);
     }
     if (ctx.rules.aflam.enabled) await this.aflam.onDisconnect(ctx, userId);
+    if (isTeamPlay(ctx.rules)) {
+      await this.teamPlay.handover(ctx, userId);
+      // Their side may have nobody left to wait for.
+      await this.teamPlay.closeIfDone(ctx, players);
+    }
     if (ctx.meta.hostUserId === userId) {
       await this.schedule(
         matchId,
@@ -2801,6 +2974,9 @@ export class MatchEngine {
     }
     if (ctx.rules.aflam.enabled && asPlayer)
       p.team = await this.aflam.seatNewcomer(matchId, userId);
+    const teamPlay = isTeamPlay(ctx.rules);
+    if (teamPlay && asPlayer)
+      p.team = await this.teamPlay.seatNewcomer(ctx, userId);
     await this.state.savePlayer(matchId, p);
     if (asPlayer)
       await this.prisma.matchPlayer.upsert({
@@ -2821,6 +2997,7 @@ export class MatchEngine {
       ...(p.team !== null && { team: p.team }),
       joinedAtItem: p.joinedAtItem,
     });
+    if (teamPlay && asPlayer) await this.teamPlay.announce(ctx);
   }
 
   private async scheduleRematch(ctx: MatchContext) {
@@ -2931,6 +3108,8 @@ export class MatchEngine {
       }
       if (ctx.rules.aflam.enabled && existing.team === null)
         existing.team = await this.aflam.seatNewcomer(matchId, userId);
+      if (isTeamPlay(ctx.rules) && existing.team === null)
+        existing.team = await this.teamPlay.seatNewcomer(ctx, userId);
       await this.prisma.matchPlayer.upsert({
         where: { matchId_userId: { matchId, userId } },
         update: {},
@@ -2949,6 +3128,11 @@ export class MatchEngine {
       ...(existing.team !== null && { team: existing.team }),
       joinedAtItem: existing.joinedAtItem,
     });
+    if (isTeamPlay(ctx.rules)) {
+      // A captain who stopped playing passes the armband; the table follows.
+      if (role === 'SPECTATOR') await this.teamPlay.handover(ctx, userId);
+      await this.teamPlay.announce(ctx);
+    }
   }
 
   /** The room handed its host role over; the match follows at once. */
@@ -3136,14 +3320,25 @@ export class MatchEngine {
     });
     const quiz = match?.quiz;
     if (!match || !quiz || !this.ai.isAvailable()) return;
-    const summary = match.players
-      .filter((p) => !p.isBot)
-      .sort((a, b) => (a.finalRank ?? 99) - (b.finalRank ?? 99))
-      .map(
-        (p) =>
-          `${p.finalRank}. ${p.user.name}: ${p.finalScore} pts, best streak ${p.bestStreak}`,
-      )
-      .join('\n');
+    const lang = match.room?.lang ?? quiz.lang;
+    const ctx = await this.state.context(match.id);
+    const summary =
+      ctx && isTeamPlay(ctx.rules)
+        ? await this.teamPlay.recapLines(
+            match.id,
+            match.players
+              .filter((p) => !p.isBot)
+              .map((p) => ({ team: p.team, name: p.user.name })),
+            toLocale(lang),
+          )
+        : match.players
+            .filter((p) => !p.isBot)
+            .sort((a, b) => (a.finalRank ?? 99) - (b.finalRank ?? 99))
+            .map(
+              (p) =>
+                `${p.finalRank}. ${p.user.name}: ${p.finalScore} pts, best streak ${p.bestStreak}`,
+            )
+            .join('\n');
     try {
       const { data } = await this.ai.generateJson<{
         recap: string;
@@ -3151,7 +3346,7 @@ export class MatchEngine {
       }>({
         purpose: 'match_recap',
         system: RECAP_SYSTEM,
-        user: `Locale: ${localeLabel(match.room?.lang ?? quiz.lang)}\nQuiz: ${quiz.title}\nResults:\n${summary}`,
+        user: `Locale: ${localeLabel(lang)}\nQuiz: ${quiz.title}\nResults:\n${summary}`,
         tier: 'light',
         maxTokens: 400,
         temperature: 0.8,

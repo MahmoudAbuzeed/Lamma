@@ -84,6 +84,8 @@ function setup() {
     markConnected: jest.fn().mockResolvedValue(undefined),
     onMemberGoneDuringRematch: jest.fn().mockResolvedValue(null),
     setTeam: jest.fn().mockResolvedValue({ u1: 0 }),
+    arrangeTeams: jest.fn().mockResolvedValue({ teams: {}, teamInfo: [] }),
+    editTeam: jest.fn().mockResolvedValue({ teams: { u1: 0 }, teamInfo: [] }),
   };
   const aflam = {
     suggest: jest.fn().mockResolvedValue({
@@ -97,8 +99,12 @@ function setup() {
     pass: jest.fn().mockResolvedValue({ status: 'ok' }),
     override: jest.fn().mockResolvedValue({ status: 'ok', scores: [1, 0] }),
   };
+  const teamPlay = {
+    suggest: jest.fn().mockResolvedValue({ status: 'accepted' }),
+  };
   const engine = {
     aflam,
+    teamPlay,
     start: jest.fn().mockResolvedValue({ matchId: 'm1' }),
     answer: jest.fn().mockResolvedValue({ status: 'accepted', serverMs: 10 }),
     buzz: jest.fn().mockResolvedValue({ status: 'won' }),
@@ -815,6 +821,84 @@ describe('GameGateway room handlers', () => {
     ).toBe('NOT_HOST');
   });
 
+  it('room:teams lets the host shuffle or clear the sides', async () => {
+    const k = setup();
+    const s = await connect(k);
+    for (const body of [undefined, {}, { roomId: 'room-1' }, { action: 'x' }])
+      expect(errCode(await k.gw.teams(s as any, body as any))).toBe(
+        'BAD_REQUEST',
+      );
+    expect(
+      await k.gw.teams(s as any, { roomId: 'room-1', action: 'shuffle' }),
+    ).toEqual({ ok: true, teams: {}, teamInfo: [] });
+    expect(k.rooms.arrangeTeams).toHaveBeenCalledWith(
+      'u1',
+      'room-1',
+      'shuffle',
+    );
+    k.rooms.arrangeTeams.mockRejectedValue(
+      new ForbiddenException(coded('NOT_HOST')),
+    );
+    expect(
+      errCode(
+        await k.gw.teams(s as any, { roomId: 'room-1', action: 'clear' }),
+      ),
+    ).toBe('NOT_HOST');
+  });
+
+  it('room:team_edit names a side or hands its armband over', async () => {
+    const k = setup();
+    const s = await connect(k);
+    for (const body of [
+      undefined,
+      { roomId: 'room-1', team: 0 },
+      { roomId: 'room-1', name: 'x' },
+      { team: 0, name: 'x' },
+      { roomId: 'room-1', team: 0, name: 7 },
+    ])
+      expect(errCode(await k.gw.teamEdit(s as any, body as any))).toBe(
+        'BAD_REQUEST',
+      );
+    expect(k.rooms.editTeam).not.toHaveBeenCalled();
+    expect(
+      await k.gw.teamEdit(s as any, {
+        roomId: 'room-1',
+        team: 0,
+        name: 'النسور',
+      }),
+    ).toEqual({ ok: true, teams: { u1: 0 }, teamInfo: [] });
+    expect(k.rooms.editTeam).toHaveBeenLastCalledWith('u1', 'room-1', 0, {
+      name: 'النسور',
+    });
+    // A null name asks for the default again.
+    await k.gw.teamEdit(s as any, {
+      roomId: 'room-1',
+      team: 1,
+      name: null,
+      captainId: 'u2',
+    });
+    expect(k.rooms.editTeam).toHaveBeenLastCalledWith('u1', 'room-1', 1, {
+      name: null,
+      captainId: 'u2',
+    });
+    await k.gw.teamEdit(s as any, {
+      roomId: 'room-1',
+      team: 1,
+      captainId: 'u3',
+    });
+    expect(k.rooms.editTeam).toHaveBeenLastCalledWith('u1', 'room-1', 1, {
+      captainId: 'u3',
+    });
+    k.rooms.editTeam.mockRejectedValue(
+      new ForbiddenException(coded('NOT_CAPTAIN')),
+    );
+    expect(
+      errCode(
+        await k.gw.teamEdit(s as any, { roomId: 'room-1', team: 0, name: 'x' }),
+      ),
+    ).toBe('NOT_CAPTAIN');
+  });
+
   it('room:leave hands a running match to the new room host at once', async () => {
     const k = setup();
     k.rooms.currentMatchId.mockResolvedValue('m1');
@@ -885,6 +969,51 @@ describe('GameGateway match and showdown handlers', () => {
       'matchId, itemIdx, seq, answerId, payload required',
     ]);
     expect(k.engine.answer).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['no body', undefined],
+    ['no matchId', { ...good, matchId: '' }],
+    ['a string itemIdx', { ...good, itemIdx: '0' }],
+    ['no seq', { ...good, seq: undefined }],
+    ['no payload', { ...good, payload: undefined }],
+    ['a payload that is no object', { ...good, payload: 'x' }],
+    [
+      'a payload beyond any answer',
+      { ...good, payload: { text: 'x'.repeat(2100) } },
+    ],
+  ])('match:suggest rejects %s', async (_l, body) => {
+    const k = setup();
+    const s = await connect(k);
+    const ack: any = await k.gw.suggest(s as any, body as any);
+    expect(errCode(ack)).toBe('BAD_REQUEST');
+    expect(k.engine.teamPlay.suggest).not.toHaveBeenCalled();
+  });
+
+  it('match:suggest forwards a proposal or its withdrawal, in the answers’ bucket', async () => {
+    const now = 1_700_000_000_000;
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(now);
+    const k = setup();
+    const s = await connect(k);
+    expect(await k.gw.suggest(s as any, good)).toEqual({
+      ok: true,
+      status: 'accepted',
+    });
+    expect(k.engine.teamPlay.suggest).toHaveBeenLastCalledWith(
+      'm1',
+      'u1',
+      { itemIdx: 0, seq: 3, payload: { optionId: 'x' } },
+      0,
+    );
+    await k.gw.suggest(s as any, { ...good, payload: null });
+    expect(k.engine.teamPlay.suggest.mock.calls[1][2].payload).toBe(null);
+    for (let i = 0; i < 3; i++) await k.gw.suggest(s as any, good);
+    expect(errCode(await k.gw.suggest(s as any, good))).toBe('RATE_LIMITED');
+    clock.mockReturnValue(now + 1000);
+    k.engine.teamPlay.suggest.mockRejectedValue(
+      new NotFoundException(coded('MATCH_NOT_FOUND')),
+    );
+    expect(errCode(await k.gw.suggest(s as any, good))).toBe('MATCH_NOT_FOUND');
   });
 
   it('match:answer forwards the answer, truncating the answerId to 64 chars', async () => {

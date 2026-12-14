@@ -106,6 +106,12 @@ export const modes = defineMessages({
     ar: 'نقاط ثقة من 1 إلى عدد الأسئلة، والمضيف هو الحكم، وسؤال حسم بالرهان في النهاية.',
     en: 'Confidence points 1..N, a referee host and a wagered finale.',
   },
+  'teams.name': { 'ar-EG': 'فريقين', ar: 'فريقان', en: 'Teams' },
+  'teams.description': {
+    'ar-EG': 'فريقين: كل واحد يقترح إجابة، والكابتن يثبّت إجابة الفريق.',
+    ar: 'فريقان: يقترح كل لاعب إجابة، ويثبّت القائد إجابة الفريق.',
+    en: 'Two teams: everyone suggests, the captain locks one answer for the team.',
+  },
   'aflam.name': { 'ar-EG': 'أفلام', ar: 'أفلام', en: 'Aflam' },
   'aflam.description': {
     'ar-EG': 'فريقين: مثّل الفيلم قدام الكاميرا من غير ولا كلمة وفريقك يخمّن.',

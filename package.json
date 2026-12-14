@@ -175,6 +175,9 @@
       "./src/match/aflam/aflam-turns.ts": {
         "lines": 90
       },
+      "./src/match/team-play/team-play.ts": {
+        "lines": 90
+      },
       "./src/scoring/scoring.ts": {
         "lines": 90
       },

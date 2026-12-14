@@ -15,7 +15,13 @@ export type HostMoment =
   | 'nobody'
   | 'leaderboard'
   | 'podium'
-  | 'last_place';
+  | 'last_place'
+  // A match two teams answer together: `{name}` and `{winner}` are team names,
+  // which may be plural or carry an article, so no line addresses one.
+  | 'team_correct'
+  | 'team_both'
+  | 'team_podium'
+  | 'draw';
 
 export const HOST_LINES: Record<Locale, Record<HostMoment, string[]>> = {
   'ar-EG': {
@@ -54,6 +60,22 @@ export const HOST_LINES: Record<Locale, Record<HostMoment, string[]>> = {
       '{name}، المرة الجاية الفوز جاي أكيد. يعني أكيد؟',
       'آخر مركز لـ{name}... حد يجيب حاجة ساقعة.',
     ],
+    team_correct: [
+      'الإجابة الصح كانت عند {name}.',
+      'إجابة صح من {name}، برافو.',
+    ],
+    team_both: [
+      'الفريقين جاوبوا صح! المنافسة نار.',
+      'صح من الناحيتين، محدش أحسن من حد.',
+    ],
+    team_podium: [
+      'الفوز من نصيب {winner}! مبروك.',
+      '{winner} في المركز الأول عن جدارة.',
+    ],
+    draw: [
+      'تعادل! ولا فريق قدر يسبق التاني.',
+      'النتيجة تعادل، يبقى لازم جولة تانية.',
+    ],
   },
   ar: {
     start: [
@@ -91,6 +113,22 @@ export const HOST_LINES: Record<Locale, Record<HostMoment, string[]>> = {
       '{name}، الفوز قادم في المرة القادمة بالتأكيد. أليس كذلك؟',
       'المركز الأخير من نصيب {name}... أحضروا شيئًا باردًا.',
     ],
+    team_correct: [
+      'الإجابة الصحيحة كانت عند {name}.',
+      'إجابة صحيحة من {name}.',
+    ],
+    team_both: [
+      'أجاب الفريقان إجابة صحيحة! منافسة قوية.',
+      'إجابة صحيحة من الجانبين.',
+    ],
+    team_podium: [
+      'الفوز من نصيب {winner}! مبارك.',
+      '{winner} في المركز الأول عن جدارة.',
+    ],
+    draw: [
+      'تعادل! لم يتقدّم أي فريق على الآخر.',
+      'انتهت المباراة بالتعادل، فلا بد من جولة أخرى.',
+    ],
   },
   en: {
     start: [
@@ -127,6 +165,16 @@ export const HOST_LINES: Record<Locale, Record<HostMoment, string[]>> = {
     last_place: [
       "{name}, next time you'll win. Probably.",
       'Last place for {name}... get them some water.',
+    ],
+    team_correct: ['{name} got it! Nice.', 'Correct from {name}.'],
+    team_both: ['Both teams got it! This is close.', 'Right on both sides.'],
+    team_podium: [
+      '{winner} wins! Well played.',
+      'First place goes to {winner}.',
+    ],
+    draw: [
+      "It's a draw! Nobody could pull ahead.",
+      'A draw. That calls for another round.',
     ],
   },
 };

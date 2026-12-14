@@ -67,6 +67,21 @@ export const liveErrors = defineMessages({
     ar: 'تحتاج لعبة أفلام إلى غرفة يعمل فيها الفيديو.',
     en: 'Aflam needs a room with video on.',
   },
+  TEAMS_OFF: {
+    'ar-EG': 'لعب الفرق مش متاح دلوقتي.',
+    ar: 'لعب الفرق غير متاح حاليًا.',
+    en: 'Team play is unavailable.',
+  },
+  TEAM_EMPTY: {
+    'ar-EG': 'كل فريق محتاج لاعب واحد على الأقل موجود في الروم.',
+    ar: 'يحتاج كل فريق إلى لاعب واحد على الأقل حاضر في الغرفة.',
+    en: 'Each team needs at least one player who is in the room.',
+  },
+  NOT_CAPTAIN: {
+    'ar-EG': 'الكابتن أو صاحب الروم بس اللي يقدر يعمل كده.',
+    ar: 'هذا متاح لقائد الفريق أو لصاحب الغرفة فقط.',
+    en: 'Only the team captain or the host can do that.',
+  },
   SHOWDOWN_OFF: {
     'ar-EG': 'شو داون مش متاح دلوقتي.',
     ar: 'شو داون غير متاح حاليًا.',

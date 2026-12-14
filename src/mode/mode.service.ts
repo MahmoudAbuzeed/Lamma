@@ -11,6 +11,8 @@ import { JsonSchemaService } from '../common/schema/json-schema.service';
 import {
   AFLAM_MODE_SLUG,
   ModeRules,
+  TEAM_PLAY_FLAG,
+  isTeamPlay,
   mergeRules,
   validateRuleCombination,
 } from './mode-rules';
@@ -59,8 +61,11 @@ export class ModeService {
     });
     // Aflam is shown once its switch is on; `room:start` answers AFLAM_OFF until then.
     const aflam = this.flags.isExplicitlyEnabled('aflam');
+    // The same for the modes two teams answer together: TEAMS_OFF until then.
+    const teamPlay = this.flags.isExplicitlyEnabled(TEAM_PLAY_FLAG);
     return rows
       .filter((m) => aflam || m.slug !== AFLAM_MODE_SLUG)
+      .filter((m) => teamPlay || !isTeamPlay(this.rulesOf(m)))
       .map((m) => localizeMode(m, locale));
   }
 
@@ -102,6 +107,9 @@ export class ModeService {
     const errors = [...schemaErrors, ...comboErrors];
     // Aflam plays no quiz, so no rule set a creator writes can turn it on.
     if (rules.aflam.enabled) errors.push('aflam is an official mode only');
+    // A mode nobody could start is not worth saving.
+    if (isTeamPlay(rules) && !this.flags.isExplicitlyEnabled(TEAM_PLAY_FLAG))
+      errors.push('captain-answer team modes are not available');
     if (errors.length) {
       throw new BadRequestException(
         coded('INVALID_MODE', undefined, { errors }),

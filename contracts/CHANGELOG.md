@@ -3,6 +3,44 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.34.0 (2026-12-14)
+Teams: two teams answer a quiz together. Every member proposes an answer that only teammates
+see, the captain locks the team's one answer, and a team that did not lock is held to what
+most of its members proposed. Additions only, behind the `team_play` flag, which is seeded
+off: until it is turned on the mode is not listed and cannot be started. With the flag off an
+app on 0.33 still receives three new keys, each to be ignored: `teamInfo` in `RoomState` and
+in `room:teams_changed`, and the `team_play` row of `GET /feature-flags`. `room:teams_changed`
+is now also sent when a member who held a side leaves, is kicked or becomes a spectator.
+
+- Mode rules: `team.answer?: 'each' | 'captain'` (`schemas/mode-rules.schema.json`). Missing
+  or `each` is the team rule as it was (players answer alone, a team's score is the sum of its
+  members'). `captain` is a Teams mode: it needs a per-item timer and cannot be combined with
+  wager, buzzer, bingo, sudden death, minefield, party or aflam. A creator may build one only
+  while `team_play` is on (`INVALID_MODE` otherwise).
+- Official mode `teams` (30 seconds per question, every quiz format). `GET /modes` lists Teams
+  modes only while the flag is on; a solo play with one answers 400 `MODE_LIVE_ONLY`.
+- `room:start` and `POST /rooms/{id}/start` with a Teams mode: new codes `TEAMS_OFF` (403) and
+  `TEAM_EMPTY` (400, a side has no connected player); `MODE_NOT_APPLICABLE` for a match that
+  is not a room match. `itemCount` and `itemSeconds` apply as for any mode.
+- New client events: `room:teams` (`shuffle` / `clear`, host), `room:team_edit` (a side's name
+  and captain; new code `NOT_CAPTAIN` 403, and `CONTENT_POLICY` for a name the content rules
+  refuse), `match:suggest`.
+- `match:answer` in a Teams match is the captain's lock: new ack status `not_captain`.
+- New server events: `match:team_suggestion` and `match:team_answer` (to the players of one
+  side only), `match:team_locked`, `match:teams`.
+- `room:teams_changed` and `RoomState` gain `teamInfo: [{ team, name, color, captainId }]`.
+- In a Teams match `match:started` gains `teams: TeamRow[]`; `match:leaderboard.teams`,
+  `match:podium.teams` and the snapshot's `teams` are `TeamRow[]`; `standings[]` carry the
+  team's score, rank and streak; `match:reveal` gains `perTeam[]` and its `perPlayer[]` rows
+  are the members' proposals with no points; `match:answer_count` counts sides;
+  `match:player_joined` and `match:role_changed` carry `team`; the podium's award keys are
+  `team_brain`, `unheard`, `sharpshooter`; `match:host_line.mood` may be `team_correct`,
+  `team_both`, `team_podium` or `draw`. The snapshot gains `myTeam`, `teamsLocked`,
+  `teamSuggestions`, `teamAnswer`, `teamReveal`.
+- The call: the server moves nobody. While QUESTION is open each client hides its microphone
+  from the players of the other side with LiveKit's track subscription permissions.
+- `events.md` has the whole flow under "Teams".
+
 ## 0.33.0 (2026-12-14)
 Aflam («أفلام», film charades over video): a live mode for two sides that plays no quiz.
 Additions only, behind the `aflam` flag, which is seeded off: until it is turned on the mode

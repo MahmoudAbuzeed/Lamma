@@ -496,6 +496,7 @@ describe('RoomService', () => {
 
     it('a member who leaves, is kicked or becomes a spectator has no side any more', async () => {
       await svc.saveTeams(ROOM, { a: 0, b: 1, c: 0, d: 1 });
+      players('d');
       prisma.room.findUnique.mockResolvedValue({
         hostUserId: HOST,
         status: 'LOBBY',
@@ -508,6 +509,227 @@ describe('RoomService', () => {
       prisma.roomMember.count.mockResolvedValue(1);
       await svc.promote(HOST, ROOM, 'd', 'PLAYER');
       expect(await svc.teamsOf(ROOM)).toEqual({ d: 1 });
+      // Each seat that emptied is told to the room, with who leads each side now.
+      const told = realtime.events('room:teams_changed');
+      expect(told).toHaveLength(3);
+      expect(told.at(-1).payload).toMatchObject({
+        teams: { d: 1 },
+        teamInfo: [
+          { team: 0, name: null, color: 'red', captainId: null },
+          { team: 1, name: null, color: 'blue', captainId: 'd' },
+        ],
+      });
+    });
+
+    it('a member with no side leaves without a word about the sides', async () => {
+      prisma.room.findUnique.mockResolvedValue({
+        hostUserId: HOST,
+        status: 'LOBBY',
+        settings: {},
+        visibility: 'PRIVATE',
+      });
+      await svc.leave('a', ROOM);
+      expect(realtime.events('room:teams_changed')).toHaveLength(0);
+    });
+  });
+
+  describe('Teams: names, captains, shuffle', () => {
+    const lobby = (over: Record<string, unknown> = {}) =>
+      prisma.room.findUnique.mockResolvedValue({
+        hostUserId: HOST,
+        status: 'LOBBY',
+        ...over,
+      });
+    const players = (...ids: string[]) =>
+      prisma.roomMember.findMany.mockResolvedValue(
+        ids.map((userId) => ({ userId })),
+      );
+    const seated = async () => {
+      lobby();
+      players(HOST, 'p2', 'p3', 'p4');
+      await svc.saveTeams(ROOM, { [HOST]: 0, p2: 0, p3: 1, p4: 1 });
+    };
+    const code = async (p: Promise<unknown>) =>
+      ((await p.catch((e) => e)) as any).response?.code;
+
+    it('the first member of a side is its captain until the side chooses another', async () => {
+      await seated();
+      const res = await svc.editTeam('p3', ROOM, 1, { captainId: 'p4' });
+      expect(res.teamInfo).toEqual([
+        { team: 0, name: null, color: 'red', captainId: HOST },
+        { team: 1, name: null, color: 'blue', captainId: 'p4' },
+      ]);
+      expect(
+        realtime.events('room:teams_changed').at(-1).payload,
+      ).toMatchObject({ teams: res.teams, teamInfo: res.teamInfo });
+      // The armband is p4's now: p3 may not hand it on, p4 may, the host always.
+      expect(await code(svc.editTeam('p3', ROOM, 1, { captainId: 'p3' }))).toBe(
+        'NOT_CAPTAIN',
+      );
+      await svc.editTeam('p4', ROOM, 1, { captainId: 'p3' });
+      const byHost = await svc.editTeam(HOST, ROOM, 1, { captainId: 'p4' });
+      expect(byHost.teamInfo[1].captainId).toBe('p4');
+      expect(redis.client.expire).toHaveBeenCalledWith(
+        `room:${ROOM}:team-info`,
+        24 * 3600,
+      );
+    });
+
+    it('a captain must be a player of that side', async () => {
+      await seated();
+      for (const captainId of ['p3', 'stranger']) {
+        const err = await svc
+          .editTeam(HOST, ROOM, 0, { captainId })
+          .catch((e) => e);
+        expect(err).toBeInstanceOf(BadRequestException);
+        expect(err.response.details).toEqual([
+          'captainId must be a player of that team',
+        ]);
+      }
+    });
+
+    it('a chosen captain who changes sides or leaves gives way to the first member', async () => {
+      await seated();
+      await svc.editTeam(HOST, ROOM, 0, { captainId: 'p2' });
+      prisma.roomMember.findFirst.mockResolvedValue({ role: 'PLAYER' });
+      const teams = await svc.setTeam('p2', ROOM, 1);
+      expect(teams).toEqual({ [HOST]: 0, p2: 1, p3: 1, p4: 1 });
+      expect(
+        realtime.events('room:teams_changed').at(-1).payload.teamInfo,
+      ).toEqual([
+        { team: 0, name: null, color: 'red', captainId: HOST },
+        { team: 1, name: null, color: 'blue', captainId: 'p2' },
+      ]);
+    });
+
+    it('a side is named by its captain or the host; an empty name is the default again', async () => {
+      await seated();
+      const named = await svc.editTeam(HOST, ROOM, 0, {
+        name: '  النسور   الذهبية ',
+      });
+      expect(named.teamInfo[0].name).toBe('النسور الذهبية');
+      await svc.editTeam('p3', ROOM, 1, { name: 'Night Owls' });
+      expect((await svc.storedTeamInfo(ROOM)).names).toEqual([
+        'النسور الذهبية',
+        'Night Owls',
+      ]);
+      expect(await code(svc.editTeam('p2', ROOM, 0, { name: 'x' }))).toBe(
+        'NOT_CAPTAIN',
+      );
+      expect(await code(svc.editTeam('p4', ROOM, 1, { name: 'x' }))).toBe(
+        'NOT_CAPTAIN',
+      );
+      for (const name of ['', '   ', null]) {
+        await svc.editTeam(HOST, ROOM, 0, { name: 'again' });
+        const cleared = await svc.editTeam(HOST, ROOM, 0, { name });
+        expect(cleared.teamInfo[0].name).toBe(null);
+      }
+    });
+
+    it('a name that is too long or against the content rules is refused and not stored', async () => {
+      await seated();
+      const long = await svc
+        .editTeam(HOST, ROOM, 0, { name: 'x'.repeat(25) })
+        .catch((e) => e);
+      expect(long).toBeInstanceOf(BadRequestException);
+      expect(long.response.details).toEqual([
+        'name must be at most 24 characters',
+      ]);
+      const refused = await svc
+        .editTeam(HOST, ROOM, 0, { name: 'إسرائيل' })
+        .catch((e) => e);
+      expect(refused).toBeInstanceOf(BadRequestException);
+      expect(refused.response.code).toBe('CONTENT_POLICY');
+      // The same rows the studio sends, pointing at the field.
+      expect(refused.response.errors).toEqual([
+        expect.objectContaining({
+          path: 'name',
+          rule: expect.any(String),
+          code: expect.any(String),
+          message: expect.any(String),
+        }),
+      ]);
+      expect((await svc.storedTeamInfo(ROOM)).names).toEqual([null, null]);
+      expect(realtime.events('room:teams_changed')).toHaveLength(0);
+    });
+
+    it('nothing about the sides changes in a closed room, in no room, or while a match runs', async () => {
+      await seated();
+      for (const call of [
+        () => svc.editTeam(HOST, ROOM, 0, { name: 'x' }),
+        () => svc.arrangeTeams(HOST, ROOM, 'shuffle'),
+      ]) {
+        lobby({ status: 'CLOSED' });
+        expect(await code(call())).toBe('ROOM_NOT_FOUND');
+        prisma.room.findUnique.mockResolvedValue(null);
+        expect(await code(call())).toBe('ROOM_NOT_FOUND');
+        lobby();
+        await svc.setCurrentMatch(ROOM, 'm1');
+        expect(await code(call())).toBe('MATCH_RUNNING');
+        await svc.setCurrentMatch(ROOM, null);
+      }
+      expect(
+        await code(svc.editTeam(HOST, ROOM, 2 as any, { name: 'x' })),
+      ).toBe('BAD_REQUEST');
+    });
+
+    it('the host deals everyone a side at random, level or one apart', async () => {
+      lobby();
+      players(HOST, 'p2', 'p3', 'p4', 'p5');
+      await svc.saveTeams(ROOM, { [HOST]: 0, gone: 1 });
+      const res = await svc.arrangeTeams(HOST, ROOM, 'shuffle');
+      expect(Object.keys(res.teams).sort()).toEqual(
+        [HOST, 'p2', 'p3', 'p4', 'p5'].sort(),
+      );
+      const zero = Object.values(res.teams).filter((t) => t === 0).length;
+      expect([2, 3]).toContain(zero);
+      // The sides of members who left are not kept.
+      expect(await svc.teamsOf(ROOM)).toEqual(res.teams);
+      expect(res.teamInfo.map((t) => t.captainId).every(Boolean)).toBe(true);
+      expect(
+        realtime.events('room:teams_changed').at(-1).payload.teams,
+      ).toEqual(res.teams);
+    });
+
+    it('the host takes everyone off their side', async () => {
+      await seated();
+      const res = await svc.arrangeTeams(HOST, ROOM, 'clear');
+      expect(res.teams).toEqual({});
+      expect(res.teamInfo.map((t) => t.captainId)).toEqual([null, null]);
+      expect(await svc.teamsOf(ROOM)).toEqual({});
+    });
+
+    it('only the host arranges the sides, and only in those two ways', async () => {
+      await seated();
+      expect(await code(svc.arrangeTeams('p2', ROOM, 'shuffle'))).toBe(
+        'NOT_HOST',
+      );
+      expect(await code(svc.arrangeTeams(HOST, ROOM, 'sort' as any))).toBe(
+        'BAD_REQUEST',
+      );
+      expect(realtime.events('room:teams_changed')).toHaveLength(0);
+    });
+
+    it('the room state carries both sides’ names and captains', async () => {
+      prisma.room.findUnique.mockResolvedValue(
+        roomRow({
+          members: [
+            member(HOST, 'HOST'),
+            member('p2', 'PLAYER'),
+            member('s1', 'SPECTATOR'),
+          ],
+        }),
+      );
+      await svc.saveTeams(ROOM, { [HOST]: 0, p2: 1, s1: 1 });
+      await redis.client.hset(`room:${ROOM}:team-info`, {
+        'name:1': 'الصقور',
+        'captain:1': 's1',
+      });
+      expect((await svc.state(ROOM)).teamInfo).toEqual([
+        { team: 0, name: null, color: 'red', captainId: HOST },
+        // A spectator leads nobody: the first player of the side does.
+        { team: 1, name: 'الصقور', color: 'blue', captainId: 'p2' },
+      ]);
     });
   });
 

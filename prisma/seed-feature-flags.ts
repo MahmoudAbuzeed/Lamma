@@ -85,6 +85,12 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     category: 'modules',
     enabled: false,
   },
+  {
+    key: 'team_play',
+    label: 'Teams: two teams, one answer each, locked by the captain',
+    category: 'modules',
+    enabled: false,
+  },
   // AI
   {
     key: 'ai_enabled',

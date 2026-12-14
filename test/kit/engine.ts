@@ -156,6 +156,10 @@ export function makeRooms() {
     takePendingRematch: jest.fn().mockResolvedValue(true),
     teamsOf: jest.fn().mockResolvedValue({}),
     saveTeams: jest.fn().mockResolvedValue(undefined),
+    storedTeamInfo: jest.fn().mockResolvedValue({
+      names: [null, null] as Array<string | null>,
+      captains: [null, null] as Array<string | null>,
+    }),
     silence: jest.fn().mockResolvedValue(undefined),
     unsilence: jest.fn().mockResolvedValue(undefined),
     silencedIn: jest.fn().mockResolvedValue(null),

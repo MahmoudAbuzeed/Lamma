@@ -162,6 +162,7 @@ apart from the one file that reads the Quran text; it is not ported: the app rea
 LOBBY → STARTING → ROUND_INTRO → QUESTION → LOCKED → REVEAL → (LEADERBOARD every 5) → … → PODIUM → ENDED
 party: … → last REVEAL → FINALE_VOTE → FINALE_WAGER → QUESTION(itemIdx = itemCount) → LOCKED → REVEAL → PODIUM
 aflam: STARTING → [AFLAM_PICK → AFLAM_ACT → AFLAM_RESULT] per turn → PODIUM (no quiz, no question phases)
+teams: the common phases; QUESTION ends when both sides have locked
 side states: PAUSED (everyone gone ≤ 60 s), ABORTED
 ```
 
@@ -211,6 +212,27 @@ side states: PAUSED (everyone gone ≤ 60 s), ABORTED
   `CallRoomsService.silence` makes their LiveKit permission camera-only; the token route reads
   the same key. Sides chosen in the lobby live in `room:{id}:teams`. Behind the fail-closed
   `aflam` flag.
+- Teams (`rules.team.answer === 'captain'`, `isTeamPlay`, `src/match/team-play/`): two teams
+  answer a quiz together. The phases are the common ones; `MatchEngine` calls `TeamPlayEngine`
+  (a plain class with injected `emit`, `emitTo`, `lock`) wherever a team does what a player does
+  elsewhere: seats at the start, the captain's lock in `answer()`, the reveal, the table for
+  the leaderboard, the podium and the snapshot, and the armband when a player drops, leaves
+  the app or changes role. Nothing team-related is in `PlayerState` but `team`: a player's
+  `score` stays 0 and the totals are the team's, in the hash `match:{id}:teams` (seat order,
+  each side's name and captain, and every total its own field, so a score and a change of
+  captain never overwrite each other). A member's proposal is the last write in
+  `match:{id}:sug:{itemIdx}`; a side's answer is `HSETNX` into `match:{id}:tanswers:{itemIdx}`,
+  so the first lock is the answer and a retry is a `dup`. Entering REVEAL settles the item:
+  a side with no stored answer is held to its members' most frequent proposal (`pickTeamAnswer`:
+  equal payloads grouped, typed text through the normalizer; ties to the captain, then the
+  earliest), stored through the same `HSETNX`, so a reveal replayed after a pause scores
+  nothing twice. Proposals and a locked payload leave the server with `emitTo` to that side
+  only; the room hears only that a side locked. One `Answer` row per side and item is written
+  under whoever locked it; `MatchPlayer` gets the team's score, rank, best streak and XP for
+  every member. Sides, captains and names are chosen in the lobby (`room:{id}:teams`, shared
+  with Aflam, and `room:{id}:team-info`); the decisions are pure (`team-play.ts`: captains,
+  the pick, ranks, awards). Voice is not the server's: each client restricts who may subscribe
+  to its microphone while QUESTION is open. Behind the fail-closed `team_play` flag.
 - The AI host speaks through `host-lines.ts` (templated lines per locale `ar-EG`/`ar`/`en` and
   moment, in the room `lang`) rendered by
   Azure TTS and cached per text; a Haiku recap job runs after the podium when the AI is on.
@@ -242,8 +264,11 @@ the quota refunded, READY past `expiresAt` → EXPIRED).
 
 ## 7. Redis key families
 
-`match:*` (engine; `match:{id}:aflam` and `match:{id}:aflam:turns` for an Aflam match),
-`room:{id}:connected` / `room:{id}:match`, `room:{id}:teams` (sides taken for Aflam),
+`match:*` (engine; `match:{id}:aflam` and `match:{id}:aflam:turns` for an Aflam match;
+`match:{id}:teams`, `match:{id}:sug:{itemIdx}` and `match:{id}:tanswers:{itemIdx}` for a Teams
+match),
+`room:{id}:connected` / `room:{id}:match`, `room:{id}:teams` (sides taken for Aflam and
+Teams), `room:{id}:team-info` (each side's name and chosen captain, 24 h),
 `room:{id}:silenced` (the Aflam actor on stage, for the length of the turn),
 `room:{id}:aflam:used` (titles a room played, 24 h), `presence:{userId}` (60 s TTL),
 `showdown:*` (queues), `throttle:*` (rate limits), `auth:deny:{jti}` / `auth:revoked:{userId}`

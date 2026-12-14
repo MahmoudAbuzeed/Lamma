@@ -99,6 +99,36 @@ describe('ModeService', () => {
     }
   });
 
+  it('lists the modes two teams answer together only once their switch is on', async () => {
+    const captain = { team: { enabled: true, size: 2, answer: 'captain' } };
+    const rows = [
+      mode({
+        id: 't',
+        slug: 'teams',
+        isOfficial: true,
+        status: 'PUBLISHED',
+        rules: captain,
+      }),
+      mode({ id: 'c', slug: 'classic', isOfficial: true, status: 'PUBLISHED' }),
+      mode({ id: 'mine', status: 'PUBLISHED', rules: captain }),
+      // Players who answer alone on teams were never behind the switch.
+      mode({
+        id: 'each',
+        status: 'PUBLISHED',
+        rules: { team: { enabled: true, size: 2 } },
+      }),
+    ];
+    for (const [flags, ids] of [
+      [{}, ['c', 'each']],
+      [{ team_play: false }, ['c', 'each']],
+      [{ team_play: true }, ['t', 'c', 'mine', 'each']],
+    ] as const) {
+      const { service, prisma } = setup(flags);
+      prisma.mode.findMany.mockResolvedValue(rows);
+      expect((await service.list()).map((m) => m.id)).toEqual(ids);
+    }
+  });
+
   it('mine lists the author modes that are not removed', async () => {
     const { service, prisma } = setup();
     prisma.mode.findMany.mockResolvedValue([mode()]);
@@ -186,6 +216,42 @@ describe('ModeService', () => {
         expect(res.code).toBe('INVALID_MODE');
         expect(res.errors).toContain('aflam is an official mode only');
       }
+    });
+
+    it('lets a creator build a captain-answer team mode only while team play is on', () => {
+      const rules = {
+        timer: { kind: 'perItem', seconds: 20 },
+        team: { enabled: true, size: 2, answer: 'captain' },
+      };
+      const on = setup({ team_play: true });
+      expect(on.service.buildRules(rules, ['CLASSIC'] as never).team).toEqual({
+        enabled: true,
+        size: 2,
+        answer: 'captain',
+      });
+      for (const flags of [{}, { team_play: false }]) {
+        const { service } = setup(flags);
+        try {
+          service.buildRules(rules, ['CLASSIC'] as never);
+          throw new Error('expected a rejection');
+        } catch (e) {
+          const res = (e as BadRequestException).getResponse() as {
+            code: string;
+            errors: string[];
+          };
+          expect(res.code).toBe('INVALID_MODE');
+          expect(res.errors).toEqual([
+            'captain-answer team modes are not available',
+          ]);
+        }
+      }
+      // An unknown way to answer is refused by the schema.
+      expect(() =>
+        on.service.buildRules(
+          { ...rules, team: { enabled: true, size: 2, answer: 'vote' } },
+          ['CLASSIC'] as never,
+        ),
+      ).toThrow(BadRequestException);
     });
 
     it('rulesOf fills in the defaults', () => {

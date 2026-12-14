@@ -41,6 +41,9 @@ interface SocketData {
 
 type GameSocket = Socket<any, any, any, SocketData>;
 
+/** A proposal is an answer payload; nothing an input sends comes near this. */
+const SUGGESTION_MAX_CHARS = 2048;
+
 function refill(
   b: { tokens: number; at: number },
   rate: number,
@@ -386,6 +389,70 @@ export class GameGateway
     }
   }
 
+  /** The host deals the sides at random (`shuffle`) or empties them (`clear`). */
+  @SubscribeMessage('room:teams')
+  async teams(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { roomId: string; action: 'shuffle' | 'clear' },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    if (!body?.roomId || typeof body.action !== 'string')
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['roomId, action required'],
+      });
+    try {
+      return {
+        ok: true,
+        ...(await this.rooms.arrangeTeams(
+          client.data.userId,
+          body.roomId,
+          body.action,
+        )),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  /** A side's captain, or the host, names the side or hands the armband over. */
+  @SubscribeMessage('room:team_edit')
+  async teamEdit(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody()
+    body: {
+      roomId: string;
+      team: 0 | 1;
+      name?: string | null;
+      captainId?: string;
+    },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    const named = body?.name === null || typeof body?.name === 'string';
+    const handed = typeof body?.captainId === 'string';
+    if (!body?.roomId || body.team === undefined || (!named && !handed))
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['roomId, team and name or captainId required'],
+      });
+    try {
+      return {
+        ok: true,
+        ...(await this.rooms.editTeam(
+          client.data.userId,
+          body.roomId,
+          body.team,
+          {
+            ...(named && { name: body.name }),
+            ...(handed && { captainId: body.captainId }),
+          },
+        )),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
   @SubscribeMessage('room:start')
   async start(
     @ConnectedSocket() client: GameSocket,
@@ -505,6 +572,44 @@ export class GameGateway
           payload: body.payload,
           ...(body.wager != null && { wager: Number(body.wager) }),
         },
+        client.data.rtt,
+      );
+      return { ok: true, ...res };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  /** Teams: a member proposes an answer to their own side (`payload: null` takes it back). */
+  @SubscribeMessage('match:suggest')
+  async suggest(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody()
+    body: {
+      matchId: string;
+      itemIdx: number;
+      seq: number;
+      payload: AnswerPayload | null;
+    },
+  ): Promise<Ack> {
+    const g = this.guard(client, true);
+    if (g) return g;
+    if (
+      !body?.matchId ||
+      typeof body.itemIdx !== 'number' ||
+      typeof body.seq !== 'number' ||
+      body.payload === undefined ||
+      (body.payload !== null && typeof body.payload !== 'object') ||
+      JSON.stringify(body.payload).length > SUGGESTION_MAX_CHARS
+    )
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['matchId, itemIdx, seq, payload required'],
+      });
+    try {
+      const res = await this.engine.teamPlay.suggest(
+        body.matchId,
+        client.data.userId,
+        { itemIdx: body.itemIdx, seq: body.seq, payload: body.payload },
         client.data.rtt,
       );
       return { ok: true, ...res };

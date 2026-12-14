@@ -7,6 +7,8 @@ import {
   DEFAULT_SCORING,
   ModeRules,
   OFFICIAL_MODES,
+  TEAMS_MODE_SLUG,
+  isTeamPlay,
   mergeRules,
   validateRuleCombination,
 } from './mode-rules';
@@ -256,6 +258,75 @@ describe('validateRuleCombination', () => {
     const aflam = OFFICIAL_MODES.find((m) => m.slug === AFLAM_MODE_SLUG)!;
     expect(aflam.applicableFormats).toEqual([]);
     expect(validateRuleCombination(mergeRules(aflam.rules), [])).toEqual([]);
+  });
+
+  const captain = {
+    team: { enabled: true, size: 2, answer: 'captain' },
+  } as const;
+
+  it('knows a mode two teams answer together from one whose players answer alone', () => {
+    expect(isTeamPlay(mergeRules({ ...perItem, ...captain }))).toBe(true);
+    for (const partial of [
+      {},
+      { team: { enabled: true, size: 2 } },
+      { team: { enabled: true, size: 2, answer: 'each' } },
+      { team: { enabled: false, size: 2, answer: 'captain' } },
+      // Aflam has its own two teams and no quiz to answer.
+      { ...captain, aflam: { enabled: true } },
+    ] as Array<Parameters<typeof mergeRules>[0]>)
+      expect(isTeamPlay(mergeRules(partial))).toBe(false);
+  });
+
+  it('a captain-answer team mode needs a per-item timer', () => {
+    expect(
+      validateRuleCombination(mergeRules({ ...perItem, ...captain }), [
+        'CLASSIC',
+      ]),
+    ).toEqual([]);
+    expect(
+      validateRuleCombination(
+        mergeRules({ timer: { kind: 'quiz', seconds: 120 }, ...captain }),
+        ['CLASSIC'],
+      ),
+    ).toEqual(['a captain-answer team mode requires a per-item timer']);
+    // Players who answer alone on teams keep every timer they had.
+    expect(
+      validateRuleCombination(
+        mergeRules({
+          timer: { kind: 'quiz', seconds: 120 },
+          team: { enabled: true, size: 2 },
+        }),
+        ['CLASSIC'],
+      ),
+    ).toEqual([]);
+  });
+
+  it.each([
+    ['wager', { wager: { enabled: true, min: 1 } }, 'CLASSIC'],
+    ['buzzer', { buzzer: { enabled: true } }, 'CLASSIC'],
+    ['bingo', { bingo: { enabled: true } }, 'CLICKABLE'],
+    ['suddenDeath', { suddenDeath: true }, 'CLASSIC'],
+    ['minefield', { minefield: { enabled: true } }, 'CLASSIC'],
+  ] as Array<[string, Parameters<typeof mergeRules>[0], QuizFormat]>)(
+    'rejects a captain-answer team mode with %s',
+    (name, partial, format) => {
+      expect(
+        validateRuleCombination(
+          mergeRules({ ...perItem, ...partial, ...captain }),
+          [format],
+        ),
+      ).toContain(`a captain-answer team mode is incompatible with ${name}`);
+    },
+  );
+
+  it('the official Teams mode is a captain-answer mode for every format', () => {
+    const teams = OFFICIAL_MODES.find((m) => m.slug === TEAMS_MODE_SLUG)!;
+    expect(isTeamPlay(mergeRules(teams.rules))).toBe(true);
+    expect(teams.applicableFormats).toEqual(ALL_FORMATS);
+    expect(mergeRules(teams.rules).timer).toEqual({
+      kind: 'perItem',
+      seconds: 30,
+    });
   });
 
   it('reports every broken rule at once', () => {

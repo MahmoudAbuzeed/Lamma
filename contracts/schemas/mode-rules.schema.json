@@ -87,7 +87,8 @@
       "required": ["enabled", "size"],
       "properties": {
         "enabled": { "type": "boolean" },
-        "size": { "type": "integer", "minimum": 2, "maximum": 4 }
+        "size": { "type": "integer", "minimum": 2, "maximum": 4 },
+        "answer": { "enum": ["each", "captain"], "description": "How a team answers. each (also a missing key): players on teams of `size` answer alone and a team's score is the sum of its members'. captain: two teams formed in the lobby (room:team), one answer per team and question; every member suggests (match:suggest), the captain locks it (match:answer); `size` is not read. captain needs timer.kind perItem and cannot be combined with wager, buzzer, bingo, suddenDeath, minefield, party or aflam." }
       }
     },
     "buzzer": {
