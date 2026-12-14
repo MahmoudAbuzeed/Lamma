@@ -263,6 +263,32 @@ describe('PaymobProvider', () => {
     const sentBody = (spy: jest.SpyInstance) =>
       JSON.parse((spy.mock.calls[0][1] as RequestInit).body as string);
 
+    it('tells Paymob where to send the buyer back, when there is such a page', async () => {
+      const spy = fetchSpy();
+      await p.createDayPassCheckout({
+        userId: 'u1',
+        email: 'a@b.c',
+        name: 'Mona',
+        passSlug: 'pass-3d',
+        redirectUrl: 'https://link.test/billing/return',
+      });
+      expect(sentBody(spy).redirection_url).toBe(
+        'https://link.test/billing/return',
+      );
+      // A response is read once, so the second call gets its own.
+      const bare = fetchSpy();
+      await p.createDayPassCheckout({
+        userId: 'u1',
+        email: 'a@b.c',
+        name: 'Mona',
+        passSlug: 'pass-3d',
+        redirectUrl: '',
+      });
+      expect(
+        JSON.parse((bare.mock.lastCall![1] as RequestInit).body as string),
+      ).not.toHaveProperty('redirection_url');
+    });
+
     it('creates a monthly plan intention and returns the unified checkout url', async () => {
       const spy = fetchSpy();
       const res = await p.createSubscriptionCheckout({

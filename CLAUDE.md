@@ -148,6 +148,8 @@ site/           the landing page's static files and the emails' pictures (site/m
   itself and only ends what the store shows ended. The numeric limits follow the capabilities
   (`numberFor`): a perk opened to the free plan (`LAUNCH_PERKS`, `launchPerks`) moves the number.
   `price` in `plans.config.ts` is EGP and equals the Paymob amount (a spec holds them together).
+  A hosted checkout ends on the link host's `/billing/return`, which words the outcome from
+  Paymob's signed redirect (`paymobReturn`) and grants nothing: only the webhook does.
 - **Emails.** `src/mail/mail-layout.ts` draws every email in the app's look; copy is in
   `src/i18n/messages/mail.ts`. Styles are inline first (Gmail may read no `<style>`), nothing is
   hidden until an animation shows it, and the moving banner is a GIF from `site/mail/` on the link

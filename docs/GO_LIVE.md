@@ -35,9 +35,10 @@ The API serves the link host (`APP_LINK_BASE`) at the root of the host, outside 
 | Path | Needs | Serves |
 |---|---|---|
 | `/.well-known/apple-app-site-association` | `APPLE_TEAM_ID`, `APPLE_BUNDLE_ID` (comma-separated for several apps) | iOS universal links for `/r/*` and `/f/*` |
-| `/.well-known/assetlinks.json` | `ANDROID_PACKAGE_NAME`, `ANDROID_CERT_SHA256` (comma-separated) | Android app links |
+| `/.well-known/assetlinks.json` | `ANDROID_PACKAGE_NAME` (`app.lamma.lammah`), `ANDROID_CERT_SHA256` (SHA-256 fingerprints, comma-separated) | Android app links |
 | `/r/<code>`, `/f/<code>` | optional `APP_STORE_URL`, `PLAY_STORE_URL` | A page for a browser: who invited, the room code to copy, `lamma://…`, the stores; "this invite has ended" for a closed room or an expired link (404) |
 | `/` | optional `APP_STORE_URL`, `PLAY_STORE_URL` | Lamma's landing page, with its files under `/site/` (`site/README.md`). A store whose URL is not set shows as a "soon" placeholder and becomes the link once it is. `?lang=ar` or `?lang=en` picks the language. The API's own root stays `GET /api` |
+| `/billing/return` | `PAYMOB_HMAC_SECRET` to word the outcome | Where a hosted checkout sends the buyer when it ends (the server gives Paymob this address with every checkout): what happened, and one button, `lamma://plans`. The outcome is read from Paymob's signed redirect, so an address anybody typed gets a page that promises nothing. The page grants nothing: the webhook does |
 
 The Apple file is 404 until its variables are set; `assetlinks.json` is an empty list until the
 Android ones are. `APP_STORE_URL` may be a public TestFlight link before release; an App Store
@@ -46,6 +47,53 @@ language (Egyptian for `ar-EG`, fusha for other Arabic, English otherwise; the r
 when a link-preview crawler sends none; the landing page is Egyptian for every Arabic reader). Point the link host's DNS at the same
 load balancer as the API, with a certificate that covers it. Apple fetches the association file
 through its CDN and caches it, so set it up before the app is submitted.
+
+## The apps' identifiers
+
+The two apps do not share an identifier, and each service is bound to one of them:
+
+| | iOS | Android (Google Play and Huawei AppGallery, one build) |
+|---|---|---|
+| Identifier | bundle id `app.lamma.lamma`, team `QD4C9C7B75` | package `app.lamma.lammah` (the app's `applicationId`; its Kotlin namespace is still `app.lamma.lamma`) |
+| Here | `APPLE_BUNDLE_ID`, `APPLE_TEAM_ID`: the audience of Sign in with Apple and the app in `apple-app-site-association` | `ANDROID_PACKAGE_NAME`, `ANDROID_CERT_SHA256`: the app in `assetlinks.json`. Nothing else in this server reads the package |
+| Google sign-in | The token names the iOS client (`GOOGLE_IOS_CLIENT_ID`) | The token names the web client (`GOOGLE_CLIENT_ID`, the app's `GOOGLE_SERVER_CLIENT_ID`), whatever the package. Google gives the app a token only when an **Android** OAuth client exists in the same Google Cloud project (`lamma-516811`, number `847261472007`) for the package and the SHA-1 of the certificate the installed build is signed with: one client per distinct store certificate. Without it the sign-in fails on the device as a configuration error (the SDK the app uses, Credential Manager, words it as "Developer console is not set up correctly"; the older one as `DEVELOPER_ERROR`, code 10) and this server sees no request |
+| Push | APNs through FCM | FCM. A device without Google Play services (Huawei) registers no token and is told over the socket only |
+| Store purchases | RevenueCat | none (hosted checkout only) |
+
+Both apps are registered in the Firebase project `lamma-1af5c`; `FIREBASE_SERVICE_ACCOUNT_B64`
+must be a service account of that project, and the service says which at start
+(`Push goes through Firebase project …`). A message carries no package restriction, so one
+service account reaches every app of the project. A refused Google token is logged with its
+reason and the clients it names (`Google ID token refused: … (aud …, azp …)`): `aud` must be
+one of the configured ids, and `azp` on Android is the Android client that matched the build.
+
+The OAuth clients of `lamma-516811` (Google Auth Platform → Clients) as of 2026-12-14. Only
+the first two are audiences here; an Android client is matched by Google on the device and is
+never configured in this server:
+
+| Client | Type | For |
+|---|---|---|
+| Lamma backend (web) `847261472007-dssr…` | Web | `GOOGLE_CLIENT_ID`; the app's `GOOGLE_SERVER_CLIENT_ID` on both platforms |
+| Lamma iOS `847261472007-a64g…` | iOS | `GOOGLE_IOS_CLIENT_ID`; bundle `app.lamma.lamma` |
+| Lamma Android lammah (release key) `847261472007-c00j…` | Android | `app.lamma.lammah` signed with the app's release key (SHA-1 `BE:B0:6E:…:C3:01`): a release APK installed by hand, and a store that delivers that key |
+| Lamma Android lammah (debug key, Mahmoud's Mac) `847261472007-ir93…` | Android | `app.lamma.lammah` debug builds from that machine (SHA-1 `18:91:3A:…:B0:FF`) |
+| Lamma Android (debug key, Mahmoud's Mac) `847261472007-ga0j…` | Android | the package before the rename, `app.lamma.lamma`; nothing built today uses it |
+
+A build installed from Google Play is signed with Play's app signing key, which is the release
+key only when that key was given to Play. When it is another one, the Play build needs a
+fourth Android client with that key's SHA-1, and until then Google sign-in fails there as the
+configuration error above while the same APK installed by hand signs in.
+
+`ANDROID_CERT_SHA256` takes SHA-256 fingerprints, not the SHA-1 the Google OAuth client takes:
+list every certificate a store delivers the app signed with (Play Console → App integrity →
+App signing key certificate; AppGallery Connect → App Signing), comma-separated. The Android
+app opens invites through `lamma://` today; `assetlinks.json` starts to matter when it adds a
+verified `https` link filter for the link host.
+
+Renaming the Android package changes none of the keys above but those two. The sign-in codes
+carry no app hash yet: SMS autofill (the 11-character SMS Retriever hash) and WhatsApp's
+one-tap button are both computed from the package and the signing certificate, so they are
+set for `app.lamma.lammah` when they are added.
 
 ## Before the first deploy
 
@@ -59,8 +107,9 @@ through its CDN and caches it, so set it up before the app is submitted.
    credentials, and the provider keys you
    have (Anthropic, Azure Speech, LiveKit, Firebase, Sentry).
 3. Sign-in: `APPLE_BUNDLE_ID` (and `APPLE_CLIENT_ID` if a web client exists) for Sign in with
-   Apple; the Google client ids for each platform (OAuth clients made in Google Cloud Console;
-   Firebase Authentication is not used).
+   Apple; the Google web and iOS client ids (OAuth clients made in Google Cloud Console;
+   Firebase Authentication is not used), and an Android OAuth client per store signing
+   certificate, which this server is not told ("The apps' identifiers").
 4. Run `tools/smoke-real-services.ts` once with the real provider keys (see `docs/TODO.md` §7):
    the AI, speech and push paths have only ever run against fakes.
 5. Apply the infra, then run the `Deploy Backend` workflow. The container applies migrations and

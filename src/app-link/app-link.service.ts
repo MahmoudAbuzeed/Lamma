@@ -8,8 +8,10 @@ import {
   normalizeLocale,
   parseAcceptLanguage,
 } from '../i18n';
+import { paymobReturn } from '../subscription/providers/paymob-return';
 import {
   badLinkPage,
+  billingReturnPage,
   InvitePage,
   invitePage,
   legalPage,
@@ -19,6 +21,9 @@ import {
 import { LegalPageKind } from './app-link.legal';
 import { siteAssets } from './landing/landing.assets';
 import { landingPage } from './landing/landing.page';
+
+/** The app's screen with the plans, where a buyer lands after a hosted checkout. */
+const PLANS_PATH = 'plans';
 
 /** Paths the apps claim on the link host; the share links the API hands out. */
 export const APP_LINK_PATHS = ['/r/*', '/f/*'] as const;
@@ -52,6 +57,7 @@ export class AppLinkService {
   private readonly androidPackage: string;
   private readonly androidFingerprints: string[];
   private readonly scheme: string;
+  private readonly paymobHmacSecret: string;
   private readonly env: PageEnv;
   private readonly site = siteAssets();
 
@@ -71,6 +77,7 @@ export class AppLinkService {
     this.androidPackage = config.get<string>('ANDROID_PACKAGE_NAME') || '';
     this.androidFingerprints = list('ANDROID_CERT_SHA256');
     this.scheme = config.get<string>('APP_LINK_SCHEME') || 'lamma';
+    this.paymobHmacSecret = config.get<string>('PAYMOB_HMAC_SECRET') || '';
     const appStoreUrl = config.get<string>('APP_STORE_URL') || '';
     const playStoreUrl = config.get<string>('PLAY_STORE_URL') || '';
     const stores: Store[] = [];
@@ -160,6 +167,22 @@ export class AppLinkService {
       normalizeLocale(lang) ?? this.pageLocale(acceptLanguage),
       this.env,
       kind,
+    );
+  }
+
+  /**
+   * `/billing/return`, where a hosted checkout sends the buyer when it ends:
+   * the outcome when the provider signed it, and the button back to the plans.
+   */
+  billingReturnPage(
+    query: Record<string, unknown>,
+    acceptLanguage?: string | string[],
+  ): string {
+    return billingReturnPage(
+      this.pageLocale(acceptLanguage),
+      this.env,
+      paymobReturn(query, this.paymobHmacSecret),
+      `${this.scheme}://${PLANS_PATH}`,
     );
   }
 

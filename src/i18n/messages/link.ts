@@ -82,6 +82,46 @@ export const link = defineMessages({
     ar: 'حمّلها من Google Play',
     en: 'Get it on Google Play',
   },
+  'billing.paid.title': {
+    'ar-EG': 'الدفع تمّ',
+    ar: 'تمّ الدفع',
+    en: 'Payment received',
+  },
+  'billing.paid.body': {
+    'ar-EG': 'ارجع للمّة. اللي اشتريته بيتفعّل في لحظات.',
+    ar: 'عد إلى لمّة. يُفعَّل ما اشتريته خلال لحظات.',
+    en: 'Go back to Lamma. What you bought is active within a moment.',
+  },
+  'billing.pending.title': {
+    'ar-EG': 'الدفع لسه بيتأكّد',
+    ar: 'الدفع قيد التأكيد',
+    en: 'Your payment is being confirmed',
+  },
+  'billing.pending.body': {
+    'ar-EG': 'أول ما يتأكّد هتلاقي اللي اشتريته في لمّة.',
+    ar: 'فور تأكيده تجد ما اشتريته في لمّة.',
+    en: 'Once it is confirmed, what you bought shows up in Lamma.',
+  },
+  'billing.failed.title': {
+    'ar-EG': 'الدفع ما تمّش',
+    ar: 'لم يتمّ الدفع',
+    en: 'The payment did not go through',
+  },
+  'billing.failed.body': {
+    'ar-EG': 'ارجع للمّة وجرّب تاني.',
+    ar: 'عد إلى لمّة وحاول مجددًا.',
+    en: 'Go back to Lamma and try again.',
+  },
+  'billing.unknown.title': {
+    'ar-EG': 'ارجع للمّة',
+    ar: 'عد إلى لمّة',
+    en: 'Back to Lamma',
+  },
+  'billing.unknown.body': {
+    'ar-EG': 'لو الدفع تمّ، هتلاقي اللي اشتريته في التطبيق.',
+    ar: 'إن تمّ الدفع فستجد ما اشتريته في التطبيق.',
+    en: 'If the payment went through, what you bought is in the app.',
+  },
   'ended.title': {
     'ar-EG': 'الدعوة دي خلصت',
     ar: 'انتهت هذه الدعوة',

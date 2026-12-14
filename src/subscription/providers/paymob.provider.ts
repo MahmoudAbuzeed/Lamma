@@ -60,6 +60,8 @@ export class PaymobProvider implements PaymentProvider {
     phone?: string;
     name: string;
     extras: Record<string, string>;
+    /** Where the checkout sends the buyer when it ends (cards and wallets only). */
+    redirectUrl?: string;
   }): Promise<CheckoutResult> {
     const [firstName, ...rest] = (opts.name || 'Customer').split(' ');
     const res = await fetch(`${this.apiBase}/v1/intention/`, {
@@ -86,6 +88,7 @@ export class PaymobProvider implements PaymentProvider {
           phone_number: opts.phone ?? 'NA',
         },
         extras: opts.extras,
+        ...(opts.redirectUrl && { redirection_url: opts.redirectUrl }),
       }),
     });
     const data = (await res.json().catch(() => ({}))) as {
@@ -122,6 +125,7 @@ export class PaymobProvider implements PaymentProvider {
         billing: params.billing,
         isPass: 'false',
       },
+      redirectUrl: params.redirectUrl,
     });
   }
 
@@ -143,6 +147,7 @@ export class PaymobProvider implements PaymentProvider {
         passSlug: params.passSlug,
         isPass: 'true',
       },
+      redirectUrl: params.redirectUrl,
     });
   }
 

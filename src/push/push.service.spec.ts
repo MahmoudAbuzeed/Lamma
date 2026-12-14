@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import { PushService } from './push.service';
 import {
   makeConfig,
@@ -70,6 +71,13 @@ describe('PushService', () => {
       expect(mockInit).toHaveBeenCalledWith({
         credential: { cert: expect.objectContaining({ project_id: 'p' }) },
       });
+    });
+
+    it('names the Firebase project it sends through', () => {
+      const log = jest.spyOn(Logger.prototype, 'log').mockImplementation();
+      make({ FIREBASE_SERVICE_ACCOUNT_B64: FIREBASE });
+      expect(log).toHaveBeenCalledWith('Push goes through Firebase project p');
+      log.mockRestore();
     });
   });
 

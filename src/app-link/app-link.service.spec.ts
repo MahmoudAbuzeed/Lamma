@@ -1,3 +1,4 @@
+import * as crypto from 'crypto';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { makePrisma } from '../../test/kit/mocks';
@@ -89,14 +90,14 @@ describe('AppLinkService', () => {
     it('is an empty statement list until the package and a fingerprint are set', () => {
       expect(make().androidAssociation()).toEqual([]);
       expect(
-        make({ ANDROID_PACKAGE_NAME: 'app.lamma.lamma' }).androidAssociation(),
+        make({ ANDROID_PACKAGE_NAME: 'app.lamma.lammah' }).androidAssociation(),
       ).toEqual([]);
     });
 
     it('lists the package with its signing fingerprints', () => {
       expect(
         make({
-          ANDROID_PACKAGE_NAME: 'app.lamma.lamma',
+          ANDROID_PACKAGE_NAME: 'app.lamma.lammah',
           ANDROID_CERT_SHA256: 'AA:BB, CC:DD',
         }).androidAssociation(),
       ).toEqual([
@@ -104,7 +105,7 @@ describe('AppLinkService', () => {
           relation: ['delegate_permission/common.handle_all_urls'],
           target: {
             namespace: 'android_app',
-            package_name: 'app.lamma.lamma',
+            package_name: 'app.lamma.lammah',
             sha256_cert_fingerprints: ['AA:BB', 'CC:DD'],
           },
         },
@@ -368,6 +369,70 @@ describe('AppLinkService', () => {
       ).invitePage('r', 'ROOM', '"><script>', 'en');
       expect(page.html).toContain('href="lamma://r/ROOM"');
       expect(page.html).not.toContain('"><script>');
+    });
+  });
+
+  describe('the page a hosted checkout returns to', () => {
+    const SECRET = 'hmac-secret';
+    /** A redirect Paymob signed: only `success` and `pending` carry a value. */
+    const signed = (fields: { success: string; pending: string }) => ({
+      ...fields,
+      hmac: crypto
+        .createHmac('sha512', SECRET)
+        .update(`${fields.pending}${fields.success}`)
+        .digest('hex'),
+    });
+
+    it('says what the provider signed, and leads back to the plans', () => {
+      const svc = make({ PAYMOB_HMAC_SECRET: SECRET });
+      const paid = svc.billingReturnPage(
+        signed({ success: 'true', pending: 'false' }),
+        'en',
+      );
+      expect(paid).toContain('<h1>Payment received</h1>');
+      expect(paid).toContain('<a class="btn open" href="lamma://plans">');
+      expect(paid).toContain('noindex');
+      expect(
+        svc.billingReturnPage(
+          signed({ success: 'false', pending: 'true' }),
+          'en',
+        ),
+      ).toContain('<h1>Your payment is being confirmed</h1>');
+      expect(
+        svc.billingReturnPage(
+          signed({ success: 'false', pending: 'false' }),
+          'ar-EG',
+        ),
+      ).toContain('<h1>الدفع ما تمّش</h1>');
+    });
+
+    it('promises nothing for an address anybody could have typed', () => {
+      const typed = { success: 'true', pending: 'false', hmac: 'abc' };
+      for (const svc of [make({ PAYMOB_HMAC_SECRET: SECRET }), make()]) {
+        const html = svc.billingReturnPage(typed, 'en');
+        expect(html).toContain('<h1>Back to Lamma</h1>');
+        expect(html).not.toContain('Payment received');
+        expect(html).toContain('href="lamma://plans"');
+      }
+      expect(make().billingReturnPage({}, 'ar')).toContain(
+        '<h1>عد إلى لمّة</h1>',
+      );
+    });
+
+    it('shows nothing of the address, follows the scheme, and has no app banner', () => {
+      const html = make({
+        APP_LINK_SCHEME: 'lammadev',
+        APP_STORE_URL: 'https://apps.apple.com/app/id42',
+        APP_LINK_BASE: 'https://link.test',
+      }).billingReturnPage(
+        { id: '<script>x</script>', order: '991', 'source_data.pan': '2346' },
+        'en',
+      );
+      expect(html).toContain('href="lammadev://plans"');
+      expect(html).not.toContain('script>x');
+      expect(html).not.toContain('2346');
+      expect(html).not.toContain('991');
+      expect(html).not.toContain('apple-itunes-app');
     });
   });
 

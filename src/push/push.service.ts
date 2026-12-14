@@ -29,10 +29,15 @@ export class PushService {
       try {
         const creds = JSON.parse(
           Buffer.from(b64, 'base64').toString('utf8'),
-        ) as admin.ServiceAccount;
+        ) as admin.ServiceAccount & { project_id?: string };
         app = admin.apps.length
           ? admin.app()
           : admin.initializeApp({ credential: admin.credential.cert(creds) });
+        // A device token is only reachable from the Firebase project the app
+        // was built for (the app's google-services.json and plist).
+        this.logger.log(
+          `Push goes through Firebase project ${creds.project_id ?? 'unknown'}`,
+        );
       } catch (err) {
         this.logger.error(`Firebase init failed: ${(err as Error).message}`);
       }

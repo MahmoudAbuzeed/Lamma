@@ -10,7 +10,7 @@ export const COVERS: string[] = [];
 const LINK_ENV: Record<string, string> = {
   APPLE_TEAM_ID: 'TEAM123456',
   APPLE_BUNDLE_ID: 'app.lamma.lamma',
-  ANDROID_PACKAGE_NAME: 'app.lamma.lamma',
+  ANDROID_PACKAGE_NAME: 'app.lamma.lammah',
   ANDROID_CERT_SHA256: 'AA:BB:CC',
   APP_STORE_URL: 'https://apps.apple.com/app/id0000000042',
   APP_LINK_BASE: 'https://link.lamma.test',
@@ -74,7 +74,7 @@ describe('app links (e2e)', () => {
     expect(res.headers['content-type']).toMatch(/^application\/json/);
     expect(res.body[0].target).toEqual({
       namespace: 'android_app',
-      package_name: 'app.lamma.lamma',
+      package_name: 'app.lamma.lammah',
       sha256_cert_fingerprints: ['AA:BB:CC'],
     });
   });
@@ -154,6 +154,19 @@ describe('app links (e2e)', () => {
       expect(res.text).not.toContain('<script>x');
     },
   );
+
+  it('a hosted checkout returns to a page that leads back into the app', async () => {
+    const res = await t.http
+      .get('/billing/return?success=true&pending=false&id=42&hmac=abc')
+      .set('Accept-Language', 'ar-EG');
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toMatch(/^text\/html/);
+    expect(res.headers['cache-control']).toBe('no-store');
+    // Not Paymob's signature, so the page promises nothing.
+    expect(res.text).toContain('<h1>ارجع للمّة</h1>');
+    expect(res.text).toContain('href="lamma://plans"');
+    expect((await t.http.get('/api/billing/return')).status).toBe(404);
+  });
 
   it('the root of the host is the landing page, in the language asked for', async () => {
     const res = await t.http.get('/').set('Accept-Language', 'en');

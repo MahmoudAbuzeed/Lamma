@@ -59,4 +59,19 @@ describe('AppLinkController legal pages', () => {
       ).toBe(404);
     },
   );
+
+  it('/billing/return answers a page that is never kept, outside /api', async () => {
+    const res = await request(app.getHttpServer())
+      .get('/billing/return?success=true&id=7&hmac=abc')
+      .set('Accept-Language', 'en');
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toMatch(/^text\/html; charset=utf-8/);
+    expect(res.headers['cache-control']).toBe('no-store');
+    expect(res.headers['referrer-policy']).toBe('no-referrer');
+    expect(res.text).toContain('<h1>Back to Lamma</h1>');
+    expect(res.text).toContain('href="lamma://plans"');
+    expect(
+      (await request(app.getHttpServer()).get('/api/billing/return')).status,
+    ).toBe(404);
+  });
 });

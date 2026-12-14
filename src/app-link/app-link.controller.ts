@@ -22,6 +22,7 @@ export const APP_LINK_ROUTES = [
   'privacy',
   'terms',
   'support',
+  'billing/return',
 ];
 
 @ApiExcludeController()
@@ -100,6 +101,17 @@ export class AppLinkController {
     @Headers('accept-language') acceptLanguage: string | undefined,
   ) {
     return this.links.legalPage('support', lang, acceptLanguage);
+  }
+
+  @Get('billing/return')
+  @Header('Content-Type', 'text/html; charset=utf-8')
+  @Header('Cache-Control', 'no-store')
+  @Header('Referrer-Policy', 'no-referrer')
+  billingReturn(
+    @Query() query: Record<string, unknown>,
+    @Headers('accept-language') acceptLanguage: string | undefined,
+  ) {
+    return this.links.billingReturnPage(query, acceptLanguage);
   }
 
   private async page(

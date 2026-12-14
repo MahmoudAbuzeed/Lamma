@@ -12,6 +12,7 @@ import {
   legalLang,
   LegalPageKind,
 } from './app-link.legal';
+import type { CheckoutReturn } from '../subscription/providers/paymob-return';
 
 export const escapeHtml = (s: string) =>
   s.replace(
@@ -314,6 +315,29 @@ ${open}
 <button type="button" data-copy="${code}" data-done="${say(locale, 'copied')}">${say(locale, 'copy')}</button>
 </div>
 ${getSection(locale, env, 'room.after_install')}`,
+  });
+}
+
+/**
+ * Where a hosted checkout leaves the buyer: what happened, in words, and the
+ * button back into the app. Nothing from the provider's address is shown.
+ */
+export function billingReturnPage(
+  locale: Locale,
+  env: PageEnv,
+  outcome: CheckoutReturn,
+  appUrl: string,
+): string {
+  const title = say(locale, `billing.${outcome}.title`);
+  const body = say(locale, `billing.${outcome}.body`);
+  return shell(locale, env, {
+    title,
+    description: body,
+    path: '/billing/return',
+    banner: false,
+    body: `<h1>${title}</h1>
+<p class="sub">${body}</p>
+<a class="btn open" href="${escapeHtml(appUrl)}">${say(locale, 'open')}</a>`,
   });
 }
 
