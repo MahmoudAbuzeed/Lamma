@@ -1,4 +1,7 @@
 {
+  "topic-technology": {
+    "q00e03231d939": {"hits": ["other_god:أوليمبوس"], "why": "brand name, not a deity"}
+  },
   "egypt-history": {
     "q5": {"hits":["other_religion:ومعبدها","other_religion:الدير"],"why":"a queen known by where her monument stands"},
     "q6": {"hits":["other_religion:معبد"],"why":"which king built the monument"}
