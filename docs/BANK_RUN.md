@@ -55,14 +55,14 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 62 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 49,496 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 48,770 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. Space's first pass is complete;
-resume with the human body, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. The human body's first pass is complete;
+resume with animals, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the two applicable banks not yet live, the deficit is 52,496; their rows are in
-`p1-all-topic-gaps-20261213.json`. Current totals: 44,982 bank questions, 45,957 catalogue items.
+Including the two applicable banks not yet live, the deficit is 51,770; their rows are in
+`p1-all-topic-gaps-20261213.json`. Current totals: 45,708 bank questions, 46,683 catalogue items.
 These are file counts. Production readback for `4df2e6c` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
@@ -92,6 +92,7 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
 | topic-history-makers | 1063 (325/355/383) | E+175, M+145, H+117 |
 | topic-inventions | 1099 (375/368/356) | E+125, M+132, H+144 |
 | topic-space | 1160 (376/363/421) | E+124, M+137, H+79 |
+| topic-human-body | 1122 (369/363/390) | E+131, M+137, H+110 |
 
 **In progress:**
 
@@ -217,7 +218,13 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
   edits. Three additive policy approvals cover astronomical names. Media build has zero
   failures, policy scan zero certain/open hits and 215 catalogue tests pass. Isolated seed
   preserves prior published questions and all bank identities; a second seed is unchanged.
-- **The phase-1 queue continues with** `topic-human-body` and its missing
+- **Human body:** first pass complete: 1,122 (369/363/390), +726 from 1,219 drafts.
+  Drops: 12 unusable, 233 repeats, 246 checking failures and two policy failures; no reserves
+  or exclusions. All 396 earlier IDs remain, with 11 approved level calibrations and no other
+  edits. One additive policy approval covers a wrist-flexion word. Media build has zero
+  failures, policy scan zero certain/open hits and 215 catalogue tests pass. Isolated seed
+  preserves prior published questions and all bank identities; a second seed is unchanged.
+- **The phase-1 queue continues with** `topic-animals` and its missing
   writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 
@@ -371,6 +378,6 @@ Do not undo an admin removal just to reach the question target.
 Production confirmation remains pending. CI for `2b27a46` failed and its deployment was
 skipped; earlier releases were blocked before tests by GitHub account billing or spending
 limits. The last verified production count is 39,887 effective bank questions from `4df2e6c`.
-The pushed catalogue at `70dbb47` contains 44,228 questions, including upstream `e535285`;
-this space batch adds another 754 locally. Verify the latest CI and effective seed counts
+The pushed catalogue at `d6dfbb4` contains 44,982 questions, including upstream `e535285`;
+this human body batch adds another 726 locally. Verify the latest CI and effective seed counts
 before claiming these file counts are live.
