@@ -43,12 +43,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      # A question-bank commit changes content/ and the run's log, nothing else. The seed, the
-      # catalogue spec, the build and the integration tests still check it; the e2e suites (ten
-      # of this job's sixteen minutes) run for every other change.
+      # A change that touches only content/ and docs/BANK_RUN.md is a question-bank commit. The
+      # bank run checks a bank before it commits it and the release reads the published
+      # catalogue back (verify-catalog), so none of the steps below runs for one: the run ends
+      # green in under a minute, and the deploy carries the content.
       # On main the change is measured from the last commit CI passed, not from the push before:
       # a run that was cancelled or failed leaves its code untested, and a content-only push
-      # after it must not carry that code to a deploy. Whatever cannot be read runs every suite.
+      # after it must not carry that code to a deploy. Whatever cannot be read runs everything.
+      # Every later step carries the same `if`. One added without it also runs for a content
+      # push, where nothing is installed, and fails there.
       - name: Does this change touch anything but content?
         id: scope
         env:
@@ -60,25 +63,34 @@ jobs:
             base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=1" \
               --jq '.workflow_runs[0].head_sha // empty' 2>/dev/null || true)
           fi
-          code=true
+          content_only=false
           if [ -n "$base" ] && git fetch --quiet --depth=1 origin "$base" 2>/dev/null; then
-            if ! git diff --name-only "$base" HEAD | grep -qvE '^(content/|docs/BANK_RUN\.md$)'; then
-              code=false
+            # A rename is listed as both of its paths, and the list is counted from a variable:
+            # under pipefail a reader that stops at the first match can make the pipe fail.
+            if changed=$(git diff --no-renames --name-only "$base" HEAD) && [ -n "$changed" ]; then
+              other=$(grep -cvE '^(content/|docs/BANK_RUN\.md$)' <<< "$changed" || true)
+              if [ "$other" = "0" ]; then content_only=true; fi
             fi
           fi
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-          echo "compared with ${base:-nothing}: the e2e suites run = $code"
+          echo "content_only=$content_only" >> "$GITHUB_OUTPUT"
+          echo "compared with ${base:-nothing}: content only = $content_only"
       - uses: actions/setup-node@v4
+        if: steps.scope.outputs.content_only != 'true'
         with:
           node-version: 20
           cache: npm
       - run: npm ci
+        if: steps.scope.outputs.content_only != 'true'
       - name: JWT keys for the test run
+        if: steps.scope.outputs.content_only != 'true'
         run: node scripts/gen-jwt-keys.mjs >> "$GITHUB_ENV"
       - run: npx prisma generate
+        if: steps.scope.outputs.content_only != 'true'
       - name: Migrations against a fresh database
+        if: steps.scope.outputs.content_only != 'true'
         run: npx prisma migrate deploy
       - name: Schema matches migrations
+        if: steps.scope.outputs.content_only != 'true'
         run: |
           set +e
           npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel ./prisma/schema.prisma --exit-code
@@ -86,17 +98,25 @@ jobs:
           set -e
           if [ "$code" -eq 2 ]; then echo "schema.prisma has changes not captured in a migration"; exit 1; fi
       - run: npx prisma db seed
+        if: steps.scope.outputs.content_only != 'true'
       - run: npm run lint -- --max-warnings=1000
+        if: steps.scope.outputs.content_only != 'true'
       - run: npx tsc -p tsconfig.build.json --noEmit
+        if: steps.scope.outputs.content_only != 'true'
       - name: Unit tests with coverage thresholds
+        if: steps.scope.outputs.content_only != 'true'
         run: npx jest --ci --coverage --coverageReporters=text-summary
       - name: Contracts are current and versioned
+        if: steps.scope.outputs.content_only != 'true'
         run: npm run contracts:check
       - name: Install ffmpeg (audio pipeline)
+        if: steps.scope.outputs.content_only != 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Build
+        if: steps.scope.outputs.content_only != 'true'
         run: npm run build
       - name: The compiled seed runs without the TypeScript sources, as in the image
+        if: steps.scope.outputs.content_only != 'true'
         run: |
           mkdir -p /tmp/runner
           cp -r dist prisma contracts package.json /tmp/runner/
@@ -105,7 +125,8 @@ jobs:
           cd /tmp/runner && node dist/prisma/seed.js
       # Both layers create and seed their own lamma_test database and use Redis DB 1.
       - name: Integration tests (real Postgres and Redis)
+        if: steps.scope.outputs.content_only != 'true'
         run: npm run test:int -- --ci
       - name: E2E tests (every route and socket suite, in-process API)
-        if: steps.scope.outputs.code == 'true'
+        if: steps.scope.outputs.content_only != 'true'
         run: npm run test:e2e -- --ci
