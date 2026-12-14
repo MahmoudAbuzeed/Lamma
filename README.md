@@ -241,7 +241,7 @@ Errors, mail, push, host lines and catalogue fields all come out in that locale.
 ## 6. Authentication
 
 Ways to sign in: email + password with an OTP, Google or Apple token exchange from the app, a
-phone number with a code sent over WhatsApp, or a guest session that can be upgraded later.
+phone number with a code sent by SMS or on WhatsApp, or a guest session that can be upgraded later.
 Access tokens are RS256 JWTs (public key at `GET /api/auth/jwks`); refresh tokens rotate on
 every use.
 
@@ -274,7 +274,8 @@ Other routes: `POST /auth/login`, `/auth/guest`, `/auth/google/mobile`, `/auth/a
 `/auth/reset-password`, `GET /auth/me`.
 
 Phone sign-in is one flow for a new and a known number: `phone/start` sends a 6-digit code
-through Meta's WhatsApp Cloud API (`src/phone-code`, no Firebase and no SMS) and `phone/verify`
+as a text message through Twilio or as a WhatsApp message through Meta's Cloud API, whichever
+is set up (`src/phone-code`, no Firebase; the answer names the `channel`), and `phone/verify`
 signs the number in, creating the account when it has none. The code and every counter that
 bounds the cost of sending live in Redis under a hash of the number (`src/auth/phone-code.store.ts`):
 one code a minute and five a day per number, a daily cap per IP, a ceiling per day for
@@ -612,7 +613,7 @@ only the database, Redis and JWT keys are required locally.
 | Social sign-in | `GOOGLE_*_CLIENT_ID`, `APPLE_CLIENT_ID`, `APPLE_BUNDLE_ID` | Google/Apple sign-in refused |
 | Anti-abuse | `IDENTITY_HASH_PEPPER`, `TURNSTILE_SECRET`, `SIGNUP_POW_*` | Checks off |
 | Mail | `RESEND_API_KEY` (wins) or `SMTP_*`, `MAIL_FROM`, `MAIL_FROM_NAME`, `CONTACT_EMAIL` | Mail logged as `[MAIL-DRY]` |
-| Phone codes | `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_OTP_TEMPLATE`, `WHATSAPP_OTP_LANG_*`, `WHATSAPP_GRAPH_VERSION`, `PHONE_AUTH_COUNTRIES`, `PHONE_CODE_*` | Codes logged as `[PHONE-DRY]`; in production phone sign-in answers 503 |
+| Phone codes | SMS: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_SMS_FROM`; WhatsApp: `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_OTP_TEMPLATE`, `WHATSAPP_OTP_LANG_*`, `WHATSAPP_GRAPH_VERSION`; `PHONE_CODE_CHANNEL`, `PHONE_AUTH_COUNTRIES`, `PHONE_CODE_*` | Codes logged as `[PHONE-DRY]`; in production phone sign-in answers 503 |
 | AI | `ANTHROPIC_API_KEY`, `AI_MODEL_STANDARD`, `AI_MODEL_LIGHT`, `AI_PACK_*` | 503 or skipped |
 | Speech | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | No host voice, no voice answers |
 | LiveKit | `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `LIVEKIT_WEBHOOK_SECRET` | Rooms without audio/video |

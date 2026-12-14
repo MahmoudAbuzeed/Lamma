@@ -1,6 +1,7 @@
 import {
   PhoneCodeDeliveryError,
   type OutgoingPhoneCode,
+  type PhoneCodeChannel,
   type PhoneCodeFailure,
 } from '../../../src/phone-code/transports/phone-code-transport';
 
@@ -10,7 +11,8 @@ import {
  */
 export class FakePhoneCodeService {
   readonly sent: OutgoingPhoneCode[] = [];
-  readonly channel = 'whatsapp';
+  /** Where the server believes its codes go. */
+  channel: PhoneCodeChannel = 'sms';
   /** False is production with no provider set. */
   available = true;
   /** `sent` is a message a provider took and charges for; `logged` a dry run. */

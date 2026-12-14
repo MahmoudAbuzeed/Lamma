@@ -3,7 +3,7 @@ import { Locale } from '../i18n';
 /** The one address the privacy, terms and support pages give for every request. */
 export const LAMMA_SUPPORT_EMAIL = 'support@lamma.archeticto.com';
 
-export const LEGAL_UPDATED = '2026-12-06';
+export const LEGAL_UPDATED = '2026-12-14';
 
 /** What `DELETE /auth/account` requires in `confirmation` (`DeleteAccountDto`). */
 export const DELETE_ACCOUNT_PHRASE = 'DELETE MY ACCOUNT';
@@ -53,7 +53,7 @@ export interface LegalUi {
 export const LEGAL_UI: Record<LegalLang, LegalUi> = {
   ar: {
     updated: 'آخر تحديث:',
-    date: '6 ديسمبر 2026',
+    date: '14 ديسمبر 2026',
     contents: 'في الصفحة دي',
     contact: 'عندك سؤال أو محتاج مساعدة؟ ابعتلنا:',
     switchLabel: 'English',
@@ -66,7 +66,7 @@ export const LEGAL_UI: Record<LegalLang, LegalUi> = {
   },
   en: {
     updated: 'Last updated:',
-    date: '6 December 2026',
+    date: '14 December 2026',
     contents: 'On this page',
     contact: 'A question, or need a hand? Write to us:',
     switchLabel: 'العربية',
@@ -108,7 +108,7 @@ const privacyAr: LegalDoc = {
         [
           '**لو عملت حساب بالإيميل:** إيميلك، واسمك اللي بيظهر، والباسورد (بنحفظه متشفّر بطريقة ما ترجعش، فإحنا نفسنا ما نقدرش نقراه)، واللغة اللي اخترتها. ولو حبيت تضيف: بلدك، واسم المستخدم، ونبذة عنك.',
           '**لو دخلت بحساب Apple أو Google:** رقم حسابك عندهم، والإيميل اللي بيبعتوه لنا (Apple ممكن تبعت إيميل مخفي بدل إيميلك الحقيقي)، واسمك. الباسورد بتاعك عندهم عمره ما بيوصلنا.',
-          '**لو دخلت برقم موبايلك:** رقم الموبايل وبلده، والاسم اللي اخترته (أو اسم زي «لاعب 1234»)، ولغتك. وعشان نتأكد إن الرقم بتاعك بنبعتله كود في رسالة واتساب. من غير إيميل ولا باسورد، ورقمك ما بيظهرش لأي لاعب تاني.',
+          '**لو دخلت برقم موبايلك:** رقم الموبايل وبلده، والاسم اللي اخترته (أو اسم زي «لاعب 1234»)، ولغتك. وعشان نتأكد إن الرقم بتاعك بنبعتله كود في رسالة SMS أو رسالة واتساب. من غير إيميل ولا باسورد، ورقمك ما بيظهرش لأي لاعب تاني.',
           '**لو بتلعب كضيف:** بنعمل لك حساب ضيف على سيرفراتنا برقم عشوائي، والاسم اللي اخترته (أو اسم زي «ضيف 1234»)، ولغتك. من غير إيميل.',
           '**صورة البروفايل:** لو ضفت صورة، بتختارها من صورك أو بتصوّرها بالكاميرا، والتطبيق بيرفع الصورة دي بس، مش أي صور تانية. الصورة بتظهر للاعيبة التانيين.',
           'كمان بنسجّل إمتى عملت الحساب، وآخر مرة دخلت، وإمتى أكّدت إن سنك 13 سنة أو أكتر.',
@@ -184,10 +184,10 @@ const privacyAr: LegalDoc = {
       ],
     },
     {
-      id: 'whatsapp',
-      heading: 'رسايل واتساب',
+      id: 'sign-in-code',
+      heading: 'رسالة كود الدخول',
       body: [
-        'لو بتدخل برقم موبايلك، بنبعت كود الدخول للرقم في رسالة واتساب عن طريق منصة واتساب للأعمال من Meta، فـ Meta بيوصلها رقمك والكود عشان توصّل الرسالة. مش بنبعت أي حاجة تانية على واتساب: لا دعاية ولا تذكير.',
+        'لو بتدخل برقم موبايلك، بنبعت كود الدخول للرقم في رسالة SMS عن طريق Twilio، أو في رسالة واتساب عن طريق منصة واتساب للأعمال من Meta. اللي بيوصّل الرسالة منهم بيوصله رقمك ونص الرسالة اللي فيه الكود عشان يوصّلها، ورسالة الـ SMS بتعدّي كمان على شركة المحمول بتاعتك. مش بنبعت أي حاجة تانية على رقمك: لا دعاية ولا تذكير.',
       ],
     },
     {
@@ -240,7 +240,8 @@ const privacyAr: LegalDoc = {
         [
           '**Amazon Web Services (AWS):** السيرفرات، وقاعدة البيانات، وتخزين الصور، والنسخ الاحتياطية، وإيميلات احتياطية (Amazon SES).',
           '**Resend:** إرسال الإيميلات.',
-          '**Meta (واتساب):** توصيل كود الدخول لرقم موبايلك، لو بتدخل بالرقم.',
+          '**Twilio (رسايل SMS):** توصيل كود الدخول لرقم موبايلك في رسالة SMS، لو بتدخل بالرقم.',
+          '**Meta (واتساب):** توصيل كود الدخول لرقم موبايلك على واتساب، لو الكود بيتبعت هناك.',
           '**Google Firebase:** التحليلات، وتقارير الأعطال، والإشعارات.',
           '**LiveKit:** المكالمات الصوتية والفيديو.',
           '**Microsoft Azure Speech:** تحويل الصوت لكلام مكتوب.',
@@ -358,7 +359,7 @@ const privacyEn: LegalDoc = {
         [
           "**If you sign up with email:** your email address, the name others see, your password (stored only as a one-way hash, so even we can't read it) and the language you pick. If you add them: your country, a username and a short bio.",
           '**If you sign in with Apple or Google:** your account id with them, the email address they share with us (Apple may share a private relay address instead of your real one) and your name. We never receive your Apple or Google password.',
-          '**If you sign in with your phone number:** your mobile number and its country, the name you choose (or one like "Player 1234") and your language. To check the number is yours we send it a code in a WhatsApp message. No email and no password, and other players never see your number.',
+          '**If you sign in with your phone number:** your mobile number and its country, the name you choose (or one like "Player 1234") and your language. To check the number is yours we send it a code in a text message (SMS) or a WhatsApp message. No email and no password, and other players never see your number.',
           '**If you play as a guest:** we create a guest account on our servers with a random id, the name you choose (or one like "Guest 1234") and your language. No email.',
           '**Profile picture:** if you add one, you pick it from your photos or take it with the camera, and the app uploads only that picture. Other players can see it.',
           'We also note when the account was created, when you last signed in, and when you confirmed you are 13 or older.',
@@ -434,10 +435,10 @@ const privacyEn: LegalDoc = {
       ],
     },
     {
-      id: 'whatsapp',
-      heading: 'WhatsApp messages',
+      id: 'sign-in-code',
+      heading: 'The sign-in code message',
       body: [
-        "If you sign in with your phone number, we send the sign-in code to it as a WhatsApp message through Meta's WhatsApp Business Platform, so Meta receives your number and the code in order to deliver the message. We send nothing else on WhatsApp: no marketing and no reminders.",
+        "If you sign in with your phone number, we send the sign-in code to it in a text message (SMS) through Twilio, or in a WhatsApp message through Meta's WhatsApp Business Platform. Whichever of them delivers the message receives your number and the message with the code in order to deliver it, and a text message also passes through your mobile operator. We send nothing else to your number: no marketing and no reminders.",
       ],
     },
     {
@@ -490,7 +491,8 @@ const privacyEn: LegalDoc = {
         [
           '**Amazon Web Services (AWS):** servers, database, picture storage, backups and backup email sending (Amazon SES).',
           '**Resend:** sending email.',
-          '**Meta (WhatsApp):** delivering the sign-in code to your phone number, if you sign in with one.',
+          '**Twilio (text messages):** delivering the sign-in code to your phone number by SMS, if you sign in with one.',
+          '**Meta (WhatsApp):** delivering the sign-in code to your phone number on WhatsApp, when the code is sent there.',
           '**Google Firebase:** analytics, crash reports and notifications.',
           '**LiveKit:** voice and video calls.',
           '**Microsoft Azure Speech:** turning speech into text.',
@@ -908,7 +910,7 @@ const supportAr: LegalDoc = {
       body: [
         [
           '**الكود ما وصلش؟** الكود ممكن ياخد دقيقة. بص في الـ Spam أو الـ Junk، ولو مش لاقيه دوس «ابعت الكود تاني».',
-          '**داخل برقم موبايلك والكود ما وصلش؟** الكود بييجي في رسالة واتساب على الرقم ده، فلازم يكون عليه واتساب. استنى دقيقة قبل ما تطلب كود تاني. ولو مفيش حاجة وصلت، ممكن الرقم ما عليهوش واتساب: تقدر تعمل حسابك بالإيميل أو Google أو Apple.',
+          '**داخل برقم موبايلك والكود ما وصلش؟** الكود بييجي في رسالة SMS أو رسالة واتساب على الرقم ده، والتطبيق بيقولك فين. استنى دقيقة قبل ما تطلب كود تاني. ولو مفيش حاجة وصلت، اتأكد من الرقم ومن إن الموبايل فيه شبكة، ولو الكود على واتساب يبقى لازم الرقم عليه واتساب. وتقدر تعمل حسابك بالإيميل أو Google أو Apple.',
           '**نسيت الباسورد؟** في شاشة الدخول دوس «نسيت الباسورد؟»، وهيوصلك كود على إيميلك تعمل بيه باسورد جديد.',
           '**الحساب اتقفل؟** بعد 5 محاولات دخول غلط، الحساب بيتقفل 15 دقيقة. استنى شوية وجرّب تاني، أو غيّر الباسورد.',
           '**بتلعب كضيف؟** عشان تحتفظ بتقدّمك، دوس «احفظ تقدّمك» في تبويب «أنا» واعمل حساب، وكل اللي كسبته هيفضل معاك. لو خرجت من حساب الضيف، تقدّمك هيضيع.',
@@ -972,7 +974,7 @@ const supportEn: LegalDoc = {
       body: [
         [
           '**The code didn\'t arrive?** Codes can take a minute. Check Spam or Junk, and if it isn\'t there, tap "Resend code".',
-          "**Signing in with your phone number and the code didn't arrive?** It comes as a WhatsApp message to that number, so the number needs WhatsApp. Wait a minute before asking for another one. If nothing arrives, the number may not have WhatsApp: you can create your account with email, Google or Apple instead.",
+          "**Signing in with your phone number and the code didn't arrive?** It comes as a text message (SMS) or a WhatsApp message to that number, and the app says which. Wait a minute before asking for another one. If nothing arrives, check the number and that the phone has signal, and for a code on WhatsApp that the number has WhatsApp. You can also create your account with email, Google or Apple instead.",
           '**Forgot your password?** On the sign-in screen, tap "Forgot your password?" and we will email you a code to set a new one.',
           '**Account locked?** After 5 wrong sign-in attempts the account is locked for 15 minutes. Wait a little and try again, or reset your password.',
           '**Playing as a guest?** To keep your progress, tap "Save your progress" on the Me tab and create an account; everything you\'ve earned carries over. If you log out of a guest account, its progress is lost.',

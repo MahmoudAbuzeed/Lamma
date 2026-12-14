@@ -31,6 +31,14 @@ describe('PhoneCodeService', () => {
     WHATSAPP_PHONE_NUMBER_ID: '1098765',
     WHATSAPP_OTP_TEMPLATE: 'lamma_code',
   };
+  const TWILIO = {
+    TWILIO_ACCOUNT_SID: 'ACtest',
+    TWILIO_AUTH_TOKEN: 'twilio-test-token',
+    TWILIO_SMS_FROM: 'Lamma',
+  };
+  const TWILIO_URL =
+    'https://api.twilio.com/2010-04-01/Accounts/ACtest/Messages.json';
+  const WHATSAPP_URL = 'https://graph.facebook.com/v26.0/1098765/messages';
   const make = (env: Record<string, unknown> = {}) =>
     new PhoneCodeService(makeConfig(env) as any);
   const message = {
@@ -83,18 +91,111 @@ describe('PhoneCodeService', () => {
     });
   });
 
+  describe('with SMS configured', () => {
+    it('sends a text through Twilio and says so without the number or the code', async () => {
+      const service = make({ ...TWILIO, NODE_ENV: 'production' });
+      expect(service.canSend()).toBe(true);
+      expect(service.channel).toBe('sms');
+
+      await expect(service.send(message)).resolves.toBe('sent');
+
+      const [url, init] = fetchMock.mock.calls[0];
+      expect(url).toBe(TWILIO_URL);
+      const form = new URLSearchParams(init.body as string);
+      expect(form.get('To')).toBe('+201001234567');
+      expect(form.get('From')).toBe('Lamma');
+      expect(form.get('Body')).toContain('482913');
+      expect(logged(log)).toContain('Phone codes go out via sms');
+      expect(logged(log)).toContain('Code sent via sms to +20******4567');
+      expect(logged(log)).not.toContain('201001234567');
+      expect(logged(log)).not.toContain('482913');
+    });
+
+    it('passes a refusal on as it is', async () => {
+      fetchMock.mockResolvedValue({
+        ok: false,
+        status: 400,
+        statusText: 'Bad Request',
+        headers: new Headers(),
+        json: () => Promise.resolve({ code: 21614, message: 'not a mobile' }),
+      });
+      await expect(make(TWILIO).send(message)).rejects.toMatchObject({
+        kind: 'recipient',
+      });
+    });
+  });
+
+  describe('with both configured', () => {
+    it('sends on WhatsApp, the cheaper one, when no channel is named', async () => {
+      const service = make({ ...TWILIO, ...WHATSAPP });
+      expect(service.channel).toBe('whatsapp');
+      await service.send(message);
+      expect(fetchMock.mock.calls[0][0]).toBe(WHATSAPP_URL);
+    });
+
+    it.each([
+      ['sms', TWILIO_URL],
+      ['whatsapp', WHATSAPP_URL],
+    ] as const)(
+      'sends on %s when it is the one named',
+      async (channel, url) => {
+        const service = make({
+          ...TWILIO,
+          ...WHATSAPP,
+          PHONE_CODE_CHANNEL: channel,
+        });
+        expect(service.channel).toBe(channel);
+        await service.send(message);
+        expect(fetchMock.mock.calls[0][0]).toBe(url);
+      },
+    );
+  });
+
+  describe('with a channel named and its provider not set up', () => {
+    it.each([
+      ['sms', WHATSAPP],
+      ['whatsapp', TWILIO],
+    ] as const)(
+      'does not send %s codes over the other provider',
+      async (channel, other) => {
+        const service = make({
+          ...other,
+          PHONE_CODE_CHANNEL: channel,
+          NODE_ENV: 'production',
+        });
+        expect(service.canSend()).toBe(false);
+        expect(service.channel).toBe(channel);
+        await expect(service.send(message)).rejects.toMatchObject({
+          kind: 'provider',
+        });
+        expect(fetchMock).not.toHaveBeenCalled();
+      },
+    );
+  });
+
   describe('with no provider', () => {
     it('logs the code outside production, in a line a script can read', async () => {
       const service = make({ NODE_ENV: 'development' });
       expect(service.canSend()).toBe(true);
-      expect(service.channel).toBe('whatsapp');
+      expect(service.channel).toBe('sms');
 
       await expect(service.send(message)).resolves.toBe('logged');
 
       expect(fetchMock).not.toHaveBeenCalled();
       expect(logged(log)).toContain(
-        '[PHONE-DRY] To: +201001234567 | channel=whatsapp | code=482913',
+        '[PHONE-DRY] To: +201001234567 | channel=sms | code=482913',
       );
+    });
+
+    it('names the channel the settings name in a dry run', async () => {
+      const service = make({ PHONE_CODE_CHANNEL: 'whatsapp' });
+      expect(service.channel).toBe('whatsapp');
+      await service.send(message);
+      expect(logged(log)).toContain('channel=whatsapp | code=482913');
+    });
+
+    it('reads a channel it does not know as none named', () => {
+      expect(make({ PHONE_CODE_CHANNEL: 'pigeon' }).channel).toBe('sms');
     });
 
     it('refuses in production and logs no code', async () => {
@@ -127,8 +228,27 @@ describe('PhoneCodeService', () => {
     expect(logged(warn)).toContain(`WhatsApp codes are off: ${key} not set`);
   });
 
-  it('does not warn about WhatsApp when none of its settings is there', () => {
+  it.each([
+    ['the account', 'TWILIO_ACCOUNT_SID'],
+    ['the token', 'TWILIO_AUTH_TOKEN'],
+    ['the sender', 'TWILIO_SMS_FROM'],
+  ])(
+    'stays off, and names what is missing, without %s of Twilio',
+    (_what, key) => {
+      const service = make({ ...TWILIO, [key]: '', NODE_ENV: 'production' });
+      expect(service.canSend()).toBe(false);
+      expect(logged(warn)).toContain(`SMS codes are off: ${key} not set`);
+    },
+  );
+
+  it('falls back to SMS when WhatsApp is only half set up', () => {
+    const service = make({ ...TWILIO, WHATSAPP_OTP_TEMPLATE: 'lamma_code' });
+    expect(service.channel).toBe('sms');
+    expect(logged(warn)).toContain('WhatsApp codes are off');
+  });
+
+  it('does not warn about a provider when none of its settings is there', () => {
     make({ NODE_ENV: 'development' });
-    expect(logged(warn)).not.toContain('WhatsApp codes are off');
+    expect(logged(warn)).not.toContain('codes are off');
   });
 });

@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.27.0
+# Lamma mobile handoff (Flutter) — v0.32.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.27.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.32.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -68,8 +68,9 @@ npm run start:dev                                         # http://localhost:310
   `tester3@dev.local`.
 - OTP and password-reset codes are printed in the server log when no mail transport
   (`RESEND_API_KEY` or `SMTP_HOST`) is configured: `[MAIL-DRY] … code=123456`.
-- Phone sign-in codes (section 3.1) are printed the same way when no WhatsApp sender is
-  configured: `[PHONE-DRY] To: +201001234567 | channel=whatsapp | code=123456`. The `phone_auth`
+- Phone sign-in codes (section 3.1) are printed the same way when no SMS or WhatsApp sender is
+  configured: `[PHONE-DRY] To: +201001234567 | channel=sms | code=123456` (`channel` is `sms`
+  unless the server's `PHONE_CODE_CHANNEL` says `whatsapp`). The `phone_auth`
   flag is seeded off (run `npx prisma migrate dev && npm run db:seed` again after pulling 0.24, so
   the column and the flag exist); turn it on locally as the dev admin:
   ```bash
@@ -124,7 +125,7 @@ All routes are under `/api/auth`. Tokens are RS256 JWTs; public keys at `GET /ap
 | Email login | `POST login { email, password }` → session, or `{ requiresVerification: true, email, message }` (a new OTP was sent), or 401 `INVALID_CREDENTIALS`. The server trims and lowercases `email` on every auth route (sign-up, code, login, reset, guest upgrade), so capitals never matter and responses carry the lowercase address. After five failures the account is locked for 15 minutes: 403 `ACCOUNT_LOCKED` with `params.mins`, even with the right password. A banned user gets 403 `ACCOUNT_SUSPENDED` (or `ACCOUNT_SUSPENDED_REASON` with `params.reason`). |
 | Google | Native Google Sign-In → `POST google/mobile { idToken, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Send `ageConfirmed: true` after the age gate on first sign-in. The token's audience must be one of the server's `GOOGLE_CLIENT_ID`, `GOOGLE_IOS_CLIENT_ID`, `GOOGLE_ANDROID_CLIENT_ID` (401 `GOOGLE_NOT_CONFIGURED` when none is set). When the email belongs to an email sign-up whose code was never confirmed, that account is signed in, marked verified, and its password is replaced, so only Google (or a password reset) opens it. |
 | Apple | Sign in with Apple → `POST apple/mobile { identityToken, fullName?, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Same rule for an unconfirmed email sign-up. |
-| Phone | `GET phone/countries` → the countries for the picker → `POST phone/start { phone, country?, locale?, powSolution?, turnstileToken? }` → `{ message, phone, channel, expiresInSeconds, resendInSeconds }` and a 6-digit code on WhatsApp → `POST phone/verify { phone, otp, ageConfirmed: true, name?, signupSource?, guestUserId? }` → session + `isNewUser`. One flow for sign-up and login; only while the `phone_auth` flag is `true`. Shapes, limits and errors: section 3.1. |
+| Phone | `GET phone/countries` → the countries for the picker → `POST phone/start { phone, country?, locale?, powSolution?, turnstileToken? }` → `{ message, phone, channel, expiresInSeconds, resendInSeconds }` and a 6-digit code by SMS or on WhatsApp (`channel`) → `POST phone/verify { phone, otp, ageConfirmed: true, name?, signupSource?, guestUserId? }` → session + `isNewUser`. One flow for sign-up and login; only while the `phone_auth` flag is `true`. Shapes, limits and errors: section 3.1. |
 | Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Without a `name` (or with a blank one) the guest is called `ضيف 4821` when their locale (`locale`, else `Accept-Language`, else `ar-EG`) is Arabic and `Guest 4821` otherwise, with four random digits, so two unnamed guests at one table differ; ask the player for a name and send it, or let them set it later with `PATCH me { name }`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in or on `phone/verify`, **with the guest's access token as the bearer**, so progress carries over: the guest is upgraded in place when that Google or Apple identity (and its email), or that phone number, has no account yet (`isNewUser: true`); when an account already exists the guest's progress is not merged. Without that bearer (none, expired, or another user's) `guestUserId` is ignored and a new account is made; user ids are public, so the id alone proves nothing. Refresh first if the guest's access token has expired. 403 `GUEST_PLAY_OFF` when the `guest_play` flag is off. Guests cannot publish, enter leaderboards, request AI drafts, subscribe, comment or send friend requests (`GUEST_RESTRICTED`). |
 | Guest → email | With the guest's bearer: `POST guest/upgrade { name, email, password, ageConfirmed: true, locale?, country?, signupSource? }` → `{ requiresVerification: true, email }` and a code by email → `POST guest/upgrade/verify { otp }` → a session for the **same `user.id`** with `isGuest: false` (XP, plays, rooms and friends are kept; the guest's tokens stay valid). `POST guest/upgrade/resend` mails a new code. Nothing exists under the email until the code is confirmed, the guest keeps playing meanwhile, and a second `guest/upgrade` replaces the first. Errors: 403 `NOT_A_GUEST`, 409 `EMAIL_ALREADY_REGISTERED` (at the request, or at the code when the email was registered meanwhile), 400 `DISPOSABLE_EMAIL`, 400 `OTP_INVALID`, 403 `OTP_LOCKED`. `register` from a guest still creates a separate empty account: use this flow instead. |
 | Refresh | `POST refresh { refreshToken }` → a full session (`{ user, accessToken, refreshToken }`). Access lasts 6 h, refresh 30 d. **Each refresh token is single-use**: store the new one immediately. Reusing an old one, or one revoked by logout, returns 401 (`REFRESH_INVALID`, `REFRESH_REVOKED`, `REFRESH_NOT_REFRESH`, `SESSION_SIGNED_OUT`) → go to sign-in. A refresh token used as a bearer is 401 `REFRESH_AS_ACCESS`. |
@@ -169,16 +170,23 @@ per hour; `resend-otp`, `guest/upgrade/resend` and `forgot-password` 2 per minut
 Locales: `ar-EG` (default), `ar`, `en`; see §4.1 Localization. Send `Accept-Language` on every
 request; after sign-in `user.locale` is the saved preference and wins.
 
-### 3.1 Phone sign-in (a code on WhatsApp)
+### 3.1 Phone sign-in (a code by SMS or on WhatsApp)
 
-The player types a mobile number, the server sends a 6-digit code to it on WhatsApp, and the
-code signs them in. A number with no account gets one; a known number signs into its account.
-There is one flow, not a "register" and a "login" screen. The app talks only to this API: no
-Firebase Auth, no SMS, no provider SDK.
+The player types a mobile number, the server sends a 6-digit code to it, and the code signs
+them in. A number with no account gets one; a known number signs into its account. There is
+one flow, not a "register" and a "login" screen. The app talks only to this API: no Firebase
+Auth, no provider SDK, and the app itself sends no message.
+
+**Where the code goes** is the server's choice and is named `channel`: `sms` (a text message,
+what production sends today) or `whatsapp`. Read it and word the screens from it, never from a
+constant, so a change of channel needs no release: `GET phone/countries` has it before the
+player asks for a code, `phone/start` has it in its answer, and `PHONE_CODE_COOLDOWN` and
+`PHONE_UNREACHABLE` carry it in `params.channel`. Treat a value you do not know as "we sent
+you a code" with no channel named.
 
 Show the phone entry point only when `phone_auth` is `true` in `GET feature-flags`. **Always
-offer email, Google and Apple beside it**: a number that has no WhatsApp gets the same 201 and
-no message, and the server cannot tell.
+offer email, Google and Apple beside it**: an operator can drop a text, and a number that has
+no WhatsApp gets the same 201 and no message; the server cannot tell either way.
 
 **The country picker.** `GET /api/auth/phone/countries`, no bearer, lists the countries a
 number may be from. Production opens every country; a server can be set to a short list, and
@@ -187,6 +195,7 @@ the picker then follows it with no release.
 ```json
 {
   "defaultCountry": "EG",
+  "channel": "sms",
   "countries": [
     { "code": "EG", "dialCode": "+20", "name": "مصر" },
     { "code": "SA", "dialCode": "+966", "name": "المملكة العربية السعودية" }
@@ -196,7 +205,9 @@ the picker then follows it with no release.
 
 `name` is in the caller's language (`Accept-Language`) and the list is sorted by it (about 245
 rows when every country is open; one dial code can belong to several countries, `+1` for
-example). `defaultCountry` is where a number typed without its code is read. Preselect the
+example). `channel` is where a code asked for now would go (`sms` or `whatsapp`): say it under
+the number box ("we'll text you a code" / "we'll send you a code on WhatsApp").
+`defaultCountry` is where a number typed without its code is read. Preselect the
 country the player used last, else the device's region when it is in the list, else
 `defaultCountry`; show the `dialCode` before the number box and send the picked `code` as
 `country`. Palestine is one row, `PS` (section 11.6); when the device's region is one of
@@ -218,7 +229,7 @@ country the player used last, else the device's region when it is in the list, e
 |---|---|---|
 | `phone` | string, 4–32 chars, required | What the player typed: `+201001234567`, `00201001234567`, or the national form `01001234567` (spaces, dashes and Arabic-Indic digits are read). |
 | `country` | string, 2 letters, optional | ISO 3166-1 alpha-2 region a number without `+` is read in: the picked country's `code`. Without it: `defaultCountry`, Egypt. |
-| `locale` | `ar-EG` \| `ar` \| `en`, optional | Language of the WhatsApp message. Without it: `Accept-Language`. |
+| `locale` | `ar-EG` \| `ar` \| `en`, optional | Language of the message that carries the code. Without it: `Accept-Language`. |
 | `powSolution` | string, optional | As on `register`, when `signup_pow` is on. One solved challenge buys one code: fetch a new `pow/challenge` for every `phone/start`, resends included. |
 | `turnstileToken` | string, optional | Only when `signup_captcha` is on. |
 
@@ -226,17 +237,21 @@ country the player used last, else the device's region when it is in the list, e
 
 ```json
 {
-  "message": "بعتنا لك كود على واتساب.",
+  "message": "بعتنا لك كود في رسالة SMS.",
   "phone": "+201001234567",
-  "channel": "whatsapp",
+  "channel": "sms",
   "expiresInSeconds": 600,
   "resendInSeconds": 60
 }
 ```
 
 Keep `phone` (E.164): step 2 takes it in exactly this form. Show a resend countdown of
-`resendInSeconds`; `channel` is `whatsapp` today (say "check WhatsApp", and read the field, so
-another channel later needs no release).
+`resendInSeconds`. `channel` is `sms` or `whatsapp`: say "check your messages" or "check
+WhatsApp" from it. The text message reads «لمّة: كود الدخول 123456. شغال 10 دقايق. ما تقولوش
+لحد.» (`ar-EG`), «لمّة: رمز الدخول 123456. …» (`ar`) or "Lamma: your sign-in code is 123456.
+It works for 10 minutes. Do not share it." (`en`): its only six-digit run is the code. Mark the
+code box as a one-time code (`AutofillHints.oneTimeCode`) so iOS offers the code above the
+keyboard; the message carries no Android SMS Retriever hash yet, so keep paste and typing.
 
 **Step 2: confirm the code.** `POST /api/auth/phone/verify`. Send a guest's access token as the
 bearer when the player was playing as a guest, otherwise none.
@@ -273,7 +288,8 @@ Rules to build on:
   locks nothing.
 - **Per number**: one code per 60 s (429 `PHONE_CODE_COOLDOWN`, `params.seconds` = seconds
   left; restart your countdown from it; `params.phone` = the number in E.164, so open the code
-  screen with it: the code already sent still works) and 5 codes per 24 h (429
+  screen with it: the code already sent still works; `params.channel` = where that code went)
+  and 5 codes per 24 h (429
   `PHONE_CODE_LIMIT`).
 - **Per network address**: 30 codes per 24 h (429 `PHONE_CODE_LIMIT`), besides the route
   limits (`phone/start` 3 per minute and 10 per hour, `phone/verify` 5 per minute and 40 per
@@ -310,8 +326,8 @@ Rules to build on:
 | `PHONE_AUTH_UNAVAILABLE` | 503 | start | No code could be sent right now. Offer a retry and the other ways in. |
 | `PHONE_INVALID` | 400 | both | Not a mobile number (or, on `verify`, not in E.164). |
 | `PHONE_COUNTRY_UNSUPPORTED` | 400 | start | A mobile number of a country that is not open (only on a server set to a short list); `params.countries`. |
-| `PHONE_UNREACHABLE` | 400 | start | WhatsApp refused this number outright. Suggest another way in. Rare: most numbers without WhatsApp get a 201. |
-| `PHONE_CODE_COOLDOWN` | 429 | start | Under 60 s since the last code; `params.seconds`, and `params.phone` (E.164) to open the code screen with. |
+| `PHONE_UNREACHABLE` | 400 | start | The sender refused this number outright (not a number a text can go to, or one WhatsApp turns away); `params.channel`. Suggest checking the number or another way in. Rare: most numbers that will get no message still answer 201. |
+| `PHONE_CODE_COOLDOWN` | 429 | start | Under 60 s since the last code; `params.seconds`, `params.phone` (E.164) to open the code screen with, and `params.channel`. |
 | `PHONE_CODE_LIMIT` | 429 | start | The number's or the address's daily budget is used up. |
 | `OTP_INVALID` | 400 | verify | Wrong, expired, already used or never requested. |
 | `OTP_LOCKED` | 403 | both | Five wrong codes; `params.mins`. |
@@ -1388,8 +1404,9 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
+| v0.32 (current) | The code of phone sign-in by SMS: every line that says where the code went is worded from `channel` (`sms` or `whatsapp`), read from `phone/countries` before the player asks, from the answer of `phone/start`, and from `params.channel` of `PHONE_CODE_COOLDOWN`; no screen names WhatsApp while the server says `sms`; the code box is a one-time-code field (`test/e2e/phone-auth.e2e-spec.ts`, "the channel"). |
 | v0.24 | Sign in with a phone number: the entry point shows only while `phone_auth` is `true`, next to email, Google and Apple; a country picker from `phone/countries` (every country in production) whose `code` goes as `country`; `phone/start` with the number as typed and a resend countdown from `resendInSeconds` (or `params.seconds` of `PHONE_CODE_COOLDOWN`, whose `params.phone` opens the code screen); `phone/verify` with the E.164 `phone`, the 13+ line and `ageConfirmed: true`; a name asked for when `isNewUser` is `true`; a guest carried over with its bearer and `guestUserId`; `user.phone` shown and `user.email` `null` in the profile; every code of section 3.1 handled (`test/e2e/phone-auth.e2e-spec.ts`). |
-| v0.27 (current) | Topics at parties: the party picker lists topics (`tag=party`); the level picker is shown for them and its choice goes into `settings.nextDifficulty`, so a round of a topic is of that level and a rematch keeps it; a topic's picture question shows its picture and credit; `me/bank-progress` refreshed after a match (`test/e2e/quiz-bank.e2e-spec.ts`, `socket-match`). |
+| v0.27 | Topics at parties: the party picker lists topics (`tag=party`); the level picker is shown for them and its choice goes into `settings.nextDifficulty`, so a round of a topic is of that level and a rematch keeps it; a topic's picture question shows its picture and credit; `me/bank-progress` refreshed after a match (`test/e2e/quiz-bank.e2e-spec.ts`, `socket-match`). |
 | v0.26 | Back to the lobby: the host's End game sends `match:end`, and every player's match screen closes on `match:phase ABORTED` with `endedBy`, leaving them in the room's lobby (`src/match/match.engine.spec.ts`, `src/realtime/game.gateway.spec.ts`). |
 | v0.25 | Content rules (section 11.6): a title naming Israel is refused on save and a document naming it on publish, each with `CONTENT_POLICY` and the label of its `code` beside the field; the draft read shows `policy` (errors, hints, ayah preview); a published ayah comes back vowelled and renders without clipping; `skipped` shown after a photo import; `PS` on the `world` and `arab-world` maps and no `IL` anywhere; a profile saved with country `IL` reads back `PS`; the Quran text's credit on the credits screen (`test/e2e/content-rules.e2e-spec.ts`). |
 | v0.23 | Question banks: a topic (`drawCount` on its card, `GET /quizzes?tag=topic`) deals a round of 10 questions on `GET /quizzes/:id`, the same round until it is played and another after; a play is scored against its round; no question comes to one player more than 3 times and a finished topic answers `doc: null` with `bank.finished`; progress per topic from `bank` and `GET me/bank-progress` (`test/e2e/quiz-bank.e2e-spec.ts`, `socket-match`). |
@@ -1433,7 +1450,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `SHOWDOWN_QUIZ_UNAVAILABLE`, `LIVEKIT_JOIN_ROOM_FIRST` | Showdown, calls | the requested quiz cannot be played 1v1; join the room before asking for a call token |
 | `UPLOAD_MISSING`, `UNSUPPORTED_MIME`, `FILE_TOO_LARGE`, `MEDIA_NOT_FOUND`, `NOT_MEDIA_OWNER`, `MEDIA_NOT_READY`, `MAP_NOT_FOUND` | media and maps | complete after the PUT; exact MIME list in section 10; size limit; unknown asset; not your asset; a profile picture must be a `READY` image; unknown map |
 | `ACCOUNT_LOCKED`, `OTP_LOCKED`, `OTP_INVALID`, `SIGNUP_VELOCITY`, `REFRESH_REVOKED`, `SESSION_SIGNED_OUT`, `NOT_A_GUEST` | auth | section 3; `NOT_A_GUEST`: the caller already has an account, so `guest/upgrade` does not apply |
-| `PHONE_AUTH_OFF`, `PHONE_AUTH_UNAVAILABLE`, `PHONE_INVALID`, `PHONE_COUNTRY_UNSUPPORTED`, `PHONE_UNREACHABLE`, `PHONE_CODE_COOLDOWN`, `PHONE_CODE_LIMIT` | phone sign-in | section 3.1: flag off (hide the entry point); no code can be sent now; not a mobile number; country not open (`params.countries`); WhatsApp refused the number; wait `params.seconds`; daily budget of the number or the address used up |
+| `PHONE_AUTH_OFF`, `PHONE_AUTH_UNAVAILABLE`, `PHONE_INVALID`, `PHONE_COUNTRY_UNSUPPORTED`, `PHONE_UNREACHABLE`, `PHONE_CODE_COOLDOWN`, `PHONE_CODE_LIMIT` | phone sign-in | section 3.1: flag off (hide the entry point); no code can be sent now; not a mobile number; country not open (`params.countries`); the sender refused the number (`params.channel`); wait `params.seconds`; daily budget of the number or the address used up |
 | `ERROR` | sockets | an unexpected server failure; retry or resync |
 | `HTTP_<status>` | sockets | only for a body without a code; rooms, matches and quizzes answer specific `*_NOT_FOUND` codes |
 

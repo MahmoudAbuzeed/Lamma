@@ -22,7 +22,7 @@ The question-bank growth run (phases of 500 per level) has its state and runbook
 | Audio/video | LiveKit (tokens, RoomServiceClient, webhooks); dev server in docker compose |
 | AI / speech | Anthropic SDK (Sonnet 5.5 standard, Haiku 5.5 light, vision), Azure Speech TTS/STT; everything degrades to 503 / "skipped" without keys |
 | Media | `sharp` + ffmpeg in a BullMQ worker; `MEDIA_DRIVER=local` (default locally) or S3 |
-| Phone codes | Meta WhatsApp Cloud API (authentication template) behind `PhoneCodeTransport`; logged without keys, 503 in production |
+| Phone codes | Twilio SMS or Meta WhatsApp Cloud API (authentication template) behind `PhoneCodeTransport`, whichever has its keys; logged without keys, 503 in production |
 | Payments | RevenueCat + Paymob providers behind a registry, fail-closed flags |
 
 ## Run and verify
@@ -39,8 +39,8 @@ npx nest start                                   # http://localhost:3100/api, Sw
 Dev users (password `Passw0rd!`): `admin@dev.local`, `tester1@dev.local`, `tester2@dev.local`,
 `tester3@dev.local`. OTP and reset codes are logged (`[MAIL-DRY]`) when neither `RESEND_API_KEY`
 nor `SMTP_HOST` is set, and always for addresses that cannot receive mail (`*.local`, `*.test`, …).
-Phone sign-in codes are logged (`[PHONE-DRY] … code=`) when the three `WHATSAPP_*` keys are not
-set; the `phone_auth` flag is seeded off (`PUT /api/admin/feature-flags/phone_auth { "enabled": true }`).
+Phone sign-in codes are logged (`[PHONE-DRY] … code=`) when neither the three `TWILIO_*` keys nor
+the three `WHATSAPP_*` keys are set; the `phone_auth` flag is seeded off (`PUT /api/admin/feature-flags/phone_auth { "enabled": true }`).
 
 Checks before handing anything over (all green as of 2026-11-03):
 
@@ -98,7 +98,7 @@ contracts/      VERSION, CHANGELOG, openapi.json, schemas/, events.md, answer-ma
                 content-rules.json
 docs/           TODO.md, ARCHITECTURE.md, MOBILE_HANDOFF.md
 test/           kit/ (harness, actors, sockets, mocks, fakes), integration/, e2e/
-tools/          smoke-real-services.ts, smoke-mail.ts, smoke-whatsapp.ts, reference client, contracts export, load/k6-live.js,
+tools/          smoke-real-services.ts, smoke-mail.ts, smoke-phone-code.ts, reference client, contracts export, load/k6-live.js,
                 landing/ and mail/ (preview, asset build)
 site/           the landing page's static files and the emails' pictures (site/mail), served at /site/ on the link host (site/README.md)
 .github/        ci.yml (lint, tsc, unit+coverage, migrations, contracts, build, integration, e2e), deploy-backend.yml
@@ -151,8 +151,11 @@ site/           the landing page's static files and the emails' pictures (site/m
   (`PhoneAuthService`); the account side is `AuthService.phoneLogin`. `User.email` stays
   required, so a phone account holds a placeholder (`<uuid>@phone.invalid`): any address under
   `.invalid` is no mailbox (`isPlaceholderEmail`, `realEmail`), the open email routes refuse it
-  and the API shows `email: null`. Every code is a paid WhatsApp message: the flag is
-  fail-closed, nothing about an account is said before the code is proven, each limit is
+  and the API shows `email: null`. A code goes by SMS (Twilio) or WhatsApp (Meta), whichever
+  provider has its three keys (WhatsApp when both, `PHONE_CODE_CHANNEL` pins one), and the API
+  names it as `channel`, which the app words its screens from. An SMS text must fit one part
+  (`smsParts`, 70 characters in Arabic) and name the sender. Every code is a paid message: the
+  flag is fail-closed, nothing about an account is said before the code is proven, each limit is
   reserved before sending and given back only for a refusal the provider confirmed (a request
   with no answer keeps its code and its place in the budgets, and is never retried), and the
   number never appears in a Redis key, an event, an audit row or a production log (`phoneHash`,

@@ -9,6 +9,7 @@ import { missions } from './missions';
 import { modes } from './modes';
 import { push } from './push';
 import { referee } from './referee';
+import { sms } from './sms';
 
 export const MESSAGES = {
   ...namespace('errors', errors),
@@ -21,6 +22,7 @@ export const MESSAGES = {
   ...namespace('media', media),
   ...namespace('link', link),
   ...namespace('missions', missions),
+  ...namespace('sms', sms),
 };
 
 export type MessageKey = keyof typeof MESSAGES;

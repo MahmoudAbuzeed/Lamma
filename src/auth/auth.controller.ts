@@ -231,7 +231,7 @@ export class AuthController {
   @Get('phone/countries')
   @ApiOperation({
     summary:
-      'Phone sign-in: the countries a number may be from, with dial codes and names',
+      'Phone sign-in: the channel a code goes on and the countries a number may be from',
   })
   phoneCountries(@Req() req: Request) {
     return this.phoneAuth.countryList(localeOf(req));
@@ -243,7 +243,8 @@ export class AuthController {
   })
   @Post('phone/start')
   @ApiOperation({
-    summary: 'Phone sign-in: sends a 6-digit code to the number over WhatsApp',
+    summary:
+      'Phone sign-in: sends a 6-digit code to the number by SMS or on WhatsApp',
   })
   phoneStart(@Body() dto: PhoneStartDto, @Req() req: Request) {
     return this.phoneAuth.start(dto, ctxOf(req));

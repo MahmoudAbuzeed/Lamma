@@ -50,7 +50,7 @@ interface MetaErrorBody {
  * temporary is tried once more.
  */
 export class WhatsAppCloudTransport implements PhoneCodeTransport {
-  readonly name = 'whatsapp';
+  readonly name = 'whatsapp' as const;
   private readonly endpoint: string;
 
   constructor(

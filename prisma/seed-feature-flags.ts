@@ -71,10 +71,10 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     enabled: true,
   },
   // Every code sent is paid for: read with isExplicitlyEnabled (missing → OFF).
-  // Turned on once a WhatsApp sender is set up (docs/GO_LIVE.md).
+  // Turned on once an SMS or WhatsApp sender is set up (docs/GO_LIVE.md).
   {
     key: 'phone_auth',
-    label: 'Phone sign-in (code over WhatsApp)',
+    label: 'Phone sign-in (code by SMS or WhatsApp)',
     category: 'modules',
     enabled: false,
   },

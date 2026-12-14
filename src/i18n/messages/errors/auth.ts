@@ -200,9 +200,9 @@ export const authErrors = defineMessages({
   },
   PHONE_UNREACHABLE: {
     'ar-EG':
-      'مش قادرين نوصل للرقم ده على واتساب. اتأكد إن واتساب شغال عليه أو سجّل بطريقة تانية.',
-    ar: 'تعذّر الوصول إلى هذا الرقم على واتساب. تأكد من أن واتساب يعمل عليه أو سجّل بطريقة أخرى.',
-    en: 'We could not reach this number on WhatsApp. Check that it has WhatsApp, or sign in another way.',
+      'مش قادرين نبعت كود للرقم ده. اتأكد من الرقم أو سجّل بطريقة تانية.',
+    ar: 'تعذّر إرسال رمز إلى هذا الرقم. تأكد من الرقم أو سجّل بطريقة أخرى.',
+    en: 'We could not send a code to this number. Check the number, or sign in another way.',
   },
   PHONE_CODE_COOLDOWN: {
     'ar-EG': 'استنى {seconds} ثانية قبل ما تطلب كود جديد.',

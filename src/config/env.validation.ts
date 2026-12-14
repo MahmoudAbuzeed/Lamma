@@ -126,9 +126,18 @@ export const envValidationSchema = Joi.object({
   MAIL_FROM_NAME: optionalString,
   CONTACT_EMAIL: optionalString,
 
-  // Sign-in codes by WhatsApp (Meta Cloud API). Without the token, the number
-  // id and the template, codes are logged outside production and phone
-  // sign-in is refused in it.
+  // Sign-in codes go by SMS (Twilio) or WhatsApp (Meta Cloud API). A provider
+  // counts once all three of its keys are set; with none, codes are logged
+  // outside production and phone sign-in is refused in it. With both, WhatsApp
+  // carries the codes unless PHONE_CODE_CHANNEL names the other.
+  PHONE_CODE_CHANNEL: Joi.string()
+    .empty('')
+    .valid('sms', 'whatsapp')
+    .optional(),
+  TWILIO_ACCOUNT_SID: optionalString,
+  TWILIO_AUTH_TOKEN: optionalString,
+  // A sender name, a Twilio number in E.164, or a Messaging Service SID.
+  TWILIO_SMS_FROM: optionalString,
   WHATSAPP_ACCESS_TOKEN: optionalString,
   WHATSAPP_PHONE_NUMBER_ID: optionalString,
   WHATSAPP_OTP_TEMPLATE: optionalString,

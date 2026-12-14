@@ -73,7 +73,11 @@ export class PhoneAuthService {
       countries = dialCountries(this.countries, locale);
       this.countryLists.set(locale, countries);
     }
-    return { defaultCountry: this.countries[0], countries };
+    return {
+      defaultCountry: this.countries[0],
+      channel: this.codes.channel,
+      countries,
+    };
   }
 
   private allowedNumber(input: string, country?: string): MobileNumber {
@@ -125,6 +129,7 @@ export class PhoneAuthService {
           coded('PHONE_CODE_COOLDOWN', {
             seconds: reserved.seconds,
             phone: number.e164,
+            channel: this.codes.channel,
           }),
           HttpStatus.TOO_MANY_REQUESTS,
         );
@@ -162,13 +167,15 @@ export class PhoneAuthService {
         `Code for ${maskPhone(number.e164)} not sent (${kind}): ${err instanceof Error ? err.message : String(err)}`,
       );
       if (kind === 'recipient') {
-        throw new BadRequestException(coded('PHONE_UNREACHABLE'));
+        throw new BadRequestException(
+          coded('PHONE_UNREACHABLE', { channel: this.codes.channel }),
+        );
       }
       throw new ServiceUnavailableException(coded('PHONE_AUTH_UNAVAILABLE'));
     }
 
     return {
-      message: t(locale, 'auth.phone_code_sent'),
+      message: t(locale, `auth.phone_code_sent_${this.codes.channel}`),
       phone: number.e164,
       channel: this.codes.channel,
       expiresInSeconds: OTP_TTL_MS / 1000,

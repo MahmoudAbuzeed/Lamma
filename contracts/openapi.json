@@ -672,7 +672,7 @@
             "description": ""
           }
         },
-        "summary": "Phone sign-in: the countries a number may be from, with dial codes and names",
+        "summary": "Phone sign-in: the channel a code goes on and the countries a number may be from",
         "tags": [
           "auth"
         ]
@@ -712,7 +712,7 @@
             "description": ""
           }
         },
-        "summary": "Phone sign-in: sends a 6-digit code to the number over WhatsApp",
+        "summary": "Phone sign-in: sends a 6-digit code to the number by SMS or on WhatsApp",
         "tags": [
           "auth"
         ]

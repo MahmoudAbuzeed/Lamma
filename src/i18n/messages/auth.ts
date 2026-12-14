@@ -32,9 +32,14 @@ export const auth = defineMessages({
     ar: 'تم تحديث كلمة المرور.',
     en: 'Password updated.',
   },
-  phone_code_sent: {
+  phone_code_sent_whatsapp: {
     'ar-EG': 'بعتنا لك كود على واتساب.',
     ar: 'أرسلنا إليك رمزًا عبر واتساب.',
     en: 'We sent you a code on WhatsApp.',
+  },
+  phone_code_sent_sms: {
+    'ar-EG': 'بعتنا لك كود في رسالة SMS.',
+    ar: 'أرسلنا إليك رمزًا في رسالة نصية.',
+    en: 'We sent you a code by text message.',
   },
 });

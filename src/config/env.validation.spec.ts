@@ -38,6 +38,10 @@ describe('envValidationSchema', () => {
   describe('phone sign-in', () => {
     it('falls back to the defaults for settings left empty', () => {
       const { error, value } = validate({
+        PHONE_CODE_CHANNEL: '',
+        TWILIO_ACCOUNT_SID: '',
+        TWILIO_AUTH_TOKEN: '',
+        TWILIO_SMS_FROM: '',
         WHATSAPP_ACCESS_TOKEN: '',
         WHATSAPP_PHONE_NUMBER_ID: '',
         WHATSAPP_OTP_TEMPLATE: '',
@@ -53,6 +57,13 @@ describe('envValidationSchema', () => {
         WHATSAPP_GRAPH_VERSION: 'v26.0',
         PHONE_AUTH_COUNTRIES: 'EG',
       });
+      expect(value.PHONE_CODE_CHANNEL).toBeUndefined();
+    });
+
+    it.each(['sms', 'whatsapp'])('accepts %s as the channel', (channel) => {
+      const { error, value } = validate({ PHONE_CODE_CHANNEL: channel });
+      expect(error).toBeUndefined();
+      expect(value.PHONE_CODE_CHANNEL).toBe(channel);
     });
 
     it('accepts a list of countries, a sending ceiling of zero and numbers as strings', () => {
@@ -81,6 +92,7 @@ describe('envValidationSchema', () => {
       ['a negative ceiling', { PHONE_CODE_DAILY_GLOBAL_LIMIT: -1 }],
       ['a per-IP limit of zero', { PHONE_CODE_MAX_PER_IP_24H: 0 }],
       ['a Graph version without its v', { WHATSAPP_GRAPH_VERSION: '26.0' }],
+      ['a channel nothing sends on', { PHONE_CODE_CHANNEL: 'email' }],
     ])('rejects %s', (_label, env) => {
       expect(validate(env).error).toBeDefined();
     });

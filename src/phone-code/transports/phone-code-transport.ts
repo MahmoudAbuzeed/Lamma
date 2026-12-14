@@ -1,5 +1,9 @@
 import type { Locale } from '../../i18n';
 
+/** Where a code travels: the name in the logs and in the API's answer. */
+export const PHONE_CODE_CHANNELS = ['sms', 'whatsapp'] as const;
+export type PhoneCodeChannel = (typeof PHONE_CODE_CHANNELS)[number];
+
 /** One sign-in code ready for a provider. */
 export interface OutgoingPhoneCode {
   /** E.164, e.g. `+201001234567`. */
@@ -27,8 +31,7 @@ export class PhoneCodeDeliveryError extends Error {
 }
 
 export interface PhoneCodeTransport {
-  /** The channel, named in the logs and in the API's answer: `whatsapp`. */
-  readonly name: string;
+  readonly name: PhoneCodeChannel;
   /**
    * Resolves once the provider accepted the message; rejects with a
    * `PhoneCodeDeliveryError` otherwise.

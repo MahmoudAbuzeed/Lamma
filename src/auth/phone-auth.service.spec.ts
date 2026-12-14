@@ -30,6 +30,7 @@ describe('PhoneAuthService', () => {
       flags?: Record<string, boolean>;
       env?: Row;
       canSend?: boolean;
+      channel?: 'sms' | 'whatsapp';
     } = {},
   ) {
     const auth = {
@@ -49,7 +50,7 @@ describe('PhoneAuthService', () => {
       claimPow: jest.fn().mockResolvedValue(true),
     };
     const codes = {
-      channel: 'whatsapp',
+      channel: opts.channel ?? 'sms',
       canSend: jest.fn().mockReturnValue(opts.canSend ?? true),
       send: jest.fn().mockResolvedValue('sent'),
     };
@@ -82,9 +83,9 @@ describe('PhoneAuthService', () => {
       );
 
       expect(res).toEqual({
-        message: 'We sent you a code on WhatsApp.',
+        message: 'We sent you a code by text message.',
         phone: PHONE,
-        channel: 'whatsapp',
+        channel: 'sms',
         expiresInSeconds: 600,
         resendInSeconds: 60,
       });
@@ -103,6 +104,21 @@ describe('PhoneAuthService', () => {
         data: expect.objectContaining({
           name: 'srv.phone_code_sent',
           userId: null,
+          props: { channel: 'sms', country: 'EG' },
+        }),
+      });
+    });
+
+    it('names WhatsApp when that is where the code went', async () => {
+      const { service, prisma } = setup({ channel: 'whatsapp' });
+      expect(
+        await service.start({ phone: PHONE, locale: 'ar-EG' }),
+      ).toMatchObject({
+        message: 'بعتنا لك كود على واتساب.',
+        channel: 'whatsapp',
+      });
+      expect(prisma.clientEvent.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({
           props: { channel: 'whatsapp', country: 'EG' },
         }),
       });
@@ -130,7 +146,7 @@ describe('PhoneAuthService', () => {
       const { service, codes } = setup();
       const res = await service.start({ phone: PHONE }, { locale: 'ar' });
       expect(codes.send.mock.calls[0][0].locale).toBe('ar');
-      expect(res.message).toBe('أرسلنا إليك رمزًا عبر واتساب.');
+      expect(res.message).toBe('أرسلنا إليك رمزًا في رسالة نصية.');
     });
 
     it('counts nothing as spent for a code that was only logged', async () => {
@@ -269,7 +285,7 @@ describe('PhoneAuthService', () => {
       expect(res).toMatchObject({
         status: 429,
         code: 'PHONE_CODE_COOLDOWN',
-        params: { seconds: 42, phone: PHONE },
+        params: { seconds: 42, phone: PHONE, channel: 'sms' },
       });
       expect(res.message).not.toContain('1001234567');
       expect(store.put).not.toHaveBeenCalled();
@@ -310,7 +326,11 @@ describe('PhoneAuthService', () => {
         );
         expect(
           await failure(service.start({ phone: PHONE }, { ip: '1.1.1.1' })),
-        ).toMatchObject({ status: 400, code: 'PHONE_UNREACHABLE' });
+        ).toMatchObject({
+          status: 400,
+          code: 'PHONE_UNREACHABLE',
+          params: { channel: 'sms' },
+        });
         expect(store.release).toHaveBeenCalledWith(PHONE, '1.1.1.1');
         expect(prisma.clientEvent.create).not.toHaveBeenCalled();
       });
@@ -368,6 +388,7 @@ describe('PhoneAuthService', () => {
       const { service } = setup({ env: { PHONE_AUTH_COUNTRIES: 'SA,EG' } });
       expect(service.countryList('en')).toEqual({
         defaultCountry: 'SA',
+        channel: 'sms',
         countries: [
           { code: 'EG', dialCode: '+20', name: 'Egypt' },
           { code: 'SA', dialCode: '+966', name: 'Saudi Arabia' },

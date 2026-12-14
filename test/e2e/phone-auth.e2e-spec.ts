@@ -41,6 +41,7 @@ describe('phone sign-in (e2e)', () => {
   afterEach(() => {
     t.phoneCodes.available = true;
     t.phoneCodes.outcome = 'sent';
+    t.phoneCodes.channel = 'sms';
   });
   afterAll(async () => {
     await restoreFlags();
@@ -79,9 +80,9 @@ describe('phone sign-in (e2e)', () => {
       const sent = await start(national(phone), { locale: 'en' });
       expect(sent.status).toBe(201);
       expect(sent.body).toEqual({
-        message: 'We sent you a code on WhatsApp.',
+        message: 'We sent you a code by text message.',
         phone,
-        channel: 'whatsapp',
+        channel: 'sms',
         expiresInSeconds: 600,
         resendInSeconds: 60,
       });
@@ -167,7 +168,7 @@ describe('phone sign-in (e2e)', () => {
       const phone = uniquePhone();
       const res = await start(phone).set('Accept-Language', 'ar');
       expect(res.status).toBe(201);
-      expect(res.body.message).toBe('أرسلنا إليك رمزًا عبر واتساب.');
+      expect(res.body.message).toBe('أرسلنا إليك رمزًا في رسالة نصية.');
       expect(String(t.phoneCodes.last(phone)?.locale)).toMatch(/^ar/);
     });
 
@@ -362,6 +363,7 @@ describe('phone sign-in (e2e)', () => {
       expect(res.body.message).toContain(String(res.body.params.seconds));
       // The code screen opens on it: the code that was sent still works.
       expect(res.body.params.phone).toBe(phone);
+      expect(res.body.params.channel).toBe('sms');
       expect(res.body.message).not.toContain(phone.slice(3));
       expect(t.phoneCodes.count(phone)).toBe(1);
     });
@@ -443,6 +445,7 @@ describe('phone sign-in (e2e)', () => {
       // The test environment opens Egypt only (production opens every country).
       expect(en.body).toEqual({
         defaultCountry: 'EG',
+        channel: 'sms',
         countries: [{ code: 'EG', dialCode: '+20', name: 'Egypt' }],
       });
       const ar = await client(t)
@@ -637,6 +640,7 @@ describe('phone sign-in (e2e)', () => {
       t.phoneCodes.failNext('recipient');
       const res = await start(phone, {}, { ip });
       expect([res.status, res.body.code]).toEqual([400, 'PHONE_UNREACHABLE']);
+      expect(res.body.params).toEqual({ channel: 'sms' });
       expect(await budgets(phone, ip)).toEqual({
         code: 0,
         cooldown: 0,
@@ -696,6 +700,33 @@ describe('phone sign-in (e2e)', () => {
     });
   });
 
+  describe('the channel', () => {
+    it('is named wherever the app words the code: before it asks, in the answer and in a refusal', async () => {
+      t.phoneCodes.channel = 'whatsapp';
+      const countries = await client(t).get('/auth/phone/countries');
+      expect(countries.body.channel).toBe('whatsapp');
+
+      const phone = uniquePhone();
+      const sent = await start(phone, { locale: 'en' });
+      expect(sent.body).toMatchObject({
+        message: 'We sent you a code on WhatsApp.',
+        channel: 'whatsapp',
+      });
+      const again = await start(phone);
+      expect([again.body.code, again.body.params.channel]).toEqual([
+        'PHONE_CODE_COOLDOWN',
+        'whatsapp',
+      ]);
+
+      t.phoneCodes.failNext('recipient');
+      const refused = await start(uniquePhone());
+      expect([refused.body.code, refused.body.params]).toEqual([
+        'PHONE_UNREACHABLE',
+        { channel: 'whatsapp' },
+      ]);
+    });
+  });
+
   describe('the flag', () => {
     const publicFlag = async () =>
       (await client(t).get('/feature-flags')).body.filter(
@@ -707,7 +738,7 @@ describe('phone sign-in (e2e)', () => {
         {
           key: 'phone_auth',
           enabled: true,
-          label: 'Phone sign-in (code over WhatsApp)',
+          label: 'Phone sign-in (code by SMS or WhatsApp)',
           category: 'modules',
         },
       ]);
@@ -754,7 +785,7 @@ describe('phone sign-in (e2e)', () => {
         orderBy: { ts: 'desc' },
       });
       expect(row.userId).toBeNull();
-      expect(row.props).toEqual({ channel: 'whatsapp', country: 'EG' });
+      expect(row.props).toEqual({ channel: 'sms', country: 'EG' });
 
       // A dry run costs nothing and is not counted.
       t.phoneCodes.outcome = 'logged';

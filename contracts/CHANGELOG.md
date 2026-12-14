@@ -3,6 +3,24 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.32.0 (2026-12-14)
+Phone sign-in can send its code by SMS, and production starts that way. The two calls are the
+same; `channel` now has two values and is named in more places. Additions only: a client that
+knows 0.31 keeps working, but words the code as a WhatsApp message until it reads the field.
+
+- `channel` is `sms` or `whatsapp`: where this server sends a code (a server without provider
+  keys answers `sms`, or what its `PHONE_CODE_CHANNEL` names). `POST /auth/phone/start`
+  already returned it; its `message` now follows it ("We sent you a code by text message." /
+  "We sent you a code on WhatsApp.").
+- `GET /auth/phone/countries` gains `channel`, so the phone screen can say where the code will
+  go before the player asks for one.
+- 429 `PHONE_CODE_COOLDOWN` gains `params.channel` (beside `seconds` and `phone`) and 400
+  `PHONE_UNREACHABLE` gains `params.channel`. The text of `PHONE_UNREACHABLE` no longer names
+  WhatsApp.
+- A text message is one line in the language of `locale`, sender first: «لمّة: كود الدخول
+  123456. …» / "Lamma: your sign-in code is 123456. …". Its only six-digit run is the code.
+- The label of the `phone_auth` flag reads "Phone sign-in (code by SMS or WhatsApp)".
+
 ## 0.31.0 (2026-12-13)
 Admin routes only; nothing the app calls changes.
 
