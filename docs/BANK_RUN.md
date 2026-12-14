@@ -57,14 +57,14 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 62 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 47,103 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 46,737 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. Technology's first pass is complete;
-resume with health, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. Health's first pass is complete;
+resume with Egyptian cinema, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the two applicable banks not yet live, the deficit is 50,103; their rows are in
-`p1-all-topic-gaps-20261213.json`. Current totals: 47,375 bank questions, 48,350 catalogue items.
+Including the two applicable banks not yet live, the deficit is 49,737; their rows are in
+`p1-all-topic-gaps-20261213.json`. Current totals: 47,741 bank questions, 48,716 catalogue items.
 These are file counts. Production readback for `4df2e6c` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
@@ -99,6 +99,7 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
 | topic-nature | 816 (216/307/293) | E+284, M+193, H+207 |
 | topic-physics-chemistry | 912 (279/323/310) | E+221, M+177, H+190 |
 | topic-technology | 900 (242/312/346) | E+258, M+188, H+154 |
+| topic-health | 746 (209/281/256) | E+291, M+219, H+244 |
 
 **In progress:**
 
@@ -259,7 +260,14 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
   edits. One additive policy approval covers a camera brand. This topic is not marked for
   pictures. Policy scan has zero certain/open hits and 215 catalogue tests pass. Isolated
   seed preserves prior published questions and all bank identities; a second seed is unchanged.
-- **The phase-1 queue continues with** `topic-health` and its missing
+- **Health:** first pass complete: 746 (209/281/256), +366 from 1,399 drafts.
+  Drops: 28 unusable, 127 repeats and 878 checking failures; no policy failures,
+  reserves or exclusions. All 380 earlier IDs remain, with 30 approved level
+  calibrations and no other edits. No new policy approvals or pictures. Policy scan
+  has zero certain/open hits and 215 catalogue tests pass. Isolated seed preserves
+  prior published questions and all 62 bank identities; a second seed is unchanged.
+- **The phase-1 queue continues with** `topic-egyptian-cinema` (with theatre-comedy and
+  Egyptian series) and its missing
   writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 
@@ -367,7 +375,11 @@ After the whole group's writers finish, it runs steps 2–5 with a fresh context
 three model workers, protected writer hashes and the 95% weekly cutoff. Policy and level
 preparation run in parallel. After Sol 6.1 capacity stalls on 2026-12-14, unfinished writers
 use Luna; independent blind/strict checkers, repeat readers and retries use Sol 6.2.
-Policy and level readers use Luna. Set `BANK_BRIEF_MODEL=gpt-6-luna`,
+Policy and level readers use Luna. From the next group after health, hard writers use
+Sol 6.2; easy/medium writers stay on Luna. The retained retry samples produced more
+usable hard questions, although the samples are small and not a controlled comparison.
+The ignored runner switches only `-h` writer jobs via `BANK_HARD_WRITER_MODEL`.
+Set `BANK_BRIEF_MODEL=gpt-6-luna`, `BANK_HARD_WRITER_MODEL=gpt-6.2-sol`,
 `BANK_REVIEW_MODEL=gpt-6.2-sol` and `BANK_BRIEF_RETRY_MODEL=gpt-6.2-sol` when resuming
 `grow-topic.py`. Completed outputs are reused unchanged. The runner can use fewer workers via `BANK_MAX_WORKERS=1..3`
 when an independent review occupies a slot. A malformed output is archived and retried once in
@@ -379,6 +391,12 @@ wrong levels, malformed JSON and checker audit failures still stop or retry as b
 candidates wait for the image track and upload.
 Writer and checker briefs are self-contained: use their own inputs, not memories, old run
 logs or other jobs' outputs.
+A bank that has never shipped also needs an independent final reading of the whole
+scratch bank, including its neighbouring subtopics. The restored operational helpers
+prepare `f` briefs, bind the reading to the exact scratch SHA/count, and block new-bank
+inspection until every finding is resolved. Its first isolated seed must prove the bank
+was absent beforehand and that every existing bank stays unchanged.
+
 It stops at scratch assembly: inspect the existing IDs and read the additive policy diff,
 then complete steps 6–11. The per-topic media, policy, catalogue, seed-history and
 idempotence checks and backups still run for every topic. For content-only updates, reuse
@@ -418,10 +436,12 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production release `57e008c` is verified: 62 published banks, 46,885 questions, all matching
-its effective image catalogue. Its full-code CI `49363341400` and deployment `49366463122`
-succeeded. The preceding bank-only release `3de4f88` used the content-only CI shortcut.
-The release files contain 46,886 questions. Asia's one existing admin removal is preserved
-(442 easy in production versus 443 in its file); no other per-level difference was found.
-This technology batch adds another 489 locally. Confirm the next release's published
-catalogue before claiming those additional questions are live.
+Production release `49fd924` is verified: 62 published banks, 47,374 questions, all matching
+its effective image catalogue, including technology's 489 additions. CI `49370646979`
+used the content-only shortcut and deployment `49370766553` succeeded. Full application
+validation remains the successful CI at `57e008c`. The release files contain 47,375
+questions. Asia's one existing admin removal is preserved (442 easy in production versus
+443 in its file); no other per-level difference was found.
+
+Health adds another 366 in the current files. Confirm its release verifier before
+claiming those additions are live.
