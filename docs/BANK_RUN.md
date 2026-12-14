@@ -55,14 +55,14 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 62 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 50,250 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 49,496 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. Inventions' first pass is complete;
-resume with space, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. Space's first pass is complete;
+resume with the human body, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the two applicable banks not yet live, the deficit is 53,250; their rows are in
-`p1-all-topic-gaps-20261213.json`. Current totals: 44,228 bank questions, 45,203 catalogue items.
+Including the two applicable banks not yet live, the deficit is 52,496; their rows are in
+`p1-all-topic-gaps-20261213.json`. Current totals: 44,982 bank questions, 45,957 catalogue items.
 These are file counts. Production readback for `4df2e6c` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
@@ -91,6 +91,7 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
 | topic-ancient-civilizations | 1317 (475/465/377) | E+25, M+35, H+123 |
 | topic-history-makers | 1063 (325/355/383) | E+175, M+145, H+117 |
 | topic-inventions | 1099 (375/368/356) | E+125, M+132, H+144 |
+| topic-space | 1160 (376/363/421) | E+124, M+137, H+79 |
 
 **In progress:**
 
@@ -210,7 +211,13 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
   edits. One additive policy approval covers a surname. Media build has zero failures,
   policy scan zero certain/open hits and 215 catalogue tests pass. Isolated seed preserves
   prior published questions and all bank identities; a second seed is unchanged.
-- **The phase-1 queue continues with** `topic-space` and its missing
+- **Space:** first pass complete: 1,160 (376/363/421), +754 from 1,258 drafts.
+  Drops: 22 unusable, 187 repeats, 288 checking failures and seven policy failures; no reserves
+  or exclusions. All 406 earlier IDs remain, with 12 approved level calibrations and no other
+  edits. Three additive policy approvals cover astronomical names. Media build has zero
+  failures, policy scan zero certain/open hits and 215 catalogue tests pass. Isolated seed
+  preserves prior published questions and all bank identities; a second seed is unchanged.
+- **The phase-1 queue continues with** `topic-human-body` and its missing
   writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 
@@ -361,9 +368,9 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Release `2b27a46` is pending: CI run `49266270043` failed and deployment `49266286243`
-was skipped. The previous two releases were blocked before tests by GitHub account billing
-or spending limits. The last verified production count is 39,887 effective bank questions
-from `4df2e6c`. The pushed catalogue contains 43,538 questions; this inventions batch adds
-a further 690 locally. Resolve the external CI block before rerunning it and verify the
-latest effective bank counts after release.
+Production confirmation remains pending. CI for `2b27a46` failed and its deployment was
+skipped; earlier releases were blocked before tests by GitHub account billing or spending
+limits. The last verified production count is 39,887 effective bank questions from `4df2e6c`.
+The pushed catalogue at `70dbb47` contains 44,228 questions, including upstream `e535285`;
+this space batch adds another 754 locally. Verify the latest CI and effective seed counts
+before claiming these file counts are live.

@@ -649,6 +649,9 @@
     "qd6040a6edd4a": {"hits":["other_religion:معبد","other_religion:معبد"],"why":"a woman's name"}
   },
   "topic-space": {
+    "q86cfeb75ada1": {"hits": ["other_god:أوليمبوس"], "why": "a volcano's name"},
+    "qfa0e74b4bd57": {"hits": ["other_religion:الصليب", "other_religion:الصليب"], "why": "an astronomical pattern's name"},
+    "qfcfebac89419": {"hits": ["other_god:أوليمبوس"], "why": "a Martian mountain's name"},
     "q731ff2edf7a8": {"hits":["other_god:الأتون"],"why":"asteroids named as a group"},
     "qee03641a4f7e": {"hits":["other_god:أوليمبوس"],"why":"a volcano on Mars"}
   },
