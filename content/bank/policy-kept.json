@@ -507,6 +507,15 @@
     "qfca02da27847": {"hits":["other_religion:الصليب","other_religion:القديس"],"why":"a British order"}
   },
   "topic-hollywood": {
+    "q0559578a9432": {"hits": ["other_god:لباندورا"], "why": "Pandora is the film's destination"},
+    "q37d6f33b5811": {"hits": ["other_god:لباندورا"], "why": "Pandora is the film's fictional moon"},
+    "q49270be996a6": {"hits": ["other_religion:ومعبد"], "why": "Temple appears only in a film title"},
+    "q6608b08c7af1": {"hits": ["other_god:باندورا"], "why": "a fictional moon's name"},
+    "q9bbae8ec7bc9": {"hits": ["other_god:باندورا", "other_god:باندورا"], "why": "a fictional moon's name"},
+    "qcb859d4debb7": {"hits": ["other_feast:هولي"], "why": "Holly is an actor name"},
+    "qd0c91c969b7b": {"hits": ["other_religion:دير"], "why": "a surname fragment"},
+    "qde6ce65383ea": {"hits": ["other_god:باندورا", "other_god:باندورا"], "why": "a fictional moon's name"},
+    "qf4cf9235c2f3": {"hits": ["other_feast:هولي"], "why": "a character name"},
     "q0736407b66c7": {"hits":["other_religion:كنيسة"],"why":"a place in a film"},
     "q0c544ad60d33": {"hits":["other_god:باندورا"],"why":"fictional place name"},
     "q6e7e18761085": {"hits":["other_religion:يهود","other_religion:يهودي"],"why":"a city in Poland"},

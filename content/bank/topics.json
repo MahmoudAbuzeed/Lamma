@@ -1066,6 +1066,12 @@
         "characters": "Famous characters and lines of Hollywood films",
         "eighties-nineties": "Hits of the 1980s and 1990s",
         "behind-scenes": "Behind the scenes: studios, film music, composers, how famous scenes were made"
+      },
+      "policy": true,
+      "exclude": {
+        "q139470c7ddb2": "The question asks about a biblical religious relic, with another religious relic among the wrong options; the non-Islamic subject is prohibited. Independently confirmed by policy reader 20. Sources: https://amblin.com/movie/raiders-of-the-lost-ark/ ; https://www.lucasfilm.com/productions/raiders-of-the-lost-ark/",
+        "q3515e11544df": "The question identifies a character through his non-Islamic scripture recitation; the religious scene is the subject. Independently confirmed by policy reader 20. Source: https://www.youtube.com/watch?v=qo5jnBJvGUs (official MIRAMAX scene).",
+        "q610f3b17bfda": "The question asks about the effects in a Greek mythological battle; technical-credit framing does not exempt a mythological artwork. Independently confirmed by policy reader 20. Source: https://assets.moma.org/documents/moma_catalogue_2266_300062649.pdf"
       }
     },
     {
