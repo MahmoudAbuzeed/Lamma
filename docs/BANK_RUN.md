@@ -57,15 +57,15 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 63 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 45,058 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 44,042 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. Marvel/DC's first pass is complete;
-resume with film series, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. Film series' first pass is complete;
+resume with world series, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the one applicable bank not yet live, the deficit is 46,558; its row is in
-`p1-all-topic-gaps-20261213.json`. Current totals: 50,920 bank questions, 51,895 catalogue items.
-These are file counts. Production readback for `e3f850a` has one admin removal in Asia
+Including the one applicable bank not yet live, the deficit is 45,542; its row is in
+`p1-all-topic-gaps-20261213.json`. Current totals: 51,936 bank questions, 52,911 catalogue items.
+These are file counts. Production readback for `83e2ef2` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
 **In the catalogue (this commit):**
@@ -104,6 +104,7 @@ These are file counts. Production readback for `e3f850a` has one admin removal i
 | topic-hollywood | 1263 (380/383/500) | E+120, M+117 |
 | topic-disney-pixar (+ old-cartoons) | 1208 (344/379/485) | E+156, M+121, H+15 |
 | topic-marvel-dc | 1174 (294/393/487) | E+206, M+107, H+13 |
+| topic-film-series | 1443 (500/443/500) | M+57 |
 
 **In progress:**
 
@@ -322,7 +323,21 @@ These are file counts. Production readback for `e3f850a` has one admin removal i
   without changing old records. No pictures or fixed quizzes change. Policy scan has zero
   certain/open hits and all 223 catalogue tests pass. Isolated seed preserves previous
   published versions and all 63 bank identities; a second seed changes nothing.
-- **The phase-1 queue continues with** `topic-film-series` and its missing
+- **Film series:** first pass reaches 1,443 (500/443/500), adding 1,021 questions and
+  explicitly excluding five older relic/clergy subjects, for a net gain of 1,016. From 1,400
+  fresh drafts, checks drop 198, repeats 143, unusable format two and policy filters five;
+  31 checked reserves remain. Two policy drops are automatic name matches; filter rules
+  are unchanged. All 422 other published IDs remain, with 22 level calibrations and no
+  other edits. Twenty full policy readings, a specialist reading and a bounded clergy
+  reading resolve false name/place/birthday flags and apply the clergy-option rule
+  consistently to older questions. Two new questions stay without their explanations.
+  Twenty-one policy approvals are added; every older record stays unchanged, including
+  the old ghost-name approval whose question is now explicitly excluded. All 24 final
+  writer traces and 14 blind-order audits pass. No pictures or fixed quizzes change.
+  Policy scan has zero certain/open hits, all 223 catalogue tests pass, and isolated seed
+  preserves all previous published versions and 63 bank identities; reseeding changes
+  nothing. A top-up of 57 medium questions remains.
+- **The phase-1 queue continues with** `topic-world-series` and its missing
   writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 
@@ -493,13 +508,13 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production release `e3f850a` is verified: 63 published banks, 50,077 questions, all matching
-its effective image catalogue, including Disney/cartoon classics' 723 additions and 15
-explicit policy removals. CI `49495902157` used the content-only shortcut and deployment
-`49495998441` succeeded. Full application validation passed at `ff81ab7` (CI `49492904793`),
+Production release `83e2ef2` is verified: 63 published banks, 50,919 questions, all matching
+its effective image catalogue, including Marvel/DC's 853 additions and 11 explicit
+policy removals. CI `49521625644` passed and deployment
+`49521729735` succeeded. Full application validation passed at `aec2313` (CI `49496910054`),
 with the isolated schema/client/build/seed refresh preserving all 63 banks.
-The release files contain 50,078 questions. Asia's one existing admin removal is preserved
+The release files contain 50,920 questions. Asia's one existing admin removal is preserved
 (442 easy in production versus 443 in its file); no other per-level difference was found.
 
-Marvel/DC adds a net 842 in the current files. Confirm its release verifier before claiming
-those changes are live.
+Film series adds a net 1,016 in the current files. Confirm its release verifier before
+claiming those changes are live.

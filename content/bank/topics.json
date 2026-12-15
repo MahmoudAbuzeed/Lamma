@@ -1171,6 +1171,14 @@
         "monsters": "Jurassic Park, King Kong, Godzilla, Jaws, Alien",
         "adventure": "Indiana Jones, Pirates of the Caribbean, Back to the Future, The Mummy",
         "teen-fantasy": "The Hunger Games, Twilight, Narnia, Home Alone, Toy Story as a series"
+      },
+      "policy": true,
+      "exclude": {
+        "qa2a1e8567629": "The quest target and answer options are the Ark of the Covenant and Holy Grail, religious relics. Confirmed independently by policy readers5 and22. Source: https://amblin.com/movie/raiders-of-the-lost-ark/ ; https://www.lucasfilm.com/productions/indiana-jones-and-the-last-crusade/",
+        "qe49e1f3944de": "The diary question centers on finding the Holy Grail, a religious relic, rather than neutral film metadata. Confirmed independently by policy readers6 and22. Source: https://www.lucasfilm.com/productions/indiana-jones-and-the-last-crusade/",
+        "qb015f222de4a": "The question asks about supernatural effects of opening the biblical Ark of the Covenant, a religious relic. Confirmed independently by policy readers6 and22. Source: https://amblin.com/movie/raiders-of-the-lost-ark/",
+        "q9abd14583819": "The wrong options explicitly name a non-Islamic friar and nun. Independent bounded policy reader23 confirms the clergy rule applies consistently to fictional characters and options; this corrects the older ghost-name approval while preserving its original record.",
+        "qa54389a41a20": "Identifies the non-Islamic high-priest character Imhotep in The Mummy. Independent bounded policy reader23 confirms the clergy subject; reader22 rejected the same character as the subject of an actor question. Ordinary franchise metadata and place questions remain permitted."
       }
     },
     {
