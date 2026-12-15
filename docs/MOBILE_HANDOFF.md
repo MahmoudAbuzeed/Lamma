@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.35.0
+# Lamma mobile handoff (Flutter) — v0.36.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.35.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.36.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -18,7 +18,7 @@ What you receive:
 | `contracts/fixtures/*.json` | 50 golden quizzes, five per format, covering every prompt medium and answer input, with placeholder pictures. `npm run db:seed:fixtures` adds them to a local database when you need them (`npm run db:clean-test-content` removes them); the default seed loads the launch catalogue instead (`content/catalog`), the same quizzes production gets. |
 | `tools/reference-client`, `test/e2e/*.e2e-spec.ts` | Headless TypeScript clients that do everything the app does: the reference client plays every fixture, and the e2e suites (one per area, plus `socket-room`, `socket-match`, `socket-showdown`) show the exact request and event order for every route. |
 
-Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth (3.1 phone sign-in) · 4 REST conventions and
+Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth (3.1 phone sign-in, 3.2 Sign in with Apple) · 4 REST conventions and
 route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes · 8 Realtime (8.1 Aflam, 8.2 Teams) · 9
 Audio/video · 10 Media · 11 Studio (11.6 content rules) · 12 Social, push, presence · 13 Gamification · 14
 Monetization plumbing · 15 Observability · 16 Recommended Flutter architecture · 17 Acceptance
@@ -127,7 +127,7 @@ All routes are under `/api/auth`. Tokens are RS256 JWTs; public keys at `GET /ap
 | Email sign-up | `POST register { name, email, password, ageConfirmed: true, locale?, country?, turnstileToken?, powSolution?, signupSource? }` → `{ requiresVerification: true, email }` → `POST verify-otp { email, otp }` → session. `POST resend-otp { email }`. `ageConfirmed` must be `true` (show a 13+ gate; 400 otherwise). The password needs a letter and a digit. Errors: 409 `EMAIL_ALREADY_REGISTERED`, 400 `DISPOSABLE_EMAIL` (with the `signup_block_disposable` flag), 400 `POW_FAILED` / `CAPTCHA_FAILED`, 400 `OTP_INVALID` for a wrong code. |
 | Email login | `POST login { email, password }` → session, or `{ requiresVerification: true, email, message }` (a new OTP was sent), or 401 `INVALID_CREDENTIALS`. The server trims and lowercases `email` on every auth route (sign-up, code, login, reset, guest upgrade), so capitals never matter and responses carry the lowercase address. After five failures the account is locked for 15 minutes: 403 `ACCOUNT_LOCKED` with `params.mins`, even with the right password. A banned user gets 403 `ACCOUNT_SUSPENDED` (or `ACCOUNT_SUSPENDED_REASON` with `params.reason`). |
 | Google | Native Google Sign-In → `POST google/mobile { idToken, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Send `ageConfirmed: true` after the age gate on first sign-in. The token's audience must be one of the server's `GOOGLE_CLIENT_ID`, `GOOGLE_IOS_CLIENT_ID`, `GOOGLE_ANDROID_CLIENT_ID` (401 `GOOGLE_NOT_CONFIGURED` when none is set): an iOS token names the iOS client, an Android token names the app's `GOOGLE_SERVER_CLIENT_ID` (the server's `GOOGLE_CLIENT_ID`) whatever the Android package, so a package or signing-key change needs a new Android OAuth client in Google Cloud and nothing here. Any other token is 401 `GOOGLE_TOKEN_INVALID`. When the email belongs to an email sign-up whose code was never confirmed, that account is signed in, marked verified, and its password is replaced, so only Google (or a password reset) opens it. |
-| Apple | Sign in with Apple → `POST apple/mobile { identityToken, fullName?, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Same rule for an unconfirmed email sign-up. |
+| Apple | `POST apple/challenge` → `{ challengeId, nonce, expiresInSeconds }` → Sign in with Apple with that `nonce` → `POST apple/mobile { identityToken, challengeId, authorizationCode, fullName?, guestUserId?, ageConfirmed? }` → session + `isNewUser`. Same rule for an unconfirmed email sign-up. The nonce convention, the errors, what a build from before 0.35 gets, and account deletion: section 3.2. |
 | Phone | `GET phone/countries` → the countries for the picker → `POST phone/start { phone, country?, locale?, powSolution?, turnstileToken? }` → `{ message, phone, channel, expiresInSeconds, resendInSeconds }` and a 6-digit code by SMS or on WhatsApp (`channel`) → `POST phone/verify { phone, otp, ageConfirmed: true, name?, signupSource?, guestUserId? }` → session + `isNewUser`. One flow for sign-up and login; only while the `phone_auth` flag is `true`. Shapes, limits and errors: section 3.1. |
 | Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Without a `name` (or with a blank one) the guest is called `ضيف 4821` when their locale (`locale`, else `Accept-Language`, else `ar-EG`) is Arabic and `Guest 4821` otherwise, with four random digits, so two unnamed guests at one table differ; ask the player for a name and send it, or let them set it later with `PATCH me { name }`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in or on `phone/verify`, **with the guest's access token as the bearer**, so progress carries over: the guest is upgraded in place when that Google or Apple identity (and its email), or that phone number, has no account yet (`isNewUser: true`); when an account already exists the guest's progress is not merged. Without that bearer (none, expired, or another user's) `guestUserId` is ignored and a new account is made; user ids are public, so the id alone proves nothing. Refresh first if the guest's access token has expired. 403 `GUEST_PLAY_OFF` when the `guest_play` flag is off. Guests cannot publish, enter leaderboards, request AI drafts, subscribe, comment or send friend requests (`GUEST_RESTRICTED`). |
 | Guest → email | With the guest's bearer: `POST guest/upgrade { name, email, password, ageConfirmed: true, locale?, country?, signupSource? }` → `{ requiresVerification: true, email }` and a code by email → `POST guest/upgrade/verify { otp }` → a session for the **same `user.id`** with `isGuest: false` (XP, plays, rooms and friends are kept; the guest's tokens stay valid). `POST guest/upgrade/resend` mails a new code. Nothing exists under the email until the code is confirmed, the guest keeps playing meanwhile, and a second `guest/upgrade` replaces the first. Errors: 403 `NOT_A_GUEST`, 409 `EMAIL_ALREADY_REGISTERED` (at the request, or at the code when the email was registered meanwhile), 400 `DISPOSABLE_EMAIL`, 400 `OTP_INVALID`, 403 `OTP_LOCKED`. `register` from a guest still creates a separate empty account: use this flow instead. |
@@ -135,7 +135,7 @@ All routes are under `/api/auth`. Tokens are RS256 JWTs; public keys at `GET /ap
 | Logout | `POST logout { refreshToken?, everywhere? }` (bearer required). With `refreshToken` that token is revoked; with `everywhere: true` every refresh and access token issued before now is revoked (401 `SESSION_SIGNED_OUT` on REST, `reason: session signed out` at the socket handshake). Clear local tokens afterwards. |
 | Profile | `GET me`, `PATCH me { name?, username?, avatarMediaId?, avatarUrl?, bio?, locale?, country?, timezone?, pushEnabled?, leaguesEnabled? }`. The picture is set with `avatarMediaId` (a `READY` image the caller uploaded, section 10) and read as `avatarUrl`; `avatarMediaId: null` or `avatarUrl: null` removes it, and any other `avatarUrl` is 400 `VALIDATION`. |
 | Password | `POST forgot-password { email }` → code by email → `POST reset-password { email, code, password }` (8–128 characters). A wrong code is 400 `OTP_INVALID`; five wrong codes, counted together with sign-up `verify-otp`, lock both for 15 minutes (403 `OTP_LOCKED`, `params.mins`). |
-| Delete | `DELETE account { confirmation: "DELETE MY ACCOUNT" }`. |
+| Delete | `DELETE account { confirmation: "DELETE MY ACCOUNT", appleAuthorizationCode? }` → `{ deleted: true }`. An account that signed in with Apple has its Sign in with Apple revoked at Apple first; 409 `APPLE_CONFIRM_REQUIRED` asks for `appleAuthorizationCode` (section 3.2). |
 | Anti-bot | `GET pow/challenge` → `{ enabled: false }` or `{ enabled: true, challenge: { algorithm, challenge, salt, maxnumber, signature } }` (Altcha-style proof of work, `signup_pow` flag); when enabled find `number`, then send `powSolution` = base64 of the JSON `{ algorithm, challenge, number, salt, signature }` on register. Send a Turnstile token only when the `signup_captcha` flag is on. A missing `signup_*` flag counts as on. |
 
 Session shape:
@@ -167,7 +167,7 @@ unknown format the same way. Register and `guest/upgrade` are 3 per 10 s and 10 
 play submissions (`POST quizzes/:id/plays`) 10 per 10 s and 300 per hour; login 5 per 10 s and 60
 per hour; `resend-otp`, `guest/upgrade/resend` and `forgot-password` 2 per minute and 8 per hour;
 `verify-otp` and `guest/upgrade/verify` 5 per minute and 40 per hour; `reset-password` 5 per minute and 20 per hour; `google/mobile` and
-`apple/mobile` 5 per 10 s and 30 per hour; `phone/start` 3 per minute and 10 per hour;
+`apple/mobile` 5 per 10 s and 30 per hour; `apple/challenge` 5 per 10 s and 60 per hour; `phone/start` 3 per minute and 10 per hour;
 `phone/verify` 5 per minute and 40 per hour.
 
 Locales: `ar-EG` (default), `ar`, `en`; see §4.1 Localization. Send `Accept-Language` on every
@@ -337,6 +337,93 @@ Rules to build on:
 | `POW_FAILED`, `CAPTCHA_FAILED` | 400 | start | As on `register`; `POW_FAILED` also for a challenge that was already used. |
 | `SIGNUP_VELOCITY`, `ACCOUNT_SUSPENDED`, `ACCOUNT_SUSPENDED_REASON` | 403 | verify | As on the other sign-in routes. |
 
+### 3.2 Sign in with Apple (a challenge, the authorization code, deletion)
+
+iOS only. The bundle id `app.lamma.lamma` is the audience the server accepts. Each attempt is
+three steps, and a failed attempt starts again from the first:
+
+**1. `POST apple/challenge`** (no body, no bearer) → 201
+
+```json
+{
+  "challengeId": "0b9f6c1e-5d0a-4a57-9a41-0f1f5f1f8f0e",
+  "nonce": "Hq3vX0pT1c9mJ2yQe6uKfLr8sWb4ZaNd7oGiVtYxC5E",
+  "expiresInSeconds": 600
+}
+```
+
+`challengeId` is a UUID. `nonce` is 43 base64url characters (32 random bytes). A challenge is
+good for one `apple/mobile` call, whatever its outcome, and for `expiresInSeconds`.
+
+**2. Sign in with Apple, with the nonce as it came.**
+`SignInWithApple.getAppleIDCredential(nonce: nonce, scopes: [email, fullName])`. **No hashing
+and no encoding on either side**: Apple signs the string it is given into the identity token's
+`nonce` claim, and the server compares that claim with the string it issued, character for
+character. (This is not Firebase's convention, where the app hashes the nonce first.)
+
+**3. `POST apple/mobile`** (the guest's bearer when a guest is carried over, none otherwise) → 201,
+a session + `isNewUser`
+
+| Field | Type | Notes |
+|---|---|---|
+| `identityToken` | string, required | `credential.identityToken`. |
+| `challengeId` | UUID | From step 1. Required once `apple_challenge_required` is on. |
+| `authorizationCode` | string, 1–2048 | `credential.authorizationCode`: single-use, good for five minutes. The server trades it at Apple for a refresh token and keeps that, sealed, for the day the account is deleted. Required once `apple_challenge_required` is on. |
+| `fullName` | string, ≤ 200, optional | Given and family name joined. Apple gives them on the first authorization only; a returning user keeps the name on file. |
+| `guestUserId` | UUID, optional | The guest to carry over; honoured only with that guest's bearer. |
+| `ageConfirmed` | boolean, optional | `true` after the 13+ gate, on first sign-in. |
+
+```json
+{
+  "identityToken": "eyJraWQiOiJ…",
+  "challengeId": "0b9f6c1e-5d0a-4a57-9a41-0f1f5f1f8f0e",
+  "authorizationCode": "c6a1…",
+  "fullName": "Omar Hassan",
+  "guestUserId": "5f0c2a3e-…",
+  "ageConfirmed": true
+}
+```
+
+What the server checks, in this order: the challenge exists and is unused (it is spent here);
+the token's signature against Apple's keys, its issuer `https://appleid.apple.com`, its audience
+and expiry; its `nonce` equals the challenge's. The user is Apple's `sub`: a returning user is
+found by it even when the token names another email, a relay address (Hide My Email, kept as the
+account's email) or no email at all. A failed code exchange never fails the sign-in: the session
+is returned and the account is treated at deletion as one with no kept token.
+
+| Code | Status | Meaning, and what the app does |
+|---|---|---|
+| `APPLE_CHALLENGE_INVALID` | 401 | The challenge is unknown, already used or older than ten minutes. Start again from step 1. |
+| `APPLE_TOKEN_INVALID` | 401 | Signature, issuer, audience or expiry is wrong, or the token's nonce is not this challenge's. Start again from step 1. |
+| `APPLE_CHALLENGE_REQUIRED` | 400 | `challengeId` or `authorizationCode` is missing while `apple_challenge_required` is on, or the token was signed over a nonce and no `challengeId` came with it. A build that cannot send them must be updated: show "update the app". |
+| `APPLE_EMAIL_UNVERIFIED`, `APPLE_NOT_CONFIGURED` | 401 | Apple says the email is unverified; the server has no Apple audience (hide the button). |
+| `SOCIAL_NO_EMAIL` | 400 | A new Apple user whose token names no email (the `email` scope was not asked for). |
+| `ACCOUNT_SUSPENDED`, `ACCOUNT_SUSPENDED_REASON`, `SIGNUP_VELOCITY`, `DISPOSABLE_EMAIL` | 403 / 400 | As on the other sign-in routes. |
+
+**Builds from before contracts 0.36** send `identityToken` alone. They keep signing in while the
+flag `apple_challenge_required` is off (it is seeded off, and `GET /feature-flags` lists it under
+`anti_abuse`): the token is verified as before, nothing binds it to a challenge, and no refresh
+token is kept. Once every iOS build in use sends the three fields an admin turns the flag on, and
+those builds get 400 `APPLE_CHALLENGE_REQUIRED`. A token signed over a nonce is refused without
+its `challengeId` whatever the flag says, so a token made by a new build cannot be replayed
+through the old path.
+
+**Deleting an Apple account.** `DELETE account { confirmation, appleAuthorizationCode? }`. The
+server asks Apple to revoke the kept refresh token, which removes Lamma from the player's
+"Sign in with Apple" list, then deletes the account; the answer stays `{ deleted: true }`. When
+Apple does not answer the account is deleted all the same and the server keeps asking Apple
+until it confirms.
+
+| Code | Status | Meaning, and what the app does |
+|---|---|---|
+| `APPLE_CONFIRM_REQUIRED` | 409 | An Apple account with no kept token (it last signed in on a build from before 0.36, or its code could not be exchanged), while `apple_challenge_required` is on. Nothing was deleted. Run Sign in with Apple again (no challenge needed) and resend the same request with `appleAuthorizationCode: credential.authorizationCode`. |
+| `APPLE_CODE_INVALID` | 400 | Apple refused `appleAuthorizationCode` (used, older than five minutes), or the player confirmed with another Apple ID than the account's. Nothing was deleted; ask again. |
+| `APPLE_UNAVAILABLE` | 503 | Apple could not be asked about `appleAuthorizationCode`. Nothing was deleted; try again shortly. |
+
+While the flag is off such an account is deleted without a revocation, as before 0.36.
+`appleAuthorizationCode` may be sent on any deletion: an account that has a kept token does not
+need it, and an account Apple never signed in ignores it.
+
 ## 4. REST conventions and route index
 
 - JSON everywhere (`content-type: application/json`). Unknown body fields are rejected with 400,
@@ -359,7 +446,7 @@ Route index (request bodies in `contracts/openapi.json`, response shapes in the 
 
 | Area | Routes |
 |---|---|
-| Auth | `POST auth/register`, `verify-otp`, `resend-otp`, `login`, `refresh`, `logout`, `guest`, `guest/upgrade`, `guest/upgrade/verify`, `guest/upgrade/resend`, `google/mobile`, `apple/mobile`, `phone/start`, `phone/verify`, `forgot-password`, `reset-password`; `GET/PATCH auth/me`; `DELETE auth/account`; `GET auth/jwks`, `auth/pow/challenge`, `auth/phone/countries` |
+| Auth | `POST auth/register`, `verify-otp`, `resend-otp`, `login`, `refresh`, `logout`, `guest`, `guest/upgrade`, `guest/upgrade/verify`, `guest/upgrade/resend`, `google/mobile`, `apple/challenge`, `apple/mobile`, `phone/start`, `phone/verify`, `forgot-password`, `reset-password`; `GET/PATCH auth/me`; `DELETE auth/account`; `GET auth/jwks`, `auth/pow/challenge`, `auth/phone/countries` |
 | Catalogue | `GET quizzes`, `quizzes/:id`, `quizzes/:id/leaderboard`, `quizzes/:id/bingo-card`; `GET categories`, `maps`, `maps/:ref`; `GET search`, `discover`, `discover/random`, `creators/:username`; `GET feature-flags` |
 | Play | `POST quizzes/:id/check`, `quizzes/:id/plays`, `quizzes/:id/disputes`; `GET me/plays`, `me/bank-progress`; `POST recognition/handwriting`, `recognition/voice` |
 | Community | `GET/POST quizzes/:id/comments`, `DELETE comments/:id`, `PUT quizzes/:id/rating`, `POST/DELETE quizzes/:id/favorite`, `GET me/favorites`, `POST reports` |
@@ -1710,7 +1797,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
-| v0.35 (current) | Premium packs (section 5.1): a lock on every card with `isPremium: true`; a pack page that shows the card and the paywall when `GET /quizzes/:id` answers `locked: true` (no `doc`); the paywall on 403 `PREMIUM_REQUIRED` from a solo play, a check, a Bingo card and, for the host only, from starting a room game; no lock once `subscription/me` shows `premiumPacks` (`test/e2e/premium-packs.e2e-spec.ts`). |
+| v0.36 (current) | Sign in with Apple bound to a challenge (section 3.2): `apple/challenge` before every attempt, its `nonce` given to Apple unchanged, `challengeId` and `authorizationCode` sent with the token; `APPLE_CHALLENGE_INVALID` and `APPLE_TOKEN_INVALID` start the attempt again, `APPLE_CHALLENGE_REQUIRED` says to update the app; deleting an Apple account handles 409 `APPLE_CONFIRM_REQUIRED` by asking Apple again and resending with `appleAuthorizationCode`, and 400 `APPLE_CODE_INVALID` / 503 `APPLE_UNAVAILABLE` leave the account in place (`test/e2e/auth.e2e-spec.ts`, "Sign in with Apple bound to a challenge"). |
+| v0.35 | Premium packs (section 5.1): a lock on every card with `isPremium: true`; a pack page that shows the card and the paywall when `GET /quizzes/:id` answers `locked: true` (no `doc`); the paywall on 403 `PREMIUM_REQUIRED` from a solo play, a check, a Bingo card and, for the host only, from starting a room game; no lock once `subscription/me` shows `premiumPacks` (`test/e2e/premium-packs.e2e-spec.ts`). |
 | v0.34 | Teams (section 8.2), shown only while `team_play` is `true`: two panels and a bench in the lobby (`room:team`, the host's shuffle and clear, the captain's name and hand-over with `room:team_edit`), drawn from `room:teams_changed { teams, teamInfo }`; the huddle (`match:suggest`, teammates' proposals from `match:team_suggestion`); the lock button for the captain only (`match:answer`, `not_captain`); the other side shown as locked without its answer; the reveal with `perTeam` and the members' proposals; the team table from `TeamRow[]`, a draw when both ranks are 1; the armband following `match:teams`; each team's microphone private while QUESTION is open (`test/e2e/socket-teams.e2e-spec.ts`). |
 | v0.33 | Aflam (section 8.1), shown only while `aflam` is `true`: sides taken in the lobby with `room:team`; a game started with no quiz; the six titles and a typed title for the side that picks; the title on the actor's and the pickers' screens and on no other before the result; the actor's tile large and wide, their microphone off for the turn; typed guesses, «صح» and «باس»; the hint strip; the host's correction redrawing the result; the picking side's audio not played to the acting side during `AFLAM_PICK`; the right screen for each part after a reconnect; the podium by side (`test/e2e/socket-aflam.e2e-spec.ts`). |
 | v0.32 | The code of phone sign-in by SMS: every line that says where the code went is worded from `channel` (`sms` or `whatsapp`), read from `phone/countries` before the player asks, from the answer of `phone/start`, and from `params.channel` of `PHONE_CODE_COOLDOWN`; no screen names WhatsApp while the server says `sms`; the code box is a one-time-code field (`test/e2e/phone-auth.e2e-spec.ts`, "the channel"). |
@@ -1762,6 +1850,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `SHOWDOWN_QUIZ_UNAVAILABLE`, `LIVEKIT_JOIN_ROOM_FIRST` | Showdown, calls | the requested quiz cannot be played 1v1; join the room before asking for a call token |
 | `UPLOAD_MISSING`, `UNSUPPORTED_MIME`, `FILE_TOO_LARGE`, `MEDIA_NOT_FOUND`, `NOT_MEDIA_OWNER`, `MEDIA_NOT_READY`, `MAP_NOT_FOUND` | media and maps | complete after the PUT; exact MIME list in section 10; size limit; unknown asset; not your asset; a profile picture must be a `READY` image; unknown map |
 | `ACCOUNT_LOCKED`, `OTP_LOCKED`, `OTP_INVALID`, `SIGNUP_VELOCITY`, `REFRESH_REVOKED`, `SESSION_SIGNED_OUT`, `NOT_A_GUEST` | auth | section 3; `NOT_A_GUEST`: the caller already has an account, so `guest/upgrade` does not apply |
+| `APPLE_CHALLENGE_INVALID`, `APPLE_CHALLENGE_REQUIRED`, `APPLE_TOKEN_INVALID`, `APPLE_CONFIRM_REQUIRED`, `APPLE_CODE_INVALID`, `APPLE_UNAVAILABLE` | Sign in with Apple | section 3.2: start the attempt again from a new challenge; the build must be updated (or the token came without its challenge); the token or its nonce is wrong; confirm with Apple before the account is deleted; Apple refused that confirmation; Apple could not be asked |
 | `PHONE_AUTH_OFF`, `PHONE_AUTH_UNAVAILABLE`, `PHONE_INVALID`, `PHONE_COUNTRY_UNSUPPORTED`, `PHONE_UNREACHABLE`, `PHONE_CODE_COOLDOWN`, `PHONE_CODE_LIMIT` | phone sign-in | section 3.1: flag off (hide the entry point); no code can be sent now; not a mobile number; country not open (`params.countries`); the sender refused the number (`params.channel`); wait `params.seconds`; daily budget of the number or the address used up |
 | `ERROR` | sockets | an unexpected server failure; retry or resync |
 | `HTTP_<status>` | sockets | only for a body without a code; rooms, matches and quizzes answer specific `*_NOT_FOUND` codes |

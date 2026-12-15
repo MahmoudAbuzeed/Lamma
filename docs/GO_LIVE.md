@@ -107,7 +107,8 @@ set for `app.lamma.lammah` when they are added.
    credentials, and the provider keys you
    have (Anthropic, Azure Speech, LiveKit, Firebase, Sentry).
 3. Sign-in: `APPLE_BUNDLE_ID` (and `APPLE_CLIENT_ID` if a web client exists) for Sign in with
-   Apple; the Google web and iOS client ids (OAuth clients made in Google Cloud Console;
+   Apple, and the team's Sign in with Apple key ("Sign in with Apple: the key" below); the
+   Google web and iOS client ids (OAuth clients made in Google Cloud Console;
    Firebase Authentication is not used), and an Android OAuth client per store signing
    certificate, which this server is not told ("The apps' identifiers").
 4. Run `tools/smoke-real-services.ts` once with the real provider keys (see `docs/TODO.md` §7):
@@ -125,6 +126,47 @@ set for `app.lamma.lammah` when they are added.
    `ARCHITECTO_ISSUER` set (`deploy/box/env.prod`) and `CORS_ORIGINS` listing the Architecto
    origins, they open `/admin/lamma` there. Deploy Architecto's backend (its
    `POST /api/admin/lamma/token`) before this service, and its frontend (`VITE_LAMMA_API_URL`) last.
+
+## Sign in with Apple: the key
+
+The identity token alone signs a player in, and needs only `APPLE_BUNDLE_ID`. Two things need
+the team's Sign in with Apple key as well: trading a sign-in's authorization code for Apple's
+refresh token, and revoking that token when the account is deleted, which App Review asks for
+(guideline 5.1.1(v)).
+
+| Where | What |
+|---|---|
+| `deploy/box/env.prod` | `APPLE_TEAM_ID`, `APPLE_BUNDLE_ID`, `APPLE_KEY_ID` (the key's id, shown beside it in Apple Developer → Keys; public) |
+| the `lamma/prod` secret | `APPLE_PRIVATE_KEY`: the `.p8` file, base64 on one line (`base64 -i AuthKey_<id>.p8 \| tr -d '\n'`). Apple lets a key be downloaded once, so keep the file somewhere safe besides |
+
+The secret is read at a deploy, so run **Deploy Backend** after writing it. The start log says
+`APPLE_PRIVATE_KEY is not a .p8 key` when the value cannot be read; with no value it says
+nothing, sign-in works, no code is exchanged, and an Apple account is deleted without a
+revocation (its `user.deleted` audit row carries `apple: not_configured`).
+
+Nothing but a real sign-in proves the key. Apple's token endpoint refuses a made-up code with
+`invalid_grant` before it looks at the client secret, and its revoke endpoint answers 200 to a
+made-up token whatever signed the request (both tried on 2026-12-15 with a wrong key id and a
+wrong bundle id). So after the first Sign in with Apple from a TestFlight build, look for an
+`AppleCredential` row for that user: without one the log holds
+`Apple refused a code exchange: 400 invalid_client` (the key, its id, the team or the bundle id
+is wrong) or `Apple code not exchanged at sign-in`. For the same reason a deletion is checked on
+the phone: Settings → Apple Account → Sign in with Apple no longer lists Lamma.
+
+- Refresh tokens are kept in `AppleCredential`, sealed under a key made from
+  `IDENTITY_HASH_PEPPER`. A database copy opened with another pepper cannot revoke them: the
+  hourly sweep drops such a row and logs `cannot be opened`.
+- A revocation Apple did not confirm stays in that table with `pendingSince` and is retried
+  every hour for 30 days (`AppleAccountService.revokeLeftBehind`).
+- `apple_challenge_required` (off) is turned on once no iOS build from before contracts 0.36 is
+  in use: those builds then cannot sign in with Apple, and an Apple account with no kept token
+  is asked to confirm with Apple before it is deleted.
+- Hide My Email: Apple forwards mail to a `@privaterelay.appleid.com` address only from senders
+  registered in Apple Developer → Services → Sign in with Apple for Email Communication. Add
+  the domain of `MAIL_FROM` there, or those players get no email from Lamma.
+- The same key carries APNs. Push goes through Firebase (`src/push`), so for iOS push the
+  `.p8` is uploaded in the Firebase console (Project settings → Cloud Messaging → APNs
+  authentication key, with the Key ID and Team ID); this server never reads it for push.
 
 ## Phone sign-in (a code by SMS or on WhatsApp)
 

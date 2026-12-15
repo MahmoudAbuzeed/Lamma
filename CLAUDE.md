@@ -22,6 +22,7 @@ The question-bank growth run (phases of 500 per level) has its state and runbook
 | Audio/video | LiveKit (tokens, RoomServiceClient, webhooks); dev server in docker compose |
 | AI / speech | Anthropic SDK (Sonnet 5.5 standard, Haiku 5.5 light, vision), Azure Speech TTS/STT; everything degrades to 503 / "skipped" without keys |
 | Media | `sharp` + ffmpeg in a BullMQ worker; `MEDIA_DRIVER=local` (default locally) or S3 |
+| Apple sign-in | Apple's JWKS for the identity token (`jose`); the team's `.p8` key for the token and revoke endpoints, off without it |
 | Phone codes | Twilio SMS or Meta WhatsApp Cloud API (authentication template) behind `PhoneCodeTransport`, whichever has its keys; logged without keys, 503 in production |
 | Payments | RevenueCat + Paymob providers behind a registry, fail-closed flags |
 
@@ -177,6 +178,17 @@ site/           the landing page's static files and the emails' pictures (site/m
   with no answer keeps its code and its place in the budgets, and is never retried), and the
   number never appears in a Redis key, an event, an audit row or a production log (`phoneHash`,
   `maskPhone`).
+- **Sign in with Apple** (`AppleAccountService`). `apple/challenge` issues a single-use nonce
+  (Redis, ten minutes) that the app gives Apple unhashed; `apple/mobile` spends the challenge
+  before it looks at the token, and a token signed over a nonce is refused without its
+  challenge whatever `apple_challenge_required` says. The sign-in's authorization code is
+  traded for Apple's refresh token (`AppleTokenClient`: `APPLE_TEAM_ID`, `APPLE_KEY_ID`,
+  `APPLE_PRIVATE_KEY`), kept sealed in `AppleCredential` (`sealSecret`, keyed from
+  `IDENTITY_HASH_PEPPER`), and `DELETE auth/account` revokes it before the user row goes. That
+  table has no foreign key on purpose: a revocation Apple did not confirm outlives the account
+  and the hourly sweep retries it. A failed exchange never fails a sign-in; codes and tokens
+  never reach a log. The user is Apple's `sub`, never the email. Apple's endpoints cannot be
+  asked whether the key is good (`docs/GO_LIVE.md`).
 - **Server events.** `recordServerEvent(prisma, name, userId, props)` writes a `srv.` row to
   `ClientEvent` for what no table keeps (a refused quota, a freeze spent, an AI call and its
   tokens); the client ingest drops that prefix. `GET /admin/analytics/monetization` reads them.

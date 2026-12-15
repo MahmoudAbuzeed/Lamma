@@ -33,6 +33,7 @@ import { LoginDto } from './dto/login.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { GuestDto } from './dto/guest.dto';
 import { accountEmail } from './dto/account-email';
+import type { AppleRevocation } from './apple-account.service';
 import { GuestUpgradeDto } from './dto/guest-upgrade.dto';
 import { MediaService } from '../media/media.service';
 import { canonicalCountry } from '../content-policy/palestine';
@@ -811,7 +812,6 @@ export class AuthService {
     guestUserId?: string,
     ageConfirmed?: boolean,
   ) {
-    if (!p.email) throw new BadRequestException(coded('SOCIAL_NO_EMAIL'));
     p = { ...p, email: accountEmail(p.email) };
     const normalizedEmail = normalizeEmail(p.email);
     const providerWhere =
@@ -819,12 +819,19 @@ export class AuthService {
         ? { googleId: p.providerId }
         : { appleId: p.providerId };
 
+    // The provider's id is who the user is: the email on a token can change,
+    // be a relay address, or be missing for a user the provider already knows.
     let user = await this.prisma.user.findFirst({
-      where: {
-        OR: [providerWhere, { normalizedEmail }, { email: p.email }],
-      },
+      where: providerWhere,
       select: SOCIAL_SELECT,
     });
+    if (!user) {
+      if (!p.email) throw new BadRequestException(coded('SOCIAL_NO_EMAIL'));
+      user = await this.prisma.user.findFirst({
+        where: { OR: [{ normalizedEmail }, { email: p.email }] },
+        select: SOCIAL_SELECT,
+      });
+    }
 
     let isNewUser = false;
 
@@ -1213,7 +1220,15 @@ export class AuthService {
     };
   }
 
-  async deleteAccount(userId: string, ctx: RequestContext = {}) {
+  /**
+   * `apple` is what became of the account's Sign in with Apple, decided
+   * before this is called (`AppleAccountService.revokeForDeletion`).
+   */
+  async deleteAccount(
+    userId: string,
+    ctx: RequestContext = {},
+    apple: AppleRevocation | null = null,
+  ) {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: {
@@ -1253,6 +1268,7 @@ export class AuthService {
         action: 'user.deleted',
         resource: 'user',
         resourceId: userId,
+        ...(apple && { metadata: { apple } }),
         ipAddress: ctx.ip,
         userAgent: ctx.userAgent,
       }),

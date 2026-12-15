@@ -23,6 +23,7 @@ export const CRON_LOCK = {
   MEDIA_CLEANUP: 6,
   SUBSCRIPTION_RECONCILE: 7,
   AI_PACK_SWEEP: 8,
+  APPLE_REVOKE_SWEEP: 9,
 } as const;
 
 @Injectable()

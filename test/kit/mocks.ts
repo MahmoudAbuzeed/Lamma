@@ -70,6 +70,11 @@ export function makeRedis() {
   const z = (k: string) => zsets.get(k) ?? zsets.set(k, new Map()).get(k)!;
   const client: Record<string, AnyFn> = {
     get: jest.fn((k: string) => Promise.resolve(kv.get(k) ?? null)),
+    getdel: jest.fn((k: string) => {
+      const v = kv.get(k) ?? null;
+      kv.delete(k);
+      return Promise.resolve(v);
+    }),
     set: jest.fn((k: string, v: string, ...args: unknown[]) => {
       if (args.includes('NX') && kv.has(k)) return Promise.resolve(null);
       kv.set(k, String(v));

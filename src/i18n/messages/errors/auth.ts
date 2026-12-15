@@ -177,6 +177,31 @@ export const authErrors = defineMessages({
     ar: 'بريد حساب آبل غير مُفعّل.',
     en: 'Apple account email is not verified.',
   },
+  APPLE_CHALLENGE_INVALID: {
+    'ar-EG': 'محاولة الدخول بآبل دي انتهت. جرّب تاني.',
+    ar: 'انتهت صلاحية محاولة الدخول عبر آبل. حاول مرة أخرى.',
+    en: 'This Apple sign-in attempt has expired. Try again.',
+  },
+  APPLE_CHALLENGE_REQUIRED: {
+    'ar-EG': 'حدّث التطبيق عشان تدخل بآبل.',
+    ar: 'حدّث التطبيق لتسجيل الدخول عبر آبل.',
+    en: 'Update the app to sign in with Apple.',
+  },
+  APPLE_CODE_INVALID: {
+    'ar-EG': 'آبل مأكدتش إن ده حسابك. جرّب تاني.',
+    ar: 'لم تؤكد آبل أن هذا حسابك. حاول مرة أخرى.',
+    en: 'Apple did not confirm this is your account. Try again.',
+  },
+  APPLE_CONFIRM_REQUIRED: {
+    'ar-EG': 'أكّد بحساب آبل الأول عشان نحذف الحساب.',
+    ar: 'أكّد عبر حساب آبل أولًا لحذف الحساب.',
+    en: 'Confirm with Apple first to delete this account.',
+  },
+  APPLE_UNAVAILABLE: {
+    'ar-EG': 'آبل مش بترد دلوقتي. جرّب كمان شوية.',
+    ar: 'خدمة آبل لا تستجيب حاليًا. حاول بعد قليل.',
+    en: 'Apple is not answering right now. Try again shortly.',
+  },
   PHONE_AUTH_OFF: {
     'ar-EG': 'تسجيل الدخول برقم الموبايل مش متاح دلوقتي.',
     ar: 'تسجيل الدخول برقم الهاتف غير متاح حاليًا.',

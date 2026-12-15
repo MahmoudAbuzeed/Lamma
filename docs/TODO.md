@@ -148,6 +148,17 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [ ] The Android app opens invites through `lamma://` only; a verified `https` filter for the link host in its manifest would open `/r/*` and `/f/*` links directly, as iOS does
 - Set aside by Mahmoud on 2026-12-14: everything specific to Huawei. The same build is meant for AppGallery, where it works without these: no AppGallery button on the landing and invite pages, and no push to a phone without Google Play services (it has no FCM token and is told over the socket's `notify` only)
 
+## 20. Sign in with Apple: challenge, code, revocation (2026-12-15, contracts 0.36.0)
+
+- [x] `POST /auth/apple/challenge`: a single-use nonce in Redis (ten minutes), and `apple/mobile` checks the identity token's `nonce` against it (`src/auth/apple-challenge.store.ts`, `AppleAccountService.verify`)
+- [x] The sign-in's authorization code is traded for Apple's refresh token, kept sealed in `AppleCredential` (`AppleTokenClient`, `src/common/utils/secret-box.ts`)
+- [x] `DELETE /auth/account` revokes the token at Apple first; a revocation Apple did not confirm is retried hourly (`revokeLeftBehind`); an account with no kept token confirms with `appleAuthorizationCode`
+- [x] A returning Apple user is found by `sub` when the token names no email, and the provider's id wins over the email
+- [ ] A first sign-in, a returning sign-in, a guest carried over and an account deletion on a real iPhone from TestFlight: the Apple paths have only ever run against fakes, and Apple's endpoints cannot be asked whether the key is good without a real code. After the sign-in the user has an `AppleCredential` row; after the deletion the phone's Sign in with Apple list has no Lamma (`docs/GO_LIVE.md`, "Sign in with Apple: the key")
+- [ ] Turn `apple_challenge_required` on once no iOS build from before the challenge is in use (`PUT /api/admin/feature-flags/apple_challenge_required { "enabled": true }`). Version 1.0 was waiting for App Review on 2026-12-15 with build 1.0.0 (4), which is from before it: if that build goes on sale, the flag stays off until an update has replaced it
+- [ ] Register the sender domain for Hide My Email relay addresses (Apple Developer → Services → Sign in with Apple for Email Communication), or those players get no mail
+- [ ] iOS push: upload the same `.p8` as the APNs authentication key in the Firebase console (`docs/GO_LIVE.md`, "Sign in with Apple: the key")
+
 ## Local environment note (2026-11-03, later)
 - Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke passed against it before the smokes were replaced by the e2e suite (section 12). Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
 - Rate limits key by user for a verified access token and by IP otherwise (`UserThrottlerGuard` verifies the bearer itself because it runs before `JwtAuthGuard`).

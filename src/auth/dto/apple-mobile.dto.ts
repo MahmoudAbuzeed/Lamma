@@ -12,6 +12,21 @@ export class AppleMobileDto {
   @MinLength(20)
   identityToken: string;
 
+  /**
+   * From `POST apple/challenge`. With it the token must carry that
+   * challenge's nonce, and the challenge is spent by this call.
+   */
+  @IsOptional()
+  @IsUUID()
+  challengeId?: string;
+
+  /** Apple's single-use `authorizationCode` of the same sign-in. */
+  @IsOptional()
+  @IsString()
+  @MinLength(1)
+  @MaxLength(2048)
+  authorizationCode?: string;
+
   // Apple only returns the name on the first authorization.
   @IsOptional()
   @IsString()

@@ -4,6 +4,7 @@ import {
   Actor,
   asAdmin,
   client,
+  Client,
   devUser,
   guest,
   login,
@@ -14,8 +15,14 @@ import {
   uniqueEmail,
   verify,
 } from '../kit/actors';
-import { fakeIdToken } from '../kit/fakes/identity.fake';
+import {
+  FAKE_APPLE_CLIENT_ID,
+  fakeAppleCode,
+  fakeIdToken,
+} from '../kit/fakes/identity.fake';
 import { emailHash, hashIp } from '../../src/common/utils/hash';
+import { openSecret } from '../../src/common/utils/secret-box';
+import { AppleAccountService } from '../../src/auth/apple-account.service';
 
 export const COVERS = [
   'DELETE /auth/account',
@@ -23,6 +30,7 @@ export const COVERS = [
   'GET /auth/me',
   'GET /auth/pow/challenge',
   'PATCH /auth/me',
+  'POST /auth/apple/challenge',
   'POST /auth/apple/mobile',
   'POST /auth/forgot-password',
   'POST /auth/google/mobile',
@@ -1336,6 +1344,456 @@ describe('auth (e2e)', () => {
         expect(res.status).toBe(400);
         expect(res.body.code).toBe('VALIDATION');
       }
+    });
+  });
+
+  describe('Sign in with Apple bound to a challenge', () => {
+    const confirmation = 'DELETE MY ACCOUNT';
+    const UUID =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+    let n = 0;
+    const appleSub = (label: string) => `a-${label}-${Date.now()}-${++n}`;
+
+    /** A sign-in as the iOS app makes it: a challenge, Apple, then the token with the code. */
+    async function appleSignIn(
+      sub: string,
+      email: string | undefined,
+      c: Client = anon(t),
+      extra: Record<string, unknown> = {},
+    ) {
+      const challenge = await c.post('/auth/apple/challenge');
+      return c.post('/auth/apple/mobile', {
+        identityToken: fakeIdToken({ sub, email, nonce: challenge.body.nonce }),
+        challengeId: challenge.body.challengeId,
+        authorizationCode: fakeAppleCode(sub),
+        ...extra,
+      });
+    }
+    /** A sign-in as a build from before the challenge makes it: the token alone. */
+    const oldSignIn = (sub: string, email: string, c: Client = anon(t)) =>
+      c.post('/auth/apple/mobile', {
+        identityToken: fakeIdToken({ sub, email }),
+      });
+    const kept = (sub: string) =>
+      t.prisma.appleCredential.findUnique({ where: { appleId: sub } });
+    const deletion = async (userId: string) => {
+      await wait(50);
+      return t.prisma.auditLog.findFirst({
+        where: { action: 'user.deleted', resourceId: userId },
+      });
+    };
+
+    afterEach(() => {
+      t.apple.down = false;
+    });
+
+    it('POST apple/challenge issues a fresh id and nonce each time', async () => {
+      const c = anon(t);
+      const a = await c.post('/auth/apple/challenge');
+      const b = await c.post('/auth/apple/challenge');
+      expect(a.status).toBe(201);
+      expect(a.body).toEqual({
+        challengeId: expect.stringMatching(UUID),
+        nonce: expect.stringMatching(/^[\w-]{43}$/),
+        expiresInSeconds: 600,
+      });
+      expect(b.body.challengeId).not.toBe(a.body.challengeId);
+      expect(b.body.nonce).not.toBe(a.body.nonce);
+    });
+
+    it('signs in, and keeps Apple’s refresh token sealed for the account', async () => {
+      const sub = appleSub('first');
+      const email = uniqueEmail('apple-ch');
+      const first = await appleSignIn(sub, email, anon(t), {
+        fullName: 'Ap Ple',
+      });
+      expect(first.status).toBe(201);
+      expectSession(first.body);
+      expect(first.body).toMatchObject({
+        isNewUser: true,
+        user: { email, name: 'Ap Ple' },
+      });
+      const row = await kept(sub);
+      expect(row).toMatchObject({
+        userId: first.body.user.id,
+        clientId: FAKE_APPLE_CLIENT_ID,
+        pendingSince: null,
+      });
+      expect(row?.refreshToken).not.toContain('fake-refresh');
+      expect(openSecret(row!.refreshToken, 'apple-refresh-token')).toMatch(
+        new RegExp(`^fake-refresh\\.${sub}\\.`),
+      );
+
+      // A returning user: Apple sends no name, and may send no email.
+      const again = await appleSignIn(sub, undefined);
+      expect(again.status).toBe(201);
+      expect(again.body).toMatchObject({
+        isNewUser: false,
+        user: { id: first.body.user.id, email, name: 'Ap Ple' },
+      });
+      const replaced = await kept(sub);
+      expect(replaced?.refreshToken).not.toBe(row?.refreshToken);
+      expect(
+        await t.prisma.appleCredential.count({
+          where: { userId: first.body.user.id },
+        }),
+      ).toBe(1);
+    });
+
+    it('accepts a challenge once', async () => {
+      const sub = appleSub('once');
+      const c = anon(t);
+      const challenge = await c.post('/auth/apple/challenge');
+      const body = () => ({
+        identityToken: fakeIdToken({
+          sub,
+          email: uniqueEmail('apple-once'),
+          nonce: challenge.body.nonce,
+        }),
+        challengeId: challenge.body.challengeId,
+        authorizationCode: fakeAppleCode(sub),
+      });
+      expect((await c.post('/auth/apple/mobile', body())).status).toBe(201);
+      const replay = await anon(t).post('/auth/apple/mobile', body());
+      expect(replay.status).toBe(401);
+      expect(replay.body.code).toBe('APPLE_CHALLENGE_INVALID');
+
+      const unknown = await anon(t).post('/auth/apple/mobile', {
+        ...body(),
+        challengeId: '3f1c1b7e-0000-4000-8000-000000000000',
+      });
+      expect(unknown.status).toBe(401);
+      expect(unknown.body.code).toBe('APPLE_CHALLENGE_INVALID');
+    });
+
+    it('refuses a token made for another challenge, and spends the one it was sent with', async () => {
+      const sub = appleSub('swap');
+      const email = uniqueEmail('apple-swap');
+      const c = anon(t);
+      const mine = await c.post('/auth/apple/challenge');
+      const other = await c.post('/auth/apple/challenge');
+      const body = {
+        identityToken: fakeIdToken({ sub, email, nonce: other.body.nonce }),
+        challengeId: mine.body.challengeId,
+        authorizationCode: fakeAppleCode(sub),
+      };
+      const res = await c.post('/auth/apple/mobile', body);
+      expect(res.status).toBe(401);
+      expect(res.body.code).toBe('APPLE_TOKEN_INVALID');
+      const retry = await c.post('/auth/apple/mobile', {
+        ...body,
+        identityToken: fakeIdToken({ sub, email, nonce: mine.body.nonce }),
+      });
+      expect(retry.body.code).toBe('APPLE_CHALLENGE_INVALID');
+      expect(await t.prisma.user.findUnique({ where: { email } })).toBeNull();
+    });
+
+    it('refuses a token signed over a nonce that comes without its challenge', async () => {
+      const c = anon(t);
+      const challenge = await c.post('/auth/apple/challenge');
+      const res = await c.post('/auth/apple/mobile', {
+        identityToken: fakeIdToken({
+          sub: appleSub('strip'),
+          email: uniqueEmail('apple-strip'),
+          nonce: challenge.body.nonce,
+        }),
+      });
+      expect(res.status).toBe(400);
+      expect(res.body.code).toBe('APPLE_CHALLENGE_REQUIRED');
+    });
+
+    it('upgrades a guest in place, with the guest’s bearer', async () => {
+      const g = await guest(t);
+      const sub = appleSub('guest');
+      const res = await appleSignIn(
+        sub,
+        uniqueEmail('apple-guest'),
+        client(t, g),
+        { guestUserId: g.id, ageConfirmed: true },
+      );
+      expect(res.status).toBe(201);
+      expect(res.body).toMatchObject({
+        isNewUser: true,
+        user: { id: g.id, isGuest: false },
+      });
+      expect((await kept(sub))?.userId).toBe(g.id);
+    });
+
+    it('signs in without keeping a token when the code is refused or Apple is down', async () => {
+      const refused = appleSub('refused');
+      const bad = await appleSignIn(
+        refused,
+        uniqueEmail('apple-refused'),
+        anon(t),
+        { authorizationCode: 'not-a-code-apple-knows' },
+      );
+      expect(bad.status).toBe(201);
+      expect(await kept(refused)).toBeNull();
+
+      t.apple.down = true;
+      const down = appleSub('down');
+      const res = await appleSignIn(down, uniqueEmail('apple-down'));
+      expect(res.status).toBe(201);
+      expect(await kept(down)).toBeNull();
+    });
+
+    it('does not keep a code that belongs to another Apple user', async () => {
+      const sub = appleSub('mine');
+      const res = await appleSignIn(sub, uniqueEmail('apple-mine'), anon(t), {
+        authorizationCode: fakeAppleCode(appleSub('theirs')),
+      });
+      expect(res.status).toBe(201);
+      expect(
+        await t.prisma.appleCredential.count({
+          where: { userId: res.body.user.id },
+        }),
+      ).toBe(0);
+    });
+
+    it('validates the challenge id and the code', async () => {
+      const identityToken = fakeIdToken({
+        sub: appleSub('shape'),
+        email: uniqueEmail('apple-shape'),
+      });
+      for (const extra of [
+        { challengeId: 'not-a-uuid' },
+        { challengeId: 7 },
+        { authorizationCode: '' },
+        { authorizationCode: 'c'.repeat(2049) },
+      ]) {
+        const res = await anon(t).post('/auth/apple/mobile', {
+          identityToken,
+          ...extra,
+        });
+        expect(res.status).toBe(400);
+        expect(res.body.code).toBe('VALIDATION');
+      }
+    });
+
+    describe('DELETE /auth/account of an Apple account', () => {
+      async function signedIn(label: string) {
+        const sub = appleSub(label);
+        const c = anon(t);
+        const res = await appleSignIn(sub, uniqueEmail(`apple-${label}`), c);
+        expect(res.status).toBe(201);
+        return {
+          sub,
+          id: res.body.user.id as string,
+          me: client(t, { accessToken: res.body.accessToken, ip: c.ip }),
+        };
+      }
+      /** An account made by a build from before the challenge: no token kept. */
+      async function signedInOld(label: string) {
+        const sub = appleSub(label);
+        const c = anon(t);
+        const res = await oldSignIn(sub, uniqueEmail(`apple-${label}`), c);
+        expect(res.status).toBe(201);
+        expect(await kept(sub)).toBeNull();
+        return {
+          sub,
+          id: res.body.user.id as string,
+          me: client(t, { accessToken: res.body.accessToken, ip: c.ip }),
+        };
+      }
+      const exists = async (id: string) =>
+        (await t.prisma.user.findUnique({ where: { id } })) !== null;
+
+      it('revokes the kept token at Apple, then deletes', async () => {
+        const a = await signedIn('del');
+        const token = openSecret(
+          (await kept(a.sub))!.refreshToken,
+          'apple-refresh-token',
+        );
+        const res = await a.me.delete('/auth/account', { confirmation });
+        expect(res.status).toBe(200);
+        expect(res.body).toEqual({ deleted: true });
+        expect(t.apple.revoked).toContainEqual({
+          refreshToken: token,
+          clientId: FAKE_APPLE_CLIENT_ID,
+        });
+        expect(await exists(a.id)).toBe(false);
+        expect(await kept(a.sub)).toBeNull();
+        expect((await deletion(a.id))?.metadata).toEqual({ apple: 'revoked' });
+      });
+
+      it('deletes when Apple does not confirm, and the sweep revokes later', async () => {
+        const a = await signedIn('pending');
+        t.apple.down = true;
+        const res = await a.me.delete('/auth/account', { confirmation });
+        expect(res.status).toBe(200);
+        expect(await exists(a.id)).toBe(false);
+        expect((await kept(a.sub))?.pendingSince).toBeInstanceOf(Date);
+        expect((await deletion(a.id))?.metadata).toEqual({ apple: 'pending' });
+
+        const sweep = t.app.get(AppleAccountService);
+        await sweep.revokeLeftBehind();
+        expect(await kept(a.sub)).not.toBeNull();
+        t.apple.down = false;
+        await sweep.revokeLeftBehind();
+        expect(t.apple.revokedFor(a.sub)).toHaveLength(1);
+        expect(await kept(a.sub)).toBeNull();
+      });
+
+      it('the sweep leaves an Apple user who has an account again', async () => {
+        const a = await signedIn('back');
+        t.apple.down = true;
+        await a.me.delete('/auth/account', { confirmation });
+        t.apple.down = false;
+        const back = await oldSignIn(a.sub, uniqueEmail('apple-back-again'));
+        expect(back.status).toBe(201);
+        // A live account's own token is never the sweep's either.
+        const b = await signedIn('live');
+
+        await t.app.get(AppleAccountService).revokeLeftBehind();
+        expect(t.apple.revokedFor(a.sub)).toHaveLength(0);
+        expect(t.apple.revokedFor(b.sub)).toHaveLength(0);
+        expect(await kept(a.sub)).not.toBeNull();
+        expect(await kept(b.sub)).not.toBeNull();
+      });
+
+      it('deletes an account with no kept token as before, and records it', async () => {
+        const a = await signedInOld('legacy');
+        const res = await a.me.delete('/auth/account', { confirmation });
+        expect(res.status).toBe(200);
+        expect(await exists(a.id)).toBe(false);
+        expect(t.apple.revokedFor(a.sub)).toHaveLength(0);
+        expect((await deletion(a.id))?.metadata).toEqual({ apple: 'no_token' });
+      });
+
+      it('takes a fresh confirmation from Apple for an account with no kept token', async () => {
+        const a = await signedInOld('confirm');
+        const other = await a.me.delete('/auth/account', {
+          confirmation,
+          appleAuthorizationCode: fakeAppleCode(appleSub('someone-else')),
+        });
+        expect(other.status).toBe(400);
+        expect(other.body.code).toBe('APPLE_CODE_INVALID');
+        const junk = await a.me.delete('/auth/account', {
+          confirmation,
+          appleAuthorizationCode: 'not-a-code-apple-knows',
+        });
+        expect(junk.status).toBe(400);
+        expect(junk.body.code).toBe('APPLE_CODE_INVALID');
+
+        t.apple.down = true;
+        const down = await a.me.delete('/auth/account', {
+          confirmation,
+          appleAuthorizationCode: fakeAppleCode(a.sub),
+        });
+        expect(down.status).toBe(503);
+        expect(down.body.code).toBe('APPLE_UNAVAILABLE');
+        t.apple.down = false;
+        expect(await exists(a.id)).toBe(true);
+
+        const res = await a.me.delete('/auth/account', {
+          confirmation,
+          appleAuthorizationCode: fakeAppleCode(a.sub),
+        });
+        expect(res.status).toBe(200);
+        expect(t.apple.revokedFor(a.sub)).toHaveLength(1);
+        expect(await exists(a.id)).toBe(false);
+        expect(await kept(a.sub)).toBeNull();
+      });
+
+      it('validates the confirmation code', async () => {
+        const a = await signedInOld('shape');
+        for (const appleAuthorizationCode of ['', 7, 'c'.repeat(2049)]) {
+          const res = await a.me.delete('/auth/account', {
+            confirmation,
+            appleAuthorizationCode,
+          });
+          expect(res.status).toBe(400);
+          expect(res.body.code).toBe('VALIDATION');
+        }
+        expect(await exists(a.id)).toBe(true);
+      });
+
+      it('ignores a confirmation code on an account Apple never signed in', async () => {
+        const a = await signUp(t);
+        const res = await client(t, a).delete('/auth/account', {
+          confirmation,
+          appleAuthorizationCode: 'anything',
+        });
+        expect(res.status).toBe(200);
+        expect((await deletion(a.id))?.metadata ?? null).toBeNull();
+      });
+    });
+
+    describe('with apple_challenge_required on', () => {
+      let restore: () => Promise<void>;
+      beforeAll(async () => {
+        restore = await setFlags(t, await asAdmin(t), {
+          apple_challenge_required: true,
+        });
+      });
+      afterAll(() => restore());
+
+      it('is seeded off, and listed for the app', async () => {
+        await restore();
+        const flags = await anon(t).get('/feature-flags');
+        expect(
+          flags.body.find(
+            (f: { key: string }) => f.key === 'apple_challenge_required',
+          ),
+        ).toMatchObject({ enabled: false, category: 'anti_abuse' });
+        restore = await setFlags(t, await asAdmin(t), {
+          apple_challenge_required: true,
+        });
+      });
+
+      it('refuses the sign-in of a build that sends no challenge or no code', async () => {
+        const sub = appleSub('old-build');
+        const email = uniqueEmail('apple-old-build');
+        const old = await oldSignIn(sub, email);
+        expect(old.status).toBe(400);
+        expect(old.body.code).toBe('APPLE_CHALLENGE_REQUIRED');
+
+        const c = anon(t);
+        const challenge = await c.post('/auth/apple/challenge');
+        const noCode = await c.post('/auth/apple/mobile', {
+          identityToken: fakeIdToken({
+            sub,
+            email,
+            nonce: challenge.body.nonce,
+          }),
+          challengeId: challenge.body.challengeId,
+        });
+        expect(noCode.status).toBe(400);
+        expect(noCode.body.code).toBe('APPLE_CHALLENGE_REQUIRED');
+        expect(await t.prisma.user.findUnique({ where: { email } })).toBeNull();
+
+        expect((await appleSignIn(sub, email)).status).toBe(201);
+      });
+
+      it('asks an account with no kept token to confirm with Apple before it is deleted', async () => {
+        await restore();
+        const sub = appleSub('needs-confirm');
+        const c = anon(t);
+        const signIn = await oldSignIn(sub, uniqueEmail('apple-needs'), c);
+        restore = await setFlags(t, await asAdmin(t), {
+          apple_challenge_required: true,
+        });
+        const me = client(t, {
+          accessToken: signIn.body.accessToken,
+          ip: c.ip,
+        });
+
+        const bare = await me.delete('/auth/account', { confirmation });
+        expect(bare.status).toBe(409);
+        expect(bare.body.code).toBe('APPLE_CONFIRM_REQUIRED');
+        expect(
+          await t.prisma.user.findUnique({
+            where: { id: signIn.body.user.id },
+          }),
+        ).not.toBeNull();
+
+        const res = await me.delete('/auth/account', {
+          confirmation,
+          appleAuthorizationCode: fakeAppleCode(sub),
+        });
+        expect(res.status).toBe(200);
+        expect(t.apple.revokedFor(sub)).toHaveLength(1);
+      });
     });
   });
 

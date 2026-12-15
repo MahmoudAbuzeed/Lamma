@@ -1100,6 +1100,44 @@ describe('AuthService', () => {
       expect(users.rows).toHaveLength(1);
     });
 
+    it('signs a known Apple user in when the token names no email', async () => {
+      const { service, users } = setup();
+      users.insert({ id: 'u1', email: 'a@test.local', appleId: 'a1' });
+      const res = await service.appleLogin({
+        email: '',
+        name: '',
+        appleId: 'a1',
+      });
+      expect(res).toMatchObject({ isNewUser: false, user: { id: 'u1' } });
+      expect(users.rows[0].email).toBe('a@test.local');
+    });
+
+    it('makes no account for an unknown Apple user without an email', async () => {
+      const { service, users } = setup();
+      const err = await failure(
+        service.appleLogin({ email: '', name: '', appleId: 'a-new' }),
+      );
+      expect(err).toMatchObject({ status: 400, code: 'SOCIAL_NO_EMAIL' });
+      expect(users.rows).toHaveLength(0);
+    });
+
+    it('prefers the account of the provider id over one that holds the email', async () => {
+      const { service, users } = setup();
+      users.insert({ id: 'by-email', email: 'shared@test.local' });
+      users.insert({
+        id: 'by-apple',
+        email: 'relay@test.local',
+        appleId: 'a1',
+      });
+      const res = await service.appleLogin({
+        email: 'shared@test.local',
+        name: '',
+        appleId: 'a1',
+      });
+      expect(res.user.id).toBe('by-apple');
+      expect(users.find({ id: 'by-email' }).appleId).toBeNull();
+    });
+
     it('upgrades a guest in place so the id is kept', async () => {
       const { service, users, prisma } = setup();
       users.insert({
@@ -1469,6 +1507,24 @@ describe('AuthService', () => {
       });
       expect(users.rows).toHaveLength(0);
       expect(mail.sendAccountDeletedEmail).toHaveBeenCalled();
+    });
+
+    it('records what became of the Apple sign-in, when there was one', async () => {
+      const { service, users, audit } = setup();
+      users.insert({ id: 'u', email: 'u@test.local' });
+      users.insert({ id: 'a', email: 'a@test.local', appleId: 'a1' });
+      await service.deleteAccount('u', {}, null);
+      expect(audit.log).toHaveBeenLastCalledWith(
+        expect.not.objectContaining({ metadata: expect.anything() }),
+      );
+      await service.deleteAccount('a', {}, 'revoked');
+      expect(audit.log).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          action: 'user.deleted',
+          resourceId: 'a',
+          metadata: { apple: 'revoked' },
+        }),
+      );
     });
 
     it('deletes a guest without a tombstone or mail', async () => {

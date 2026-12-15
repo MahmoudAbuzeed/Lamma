@@ -10,6 +10,9 @@ import { JwksController } from './jwks.controller';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { GoogleIdTokenVerifier } from './google-id-token.verifier';
 import { AppleIdTokenVerifier } from './apple-id-token.verifier';
+import { AppleChallengeStore } from './apple-challenge.store';
+import { AppleTokenClient } from './apple-token.client';
+import { AppleAccountService } from './apple-account.service';
 import { TurnstileService } from '../common/captcha/turnstile.service';
 import { PowService } from '../common/captcha/pow.service';
 import { AntiAbuseCronService } from './anti-abuse-cron.service';
@@ -57,6 +60,9 @@ import { acceptedIssuers } from './jwt-issuer';
     JwtStrategy,
     GoogleIdTokenVerifier,
     AppleIdTokenVerifier,
+    AppleChallengeStore,
+    AppleTokenClient,
+    AppleAccountService,
     TurnstileService,
     PowService,
     AntiAbuseCronService,

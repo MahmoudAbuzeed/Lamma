@@ -3,6 +3,30 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.36.0 (2026-12-15)
+Sign in with Apple is bound to a server challenge, the sign-in's authorization code is traded
+for Apple's refresh token, and deleting an Apple account revokes it at Apple. Additions only:
+an iOS build on 0.35 or older keeps signing in and deleting as before until an admin turns on
+`apple_challenge_required`, which is seeded off (`docs/MOBILE_HANDOFF.md` section 3.2).
+
+- New route `POST /auth/apple/challenge` (no body, no bearer) → 201
+  `{ challengeId, nonce, expiresInSeconds }`. The app gives `nonce` to Apple unchanged (no
+  hashing); the server compares the identity token's `nonce` claim with it. A challenge is
+  single-use and lives ten minutes. 5 per 10 s and 60 per hour.
+- `POST /auth/apple/mobile`: new optional fields `challengeId` (UUID) and `authorizationCode`
+  (1–2048 characters). New codes: 401 `APPLE_CHALLENGE_INVALID` (unknown, used or expired
+  challenge), 400 `APPLE_CHALLENGE_REQUIRED` (a field is missing while the flag is on, or a
+  token signed over a nonce came without its challenge); a token whose nonce is not the
+  challenge's is 401 `APPLE_TOKEN_INVALID`.
+- A returning Apple user is signed in by Apple's `sub` when the identity token names no email
+  (it was 401 `APPLE_TOKEN_INVALID`). A new user without one is 400 `SOCIAL_NO_EMAIL`. On
+  `google/mobile` and `apple/mobile` the provider's id now wins over the email when the two
+  point at different accounts.
+- `DELETE /auth/account`: new optional field `appleAuthorizationCode`. New codes, each leaving
+  the account in place: 409 `APPLE_CONFIRM_REQUIRED` (an Apple account with no kept token while
+  the flag is on), 400 `APPLE_CODE_INVALID`, 503 `APPLE_UNAVAILABLE`.
+- `GET /feature-flags` lists a new row, `apple_challenge_required` (`anti_abuse`, off).
+
 ## 0.35.0 (2026-12-15)
 Premium packs, and catalogue questions copied or moved between packs from the admin pages.
 Additions only. No pack is premium until an admin marks one, so an app on 0.34 sees two new

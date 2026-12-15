@@ -84,6 +84,11 @@ export const envValidationSchema = Joi.object({
   GOOGLE_ANDROID_CLIENT_ID: optionalString,
   APPLE_CLIENT_ID: optionalString,
   APPLE_BUNDLE_ID: optionalString,
+  // The team's Sign in with Apple key (.p8, as it is or base64) and its id:
+  // with APPLE_TEAM_ID they sign the client secret Apple's token and revoke
+  // endpoints ask for. Unset = codes are not exchanged, nothing is revoked.
+  APPLE_KEY_ID: optionalString,
+  APPLE_PRIVATE_KEY: optionalString,
 
   // App links: what the link host serves so a shared invite opens the app.
   APPLE_TEAM_ID: optionalString,

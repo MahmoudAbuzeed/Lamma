@@ -212,6 +212,15 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     category: 'anti_abuse',
     enabled: true,
   },
+  // Read with isExplicitlyEnabled (missing → OFF). Turned on once no iOS build
+  // from before the challenge is in use: those builds cannot sign in after.
+  {
+    key: 'apple_challenge_required',
+    label:
+      'Sign in with Apple: refuse a sign-in without a challenge and code (old iOS builds stop working)',
+    category: 'anti_abuse',
+    enabled: false,
+  },
 ];
 
 export async function seedFeatureFlags(prisma: PrismaClient): Promise<void> {

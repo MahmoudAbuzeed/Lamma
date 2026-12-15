@@ -1,12 +1,29 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { coded } from '../i18n';
+import { namedClients } from './google-id-token.verifier';
 
 export interface AppleIdTokenProfile {
+  /** Empty when the token names none; Apple's `sub` is who the user is. */
   email: string;
   name: string;
   appleId: string;
+  /**
+   * The app the token was made for (its `aud`): the client id the
+   * authorization code of the same sign-in is exchanged under.
+   */
+  clientId: string;
+  /** The `nonce` Apple signed in, when the app gave it one. */
+  nonce: string | null;
+}
+
+/** jose's error code (`ERR_JWT_EXPIRED`, …), which says nothing of the token. */
+function refusalCode(err: unknown): string {
+  const code = (err as { code?: unknown } | null)?.code;
+  return typeof code === 'string' && /^[A-Z_]{1,60}$/.test(code)
+    ? code
+    : 'unknown';
 }
 
 // Verifies identity tokens minted by Sign in with Apple on the native iOS SDK.
@@ -14,6 +31,7 @@ export interface AppleIdTokenProfile {
 // audience is the app's bundle id (client id). Mirrors GoogleIdTokenVerifier.
 @Injectable()
 export class AppleIdTokenVerifier {
+  private readonly logger = new Logger(AppleIdTokenVerifier.name);
   private readonly jwks = createRemoteJWKSet(
     new URL('https://appleid.apple.com/auth/keys'),
   );
@@ -45,13 +63,17 @@ export class AppleIdTokenVerifier {
         audience: this.audiences,
       });
       payload = result.payload;
-    } catch {
+    } catch (err) {
+      // Bundle ids are public, and the one a refused token names tells a
+      // build signed for another app apart from a bad token.
+      this.logger.warn(
+        `Apple identity token refused: ${refusalCode(err)} (aud ${namedClients(identityToken).aud ?? '-'})`,
+      );
       throw new UnauthorizedException(coded('APPLE_TOKEN_INVALID'));
     }
 
     const appleId = typeof payload.sub === 'string' ? payload.sub : '';
-    const email = typeof payload.email === 'string' ? payload.email : '';
-    if (!appleId || !email) {
+    if (!appleId) {
       throw new UnauthorizedException(coded('APPLE_TOKEN_INVALID'));
     }
     // Apple emails are inherently verified; only reject an explicit negative.
@@ -61,10 +83,17 @@ export class AppleIdTokenVerifier {
       throw new UnauthorizedException(coded('APPLE_EMAIL_UNVERIFIED'));
     }
 
+    const named = [payload.aud].flat();
     return {
-      email,
+      email: typeof payload.email === 'string' ? payload.email : '',
       name: (fullName ?? '').trim(),
       appleId,
+      clientId:
+        this.audiences.find((id) => named.includes(id)) ?? this.audiences[0],
+      nonce:
+        typeof payload.nonce === 'string' && payload.nonce
+          ? payload.nonce
+          : null,
     };
   }
 }

@@ -12,13 +12,18 @@ import { PhoneCodeService } from '../../src/phone-code/phone-code.service';
 import { AiService } from '../../src/ai/ai.service';
 import { GoogleIdTokenVerifier } from '../../src/auth/google-id-token.verifier';
 import { AppleIdTokenVerifier } from '../../src/auth/apple-id-token.verifier';
+import { AppleTokenClient } from '../../src/auth/apple-token.client';
 import { FeatureFlagService } from '../../src/feature-flag/feature-flag.service';
 import { QueueService } from '../../src/queue/queue.service';
 import { QUEUES } from '../../src/queue/queue.constants';
 import { FakeMailService } from './fakes/mail.fake';
 import { FakePhoneCodeService } from './fakes/phone-code.fake';
 import { FakeAiService } from './fakes/ai.fake';
-import { FakeAppleVerifier, FakeGoogleVerifier } from './fakes/identity.fake';
+import {
+  FakeAppleTokenClient,
+  FakeAppleVerifier,
+  FakeGoogleVerifier,
+} from './fakes/identity.fake';
 
 export interface TestApp {
   app: NestExpressApplication;
@@ -31,6 +36,8 @@ export interface TestApp {
   mail: FakeMailService;
   phoneCodes: FakePhoneCodeService;
   ai: FakeAiService;
+  /** Apple's token and revoke endpoints: what was revoked, and an outage switch. */
+  apple: FakeAppleTokenClient;
   flags: FeatureFlagService;
   close(): Promise<void>;
 }
@@ -43,7 +50,8 @@ export interface CreateTestAppOptions {
 /**
  * Boots the full AppModule in-process on a random port with the production
  * pipeline (configureApp), real Postgres and Redis, and fakes for every
- * outbound provider: mail, phone codes, AI, Google and Apple sign-in. LiveKit,
+ * outbound provider: mail, phone codes, AI, Google and Apple sign-in (Apple's
+ * token and revoke endpoints included). LiveKit,
  * push, TTS and STT run for real and degrade without credentials, as in
  * production.
  */
@@ -53,6 +61,7 @@ export async function createTestApp(
   const mail = new FakeMailService();
   const phoneCodes = new FakePhoneCodeService();
   const ai = new FakeAiService();
+  const apple = new FakeAppleTokenClient();
   let builder = Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(MailService)
     .useValue(mail)
@@ -63,7 +72,9 @@ export async function createTestApp(
     .overrideProvider(GoogleIdTokenVerifier)
     .useValue(new FakeGoogleVerifier())
     .overrideProvider(AppleIdTokenVerifier)
-    .useValue(new FakeAppleVerifier());
+    .useValue(new FakeAppleVerifier())
+    .overrideProvider(AppleTokenClient)
+    .useValue(apple);
   if (opts.overrides) builder = opts.overrides(builder);
   const moduleRef = await builder.compile();
 
@@ -84,6 +95,7 @@ export async function createTestApp(
     mail,
     phoneCodes,
     ai,
+    apple,
     flags: app.get(FeatureFlagService),
     async close() {
       // Delayed jobs (match timers, bot moves) would otherwise fire in the

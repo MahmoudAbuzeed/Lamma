@@ -608,6 +608,36 @@
         ]
       }
     },
+    "/api/auth/apple/challenge": {
+      "post": {
+        "operationId": "AuthController_appleChallenge",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Sign in with Apple: a single-use challenge whose nonce the app hands to Apple",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/api/auth/apple/mobile": {
       "post": {
         "operationId": "AuthController_appleMobile",
@@ -642,7 +672,7 @@
             "description": ""
           }
         },
-        "summary": "Sign in with Apple identity token",
+        "summary": "Sign in with Apple: identity token, bound to a challenge, and the authorization code",
         "tags": [
           "auth"
         ]
@@ -996,6 +1026,7 @@
             "bearer": []
           }
         ],
+        "summary": "Delete the account; an Apple account has its Sign in with Apple revoked first",
         "tags": [
           "auth"
         ]

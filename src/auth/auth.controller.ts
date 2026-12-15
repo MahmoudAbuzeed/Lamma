@@ -14,7 +14,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import { PhoneAuthService } from './phone-auth.service';
 import { GoogleIdTokenVerifier } from './google-id-token.verifier';
-import { AppleIdTokenVerifier } from './apple-id-token.verifier';
+import { AppleAccountService } from './apple-account.service';
 import { GoogleMobileDto } from './dto/google-mobile.dto';
 import { AppleMobileDto } from './dto/apple-mobile.dto';
 import { PhoneStartDto, PhoneVerifyDto } from './dto/phone.dto';
@@ -66,7 +66,7 @@ export class AuthController {
     private authService: AuthService,
     private phoneAuth: PhoneAuthService,
     private googleIdTokenVerifier: GoogleIdTokenVerifier,
-    private appleIdTokenVerifier: AppleIdTokenVerifier,
+    private appleAccounts: AppleAccountService,
   ) {}
 
   @Throttle({
@@ -204,26 +204,45 @@ export class AuthController {
 
   @Throttle({
     short: { limit: 5, ttl: 10_000 },
+    long: { limit: 60, ttl: 3_600_000 },
+  })
+  @Post('apple/challenge')
+  @ApiOperation({
+    summary:
+      'Sign in with Apple: a single-use challenge whose nonce the app hands to Apple',
+  })
+  appleChallenge() {
+    return this.appleAccounts.challenge();
+  }
+
+  @Throttle({
+    short: { limit: 5, ttl: 10_000 },
     long: { limit: 30, ttl: 3_600_000 },
   })
   @Post('apple/mobile')
   @UseGuards(OptionalJwtAuthGuard)
-  @ApiOperation({ summary: 'Sign in with Apple identity token' })
+  @ApiOperation({
+    summary:
+      'Sign in with Apple: identity token, bound to a challenge, and the authorization code',
+  })
   async appleMobile(
     @Body() dto: AppleMobileDto,
     @Req() req: Request,
     @CurrentUser() user?: AuthUser,
   ) {
-    const profile = await this.appleIdTokenVerifier.verify(
-      dto.identityToken,
-      dto.fullName,
-    );
-    return this.authService.appleLogin(
+    const profile = await this.appleAccounts.verify(dto);
+    const session = await this.authService.appleLogin(
       profile,
       ctxOf(req),
       provenGuestId(user, dto.guestUserId),
       dto.ageConfirmed,
     );
+    await this.appleAccounts.keep(
+      session.user.id,
+      profile,
+      dto.authorizationCode,
+    );
+    return session;
   }
 
   // Register, login and resend in one, and everyone behind one carrier
@@ -325,11 +344,19 @@ export class AuthController {
   @ApiBearerAuth('bearer')
   @UseGuards(JwtAuthGuard)
   @Delete('account')
-  deleteAccount(
+  @ApiOperation({
+    summary:
+      'Delete the account; an Apple account has its Sign in with Apple revoked first',
+  })
+  async deleteAccount(
     @CurrentUser('id') userId: string,
-    @Body() _dto: DeleteAccountDto,
+    @Body() dto: DeleteAccountDto,
     @Req() req: Request,
   ) {
-    return this.authService.deleteAccount(userId, ctxOf(req));
+    const apple = await this.appleAccounts.revokeForDeletion(
+      userId,
+      dto.appleAuthorizationCode,
+    );
+    return this.authService.deleteAccount(userId, ctxOf(req), apple);
   }
 }

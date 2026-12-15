@@ -1,4 +1,4 @@
-import { HttpException } from '@nestjs/common';
+import { HttpException, Logger } from '@nestjs/common';
 import { AppleIdTokenVerifier } from './apple-id-token.verifier';
 import { makeConfig } from '../../test/kit/mocks';
 
@@ -28,7 +28,12 @@ async function code(p: Promise<unknown>) {
 }
 
 describe('AppleIdTokenVerifier', () => {
-  beforeEach(() => jwtVerify.mockReset());
+  let warn: jest.SpyInstance;
+  beforeEach(() => {
+    jwtVerify.mockReset();
+    warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation();
+  });
+  afterEach(() => warn.mockRestore());
 
   it('uses Apple’s published key set', () => {
     make();
@@ -39,12 +44,51 @@ describe('AppleIdTokenVerifier', () => {
 
   it('returns the profile, trimming the name from the first authorization', async () => {
     jwtVerify.mockResolvedValue({
-      payload: { sub: 'apple-1', email: 'a@privaterelay.appleid.com' },
+      payload: {
+        sub: 'apple-1',
+        email: 'a@privaterelay.appleid.com',
+        aud: 'web.id',
+      },
     });
     await expect(make().verify('tok', '  Omar  ')).resolves.toEqual({
       email: 'a@privaterelay.appleid.com',
       name: 'Omar',
       appleId: 'apple-1',
+      clientId: 'web.id',
+      nonce: null,
+    });
+  });
+
+  it('names the app the token was made for, among those configured', async () => {
+    const v = make({
+      APPLE_CLIENT_ID: 'web.id',
+      APPLE_BUNDLE_ID: 'app.lamma.lamma, app.lamma.partner',
+    });
+    jwtVerify.mockResolvedValue({
+      payload: { sub: 's', aud: 'app.lamma.partner' },
+    });
+    expect((await v.verify('tok')).clientId).toBe('app.lamma.partner');
+    jwtVerify.mockResolvedValue({
+      payload: { sub: 's', aud: ['other.app', 'app.lamma.lamma'] },
+    });
+    expect((await v.verify('tok')).clientId).toBe('app.lamma.lamma');
+  });
+
+  it.each([
+    ['the nonce Apple signed in', 'n0nce', 'n0nce'],
+    ['none when the app gave Apple none', undefined, null],
+    ['none for an empty one', '', null],
+    ['none for one that is not a string', 7, null],
+  ])('returns %s', async (_label, nonce, expected) => {
+    jwtVerify.mockResolvedValue({ payload: { sub: 's', nonce } });
+    expect((await make().verify('tok')).nonce).toBe(expected);
+  });
+
+  it('accepts a token with no email: the sub is who the user is', async () => {
+    jwtVerify.mockResolvedValue({ payload: { sub: 'apple-1' } });
+    await expect(make().verify('tok')).resolves.toMatchObject({
+      appleId: 'apple-1',
+      email: '',
     });
   });
 
@@ -91,9 +135,30 @@ describe('AppleIdTokenVerifier', () => {
     });
   });
 
+  it('logs why a token was refused and the app it names, never the token', async () => {
+    const claims = Buffer.from(
+      JSON.stringify({ aud: 'app.other.build', sub: 'secret-sub' }),
+    ).toString('base64url');
+    const token = `h.${claims}.signature`;
+    jwtVerify.mockRejectedValue(
+      Object.assign(new Error('unexpected "aud" claim value'), {
+        code: 'ERR_JWT_CLAIM_VALIDATION_FAILED',
+      }),
+    );
+    await code(make().verify(token));
+    expect(warn).toHaveBeenCalledWith(
+      'Apple identity token refused: ERR_JWT_CLAIM_VALIDATION_FAILED (aud app.other.build)',
+    );
+    jwtVerify.mockRejectedValue(new Error(`bad ${token}`));
+    await code(make().verify('not-a-jwt'));
+    expect(warn).toHaveBeenLastCalledWith(
+      'Apple identity token refused: unknown (aud -)',
+    );
+  });
+
   it.each([
     ['no sub', { email: 'e@x.y' }],
-    ['no email', { sub: 's' }],
+    ['an empty sub', { sub: '', email: 'e@x.y' }],
     ['a non-string sub', { sub: 5, email: 'e@x.y' }],
   ])('rejects a token with %s', async (_label, payload) => {
     jwtVerify.mockResolvedValue({ payload });
