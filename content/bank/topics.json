@@ -1136,7 +1136,20 @@
         "origins": "Powers, origins, secret identities and home cities",
         "creators-actors": "Creators and actors: Stan Lee, Jack Kirby, Bob Kane, who played whom"
       },
-      "policy": true
+      "policy": true,
+      "exclude": {
+        "q6f4be531c4a3": "Thor and his hammer from Norse mythology. Literal non-Islamic deity/mythology subjects or deity answer options are prohibited, including in comics. Independently confirmed by policy reader topic-marvel-dc/18. Source: https://share.marvel.com/comics/discover/991/thor-vs-malekith",
+        "q085753061e6f": "Names the Norse god Thor. Literal non-Islamic deity/mythology subjects or deity answer options are prohibited, including in comics. Independently confirmed by policy reader topic-marvel-dc/18. Source: https://share.marvel.com/comics/discover/991/thor-vs-malekith",
+        "q478683c6d2d7": "Bifrost and Valhalla from Norse cosmology. Literal non-Islamic deity/mythology subjects or deity answer options are prohibited, including in comics. Independently confirmed by policy reader topic-marvel-dc/18. Source: https://www.worldhistory.org/Norse_Mythology/",
+        "q1048ce570462": "Athena, Demeter and Hera as options. Literal non-Islamic deity/mythology subjects or deity answer options are prohibited, including in comics. Independently confirmed by policy reader topic-marvel-dc/18. Source: https://www.worldhistory.org/collection/58/the-12-olympian-gods/",
+        "q3674d50cb33f": "Norse god Thor as an option. Literal non-Islamic deity/mythology subjects or deity answer options are prohibited, including in comics. Independently confirmed by policy reader topic-marvel-dc/18. Source: https://share.marvel.com/comics/discover/991/thor-vs-malekith",
+        "q1e9feed8c879": "Names the Norse god Loki. Literal non-Islamic deity/mythology subjects or deity answer options are prohibited, including in comics. Independently confirmed by policy reader topic-marvel-dc/18. Source: https://share.marvel.com/comics/discover/2389/get-started-with-free-issues",
+        "q9622694a2314": "Norse goddess Hel and her underworld. Literal non-Islamic deity/mythology subjects or deity answer options are prohibited, including in comics. Independently confirmed by policy reader topic-marvel-dc/18. Source: https://share.marvel.com/comics/discover/2389/get-started-with-free-issues",
+        "q23a5ee6d064f": "Names the Norse god Loki. Literal non-Islamic deity/mythology subjects or deity answer options are prohibited, including in comics. Independently confirmed by policy reader topic-marvel-dc/18. Source: https://share.marvel.com/comics/discover/2389/get-started-with-free-issues",
+        "q5bbd0c816657": "Norse myth of Balder's death. Literal non-Islamic deity/mythology subjects or deity answer options are prohibited, including in comics. Independently confirmed by policy reader topic-marvel-dc/18. Source: https://www.worldhistory.org/Norse_Mythology/",
+        "q6ab581350e39": "Jormungandr encircling Earth in Norse myth. Literal non-Islamic deity/mythology subjects or deity answer options are prohibited, including in comics. Independently confirmed by policy reader topic-marvel-dc/18. Source: https://www.worldhistory.org/Norse_Mythology/",
+        "q8447be701f5b": "Comic debut of the Norse god Thor. Literal non-Islamic deity/mythology subjects or deity answer options are prohibited, including in comics. Independently confirmed by policy reader topic-marvel-dc/18. Source: https://share.marvel.com/comics/discover/991/thor-vs-malekith"
+      }
     },
     {
       "slug": "topic-film-series",

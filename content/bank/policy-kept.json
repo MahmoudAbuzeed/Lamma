@@ -565,6 +565,9 @@
     "qf65f5c63f1c6": {"hits":["other_religion:المعابد"],"why":"Egyptian script"}
   },
   "topic-marvel-dc": {
+    "q280fd3834b7e": {"hits": ["other_god:ميدوسا"], "why": "Medusa is Marvel's Inhuman character"},
+    "q2f7f7cc5bb64": {"hits": ["other_religion:دير"], "why": "‘Daredevil’ is a film title"},
+    "q514b3c8f5040": {"hits": ["other_religion:دير"], "why": "‘Daredevil’ is a series title"},
     "q38251e3d0eb8": {"hits":["other_religion:دير","other_religion:دير"],"why":"comic creator"},
     "qb665c8df58f3": {"hits":["other_religion:المعبد"],"why":"team base name"},
     "qe0c532187f5c": {"hits":["other_religion:المعبد","other_religion:معبد"],"why":"where a place is"}
