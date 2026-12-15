@@ -1095,6 +1095,24 @@
         "songs-voices": "Songs, composers and famous voices, including the Egyptian Arabic dubs",
         "modern": "Frozen, Tangled, Moana, Zootopia, Encanto, Big Hero 6",
         "other-studios": "Other studios: Shrek, Madagascar, Kung Fu Panda, Ice Age, Despicable Me, How to Train Your Dragon"
+      },
+      "policy": true,
+      "exclude": {
+        "qd40bc5bb815c": "Origins of the Hercules myth. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://movies.disney.com/hercules",
+        "q9c68dd5dabc2": "Labors from Greek mythology. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://movies.disney.com/hercules",
+        "q47145dba0649": "Film centers on Day of the Dead traditions. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://www.pixar.com/coco",
+        "qd9fe8f8af5f0": "Release year of a Day of the Dead film. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://www.pixar.com/coco",
+        "q701b0ede7be6": "Director of a Day of the Dead film. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://www.pixar.com/coco",
+        "q5f31245880f8": "Day of the Dead ritual guiding spirits. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://www.pixar.com/coco",
+        "q1456c34ec2b7": "Greek deity Hades in options. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/12. Source: https://movies.disney.com/hercules",
+        "q009419a10a0c": "Song from a Day of the Dead film. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://www.pixar.com/coco",
+        "q3bda0d53cc00": "Setting of a film centered on Polynesian mythology. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://movies.disney.com/moana",
+        "qaa17e818b414": "Character in a film centered on Polynesian mythology. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://movies.disney.com/moana",
+        "q37b0d0ebfd86": "Polynesian demigod Maui and a creation figure. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://movies.disney.com/moana",
+        "q46fa8b12f772": "Polynesian demigod's magical hook. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/12. Source: https://movies.disney.com/moana",
+        "q5ce3d742b374": "Release year of a Polynesian mythology film. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://movies.disney.com/moana",
+        "q397fe88e6c33": "Quest in a film centered on Polynesian mythology. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://movies.disney.com/moana",
+        "qc9aa2be89d14": "Character in a film centered on Polynesian mythology. The content rules apply to the underlying mythological/religious/feast artwork even when asking a credit, year or setting. Independent policy reader topic-disney-pixar/13. Source: https://movies.disney.com/moana"
       }
     },
     {
@@ -1117,7 +1135,8 @@
         "villains": "Villains: Thanos, Loki, the Joker, Lex Luthor, Magneto, the Green Goblin",
         "origins": "Powers, origins, secret identities and home cities",
         "creators-actors": "Creators and actors: Stan Lee, Jack Kirby, Bob Kane, who played whom"
-      }
+      },
+      "policy": true
     },
     {
       "slug": "topic-film-series",
@@ -1303,7 +1322,8 @@
         "arab-shows": "Egyptian and Arab children's shows: Bakkar, Bogy w Tamtam, Iftah Ya Simsim, Mama Nagwa, Sindbad",
         "pokemon": "Pokemon, Digimon, Yu-Gi-Oh, Beyblade",
         "classics": "World classics dubbed in Arabic: Heidi, Maya the Bee, Sandybell, Lady Oscar, Adnan wa Lina"
-      }
+      },
+      "policy": true
     },
     {
       "slug": "topic-video-games",

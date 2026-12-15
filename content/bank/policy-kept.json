@@ -312,6 +312,10 @@
     "qb868859114ad": {"hits":["other_religion:المعابد"],"why":"plain fact, passing religious word"}
   },
   "topic-disney-pixar": {
+    "q26832264ecdf": {"hits": ["other_god:بيجاسوس"], "why": "Fictional card designer's surname"},
+    "q2b91ed04e480": {"hits": ["other_god:ميدوسا", "other_god:ميدوسا"], "why": "Fictional pawnshop owner"},
+    "q389e2e7234ab": {"hits": ["other_religion:بدير", "other_religion:بدير"], "why": "A surname, not a religion"},
+    "qc6ccb63d560a": {"hits": ["other_god:ميدوسا"], "why": "Fictional pawnshop owner and diamond"},
     "q2570f8d5da44": {"hits":["other_god:الأسطوري"],"why":"a game creature"},
     "q265e0a264175": {"hits":["other_religion:الكهنة"],"why":"a game object"},
     "q35a8f8fed1c2": {"hits":["other_god:الأسطوري"],"why":"film plot object"},

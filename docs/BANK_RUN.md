@@ -57,14 +57,14 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 63 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 46,608 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 45,900 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. Hollywood's first pass is complete;
-resume with film series, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. Disney/cartoon classics' first pass is complete;
+resume with Marvel/DC, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the one applicable bank not yet live, the deficit is 48,108; its row is in
-`p1-all-topic-gaps-20261213.json`. Current totals: 49,370 bank questions, 50,345 catalogue items.
+Including the one applicable bank not yet live, the deficit is 47,400; its row is in
+`p1-all-topic-gaps-20261213.json`. Current totals: 50,078 bank questions, 51,053 catalogue items.
 These are file counts. Production readback for `4df2e6c` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
@@ -102,6 +102,7 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
 | topic-health | 746 (209/281/256) | E+291, M+219, H+244 |
 | topic-egyptian-cinema (+ theatre-comedy, egyptian-series) | 777 (287/256/234) | E+213, M+244, H+266 |
 | topic-hollywood | 1263 (380/383/500) | E+120, M+117 |
+| topic-disney-pixar (+ old-cartoons) | 1208 (344/379/485) | E+156, M+121, H+15 |
 
 **In progress:**
 
@@ -293,7 +294,23 @@ These are file counts. Production readback for `4df2e6c` has one admin removal i
   without changing old records. No new pictures or fixed quizzes change.
   Policy scan has zero certain/open hits and 216 catalogue tests pass. Isolated seed
   preserves all previous published versions and all 63 bank identities; reseeding is unchanged.
-- **The phase-1 queue continues with** `topic-film-series` and its missing
+- **Disney/cartoon classics:** first pass reaches 1,208 (344/379/485), adding 723 questions
+  and explicitly excluding 15 old policy failures, for a net gain of 708. The 48 fresh writer
+  briefs produce 1,254 drafts: 695 enter the bank, 28 earlier checked reserves complete it,
+  and 20 unusable rows, 70 repeats, 450 checking failures and 19 policy failures are dropped.
+  All 485 nonexcluded published IDs remain, with 28 approved level calibrations and no
+  other edits. Both source topics now require whole policy readings. Thirteen fresh blind
+  audits pass. Specialist readings clear ordinary fictional names and preserve four old
+  false positives; a bounded subject reading consistently applies the myth/feast artwork
+  rule to production credits as well as plot questions. The 15 exclusions cover Greek and
+  Polynesian mythology, Day of the Dead works and a deity in a wrong option, with sources.
+  Four policy approvals are added without changing old records. One new question remains
+  without its prohibited religious-musical explanation. No new pictures or fixed quizzes change.
+  Policy scan has zero certain/open hits and 223 catalogue tests pass on current `ff81ab7`
+  (216 before that upstream update). Isolated seed preserves all previous published versions
+  and 63 bank identities; a second seed is unchanged.
+  The next Marvel/DC group is also marked for whole policy readings before it grows.
+- **The phase-1 queue continues with** `topic-marvel-dc` and its missing
   writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 
@@ -430,7 +447,10 @@ the full application validation of unchanged code; verify that only `content/` a
 the checks in `CLAUDE.md`. CI independently measures from its last successful main commit
 and skips its full suite only for eligible content-only changes. Full local and CI validation passed at `12b4579`. The newer app code at `57e008c`
 passed its full CI checks, and the isolated seed refresh preserved all bank data;
-`57e008c` is now the code-validation base.
+`ff81ab7` is now the code-validation base: its complete CI run `49492904793` passed,
+including unit, integration and end-to-end tests. Its admin-transfer/premium-pack schema,
+client and compiled seed were refreshed in the isolated database; all 63 bank identities,
+versions and counts stayed unchanged, and reseeding changed nothing.
 
 Fold groups (`into`):
 - egypt-national-team → world-cup
@@ -461,12 +481,12 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production release `62e76e1` is verified: 63 published banks, 48,517 questions, all matching
-its effective image catalogue, including the new 777-question Egyptian cinema bank.
-CI `49405439841` used the content-only shortcut and deployment `49405580412` succeeded.
-Full application validation remains the successful CI at `57e008c`. The release files contain
-48,518 questions. Asia's one existing admin removal is preserved (442 easy in production
-versus 443 in its file); no other per-level difference was found.
+Production release `5437d5f` is verified: 63 published banks, 49,369 questions, all matching
+its effective image catalogue, including Hollywood's 855 additions and three explicit
+policy removals. CI `49484582007` used the content-only shortcut and deployment
+`49484641492` succeeded. The current app code at `ff81ab7` passed full CI and the isolated seed refresh.
+The release files contain 49,370 questions. Asia's one existing admin removal is preserved
+(442 easy in production versus 443 in its file); no other per-level difference was found.
 
-Hollywood adds a net 852 in the current files. Confirm its release verifier before claiming
-those changes are live.
+Disney/cartoon classics adds a net 708 in the current files. Confirm its release verifier
+before claiming those changes are live.
