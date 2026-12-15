@@ -24,7 +24,13 @@ export async function verifyCatalog(prisma: PrismaClient): Promise<void> {
   for (const file of files) {
     const edits = await prisma.catalogQuestionEdit.findMany({
       where: { slug: file.slug },
-      select: { itemId: true, removed: true, item: true, policyKept: true },
+      select: {
+        itemId: true,
+        removed: true,
+        added: true,
+        item: true,
+        policyKept: true,
+      },
     });
     let entry = file;
     if (edits.length) {

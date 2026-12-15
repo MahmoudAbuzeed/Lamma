@@ -229,6 +229,7 @@ describe('gamification (e2e)', () => {
           'estimatedSeconds',
           'format',
           'id',
+          'isPremium',
           'itemCount',
           'lang',
           'plays',

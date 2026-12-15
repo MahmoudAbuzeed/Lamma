@@ -829,6 +829,7 @@ export class MatchEngine {
         authorId: true,
         title: true,
         drawCount: true,
+        isPremium: true,
       },
     });
     if (
@@ -837,6 +838,15 @@ export class MatchEngine {
       !(await this.mayPlayInRoom(quiz, hostUserId, roomId))
     )
       throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
+    // The host's plan opens a premium pack to the whole room. Showdown pairs
+    // strangers and never queues one (`ShowdownService`).
+    if (
+      quiz.isPremium &&
+      kind !== 'SHOWDOWN' &&
+      quiz.authorId !== hostUserId &&
+      !(await this.rooms.hostHasPremiumPacks(hostUserId))
+    )
+      throw new ForbiddenException(coded('PREMIUM_REQUIRED'));
     const version = await this.prisma.quizVersion.findUnique({
       where: {
         quizId_version: { quizId: quiz.id, version: quiz.publishedVersion },

@@ -85,7 +85,7 @@ describe('plans config', () => {
   it('promises in Pro only what a capability enforces today', () => {
     const pro = getPlanBySlug('pro')!;
     const text = [...pro.features, ...pro.featuresAr].join(' | ');
-    expect(pro.features).toHaveLength(4);
+    expect(pro.features).toHaveLength(5);
     expect(text).not.toMatch(/host voice|event/i);
     expect(text).not.toMatch(/صوت مضيف|الفعاليات/);
   });

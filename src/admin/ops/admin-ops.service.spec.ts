@@ -129,6 +129,22 @@ describe('AdminOpsService', () => {
       expect(await status(svc.setDaily('a', day(2), 'ar-EG', 'q1'))).toBe(400);
     });
 
+    it('never takes a premium pack: the Daily quiz is for everyone', async () => {
+      prisma.quiz.findUnique.mockResolvedValue({
+        id: 'q1',
+        status: 'FEATURED',
+        publishedVersion: 3,
+        isPremium: true,
+      });
+      await expect(
+        svc.setDaily('a', day(2), 'ar-EG', 'q1'),
+      ).rejects.toMatchObject({
+        status: 400,
+        response: { code: 'DAILY_NOT_PREMIUM' },
+      });
+      expect(prisma.dailyDose.upsert).not.toHaveBeenCalled();
+    });
+
     it('sets an upcoming day with the classic mode', async () => {
       prisma.quiz.findUnique.mockResolvedValue({
         id: 'q1',

@@ -25,8 +25,11 @@ export class AdminContentStatsService {
   async stats(): Promise<ContentStats> {
     const [quizzes, edits, categories, outside] = await Promise.all([
       this.index.quizzes(),
+      // A question put in a quiz from another is among its questions, and
+      // is neither rewritten nor taken out.
       this.prisma.catalogQuestionEdit.groupBy({
         by: ['slug', 'removed'],
+        where: { added: false },
         _count: { _all: true },
       }),
       this.prisma.category.findMany({

@@ -224,6 +224,7 @@ export class CommunityService {
             ratingSum: true,
             ratingCount: true,
             coverMediaId: true,
+            isPremium: true,
             categoryId: true,
             category: { select: CATEGORY_REF_SELECT },
             author: { select: { id: true, name: true, username: true } },

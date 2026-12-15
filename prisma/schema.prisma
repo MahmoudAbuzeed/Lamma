@@ -561,6 +561,8 @@ model Quiz {
   estimatedSeconds Int?
   coverMediaId     String?
   isAiGenerated    Boolean            @default(false)
+  // A pack for paying players (the `premiumPacks` capability); only admins set it.
+  isPremium        Boolean            @default(false)
   plays            Int                @default(0)
   finishes         Int                @default(0)
   avgScorePct      Float?
@@ -611,10 +613,16 @@ model CatalogQuestionEdit {
   slug       String
   itemId     String
   removed    Boolean  @default(false)
+  // A question the files do not have: an admin put it in this quiz from another one.
+  added      Boolean  @default(false)
   // The question as the admin wrote it, its pictures named by asset id; null when removed.
   item       Json?
   // The question as the files had it at the last change: shown for a removed question.
+  // For an added question, as it was when it was put here.
   original   Json
+  // Where an added question came from; that quiz may be gone since.
+  sourceQuizId String?
+  sourceItemId String?
   // Content-rule signs on this question the admin read and let stand (`code:term`).
   policyKept String[] @default([])
   reason     String?

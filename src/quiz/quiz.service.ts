@@ -159,6 +159,7 @@ const QUIZ_CARD_SELECT = {
   estimatedSeconds: true,
   coverMediaId: true,
   isAiGenerated: true,
+  isPremium: true,
   plays: true,
   finishes: true,
   avgScorePct: true,
@@ -770,6 +771,7 @@ export class QuizService {
       // Tags are free text: only a real question bank lists as a topic.
       ...(q.tag === TOPIC_TAG && { drawCount: { not: null } }),
       ...(q.authorId && { authorId: q.authorId }),
+      ...(q.premium !== undefined && { isPremium: q.premium }),
       // NOT IN drops a NULL username, and most players never pick one.
       ...(q.source === 'community' && {
         author: {
@@ -832,10 +834,28 @@ export class QuizService {
     if (quiz.publishedVersion === 0) {
       return {
         ...quiz,
+        locked: false,
         doc: null,
         answerKeys: null,
         modes: await this.modes.list(quiz.format),
         myBest: null,
+        bank: null,
+      };
+    }
+    // As for a bank below: read as a stranger, a paying player would be shown a lock.
+    if (quiz.isPremium && !userId && opts.tokenExpired)
+      throw new UnauthorizedException(coded('UNAUTHORIZED'));
+    // A premium pack shows its card to everyone and its questions to a plan
+    // that has them: nothing a play could be made of leaves here.
+    if (await this.premiumLocked(quiz.isPremium, quiz.author.id, userId)) {
+      return {
+        ...quiz,
+        locked: true,
+        doc: null,
+        answerKeys: null,
+        modes: await this.modes.list(quiz.format),
+        myBest: null,
+        preload: [],
         bank: null,
       };
     }
@@ -874,6 +894,7 @@ export class QuizService {
       ]);
       return {
         ...quiz,
+        locked: false,
         doc: null,
         answerKeys: null,
         modes,
@@ -892,6 +913,7 @@ export class QuizService {
     ]);
     return {
       ...quiz,
+      locked: false,
       doc,
       answerKeys: round
         ? roundKeys(version.answerKeys, round.itemIds)
@@ -901,6 +923,29 @@ export class QuizService {
       preload,
       bank: round?.bank ?? null,
     };
+  }
+
+  /**
+   * A premium pack is closed to a viewer whose plan lacks `premiumPacks`; its
+   * author always opens it.
+   */
+  private async premiumLocked(
+    isPremium: boolean,
+    authorId: string,
+    userId?: string,
+  ): Promise<boolean> {
+    if (!isPremium) return false;
+    if (!userId) return true;
+    if (authorId === userId) return false;
+    return !(await this.entitlements.has(userId, 'premiumPacks'));
+  }
+
+  private async assertPremiumAccess(
+    quiz: { isPremium: boolean; authorId: string },
+    userId: string,
+  ) {
+    if (await this.premiumLocked(quiz.isPremium, quiz.authorId, userId))
+      throw new ForbiddenException(coded('PREMIUM_REQUIRED'));
   }
 
   private bankQuiz(quiz: {
@@ -935,6 +980,7 @@ export class QuizService {
         publishedVersion: true,
         authorId: true,
         drawCount: true,
+        isPremium: true,
       },
     });
     if (!quiz || quiz.status === 'REMOVED')
@@ -958,6 +1004,7 @@ export class QuizService {
     );
     if (!published && quiz.authorId !== userId)
       throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
+    await this.assertPremiumAccess(quiz, userId);
     const item = doc.items.find((i) => i.id === dto.itemId);
     if (!item) throw new NotFoundException(coded('ITEM_NOT_FOUND'));
     const mode = dto.modeId
@@ -1012,6 +1059,7 @@ export class QuizService {
     const { quiz, doc, published } = await this.loadForPlay(quizId, version);
     if (!published && quiz.authorId !== userId)
       throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
+    await this.assertPremiumAccess(quiz, userId);
     const mode = await this.modes.getBySlugOrId(q.modeId);
     const rules = applyDifficulty(
       this.modes.rulesOf(mode),
@@ -1046,6 +1094,7 @@ export class QuizService {
       !(await this.packGrant(quizId, userId))
     )
       throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
+    await this.assertPremiumAccess(quiz, userId);
     const mode = await this.modes.getBySlugOrId(dto.modeId);
     if (!mode.applicableFormats.includes(quiz.format)) {
       throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
@@ -1973,6 +2022,7 @@ export class QuizService {
             format: true,
             lang: true,
             coverMediaId: true,
+            isPremium: true,
             categoryId: true,
             category: { select: CATEGORY_REF_SELECT },
           },

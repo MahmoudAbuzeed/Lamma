@@ -1,27 +1,84 @@
+import { createHash } from 'crypto';
 import type { Item, QuizDocument } from '../quiz/quiz-document';
 import type { CatalogEntry, PolicyKept } from './catalog';
 
 /**
  * Admins' changes to catalogue questions (`CatalogQuestionEdit` rows): a
- * question taken out, or written anew. The files under content/catalog stay
- * as they are; the seed and the admin pages apply these over them, so a
- * change outlives every deploy. No I/O here.
+ * question taken out, written anew, or put here from another quiz. The files
+ * under content/catalog stay as they are; the seed and the admin pages apply
+ * these over them, so a change outlives every deploy. No I/O here.
  */
 
 /** One change, as a row stores it. */
 export interface QuestionEdit {
   itemId: string;
   removed: boolean;
+  /** A question the files do not have: the row carries all of it. */
+  added?: boolean;
   /** The question as the admin wrote it, its pictures named by asset id (`toStoredItem`). */
   item?: unknown;
   /** Content-rule signs on this question the admin read and let stand (`code:term`). */
   policyKept?: string[];
 }
 
+/** A `CatalogQuestionEdit` row as the functions here read it. */
+export const editOfRow = (row: {
+  itemId: string;
+  removed: boolean;
+  added: boolean;
+  item: unknown;
+  policyKept: string[];
+}): QuestionEdit => ({
+  itemId: row.itemId,
+  removed: row.removed,
+  added: row.added,
+  item: row.item,
+  policyKept: row.policyKept,
+});
+
 export interface EditedEntry {
   entry: CatalogEntry;
-  /** Changes that found nothing to change: the question left the files, or its picture did. */
+  /**
+   * Changes that found nothing to change: the question left the files, or its
+   * picture did; or an added question whose id the files have since taken.
+   */
   stale: string[];
+}
+
+type MediaRef = NonNullable<QuizDocument['media']>[number];
+
+/**
+ * The id a document gives a picture that came with an added question. The
+ * files' own are `p1`, `p2`…; this one follows from the asset, so the same
+ * rows always build the same document.
+ */
+export const addedMediaId = (assetId: string) =>
+  `x${createHash('sha1').update(assetId).digest('hex').slice(0, 10)}`;
+
+/**
+ * Ids for questions added now, none of them in [taken]. They sort as they
+ * were made, so an added question keeps its place after those added before
+ * it, whatever order the rows are read in.
+ */
+export function newQuestionIds(
+  count: number,
+  taken: ReadonlySet<string>,
+  now: number = Date.now(),
+  random: () => string = () =>
+    Math.floor(Math.random() * 0x10000)
+      .toString(16)
+      .padStart(4, '0'),
+): string[] {
+  const stamp = now.toString(36).padStart(9, '0');
+  const used = new Set(taken);
+  const out: string[] = [];
+  while (out.length < count) {
+    const id = `a${stamp}${out.length.toString(36).padStart(2, '0')}${random()}`;
+    if (used.has(id)) continue;
+    used.add(id);
+    out.push(id);
+  }
+  return out;
 }
 
 /** Why a question is kept that a reader of the files never saw. */
@@ -89,15 +146,17 @@ export function fromStoredItem(
 /**
  * [entry] with [edits] applied: a removed question leaves the pool (and the
  * pictures only it showed leave `media`), an edited one takes its new form
- * under the same id and in the same place. A change whose question is not in
- * the files is left out and named in `stale`.
+ * under the same id and in the same place, and an added one follows the
+ * files' questions, in the order of its id, its pictures joining `doc.media`
+ * by their asset. A change whose question is not in the files is left out
+ * and named in `stale`.
  */
 export function applyQuestionEdits(
   entry: CatalogEntry,
   edits: readonly QuestionEdit[],
 ): EditedEntry {
   if (!edits.length) return { entry, stale: [] };
-  const byId = new Map(edits.map((e) => [e.itemId, e]));
+  const byId = new Map(edits.filter((e) => !e.added).map((e) => [e.itemId, e]));
   const found = new Set<string>();
   const stale: string[] = [];
   const dropped = new Set<string>();
@@ -121,7 +180,40 @@ export function applyQuestionEdits(
     }
     items.push({ ...edited, id: item.id });
   }
-  for (const e of edits) if (!found.has(e.itemId)) stale.push(e.itemId);
+  for (const e of edits)
+    if (!e.added && !found.has(e.itemId)) stale.push(e.itemId);
+
+  // An added question names a picture of the files by the id they give it,
+  // and any other by an id of its own; `entry.media` (media.json) is left as
+  // it is, since the asset is seeded with the quiz it came from.
+  const inFiles = new Set(entry.doc.items.map((i) => i.id));
+  const fileRefOf = new Map(
+    (entry.doc.media ?? []).map((m) => [m.assetId, m.id]),
+  );
+  const extra = new Map<string, MediaRef>();
+  const additions = edits
+    .filter((e) => e.added && !e.removed)
+    .sort((a, b) => (a.itemId < b.itemId ? -1 : a.itemId > b.itemId ? 1 : 0));
+  for (const add of additions) {
+    const stored = add.item;
+    if (
+      inFiles.has(add.itemId) ||
+      !stored ||
+      typeof stored !== 'object' ||
+      Array.isArray(stored)
+    ) {
+      stale.push(add.itemId);
+      continue;
+    }
+    const placed = renameMediaIds(stored, (assetId) => {
+      const known = fileRefOf.get(assetId);
+      if (known) return known;
+      const id = addedMediaId(assetId);
+      extra.set(id, { id, assetId, kind: 'image' });
+      return id;
+    }) as Item;
+    items.push({ ...placed, id: add.itemId });
+  }
 
   const doc: QuizDocument = { ...entry.doc, items };
   let media = entry.media;
@@ -139,6 +231,13 @@ export function applyQuestionEdits(
     const refs = entry.doc.media.filter((_, i) => keep[i]);
     if (refs.length) doc.media = refs;
     else delete doc.media;
+  }
+  if (extra.size) {
+    // Only the pictures a question still shows: an asset named by two added
+    // questions is listed once.
+    const shown = new Set(mediaIdsOf(items));
+    const refs = [...extra.values()].filter((m) => shown.has(m.id));
+    if (refs.length) doc.media = [...(doc.media ?? []), ...refs];
   }
   return { entry: { ...entry, doc, media }, stale };
 }

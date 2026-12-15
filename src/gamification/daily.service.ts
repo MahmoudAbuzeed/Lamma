@@ -149,7 +149,7 @@ export class DailyService {
     });
     const rows = await this.prisma.$queryRaw<Array<{ id: string }>>`
       SELECT q."id" FROM "Quiz" q
-      WHERE q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang} AND q."itemCount" BETWEEN 3 AND 30
+      WHERE q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang} AND q."itemCount" BETWEEN 3 AND 30 AND NOT q."isPremium"
         AND q."id" NOT IN (SELECT "quizId" FROM "DailyDose" WHERE "lang" = ${lang} AND "date" > NOW() - INTERVAL '30 days')
       ORDER BY CASE q."status" WHEN 'FEATURED' THEN 0 WHEN 'EDITOR_PICK' THEN 1 WHEN 'CURATOR_PICK' THEN 2 ELSE 3 END, random() LIMIT 1`;
     // A language with fewer than a month of quizzes repeats the one shown
@@ -158,7 +158,7 @@ export class DailyService {
       rows.push(
         ...(await this.prisma.$queryRaw<Array<{ id: string }>>`
           SELECT q."id" FROM "Quiz" q
-          WHERE q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang} AND q."itemCount" BETWEEN 3 AND 30
+          WHERE q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang} AND q."itemCount" BETWEEN 3 AND 30 AND NOT q."isPremium"
           ORDER BY (SELECT MAX(d."date") FROM "DailyDose" d WHERE d."quizId" = q."id" AND d."lang" = ${lang}) ASC NULLS FIRST, random()
           LIMIT 1`),
       );
@@ -211,6 +211,7 @@ export class DailyService {
               difficulty: true,
               estimatedSeconds: true,
               coverMediaId: true,
+              isPremium: true,
               plays: true,
               categoryId: true,
               category: { select: CATEGORY_REF_SELECT },

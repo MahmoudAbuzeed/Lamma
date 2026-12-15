@@ -31,6 +31,7 @@ const CARD_KEYS = [
   'tags',
   'difficulty',
   'status',
+  'isPremium',
   'itemCount',
   'drawCount',
   'estimatedSeconds',

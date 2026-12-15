@@ -1,5 +1,8 @@
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  IsArray,
   IsBoolean,
   IsIn,
   IsInt,
@@ -7,16 +10,18 @@ import {
   IsOptional,
   IsString,
   IsUUID,
+  Matches,
   Max,
   MaxLength,
   Min,
+  ValidateNested,
 } from 'class-validator';
 import {
   DIFFICULTY_LEVELS,
   type DifficultyLevel,
 } from '../../../mode/difficulty';
 
-export const QUESTION_STATES = ['all', 'edited', 'removed'] as const;
+export const QUESTION_STATES = ['all', 'edited', 'added', 'removed'] as const;
 export type QuestionState = (typeof QUESTION_STATES)[number];
 
 export class AdminQuestionSearchQuery {
@@ -39,7 +44,10 @@ export class AdminQuestionSearchQuery {
   @IsIn(DIFFICULTY_LEVELS)
   difficulty?: DifficultyLevel;
 
-  /** all: the questions players get; edited: those an admin rewrote; removed: those taken out. */
+  /**
+   * all: the questions players get; edited: those an admin rewrote; added:
+   * those put in their quiz from another; removed: those taken out.
+   */
   @IsOptional()
   @IsIn(QUESTION_STATES)
   state?: QuestionState;
@@ -78,4 +86,48 @@ export class AdminQuestionRemoveDto {
   @IsString()
   @MaxLength(300)
   reason?: string;
+}
+
+export const TRANSFER_MODES = ['copy', 'move'] as const;
+export type TransferMode = (typeof TRANSFER_MODES)[number];
+
+/** The most questions one transfer takes: more than a page of the search. */
+export const TRANSFER_MAX = 50;
+
+export class TransferQuestionRef {
+  /** The pack the question is in now. */
+  @IsUUID()
+  quizId: string;
+
+  @IsString()
+  @Matches(/^[a-zA-Z0-9_-]{1,40}$/)
+  itemId: string;
+}
+
+export class AdminQuestionTransferDto {
+  /** The pack the questions go to: a catalogue quiz or a pack made as «لمّة». */
+  @IsUUID()
+  toQuizId: string;
+
+  /** copy: the question stays where it is too; move: it leaves its pack. */
+  @IsIn(TRANSFER_MODES)
+  mode: TransferMode;
+
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(TRANSFER_MAX)
+  @ValidateNested({ each: true })
+  @Type(() => TransferQuestionRef)
+  questions: TransferQuestionRef[];
+
+  /** Why, for the audit log and the rows the change leaves. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(300)
+  reason?: string;
+
+  /** The content-rule signs found on the questions were read: let them stand. */
+  @IsOptional()
+  @IsBoolean()
+  keep?: boolean;
 }

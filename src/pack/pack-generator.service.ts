@@ -114,9 +114,9 @@ export class PackGeneratorService {
     return lang.startsWith('ar') ? 'ar%' : lang;
   }
 
-  /** Public quizzes plus verified, unreported quizzes on the AI shelf. */
+  /** Public quizzes plus verified, unreported quizzes on the AI shelf; never a premium pack. */
   private eligibleSql(aiAuthorId: string): Prisma.Sql {
-    return Prisma.sql`(q."status"::text = ANY(${PUBLIC_STATUSES}) OR (q."status" = 'UNLISTED' AND q."authorId" = ${aiAuthorId} AND q."reviewNotes"->>'verdict' = 'pass' AND NOT EXISTS (SELECT 1 FROM "Report" r WHERE r."targetType" = 'QUIZ' AND r."targetId" = q."id" AND r."status" = 'OPEN')))`;
+    return Prisma.sql`NOT q."isPremium" AND (q."status"::text = ANY(${PUBLIC_STATUSES}) OR (q."status" = 'UNLISTED' AND q."authorId" = ${aiAuthorId} AND q."reviewNotes"->>'verdict' = 'pass' AND NOT EXISTS (SELECT 1 FROM "Report" r WHERE r."targetType" = 'QUIZ' AND r."targetId" = q."id" AND r."status" = 'OPEN')))`;
   }
 
   /** `packId` is the pack being built, which must not count as one of its own recent themes. */

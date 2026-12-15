@@ -73,6 +73,77 @@ describe('AdminQuizService', () => {
     );
   });
 
+  describe('the premium mark', () => {
+    it('is set on any quiz, the catalogue’s too, and audited once', async () => {
+      prisma.quiz.findUnique.mockResolvedValue(
+        quiz({
+          tags: ['catalog:topic-x'],
+          status: 'FEATURED',
+          isPremium: false,
+        }),
+      );
+      prisma.dailyDose.findFirst.mockResolvedValue(null);
+      expect(await svc.setPremium('admin', 'q1', true)).toEqual({
+        id: 'q1',
+        isPremium: true,
+      });
+      expect(prisma.quiz.update).toHaveBeenCalledWith({
+        where: { id: 'q1' },
+        data: { isPremium: true },
+      });
+      expect(audit.log).toHaveBeenCalledWith(
+        expect.objectContaining({
+          action: 'admin.quiz.premium',
+          resourceId: 'q1',
+          metadata: { premium: true },
+        }),
+      );
+      // Asked again, it is already so: nothing is written.
+      prisma.quiz.update.mockClear();
+      audit.log.mockClear();
+      prisma.quiz.findUnique.mockResolvedValue(quiz({ isPremium: true }));
+      await svc.setPremium('admin', 'q1', true);
+      expect(prisma.quiz.update).not.toHaveBeenCalled();
+      expect(audit.log).not.toHaveBeenCalled();
+      // Opened again, whatever the Daily quiz is.
+      expect(await svc.setPremium('admin', 'q1', false)).toEqual({
+        id: 'q1',
+        isPremium: false,
+      });
+      expect(prisma.dailyDose.findFirst).toHaveBeenCalledTimes(2);
+    });
+
+    it('is refused for a quiz that is gone, or the Daily quiz of today or a coming day', async () => {
+      prisma.quiz.findUnique.mockResolvedValue(null);
+      await expect(svc.setPremium('admin', 'nope', true)).rejects.toMatchObject(
+        { response: { code: 'QUIZ_NOT_FOUND' } },
+      );
+      prisma.quiz.findUnique.mockResolvedValue(quiz({ status: 'REMOVED' }));
+      await expect(svc.setPremium('admin', 'q1', true)).rejects.toMatchObject({
+        response: { code: 'QUIZ_NOT_FOUND' },
+      });
+      prisma.quiz.findUnique.mockResolvedValue(quiz({ isPremium: false }));
+      prisma.dailyDose.findFirst.mockResolvedValue({
+        date: new Date('2030-01-05T00:00:00Z'),
+      });
+      const refused = svc.setPremium('admin', 'q1', true);
+      await expect(refused).rejects.toBeInstanceOf(HttpException);
+      await expect(refused).rejects.toMatchObject({
+        status: 409,
+        response: { code: 'QUIZ_IS_DAILY', params: { day: '2030-01-05' } },
+      });
+      expect(prisma.quiz.update).not.toHaveBeenCalled();
+    });
+
+    it('filters the list', async () => {
+      prisma.quiz.findMany.mockResolvedValue([]);
+      await svc.list({ premium: true });
+      expect(prisma.quiz.findMany.mock.calls[0][0].where).toEqual({
+        AND: [{ isPremium: true }],
+      });
+    });
+  });
+
   it('makes a new pack as «لمّة», past the studio flag, and audits it', async () => {
     await svc.create('admin-1', { title: 'عواصم', format: 'CLASSIC' } as never);
     expect(quizzes.createDraft).toHaveBeenCalledWith(

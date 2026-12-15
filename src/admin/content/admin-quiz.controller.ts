@@ -19,6 +19,7 @@ import { CreateQuizDto } from '../../quiz/dto/quiz.dto';
 import { AdminQuizService } from './admin-quiz.service';
 import {
   AdminPickDto,
+  AdminPremiumDto,
   AdminPublishDto,
   AdminQuizListQuery,
   AdminUpdateDraftDto,
@@ -76,6 +77,19 @@ export class AdminQuizController {
     @Body() dto: AdminPublishDto,
   ) {
     return this.quizzes.publish(adminId, id, dto.status);
+  }
+
+  @Put(':id/premium')
+  @ApiOperation({
+    summary:
+      'Mark a pack premium (played with the premiumPacks capability) or open it again',
+  })
+  setPremium(
+    @CurrentUser('id') adminId: string,
+    @Param('id') id: string,
+    @Body() dto: AdminPremiumDto,
+  ) {
+    return this.quizzes.setPremium(adminId, id, dto.premium);
   }
 
   @Get(':id/versions/:n')

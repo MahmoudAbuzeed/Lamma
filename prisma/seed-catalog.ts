@@ -44,8 +44,10 @@ type Db = Prisma.TransactionClient;
  *   curators own the status in production.
  * - A quiz with a problem is skipped and logged; the rest still seed.
  * - Admins' changes to questions (`CatalogQuestionEdit`, made in the admin
- *   pages) are applied over the files, under the lock the admin pages take;
- *   `chooseSeedEntry` says what happens when the files moved on since.
+ *   pages: rewritten, taken out, or put here from another quiz) are applied
+ *   over the files, under the lock the admin pages take; `chooseSeedEntry`
+ *   says what happens when the files moved on since.
+ * - `isPremium` is the admins' too: the seed never writes it.
  */
 export async function seedCatalog(
   prisma: PrismaClient,
@@ -98,7 +100,13 @@ export async function seedCatalog(
       await lockCatalogSlug(tx, file.slug);
       const edits = await tx.catalogQuestionEdit.findMany({
         where: { slug: file.slug },
-        select: { itemId: true, removed: true, item: true, policyKept: true },
+        select: {
+          itemId: true,
+          removed: true,
+          added: true,
+          item: true,
+          policyKept: true,
+        },
       });
       const choice = chooseSeedEntry(file, edits, kept[file.slug], check);
       for (const note of choice.notes) console.warn(`Catalogue: ${note}`);

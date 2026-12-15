@@ -30,6 +30,8 @@ import type {
 
 const PAGE = 30;
 
+const utcDay = (d: Date) => d.toISOString().slice(0, 10);
+
 const ROW_SELECT = {
   id: true,
   title: true,
@@ -42,6 +44,7 @@ const ROW_SELECT = {
   drawCount: true,
   plays: true,
   coverMediaId: true,
+  isPremium: true,
   publishedVersion: true,
   draftVersion: true,
   updatedAt: true,
@@ -94,6 +97,7 @@ export class AdminQuizService {
     if (q.lang) and.push({ lang: q.lang });
     if (q.categoryId) and.push({ categoryId: q.categoryId });
     if (q.authorId) and.push({ authorId: q.authorId });
+    if (q.premium !== undefined) and.push({ isPremium: q.premium });
     if (q.q?.trim())
       and.push({ title: { contains: q.q.trim(), mode: 'insensitive' } });
     if (q.source) and.push(await this.sourceFilter(q.source));
@@ -213,6 +217,48 @@ export class AdminQuizService {
       doc: published?.doc ?? null,
       readOnly: catalogSlugOf(rest.tags) !== null,
     };
+  }
+
+  /**
+   * Marks a pack premium, or opens it again. Any quiz takes the mark, the
+   * catalogue's too: the seed never writes it. The Daily quiz stays open to
+   * everyone, so a pack that is today's or a coming day's is refused.
+   */
+  async setPremium(adminId: string, quizId: string, premium: boolean) {
+    const quiz = await this.prisma.quiz.findUnique({
+      where: { id: quizId },
+      select: { id: true, status: true, isPremium: true },
+    });
+    if (!quiz || quiz.status === 'REMOVED')
+      throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
+    if (premium) {
+      const dose = await this.prisma.dailyDose.findFirst({
+        where: {
+          quizId,
+          date: { gte: new Date(`${utcDay(new Date())}T00:00:00Z`) },
+        },
+        orderBy: { date: 'asc' },
+        select: { date: true },
+      });
+      if (dose)
+        throw new ConflictException(
+          coded('QUIZ_IS_DAILY', { day: utcDay(dose.date) }),
+        );
+    }
+    if (quiz.isPremium !== premium) {
+      await this.prisma.quiz.update({
+        where: { id: quizId },
+        data: { isPremium: premium },
+      });
+      await this.audit.log({
+        userId: adminId,
+        action: 'admin.quiz.premium',
+        resource: 'quiz',
+        resourceId: quizId,
+        metadata: { premium },
+      });
+    }
+    return { id: quizId, isPremium: premium };
   }
 
   // ─── House packs and drafts ───────────────────────────────────────

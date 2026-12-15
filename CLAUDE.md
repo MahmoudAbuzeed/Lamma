@@ -133,7 +133,16 @@ site/           the landing page's static files and the emails' pictures (site/m
   `CatalogQuestionEdit` rows (slug + item id); the seed applies them over content/catalog on
   every start (`chooseSeedEntry`), under the per-slug advisory lock the admin routes take
   (`lockCatalogSlug`). A database can therefore publish a bank that differs from its file: look at
-  the rows before reading a seeded document as the file's.
+  the rows before reading a seeded document as the file's. A row with `added` is a question that
+  came from another pack (`POST /admin/questions/transfer`, between Lamma's own packs only): the
+  files have no such id, the seed puts it after the file's questions, and its pictures are named
+  by asset id. A pack made as «لمّة» takes a transfer in its draft, read under a lock on its row.
+- **Premium packs.** `Quiz.isPremium` (set by `PUT /admin/quizzes/:id/premium`, never by the
+  seed) keeps a pack listed for everyone and played with the `premiumPacks` capability. Anything
+  new that hands out a quiz's questions or scores an answer calls
+  `QuizService.assertPremiumAccess` (a room asks its host's plan, `RoomService.hostHasPremiumPacks`);
+  anything new that picks a quiz for a player (as Daily, random, AI packs and Showdown do) adds
+  `NOT "isPremium"`; every card select carries `isPremium`.
 - **Feature flags.** `isEnabled(key)` treats a missing flag as on; anything that charges money or
   calls a paid provider uses `isExplicitlyEnabled` (fail-closed). Flags cache for 30 s per task.
 - **Payments.** A store event is applied once: by the provider's event id, and a purchase by its

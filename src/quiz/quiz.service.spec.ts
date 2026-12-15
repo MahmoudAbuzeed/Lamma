@@ -80,6 +80,7 @@ interface QuizMeta {
   publishedAt: Date | null;
   collaborators: Array<{ userId: string }>;
   drawCount: number | null;
+  isPremium?: boolean;
   title?: string;
   description?: string | null;
   tags?: string[];
@@ -561,6 +562,87 @@ describe('QuizService', () => {
       const h = harness({ quiz: { publishedVersion: 0, status: 'LAB' } });
       const out = await h.service.getPublic('q1');
       expect(out).toMatchObject({ doc: null, answerKeys: null, myBest: null });
+    });
+
+    it('a premium pack shows its card to everyone and its questions to a plan that has them', async () => {
+      const h = harness({ doc: fixture('mcq-1'), quiz: { isPremium: true } });
+      const stranger = await h.service.getPublic('q1');
+      expect(stranger).toMatchObject({
+        id: 'q1',
+        isPremium: true,
+        locked: true,
+        doc: null,
+        answerKeys: null,
+        preload: [],
+        bank: null,
+      });
+      expect(h.media.manifestFor).not.toHaveBeenCalled();
+      expect(h.entitlements.has).not.toHaveBeenCalled();
+
+      const free = await h.service.getPublic('q1', 'free-player');
+      expect(free.locked).toBe(true);
+      expect(h.entitlements.has).toHaveBeenCalledWith(
+        'free-player',
+        'premiumPacks',
+      );
+      // Read with an expired token, a paying player would be shown a lock.
+      await expectCode(
+        h.service.getPublic('q1', undefined, { tokenExpired: true }),
+        UnauthorizedException,
+        'UNAUTHORIZED',
+      );
+
+      h.entitlements.has.mockResolvedValue(true);
+      const pro = await h.service.getPublic('q1', 'pro-player');
+      expect(pro.locked).toBe(false);
+      expect(pro.doc!.items.length).toBeGreaterThan(0);
+
+      h.entitlements.has.mockResolvedValue(false);
+      expect((await h.service.getPublic('q1', 'author')).locked).toBe(false);
+      // A pack that is not premium asks nothing of the plan.
+      const open = harness({ doc: fixture('mcq-1') });
+      expect((await open.service.getPublic('q1', 'free-player')).locked).toBe(
+        false,
+      );
+      expect(open.entitlements.has).not.toHaveBeenCalled();
+    });
+
+    it('a premium pack refuses a play, a check and a Bingo card without the plan', async () => {
+      const h = harness({ doc: fixture('mcq-1'), quiz: { isPremium: true } });
+      await expectCode(
+        h.service.submitPlay('player', 'q1', {
+          version: 1,
+          modeId: 'classic',
+          answers: [],
+        } as never),
+        ForbiddenException,
+        'PREMIUM_REQUIRED',
+      );
+      await expectCode(
+        h.service.checkItem('player', 'q1', {
+          version: 1,
+          itemId: h.doc.items[0].id,
+          payload: {},
+        }),
+        ForbiddenException,
+        'PREMIUM_REQUIRED',
+      );
+      await expectCode(
+        h.service.bingoCard('player', 'q1', {
+          version: 1,
+          modeId: 'classic',
+        }),
+        ForbiddenException,
+        'PREMIUM_REQUIRED',
+      );
+      h.entitlements.has.mockResolvedValue(true);
+      await expect(
+        h.service.checkItem('player', 'q1', {
+          version: 1,
+          itemId: h.doc.items[0].id,
+          payload: {},
+        }),
+      ).resolves.toHaveProperty('isCorrect');
     });
 
     it('checkItem refuses an unpublished version to anyone but the author', async () => {
@@ -1081,7 +1163,8 @@ describe('QuizService', () => {
       (h.prisma.quiz.findMany as jest.Mock).mockResolvedValue([]);
       await h.service.list({ tag: 'topic', lang: 'ar-EG' });
       await h.service.list({ tag: 'party' });
-      const [topics, party] = (
+      await h.service.list({ premium: true });
+      const [topics, party, premium] = (
         h.prisma.quiz.findMany as jest.Mock
       ).mock.calls.map((c) => c[0].where);
       expect(topics).toMatchObject({
@@ -1089,6 +1172,8 @@ describe('QuizService', () => {
         drawCount: { not: null },
       });
       expect(party.drawCount).toBeUndefined();
+      expect(party.isPremium).toBeUndefined();
+      expect(premium.isPremium).toBe(true);
     });
 
     it("lists only players' packs for the community, most played first", async () => {

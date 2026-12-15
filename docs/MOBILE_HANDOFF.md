@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.34.0
+# Lamma mobile handoff (Flutter) — v0.35.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.34.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.35.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -434,6 +434,29 @@ picture by position. A quiz that was never published (only its author sees it) c
 
 `GET /api/quizzes?lang=&format=&formats=&tag=&categoryId=&subcategoryId=&authorId=&source=community&difficulty=&sort=new|popular|rating|featured&cursor=&limit=`
 (`limit` 20 by default, at most 50; `formats` is a comma list that replaces `format`; `tag=party` lists the starter packs for parties; `tag=topic` lists the question banks and nothing else (section 5.5); `source=community` lists only what players made and shared, never Lamma's own catalogue or AI quizzes, and with `sort=popular` the most played first) → `{ items, nextCursor }` of cards in the same shape.
+
+**Premium packs.** An admin marks a pack premium. Every quiz card the API returns carries
+`isPremium: boolean`, and a premium pack stays on every list, in search and in its category:
+show it with a lock, never hide it. It is played by a plan that holds the `premiumPacks`
+capability (`subscription/me`; Pro holds it, and an admin may open it to the free plan, in which
+case it is listed in `launchPerks` like any other).
+
+- `GET /api/quizzes/:id` carries `locked: boolean`. For a premium pack read without the
+  capability, or with no token, it is `true`: the card is there, `doc`, `answerKeys`, `myBest`
+  and `bank` are `null` and `preload` is empty. Show the card and the paywall. Everywhere else it
+  is `false`, also for the pack's own author. Read with an expired token a premium pack answers
+  401, as a question bank does: refresh and ask again.
+- `POST /api/quizzes/:id/plays`, `POST /api/quizzes/:id/check` and
+  `GET /api/quizzes/:id/bingo-card` on a pack that is locked for the caller answer 403
+  `PREMIUM_REQUIRED`.
+- In a room the host's plan decides for everyone. `room:start` and `POST /api/rooms/:id/start`
+  answer 403 `PREMIUM_REQUIRED` to a host without the capability; a host who holds it plays the
+  pack with every player in the room, whatever their plans. Offer the paywall to the host only.
+- `GET /api/quizzes?premium=true` lists only premium packs, `premium=false` only the others;
+  without it both are listed.
+- Nothing chosen for the player is premium: the Daily quiz, `discover/random`, the quizzes of an
+  AI pack and Showdown's own choice. A Showdown `quizId` that is premium answers 404
+  `SHOWDOWN_QUIZ_UNAVAILABLE`.
 
 **Category on a card.** Every quiz card the API returns, full or light, carries `categoryId` and
 `category: { id, slug, nameAr, nameEn, icon } | null`: these cards, the studio's, search,
@@ -1436,7 +1459,7 @@ nothing is left to put in it: poll a `PENDING` pack with `GET /api/packs/ai/:id`
   written for another player's pack) have `quiz.isAiGenerated: true` and author `lamma_ai`:
   label them "written by Lamma AI". The item's `quiz` card is `{ id, title, description, lang,
   format, categoryId, subcategoryId, tags, difficulty, status, publishedVersion, itemCount,
-  estimatedSeconds, coverMediaId, isAiGenerated, plays, avgScorePct, ratingSum, ratingCount,
+  estimatedSeconds, coverMediaId, isAiGenerated, isPremium, plays, avgScorePct, ratingSum, ratingCount,
   author, category }` with `category` as in section 5.1. `degradedReason` explains a pack with fewer or no generated
   quizzes (`quota`, `guest`, `ai_unavailable`, `global_cap`, `rejected: …`); it is informational.
 - Play an item with the normal flow: `GET /api/quizzes/:id` (generated quizzes open only for
@@ -1623,7 +1646,7 @@ later without a migration. Read entitlements from the server, never from a hard-
 
 | Call | Returns |
 |---|---|
-| `GET /api/subscription/me` | `{ planSlug, capabilities, maxPlayers, aiDraftsPerDay, maxVideoHeight, launchPerks, subscription, providers }`; `launchPerks` lists the capability keys a free user holds only because they are open to everyone for now (already counted in `capabilities` and the numbers; use it for a "free for now" line, never to decide access; empty for a subscriber); `providers` lists the payment providers that are on (`REVENUECAT`, `PAYMOB`), empty until something is sold; `subscription` is `null` or `{ planSlug, status, provider, billingCycle, currentPeriodEnd, cancelledAt, passUntil, paidAccess, accessUntil }` (`passUntil`: pass or granted days held beside a store subscription; `accessUntil`: when paid access ends as far as the server knows). Use `maxPlayers` to cap the room-size picker: a number is the largest room the plan allows, `null` means the plan has no limit, so offer 2–12 and "no limit" (sent as `maxPlayers: null`); `capabilities` says which of `videoHd`, `biggerRooms`, `unlimitedAiDrafts`, `creatorAnalytics`, `customHostVoice`, `earlyEvents` the user holds. |
+| `GET /api/subscription/me` | `{ planSlug, capabilities, maxPlayers, aiDraftsPerDay, maxVideoHeight, launchPerks, subscription, providers }`; `launchPerks` lists the capability keys a free user holds only because they are open to everyone for now (already counted in `capabilities` and the numbers; use it for a "free for now" line, never to decide access; empty for a subscriber); `providers` lists the payment providers that are on (`REVENUECAT`, `PAYMOB`), empty until something is sold; `subscription` is `null` or `{ planSlug, status, provider, billingCycle, currentPeriodEnd, cancelledAt, passUntil, paidAccess, accessUntil }` (`passUntil`: pass or granted days held beside a store subscription; `accessUntil`: when paid access ends as far as the server knows). Use `maxPlayers` to cap the room-size picker: a number is the largest room the plan allows, `null` means the plan has no limit, so offer 2–12 and "no limit" (sent as `maxPlayers: null`); `capabilities` says which of `videoHd`, `biggerRooms`, `unlimitedAiDrafts`, `creatorAnalytics`, `customHostVoice`, `earlyEvents`, `premiumPacks` the user holds (`premiumPacks`: the packs marked premium, section 5.1). |
 | `GET /api/subscription/plans` | Catalogue for the future paywall (public, bearer optional): `{ currency, plans: [{ slug, name, nameEn, nameAr, description, descriptionAr, price, annualPrice?, features, featuresAr, limits, store }], dayPasses: [{ slug, name, nameEn, nameAr, price, days, store }] }`. `store.ios` holds the App Store product ids the item is sold as (`monthly`, `annual` for a plan, `oneTime` for a pass; a product that is not configured is left out): ask the store for these products and show the store's own price. `name`, `description` and `features` are already in your locale; `limits` holds `maxPlayers` (`null` = no limit), `aiDraftsPerDay`, `maxVideoHeight` and one boolean per capability key. `price` is in `currency` (EGP) and is what the web checkout charges; it is never the price a store shows. |
 | `POST /api/subscription/checkout { provider: 'REVENUECAT'\|'PAYMOB', planSlug?, billing?: 'monthly'\|'annual', passSlug? }` | `{ checkoutUrl, checkoutId }`. Send `planSlug` (with `billing`, default `monthly`) for a subscription or `passSlug` for a day pass; neither is 400 `CHECKOUT_TARGET_REQUIRED`, an unknown or free plan 400 `PLAN_NOT_FOUND`, an unknown pass 400 `PASS_NOT_FOUND`. 403 `PAYMENTS_OFF` unless both `subscription` and the provider's flag (`payment_revenuecat`, `payment_paymob`) are explicitly on. Paymob: open `checkoutUrl` in the browser (`LaunchMode.externalApplication`), never an embedded web view: when the payment ends the checkout lands on `<APP_LINK_BASE>/billing/return`, a page that says what happened and holds one button, `lamma://plans`, which brings the player back to the plans screen. The page grants nothing and the app does not read its address: on returning, wait for `subscription:changed` or read `subscription/me` again. RevenueCat: the app runs the store purchase and the backend learns about it from the RevenueCat webhook. |
 | `POST /api/subscription/sync` | The `subscription/me` body, after the server read the caller's subscription from the store (6 a minute). Call it when the store says a purchase went through, so access does not wait for the webhook, and for "Restore purchases". It changes nothing when the store cannot be read; a pass is applied by its webhook alone, so after buying a pass wait for `subscription:changed` or read `subscription/me` again. |
@@ -1687,7 +1710,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
-| v0.34 (current) | Teams (section 8.2), shown only while `team_play` is `true`: two panels and a bench in the lobby (`room:team`, the host's shuffle and clear, the captain's name and hand-over with `room:team_edit`), drawn from `room:teams_changed { teams, teamInfo }`; the huddle (`match:suggest`, teammates' proposals from `match:team_suggestion`); the lock button for the captain only (`match:answer`, `not_captain`); the other side shown as locked without its answer; the reveal with `perTeam` and the members' proposals; the team table from `TeamRow[]`, a draw when both ranks are 1; the armband following `match:teams`; each team's microphone private while QUESTION is open (`test/e2e/socket-teams.e2e-spec.ts`). |
+| v0.35 (current) | Premium packs (section 5.1): a lock on every card with `isPremium: true`; a pack page that shows the card and the paywall when `GET /quizzes/:id` answers `locked: true` (no `doc`); the paywall on 403 `PREMIUM_REQUIRED` from a solo play, a check, a Bingo card and, for the host only, from starting a room game; no lock once `subscription/me` shows `premiumPacks` (`test/e2e/premium-packs.e2e-spec.ts`). |
+| v0.34 | Teams (section 8.2), shown only while `team_play` is `true`: two panels and a bench in the lobby (`room:team`, the host's shuffle and clear, the captain's name and hand-over with `room:team_edit`), drawn from `room:teams_changed { teams, teamInfo }`; the huddle (`match:suggest`, teammates' proposals from `match:team_suggestion`); the lock button for the captain only (`match:answer`, `not_captain`); the other side shown as locked without its answer; the reveal with `perTeam` and the members' proposals; the team table from `TeamRow[]`, a draw when both ranks are 1; the armband following `match:teams`; each team's microphone private while QUESTION is open (`test/e2e/socket-teams.e2e-spec.ts`). |
 | v0.33 | Aflam (section 8.1), shown only while `aflam` is `true`: sides taken in the lobby with `room:team`; a game started with no quiz; the six titles and a typed title for the side that picks; the title on the actor's and the pickers' screens and on no other before the result; the actor's tile large and wide, their microphone off for the turn; typed guesses, «صح» and «باس»; the hint strip; the host's correction redrawing the result; the picking side's audio not played to the acting side during `AFLAM_PICK`; the right screen for each part after a reconnect; the podium by side (`test/e2e/socket-aflam.e2e-spec.ts`). |
 | v0.32 | The code of phone sign-in by SMS: every line that says where the code went is worded from `channel` (`sms` or `whatsapp`), read from `phone/countries` before the player asks, from the answer of `phone/start`, and from `params.channel` of `PHONE_CODE_COOLDOWN`; no screen names WhatsApp while the server says `sms`; the code box is a one-time-code field (`test/e2e/phone-auth.e2e-spec.ts`, "the channel"). |
 | v0.24 | Sign in with a phone number: the entry point shows only while `phone_auth` is `true`, next to email, Google and Apple; a country picker from `phone/countries` (every country in production) whose `code` goes as `country`; `phone/start` with the number as typed and a resend countdown from `resendInSeconds` (or `params.seconds` of `PHONE_CODE_COOLDOWN`, whose `params.phone` opens the code screen); `phone/verify` with the E.164 `phone`, the 13+ line and `ageConfirmed: true`; a name asked for when `isNewUser` is `true`; a guest carried over with its bearer and `guestUserId`; `user.phone` shown and `user.email` `null` in the profile; every code of section 3.1 handled (`test/e2e/phone-auth.e2e-spec.ts`). |
@@ -1725,6 +1749,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `AFLAM_OFF`, `AFLAM_NEEDS_VIDEO`, `AFLAM_TEAMS` | Aflam (section 8.1) | the flag is off (hide the mode; re-read `feature-flags`); the room has no video; a side has fewer than two connected players |
 | `TEAMS_OFF`, `TEAM_EMPTY`, `NOT_CAPTAIN` | Teams (section 8.2) | the flag is off (hide the mode; re-read `feature-flags`); a side has no connected player; only that side's captain or the host may name the side or hand its armband over |
 | `ROOM_SIZE_PLAN`, `AI_DRAFT_QUOTA`, `PAYMENTS_OFF` | plan | needs Pro, or checkout is not open yet |
+| `PREMIUM_REQUIRED` | premium packs (section 5.1) | the pack is premium and the caller's plan (starting a room game: the host's) does not hold `premiumPacks`; show the paywall |
 | `CHECKOUT_TARGET_REQUIRED`, `PLAN_NOT_FOUND`, `PASS_NOT_FOUND`, `NO_ACTIVE_SUBSCRIPTION`, `MANAGE_IN_STORE` | subscription | send `planSlug` or `passSlug`; unknown plan; unknown day pass; nothing to cancel; cancel in the store |
 | `GUEST_RESTRICTED`, `PUBLISH_QUOTA`, `INVALID_DOCUMENT`, `INVALID_MODE`, `COLLABORATOR_LIMIT` | studio | sign in to publish; monthly limit; validation `errors[]`; max 10 collaborators |
 | `PRIVATE_QUIZ_CAP`, `QUIZ_CURATED`, `QUIZ_MODERATED` | private packs | 50 private packs kept; a picked quiz cannot go private; a moderated quiz keeps its status |

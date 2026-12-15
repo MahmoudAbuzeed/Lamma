@@ -45,6 +45,7 @@ const PACK_QUIZ_CARD = {
   estimatedSeconds: true,
   coverMediaId: true,
   isAiGenerated: true,
+  isPremium: true,
   plays: true,
   avgScorePct: true,
   ratingSum: true,

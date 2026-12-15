@@ -277,6 +277,14 @@ export class ListQuizzesQuery {
   @IsIn(QUIZ_SOURCES)
   source?: QuizSource;
 
+  /** `true`: only premium packs; `false`: only the others; both when absent. */
+  @IsOptional()
+  @Transform(({ value }: { value: unknown }) =>
+    value === 'true' ? true : value === 'false' ? false : value,
+  )
+  @IsBoolean()
+  premium?: boolean;
+
   @IsOptional()
   @IsString()
   cursor?: string;

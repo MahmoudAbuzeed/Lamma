@@ -126,6 +126,40 @@ describe('MatchEngine.start', () => {
     await expect(p).rejects.toMatchObject(codeOf('QUIZ_NOT_FOUND'));
   });
 
+  it('plays a premium pack when the host’s plan has them, for the whole room', async () => {
+    const k = makeEngine();
+    arrangeStart(k, { quiz: { isPremium: true, authorId: 'lamma' } });
+    const refused = k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+    });
+    await expect(refused).rejects.toBeInstanceOf(ForbiddenException);
+    await expect(refused).rejects.toMatchObject(codeOf('PREMIUM_REQUIRED'));
+    expect(k.rooms.hostHasPremiumPacks).toHaveBeenCalledWith('u1');
+
+    k.rooms.hostHasPremiumPacks.mockResolvedValue(true);
+    await expect(
+      k.engine.start('u1', 'room-1', { quizId: 'quiz-1', modeId: 'classic' }),
+    ).resolves.toEqual({ matchId: 'm1' });
+  });
+
+  it('asks nothing of the plan for a pack that is not premium, or the host’s own', async () => {
+    const k = makeEngine();
+    arrangeStart(k);
+    await k.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+    });
+    const own = makeEngine();
+    arrangeStart(own, { quiz: { isPremium: true, authorId: 'u1' } });
+    await own.engine.start('u1', 'room-1', {
+      quizId: 'quiz-1',
+      modeId: 'classic',
+    });
+    expect(k.rooms.hostHasPremiumPacks).not.toHaveBeenCalled();
+    expect(own.rooms.hostHasPremiumPacks).not.toHaveBeenCalled();
+  });
+
   it('plays a private pack while its author is in the room, even after handing over the host', async () => {
     const k = makeEngine();
     arrangeStart(k, { quiz: { status: 'PRIVATE', authorId: 'u2' } });

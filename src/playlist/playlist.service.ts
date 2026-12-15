@@ -22,6 +22,7 @@ const QUIZ_CARD = {
   ratingSum: true,
   ratingCount: true,
   coverMediaId: true,
+  isPremium: true,
   status: true,
   categoryId: true,
   category: { select: CATEGORY_REF_SELECT },

@@ -1037,6 +1037,7 @@ describe('quiz (e2e)', () => {
             'coverMediaId',
             'format',
             'id',
+            'isPremium',
             'lang',
             'title',
           ].sort(),

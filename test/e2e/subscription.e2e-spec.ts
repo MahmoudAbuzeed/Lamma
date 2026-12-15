@@ -136,7 +136,7 @@ describe('subscription and billing', () => {
         ['pass-7d', 45, {}],
         ['pass-14d', 79, {}],
       ]);
-      expect(pro.features).toHaveLength(4);
+      expect(pro.features).toHaveLength(5);
     });
 
     it('answers in English for Accept-Language: en', async () => {
@@ -1271,8 +1271,11 @@ describe('subscription and billing', () => {
         'creatorAnalytics',
         'customHostVoice',
         'earlyEvents',
+        'premiumPacks',
       ]);
       expect(res.body.matrix.pro.biggerRooms).toBe(true);
+      expect(res.body.matrix.pro.premiumPacks).toBe(true);
+      expect(res.body.matrix.free.premiumPacks).toBe(false);
     });
 
     it('PUT overrides a capability and the matrix and plans reflect it', async () => {

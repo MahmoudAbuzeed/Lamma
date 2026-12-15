@@ -3,6 +3,47 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.35.0 (2026-12-15)
+Premium packs, and catalogue questions copied or moved between packs from the admin pages.
+Additions only. No pack is premium until an admin marks one, so an app on 0.34 sees two new
+keys to ignore (`isPremium` on cards, `locked` on the quiz read) until then; once a pack is
+marked, that app gets `doc: null` for it without the capability, as it already does for a quiz
+that was never published.
+
+- Quiz cards gain `isPremium: boolean` everywhere a card is returned (lists, search, discover,
+  favorites, playlists, pack items, the Daily quiz, `me/plays`).
+- `GET /quizzes/{id}` gains `locked: boolean`. A premium pack read without the `premiumPacks`
+  capability, or with no token, answers its card with `locked: true`, `doc`, `answerKeys`,
+  `myBest` and `bank` null and `preload` empty; with an expired token it answers 401.
+- New capability `premiumPacks` in `subscription/me.capabilities` and the plan catalogue (Pro
+  holds it; `PUT /admin/billing/capabilities/free/premiumPacks` opens it to everyone, and it
+  then appears in `launchPerks`). Pro's `features` list gains a line.
+- New error `PREMIUM_REQUIRED` (403): `POST /quizzes/{id}/plays`, `POST /quizzes/{id}/check`,
+  `GET /quizzes/{id}/bingo-card` for a caller without the capability, and `room:start` /
+  `POST /rooms/{id}/start` for a host without it. The host's plan opens the pack for the room.
+- `GET /quizzes?premium=true|false`.
+- A premium pack is never the Daily quiz, a random quiz, part of an AI pack or Showdown's own
+  choice; a Showdown `quizId` that is premium answers `SHOWDOWN_QUIZ_UNAVAILABLE`.
+- Admin: `PUT /admin/quizzes/{id}/premium { premium }` → `{ id, isPremium }` (409
+  `QUIZ_IS_DAILY` for the Daily quiz of today or a coming day); `GET /admin/quizzes?premium=`;
+  `isPremium` on admin quiz rows; `PUT /admin/daily/{date}/{lang}` answers 400
+  `DAILY_NOT_PREMIUM` for a premium pack.
+- Admin: `POST /admin/questions/transfer { toQuizId, mode: 'copy' | 'move', questions:
+  [{ quizId, itemId }] (1 to 50), reason?, keep? }` → `{ mode, to, from[], questions:
+  [{ from: { quizId, itemId }, itemId }] }`, where `to` and each `from` are `{ quizId, title,
+  catalogSlug, publishedVersion, draft }`. Both ends are Lamma's own packs (a catalogue quiz or
+  a pack made as «لمّة») of a format whose questions stand alone (CLASSIC, MULTIPLE_CHOICE,
+  SLIDESHOW, PICTURE_BOX). A catalogue quiz publishes its next version at once
+  (`publishedVersion`); a pack made as «لمّة» changes in its draft (`draft: true`,
+  `publishedVersion: null`) and is published from its editor. New codes: `NOT_LAMMA_PACK` (409),
+  `QUESTION_SAME_PACK`, `QUESTION_FORMAT_FIXED`, `QUESTION_INPUT_NOT_ALLOWED` (400, `details[]`
+  names the questions); `QUESTION_NOT_FOUND` carries the missing ids in `details[]`;
+  `INVALID_DOCUMENT` errors start with the title of the pack they are about; `CONTENT_POLICY`
+  and `CONTENT_NEEDS_READING` (answered by `keep: true`) as for an edit.
+- Admin: `GET /admin/questions?state=added`; a question's `edit` gains `added: boolean` and
+  `source: { quizId, itemId } | null`; `DELETE /admin/questions/{quizId}/{itemId}` on an added
+  question removes it for good and answers `question: null`.
+
 ## 0.34.0 (2026-12-14)
 Teams: two teams answer a quiz together. Every member proposes an answer that only teammates
 see, the captain locks the team's one answer, and a team that did not lock is held to what

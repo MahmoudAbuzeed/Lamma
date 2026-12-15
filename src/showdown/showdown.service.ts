@@ -79,10 +79,17 @@ export class ShowdownService {
     if (opts.quizId) {
       const quiz = await this.prisma.quiz.findUnique({
         where: { id: opts.quizId },
-        select: { status: true, format: true, itemCount: true },
+        select: {
+          status: true,
+          format: true,
+          itemCount: true,
+          isPremium: true,
+        },
       });
+      // Strangers are paired, and either may be on a plan without premium packs.
       if (
         !quiz ||
+        quiz.isPremium ||
         !PUBLIC_STATUSES.includes(quiz.status) ||
         !SHOWDOWN_FORMATS.includes(quiz.format)
       )
@@ -166,7 +173,7 @@ export class ShowdownService {
     if (quizId) return { id: quizId };
     const rows = await this.prisma.$queryRaw<Array<{ id: string }>>`
       SELECT "id" FROM "Quiz" WHERE "status"::text = ANY(${PUBLIC_STATUSES}) AND "lang" = ${lang}
-        AND "format"::text = ANY(${SHOWDOWN_FORMATS}) AND "itemCount" >= 3 ORDER BY random() LIMIT 1`;
+        AND "format"::text = ANY(${SHOWDOWN_FORMATS}) AND "itemCount" >= 3 AND NOT "isPremium" ORDER BY random() LIMIT 1`;
     if (!rows.length) throw new NotFoundException(coded('SHOWDOWN_NO_QUIZZES'));
     return rows[0];
   }

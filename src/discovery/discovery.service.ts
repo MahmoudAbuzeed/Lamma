@@ -9,7 +9,7 @@ import {
   type DifficultyLevel,
 } from '../mode/difficulty';
 
-const CARD = Prisma.sql`q."id", q."title", q."description", q."lang", q."format", q."categoryId", q."subcategoryId", q."tags", q."difficulty", q."status", q."itemCount", q."drawCount", q."estimatedSeconds", q."coverMediaId", q."plays", q."avgScorePct", q."ratingSum", q."ratingCount", q."favoritesCount", q."publishedAt", u."id" AS "authorId", u."name" AS "authorName", u."username" AS "authorUsername", u."avatarUrl" AS "authorAvatarUrl", ${CATEGORY_REF_SQL}`;
+const CARD = Prisma.sql`q."id", q."title", q."description", q."lang", q."format", q."categoryId", q."subcategoryId", q."tags", q."difficulty", q."status", q."itemCount", q."drawCount", q."estimatedSeconds", q."coverMediaId", q."isPremium", q."plays", q."avgScorePct", q."ratingSum", q."ratingCount", q."favoritesCount", q."publishedAt", u."id" AS "authorId", u."name" AS "authorName", u."username" AS "authorUsername", u."avatarUrl" AS "authorAvatarUrl", ${CATEGORY_REF_SQL}`;
 
 export interface QuizCardRow {
   id: string;
@@ -26,6 +26,7 @@ export interface QuizCardRow {
   drawCount: number | null;
   estimatedSeconds: number | null;
   coverMediaId: string | null;
+  isPremium: boolean;
   plays: number;
   avgScorePct: number | null;
   ratingSum: number;
@@ -154,7 +155,10 @@ export class DiscoveryService {
     return shape(rows);
   }
 
-  /** A level is a preference: when nothing is tagged with it, any quiz will do. */
+  /**
+   * A level is a preference: when nothing is tagged with it, any quiz will do.
+   * Never a premium pack: a surprise must open for whoever asked.
+   */
   async random(
     lang?: string,
     format?: QuizFormat,
@@ -179,7 +183,7 @@ export class DiscoveryService {
   ) {
     return this.prisma.$queryRaw<QuizCardRow[]>`
       SELECT ${CARD} FROM "Quiz" q JOIN "User" u ON u."id" = q."authorId"
-      WHERE q."status"::text = ANY(${PUBLIC_STATUSES})
+      WHERE q."status"::text = ANY(${PUBLIC_STATUSES}) AND NOT q."isPremium"
         AND (${lang ?? null}::text IS NULL OR q."lang" = ${lang ?? null})
         AND (${format ?? null}::text IS NULL OR q."format"::text = ${format ?? null})
         AND (${difficulties}::text[] IS NULL OR q."difficulty"::text = ANY(${difficulties}))

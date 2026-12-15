@@ -95,6 +95,7 @@ describe('playlists (e2e)', () => {
           'drawCount',
           'format',
           'id',
+          'isPremium',
           'itemCount',
           'lang',
           'plays',

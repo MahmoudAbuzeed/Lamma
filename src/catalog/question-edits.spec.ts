@@ -2,11 +2,14 @@ import type { Item, QuizDocument } from '../quiz/quiz-document';
 import type { CatalogEntry, PolicyKept } from './catalog';
 import {
   ADMIN_KEPT_WHY,
+  addedMediaId,
   applyQuestionEdits,
   chooseSeedEntry,
+  editOfRow,
   fromStoredItem,
   keptWithEdits,
   mediaIdsOf,
+  newQuestionIds,
   toStoredItem,
 } from './question-edits';
 
@@ -156,6 +159,136 @@ describe('question edits', () => {
       q2: { hits: ['c:z'], why: ADMIN_KEPT_WHY },
     });
     expect(keptWithEdits(undefined, [])).toEqual({});
+  });
+
+  describe('a question put here from another quiz', () => {
+    const added = (itemId: string, text: string, assetId?: string) => ({
+      itemId,
+      removed: false,
+      added: true,
+      item: mcq('elsewhere', text, assetId),
+    });
+
+    it('follows the files’ questions under its own id, in the order of the ids', () => {
+      const { entry: out, stale } = applyQuestionEdits(entry(), [
+        added('a2', 'Second?'),
+        added('a1', 'First?'),
+      ]);
+      expect(stale).toEqual([]);
+      expect(out.doc.items.map((i) => i.id)).toEqual([
+        'q1',
+        'q2',
+        'q3',
+        'q4',
+        'a1',
+        'a2',
+      ]);
+      expect(out.doc.items[4].prompt.text).toBe('First?');
+      // Rows read in another order build the same document.
+      expect(
+        applyQuestionEdits(entry(), [
+          added('a1', 'First?'),
+          added('a2', 'Second?'),
+        ]).entry.doc,
+      ).toEqual(out.doc);
+    });
+
+    it('names a picture of the files as they do, and any other by its asset', () => {
+      const e = entry();
+      const { entry: out } = applyQuestionEdits(e, [
+        added('a1', 'Same flag?', 'cat-commons-aaa'),
+        added('a2', 'New one?', 'asset-new'),
+        added('a3', 'New one again?', 'asset-new'),
+      ]);
+      const [a1, a2, a3] = out.doc.items.slice(4);
+      expect(a1.prompt.mediaId).toBe('p1');
+      expect(a2.prompt.mediaId).toBe(addedMediaId('asset-new'));
+      expect(a3.prompt.mediaId).toBe(a2.prompt.mediaId);
+      expect(out.doc.media).toEqual([
+        ...e.doc.media!,
+        { id: addedMediaId('asset-new'), assetId: 'asset-new', kind: 'image' },
+      ]);
+      // media.json is the files': the asset is seeded with the quiz it came from.
+      expect(out.media).toEqual(e.media);
+      // Read back as a row keeps it.
+      expect(mediaIdsOf(toStoredItem(a2, out.doc))).toEqual(['asset-new']);
+    });
+
+    it('keeps a picture of the files that only it still shows', () => {
+      const { entry: out } = applyQuestionEdits(entry(), [
+        { itemId: 'q2', removed: true },
+        added('a1', 'The flag again?', 'cat-commons-aaa'),
+      ]);
+      expect(out.doc.items.map((i) => i.id)).toEqual(['q1', 'q3', 'q4', 'a1']);
+      expect(out.doc.media!.map((m) => m.id)).toEqual(['p1', 'p2']);
+      expect(out.media.map((m) => m.id)).toEqual(['flag-x', 'map-y']);
+    });
+
+    it('is set aside when the files take its id, or its row holds no question', () => {
+      const { entry: out, stale } = applyQuestionEdits(entry(), [
+        added('q3', 'Mine?'),
+        { itemId: 'a9', removed: false, added: true, item: null },
+      ]);
+      expect(stale).toEqual(['a9', 'q3']);
+      expect(out.doc.items.map((i) => i.id)).toEqual(['q1', 'q2', 'q3', 'q4']);
+      expect(out.doc.items[2].prompt.text).toBe('Three?');
+    });
+
+    it('is read from its row with its flag', () => {
+      expect(
+        editOfRow({
+          itemId: 'a1',
+          removed: false,
+          added: true,
+          item: { id: 'x' },
+          policyKept: ['k'],
+        }),
+      ).toEqual({
+        itemId: 'a1',
+        removed: false,
+        added: true,
+        item: { id: 'x' },
+        policyKept: ['k'],
+      });
+    });
+
+    it('gets an id no question has, later ones sorting after earlier ones', () => {
+      const first = newQuestionIds(3, new Set(), 1_000_000, () => 'ffff');
+      expect(first).toHaveLength(3);
+      expect(new Set(first).size).toBe(3);
+      expect([...first].sort()).toEqual(first);
+      for (const id of first) expect(id).toMatch(/^[a-z0-9]{1,40}$/);
+      const later = newQuestionIds(1, new Set(first), 1_000_001, () => '0000');
+      expect(later[0] > first[2]).toBe(true);
+      // An id already taken is drawn again.
+      let n = 0;
+      const drawn = newQuestionIds(1, new Set([first[0]]), 1_000_000, () =>
+        n++ ? 'aaaa' : 'ffff',
+      );
+      expect(drawn).toEqual([first[0].replace(/ffff$/, 'aaaa')]);
+      expect(newQuestionIds(2, new Set())).toHaveLength(2);
+    });
+
+    it('is set aside by the seed when the files now ask the same question', () => {
+      const twin = (e: CatalogEntry) =>
+        e.doc.items.some((i) => i.id === 'a1')
+          ? ['topic-test: item a1 asks the same question as q1']
+          : [];
+      const choice = chooseSeedEntry(
+        entry(),
+        [{ itemId: 'q3', removed: true }, added('a1', 'One?')],
+        undefined,
+        twin,
+      );
+      expect(choice.problems).toEqual([]);
+      expect(choice.applied).toEqual([{ itemId: 'q3', removed: true }]);
+      expect(choice.entry.doc.items.map((i) => i.id)).toEqual([
+        'q1',
+        'q2',
+        'q4',
+      ]);
+      expect(choice.notes[0]).toContain('admin edits set aside');
+    });
   });
 
   describe('what the seed publishes', () => {

@@ -154,6 +154,28 @@ export const contentErrors = defineMessages({
     ar: 'لا يمكن تغيير صورة السؤال هنا؛ عدّل النص والاختيارات فقط.',
     en: "A question's picture cannot change here; edit its words and choices.",
   },
+  NOT_LAMMA_PACK: {
+    'ar-EG':
+      'الأسئلة بتتضاف وتتنقل بين باقات لمّة بس: الكتالوج والباقات اللي اتعملت باسم «لمّة».',
+    ar: 'تُضاف الأسئلة وتُنقل بين باقات لمّة فقط: الكتالوج والباقات المنشأة باسم «لمّة».',
+    en: "Questions are added to and moved between Lamma's own packs only: the catalogue and the packs made as Lamma.",
+  },
+  QUESTION_SAME_PACK: {
+    'ar-EG': 'السؤال موجود في الباقة دي فعلًا.',
+    ar: 'السؤال موجود في هذه الباقة بالفعل.',
+    en: 'The question is already in this pack.',
+  },
+  QUESTION_INPUT_NOT_ALLOWED: {
+    'ar-EG': 'سؤال من نوع {input} مينفعش يروح لباقة {format}.',
+    ar: 'سؤال من نوع {input} لا يصلح لباقة {format}.',
+    en: 'A {input} question cannot go into a {format} pack.',
+  },
+  QUESTION_FORMAT_FIXED: {
+    'ar-EG':
+      'أسئلة النوع {format} مربوطة بصورة الباقة أو خريطتها أو ترتيبها، ومش بتتنقل.',
+    ar: 'أسئلة النوع {format} مرتبطة بصورة الباقة أو خريطتها أو ترتيبها، ولا تُنقل.',
+    en: 'Questions of a {format} pack belong to its picture, map, grid or order and cannot leave it.',
+  },
   CONTENT_NEEDS_READING: {
     'ar-EG':
       'فيه كلمات محتاجة حد يراجعها: بص على الأماكن المتعلّم عليها، ولو مناسبة أكّد إنها تفضل.',
@@ -164,6 +186,16 @@ export const contentErrors = defineMessages({
     'ar-EG': 'اليوم ده بدأ خلاص؛ غيّر كويز يوم جاي.',
     ar: 'هذا اليوم بدأ بالفعل؛ غيّر اختبار يوم قادم.',
     en: 'That day has started; change an upcoming day instead.',
+  },
+  DAILY_NOT_PREMIUM: {
+    'ar-EG': 'كويز اليوم للكل: اختار باقة مش مميزة.',
+    ar: 'اختبار اليوم للجميع: اختر باقة غير مميزة.',
+    en: 'The Daily quiz is for everyone: pick a pack that is not premium.',
+  },
+  QUIZ_IS_DAILY: {
+    'ar-EG': 'الباقة دي كويز يوم {day}: غيّر كويز اليوم ده الأول.',
+    ar: 'هذه الباقة اختبار يوم {day}: غيّر اختبار ذلك اليوم أولًا.',
+    en: 'This pack is the Daily quiz of {day}: change that day first.',
   },
   QUIZ_NOT_LISTED: {
     'ar-EG': 'الكويز لازم يكون منشور للكل الأول.',

@@ -5400,6 +5400,59 @@
         ]
       }
     },
+    "/api/admin/quizzes/{id}/premium": {
+      "put": {
+        "operationId": "AdminQuizController_setPremium",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminPremiumDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mark a pack premium (played with the premiumPacks capability) or open it again",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/admin/quizzes/{id}/versions/{n}": {
       "get": {
         "operationId": "AdminQuizController_version",
@@ -5637,6 +5690,51 @@
         ]
       }
     },
+    "/api/admin/questions/transfer": {
+      "post": {
+        "operationId": "AdminQuestionController_transfer",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminQuestionTransferDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Copy or move questions into another of Lamma's packs: a catalogue quiz publishes its next version, a pack made as «لمّة» takes them in its draft",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/admin/questions/{quizId}/{itemId}": {
       "put": {
         "operationId": "AdminQuestionController_edit",
@@ -5751,7 +5849,7 @@
             "bearer": []
           }
         ],
-        "summary": "Take a catalogue question out; players are no longer dealt it",
+        "summary": "Take a catalogue question out; players are no longer dealt it (one that was added leaves for good: `question` is null)",
         "tags": [
           "admin"
         ]
@@ -9441,7 +9539,15 @@
         "type": "object",
         "properties": {}
       },
+      "AdminPremiumDto": {
+        "type": "object",
+        "properties": {}
+      },
       "AdminPickDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "AdminQuestionTransferDto": {
         "type": "object",
         "properties": {}
       },

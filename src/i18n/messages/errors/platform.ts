@@ -17,6 +17,11 @@ export const platformErrors = defineMessages({
     ar: 'هذه الميزة متاحة لمشتركي برو.',
     en: 'Upgrade to Pro to continue.',
   },
+  PREMIUM_REQUIRED: {
+    'ar-EG': 'الباقة دي مميزة: اشترك في برو علشان تلعبها.',
+    ar: 'هذه الباقة مميزة: اشترك في برو لتلعبها.',
+    en: 'This is a premium pack: upgrade to Pro to play it.',
+  },
   CHECKOUT_TARGET_REQUIRED: {
     'ar-EG': 'اختار خطة أو تذكرة الأول.',
     ar: 'اختر خطة أو تذكرة أولًا.',

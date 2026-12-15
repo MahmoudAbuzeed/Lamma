@@ -29,6 +29,7 @@ import {
 import {
   applyQuestionEdits,
   chooseSeedEntry,
+  editOfRow,
   keptWithEdits,
   mediaIdsOf,
   toStoredItem,
@@ -91,9 +92,16 @@ export interface QuestionView {
   pictures: PictureView[];
   edit: {
     removed: boolean;
+    /** Put here from another quiz: the files do not have it. */
+    added: boolean;
+    /** Where an added question came from; that quiz may be gone since. */
+    source: { quizId: string | null; itemId: string | null } | null;
     reason: string | null;
     policyKept: string[];
-    /** The question as the files have it, its pictures named by asset id. */
+    /**
+     * The question as the files have it, its pictures named by asset id; an
+     * added question as it was when it was put here.
+     */
     original: unknown;
     editedAt: Date;
     editedBy: { id: string; name: string } | null;
@@ -134,23 +142,13 @@ interface LiveRow {
   index: number;
 }
 
-const asEdit = (row: {
-  itemId: string;
-  removed: boolean;
-  item: unknown;
-  policyKept: string[];
-}): QuestionEdit => ({
-  itemId: row.itemId,
-  removed: row.removed,
-  item: row.item,
-  policyKept: row.policyKept,
-});
-
 /**
  * Catalogue questions as admins find, rewrite and take out. The files under
  * content/catalog never change here: each change is a `CatalogQuestionEdit`
  * row, applied over the files right away (the quiz's next version is
- * published) and again by the seed on every start.
+ * published) and again by the seed on every start. A question put here from
+ * another pack (`AdminQuestionTransferService`) is such a row too, and is
+ * rewritten and taken out the same way.
  */
 @Injectable()
 export class AdminQuestionService {
@@ -186,16 +184,18 @@ export class AdminQuestionService {
   ) {
     const term = searchTerm(query.q, 200);
     const folded = term ? foldSearch(term) : '';
-    const [quizzes, edited] = await Promise.all([
+    const [quizzes, marked] = await Promise.all([
       this.index.quizzes(),
-      state === 'edited' ? this.editedKeys() : null,
+      state === 'edited' || state === 'added'
+        ? this.changedKeys(state === 'added')
+        : null,
     ]);
     const found: Array<{ quiz: IndexedQuiz; question: IndexedQuestion }> = [];
     for (const quiz of quizzes) {
       if (query.quizId && quiz.id !== query.quizId) continue;
       for (const question of quiz.questions) {
         if (query.difficulty && question.level !== query.difficulty) continue;
-        if (edited && !edited.has(`${quiz.slug}/${question.id}`)) continue;
+        if (marked && !marked.has(`${quiz.slug}/${question.id}`)) continue;
         if (term && question.id !== term && !question.text.includes(folded))
           continue;
         found.push({ quiz, question });
@@ -254,10 +254,13 @@ export class AdminQuestionService {
     };
   }
 
-  /** `slug/itemId` of every question an admin rewrote (a few hundred at most). */
-  private async editedKeys(): Promise<Set<string>> {
+  /**
+   * `slug/itemId` of every question an admin rewrote, or of every one put in
+   * its quiz from another ([added]); a few hundred at most.
+   */
+  private async changedKeys(added: boolean): Promise<Set<string>> {
     const rows = await this.prisma.catalogQuestionEdit.findMany({
-      where: { removed: false },
+      where: { removed: false, added },
       select: { slug: true, itemId: true },
     });
     return new Set(rows.map((r) => `${r.slug}/${r.itemId}`));
@@ -406,6 +409,10 @@ export class AdminQuestionService {
   ): NonNullable<QuestionView['edit']> {
     return {
       removed: row.removed,
+      added: row.added,
+      source: row.added
+        ? { quizId: row.sourceQuizId, itemId: row.sourceItemId }
+        : null,
       reason: row.reason,
       policyKept: row.policyKept,
       original: row.original,
@@ -467,11 +474,10 @@ export class AdminQuestionService {
     // A catalogue quiz whose folder left the files is retired with it.
     const file = this.files.entry(quiz.slug);
     if (!file) throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
-    const base =
+    const inFiles =
       itemId.length <= MAX_ITEM_ID
         ? file.doc.items.find((i) => i.id === itemId)
         : undefined;
-    if (!base) throw new NotFoundException(coded('QUESTION_NOT_FOUND'));
     const fileKept = this.files.kept(quiz.slug);
     const readersKept = fileKept[itemId]?.hits ?? [];
     const validate = (doc: unknown) =>
@@ -489,6 +495,10 @@ export class AdminQuestionService {
         where: { slug: quiz.slug },
       });
       const current = rows.find((r) => r.itemId === itemId) ?? null;
+      // A question put here from another quiz is its row alone.
+      const added = !inFiles && current?.added === true;
+      if (!inFiles && !added)
+        throw new NotFoundException(coded('QUESTION_NOT_FOUND'));
       // The others as the seed would apply them: an edit the files have since
       // taken the words of is set aside there, and must not block this change.
       const cheapCheck = (e: CatalogEntry, kept: PolicyKept[string]) =>
@@ -498,35 +508,73 @@ export class AdminQuestionService {
         });
       const seeded = chooseSeedEntry(
         file,
-        rows.filter((r) => r.itemId !== itemId).map(asEdit),
+        rows.filter((r) => r.itemId !== itemId).map(editOfRow),
         fileKept,
         cheapCheck,
       );
       if (seeded.problems.length) throw invalid(seeded.problems);
       const others = seeded.applied;
 
+      // The question before this change, and the document that names its pictures.
+      let base = inFiles;
+      let baseDoc = file.doc;
+      if (added) {
+        baseDoc = applyQuestionEdits(file, [...others, editOfRow(current)])
+          .entry.doc;
+        base = baseDoc.items.find((i) => i.id === itemId);
+      }
+      if (!base) throw new NotFoundException(coded('QUESTION_NOT_FOUND'));
+
       let next: QuestionEdit | null = null;
-      if (change.kind === 'remove') next = { itemId, removed: true };
-      if (change.kind === 'edit') {
-        const keptBefore = new Set([
-          ...readersKept,
-          ...(current && !current.removed ? current.policyKept : []),
-        ]);
-        const { item, signs } = this.editedItem(
-          file,
-          base,
-          change.item,
-          change.keep === true,
-          keptBefore,
-        );
-        // Written back as the files have it: the change is undone.
-        if (stableJson(item) !== stableJson(base))
+      if (added) {
+        // Taken out, it leaves no row; undone, it is as it was put here.
+        if (change.kind === 'restore')
           next = {
             itemId,
             removed: false,
-            item: toStoredItem(item, file.doc),
-            policyKept: signs.filter((k) => !readersKept.includes(k)),
+            added: true,
+            item: current.original,
+            policyKept: this.signsOf(file, current.original),
           };
+        if (change.kind === 'edit') {
+          const { item, signs } = this.editedItem(
+            file,
+            base,
+            change.item,
+            change.keep === true,
+            new Set(current.policyKept),
+          );
+          next = {
+            itemId,
+            removed: false,
+            added: true,
+            item: toStoredItem(item, baseDoc),
+            policyKept: signs,
+          };
+        }
+      } else {
+        if (change.kind === 'remove') next = { itemId, removed: true };
+        if (change.kind === 'edit') {
+          const keptBefore = new Set([
+            ...readersKept,
+            ...(current && !current.removed ? current.policyKept : []),
+          ]);
+          const { item, signs } = this.editedItem(
+            file,
+            base,
+            change.item,
+            change.keep === true,
+            keptBefore,
+          );
+          // Written back as the files have it: the change is undone.
+          if (stableJson(item) !== stableJson(base))
+            next = {
+              itemId,
+              removed: false,
+              item: toStoredItem(item, file.doc),
+              policyKept: signs.filter((k) => !readersKept.includes(k)),
+            };
+        }
       }
 
       const edits = next ? [...others, next] : others;
@@ -541,11 +589,14 @@ export class AdminQuestionService {
       if (next) {
         const data = {
           removed: next.removed,
+          added,
           item:
             next.item === undefined
               ? Prisma.DbNull
               : (next.item as Prisma.InputJsonValue),
-          original: toStoredItem(base, file.doc) as Prisma.InputJsonValue,
+          original: (added
+            ? current.original
+            : toStoredItem(base, file.doc)) as Prisma.InputJsonValue,
           policyKept: next.policyKept ?? [],
           reason:
             change.kind !== 'restore' ? change.reason?.trim() || null : null,
@@ -571,7 +622,7 @@ export class AdminQuestionService {
               entry.doc,
               catalogDocFields(entry),
             );
-      return { entry, row, version, before: current, next };
+      return { entry, row, version, before: current, next, base, added };
     }, CATALOG_TX);
 
     await this.audit.log({
@@ -593,13 +644,37 @@ export class AdminQuestionService {
           ? done.next.removed
             ? 'removed'
             : done.next.item
-          : 'files',
+          : done.added
+            ? 'removed'
+            : 'files',
       },
     });
     return {
-      question: await this.viewAfter(quiz, file, done.entry, base, done.row),
+      // An added question taken out is in no pack and no file: nothing is left to show.
+      question:
+        done.added && !done.next
+          ? null
+          : await this.viewAfter(quiz, file, done.entry, done.base, done.row),
       publishedVersion: done.version,
     };
+  }
+
+  /** The signs for a reader's judgement on a question, as `policyKey` writes them. */
+  private signsOf(file: CatalogEntry, stored: unknown): string[] {
+    const result = checkContent(
+      {
+        doc: { ...file.doc, items: [stored as Item] },
+        quranic: isQuranicCategory(file.file.category, file.file.subcategory),
+      },
+      quranIndex(),
+    );
+    return [
+      ...new Set(
+        result.review
+          .filter((h) => !AYAH_FAULTS.includes(h.code))
+          .map(policyKey),
+      ),
+    ];
   }
 
   /**
@@ -665,8 +740,9 @@ export class AdminQuestionService {
   ): Promise<QuestionView> {
     const index = entry.doc.items.findIndex((i) => i.id === base.id);
     const item = index >= 0 ? entry.doc.items[index] : base;
+    // A question taken out names its pictures as the files do.
     const [pictures] = await this.picturesFor([
-      { item, media: file.doc.media },
+      { item, media: index >= 0 ? entry.doc.media : file.doc.media },
     ]);
     return {
       quizId: quiz.id,

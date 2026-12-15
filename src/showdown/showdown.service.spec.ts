@@ -110,6 +110,15 @@ describe('ShowdownService.enqueue', () => {
       { status: 'DRAFT', format: 'MULTIPLE_CHOICE', itemCount: 5 },
     ],
     ['an unsupported format', { status: 'LAB', format: 'GRID', itemCount: 5 }],
+    [
+      'premium',
+      {
+        status: 'LAB',
+        format: 'MULTIPLE_CHOICE',
+        itemCount: 5,
+        isPremium: true,
+      },
+    ],
   ])('refuses a requested quiz that is %s', async (_l, quiz) => {
     const k = setup();
     k.prisma.quiz.findUnique.mockResolvedValue(quiz);

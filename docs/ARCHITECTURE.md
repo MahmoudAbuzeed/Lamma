@@ -85,6 +85,18 @@ apart from the one file that reads the Quran text; it is not ported: the app rea
   (`/admin/questions`): each change is a `CatalogQuestionEdit` row that publishes the quiz's next
   version and that the seed applies over the files, under one advisory lock per slug
   (`src/catalog/catalog-publish.ts`, `src/catalog/question-edits.ts`).
+  `POST /admin/questions/transfer` copies or moves questions between Lamma's own packs
+  (`admin-question-transfer.service.ts`), all in one transaction. In a catalogue quiz a question
+  that came from elsewhere is a row too (`added`, with where it came from): the seed puts it
+  after the file's questions, in the order of its id, and its pictures are named by asset id and
+  given a media reference of their own in the published document. A pack made as «لمّة» changes
+  in its draft, read under a lock on its row, and is published from the editor.
+  Any quiz can be marked premium (`PUT /admin/quizzes/:id/premium`, `Quiz.isPremium`; the seed
+  never writes the column). A premium pack is listed like any other and played with the
+  `premiumPacks` capability: the quiz read answers `locked` with no document, solo plays and
+  checks answer `PREMIUM_REQUIRED` (`QuizService.assertPremiumAccess`), and a room plays it when
+  its host holds the capability (`MatchEngine.start`). Whatever picks a quiz for the player
+  (Daily, random, AI packs, Showdown) leaves premium packs out.
   `GET /admin/content/stats` counts the content from the published versions (catalogue by
   category, topic, level, language, format and answer type; the quizzes outside it by source and
   status), adding up in `src/admin/content/content-stats.ts` (pure). Both it and the question

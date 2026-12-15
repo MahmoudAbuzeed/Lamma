@@ -218,6 +218,11 @@ export class RoomService {
     return merged;
   }
 
+  /** A premium pack plays in a room whose host's plan has `premiumPacks`. */
+  hostHasPremiumPacks(hostId: string): Promise<boolean> {
+    return this.entitlements.has(hostId, 'premiumPacks');
+  }
+
   async connectedSet(roomId: string): Promise<Set<string>> {
     return new Set(
       await this.redis.client.smembers(`room:${roomId}:connected`),

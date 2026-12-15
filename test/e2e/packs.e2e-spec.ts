@@ -47,6 +47,7 @@ const PACK_QUIZ_KEYS = [
   'difficulty',
   'status',
   'publishedVersion',
+  'isPremium',
   'itemCount',
   'drawCount',
   'estimatedSeconds',

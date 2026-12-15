@@ -17,7 +17,8 @@ export type CapabilityKey =
   | 'unlimitedAiDrafts'
   | 'creatorAnalytics'
   | 'customHostVoice'
-  | 'earlyEvents';
+  | 'earlyEvents'
+  | 'premiumPacks';
 
 export interface CapabilityDef {
   key: CapabilityKey;
@@ -73,6 +74,13 @@ export const CAPABILITY_CATALOG: CapabilityDef[] = [
     labelAr: 'وصول مبكر للفعاليات',
     description: 'Join seasonal events before everyone else.',
     descriptionAr: 'انضم إلى الفعاليات الموسمية قبل الجميع.',
+  },
+  {
+    key: 'premiumPacks',
+    label: 'Premium packs',
+    labelAr: 'الباقات المميزة',
+    description: 'Play the packs marked premium, alone and as a room host.',
+    descriptionAr: 'العب الباقات المميزة، وحدك أو كمضيف غرفة.',
   },
 ];
 export const CAPABILITY_KEYS: CapabilityKey[] = CAPABILITY_CATALOG.map(
@@ -158,6 +166,7 @@ export const PLANS: PlanConfig[] = [
       creatorAnalytics: false,
       customHostVoice: false,
       earlyEvents: false,
+      premiumPacks: false,
     },
   },
   {
@@ -165,9 +174,9 @@ export const PLANS: PlanConfig[] = [
     name: 'Pro',
     nameAr: 'برو',
     description:
-      'Bigger rooms, HD video, unlimited AI drafts, creator analytics.',
+      'Bigger rooms, HD video, unlimited AI drafts, creator analytics, premium packs.',
     descriptionAr:
-      'غرف أكبر، فيديو HD، مسودات ذكاء اصطناعي بلا حدود، وتحليلات للمبدعين.',
+      'غرف أكبر، فيديو HD، مسودات ذكاء اصطناعي بلا حدود، تحليلات للمبدعين، والباقات المميزة.',
     price: 79,
     annualPrice: 790,
     // Only what is enforced today: a capability joins the list when it does something.
@@ -176,12 +185,14 @@ export const PLANS: PlanConfig[] = [
       'HD video',
       'Unlimited AI drafts',
       'Creator analytics',
+      'Premium packs',
     ],
     featuresAr: [
       'غرف بلا حد لعدد اللاعبين',
       'فيديو HD',
       'مسودات ذكاء اصطناعي بلا حدود',
       'تحليلات المبدعين',
+      'الباقات المميزة',
     ],
     limits: {
       maxPlayers: null,
@@ -193,6 +204,7 @@ export const PLANS: PlanConfig[] = [
       creatorAnalytics: true,
       customHostVoice: true,
       earlyEvents: true,
+      premiumPacks: true,
     },
     providerKeys: {
       PAYMOB: {

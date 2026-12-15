@@ -14,10 +14,12 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { AdminGuard } from '../../common/guards/admin.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { AdminQuestionService } from './admin-question.service';
+import { AdminQuestionTransferService } from './admin-question-transfer.service';
 import {
   AdminQuestionEditDto,
   AdminQuestionRemoveDto,
   AdminQuestionSearchQuery,
+  AdminQuestionTransferDto,
 } from './dto/admin-question.dto';
 
 @ApiTags('admin')
@@ -25,7 +27,10 @@ import {
 @UseGuards(AdminGuard)
 @Controller('admin/questions')
 export class AdminQuestionController {
-  constructor(private readonly questions: AdminQuestionService) {}
+  constructor(
+    private readonly questions: AdminQuestionService,
+    private readonly transfers: AdminQuestionTransferService,
+  ) {}
 
   @Get()
   @ApiOperation({
@@ -34,6 +39,19 @@ export class AdminQuestionController {
   })
   search(@Query() q: AdminQuestionSearchQuery) {
     return this.questions.search(q);
+  }
+
+  @Post('transfer')
+  @HttpCode(200)
+  @ApiOperation({
+    summary:
+      "Copy or move questions into another of Lamma's packs: a catalogue quiz publishes its next version, a pack made as «لمّة» takes them in its draft",
+  })
+  transfer(
+    @CurrentUser('id') adminId: string,
+    @Body() dto: AdminQuestionTransferDto,
+  ) {
+    return this.transfers.transfer(adminId, dto);
   }
 
   @Put(':quizId/:itemId')
@@ -52,7 +70,8 @@ export class AdminQuestionController {
 
   @Delete(':quizId/:itemId')
   @ApiOperation({
-    summary: 'Take a catalogue question out; players are no longer dealt it',
+    summary:
+      'Take a catalogue question out; players are no longer dealt it (one that was added leaves for good: `question` is null)',
   })
   remove(
     @CurrentUser('id') adminId: string,

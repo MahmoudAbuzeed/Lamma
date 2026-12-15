@@ -2,6 +2,7 @@ import { PickType, QuizFormat, QuizStatus } from '@prisma/client';
 import { Transform, Type } from 'class-transformer';
 import {
   IsArray,
+  IsBoolean,
   IsEnum,
   IsIn,
   IsInt,
@@ -60,6 +61,14 @@ export class AdminQuizListQuery {
   @IsUUID()
   authorId?: string;
 
+  /** `true`: only premium packs; `false`: only the others. */
+  @IsOptional()
+  @Transform(({ value }: { value: unknown }) =>
+    value === 'true' ? true : value === 'false' ? false : value,
+  )
+  @IsBoolean()
+  premium?: boolean;
+
   /** Matches the title. */
   @IsOptional()
   @IsString()
@@ -97,6 +106,12 @@ export class AdminPublishDto {
   /** LAB lists it; a pick lists it and marks it; UNLISTED plays by link only; PRIVATE plays in its author's rooms. */
   @IsIn(ADMIN_PUBLISH_STATUSES)
   status: AdminPublishStatus;
+}
+
+export class AdminPremiumDto {
+  /** true: only a plan with `premiumPacks` plays it; false: everyone does. */
+  @IsBoolean()
+  premium: boolean;
 }
 
 export class AdminPickDto {

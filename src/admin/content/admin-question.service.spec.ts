@@ -234,7 +234,7 @@ describe('AdminQuestionService', () => {
         item: church,
         keep: true,
       });
-      expect(kept.question.edit?.policyKept).toEqual(['other_religion:كنيسة']);
+      expect(kept.question!.edit?.policyKept).toEqual(['other_religion:كنيسة']);
     });
 
     it('is refused when the bank would no longer seed', async () => {
@@ -259,7 +259,7 @@ describe('AdminQuestionService', () => {
         },
       ];
       const res = await svc.edit('a', 'quiz-1', 'q5', { item: ITEMS[5] });
-      expect(res.question.edit).toBeNull();
+      expect(res.question!.edit).toBeNull();
       expect(prisma.catalogQuestionEdit.delete).toHaveBeenCalledWith({
         where: { id: 'edit-9' },
       });
@@ -292,6 +292,88 @@ describe('AdminQuestionService', () => {
         .update.doc;
       const none = await svc.restore('a', 'quiz-1', 'q7');
       expect(none.publishedVersion).toBeNull();
+    });
+  });
+
+  describe('a question put here from another quiz', () => {
+    const put = question(90, 'سؤال جاء من باقة أخرى؟');
+    const row = (over: Record<string, unknown> = {}) => ({
+      id: 'row-a',
+      itemId: 'zz1',
+      removed: false,
+      added: true,
+      item: { ...put, id: 'zz1' },
+      original: { ...put, id: 'zz1' },
+      policyKept: [],
+      sourceQuizId: 'quiz-9',
+      sourceItemId: 'q90',
+      ...over,
+    });
+
+    it('is rewritten in its row, which stays an added one', async () => {
+      rows = [row()];
+      const res = await svc.edit('admin', 'quiz-1', 'zz1', {
+        item: { ...put, prompt: { kind: 'text', text: 'سؤال أوضح؟' } },
+      });
+      expect(res.question).toMatchObject({
+        index: ITEMS.length,
+        item: { id: 'zz1', prompt: { text: 'سؤال أوضح؟' } },
+        edit: { added: true, removed: false },
+      });
+      const upsert = (prisma.catalogQuestionEdit.upsert as jest.Mock).mock
+        .calls[0][0];
+      expect(upsert.update).toMatchObject({
+        added: true,
+        removed: false,
+        original: { ...put, id: 'zz1' },
+      });
+      expect(upsert.update.item.prompt.text).toBe('سؤال أوضح؟');
+      // Written back as it was put here, it is still its row: the files have no such question.
+      (prisma.catalogQuestionEdit.upsert as jest.Mock).mockClear();
+      await svc.edit('admin', 'quiz-1', 'zz1', { item: put });
+      expect(prisma.catalogQuestionEdit.upsert).toHaveBeenCalled();
+      expect(prisma.catalogQuestionEdit.delete).not.toHaveBeenCalled();
+    });
+
+    it('taken out, leaves with its row and nothing to show', async () => {
+      rows = [row()];
+      const res = await svc.remove('admin', 'quiz-1', 'zz1', 'not here');
+      expect(res.question).toBeNull();
+      expect(prisma.catalogQuestionEdit.delete).toHaveBeenCalledWith({
+        where: { id: 'row-a' },
+      });
+      expect(prisma.catalogQuestionEdit.upsert).not.toHaveBeenCalled();
+      const doc = (prisma.quizVersion.upsert as jest.Mock).mock.calls[0][0]
+        .update.doc;
+      expect(doc.items).toHaveLength(ITEMS.length);
+      expect(audit.log.mock.calls[0][0].metadata).toMatchObject({
+        itemId: 'zz1',
+        after: 'removed',
+      });
+    });
+
+    it('undone, is as it was when it was put here', async () => {
+      rows = [
+        row({
+          item: { ...put, id: 'zz1', prompt: { kind: 'text', text: 'معدّل؟' } },
+        }),
+      ];
+      const res = await svc.restore('admin', 'quiz-1', 'zz1');
+      expect(res.question).toMatchObject({
+        item: { id: 'zz1', prompt: put.prompt },
+        edit: { added: true },
+      });
+      expect(
+        (prisma.catalogQuestionEdit.upsert as jest.Mock).mock.calls[0][0].update
+          .item,
+      ).toEqual({ ...put, id: 'zz1' });
+    });
+
+    it('is not found once its row is gone', async () => {
+      rows = [];
+      expect((await code(svc.remove('a', 'quiz-1', 'zz1')))[1]).toBe(
+        'QUESTION_NOT_FOUND',
+      );
     });
   });
 
@@ -382,6 +464,43 @@ describe('AdminQuestionService', () => {
         total: 0,
       });
       expect(prisma.$queryRaw).not.toHaveBeenCalled();
+    });
+
+    it('lists only the questions put in their quiz from another', async () => {
+      const items = [...ITEMS, { ...question(90), id: 'zz1' }];
+      serve(items);
+      (prisma.catalogQuestionEdit.findMany as jest.Mock)
+        .mockResolvedValueOnce([{ slug: SLUG, itemId: 'zz1' }])
+        .mockResolvedValueOnce([
+          {
+            slug: SLUG,
+            itemId: 'zz1',
+            removed: false,
+            added: true,
+            item: items[32],
+            original: items[32],
+            policyKept: [],
+            reason: null,
+            sourceQuizId: 'quiz-9',
+            sourceItemId: 'q90',
+            updatedAt: new Date(),
+            editedBy: null,
+          },
+        ]);
+      const res = await svc.search({ state: 'added' });
+      expect(res.total).toBe(1);
+      expect(
+        (prisma.catalogQuestionEdit.findMany as jest.Mock).mock.calls[0][0]
+          .where,
+      ).toEqual({ removed: false, added: true });
+      expect(res.items[0]).toMatchObject({
+        item: { id: 'zz1' },
+        edit: {
+          added: true,
+          source: { quizId: 'quiz-9', itemId: 'q90' },
+          setAside: false,
+        },
+      });
     });
 
     it('filters removed questions by quiz, level and words', async () => {

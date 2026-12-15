@@ -400,6 +400,7 @@ describe('community (e2e)', () => {
           'drawCount',
           'format',
           'id',
+          'isPremium',
           'itemCount',
           'lang',
           'plays',

@@ -248,7 +248,12 @@ export class AdminOpsService {
     this.assertFuture(day);
     const quiz = await this.prisma.quiz.findUnique({
       where: { id: quizId },
-      select: { id: true, status: true, publishedVersion: true },
+      select: {
+        id: true,
+        status: true,
+        publishedVersion: true,
+        isPremium: true,
+      },
     });
     if (
       !quiz ||
@@ -256,6 +261,8 @@ export class AdminOpsService {
       !['LAB', 'CURATOR_PICK', 'EDITOR_PICK', 'FEATURED'].includes(quiz.status)
     )
       throw new BadRequestException(coded('QUIZ_NOT_LISTED'));
+    if (quiz.isPremium)
+      throw new BadRequestException(coded('DAILY_NOT_PREMIUM'));
     const mode = modeId
       ? await this.prisma.mode.findUnique({
           where: { id: modeId },
