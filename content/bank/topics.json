@@ -1225,6 +1225,14 @@
         "turkish": "Turkish series loved in the Arab world: Noor, Hareem Al Sultan, Ertugrul, Wadi Al Dheab",
         "fantasy": "The Walking Dead, The Witcher, Vikings, Supernatural, Doctor Who",
         "animated": "The Simpsons, Family Guy, SpongeBob, Rick and Morty, Avatar: The Last Airbender"
+      },
+      "policy": true,
+      "exclude": {
+        "q653f60079e88": "Identifies the Dothraki religious center by its sacred status, making the non-Islamic religious role the question subject. Initial policy reader3 and independent specialist21 reject it; this is not a plain geographical property question.",
+        "qb52bbf7259c2": "A wrong option names Sleipnir, the horse of Norse mythology. Initial policy reader5 and independent specialist21 confirm the literal mythology referent; ordinary fictional horse names elsewhere remain permitted.",
+        "qb9655b093089": "Identifies a faith-specific angel in Supernatural rather than Islam's own telling. Initial policy reader5 and independent specialist21 confirm the non-Islamic angel-lore subject.",
+        "q243c1cff3881": "Asks for the actor playing Crowley as king of demons in the show's Hell lore, a non-Islamic faith/mythology subject. Initial policy reader5 and independent specialist21 confirm the specific role; ordinary franchise metadata remains permitted.",
+        "qd68bea8e6e73": "A wrong answer option is a non-Islamic priestess. Independent bounded policy reader21 confirms the clergy-option rule applies consistently even though the correct answer is an ordinary translator job."
       }
     },
     {

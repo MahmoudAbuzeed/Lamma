@@ -927,6 +927,22 @@
     "qdff216f91fba": {"hits":["other_religion:كاتدرائيات","other_religion:كاتدرائية"],"why":"a city in Spain"}
   },
   "topic-world-series": {
+    "q01754a1e0d32": {"hits": ["other_feast:هولي"], "why": "a character name"},
+    "q1d0bbcc50df7": {"hits": ["other_god:أسطورة"], "why": "the show title"},
+    "q2320f22258f9": {"hits": ["other_god:أسطورة"], "why": "the show title"},
+    "q34b9f8796cfb": {"hits": ["other_feast:هولي"], "why": "a character name"},
+    "q3a1f55eda0d7": {"hits": ["other_god:أسطورة"], "why": "the show title"},
+    "q4803818c3ed2": {"hits": ["other_god:أسطورة"], "why": "the show title"},
+    "q5ba1f7e24e00": {"hits": ["other_religion:دير"], "why": "Dir is a prince's name"},
+    "q63792c025ec4": {"hits": ["other_god:آمون"], "why": "Amon is a human crime baron"},
+    "q71ed25eb9cc9": {"hits": ["other_god:أسطورة"], "why": "the show title"},
+    "q8177389aaefe": {"hits": ["other_god:أسطورة"], "why": "the show title"},
+    "q8c1552f16660": {"hits": ["other_scripture:أنجيل"], "why": "a character name, not scripture"},
+    "qa780d61612da": {"hits": ["other_god:أسطورة"], "why": "the show title"},
+    "qaf5cfa6e2235": {"hits": ["other_god:أسطورة"], "why": "the show title"},
+    "qcd2756066f2a": {"hits": ["other_feast:هولي"], "why": "Holly is a character name"},
+    "qee5e75619588": {"hits": ["other_feast:هولي", "other_feast:هولي"], "why": "a character name"},
+    "qf4684c8981d8": {"hits": ["other_god:آمون"], "why": "Lisa and Amon are human characters"},
     "q3f5ed9e0611d": {"hits":["other_religion:كاتدرائية"],"why":"a prison's name"},
     "qd68bea8e6e73": {"hits":["other_religion:الكاهنة"],"why":"a character's job"}
   },
