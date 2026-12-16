@@ -1605,7 +1605,8 @@
         "feasts": "Foods of Ramadan, the feasts and occasions across the Arab world",
         "spices": "Spices, herbs and ingredients of the Arab kitchen",
         "street-origins": "Street food and where famous Arab dishes come from"
-      }
+      },
+      "policy": true
     },
     {
       "slug": "topic-world-food",
@@ -1635,6 +1636,17 @@
         "produce": "Fruits, vegetables, grains and where they first grew",
         "drinks": "Coffee, tea, chocolate and other drinks: origins and kinds",
         "kitchen": "Cooking terms, tools and methods"
+      },
+      "policy": true,
+      "exclude": {
+        "qbb2791f8cb66": "Food policy: Food custom for Chinese Lunar New Year.",
+        "q037a0ff6a51e": "Food policy: Food custom for Mid-Autumn Festival.",
+        "q2e8b6d666dcd": "Food policy: Food custom for the Lantern Festival.",
+        "q6723ef93ddf5": "Food policy: Food custom for Chuseok.",
+        "qb2b11b5d3499": "Food policy: Food custom for Korean Lunar New Year.",
+        "q8fbed2b15de7": "Food policy: Food custom for Japanese New Year.",
+        "q993a3789448d": "Food policy: Easter and Christmas among choices.",
+        "q8ca505419b5c": "Food policy: Food custom for Sham El Nessim."
       }
     },
     {

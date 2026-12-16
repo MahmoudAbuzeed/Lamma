@@ -57,16 +57,17 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 63 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 38,154 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 37,596 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
 Three fresh worker contexts run in parallel. Arabic language's first pass and verified backup
-are complete; English's first pass and verified backup are complete, followed by
-`p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+are complete; English's first pass and verified backup are complete. World food and Arab
+food have passed local gates and their verified backup. Brands is next in `p1-queue.txt` order.
+Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the one applicable bank not yet live, the deficit is 39,654; its row is in
-`p1-all-topic-gaps-20261213.json`. Current totals: 57,824 bank questions, 58,799 catalogue items.
-These are file counts. Production readback for `3908ae2` has one admin removal in Asia
+Including the one applicable bank not yet live, the deficit is 39,096; its row is in
+`p1-all-topic-gaps-20261213.json`. Current totals: 58,382 bank questions, 59,357 catalogue items.
+These are file counts. Production readback for `187a290` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
 **In the catalogue (this commit):**
@@ -114,6 +115,7 @@ These are file counts. Production readback for `3908ae2` has one admin removal i
 | topic-world-literature | 1047 (276/271/500) | E+224, M+229 |
 | topic-arabic-language | 956 (276/349/331) | E+224, M+151, H+169 |
 | topic-english | 1332 (433/419/480) | E+67, M+81, H+20 |
+| topic-world-food (+ arab-food) | 1058 (277/316/465) | E+223, M+184, H+35 |
 
 **In progress:**
 
@@ -562,12 +564,12 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production release `3908ae2` is verified: 63 published banks, 56,883 questions, all matching
-its effective image catalogue, including Arabic language's 608 additions with every older
-ID retained. CI `49786760156` passed and deployment `49786835986` succeeded.
+Production release `187a290` is verified: 63 published banks, 57,823 questions, all matching
+its effective image catalogue, including English's 940 additions with every older
+ID retained. CI `49793998676` passed and deployment `49794078288` succeeded.
 Full application validation passed at `aec2313` (CI `49496910054`), with the isolated
 schema/client/build/seed refresh preserving all 63 banks.
-The release files contain 56,884 questions. Asia's one existing admin removal is preserved
+The release files contain 57,824 questions. Asia's one existing admin removal is preserved
 (442 easy in production versus 443 in its file); no other per-level difference was found.
 
 World literature's first pass is released and verified at 1,047 questions (276 easy / 271
@@ -595,6 +597,24 @@ context reading and three scoped repeat readings pass. The context reading retai
 Gordian-knot idiom and related history examples without changing their wording. No new
 policy approvals or pictures are needed. Policy reports 0 certain hits / 0 open, all 223
 catalogue tests pass, and isolated seed history and idempotence preserve all 63 banks.
-Its required archive has 519 critical files verified byte for byte. The next queued fold
-group is world food and Arab food; English's remaining phase-1 gaps are 67 easy / 81 medium
-/ 20 hard. Production remains verified at `3908ae2` until English's release.
+Its required archive has 519 critical files verified byte for byte. World food and Arab food
+follow English in the queue; English's remaining phase-1 gaps are 67 easy / 81 medium
+/ 20 hard. English is released and verified in production as `187a290`.
+
+The world-food fold reaches 1,058 questions (277 easy / 316 medium / 465 hard), adding 566
+IDs: 504 from 901 fresh drafts and 62 from older checked reserves. Checks drop 329 fresh
+drafts, repeats drop 53 and 15 are unusable; no fresh policy drops or reserves remain.
+Eight old questions explicitly about non-Islamic festivals are excluded: Chinese and Korean
+Lunar New Year, Mid-Autumn, Lantern Festival, Chuseok, Japanese New Year, Easter/Christmas
+choices and Sham El Nessim. All 492 other published IDs survive, with 29 difficulty-only
+moves (13 easy-to-hard / 16 hard-to-medium). One old Buuz explanation mentioning Mongolian
+New Year is omitted; its dish-country question and choices stay. No other old content changes.
+All four older cooking-tool approvals remain unchanged. The 47 single-write traces, nine
+blind audits, 14 full policy readings, two bounded context readings (20 complete MCQs) and
+13 scoped repeat readings pass. No new policy approvals or pictures are needed. Media build
+has 0 failures, policy reports 0 certain hits / 0 open and all 223 catalogue tests pass.
+Isolated seed history and idempotence preserve all 63 banks. Its required archive has 663
+critical files verified byte for byte. Continue the queue with brands. The remaining phase-1
+gaps are 223 easy / 184 medium / 35 hard. Production remains verified at `187a290` until the
+food release. New picture
+candidates remain on the later image track.
