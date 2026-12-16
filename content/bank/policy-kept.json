@@ -1,4 +1,9 @@
 {
+  "topic-anime": {
+    "q033464fe1307": {"hits": ["other_religion:الكنيسة"], "why": "church is an incidental setting"},
+    "q05ceeb68a4c8": {"hits": ["other_religion:كنيسة"], "why": "church is only a location"},
+    "q4889fb1996d7": {"hits": ["other_feast:هولي"], "why": "a character name in the options"}
+  },
   "topic-egyptian-cinema": {
     "q2917db7a5b4a": {"hits": ["other_religion:الدير", "other_religion:دير"], "why": "The options are archaeological place names"},
     "q8a2b7422aecf": {"hits": ["other_god:الأسطورة"], "why": "series title, not a deity"},

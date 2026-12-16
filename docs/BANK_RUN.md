@@ -57,15 +57,15 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 63 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 42,496 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 41,753 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. World music and its fold group's first pass is complete;
-resume with anime, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. Anime's first pass is complete;
+resume with video games, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the one applicable bank not yet live, the deficit is 43,996; its row is in
-`p1-all-topic-gaps-20261213.json`. Current totals: 53,482 bank questions, 54,457 catalogue items.
-These are file counts. Production readback for `39368e1` has one admin removal in Asia
+Including the one applicable bank not yet live, the deficit is 43,253; its row is in
+`p1-all-topic-gaps-20261213.json`. Current totals: 54,225 bank questions, 55,200 catalogue items.
+These are file counts. Production readback for `0a5381c` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
 **In the catalogue (this commit):**
@@ -107,6 +107,7 @@ These are file counts. Production readback for `39368e1` has one admin removal i
 | topic-film-series | 1443 (500/443/500) | M+57 |
 | topic-world-series | 1384 (474/430/480) | E+26, M+70, H+20 |
 | topic-world-music (+ tarab, arabic-songs) | 1037 (332/327/378) | E+168, M+173, H+122 |
+| topic-anime | 1130 (317/366/447) | E+183, M+134, H+53 |
 
 **In progress:**
 
@@ -367,8 +368,25 @@ These are file counts. Production readback for `39368e1` has one admin removal i
   certain/open hits, all 223 catalogue tests pass, and isolated seed preserves all previous
   published versions and 63 bank identities; reseeding changes nothing. Top-ups of
   168 easy, 173 medium and 122 hard remain.
-- **The phase-1 queue continues with** `topic-anime`, then the remaining fold groups and
-  their missing writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
+- **Anime:** first pass reaches 1,130 (317/366/447), adding 775 questions and explicitly
+  excluding 32 older deity, mythology and religious-art subjects, for a net gain of 743.
+  From 1,399 fresh drafts, checks drop 465, repeats 85, unusable format 21 and policy
+  filters 53 (49 reader decisions and four automatic name matches). No reserves remain.
+  All 355 other published IDs stay, with 13 level calibrations, one reviewed explanation
+  omission and no other changes. Three new explanations are omitted, including one that
+  confused Shinigami with Shikigami. Sixteen full policy readings and two independent
+  readings of 127 flagged/related MCQs distinguish ordinary techniques, human names,
+  fictional comets and fighter roles from actual deity roles and deity-centered works.
+  Official work profiles, publisher descriptions and archived production notes support
+  the specific exclusions. Three policy approvals are added without changing any older
+  record. All 24 final writer traces and 15 fresh blind-order audits pass; one failed
+  blind attempt is archived and replaced fresh. Nine scoped repeat readings and one
+  follow-up reading are complete. No pictures or fixed quizzes change. Policy scan has
+  zero certain/open hits, all 223 catalogue tests pass, and isolated seed preserves all
+  previous published versions and 63 bank identities; reseeding changes nothing.
+  Top-ups of 183 easy, 134 medium and 53 hard remain.
+- **The phase-1 queue continues with** `topic-video-games`, then the remaining fold groups
+  and their missing writer briefs in `p1-queue.txt`. Writer round numbers are separate from phase numbers.
   No further writer group starts until the preceding group passes its topic gates and backup.
 
 **Not started:** every other live topic. Each has its phase-1 writer briefs prepared (about 24
@@ -538,13 +556,13 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production release `39368e1` is verified: 63 published banks, 52,944 questions, all matching
-its effective image catalogue, including world series' 1,014 additions and five explicit
-policy removals. CI `49562151128` passed and deployment
-`49562263682` succeeded. Full application validation passed at `aec2313` (CI `49496910054`),
+Production release `0a5381c` is verified: 63 published banks, 53,481 questions, all matching
+its effective image catalogue, including world music's 541 additions and four explicit
+policy removals. CI `49735239624` passed and deployment
+`49735307663` succeeded. Full application validation passed at `aec2313` (CI `49496910054`),
 with the isolated schema/client/build/seed refresh preserving all 63 banks.
-The release files contain 52,945 questions. Asia's one existing admin removal is preserved
+The release files contain 53,482 questions. Asia's one existing admin removal is preserved
 (442 easy in production versus 443 in its file); no other per-level difference was found.
 
-World music adds a net 537 in the current files. Confirm its release verifier before
-claiming those changes are live.
+Anime adds a net 743 in the current files. Confirm its release verifier before claiming
+those changes are live.
