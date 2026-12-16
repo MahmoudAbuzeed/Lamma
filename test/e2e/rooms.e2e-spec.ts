@@ -327,13 +327,15 @@ describe('rooms (e2e)', () => {
 
     it('still finds a room made before codes were digits', async () => {
       const room = (await create(host, { title: 'Old code' })).body.room;
+      // A letter code as rooms had them, new on every run (the database outlives one).
+      const old = `X${randomUUID().replace(/-/g, '').slice(0, 5).toUpperCase()}`;
       await t.prisma.room.update({
         where: { id: room.id },
-        data: { code: 'XQ9BU4' },
+        data: { code: old },
       });
-      const res = await client(t).get('/rooms/code/xq9bu4');
+      const res = await client(t).get(`/rooms/code/${old.toLowerCase()}`);
       expect(res.status).toBe(200);
-      expect(res.body.room).toMatchObject({ id: room.id, code: 'XQ9BU4' });
+      expect(res.body.room).toMatchObject({ id: room.id, code: old });
     });
   });
 
