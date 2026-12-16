@@ -65,13 +65,13 @@ food have passed local gates and their verified backup. The brands first pass an
 backup are complete; the cars and money first passes and verified backups are complete.
 Strange facts and riddles and math have passed local gates and their verified backups.
 Ramadan and feasts and the Quran have passed local gates and their verified backups.
-Seerah follows in `p1-queue.txt` order.
+Seerah is running next in `p1-queue.txt` order.
 Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
 Including the one applicable bank not yet live, the deficit is 34,913; its row is in
 `p1-all-topic-gaps-20261213.json`. Current totals: 62,565 bank questions, 63,540 catalogue items.
-These are file counts. Production readback for `83e9111` has one admin removal in Asia
+These are file counts. Production readback for `ee5c8dd` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
 **In the catalogue (this commit):**
@@ -575,12 +575,12 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production release `83e9111` is verified: 63 published banks, 62,034 questions, all matching
-its effective image catalogue, including Ramadan and feasts' 291 additions with all 376
-earlier IDs retained. CI `49881177687` passed and deployment `49881282139` succeeded.
+Production release `ee5c8dd` is verified: 63 published banks, 62,564 questions, all matching
+its effective image catalogue, including the Quran bank's 530 additions with all 394
+earlier IDs retained. CI `49891844777` passed and deployment `49891944485` succeeded.
 Full application validation passed at `aec2313` (CI `49496910054`), with the isolated
 schema/client/build/seed refresh preserving all 63 banks.
-The release files contain 62,035 questions. Asia's one existing admin removal is preserved
+The release files contain 62,565 questions. Asia's one existing admin removal is preserved
 (442 easy in production versus 443 in its file); no other per-level difference was found.
 
 World literature's first pass is released and verified at 1,047 questions (276 easy / 271
@@ -743,5 +743,22 @@ attempts are archived and replaced in fresh contexts. The canonical Quran checks
 unchanged before writing, after writing, after strict review and after all local gates.
 Policy reports 0 certain hits / 0 open, all 223 catalogue tests pass, and isolated seed
 history and idempotence preserve all 63 banks. No new images. Its required archive has 658
-critical files verified byte for byte. Release is pending; Seerah follows. Remaining phase-1
-gaps: 294 easy / 177 medium / 105 hard.
+critical files verified byte for byte. It is released and verified in production as `ee5c8dd`.
+Remaining phase-1 gaps: 294 easy / 177 medium / 105 hard.
+
+Seerah reaches 866 questions (233 easy / 243 medium / 390 hard), adding 516 IDs: 515 from
+984 fresh drafts and one previously checked reserve. Blind checks drop 235, strict-source
+readings filter 48, repeats drop 175 and 11 are unusable. One published question is explicitly
+excluded because its wrong choices imitate the Prophet’s invitation to Heraclius; all 350
+other published IDs remain. There are 22 difficulty-only moves (21 hard-to-medium / one
+easy-to-hard), with no old explanation removals or other edits. Fresh 34-item and 19-item
+context readings distinguish authentic Quran excerpts, ordinary reward descriptions, familiar
+dhikr and building history from invented sacred dialogue. All nine canonical approvals stay
+unchanged. Three additive approvals cover plain seal inscriptions, an ordinary historical
+person option and names of an Islamic day. All 24 single-write traces, ten blind audits,
+12 strict readings, 12 full policy readings and eight scoped repeat readings pass. Two invalid
+writer attempts are archived and retried in fresh contexts. The canonical Quran checksum is
+unchanged throughout. Policy reports 0 certain hits / 0 open, all 223 catalogue tests pass,
+and isolated seed history and idempotence preserve all 63 banks. No new images. Validated
+locally; its required archive has 636 critical files verified byte for byte. Production
+release follows. Remaining phase-1 gaps: 267 easy / 257 medium / 110 hard.

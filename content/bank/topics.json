@@ -1904,6 +1904,10 @@
         "companions": "The companions: nicknames, firsts and famous deeds",
         "treaties": "The treaty of Hudaybiyyah, the letters to kings, the conquest of Makkah",
         "last-years": "The Farewell Pilgrimage and the last year: dates and well-known events"
+      },
+      "policy": true,
+      "exclude": {
+        "q755146ce80fe": "Invented variants of the Prophet’s invitation to Heraclius are presented as possible sacred speech; independently rejected in focused P14 and final P15."
       }
     },
     {

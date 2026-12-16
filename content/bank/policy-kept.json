@@ -722,6 +722,9 @@
     "qc9dafcc0c470": {"hits":["other_religion:دير"],"why":"where a mountain stands; Prophet Musa's mountain"}
   },
   "topic-seerah": {
+    "qcd828682ad6e": {"hits": ["ayah_mixed_choices:"], "why": "Choices are possible seal inscriptions."},
+    "qcf9b05bab195": {"hits": ["other_religion:الراهب"], "why": "a historical person’s nickname"},
+    "qeb920d9a980f": {"hits": ["ayah_mixed_choices:"], "why": "Choices are names for an Islamic day."},
     "q0f45665acf9d": {"hits":["other_religion:يهودية"],"why":"a tribe in the Khandaq history"},
     "q25d476905e22": {"hits":["other_religion:اليهود"],"why":"a historical treaty term"},
     "q3fba84d90c72": {"hits":["other_religion:اليهودي"],"why":"a person in seerah history"},
