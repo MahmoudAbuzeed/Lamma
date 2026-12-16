@@ -157,6 +157,32 @@ describe('AppLinkService', () => {
       );
     });
 
+    it('gives Android an intent link to the package, with the Play link to fall back on', async () => {
+      const db = { room: ROOM, invite: INVITE };
+      const page = await make(
+        {
+          ANDROID_PACKAGE_NAME: 'app.lamma.lammah',
+          PLAY_STORE_URL:
+            'https://play.google.com/store/apps/details?id=app.lamma.lammah',
+        },
+        db,
+      ).invitePage('r', 'ABC123', 'inv_9', 'en');
+      expect(page.html).toContain('href="lamma://r/ABC123?i=inv_9"');
+      expect(page.html).toContain(
+        'data-android="intent://r/ABC123?i=inv_9#Intent;scheme=lamma;package=app.lamma.lammah;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dapp.lamma.lammah;end"',
+      );
+      expect(page.html).toContain('/Android/i.test(navigator.userAgent)');
+      const bare = await make({}, db).invitePage('r', 'ABC123', 'inv_9', 'en');
+      expect(bare.html).not.toContain('data-android="');
+      const friend = await make(
+        { ANDROID_PACKAGE_NAME: 'app.lamma.lammah' },
+        { invite: { ...INVITE, kind: 'FRIEND' } },
+      ).invitePage('f', 'FRIEND1', undefined, 'en');
+      expect(friend.html).toContain(
+        'data-android="intent://f/FRIEND1#Intent;scheme=lamma;package=app.lamma.lammah;end"',
+      );
+    });
+
     it('reads fusha for a Gulf browser and English for any other language', async () => {
       const db = { room: ROOM, invite: INVITE };
       const msa = await make({}, db).invitePage('r', 'ABC123', 'inv', 'ar-SA');

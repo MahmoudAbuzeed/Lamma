@@ -87,6 +87,10 @@ describe('app links (e2e)', () => {
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toMatch(/^text\/html/);
     expect(res.text).toContain(`href="lamma://r/${r.code}?i=${r.invite}"`);
+    // Chrome on Android gets an intent naming the package instead.
+    expect(res.text).toContain(
+      `data-android="intent://r/${r.code}?i=${r.invite}#Intent;scheme=lamma;package=app.lamma.lammah;`,
+    );
     expect(res.text).toContain('dir="rtl"');
     expect(res.text).toContain('Salma عزمك على لمّة');
     expect(res.text).toContain('الروم: Thursday night');

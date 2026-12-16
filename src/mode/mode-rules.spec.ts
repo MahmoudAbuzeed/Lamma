@@ -70,7 +70,12 @@ describe('mergeRules', () => {
       hostPlays: false,
       uniquePicks: true,
       reviewSeconds: 120,
-      finale: { enabled: true, voteSeconds: 15, wagerSeconds: 20 },
+      finale: {
+        enabled: true,
+        voteSeconds: 15,
+        wagerSeconds: 20,
+        bets: [0, 10, 20],
+      },
     });
     const r = mergeRules({
       party: { enabled: true, finale: { voteSeconds: 5 } },
@@ -80,7 +85,12 @@ describe('mergeRules', () => {
       hostPlays: false,
       uniquePicks: true,
       reviewSeconds: 120,
-      finale: { enabled: true, voteSeconds: 5, wagerSeconds: 20 },
+      finale: {
+        enabled: true,
+        voteSeconds: 5,
+        wagerSeconds: 20,
+        bets: [0, 10, 20],
+      },
     });
   });
 

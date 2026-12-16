@@ -285,6 +285,14 @@ export class ListQuizzesQuery {
   @IsBoolean()
   premium?: boolean;
 
+  /** `true`: only question banks (topics); `false`: only quizzes played whole; both when absent. */
+  @IsOptional()
+  @Transform(({ value }: { value: unknown }) =>
+    value === 'true' ? true : value === 'false' ? false : value,
+  )
+  @IsBoolean()
+  bank?: boolean;
+
   @IsOptional()
   @IsString()
   cursor?: string;

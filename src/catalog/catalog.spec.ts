@@ -238,8 +238,27 @@ describe('catalogue', () => {
     renditions(catalogAssetId('flat', 'p2'));
     expect(problems()).toEqual([
       'flat: a party pack needs items of mixed difficulty',
-      'flat: a party pack keeps at least half its items without a picture',
+      'flat: a party pack keeps at least half its items without a picture, or is all pictures',
     ]);
+  });
+
+  it('accepts a party pack where every question is a picture', () => {
+    write(
+      'pictures',
+      quiz({
+        doc: {
+          ...quiz().doc,
+          items: [typed('a', 'EASY', 'p1'), typed('b', 'HARD', 'p2')],
+        },
+      }),
+      [
+        { id: 'p1', source: 'https://x', license: 'CC0' },
+        { id: 'p2', source: 'https://y', license: 'CC0' },
+      ],
+    );
+    renditions(catalogAssetId('pictures', 'p1'));
+    renditions(catalogAssetId('pictures', 'p2'));
+    expect(problems()).toEqual([]);
   });
 
   it('refuses a slot whose prompt is the answer picked on screen', () => {

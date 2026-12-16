@@ -1,0 +1,581 @@
+{
+  "title": "أفلام عربي بالإيموجي",
+  "description": "شوية إيموجي بيحكوا فيلم عربي: مصري ولا خليجي ولا شامي. اعرف اسمه قبل صحابك.",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "movies",
+  "subcategory": "arab-cinema",
+  "tags": [
+    "party",
+    "إيموجي",
+    "أفلام",
+    "سينما عربية"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "https://ar.wikipedia.org/wiki/قائمة_أفضل_100_فيلم_في_السينما_المصرية",
+    "Wikipedia: وجدة (فيلم)",
+    "Wikipedia: سكر بنات",
+    "Wikipedia: ذيب (فيلم)",
+    "Wikipedia: الكيت كات (فيلم)",
+    "Wikipedia: هيبتا: المحاضرة الأخيرة",
+    "Wikipedia: الكنز (فيلم)",
+    "Wikipedia: بلبل حيران"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 300,
+      "shuffleItems": true,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "a1",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🚌👨‍✈️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a1a",
+              "text": "سواق الهانم"
+            },
+            {
+              "id": "a1b",
+              "text": "ليلة ساخنة"
+            },
+            {
+              "id": "a1c",
+              "text": "الحريف"
+            },
+            {
+              "id": "a1d",
+              "text": "سواق الأتوبيس"
+            }
+          ],
+          "correctOptionId": "a1d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "a2",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🐆⚫🥊"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a2a",
+              "text": "النمر والأنثى"
+            },
+            {
+              "id": "a2b",
+              "text": "الإمبراطور"
+            },
+            {
+              "id": "a2c",
+              "text": "النمر الأسود"
+            },
+            {
+              "id": "a2d",
+              "text": "الهروب"
+            }
+          ],
+          "correctOptionId": "a2c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "a3",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍋🍯"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a3a",
+              "text": "عسل إسود"
+            },
+            {
+              "id": "a3b",
+              "text": "يوم مر ويوم حلو"
+            },
+            {
+              "id": "a3c",
+              "text": "سكر هانم"
+            },
+            {
+              "id": "a3d",
+              "text": "النوم في العسل"
+            }
+          ],
+          "correctOptionId": "a3b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a4",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🙏🔊"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a4a",
+              "text": "آسف على الإزعاج"
+            },
+            {
+              "id": "a4b",
+              "text": "ألف مبروك"
+            },
+            {
+              "id": "a4c",
+              "text": "كده رضا"
+            },
+            {
+              "id": "a4d",
+              "text": "طير إنت"
+            }
+          ],
+          "correctOptionId": "a4a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a5",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👨🧞"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a5a",
+              "text": "عفريت مراتي"
+            },
+            {
+              "id": "a5b",
+              "text": "التعويذة"
+            },
+            {
+              "id": "a5c",
+              "text": "طير إنت"
+            },
+            {
+              "id": "a5d",
+              "text": "الإنس والجن"
+            }
+          ],
+          "correctOptionId": "a5d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a6",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🚲👧"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a6a",
+              "text": "بركة يقابل بركة"
+            },
+            {
+              "id": "a6b",
+              "text": "بنات وسط البلد"
+            },
+            {
+              "id": "a6c",
+              "text": "وجدة"
+            },
+            {
+              "id": "a6d",
+              "text": "أوقات فراغ"
+            }
+          ],
+          "correctOptionId": "a6c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a7",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍬👧👧"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a7a",
+              "text": "سكر هانم"
+            },
+            {
+              "id": "a7b",
+              "text": "سكر بنات"
+            },
+            {
+              "id": "a7c",
+              "text": "غزل البنات"
+            },
+            {
+              "id": "a7d",
+              "text": "بنات العم"
+            }
+          ],
+          "correctOptionId": "a7b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a8",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🐺🐪🏜️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a8a",
+              "text": "ذيب"
+            },
+            {
+              "id": "a8b",
+              "text": "الذئاب لا تأكل اللحم"
+            },
+            {
+              "id": "a8c",
+              "text": "صراع في الوادي"
+            },
+            {
+              "id": "a8d",
+              "text": "المومياء"
+            }
+          ],
+          "correctOptionId": "a8a"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "a9",
+        "prompt": {
+          "kind": "emoji",
+          "text": "💬❤️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a9a",
+              "text": "نهر الحب"
+            },
+            {
+              "id": "a9b",
+              "text": "حب في الزنزانة"
+            },
+            {
+              "id": "a9c",
+              "text": "الحب فوق هضبة الهرم"
+            },
+            {
+              "id": "a9d",
+              "text": "إشاعة حب"
+            }
+          ],
+          "correctOptionId": "a9d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a10",
+        "prompt": {
+          "kind": "emoji",
+          "text": "⚽👟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a10a",
+              "text": "4-2-4"
+            },
+            {
+              "id": "a10b",
+              "text": "الزمهلاوية"
+            },
+            {
+              "id": "a10c",
+              "text": "الحريف"
+            },
+            {
+              "id": "a10d",
+              "text": "غريب في بيتي"
+            }
+          ],
+          "correctOptionId": "a10c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a11",
+        "prompt": {
+          "kind": "emoji",
+          "text": "📮🚲✉️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a11a",
+              "text": "البريء"
+            },
+            {
+              "id": "a11b",
+              "text": "البوسطجي"
+            },
+            {
+              "id": "a11c",
+              "text": "أمير الظلام"
+            },
+            {
+              "id": "a11d",
+              "text": "الحفيد"
+            }
+          ],
+          "correctOptionId": "a11b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a12",
+        "prompt": {
+          "kind": "emoji",
+          "text": "☀️🤠"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a12a",
+              "text": "شمس الزناتي"
+            },
+            {
+              "id": "a12b",
+              "text": "الإمبراطور"
+            },
+            {
+              "id": "a12c",
+              "text": "المنسي"
+            },
+            {
+              "id": "a12d",
+              "text": "سلام يا صاحبي"
+            }
+          ],
+          "correctOptionId": "a12a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a13",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🤴🌑"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a13a",
+              "text": "أمير البحار"
+            },
+            {
+              "id": "a13b",
+              "text": "الهروب"
+            },
+            {
+              "id": "a13c",
+              "text": "اللمبي"
+            },
+            {
+              "id": "a13d",
+              "text": "أمير الظلام"
+            }
+          ],
+          "correctOptionId": "a13d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "a14",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🦯🛵"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a14a",
+              "text": "أحلام هند وكاميليا"
+            },
+            {
+              "id": "a14b",
+              "text": "عرق البلح"
+            },
+            {
+              "id": "a14c",
+              "text": "الكيت كات"
+            },
+            {
+              "id": "a14d",
+              "text": "الحرافيش"
+            }
+          ],
+          "correctOptionId": "a14c"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "a15",
+        "prompt": {
+          "kind": "emoji",
+          "text": "7️⃣❤️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a15a",
+              "text": "سهر الليالي"
+            },
+            {
+              "id": "a15b",
+              "text": "هيبتا"
+            },
+            {
+              "id": "a15c",
+              "text": "عن العشق والهوى"
+            },
+            {
+              "id": "a15d",
+              "text": "أوقات فراغ"
+            }
+          ],
+          "correctOptionId": "a15b"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "a16",
+        "prompt": {
+          "kind": "emoji",
+          "text": "💰🗺️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a16a",
+              "text": "الكنز"
+            },
+            {
+              "id": "a16b",
+              "text": "ولاد رزق"
+            },
+            {
+              "id": "a16c",
+              "text": "الجزيرة"
+            },
+            {
+              "id": "a16d",
+              "text": "حرب كرموز"
+            }
+          ],
+          "correctOptionId": "a16a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "a17",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🪖⛺"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a17a",
+              "text": "إسماعيل يس في الجيش"
+            },
+            {
+              "id": "a17b",
+              "text": "رمضان مبروك أبو العلمين حمودة"
+            },
+            {
+              "id": "a17c",
+              "text": "صايع بحر"
+            },
+            {
+              "id": "a17d",
+              "text": "عسكر في المعسكر"
+            }
+          ],
+          "correctOptionId": "a17d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "a18",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🐦😕"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "a18a",
+              "text": "طير إنت"
+            },
+            {
+              "id": "a18b",
+              "text": "عسل إسود"
+            },
+            {
+              "id": "a18c",
+              "text": "بلبل حيران"
+            },
+            {
+              "id": "a18d",
+              "text": "ألف مبروك"
+            }
+          ],
+          "correctOptionId": "a18c"
+        },
+        "difficulty": "EASY"
+      }
+    ]
+  }
+}

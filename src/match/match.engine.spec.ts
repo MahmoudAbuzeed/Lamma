@@ -3498,7 +3498,7 @@ describe('MatchEngine party', () => {
       expect(await phaseOf(k)).toMatchObject({ phase: 'PODIUM' });
     });
 
-    it('takes bets within 0..max(score, N) and opens the finale question once everyone has bet', async () => {
+    it('takes only the finale bets 0, 10 and 20 and opens the finale question once everyone has bet', async () => {
       const k = makeEngine();
       await seedParty(k, {
         phase: 'FINALE_WAGER',
@@ -3510,7 +3510,7 @@ describe('MatchEngine party', () => {
         ],
       });
       await k.state.setFinale('m1', readyFinale());
-      for (const bad of [51, -1, 2.5])
+      for (const bad of [51, -1, 2.5, 5, 15, 30])
         await expect(k.engine.wager('m1', 'u1', 2, bad)).resolves.toEqual({
           ok: false,
         });
@@ -3521,17 +3521,17 @@ describe('MatchEngine party', () => {
         ok: true,
         wager: 10,
       });
-      await expect(k.engine.wager('m1', 'u1', 2, 50)).resolves.toEqual({
+      await expect(k.engine.wager('m1', 'u1', 2, 20)).resolves.toEqual({
         ok: true,
-        wager: 50,
+        wager: 20,
       });
       expect(await phaseOf(k)).toMatchObject({ phase: 'FINALE_WAGER' });
       await expect(k.engine.wager('m1', 'u2', 2, 4)).resolves.toEqual({
         ok: false,
       });
-      await expect(k.engine.wager('m1', 'u2', 2, 3)).resolves.toEqual({
+      await expect(k.engine.wager('m1', 'u2', 2, 10)).resolves.toEqual({
         ok: true,
-        wager: 3,
+        wager: 10,
       });
       expect(await phaseOf(k)).toMatchObject({
         phase: 'QUESTION',
@@ -3548,8 +3548,8 @@ describe('MatchEngine party', () => {
       expect(item.item.input.correctOptionId).toBeUndefined();
       expect(await k.redis.client.hget('match:m1', 'qSeq')).toBe('6');
       const players = await ctxPlayers(k);
-      expect(players.u1.wager).toBe(50);
-      expect(players.u2.wager).toBe(3);
+      expect(players.u1.wager).toBe(20);
+      expect(players.u2.wager).toBe(10);
     });
 
     it('the bet timeout also opens the finale question', async () => {
@@ -4719,14 +4719,14 @@ describe('MatchEngine party table', () => {
         ],
       });
       await k.state.setFinale('m1', readyFinale());
-      await k.engine.wager('m1', 'u1', 2, 3);
+      await k.engine.wager('m1', 'u1', 2, 10);
       expect(last(k, 'match:finale_wagers')).toEqual(
         expect.objectContaining({ wagered: 1, total: 3, userId: 'u1' }),
       );
       expect(last(k, 'match:finale_wagers')).not.toHaveProperty('wagers');
-      await k.engine.wager('m1', 'u1', 2, 5);
+      await k.engine.wager('m1', 'u1', 2, 20);
       expect(last(k, 'match:finale_wagers')).toMatchObject({ wagered: 1 });
-      await k.engine.wager('m1', 'u2', 2, 30);
+      await k.engine.wager('m1', 'u2', 2, 10);
       expect(await phaseOf(k)).toMatchObject({ phase: 'FINALE_WAGER', seq: 5 });
       await expect(k.engine.wager('m1', 'u3', 2, 0)).resolves.toEqual({
         ok: true,
@@ -4747,15 +4747,15 @@ describe('MatchEngine party table', () => {
         wagered: 3,
         total: 3,
         wagers: [
-          { userId: 'u2', wager: 30, score: 30 },
-          { userId: 'u1', wager: 5, score: 9 },
+          { userId: 'u2', wager: 10, score: 30 },
+          { userId: 'u1', wager: 20, score: 9 },
           { userId: 'u3', wager: 0, score: -4 },
         ],
       });
-      await expect(k.engine.wager('m1', 'u1', 2, 9)).resolves.toEqual({
+      await expect(k.engine.wager('m1', 'u1', 2, 0)).resolves.toEqual({
         ok: false,
       });
-      expect((await ctxPlayers(k)).u1.wager).toBe(5);
+      expect((await ctxPlayers(k)).u1.wager).toBe(20);
       await expect(k.engine.next('m1', HOST, 6)).resolves.toEqual({
         phase: 'QUESTION',
       });
@@ -4770,7 +4770,7 @@ describe('MatchEngine party table', () => {
         players: [player('u1', { score: 9 }), player('u2', { score: 30 })],
       });
       await k.state.setFinale('m1', readyFinale());
-      await k.engine.wager('m1', 'u1', 2, 4);
+      await k.engine.wager('m1', 'u1', 2, 10);
       await k.engine.advance('m1', 5);
       expect(await phaseOf(k)).toMatchObject({ phase: 'FINALE_WAGER', seq: 6 });
       expect(last(k, 'match:finale_wagers')).toMatchObject({
@@ -4778,7 +4778,7 @@ describe('MatchEngine party table', () => {
         total: 2,
         wagers: [
           { userId: 'u2', wager: 0, score: 30 },
-          { userId: 'u1', wager: 4, score: 9 },
+          { userId: 'u1', wager: 10, score: 9 },
         ],
       });
       await k.engine.advance('m1', 6);
@@ -4793,11 +4793,11 @@ describe('MatchEngine party table', () => {
         .spyOn(k.state, 'wagersShown')
         .mockResolvedValueOnce(false)
         .mockResolvedValueOnce(true);
-      await k.engine.wager('m1', 'u2', 2, 2);
+      await k.engine.wager('m1', 'u2', 2, 20);
       const events = k.realtime.events('match:finale_wagers');
       expect(events).toHaveLength(2);
       expect((events[1].payload as any).wagers).toEqual(
-        expect.arrayContaining([{ userId: 'u2', wager: 2, score: 0 }]),
+        expect.arrayContaining([{ userId: 'u2', wager: 20, score: 0 }]),
       );
     });
 
@@ -4824,7 +4824,7 @@ describe('MatchEngine party table', () => {
         players: [player('host', { role: 'SPECTATOR' }), player('u1')],
       });
       await k.state.setFinale('m1', readyFinale());
-      await k.engine.wager('m1', 'u1', 2, 1);
+      await k.engine.wager('m1', 'u1', 2, 10);
       expect(await phaseOf(k)).toMatchObject({ phase: 'QUESTION', itemIdx: 3 });
       expect(k.realtime.events('match:finale_wagers')).toHaveLength(0);
     });
@@ -4842,6 +4842,52 @@ describe('MatchEngine party table', () => {
         expect.objectContaining({ userId: 'u1', payload: null, wager: 6 }),
         expect.objectContaining({ userId: 'u2', payload: null, wager: 0 }),
       ]);
+    });
+
+    it('a player who bet and sent no answer loses the bet, once', async () => {
+      const k = makeEngine();
+      await seedTable(k, {
+        phase: 'LOCKED',
+        itemIdx: 3,
+        players: [
+          player('u1', { score: 15, wager: 10 }),
+          player('u2', { score: 8, wager: 0 }),
+          // Already charged before a pause: the replayed reveal takes nothing.
+          player('u3', { score: 0, wager: 20, finaleForfeit: 20 }),
+        ],
+      });
+      await k.state.setFinale('m1', readyFinale());
+      await k.engine.advance('m1', 5);
+      expect(last(k, 'match:reveal').perPlayer).toEqual([
+        expect.objectContaining({ userId: 'u1', wager: 10, points: -10 }),
+        expect.objectContaining({ userId: 'u2', wager: 0, points: 0 }),
+        expect.objectContaining({ userId: 'u3', wager: 20, points: -20 }),
+      ]);
+      const players = await ctxPlayers(k);
+      expect(players.u1).toMatchObject({ score: 5, finaleForfeit: 10 });
+      expect(players.u2.score).toBe(8);
+      expect(players.u2.finaleForfeit).toBeUndefined();
+      expect(players.u3.score).toBe(0);
+    });
+
+    it('the referee flow takes a silent finale bet too', async () => {
+      const k = makeEngine();
+      await seedMatch(k, {
+        rules: PARTY,
+        hostUserId: 'host',
+        phase: 'LOCKED',
+        itemIdx: 3,
+        players: [
+          player('host', { role: 'SPECTATOR' }),
+          player('u1', { score: 15, wager: 20 }),
+        ],
+      });
+      await k.state.setFinale('m1', readyFinale());
+      await k.engine.advance('m1', 5);
+      expect(last(k, 'match:reveal').perPlayer).toEqual([
+        expect.objectContaining({ userId: 'u1', wager: 20, points: -20 }),
+      ]);
+      expect((await ctxPlayers(k)).u1.score).toBe(-5);
     });
   });
 

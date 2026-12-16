@@ -1353,8 +1353,9 @@ export class MatchEngine {
     const idx = ctx.meta.itemIdx;
     const item = this.itemAt(ctx, idx);
     if (isTeamPlay(ctx.rules)) return this.revealTeams(ctx, idx, item);
-    const consumesPick =
-      ctx.rules.party.enabled && !this.isFinaleItem(ctx, idx);
+    const party = ctx.rules.party.enabled;
+    const finaleItem = this.isFinaleItem(ctx, idx);
+    const consumesPick = party && !finaleItem;
     const [answers, players] = await Promise.all([
       this.state.answers(ctx.meta.id, idx),
       this.state.players(ctx.meta.id),
@@ -1375,6 +1376,13 @@ export class MatchEngine {
         });
         p.picks = picks;
         p.wager = 0;
+      }
+      // A bet placed on the finale is lost by sending no answer; taken once,
+      // so a replayed reveal cannot take it twice.
+      if (party && finaleItem && p.wager > 0 && p.finaleForfeit === undefined) {
+        const patch = { score: p.score - p.wager, finaleForfeit: p.wager };
+        await this.state.updatePlayer(ctx.meta.id, p.userId, patch);
+        Object.assign(p, patch);
       }
     }
     const perPlayer = this.revealRows(ctx, idx, answers, players);
@@ -1491,20 +1499,18 @@ export class MatchEngine {
           ...(party && { wager: a.wager ?? 0 }),
         });
       } else if (!p.eliminated) {
-        // A silent finale bet moves no points; the table flow still shows it.
+        // A silent finale row shows the bet, lost with the silence.
         const stake = !party
           ? 0
           : finaleItem
-            ? isTable(ctx.rules)
-              ? p.wager
-              : 0
+            ? p.wager
             : this.silentStake(ctx, p, idx);
         rows.push({
           userId: p.userId,
           payload: null,
           isCorrect: false,
           ms: 0,
-          points: 0,
+          points: party && finaleItem && p.finaleForfeit ? -p.finaleForfeit : 0,
           streak: 0,
           ...(party && { wager: stake }),
         });
@@ -2367,8 +2373,7 @@ export class MatchEngine {
   /**
    * Party: during QUESTION the bet is a confidence value 1..N (each spent once
    * when `uniquePicks`), which the table flow lets a player change after
-   * answering; during FINALE_WAGER it is a free bet up to the player's score
-   * (or N, so a trailing player still has something to play).
+   * answering; during FINALE_WAGER it is one of the mode's finale bets.
    */
   private async partyWager(
     ctx: MatchContext,
@@ -2383,8 +2388,7 @@ export class MatchEngine {
     if (m.phase === 'FINALE_WAGER') {
       if (itemIdx !== m.itemIdx && itemIdx !== m.itemCount)
         return { ok: false };
-      if (points < 0 || points > Math.max(player.score, m.itemCount))
-        return { ok: false };
+      if (!ctx.rules.party.finale.bets.includes(points)) return { ok: false };
       const table = isTable(ctx.rules);
       // Once the bets are on the table nobody changes theirs.
       if (table && (await this.state.wagersShown(m.id))) return { ok: false };

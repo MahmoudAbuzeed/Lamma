@@ -1,0 +1,536 @@
+{
+  "title": "خمّن الفيلم من الصورة",
+  "description": "مشاهد من أفلام قديمة وأماكن اتسمّت بيها أفلام. تعرف الفيلم من الصورة؟",
+  "lang": "ar-EG",
+  "format": "CLASSIC",
+  "category": "movies",
+  "subcategory": "egyptian-cinema",
+  "tags": [
+    "party",
+    "أفلام",
+    "سينما عربية",
+    "صور"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "sources": [
+    "Wikipedia: الإرهاب والكباب",
+    "Wikipedia: Mogamma",
+    "Wikipedia: إسماعيل يس في جنينة الحيوانات (فلم)",
+    "Wikipedia: Giza Zoo",
+    "Wikipedia: خان الخليلي (فلم)",
+    "Wikipedia: Khan el-Khalili",
+    "Wikipedia: الحب فوق هضبة الهرم (فلم)",
+    "Wikipedia: دعاء الكروان (فلم)",
+    "Wikipedia: كروانية (فصيلة طيور)",
+    "Wikipedia: Cairo Station",
+    "Wikipedia: Ramses Station",
+    "Wikipedia: The Yacoubian Building (film)",
+    "Wikipedia: Yacoubian Building",
+    "Wikipedia: الناصر صلاح الدين (فلم)",
+    "Wikipedia: Cairo Citadel",
+    "Wikipedia: بين القصرين (فلم)",
+    "Wikipedia: Bayn al-Qasrayn",
+    "Wikipedia: The Flirtation of Girls",
+    "Wikipedia: The Sin (1965 film)",
+    "Wikipedia: People on the Top",
+    "Wikipedia: حسن ونعيمة (فلم)",
+    "Wikipedia: يوم سعيد (فلم)",
+    "Wikipedia: غرام في الكرنك (فلم)",
+    "Wikipedia: Karnak"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "CLASSIC",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 300,
+      "layout": "paged"
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "mogamma",
+          "text": "المبنى ده في ميدان التحرير، وفيه فيلم لعادل إمام بيدور أغلبه جوّاه. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "اللعب مع الكبار"
+            },
+            {
+              "id": "q1b",
+              "text": "الإرهاب والكباب"
+            },
+            {
+              "id": "q1c",
+              "text": "طيور الظلام"
+            },
+            {
+              "id": "q1d",
+              "text": "المنسي"
+            }
+          ],
+          "correctOptionId": "q1b"
+        },
+        "difficulty": "EASY",
+        "explanation": "«الإرهاب والكباب» (1992) بيدور في مجمع التحرير، من تأليف وحيد حامد وإخراج شريف عرفة."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "zoo-gate",
+          "text": "إسماعيل يس عمل فيلم اسمه فيه المكان اللي في الصورة. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "إسماعيل يس في الأسطول"
+            },
+            {
+              "id": "q2b",
+              "text": "إسماعيل يس في مستشفى المجانين"
+            },
+            {
+              "id": "q2c",
+              "text": "إسماعيل يس في جنينة الحيوانات"
+            },
+            {
+              "id": "q2d",
+              "text": "إسماعيل يس في متحف الشمع"
+            }
+          ],
+          "correctOptionId": "q2c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الصورة لبوابة جنينة الحيوانات في الجيزة، والفيلم «إسماعيل يس في جنينة الحيوانات» (1957)."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "khan-lanterns",
+          "text": "السوق القديم اللي في الصورة اسمه اسم فيلم عن رواية لنجيب محفوظ. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "زقاق المدق"
+            },
+            {
+              "id": "q3b",
+              "text": "اللص والكلاب"
+            },
+            {
+              "id": "q3c",
+              "text": "السكرية"
+            },
+            {
+              "id": "q3d",
+              "text": "خان الخليلي"
+            }
+          ],
+          "correctOptionId": "q3d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الفوانيس دي من سوق خان الخليلي، وفيلم «خان الخليلي» لعاطف سالم عن رواية نجيب محفوظ بنفس الاسم."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "pyramids",
+          "text": "فيه فيلم لأحمد زكي اسمه فيه المكان اللي في الصورة. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "الحب فوق هضبة الهرم"
+            },
+            {
+              "id": "q4b",
+              "text": "البريء"
+            },
+            {
+              "id": "q4c",
+              "text": "زوجة رجل مهم"
+            },
+            {
+              "id": "q4d",
+              "text": "أحلام هند وكاميليا"
+            }
+          ],
+          "correctOptionId": "q4a"
+        },
+        "difficulty": "EASY",
+        "explanation": "«الحب فوق هضبة الهرم» (1986) من إخراج عاطف الطيب وبطولة أحمد زكي، عن رواية لنجيب محفوظ."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "karawan",
+          "text": "الفيلم ده اسمه فيه اسم الطير اللي في الصورة. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "العصفور"
+            },
+            {
+              "id": "q5b",
+              "text": "دعاء الكروان"
+            },
+            {
+              "id": "q5c",
+              "text": "الحب الضائع"
+            },
+            {
+              "id": "q5d",
+              "text": "نهر الحب"
+            }
+          ],
+          "correctOptionId": "q5b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الطير ده كروان، و«دعاء الكروان» (1959) لفاتن حمامة عن رواية طه حسين."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ramses-station",
+          "text": "فيلم ليوسف شاهين بيدور كله في المكان اللي في الصورة. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "الأرض"
+            },
+            {
+              "id": "q6b",
+              "text": "الاختيار"
+            },
+            {
+              "id": "q6c",
+              "text": "باب الحديد"
+            },
+            {
+              "id": "q6d",
+              "text": "إسكندرية ليه"
+            }
+          ],
+          "correctOptionId": "q6c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "«باب الحديد» (1958) بيدور في محطة مصر في القاهرة، ويوسف شاهين نفسه لعب دور قناوي بياع الجرايد."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "yacoubian",
+          "text": "العمارة دي في شارع طلعت حرب بوسط البلد، واسمها اسم فيلم لعادل إمام. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "مرجان أحمد مرجان"
+            },
+            {
+              "id": "q7b",
+              "text": "التجربة الدنماركية"
+            },
+            {
+              "id": "q7c",
+              "text": "بوبوس"
+            },
+            {
+              "id": "q7d",
+              "text": "عمارة يعقوبيان"
+            }
+          ],
+          "correctOptionId": "q7d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "دي عمارة يعقوبيان الحقيقية، وفيلم «عمارة يعقوبيان» (2006) عن رواية علاء الأسواني."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "citadel",
+          "text": "الجامع ده جوه قلعة على اسم بطل فيلم تاريخي ليوسف شاهين. اسم الفيلم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "الناصر صلاح الدين"
+            },
+            {
+              "id": "q8b",
+              "text": "وا إسلاماه"
+            },
+            {
+              "id": "q8c",
+              "text": "المصير"
+            },
+            {
+              "id": "q8d",
+              "text": "الشيماء"
+            }
+          ],
+          "correctOptionId": "q8a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جامع محمد علي جوه قلعة صلاح الدين، و«الناصر صلاح الدين» (1963) ليوسف شاهين بطولة أحمد مظهر."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "bayn-al-qasrayn",
+          "text": "المكان ده في شارع المعز، واسمه اسم أول جزء في ثلاثية نجيب محفوظ اللي اتعملت أفلام. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "قصر الشوق"
+            },
+            {
+              "id": "q9b",
+              "text": "بين القصرين"
+            },
+            {
+              "id": "q9c",
+              "text": "السكرية"
+            },
+            {
+              "id": "q9d",
+              "text": "خان الخليلي"
+            }
+          ],
+          "correctOptionId": "q9b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "دي منطقة بين القصرين، وفيلم «بين القصرين» (1964) أول أجزاء الثلاثية، وبعده «قصر الشوق» و«السكرية»."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ghazal-al-banat",
+          "text": "الصورة دي لأبطال فيلم واحد في كواليس التصوير. أنهي فيلم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "ليلى بنت الفقراء"
+            },
+            {
+              "id": "q10b",
+              "text": "سلامة في خير"
+            },
+            {
+              "id": "q10c",
+              "text": "غزل البنات"
+            },
+            {
+              "id": "q10d",
+              "text": "لعبة الست"
+            }
+          ],
+          "correctOptionId": "q10c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "دول نجيب الريحاني ويوسف وهبي ومحمد عبد الوهاب وأنور وجدي وليلى مراد في كواليس «غزل البنات» (1949)، آخر أفلام الريحاني."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "the-sin",
+          "text": "فاتن حمامة في المشهد ده من فيلم عن رواية ليوسف إدريس. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "دعاء الكروان"
+            },
+            {
+              "id": "q11b",
+              "text": "أريد حلاً"
+            },
+            {
+              "id": "q11c",
+              "text": "الحرام"
+            },
+            {
+              "id": "q11d",
+              "text": "الخيط الرفيع"
+            }
+          ],
+          "correctOptionId": "q11c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "«الحرام» (1965) من إخراج هنري بركات عن رواية يوسف إدريس، واترشح في مهرجان كان."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "people-on-the-top",
+          "text": "سعاد حسني ونور الشريف وهما بيصوروا فيلم سنة 1981. أنهي فيلم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "الكرنك"
+            },
+            {
+              "id": "q12b",
+              "text": "أهل القمة"
+            },
+            {
+              "id": "q12c",
+              "text": "شفيقة ومتولي"
+            },
+            {
+              "id": "q12d",
+              "text": "خلي بالك من زوزو"
+            }
+          ],
+          "correctOptionId": "q12b"
+        },
+        "difficulty": "HARD",
+        "explanation": "«أهل القمة» (1981) من إخراج علي بدرخان عن قصة لنجيب محفوظ، بطولة سعاد حسني ونور الشريف وعزت العلايلي."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hassan-wa-naima",
+          "text": "المشهد ده من أول فيلم لسعاد حسني. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "صغيرة على الحب"
+            },
+            {
+              "id": "q13b",
+              "text": "الزوجة الثانية"
+            },
+            {
+              "id": "q13c",
+              "text": "خلي بالك من زوزو"
+            },
+            {
+              "id": "q13d",
+              "text": "حسن ونعيمة"
+            }
+          ],
+          "correctOptionId": "q13d"
+        },
+        "difficulty": "HARD",
+        "explanation": "«حسن ونعيمة» (1959) لهنري بركات كان أول ظهور لسعاد حسني ومحرم فؤاد."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "happy-day",
+          "text": "الطفلة دي فاتن حمامة في أول فيلم ليها، مع محمد عبد الوهاب. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "يوم سعيد"
+            },
+            {
+              "id": "q14b",
+              "text": "رصاصة في القلب"
+            },
+            {
+              "id": "q14c",
+              "text": "دموع الحب"
+            },
+            {
+              "id": "q14d",
+              "text": "الوردة البيضاء"
+            }
+          ],
+          "correctOptionId": "q14a"
+        },
+        "difficulty": "HARD",
+        "explanation": "«يوم سعيد» (1940) لمحمد كريم وبطولة محمد عبد الوهاب، وكانت فاتن حمامة لسه عندها أقل من 10 سنين."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "karnak",
+          "text": "فرقة رضا عملت فيلم استعراضي اسمه فيه اسم المكان اللي في الصورة. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "إجازة نص السنة"
+            },
+            {
+              "id": "q15b",
+              "text": "حرامي الورقة"
+            },
+            {
+              "id": "q15c",
+              "text": "معبودة الجماهير"
+            },
+            {
+              "id": "q15d",
+              "text": "غرام في الكرنك"
+            }
+          ],
+          "correctOptionId": "q15d"
+        },
+        "difficulty": "HARD",
+        "explanation": "الأعمدة دي في الكرنك بالأقصر، و«غرام في الكرنك» (1967) فيلم فرقة رضا من إخراج علي رضا."
+      }
+    ]
+  }
+}

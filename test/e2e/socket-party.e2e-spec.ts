@@ -368,7 +368,7 @@ describe('socket party mode (e2e)', () => {
       expect(['EASY', 'MEDIUM', 'HARD']).toContain(finale.difficulty);
       expect(finale.tally).toEqual({ EASY: 1, MEDIUM: 0, HARD: 1 });
 
-      // Finale bets: up to the score, or N for a player below it.
+      // Finale bets: only 0, 10 and 20.
       const wagerPhase = eventsOf(c2, 'match:phase', matchId).at(-1);
       expect(
         await c2.emit('match:wager', {
@@ -383,7 +383,14 @@ describe('socket party mode (e2e)', () => {
           itemIdx: wagerPhase.itemIdx,
           points: 15,
         }),
-      ).toEqual({ ok: true, accepted: true, wager: 15 });
+      ).toEqual({ ok: true, accepted: false, wager: null });
+      expect(
+        await c2.emit('match:wager', {
+          matchId,
+          itemIdx: wagerPhase.itemIdx,
+          points: 10,
+        }),
+      ).toEqual({ ok: true, accepted: true, wager: 10 });
       expect(
         await c3.emit('match:wager', { matchId, itemIdx: N, points: 6 }),
       ).toEqual({ ok: true, accepted: false, wager: null });
@@ -427,7 +434,7 @@ describe('socket party mode (e2e)', () => {
       );
       expect(
         finaleReveal.perPlayer.find((x: any) => x.userId === p2.id),
-      ).toMatchObject({ isCorrect: true, points: 15, wager: 15 });
+      ).toMatchObject({ isCorrect: true, points: 10, wager: 10 });
       expect(
         finaleReveal.perPlayer.find((x: any) => x.userId === p3.id),
       ).toMatchObject({ isCorrect: false, points: 0, wager: 0 });
@@ -440,7 +447,7 @@ describe('socket party mode (e2e)', () => {
         (p) => p.matchId === matchId,
       );
       expect(podium.standings).toEqual([
-        expect.objectContaining({ userId: p2.id, rank: 1, score: 30 }),
+        expect.objectContaining({ userId: p2.id, rank: 1, score: 25 }),
         expect.objectContaining({ userId: p3.id, rank: 2, score: 1 }),
       ]);
       expect(Object.keys(podium.xp).sort()).toEqual([p2.id, p3.id].sort());
@@ -452,7 +459,7 @@ describe('socket party mode (e2e)', () => {
         [p2.id, p3.id].sort(),
       );
       expect(players.find((p) => p.userId === p2.id)).toMatchObject({
-        finalScore: 30,
+        finalScore: 25,
         finalRank: 1,
       });
       expect(players.find((p) => p.userId === p3.id)).toMatchObject({

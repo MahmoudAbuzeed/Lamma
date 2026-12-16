@@ -3,6 +3,25 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.37.0 (2026-12-17)
+What testers asked for after parties on iPhone and Android. Shapes are additions only; two
+values change: a new room's code is six digits, and the party finale takes only three bets.
+
+- Room codes: a room created from now on gets six digits (`482913`). Rooms made before keep
+  their codes; `GET /rooms/code/:code`, `room:join { code }`, invites and the `/r/<code>` page
+  still accept them, in any case.
+- Party finale (both flows): `rules.party.finale.bets` (new, default `[0, 10, 20]`) lists the
+  only bets `match:wager` accepts during FINALE_WAGER; any other value is `accepted: false`
+  (it was `0..max(score, itemCount)`). A player who placed a bet and sends no finale answer
+  loses it at REVEAL: the silent row of `match:reveal` carries the bet as `wager` and
+  `points: −bet` (it was 0 points, and 0 as `wager` in the referee flow), and the standings
+  follow. A mode stored without `bets` reads the default.
+- `GET /quizzes`: new query `bank` (`true` only question banks, `false` only quizzes played
+  whole). `tag=party&bank=false` lists every starter pack for parties without the topics.
+- Catalogue: a party pack may be all picture questions (the finale then draws a picture
+  question, preloaded when it opens). Two new party packs: Arabic films from emoji and Arabic
+  films from photos.
+
 ## 0.36.0 (2026-12-15)
 Sign in with Apple is bound to a server challenge, the sign-in's authorization code is traded
 for Apple's refresh token, and deleting an Apple account revokes it at Apple. Additions only:

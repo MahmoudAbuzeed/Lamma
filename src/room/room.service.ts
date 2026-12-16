@@ -75,7 +75,8 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
  */
 export const DEFAULT_ROOM_PLAYER_CEILING = 100;
 
-const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+/** Tries at making a free room code before `ROOM_CODE_UNAVAILABLE`. */
+export const ROOM_CODE_ATTEMPTS = 10;
 const PLAYER_SELECT = {
   id: true,
   name: true,
@@ -162,11 +163,12 @@ export class RoomService {
     return settings.maxPlayers ?? this.playerCeiling;
   }
 
+  /**
+   * A new room's code: six digits, typed on a number pad. Rooms made before
+   * keep their letter codes, and `byCode` and joining still find them.
+   */
   private code(): string {
-    let s = '';
-    for (let i = 0; i < 6; i++)
-      s += CODE_ALPHABET[randomInt(CODE_ALPHABET.length)];
-    return s;
+    return String(randomInt(1_000_000)).padStart(6, '0');
   }
 
   settingsOf(room: { settings: Prisma.JsonValue }): RoomSettings {
@@ -589,7 +591,7 @@ export class RoomService {
       dto.visibility ?? 'PRIVATE',
     );
     let room: Room | null = null;
-    for (let attempt = 0; attempt < 5 && !room; attempt++) {
+    for (let attempt = 0; attempt < ROOM_CODE_ATTEMPTS && !room; attempt++) {
       try {
         room = await this.prisma.room.create({
           data: {

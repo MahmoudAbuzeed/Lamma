@@ -71,7 +71,7 @@ describe('rooms (e2e)', () => {
         livekitRoom: null,
         currentMatchId: null,
       });
-      expect(room.code).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);
+      expect(room.code).toMatch(/^\d{6}$/);
       expect(room.settings).toEqual({
         maxPlayers: 6,
         maxSpectators: 50,
@@ -92,6 +92,18 @@ describe('rooms (e2e)', () => {
       ]);
       expect(spectators).toEqual([]);
       expect(me).toEqual({ role: 'HOST' });
+    });
+
+    it('makes a room that plays Aflam next, with no quiz', async () => {
+      const res = await create(host, {
+        settings: { nextModeId: 'aflam', nextTargetScore: 7 },
+      });
+      expect(res.status).toBe(201);
+      expect(res.body.room.settings).toMatchObject({
+        nextModeId: 'aflam',
+        nextTargetScore: 7,
+      });
+      expect(res.body.room.settings.nextQuizId).toBeUndefined();
     });
 
     it('keeps the lobby preview keys in settings', async () => {
@@ -311,6 +323,17 @@ describe('rooms (e2e)', () => {
       const closed = await client(t).get(`/rooms/code/${room.code}`);
       expect(closed.status).toBe(404);
       expect(closed.body.code).toBe('ROOM_NOT_FOUND');
+    });
+
+    it('still finds a room made before codes were digits', async () => {
+      const room = (await create(host, { title: 'Old code' })).body.room;
+      await t.prisma.room.update({
+        where: { id: room.id },
+        data: { code: 'XQ9BU4' },
+      });
+      const res = await client(t).get('/rooms/code/xq9bu4');
+      expect(res.status).toBe(200);
+      expect(res.body.room).toMatchObject({ id: room.id, code: 'XQ9BU4' });
     });
   });
 

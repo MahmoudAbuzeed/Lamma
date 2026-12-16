@@ -107,6 +107,8 @@ export interface PlayerState {
   answered: number;
   /** Party: confidence value spent per item index. */
   picks?: Record<string, number>;
+  /** Party: the finale bet taken from this player for sending no answer (0.37.0). */
+  finaleForfeit?: number;
   /** Trivia Bingo: this player's card (pool option ids), marks and completed lines. */
   card?: string[];
   marked?: string[];

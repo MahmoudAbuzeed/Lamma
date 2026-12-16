@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.36.0
+# Lamma mobile handoff (Flutter) — v0.37.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.36.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.37.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -540,7 +540,9 @@ case it is listed in `launchPerks` like any other).
   answer 403 `PREMIUM_REQUIRED` to a host without the capability; a host who holds it plays the
   pack with every player in the room, whatever their plans. Offer the paywall to the host only.
 - `GET /api/quizzes?premium=true` lists only premium packs, `premium=false` only the others;
-  without it both are listed.
+  without it both are listed. Likewise `bank=true` lists only question banks and `bank=false`
+  only quizzes played whole (0.37.0): `tag=party&bank=false` is every starter pack, however
+  little played, without the topics.
 - Nothing chosen for the player is premium: the Daily quiz, `discover/random`, the quizzes of an
   AI pack and Showdown's own choice. A Showdown `quizId` that is premium answers 404
   `SHOWDOWN_QUIZ_UNAVAILABLE`.
@@ -1001,11 +1003,12 @@ Party (`rules.party.enabled`, official mode `party`):
   `match:finale_vote { tally, voted, total }` (repeated after every `match:vote { matchId,
   difficulty }`; re-voting replaces), ends when everyone voted, the host sends `match:next`, or
   `voteSeconds` pass. `FINALE_WAGER` begins with `match:finale { difficulty, tally }`; each player
-  bets with `match:wager { points }` (`0..max(score, itemCount)`), the phase ends when everyone bet,
+  bets with `match:wager { points }`, one of `rules.party.finale.bets` (`[0, 10, 20]`: show exactly
+  those three), the phase ends when everyone bet,
   on `match:next`, or after `wagerSeconds`. Then `match:phase QUESTION` with `itemIdx = itemCount`
   and `match:item { …, finale: true, difficulty }` (no ROUND_INTRO: the item arrives with the
-  question, so there is no preload window); answer as usual (right `+bet`, wrong `−bet`), the
-  reveal is host-paced again, then PODIUM. Snapshots carry `picksUsed`, `myWager`, `myVote` and
+  question, so there is no preload window); answer as usual (right `+bet`, wrong `−bet`, and no
+  answer `−bet` too: the silent row has `wager` and `points: −bet`), the reveal is host-paced again, then PODIUM. Snapshots carry `picksUsed`, `myWager`, `myVote` and
   `finale` for a resume.
 - The finale item is one of the played quiz's items the match did not draw (a party of 10 from a
   pack of 20 keeps 10 for it); when the match played them all, it comes from another published
@@ -1667,6 +1670,11 @@ as an Associated Domain on iOS and an `autoVerify` intent filter on Android), an
 `/f/<code>` answer a browser with a page whose button opens `lamma://r/<code>?i=…` or
 `lamma://f/<code>`. An app must handle both forms of the link.
 
+A room code is six digits (`482913`) for a room made from 0.37.0 on; a room made before keeps
+its six letters and digits (`XQ9BU4`), and `rooms/code/:code`, `room:join { code }` and the room
+link still find it (any case). Take digits in the code field, and let a pasted link or old code
+through.
+
 Room links are `<APP_LINK_BASE>/r/<roomCode>?i=<inviteCode>`; `POST /api/rooms/:id/invites { toUserId? }`
 returns `{ code, link, whatsapp, expiresAt, delivery }` (`whatsapp` is a ready `wa.me` share
 URL). Only members of the room can create one (403 `JOIN_ROOM_FIRST`); invites last 24 h and
@@ -1797,7 +1805,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
-| v0.36 (current) | Sign in with Apple bound to a challenge (section 3.2): `apple/challenge` before every attempt, its `nonce` given to Apple unchanged, `challengeId` and `authorizationCode` sent with the token; `APPLE_CHALLENGE_INVALID` and `APPLE_TOKEN_INVALID` start the attempt again, `APPLE_CHALLENGE_REQUIRED` says to update the app; deleting an Apple account handles 409 `APPLE_CONFIRM_REQUIRED` by asking Apple again and resending with `appleAuthorizationCode`, and 400 `APPLE_CODE_INVALID` / 503 `APPLE_UNAVAILABLE` leave the account in place (`test/e2e/auth.e2e-spec.ts`, "Sign in with Apple bound to a challenge"). |
+| v0.37 (current) | Room codes of six digits typed on a number pad, older letter codes still accepted when pasted or opened from a link; the finale offers exactly the bets of `rules.party.finale.bets` (`[0, 10, 20]`) and shows a silent player's lost bet; the party picker lists Lamma's starter packs with `tag=party&bank=false` (`test/e2e/rooms.e2e-spec.ts`, `socket-party*.e2e-spec.ts`, `quiz-bank.e2e-spec.ts`). |
+| v0.36 | Sign in with Apple bound to a challenge (section 3.2): `apple/challenge` before every attempt, its `nonce` given to Apple unchanged, `challengeId` and `authorizationCode` sent with the token; `APPLE_CHALLENGE_INVALID` and `APPLE_TOKEN_INVALID` start the attempt again, `APPLE_CHALLENGE_REQUIRED` says to update the app; deleting an Apple account handles 409 `APPLE_CONFIRM_REQUIRED` by asking Apple again and resending with `appleAuthorizationCode`, and 400 `APPLE_CODE_INVALID` / 503 `APPLE_UNAVAILABLE` leave the account in place (`test/e2e/auth.e2e-spec.ts`, "Sign in with Apple bound to a challenge"). |
 | v0.35 | Premium packs (section 5.1): a lock on every card with `isPremium: true`; a pack page that shows the card and the paywall when `GET /quizzes/:id` answers `locked: true` (no `doc`); the paywall on 403 `PREMIUM_REQUIRED` from a solo play, a check, a Bingo card and, for the host only, from starting a room game; no lock once `subscription/me` shows `premiumPacks` (`test/e2e/premium-packs.e2e-spec.ts`). |
 | v0.34 | Teams (section 8.2), shown only while `team_play` is `true`: two panels and a bench in the lobby (`room:team`, the host's shuffle and clear, the captain's name and hand-over with `room:team_edit`), drawn from `room:teams_changed { teams, teamInfo }`; the huddle (`match:suggest`, teammates' proposals from `match:team_suggestion`); the lock button for the captain only (`match:answer`, `not_captain`); the other side shown as locked without its answer; the reveal with `perTeam` and the members' proposals; the team table from `TeamRow[]`, a draw when both ranks are 1; the armband following `match:teams`; each team's microphone private while QUESTION is open (`test/e2e/socket-teams.e2e-spec.ts`). |
 | v0.33 | Aflam (section 8.1), shown only while `aflam` is `true`: sides taken in the lobby with `room:team`; a game started with no quiz; the six titles and a typed title for the side that picks; the title on the actor's and the pickers' screens and on no other before the result; the actor's tile large and wide, their microphone off for the turn; typed guesses, «صح» and «باس»; the hint strip; the host's correction redrawing the result; the picking side's audio not played to the acting side during `AFLAM_PICK`; the right screen for each part after a reconnect; the podium by side (`test/e2e/socket-aflam.e2e-spec.ts`). |

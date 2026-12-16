@@ -772,6 +772,10 @@ export class QuizService {
       ...(q.tag === TOPIC_TAG && { drawCount: { not: null } }),
       ...(q.authorId && { authorId: q.authorId }),
       ...(q.premium !== undefined && { isPremium: q.premium }),
+      ...(q.bank !== undefined &&
+        q.tag !== TOPIC_TAG && {
+          drawCount: q.bank ? { not: null } : null,
+        }),
       // NOT IN drops a NULL username, and most players never pick one.
       ...(q.source === 'community' && {
         author: {

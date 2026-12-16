@@ -114,7 +114,16 @@ export interface PartyRules {
   uniquePicks: boolean;
   /** Safety timeout of the host-paced phases. */
   reviewSeconds: number;
-  finale: { enabled: boolean; voteSeconds: number; wagerSeconds: number };
+  finale: {
+    enabled: boolean;
+    voteSeconds: number;
+    wagerSeconds: number;
+    /**
+     * The finale bets a player may place, and the only ones (0.37.0). The
+     * answer wins or loses the bet, and so does staying silent.
+     */
+    bets: number[];
+  };
   /** Set per match by the start options; stored modes leave it out. */
   flow?: PartyFlow;
 }
@@ -128,7 +137,12 @@ export const DEFAULT_PARTY: PartyRules = {
   hostPlays: false,
   uniquePicks: true,
   reviewSeconds: 120,
-  finale: { enabled: true, voteSeconds: 15, wagerSeconds: 20 },
+  finale: {
+    enabled: true,
+    voteSeconds: 15,
+    wagerSeconds: 20,
+    bets: [0, 10, 20],
+  },
 };
 
 export const DEFAULT_SCORING: ScoringConfig = {
@@ -190,7 +204,13 @@ export function mergeRules(partial: DeepPartial<ModeRules> = {}): ModeRules {
     party: {
       ...base.party,
       ...partial.party,
-      finale: { ...base.party.finale, ...partial.party?.finale },
+      finale: {
+        ...base.party.finale,
+        ...partial.party?.finale,
+        bets: (partial.party?.finale?.bets ?? base.party.finale.bets).filter(
+          (b): b is number => typeof b === 'number',
+        ),
+      },
     },
     aflam: { ...base.aflam, ...partial.aflam },
   };

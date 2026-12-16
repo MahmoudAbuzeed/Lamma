@@ -1164,7 +1164,10 @@ describe('QuizService', () => {
       await h.service.list({ tag: 'topic', lang: 'ar-EG' });
       await h.service.list({ tag: 'party' });
       await h.service.list({ premium: true });
-      const [topics, party, premium] = (
+      await h.service.list({ tag: 'party', bank: false });
+      await h.service.list({ tag: 'party', bank: true });
+      await h.service.list({ tag: 'topic', bank: false });
+      const [topics, party, premium, packs, banks, stillTopics] = (
         h.prisma.quiz.findMany as jest.Mock
       ).mock.calls.map((c) => c[0].where);
       expect(topics).toMatchObject({
@@ -1174,6 +1177,9 @@ describe('QuizService', () => {
       expect(party.drawCount).toBeUndefined();
       expect(party.isPremium).toBeUndefined();
       expect(premium.isPremium).toBe(true);
+      expect(packs.drawCount).toBeNull();
+      expect(banks.drawCount).toEqual({ not: null });
+      expect(stillTopics.drawCount).toEqual({ not: null });
     });
 
     it("lists only players' packs for the community, most played first", async () => {

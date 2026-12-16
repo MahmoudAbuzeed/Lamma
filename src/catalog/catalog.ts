@@ -639,7 +639,12 @@ export function partyPackProblems(
   const items = doc.items ?? [];
   const levels = new Set(items.map((i) => i.difficulty ?? difficulty));
   if (levels.size < 2) out.push('a party pack needs items of mixed difficulty');
-  if (items.filter(textOnly).length * 2 < items.length)
-    out.push('a party pack keeps at least half its items without a picture');
+  // A picture pack (every question a picture) is one on purpose; any other
+  // pack keeps half its questions as text, which the finale prefers.
+  const texts = items.filter(textOnly).length;
+  if (texts > 0 && texts * 2 < items.length)
+    out.push(
+      'a party pack keeps at least half its items without a picture, or is all pictures',
+    );
   return out;
 }

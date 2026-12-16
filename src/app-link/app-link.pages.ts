@@ -49,6 +49,8 @@ export type InvitePage =
       state: 'open';
       code: string;
       appUrl: string;
+      /** The same link for Android: an `intent://` URL naming the package, so Chrome opens the app or its store page. */
+      androidUrl?: string;
       path: string;
       inviter?: string;
       host?: string;
@@ -59,6 +61,7 @@ export type InvitePage =
       kind: 'f';
       state: 'open';
       appUrl: string;
+      androidUrl?: string;
       path: string;
       inviter?: string;
     }
@@ -161,6 +164,11 @@ main.doc { max-width: 46rem; min-width: 0; text-align: start; padding: 24px 18px
 `;
 
 const COPY_SCRIPT = `<script>
+if (/Android/i.test(navigator.userAgent)) {
+  document.querySelectorAll('[data-android]').forEach(function (a) {
+    a.setAttribute('href', a.getAttribute('data-android'));
+  });
+}
 document.querySelectorAll('[data-copy]').forEach(function (b) {
   b.addEventListener('click', function () {
     if (!navigator.clipboard) return;
@@ -272,7 +280,10 @@ export function invitePage(
 ${getSection(locale, env, undefined, false)}`,
     });
   }
-  const open = `<a class="btn open" href="${escapeHtml(page.appUrl)}">${say(locale, 'open')}</a>`;
+  const android = page.androidUrl
+    ? ` data-android="${escapeHtml(page.androidUrl)}"`
+    : '';
+  const open = `<a class="btn open" href="${escapeHtml(page.appUrl)}"${android}>${say(locale, 'open')}</a>`;
   const desktop = `<p class="desktop">${say(locale, 'desktop')}</p>`;
   if (page.kind === 'f') {
     const headline = page.inviter
@@ -282,6 +293,7 @@ ${getSection(locale, env, undefined, false)}`,
       title: headline,
       description: say(locale, 'tagline'),
       path: page.path,
+      script: true,
       body: `<h1>${headline}</h1>
 ${desktop}
 ${open}

@@ -123,7 +123,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["enabled", "hostPlays", "uniquePicks", "reviewSeconds", "finale"],
-      "description": "Hosted party: the host referees (hostPlays false), players spend the confidence values 1..itemCount once each (uniquePicks), REVEAL and LEADERBOARD wait for the host's match:next up to reviewSeconds, then a voted finale question with a free wager. Optional so rules stored before 0.9.0 stay valid; a missing block means the defaults (enabled false). The server always writes it.",
+      "description": "Hosted party: the host referees (hostPlays false), players spend the confidence values 1..itemCount once each (uniquePicks), REVEAL and LEADERBOARD wait for the host's match:next up to reviewSeconds, then a voted finale question whose bet is one of finale.bets. Optional so rules stored before 0.9.0 stay valid; a missing block means the defaults (enabled false). The server always writes it.",
       "properties": {
         "enabled": { "type": "boolean" },
         "hostPlays": { "type": "boolean" },
@@ -137,7 +137,8 @@
           "properties": {
             "enabled": { "type": "boolean" },
             "voteSeconds": { "type": "integer", "minimum": 5, "maximum": 60 },
-            "wagerSeconds": { "type": "integer", "minimum": 5, "maximum": 60 }
+            "wagerSeconds": { "type": "integer", "minimum": 5, "maximum": 60 },
+            "bets": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 1000 }, "minItems": 1, "maxItems": 6, "uniqueItems": true, "description": "The finale bets a player may place, and the only ones (0.37.0; missing means [0, 10, 20]). The finale answer scores +bet or -bet, and a player who bet and sends no answer loses the bet too. The server always writes it." }
           }
         }
       }

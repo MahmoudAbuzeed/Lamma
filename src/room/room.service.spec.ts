@@ -283,7 +283,7 @@ describe('RoomService', () => {
         visibility: 'PRIVATE',
         members: { create: { userId: HOST, role: 'HOST' } },
       });
-      expect(data.code).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);
+      expect(data.code).toMatch(/^\d{6}$/);
       expect(data.settings).toEqual(DEFAULT_ROOM_SETTINGS);
       expect(state.room.id).toBe(ROOM);
     });
@@ -318,12 +318,12 @@ describe('RoomService', () => {
       expect(prisma.room.create).toHaveBeenCalledTimes(2);
     });
 
-    it('gives up after five collisions', async () => {
+    it('gives up after ten collisions', async () => {
       prisma.room.create.mockRejectedValue({ code: 'P2002' });
       await expect(svc.create(HOST, {})).rejects.toMatchObject({
         response: { code: 'ROOM_CODE_UNAVAILABLE' },
       });
-      expect(prisma.room.create).toHaveBeenCalledTimes(5);
+      expect(prisma.room.create).toHaveBeenCalledTimes(10);
     });
 
     it('rethrows other database errors', async () => {

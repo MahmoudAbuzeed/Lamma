@@ -478,7 +478,16 @@ describe('socket party, table flow (e2e)', () => {
         accepted: false,
         wager: null,
       });
-      expect(await bet(c2, 6)).toEqual({ ok: true, accepted: true, wager: 6 });
+      expect(await bet(c2, 6)).toEqual({
+        ok: true,
+        accepted: false,
+        wager: null,
+      });
+      expect(await bet(c2, 20)).toEqual({
+        ok: true,
+        accepted: true,
+        wager: 20,
+      });
       const progress = await hc.waitFor(
         'match:finale_wagers',
         (p) => p.matchId === matchId,
@@ -491,8 +500,8 @@ describe('socket party, table flow (e2e)', () => {
         wagered: 1,
         wagers: null,
       });
-      expect(await bet(hc, 2)).toMatchObject({ accepted: true, wager: 2 });
-      expect(await bet(c3, 0)).toMatchObject({ accepted: true, wager: 0 });
+      expect(await bet(hc, 10)).toMatchObject({ accepted: true, wager: 10 });
+      expect(await bet(c3, 10)).toMatchObject({ accepted: true, wager: 10 });
       const table = await c3.waitFor(
         'match:finale_wagers',
         (p) => p.matchId === matchId && Array.isArray(p.wagers),
@@ -501,9 +510,9 @@ describe('socket party, table flow (e2e)', () => {
         wagered: 3,
         total: 3,
         wagers: [
-          { userId: p2.id, wager: 6, score: 6 },
-          { userId: host.id, wager: 2, score: 4 },
-          { userId: p3.id, wager: 0, score: 1 },
+          { userId: p2.id, wager: 20, score: 6 },
+          { userId: host.id, wager: 10, score: 4 },
+          { userId: p3.id, wager: 10, score: 1 },
         ],
       });
       const held = await waitPhase(
@@ -513,7 +522,7 @@ describe('socket party, table flow (e2e)', () => {
         (p) => p.phaseSeq > wagerPhase.phaseSeq,
       );
       expect(held.endsAt - held.startedAt).toBe(120_000);
-      expect(await bet(c3, 3)).toEqual({
+      expect(await bet(c3, 20)).toEqual({
         ok: true,
         accepted: false,
         wager: null,
@@ -555,7 +564,7 @@ describe('socket party, table flow (e2e)', () => {
       );
       expect(finaleAck).toMatchObject({
         status: 'accepted',
-        wager: 6,
+        wager: 20,
         peers: [],
       });
       expect(finaleAck).not.toHaveProperty('remaining');
@@ -571,14 +580,15 @@ describe('socket party, table flow (e2e)', () => {
       );
       expect(finaleReveal.perPlayer).toEqual(
         expect.arrayContaining([
-          expect.objectContaining({ userId: p2.id, points: 6, wager: 6 }),
+          expect.objectContaining({ userId: p2.id, points: 20, wager: 20 }),
           // The finale still charges a miss its bet.
-          expect.objectContaining({ userId: host.id, points: -2, wager: 2 }),
+          expect.objectContaining({ userId: host.id, points: -10, wager: 10 }),
+          // And sending no answer loses the bet too.
           expect.objectContaining({
             userId: p3.id,
             payload: null,
-            points: 0,
-            wager: 0,
+            points: -10,
+            wager: 10,
           }),
         ]),
       );
@@ -588,9 +598,9 @@ describe('socket party, table flow (e2e)', () => {
         (p) => p.matchId === matchId,
       );
       expect(podium.standings).toEqual([
-        expect.objectContaining({ userId: p2.id, rank: 1, score: 12 }),
-        expect.objectContaining({ userId: host.id, rank: 2, score: 2 }),
-        expect.objectContaining({ userId: p3.id, rank: 3, score: 1 }),
+        expect.objectContaining({ userId: p2.id, rank: 1, score: 26 }),
+        expect.objectContaining({ userId: host.id, rank: 2, score: -6 }),
+        expect.objectContaining({ userId: p3.id, rank: 3, score: -9 }),
       ]);
       const atPodium = await client(t, p3).get(`/matches/${matchId}`);
       expect(atPodium.body.lastReveal).toMatchObject({ itemIdx: N });
@@ -607,9 +617,9 @@ describe('socket party, table flow (e2e)', () => {
           .map((p) => [p.userId, p.finalScore])
           .sort((a, b) => Number(b[1]) - Number(a[1])),
       ).toEqual([
-        [p2.id, 12],
-        [host.id, 2],
-        [p3.id, 1],
+        [p2.id, 26],
+        [host.id, -6],
+        [p3.id, -9],
       ]);
       expect(match.rules).toMatchObject({ party: { flow: 'table' } });
       await waitPhase(hc, matchId, 'ENDED');

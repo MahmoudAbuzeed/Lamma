@@ -179,6 +179,19 @@ describe('question banks (e2e)', () => {
       for (const q of res.body.items as Json[])
         expect(q.drawCount).toEqual(expect.any(Number));
     });
+
+    it('bank=false leaves the banks out of a tag, bank=true keeps only them', async () => {
+      const ids = async (query: string) => {
+        const res = await client(t).get(
+          `/quizzes?tag=e2e-bank&limit=50${query}`,
+        );
+        expect(res.status).toBe(200);
+        return (res.body.items as Json[]).map((q) => q.id);
+      };
+      expect(await ids('')).toContain(bank.id);
+      expect(await ids('&bank=true')).toContain(bank.id);
+      expect(await ids('&bank=false')).not.toContain(bank.id);
+    });
   });
 
   describe('POST /quizzes/{id}/plays', () => {

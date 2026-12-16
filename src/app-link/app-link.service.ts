@@ -186,6 +186,21 @@ export class AppLinkService {
     );
   }
 
+  /**
+   * `lamma://…` as Chrome on Android opens it best: an intent naming the
+   * package, so a phone without the app lands on its store page (or the
+   * Play link, when set) instead of nothing. Undefined until the package is set.
+   */
+  androidIntent(appUrl: string): string | undefined {
+    if (!this.androidPackage) return undefined;
+    const rest = appUrl.slice(`${this.scheme}://`.length);
+    const play = this.env.stores.find((s) => s.kind === 'play')?.href;
+    const fallback = play
+      ? `S.browser_fallback_url=${encodeURIComponent(play)};`
+      : '';
+    return `intent://${rest}#Intent;scheme=${this.scheme};package=${this.androidPackage};${fallback}end`;
+  }
+
   /** The page behind `/r/<code>?i=<invite>` or `/f/<code>`. */
   async invitePage(
     kind: AppLinkKind,
@@ -205,6 +220,7 @@ export class AppLinkService {
     const query = inviteCode ? `?i=${inviteCode}` : '';
     const path = `/${kind}/${code}${query}`;
     const appUrl = `${this.scheme}://${kind}${path.slice(2)}`;
+    const androidUrl = this.androidIntent(appUrl);
     let page: InvitePage;
     let lang: string | undefined;
     try {
@@ -217,6 +233,7 @@ export class AppLinkService {
               state: 'open',
               code: code.toUpperCase(),
               appUrl,
+              androidUrl,
               path,
               ...found.view,
             }
@@ -224,7 +241,14 @@ export class AppLinkService {
       } else {
         const found = await this.friend(code);
         page = found
-          ? { kind, state: 'open', appUrl, path, inviter: found.inviter }
+          ? {
+              kind,
+              state: 'open',
+              appUrl,
+              androidUrl,
+              path,
+              inviter: found.inviter,
+            }
           : { kind, state: 'ended', path };
       }
     } catch (err) {
@@ -232,8 +256,15 @@ export class AppLinkService {
       this.logger.warn(`invite page lookup failed: ${(err as Error).message}`);
       page =
         kind === 'r'
-          ? { kind, state: 'open', code: code.toUpperCase(), appUrl, path }
-          : { kind, state: 'open', appUrl, path };
+          ? {
+              kind,
+              state: 'open',
+              code: code.toUpperCase(),
+              appUrl,
+              androidUrl,
+              path,
+            }
+          : { kind, state: 'open', appUrl, androidUrl, path };
     }
     const locale: Locale = this.pageLocale(acceptLanguage, lang);
     return {
