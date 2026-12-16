@@ -1581,7 +1581,8 @@
         "spelling": "Spelling: pick the correctly spelled word",
         "idioms": "Idioms and what they mean",
         "plurals-verbs": "Irregular plurals and irregular verbs, British and American words"
-      }
+      },
+      "policy": true
     },
     {
       "slug": "topic-arab-food",
