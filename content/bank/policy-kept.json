@@ -1,4 +1,8 @@
 {
+  "topic-arabic-literature": {
+    "q0046dc610c4c": {"hits": ["other_religion:الراهب"], "why": "author surname is not a religious subject"},
+    "qa9c8b7c9961e": {"hits": ["other_religion:بدير"], "why": "a character name, not a religious subject"}
+  },
   "topic-anime": {
     "q033464fe1307": {"hits": ["other_religion:الكنيسة"], "why": "church is an incidental setting"},
     "q05ceeb68a4c8": {"hits": ["other_religion:كنيسة"], "why": "church is only a location"},

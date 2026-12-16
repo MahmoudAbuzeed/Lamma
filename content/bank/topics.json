@@ -4,7 +4,7 @@
   "exclude": {
     "q436cf21501f4": "Barnum Brown was known as Mr. Bones",
     "q07207cba1864": "Harry went to the Yule Ball with Parvati Patil, not Cho Chang",
-    "qf68d007a4cd7": "Youssef Idris died in London in 1991, which is not an option",
+    "qf68d007a4cd7": "The keyed Paris answer and Paris explanation conflict with the factual review; London is present as an unkeyed option. Exclude this doubtful item rather than guess its key.",
     "qcdb1c867a9f6": "Gibran's first Arabic book was «الموسيقى» (1905), not the 1908 one",
     "q2c67d1a24e0b": "Guardiola won his first City trophy in the 2018 League Cup against Arsenal; the 2016 final against Liverpool was won under Pellegrini",
     "qd75c60fd3199": "Algeria also played the 2010 World Cup, so 2014 was no return after 1986",
@@ -1451,6 +1451,14 @@
         "arab-writers": "Writers of the Arab world: Gibran, Ghassan Kanafani, Tayeb Salih, Mikhail Naimy, Ahlam Mosteghanemi",
         "forms": "Forms and terms: the maqama, the qasida, free verse, zajal, the nicknames of poets and writers",
         "heritage": "Heritage: One Thousand and One Nights, the sira of Antarah and Bani Hilal, Juha, al-Jahiz"
+      },
+      "policy": true,
+      "exclude": {
+        "qe707514b0b44": "Independent full-context policy reader11: Pygmalion and Oedipus are Greek myth retellings offered as choices. https://www.safahat.org/books/81957173/ https://www.safahat.org/books/75918697/",
+        "q3b428b68fcf3": "Independent full-context policy reader11: Almustafa is a fictional sage. The Madman choice contains a parable centered on two deities. https://www.safahat.org/books/86402625/ https://en.wikisource.org/wiki/The_Madman_(Gibran)",
+        "qba63172031e7": "Independent full-context policy reader11: A bishop's use of clerical authority to force Selma's marriage drives the novel. https://www.safahat.org/books/46094724/6/ https://cdn.istanbul.edu.tr/file/JTA6CLJ8T5/9792F4892DC84924B3751A70E274EA2B#page=9",
+        "q78ad1fea00a3": "Independent full-context policy reader11: The Madman includes a two-deity parable, and Spirits Rebellious includes a story centered on Gospel and monks. https://en.wikisource.org/wiki/The_Madman_(Gibran) https://www.safahat.org/books/91827302/4/",
+        "qe49039c19e13": "Independent full-context policy reader12: Answer names an allegory centered on a monastery abbot's spiritual teachings. https://books.google.se/books/about/The_Book_of_Mirdad.html?id=jmQ8CgAAQBAJ&redir_esc=y"
       }
     },
     {
@@ -1496,7 +1504,8 @@
         "classical": "Classical Arabic proverbs and sayings and their meanings",
         "stories": "The stories behind famous sayings and the characters in them, such as Juha, Hatim, Ashab",
         "situations": "Which well-known proverb fits a described situation"
-      }
+      },
+      "policy": true
     },
     {
       "slug": "topic-arabic-language",
