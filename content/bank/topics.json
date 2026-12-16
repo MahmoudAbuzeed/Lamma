@@ -1803,6 +1803,10 @@
         "science": "Surprising but well-established facts from science and space",
         "language": "Surprising facts about languages, words and numbers",
         "myths": "Common beliefs that are wrong and the truth behind them"
+      },
+      "policy": true,
+      "exclude": {
+        "qdf4694d5e2ba": "Translation question centers on the non-Islamic divine-wind legend, rather than neutral military history."
       }
     },
     {
