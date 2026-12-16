@@ -57,19 +57,20 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 63 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 36,166 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 35,606 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
 Three fresh worker contexts run in parallel. Arabic language's first pass and verified backup
 are complete; English's first pass and verified backup are complete. World food and Arab
 food have passed local gates and their verified backup. The brands first pass and verified
-backup are complete; the cars first pass and verified backup are complete. Money is next in
+backup are complete; the cars and money first passes and verified backups are complete.
+Strange facts is next in
 `p1-queue.txt` order.
 Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the one applicable bank not yet live, the deficit is 37,666; its row is in
-`p1-all-topic-gaps-20261213.json`. Current totals: 59,812 bank questions, 60,787 catalogue items.
-These are file counts. Production readback for `f137afb` has one admin removal in Asia
+Including the one applicable bank not yet live, the deficit is 37,106; its row is in
+`p1-all-topic-gaps-20261213.json`. Current totals: 60,372 bank questions, 61,347 catalogue items.
+These are file counts. Production readback for `345d1c9` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
 **In the catalogue (this commit):**
@@ -120,6 +121,7 @@ These are file counts. Production readback for `f137afb` has one admin removal i
 | topic-world-food (+ arab-food) | 1058 (277/316/465) | E+223, M+184, H+35 |
 | topic-brands | 1071 (236/335/500) | E+264, M+165 |
 | topic-cars | 1046 (290/273/483) | E+210, M+227, H+17 |
+| topic-money | 876 (205/236/435) | E+295, M+264, H+65 |
 
 **In progress:**
 
@@ -568,12 +570,12 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production release `f137afb` is verified: 63 published banks, 59,096 questions, all matching
-its effective image catalogue, including brands' 716 additions and one explicit mythological
-logo exclusion. CI `49812562460` passed and deployment `49812661417` succeeded.
+Production release `345d1c9` is verified: 63 published banks, 59,811 questions, all matching
+its effective image catalogue, including cars' 716 additions and one explicit astrological
+birth-sign exclusion. CI `49826741356` passed and deployment `49826869115` succeeded.
 Full application validation passed at `aec2313` (CI `49496910054`), with the isolated
 schema/client/build/seed refresh preserving all 63 banks.
-The release files contain 59,097 questions. Asia's one existing admin removal is preserved
+The release files contain 59,812 questions. Asia's one existing admin removal is preserved
 (442 easy in production versus 443 in its file); no other per-level difference was found.
 
 World literature's first pass is released and verified at 1,047 questions (276 easy / 271
@@ -650,5 +652,20 @@ to the first inspected scratch. Seven new approvals were applied as an additions
 all older values are unchanged. Policy reports 0 certain hits / 0 open and all 223 catalogue
 tests pass. Isolated seed history and idempotence preserve all 63 banks. Its required archive
 has 678 critical files verified byte for byte. Continue with money. The remaining phase-1
-gaps are 210 easy / 227 medium / 17 hard. No new images. Production remains verified at
-`f137afb` until the cars release.
+gaps are 210 easy / 227 medium / 17 hard. No new images. Cars is released and verified in
+production as `345d1c9`.
+
+Money reaches 876 questions (205 easy / 236 medium / 435 hard), adding 560 from 1,137 fresh
+drafts. Checks drop 428, repeats drop 133, 15 are unusable and one is held by an automatic
+wording filter on a personal name. The latter is recorded for a fresh wording repair during
+refills; it is not a claim that the historical person is another god. No raw output or key
+was edited. All 316 published IDs remain, with 17 difficulty-only moves (four easy-to-hard /
+13 hard-to-medium), no exclusions and no explanation omissions. All 24 single-write traces,
+11 blind audits, 12 full policy readings and 32 scoped repeat readings pass. No new policy
+approvals or pictures are needed; both older approvals remain unchanged. Its 49.25% fresh
+acceptance is recorded for capacity review at phase approval, without silently marking the
+bank full. Policy reports 0 certain hits / 0 open and all 223 catalogue tests pass. Isolated
+seed history and idempotence preserve all 63 banks. Its required archive has 624 critical
+files verified byte for byte. Continue with strange facts. Production remains verified at
+`345d1c9` until the money release.
+The remaining phase-1 gaps are 295 easy / 264 medium / 65 hard.

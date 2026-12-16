@@ -1780,7 +1780,8 @@
         "commodities": "Gold, oil, cotton, wheat and other commodities: who produces what",
         "egyptian-pound": "The Egyptian pound and coins: history, names, what is drawn on the notes",
         "trade": "Trade routes and canals in history: the Silk Road, the spice route, the Suez and Panama canals"
-      }
+      },
+      "policy": true
     },
     {
       "slug": "topic-strange-facts",
