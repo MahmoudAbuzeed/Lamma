@@ -57,15 +57,15 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 63 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 39,702 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 39,094 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. World literature's first pass is complete;
-resume with Arabic language, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. Arabic language's first pass and verified backup
+are complete; continue with English, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the one applicable bank not yet live, the deficit is 41,202; its row is in
-`p1-all-topic-gaps-20261213.json`. Current totals: 56,276 bank questions, 57,251 catalogue items.
-These are file counts. Production readback for `40344aa` has one admin removal in Asia
+Including the one applicable bank not yet live, the deficit is 40,594; its row is in
+`p1-all-topic-gaps-20261213.json`. Current totals: 56,884 bank questions, 57,859 catalogue items.
+These are file counts. Production readback for `8572cd8` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
 **In the catalogue (this commit):**
@@ -111,6 +111,7 @@ These are file counts. Production readback for `40344aa` has one admin removal i
 | topic-video-games | 1241 (355/386/500) | E+145, M+114 |
 | topic-arabic-literature (+ proverbs) | 915 (222/318/375) | E+278, M+182, H+125 |
 | topic-world-literature | 1047 (276/271/500) | E+224, M+229 |
+| topic-arabic-language | 956 (276/349/331) | E+224, M+151, H+169 |
 
 **In progress:**
 
@@ -559,19 +560,27 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production release `40344aa` is verified: 63 published banks, 55,642 questions, all matching
-its effective image catalogue, including literature and proverbs' 570 additions and seven
-explicit old exclusions. CI `49766948094` passed and deployment `49767037457` succeeded.
+Production release `8572cd8` is verified: 63 published banks, 56,275 questions, all matching
+its effective image catalogue, including world literature's 661 additions and 28 explicit
+old exclusions. CI `49779947275` passed and deployment `49780037069` succeeded.
 Full application validation passed at `aec2313` (CI `49496910054`), with the isolated
 schema/client/build/seed refresh preserving all 63 banks.
-The release files contain 55,643 questions. Asia's one existing admin removal is preserved
+The release files contain 56,276 questions. Asia's one existing admin removal is preserved
 (442 easy in production versus 443 in its file); no other per-level difference was found.
 
-World literature's first pass passed policy, catalogue and isolated seed checks: 1,047
-questions (276 easy / 271 medium / 500 hard), 661 new IDs and 28 explicit old policy
-exclusions. Three old explanations were omitted, including one factual chronology fix;
-every other published question is preserved. A checked hard reserve replaced a clergy
-explanation item whose immutable approval would otherwise become stale. Both isolated
-seed revisions and their previous published records are preserved. The normal growth
-verifier stays strict; the explicit content-revision mode checks unchanged counts and
-changed current items. The release is pending; Arabic language follows the required backup.
+World literature's first pass is released and verified at 1,047 questions (276 easy / 271
+medium / 500 hard). It preserves both isolated test revisions and their previous published
+records. Normal growth verification stays strict; the explicit content-revision mode checks
+unchanged counts and changed current items.
+
+Arabic language's first pass reaches 956 questions (276 easy / 349 medium / 331 hard), adding
+608 from 1,320 drafts. Checks drop 471, repeats drop 76 and 165 are unusable; no policy drops
+or reserves remain. All 348 published IDs survive, with 57 hard-to-medium difficulty moves
+and no other old edits, exclusions or explanation omissions. All 24 single-write traces,
+12 blind checker audits, 13 full policy readings and five scoped repeat readings pass.
+No policy additions or pictures are needed. Its 46.06% fresh acceptance is recorded for
+capacity review at phase approval; the bank is not silently marked full. The remaining
+phase-1 gaps are 224 easy / 151 medium / 169 hard. Policy reports 0 certain hits / 0 open,
+all 223 catalogue tests pass, and isolated growth and reseeding preserve all 63 bank
+identities and previous published records. Its required archive has 480 critical files
+verified byte for byte. English is next; production remains verified at `8572cd8` until release.

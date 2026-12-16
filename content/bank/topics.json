@@ -1558,7 +1558,8 @@
         "meanings": "Meanings of less common words and of names",
         "rhetoric": "Rhetoric and poetry: simile, metaphor, the meters, the parts of a verse",
         "alphabet": "The alphabet and facts about Arabic: letters, dots, the sun and moon letters, dictionaries, grammarians"
-      }
+      },
+      "policy": true
     },
     {
       "slug": "topic-english",
