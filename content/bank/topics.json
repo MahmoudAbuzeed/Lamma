@@ -1754,6 +1754,10 @@
         "history": "History of the car: inventors, firsts, mass production",
         "racing": "Racing: Formula 1, rally, Le Mans, Dakar",
         "other-vehicles": "Trucks, motorcycles, buses and driving signs known everywhere"
+      },
+      "policy": true,
+      "exclude": {
+        "qf76475d3c0d9": "Question asks about an astrological birth sign."
       }
     },
     {

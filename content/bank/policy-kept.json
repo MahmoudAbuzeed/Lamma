@@ -1,4 +1,13 @@
 {
+  "topic-cars": {
+    "q06ad11d6b9ae": {"hits": ["other_religion:هندوستان"], "why": "Ordinary car company names. [Hindustan Motors](https://www.hindmotor.com/Files/HM-AR-2023-24.pdf#page=36), [Maruti Suzuki](https://www.marutisuzuki.com/corporate/media/press-releases/2011/march/maruti-suzuki-rolls-out-its-1-crore-ten-millionth-car)"},
+    "q0f06a601e0ec": {"hits": ["other_religion:هندوستان"], "why": "Hindustan Ambassador is a car model. [Hindustan Motors](https://www.hindmotor.com/Files/HM-AR-2023-24.pdf#page=36)"},
+    "q8ed6d75f833f": {"hits": ["other_religion:صليب"], "why": "Logo layout and Milan civic heraldry. [Alfa Romeo](https://www.alfaromeo.com/history), [City of Milan](https://servizi.comune.milano.it/documents/20121/701701/23.2026%20All.%207%20CS%20-%20Manuale_di_identit_visiva_Comune_di_Milano_signed.pdf/589d4c8b-9178-74f9-515f-e24aaf84f0a4#page=5)"},
+    "q8eede28e90f4": {"hits": ["other_religion:صليب"], "why": "Cross shape describes crankshaft geometry."},
+    "qa4e64ec78760": {"hits": ["other_religion:هندوستان"], "why": "Hindustan Motors is a company name. [Hindustan Motors](https://www.hindmotor.com/Files/HM-AR-2023-24.pdf#page=36)"},
+    "qad7be4beeb2d": {"hits": ["other_religion:صليب"], "why": "Geometric shape of the Chevrolet bowtie. [Chevrolet](https://accessories.chevrolet.com/product/front-illuminated-bowtie-emblem-in-black-85144185?categoryid=12110)"},
+    "qd238eddd0e29": {"hits": ["other_god:آمون", "other_god:آمون", "other_god:آمون", "other_god:وآمون"], "why": "Amon is a racing driver's surname. [Ford](https://www.fromtheroad.ford.com/us/en/articles/2026/introducing-ford-from-the-road-travelogue)"}
+  },
   "topic-brands": {
     "q9137e90af860": {"hits": ["other_god:أوليمبوس"], "why": "brand name, not a religious subject"},
     "qaf92a442cfc1": {"hits": ["other_religion:دير"], "why": "brand name, not a religious subject"}
