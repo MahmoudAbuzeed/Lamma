@@ -1,4 +1,8 @@
 {
+  "topic-brands": {
+    "q9137e90af860": {"hits": ["other_god:أوليمبوس"], "why": "brand name, not a religious subject"},
+    "qaf92a442cfc1": {"hits": ["other_religion:دير"], "why": "brand name, not a religious subject"}
+  },
   "topic-arabic-literature": {
     "q0046dc610c4c": {"hits": ["other_religion:الراهب"], "why": "author surname is not a religious subject"},
     "qa9c8b7c9961e": {"hits": ["other_religion:بدير"], "why": "a character name, not a religious subject"}

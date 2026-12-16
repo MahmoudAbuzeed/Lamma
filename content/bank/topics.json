@@ -1728,6 +1728,10 @@
         "founders": "Founders and their stories: Ford, Disney, Honda, Ferrari, Jobs, Gates",
         "everyday": "Everyday brands: IKEA, Lego, Nokia, Sony, Samsung, Toyota",
         "logos": "Logos and slogans described in words"
+      },
+      "policy": true,
+      "exclude": {
+        "q6144cc961770": "Logo question asks about the anatomy of a mythological siren."
       }
     },
     {
