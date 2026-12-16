@@ -926,6 +926,9 @@
     "qfff48f88e053": {"hits":["other_religion:دير"],"why":"an architect; Der only inside a name"}
   },
   "topic-world-literature": {
+    "q50fde3ab4bf3": {"hits": ["other_religion:البطريرك"], "why": "the title refers to a ruler"},
+    "q566c04960ad1": {"hits": ["other_religion:البطريرك"], "why": "a political novel title, not clergy"},
+    "qb46a3ad8a76b": {"hits": ["other_religion:البطريرك"], "why": "the title refers to a ruler"},
     "q37e29624efb6": {"hits":["other_religion:الهندوسية"],"why":"a university's name"},
     "q61884370f710": {"hits":["other_religion:رهبان"],"why":"witches as plot"},
     "qa37cf720cb3b": {"hits":["other_religion:كاتدرائية"],"why":"a cathedral's novel"},

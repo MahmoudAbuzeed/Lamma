@@ -57,15 +57,15 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 63 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 40,335 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 39,702 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. Arabic literature and proverbs' first pass is complete;
-resume with world literature, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. World literature's first pass is complete;
+resume with Arabic language, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the one applicable bank not yet live, the deficit is 41,835; its row is in
-`p1-all-topic-gaps-20261213.json`. Current totals: 55,643 bank questions, 56,618 catalogue items.
-These are file counts. Production readback for `aff9978` has one admin removal in Asia
+Including the one applicable bank not yet live, the deficit is 41,202; its row is in
+`p1-all-topic-gaps-20261213.json`. Current totals: 56,276 bank questions, 57,251 catalogue items.
+These are file counts. Production readback for `40344aa` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
 **In the catalogue (this commit):**
@@ -110,6 +110,7 @@ These are file counts. Production readback for `aff9978` has one admin removal i
 | topic-anime | 1130 (317/366/447) | E+183, M+134, H+53 |
 | topic-video-games | 1241 (355/386/500) | E+145, M+114 |
 | topic-arabic-literature (+ proverbs) | 915 (222/318/375) | E+278, M+182, H+125 |
+| topic-world-literature | 1047 (276/271/500) | E+224, M+229 |
 
 **In progress:**
 
@@ -558,16 +559,19 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production release `aff9978` is verified: 63 published banks, 55,079 questions, all matching
-its effective image catalogue, including video games' 862 additions and seven explicit
-policy removals. CI `49755863194` passed and deployment `49755945978` succeeded.
+Production release `40344aa` is verified: 63 published banks, 55,642 questions, all matching
+its effective image catalogue, including literature and proverbs' 570 additions and seven
+explicit old exclusions. CI `49766948094` passed and deployment `49767037457` succeeded.
 Full application validation passed at `aec2313` (CI `49496910054`), with the isolated
 schema/client/build/seed refresh preserving all 63 banks.
-The release files contain 55,080 questions. Asia's one existing admin removal is preserved
+The release files contain 55,643 questions. Asia's one existing admin removal is preserved
 (442 easy in production versus 443 in its file); no other per-level difference was found.
 
-Arabic literature and proverbs' first pass passed policy, catalogue and isolated seed checks:
-915 questions (222 easy / 318 medium / 375 hard), with 570 new IDs and seven explicit
-old exclusions (five new policy decisions and two existing factual exclusions). Every other
-published ID is preserved. The release is pending; world literature follows the required
-backup checkpoint.
+World literature's first pass passed policy, catalogue and isolated seed checks: 1,047
+questions (276 easy / 271 medium / 500 hard), 661 new IDs and 28 explicit old policy
+exclusions. Three old explanations were omitted, including one factual chronology fix;
+every other published question is preserved. A checked hard reserve replaced a clergy
+explanation item whose immutable approval would otherwise become stale. Both isolated
+seed revisions and their previous published records are preserved. The normal growth
+verifier stays strict; the explicit content-revision mode checks unchanged counts and
+changed current items. The release is pending; Arabic language follows the required backup.
