@@ -57,20 +57,20 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 63 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 35,103 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 34,234 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
 Three fresh worker contexts run in parallel. Arabic language's first pass and verified backup
 are complete; English's first pass and verified backup are complete. World food and Arab
 food have passed local gates and their verified backup. The brands first pass and verified
 backup are complete; the cars and money first passes and verified backups are complete.
-Strange facts has passed local gates and its verified backup. Riddles and math follows
-in `p1-queue.txt` order.
+Strange facts and riddles and math have passed local gates and their verified backups.
+Ramadan and feasts follows in `p1-queue.txt` order.
 Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the one applicable bank not yet live, the deficit is 36,603; its row is in
-`p1-all-topic-gaps-20261213.json`. Current totals: 60,875 bank questions, 61,850 catalogue items.
-These are file counts. Production readback for `9521b34` has one admin removal in Asia
+Including the one applicable bank not yet live, the deficit is 35,734; its row is in
+`p1-all-topic-gaps-20261213.json`. Current totals: 61,744 bank questions, 62,719 catalogue items.
+These are file counts. Production readback for `f22066a` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
 **In the catalogue (this commit):**
@@ -123,6 +123,7 @@ These are file counts. Production readback for `9521b34` has one admin removal i
 | topic-cars | 1046 (290/273/483) | E+210, M+227, H+17 |
 | topic-money | 876 (205/236/435) | E+295, M+264, H+65 |
 | topic-strange-facts | 864 (209/220/435) | E+291, M+280, H+65 |
+| topic-riddles-math | 1246 (362/444/440) | E+138, M+56, H+60 |
 
 **In progress:**
 
@@ -571,12 +572,12 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production release `9521b34` is verified: 63 published banks, 60,371 questions, all matching
-its effective image catalogue, including money's 560 additions with all 316 earlier IDs
-retained. CI `49836062648` passed and deployment `49836190714` succeeded.
+Production release `f22066a` is verified: 63 published banks, 60,874 questions, all matching
+its effective image catalogue, including strange facts' 504 additions and one explicit
+old-question exclusion. CI `49854185256` passed and deployment `49854303557` succeeded.
 Full application validation passed at `aec2313` (CI `49496910054`), with the isolated
 schema/client/build/seed refresh preserving all 63 banks.
-The release files contain 60,372 questions. Asia's one existing admin removal is preserved
+The release files contain 60,875 questions. Asia's one existing admin removal is preserved
 (442 easy in production versus 443 in its file); no other per-level difference was found.
 
 World literature's first pass is released and verified at 1,047 questions (276 easy / 271
@@ -687,5 +688,21 @@ trace and rejection regressions; raw files and original traces are unchanged. It
 fresh acceptance is recorded for capacity review, without marking the bank full. Policy
 reports 0 certain hits / 0 open, 223 catalogue tests pass, and isolated seed history and
 idempotence preserve all 63 banks. No new images. Its required archive has 650 critical files
-verified byte for byte. Release is pending; riddles and math follows. Remaining phase-1 gaps:
-291 easy / 280 medium / 65 hard.
+verified byte for byte. It is released and verified in production as `f22066a`. Remaining
+phase-1 gaps: 291 easy / 280 medium / 65 hard.
+
+Riddles and math reaches 1,246 questions (362 easy / 444 medium / 440 hard), adding 870
+from 1,299 fresh drafts. Checks drop 277, repeats drop 124, 28 are unusable and no fresh
+questions are filtered by policy. One old Sham el-Nessim weekday question is explicitly
+excluded. All 376 other published IDs remain, with 23 hard-to-medium difficulty-only moves.
+Only the martyr-commemoration explanation of a civil calendar-epoch question is omitted;
+no other old content changes. A fresh 58-item context reading keeps the abstract passenger-
+count crossing puzzle, ordinary Coptic month and September facts, and the canonical civil
+Gregorian-reform approval. Two additive approvals cover birthday age calculations; every
+older approval is unchanged. All 24 single-write traces, 13 blind audits, 17 full policy
+readings and 18 scoped repeat readings pass. Two invalid writer attempts are archived and
+replaced in fresh contexts; valid short arrays are retained. Policy reports 0 certain hits /
+0 open, all 223 catalogue tests pass, and isolated seed history and idempotence preserve all
+63 banks. No new images. Its required archive has 615 critical files verified byte for byte.
+Release is pending; Ramadan and feasts follows. Remaining phase-1 gaps: 138 easy / 56
+medium / 60 hard.

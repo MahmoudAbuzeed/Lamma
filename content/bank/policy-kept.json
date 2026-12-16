@@ -697,6 +697,8 @@
     "qe20526bd210f": {"hits":["ayah_mixed_choices:"],"why":"plain time answers about the sacrifice, no verse wording"}
   },
   "topic-riddles-math": {
+    "q33e52bb035c1": {"hits": ["other_feast:عيد الميلاد"], "why": "a birthday age calculation"},
+    "q7f68dddd8f6b": {"hits": ["other_feast:عيد الميلاد"], "why": "The phrase means birthday, not a non-Islamic feast."},
     "q551bcdfdc3f6": {"hits":["other_religion:البابا"],"why":"a date for a calendar reform; pope only names the issuer"}
   },
   "topic-rivers-mountains-seas": {

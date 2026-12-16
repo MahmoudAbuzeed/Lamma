@@ -1830,6 +1830,10 @@
         "shapes": "Shapes and geometry: sides, angles, areas, solids",
         "units": "Units and conversions: length, weight, time, volume",
         "word-problems": "Short word problems about money, speed and sharing with one exact answer"
+      },
+      "policy": true,
+      "exclude": {
+        "q58b4145e0566": "Question is explicitly about the weekday of the non-Islamic Sham el-Nessim feast."
       }
     },
     {
