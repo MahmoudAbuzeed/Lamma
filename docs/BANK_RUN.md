@@ -1,6 +1,6 @@
 # Question banks: phases 1 and 2, where they stand and how to go on
 
-State on 2026-12-15. The bank rules themselves are in `content/README.md` ("Question banks") and
+State on 2026-12-16. The bank rules themselves are in `content/README.md` ("Question banks") and
 the tool's header (`tools/content/build-bank.ts`). This file is the runbook for whoever continues
 the approved phases.
 
@@ -57,15 +57,15 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 63 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 41,753 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 40,898 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
-Three fresh worker contexts run in parallel. Anime's first pass is complete;
-resume with video games, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
+Three fresh worker contexts run in parallel. Video games' first pass is complete;
+resume with Arabic literature and proverbs, then keep `p1-queue.txt` order. Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the one applicable bank not yet live, the deficit is 43,253; its row is in
-`p1-all-topic-gaps-20261213.json`. Current totals: 54,225 bank questions, 55,200 catalogue items.
-These are file counts. Production readback for `0a5381c` has one admin removal in Asia
+Including the one applicable bank not yet live, the deficit is 42,398; its row is in
+`p1-all-topic-gaps-20261213.json`. Current totals: 55,080 bank questions, 56,055 catalogue items.
+These are file counts. Production readback for `123d070` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
 **In the catalogue (this commit):**
@@ -108,6 +108,7 @@ These are file counts. Production readback for `0a5381c` has one admin removal i
 | topic-world-series | 1384 (474/430/480) | E+26, M+70, H+20 |
 | topic-world-music (+ tarab, arabic-songs) | 1037 (332/327/378) | E+168, M+173, H+122 |
 | topic-anime | 1130 (317/366/447) | E+183, M+134, H+53 |
+| topic-video-games | 1241 (355/386/500) | E+145, M+114 |
 
 **In progress:**
 
@@ -556,13 +557,15 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production release `0a5381c` is verified: 63 published banks, 53,481 questions, all matching
-its effective image catalogue, including world music's 541 additions and four explicit
-policy removals. CI `49735239624` passed and deployment
-`49735307663` succeeded. Full application validation passed at `aec2313` (CI `49496910054`),
-with the isolated schema/client/build/seed refresh preserving all 63 banks.
-The release files contain 53,482 questions. Asia's one existing admin removal is preserved
+Production release `123d070` is verified: 63 published banks, 54,224 questions, all matching
+its effective image catalogue, including anime's 775 additions and 32 explicit policy
+removals. CI `49744977848` passed and deployment `49745044803` succeeded.
+Full application validation passed at `aec2313` (CI `49496910054`), with the isolated
+schema/client/build/seed refresh preserving all 63 banks.
+The release files contain 54,225 questions. Asia's one existing admin removal is preserved
 (442 easy in production versus 443 in its file); no other per-level difference was found.
 
-Anime adds a net 743 in the current files. Confirm its release verifier before claiming
-those changes are live.
+Video games' first pass has passed the local policy, catalogue and isolated seed checks.
+It adds 862 questions and excludes seven old deity, mythology or clergy references, for
+1,241 questions (355 easy / 386 medium / 500 hard). Its release is pending.
+Arabic literature and proverbs are next after the required backup checkpoint.

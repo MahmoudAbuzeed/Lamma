@@ -1418,6 +1418,16 @@
         "sandbox-indie": "Minecraft, Among Us, Roblox, Tetris and small games that conquered the world",
         "retro": "Arcade and retro: Pac-Man, Space Invaders, Sonic, Street Fighter, Mortal Kombat, Atari",
         "characters-studios": "Characters, studios and firsts in video games"
+      },
+      "policy": true,
+      "exclude": {
+        "q2003d40656f6": "A wrong option names Pegasus, the winged horse of Greek mythology. Independent reader19 confirms the literal mythology referent, rather than an ordinary human, planet or brand sharing the name. https://www.theoi.com/Ther/HipposPegasos.html",
+        "q912d2ff5677b": "Independent full-context policy reader19: Kratos is a literal god in God of War. https://blog.playstation.com/2022/08/15/story-details-you-need-to-know-before-playing-god-of-war-ragnarok/",
+        "q8b983cbfb9cd": "Independent full-context policy reader19: The Raiden option names the thunder god. https://mk30.mortalkombat.com/en-us/roster/raiden",
+        "q214700141b0d": "Independent full-context policy reader19: The Raiden option names the thunder god. https://mk30.mortalkombat.com/en-us/roster/raiden",
+        "q71ff9de2abba": "Independent full-context policy reader19: Mortal Kombat II includes Raiden as the thunder god. https://mk30.mortalkombat.com/en-us/roster/raiden",
+        "qcffe53e256ef": "Independent full-context policy reader19: The Kratos option names the god of war. https://blog.playstation.com/2022/08/15/story-details-you-need-to-know-before-playing-god-of-war-ragnarok/",
+        "qaf4fbd34a560": "Independent full-context policy reader19: The question explicitly identifies a Shaolin monk. https://mk30.mortalkombat.com/en-us/roster/liu-kang"
       }
     },
     {

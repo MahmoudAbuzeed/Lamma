@@ -731,6 +731,8 @@
     "q435f3c84e7ab": {"hits":["other_feast:هولي"],"why":"Elvis; Holly is a false alarm"}
   },
   "topic-video-games": {
+    "q59ba6a8382d9": {"hits": ["other_god:الأسطوري"], "why": "legendary describes the bear"},
+    "q5d7cc56a3f99": {"hits": ["other_god:باندورا"], "why": "Pandora is the fictional planet in Borderlands. https://newsroom.2k.com/games/borderlands-game-of-the-year-edition"},
     "q3c92216d6096": {"hits":["other_religion:دير","other_religion:دير"],"why":"false alarm, a surname"},
     "qaf4fbd34a560": {"hits":["other_religion:راهب"],"why":"a game character"},
     "qbbd46fca6d3a": {"hits":["other_religion:دير"],"why":"false alarm, a surname"}
