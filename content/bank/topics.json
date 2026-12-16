@@ -1256,7 +1256,8 @@
         "composers-poets": "Composers and poets: Baligh Hamdi, Riad El Sonbati, Mohamed El Mougy, Kamal El Taweel, Ahmed Rami, Bayram El Tunsi, Salah Jahin",
         "sayed-darwish": "Sayed Darwish, Sheikh Imam, Mohamed Kandil, Mohamed Roshdy, Karem Mahmoud and folk song",
         "instruments": "Instruments and terms of Arabic music: oud, qanun, nay, maqam, takht, mawwal"
-      }
+      },
+      "policy": true
     },
     {
       "slug": "topic-arabic-songs",
@@ -1279,7 +1280,8 @@
         "maghreb": "Stars from the Maghreb: Cheb Khaled, Saber Rebai, Latifa, Samira Said, Cheb Mami",
         "shaabi": "Shaabi song: Ahmed Adaweya, Shaaban Abdel Rahim, Abdel Baset Hamouda, Hakim",
         "who-sang": "Who sang it: famous song titles and their singers, duets, songs from films and series"
-      }
+      },
+      "policy": true
     },
     {
       "slug": "topic-world-music",
@@ -1307,6 +1309,13 @@
         "genres": "Genres and where they were born: jazz, blues, reggae, salsa, flamenco, hip hop, opera",
         "film-music": "Famous film music and theme songs",
         "terms": "Music terms and notation: notes, tempo, orchestra sections, voices"
+      },
+      "policy": true,
+      "exclude": {
+        "q9ea2f18a8f3a": "Asks for Christian gospel music as the subject. Initial full policy reader2 and independent specialist9 confirm the non-Islamic religious-music subject; ordinary secular music genres remain permitted.",
+        "qe77e23af64c9": "Asks about Christian priesthood and includes an ordination explanation. Initial full policy reader3 and independent specialist9 confirm the clergy subject; ordinary music credits about the composer remain permitted.",
+        "q6186749663aa": "Centers on a Christian church-cantor role rather than a geographical or architectural property of the building. Independent bounded specialist10 rejects the actual religious-music role; the separate capital/cathedral geography question is kept.",
+        "qd7bf5aa512ab": "A wrong option names the Christian Mass, a form of worship and religious music. Independent bounded specialist10 confirms that the option remains prohibited even though the correct answer is a secular serenade; the former music-form approval is retained unchanged only for this excluded, absent ID."
       }
     },
     {

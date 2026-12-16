@@ -922,6 +922,10 @@
     "qfdc9944f5c3f": {"hits":["other_god:أسطورة"],"why":"a novel's title"}
   },
   "topic-world-music": {
+    "q18306465e502": {"hits": ["other_feast:هولي"], "why": "album title only"},
+    "q55f48e6455d3": {"hits": ["other_religion:دير"], "why": "a place name"},
+    "q9fb3e948bc6c": {"hits": ["other_religion:دير"], "why": "a place name"},
+    "qe2985b2deade": {"hits": ["other_scripture:فيدا"], "why": "a song title"},
     "q6186749663aa": {"hits":["other_religion:كنيسة"],"why":"where a church stands"},
     "qd7bf5aa512ab": {"hits":["other_religion:قداس"],"why":"music form"},
     "qdff216f91fba": {"hits":["other_religion:كاتدرائيات","other_religion:كاتدرائية"],"why":"a city in Spain"}
