@@ -57,21 +57,21 @@ lists every writer brief with no output yet.
 
 Mahmoud reaffirmed the immediate target on 2026-12-13: finish phase 1 as fast as the
 existing checks allow. Of 63 live banks, only general knowledge and world landmarks meet
-500 in every level. The current live-bank deficit is 33,943 accepted questions. The admin catalogue
+500 in every level. The current live-bank deficit is 33,413 accepted questions. The admin catalogue
 also lists 61 fixed hand-made quizzes (975 items); those are outside this growth run.
 Three fresh worker contexts run in parallel. Arabic language's first pass and verified backup
 are complete; English's first pass and verified backup are complete. World food and Arab
 food have passed local gates and their verified backup. The brands first pass and verified
 backup are complete; the cars and money first passes and verified backups are complete.
 Strange facts and riddles and math have passed local gates and their verified backups.
-Ramadan and feasts has passed local gates and its verified backup. The Quran follows
-in `p1-queue.txt` order.
+Ramadan and feasts and the Quran have passed local gates and their verified backups.
+Seerah follows in `p1-queue.txt` order.
 Do not add more phase-2 volume before phase 1 is
 covered. The per-topic checks and 95% weekly cutoff remain mandatory. The detailed gaps
 are saved in `.data/bank/run/p1-gaps-20261213.json` (and `.csv`).
-Including the one applicable bank not yet live, the deficit is 35,443; its row is in
-`p1-all-topic-gaps-20261213.json`. Current totals: 62,035 bank questions, 63,010 catalogue items.
-These are file counts. Production readback for `ad0d19a` has one admin removal in Asia
+Including the one applicable bank not yet live, the deficit is 34,913; its row is in
+`p1-all-topic-gaps-20261213.json`. Current totals: 62,565 bank questions, 63,540 catalogue items.
+These are file counts. Production readback for `83e9111` has one admin removal in Asia
 (442 easy versus 443 in its file); preserve it and allow one extra easy question there.
 
 **In the catalogue (this commit):**
@@ -126,6 +126,7 @@ These are file counts. Production readback for `ad0d19a` has one admin removal i
 | topic-strange-facts | 864 (209/220/435) | E+291, M+280, H+65 |
 | topic-riddles-math | 1246 (362/444/440) | E+138, M+56, H+60 |
 | topic-ramadan-feasts | 667 (173/222/272) | E+327, M+278, H+228 |
+| topic-quran | 924 (206/323/395) | E+294, M+177, H+105 |
 
 **In progress:**
 
@@ -574,12 +575,12 @@ Question-level admin edits and removals are preserved by the current seed and ve
 The gap report counts versioned files; also verify effective per-level counts on release.
 Do not undo an admin removal just to reach the question target.
 
-Production release `ad0d19a` is verified: 63 published banks, 61,743 questions, all matching
-its effective image catalogue, including riddles and math's 870 additions and one explicit
-old-question exclusion. CI `49871802086` passed and deployment `49871943115` succeeded.
+Production release `83e9111` is verified: 63 published banks, 62,034 questions, all matching
+its effective image catalogue, including Ramadan and feasts' 291 additions with all 376
+earlier IDs retained. CI `49881177687` passed and deployment `49881282139` succeeded.
 Full application validation passed at `aec2313` (CI `49496910054`), with the isolated
 schema/client/build/seed refresh preserving all 63 banks.
-The release files contain 61,744 questions. Asia's one existing admin removal is preserved
+The release files contain 62,035 questions. Asia's one existing admin removal is preserved
 (442 easy in production versus 443 in its file); no other per-level difference was found.
 
 World literature's first pass is released and verified at 1,047 questions (276 easy / 271
@@ -724,5 +725,23 @@ eight blind audits, five new full policy readings and 11 scoped repeat readings 
 37.16% fresh acceptance is recorded for capacity review without marking the bank full.
 Policy reports 0 certain hits / 0 open, all 223 catalogue tests pass, and isolated seed
 history and idempotence preserve all 63 banks. No new images. Its required archive has 527
-critical files verified byte for byte. Release is pending; the Quran bank follows. Remaining
-phase-1 gaps: 327 easy / 278 medium / 228 hard.
+critical files verified byte for byte. It is released and verified in production as `83e9111`.
+Remaining phase-1 gaps: 327 easy / 278 medium / 228 hard.
+
+The Quran bank reaches 924 questions (206 easy / 323 medium / 395 hard), adding 530 from
+939 fresh drafts. Blind checks drop 193, strict-source readings filter 30, repeats drop 169
+and 17 are unusable. All 394 published IDs remain, with 33 difficulty-only moves (19
+hard-to-medium / 14 easy-to-hard), no exclusions and one optional Al-Kahf quotation
+explanation omitted because its word separation differs from the canonical text. Question,
+key and choices stay. Fresh 76-item and 27-item context readings keep the God-of-Moses and
+false-idol questions under Islam's own-telling exception, keep all ten canonical approvals,
+and reject unpublished invented-dialogue controls. Seven additive approvals cover exact
+Quran excerpts with plain answers and Islamic references to earlier revealed books; every
+older approval is unchanged. All 24 single-write traces, nine blind audits, 11 strict
+readings, 13 full policy readings and 14 scoped repeat readings pass. Two invalid writer
+attempts are archived and replaced in fresh contexts. The canonical Quran checksum is
+unchanged before writing, after writing, after strict review and after all local gates.
+Policy reports 0 certain hits / 0 open, all 223 catalogue tests pass, and isolated seed
+history and idempotence preserve all 63 banks. No new images. Its required archive has 658
+critical files verified byte for byte. Release is pending; Seerah follows. Remaining phase-1
+gaps: 294 easy / 177 medium / 105 hard.

@@ -1880,7 +1880,8 @@
         "prophets": "Prophets named in the Quran and where their stories come",
         "firsts": "The first and the last revealed, the surah without a basmala, the surah with two, and similar well-known facts",
         "people-places": "People, peoples, animals and places named in the Quran"
-      }
+      },
+      "policy": true
     },
     {
       "slug": "topic-seerah",

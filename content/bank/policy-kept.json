@@ -679,6 +679,13 @@
     "qfd70841ef78e": {"hits":["ayah_mixed_choices:"],"why":"plain answers, a thing asked for"}
   },
   "topic-quran": {
+    "q1089dcc3db18": {"hits": ["ayah_mixed_choices:"], "why": "Accurate verse excerpt with ordinary identity choices."},
+    "q29c68ad4ca02": {"hits": ["ayah_mixed_choices:"], "why": "plain crop answers"},
+    "q446ee8c0b923": {"hits": ["ayah_mixed_choices:"], "why": "plain answer choices; no invented verse wording"},
+    "q516ace2cb81f": {"hits": ["ayah_mixed_choices:"], "why": "plain answer; Quran wording is an option"},
+    "q98cc75d75380": {"hits": ["other_religion:كاهن"], "why": "the options are plain answers"},
+    "qb5bdaa79343b": {"hits": ["other_scripture:والإنجيل", "other_scripture:والتوراة"], "why": "Islamic account of earlier revealed scriptures"},
+    "qbd612b2118e8": {"hits": ["ayah_mixed_choices:"], "why": "plain family names"},
     "q0aae922fc1d3": {"hits":["other_religion:معبدا"],"why":"a plain wrong option, no god named"},
     "q1541b60d30be": {"hits":["other_religion:اليهود"],"why":"name of a surah, a group named by the Quran"},
     "q5702b6737b3c": {"hits":["ayah_mixed_choices:"],"why":"options are plain things"},
