@@ -89,7 +89,8 @@ describe('livekit (e2e)', () => {
       expect(claims.video?.canPublishSources).toBeUndefined();
       expect(JSON.parse(claims.metadata!)).toMatchObject({ role: 'HOST' });
       const raw = decode(res.body.token);
-      expect(raw.exp - raw.nbf).toBe(2 * 3600);
+      // The SDK reads the clock once for nbf and again for exp: a second can tick between.
+      expect(Math.abs(raw.exp - raw.nbf - 2 * 3600)).toBeLessThanOrEqual(1);
 
       const state = await client(t, host).get(`/rooms/${r.roomId}`);
       expect(state.body.room.livekitRoom).toBe(`room-${r.roomId}`);
