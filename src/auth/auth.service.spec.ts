@@ -1,7 +1,12 @@
 import { HttpException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { AuthService, guestUpgradeKey } from './auth.service';
-import { emailHash, hashIp, phoneHash } from '../common/utils/hash';
+import {
+  emailHash,
+  hashIp,
+  phoneHash,
+  subjectHash,
+} from '../common/utils/hash';
 import {
   makeAudit,
   makeConfig,
@@ -636,12 +641,18 @@ describe('AuthService', () => {
       ).resolves.toHaveProperty('accessToken');
     });
 
-    it('rejects a deleted or banned user', async () => {
-      const { service, session, users, jwt } = await withSession();
+    it('says a banned user is suspended, before the sign-out a ban also sets', async () => {
+      const { service, session, users, redis } = await withSession();
       users.rows[0].isBanned = true;
-      expect(
-        (await failure(service.refreshToken(session.refreshToken))).code,
-      ).toBe('UNAUTHORIZED');
+      users.rows[0].banReason = 'abuse in a room';
+      await redis.client.set('auth:revoked:u1', String(Date.now() + 60_000));
+      const err = await failure(service.refreshToken(session.refreshToken));
+      expect(err.status).toBe(403);
+      expect(err.code).toBe('ACCOUNT_SUSPENDED_REASON');
+    });
+
+    it('rejects a deleted user', async () => {
+      const { service, users, jwt } = await withSession();
       users.rows.length = 0;
       const other = await jwt.signAsync({
         sub: 'u1',
@@ -1880,6 +1891,135 @@ describe('AuthService', () => {
           ).toBe('INVALID_CREDENTIALS');
         },
       );
+    });
+  });
+
+  describe('banned identities', () => {
+    const ctx = { ip: '1.2.3.4', locale: 'en' as const };
+
+    /** A setup where one identity hash is on the banned list. */
+    function banned(kind: string, hash: string) {
+      const s = setup();
+      s.prisma.bannedIdentity.findFirst.mockImplementation(({ where }: Row) =>
+        Promise.resolve(
+          where.OR.some((h: Row) => h.kind === kind && h.hash === hash)
+            ? { id: 'b1' }
+            : null,
+        ),
+      );
+      return s;
+    }
+
+    it('refuses an email sign-up with a banned address, after the usual checks', async () => {
+      const s = banned('EMAIL', emailHash(REG.email));
+      const err = await failure(s.service.register(REG, ctx));
+      expect(err).toMatchObject({ status: 403, code: 'ACCOUNT_SUSPENDED' });
+      expect(s.users.rows).toHaveLength(0);
+      expect(s.mail.sendOtpEmail).not.toHaveBeenCalled();
+    });
+
+    it('lets a different address sign up', async () => {
+      const s = banned('EMAIL', emailHash('someone.else@example.com'));
+      await s.service.register(REG, ctx);
+      expect(s.users.rows).toHaveLength(1);
+    });
+
+    it('refuses a guest upgrade to a banned address before a code is sent', async () => {
+      const s = banned('EMAIL', emailHash('up@example.com'));
+      s.users.insert({
+        id: 'g1',
+        email: 'guest+g1@guest.invalid',
+        isGuest: true,
+      });
+      const err = await failure(
+        s.service.requestGuestUpgrade(
+          { id: 'g1', isGuest: true, locale: 'en' },
+          {
+            name: 'Up',
+            email: 'up@example.com',
+            password: 'Passw0rd!',
+            ageConfirmed: true,
+          },
+        ),
+      );
+      expect(err).toMatchObject({ status: 403, code: 'ACCOUNT_SUSPENDED' });
+      expect(s.mail.sendOtpEmail).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['Google', 'GOOGLE', subjectHash('google', 'gid-9')],
+      ['Google', 'EMAIL', emailHash('g9@test.local')],
+    ])('refuses a new %s account by its %s', async (_provider, kind, hash) => {
+      const s = banned(kind, hash);
+      const err = await failure(
+        s.service.googleLogin({
+          email: 'g9@test.local',
+          name: 'G',
+          googleId: 'gid-9',
+        }),
+      );
+      expect(err).toMatchObject({ status: 403, code: 'ACCOUNT_SUSPENDED' });
+      expect(s.users.rows).toHaveLength(0);
+    });
+
+    it('refuses a new Apple account by its subject', async () => {
+      const s = banned('APPLE', subjectHash('apple', 'apple-9'));
+      const err = await failure(
+        s.service.appleLogin({
+          email: 'a9@privaterelay.appleid.com',
+          name: '',
+          appleId: 'apple-9',
+        }),
+      );
+      expect(err).toMatchObject({ status: 403, code: 'ACCOUNT_SUSPENDED' });
+      expect(s.users.rows).toHaveLength(0);
+    });
+
+    it('refuses a new phone account by its number, guest or not', async () => {
+      const phone = '+201001239999';
+      const s = banned('PHONE', phoneHash(phone));
+      s.users.insert({
+        id: 'g1',
+        email: 'guest+g1@guest.invalid',
+        isGuest: true,
+      });
+      for (const guest of [undefined, 'g1']) {
+        const err = await failure(
+          s.service.phoneLogin({ phone, country: 'EG' }, ctx, guest),
+        );
+        expect(err).toMatchObject({ status: 403, code: 'ACCOUNT_SUSPENDED' });
+      }
+      expect(s.users.rows.filter((u) => u.phone === phone)).toHaveLength(0);
+    });
+
+    it('a code proven for a banned account signs nothing in', async () => {
+      const { service, users } = setup();
+      users.insert({
+        id: 'u1',
+        email: 'a@test.local',
+        isEmailVerified: false,
+        emailVerificationToken: '123456',
+        emailVerificationExpiry: new Date(Date.now() + 60_000),
+        isBanned: true,
+        banReason: null,
+      });
+      const err = await failure(service.verifyOtp('a@test.local', '123456'));
+      expect(err).toMatchObject({ status: 403, code: 'ACCOUNT_SUSPENDED' });
+      expect(users.rows[0].isEmailVerified).toBe(false);
+    });
+
+    it('a wrong code says nothing about a ban', async () => {
+      const { service, users } = setup();
+      users.insert({
+        id: 'u1',
+        email: 'a@test.local',
+        emailVerificationToken: '123456',
+        emailVerificationExpiry: new Date(Date.now() + 60_000),
+        isBanned: true,
+        banReason: 'abuse',
+      });
+      const err = await failure(service.verifyOtp('a@test.local', '000000'));
+      expect(err).toMatchObject({ status: 400, code: 'OTP_INVALID' });
     });
   });
 });

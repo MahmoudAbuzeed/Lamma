@@ -34,6 +34,8 @@ export class RoomSettingsDto {
   @IsOptional() @IsLocale() lang?: string;
   @IsOptional() @IsString() @MaxLength(60) hostVoice?: string;
   @IsOptional() @IsBoolean() autoRematch?: boolean;
+  /** A private room on the home list, where players ask to join it. */
+  @IsOptional() @IsBoolean() listed?: boolean;
   @IsOptional() @IsString() @MaxLength(64) nextQuizId?: string | null;
   @IsOptional() @IsString() @MaxLength(64) nextModeId?: string | null;
   @IsOptional()

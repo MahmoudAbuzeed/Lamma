@@ -41,9 +41,14 @@ model User {
   lockedUntil             DateTime?
   failedOtpAttempts       Int       @default(0)
   otpLockedUntil          DateTime?
+  // Uses the moderator tools in the app (hidden room watch, warnings, bans).
+  // Switched on only from the admin pages, by an Architecto admin.
+  isSuperAdmin            Boolean   @default(false)
   isBanned                Boolean   @default(false)
   banReason               String?
   bannedAt                DateTime?
+  // The admin who banned the account; no relation, the admin may be deleted.
+  bannedById              String?
   // Creator trust: 0 new, 1 verified, 2 curator, 3 editor. Drives monthly limits.
   trustLevel              Int       @default(0)
   xp                      Int       @default(0)
@@ -96,6 +101,8 @@ model User {
   curatorAssignments   CuratorAssignment[]
   editorAssignments    EditorAssignment[]
   catalogQuestionEdits CatalogQuestionEdit[]
+  warnings             UserWarning[]
+  roomJoinRequests     RoomJoinRequest[]
 }
 
 // An admin of another product (Architecto) acting as a Lamma admin. Each one gets
@@ -287,6 +294,45 @@ model AppleCredential {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 
+  @@index([userId])
+}
+
+// ─── Moderation ─────────────────────────────────────────────────────
+
+// A warning a moderator sent a player; the app shows it until acknowledged.
+model UserWarning {
+  id             String    @id @default(uuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // No relation: the moderator's account may be deleted.
+  issuedById     String?
+  reason         String
+  // The room the moderator was watching, for context.
+  roomId         String?
+  createdAt      DateTime  @default(now())
+  acknowledgedAt DateTime?
+
+  @@index([userId, createdAt])
+}
+
+enum BannedIdentityKind {
+  EMAIL
+  PHONE
+  GOOGLE
+  APPLE
+}
+
+// A banned account's sign-in identities, hashed (`emailHash`, `phoneHash`,
+// `subjectHash`): no new account is made with one while the ban stands. No
+// relation to User on purpose: the rows outlive an account deleted while banned.
+model BannedIdentity {
+  id        String             @id @default(uuid())
+  kind      BannedIdentityKind
+  hash      String
+  userId    String
+  createdAt DateTime           @default(now())
+
+  @@unique([kind, hash])
   @@index([userId])
 }
 
@@ -1085,15 +1131,46 @@ model Room {
   settings       Json
   status         RoomStatus     @default(OPEN)
   livekitRoom    String?
+  // A private room shown on the home list, where players ask to join it.
+  // Mirrors `settings.listed`; a public room is always listed.
+  listed         Boolean        @default(true)
   members        RoomMember[]
   matches        Match[]
   invites        Invite[]
+  joinRequests   RoomJoinRequest[]
   createdAt      DateTime       @default(now())
   lastActivityAt DateTime       @default(now())
   closedAt       DateTime?
 
   @@index([visibility, status, lastActivityAt(sort: Desc)])
   @@index([hostUserId, status])
+  @@index([status, listed, lastActivityAt(sort: Desc)])
+}
+
+enum JoinRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+  EXPIRED
+}
+
+// A player's request to enter a private room from the home list. One row per
+// (room, player); asking again reuses it.
+model RoomJoinRequest {
+  id          String            @id @default(uuid())
+  roomId      String
+  room        Room              @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status      JoinRequestStatus @default(PENDING)
+  // No relation: the host who decided may leave or be deleted.
+  decidedById String?
+  createdAt   DateTime          @default(now())
+  decidedAt   DateTime?
+
+  @@unique([roomId, userId])
+  @@index([roomId, status])
 }
 
 enum MemberRole {

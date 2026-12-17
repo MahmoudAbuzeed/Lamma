@@ -4093,6 +4093,1338 @@
         ]
       }
     },
+    "/api/admin/moderation/banned": {
+      "get": {
+        "operationId": "ModerationController_banned",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Banned accounts, most recent ban first",
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/api/admin/moderation/warned": {
+      "get": {
+        "operationId": "ModerationController_warned",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Players with a warning, most recently warned first",
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/api/admin/moderation/users/{id}": {
+      "get": {
+        "operationId": "ModerationController_user",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "A player’s ban and warnings",
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/api/admin/moderation/users/{id}/warnings": {
+      "post": {
+        "operationId": "ModerationController_warn",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarnUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Warn a player; the app shows the reason until they read it",
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/api/admin/moderation/users/{id}/ban": {
+      "post": {
+        "operationId": "ModerationController_ban",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BanUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ban a player: signed out everywhere at once, and no sign-in or new account with the same email, phone, Google or Apple until unbanned",
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/api/admin/moderation/users/{id}/unban": {
+      "post": {
+        "operationId": "ModerationController_unban",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Lift a ban",
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/api/admin/moderation/rooms": {
+      "get": {
+        "operationId": "ModerationController_rooms",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Every room, private and unlisted ones included",
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/api/admin/moderation/rooms/{id}": {
+      "get": {
+        "operationId": "ModerationController_room",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "A room as an unseen watcher sees it (no call seat)",
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/api/admin/moderation/rooms/{id}/watch": {
+      "post": {
+        "operationId": "ModerationController_watch",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Watch a room unseen: its state, the running match and a hidden, listen-only call seat",
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/api/me/warnings": {
+      "get": {
+        "operationId": "MyWarningsController_mine",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Warnings you have not acknowledged yet",
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/api/me/warnings/{id}/ack": {
+      "post": {
+        "operationId": "MyWarningsController_acknowledge",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mark a warning as read",
+        "tags": [
+          "moderation"
+        ]
+      }
+    },
+    "/api/rooms": {
+      "post": {
+        "operationId": "RoomController_create",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRoomDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a room (you become host)",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/mine": {
+      "get": {
+        "operationId": "RoomController_mine",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/public": {
+      "get": {
+        "operationId": "RoomController_publicRooms",
+        "parameters": [
+          {
+            "name": "cursor",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Public lobby",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/lobby": {
+      "get": {
+        "operationId": "RoomController_lobby",
+        "parameters": [
+          {
+            "name": "cursor",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Home list: open public rooms and listed private rooms, with what you can do in each (`access`)",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/code/{code}": {
+      "get": {
+        "operationId": "RoomController_byCode",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Resolve a room code (from a deep link)",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/{id}": {
+      "get": {
+        "operationId": "RoomController_state",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/{id}/invites": {
+      "post": {
+        "operationId": "RoomController_invite",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInviteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create an invite code + deep link (WhatsApp-ready)",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/invites/{code}": {
+      "get": {
+        "operationId": "RoomController_resolveInvite",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/{id}/requests": {
+      "post": {
+        "operationId": "RoomController_requestJoin",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ask a listed private room's host to let you in",
+        "tags": [
+          "rooms"
+        ]
+      },
+      "get": {
+        "operationId": "RoomController_joinRequests",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Host: requests to join waiting for an answer",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/{id}/requests/mine": {
+      "delete": {
+        "operationId": "RoomController_cancelJoinRequest",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Take back your request to join",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/{id}/requests/{requestId}/approve": {
+      "post": {
+        "operationId": "RoomController_approveJoinRequest",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requestId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Host: let a player in",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/{id}/requests/{requestId}/reject": {
+      "post": {
+        "operationId": "RoomController_rejectJoinRequest",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requestId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Host: turn a player down",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/{id}/start": {
+      "post": {
+        "operationId": "RoomController_start",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartMatchDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Host: start a match (also available over the socket as room:start)",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/{id}/close": {
+      "post": {
+        "operationId": "RoomController_close",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/matches/{id}": {
+      "get": {
+        "operationId": "RoomController_match",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Match snapshot (same shape as the socket match:snapshot)",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/{id}/livekit/token": {
+      "post": {
+        "operationId": "LivekitController_token",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mint a LiveKit token for this room (players publish, spectators subscribe)",
+        "tags": [
+          "livekit"
+        ]
+      }
+    },
+    "/api/rooms/{id}/livekit/mute": {
+      "post": {
+        "operationId": "LivekitController_mute",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MuteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Host: mute one participant or everyone",
+        "tags": [
+          "livekit"
+        ]
+      }
+    },
+    "/api/rooms/{id}/livekit/kick": {
+      "post": {
+        "operationId": "LivekitController_kick",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KickDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "livekit"
+        ]
+      }
+    },
     "/api/quizzes/{id}/comments": {
       "get": {
         "operationId": "CommunityController_comments",
@@ -6950,592 +8282,6 @@
         ]
       }
     },
-    "/api/rooms": {
-      "post": {
-        "operationId": "RoomController_create",
-        "parameters": [
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateRoomDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Create a room (you become host)",
-        "tags": [
-          "rooms"
-        ]
-      }
-    },
-    "/api/rooms/mine": {
-      "get": {
-        "operationId": "RoomController_mine",
-        "parameters": [
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "rooms"
-        ]
-      }
-    },
-    "/api/rooms/public": {
-      "get": {
-        "operationId": "RoomController_publicRooms",
-        "parameters": [
-          {
-            "name": "cursor",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "lang",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "Public lobby",
-        "tags": [
-          "rooms"
-        ]
-      }
-    },
-    "/api/rooms/code/{code}": {
-      "get": {
-        "operationId": "RoomController_byCode",
-        "parameters": [
-          {
-            "name": "code",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "Resolve a room code (from a deep link)",
-        "tags": [
-          "rooms"
-        ]
-      }
-    },
-    "/api/rooms/{id}": {
-      "get": {
-        "operationId": "RoomController_state",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "rooms"
-        ]
-      }
-    },
-    "/api/rooms/{id}/invites": {
-      "post": {
-        "operationId": "RoomController_invite",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateInviteDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Create an invite code + deep link (WhatsApp-ready)",
-        "tags": [
-          "rooms"
-        ]
-      }
-    },
-    "/api/invites/{code}": {
-      "get": {
-        "operationId": "RoomController_resolveInvite",
-        "parameters": [
-          {
-            "name": "code",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "rooms"
-        ]
-      }
-    },
-    "/api/rooms/{id}/start": {
-      "post": {
-        "operationId": "RoomController_start",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/StartMatchDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Host: start a match (also available over the socket as room:start)",
-        "tags": [
-          "rooms"
-        ]
-      }
-    },
-    "/api/rooms/{id}/close": {
-      "post": {
-        "operationId": "RoomController_close",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "rooms"
-        ]
-      }
-    },
-    "/api/matches/{id}": {
-      "get": {
-        "operationId": "RoomController_match",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Match snapshot (same shape as the socket match:snapshot)",
-        "tags": [
-          "rooms"
-        ]
-      }
-    },
-    "/api/rooms/{id}/livekit/token": {
-      "post": {
-        "operationId": "LivekitController_token",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Mint a LiveKit token for this room (players publish, spectators subscribe)",
-        "tags": [
-          "livekit"
-        ]
-      }
-    },
-    "/api/rooms/{id}/livekit/mute": {
-      "post": {
-        "operationId": "LivekitController_mute",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MuteDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Host: mute one participant or everyone",
-        "tags": [
-          "livekit"
-        ]
-      }
-    },
-    "/api/rooms/{id}/livekit/kick": {
-      "post": {
-        "operationId": "LivekitController_kick",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "Accept-Language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "ar-EG",
-                "ar",
-                "en"
-              ]
-            },
-            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/KickDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "livekit"
-        ]
-      }
-    },
     "/api/social/friends": {
       "get": {
         "operationId": "SocialController_friends",
@@ -9546,6 +10292,44 @@
         "type": "object",
         "properties": {}
       },
+      "WarnUserDto": {
+        "type": "object",
+        "properties": {
+          "roomId": {
+            "type": "string",
+            "description": "The room the moderator was watching"
+          }
+        }
+      },
+      "BanUserDto": {
+        "type": "object",
+        "properties": {
+          "roomId": {
+            "type": "string",
+            "description": "The room the moderator was watching"
+          }
+        }
+      },
+      "CreateRoomDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateInviteDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "StartMatchDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "MuteDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "KickDto": {
+        "type": "object",
+        "properties": {}
+      },
       "CreateCommentDto": {
         "type": "object",
         "properties": {}
@@ -9607,26 +10391,6 @@
         "properties": {}
       },
       "BroadcastDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "CreateRoomDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "CreateInviteDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "StartMatchDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "MuteDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "KickDto": {
         "type": "object",
         "properties": {}
       },

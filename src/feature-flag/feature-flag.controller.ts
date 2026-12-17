@@ -5,6 +5,7 @@ import {
   PhoneCodeService,
 } from '../phone-code/phone-code.service';
 import { FeatureFlagService } from './feature-flag.service';
+import { ROOM_LOBBY_FLAG } from '../room/room.service';
 
 export const VOICE_CALLS_FLAG = 'voice_calls';
 export const AFLAM_FLAG = 'aflam';
@@ -60,6 +61,12 @@ export class FeatureFlagController {
         // Played on camera, so it is off where there is no call to join.
         enabled: (stored) =>
           stored?.enabled === true && this.calls.isConfigured(),
+      },
+      {
+        key: ROOM_LOBBY_FLAG,
+        label: 'Rooms on home: listed private rooms take join requests',
+        // Fail-closed like the routes: a missing row is off.
+        enabled: (stored) => stored?.enabled === true,
       },
     ];
     for (const flag of computed) {

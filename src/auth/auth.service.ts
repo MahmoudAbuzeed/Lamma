@@ -26,6 +26,10 @@ import {
   realEmail,
 } from '../common/utils/placeholder-email';
 import { maskPhone } from '../common/utils/phone';
+import {
+  IdentitySource,
+  isIdentityBanned,
+} from '../moderation/banned-identity';
 import { isDisposableEmail } from '../common/utils/disposable-email';
 import { coded, DEFAULT_LOCALE, Locale, t } from '../i18n';
 import { RegisterDto } from './dto/register.dto';
@@ -94,6 +98,7 @@ const PUBLIC_USER_SELECT = {
   country: true,
   timezone: true,
   isAdmin: true,
+  isSuperAdmin: true,
   isGuest: true,
   isEmailVerified: true,
   trustLevel: true,
@@ -191,6 +196,16 @@ export class AuthService {
   }
 
   /**
+   * A new account, or a guest becoming one, with an email, number, Google or
+   * Apple id that a banned account signs in with. Said the way a ban is, so
+   * the refusal names no other account.
+   */
+  private async assertIdentityNotBanned(src: IdentitySource): Promise<void> {
+    if (await isIdentityBanned(this.prisma, src))
+      throw new ForbiddenException(coded('ACCOUNT_SUSPENDED'));
+  }
+
+  /**
    * No mailbox to prove or to write to: a guest, a phone sign-up, a system or
    * staff account. The open email routes treat one as if it did not exist.
    */
@@ -245,6 +260,7 @@ export class AuthService {
     });
     if (existing)
       throw new ConflictException(coded('EMAIL_ALREADY_REGISTERED'));
+    await this.assertIdentityNotBanned({ email: dto.email });
 
     const hashedPassword = await bcrypt.hash(dto.password, 12);
     const otp = sixDigits();
@@ -310,6 +326,9 @@ export class AuthService {
       await this.countFailedCode(user.id);
       throw new BadRequestException(coded('OTP_INVALID'));
     }
+    // Only once the code is proven: before it, the answer would tell anyone
+    // holding an address whether its account is banned.
+    this.assertNotBanned(user);
 
     await this.prisma.user.update({
       where: { id: user.id },
@@ -491,6 +510,14 @@ export class AuthService {
     if (payload.typ !== 'refresh') {
       throw new UnauthorizedException(coded('REFRESH_NOT_REFRESH'));
     }
+    const user = await this.prisma.user.findUnique({
+      where: { id: payload.sub },
+      select: { id: true, isBanned: true, banReason: true },
+    });
+    if (!user) throw new UnauthorizedException(coded('UNAUTHORIZED'));
+    // Before the sign-out checks: a ban also signs the account out, and the
+    // app must learn it was banned, not merely signed out.
+    this.assertNotBanned(user);
     if (
       payload.jti &&
       (await this.redis.client.exists(`auth:deny:${payload.jti}`))
@@ -503,12 +530,6 @@ export class AuthService {
     if (revokedAt && (payload.iat ?? 0) * 1000 < revokedAt) {
       throw new UnauthorizedException(coded('SESSION_SIGNED_OUT'));
     }
-    const user = await this.prisma.user.findUnique({
-      where: { id: payload.sub },
-      select: { id: true, isBanned: true },
-    });
-    if (!user || user.isBanned)
-      throw new UnauthorizedException(coded('UNAUTHORIZED'));
     // Rotation: the token just used can never be used again.
     if (payload.jti) await this.denylist(payload.jti, payload.exp);
     return this.session(user.id, false);
@@ -630,6 +651,7 @@ export class AuthService {
     });
     if (existing)
       throw new ConflictException(coded('EMAIL_ALREADY_REGISTERED'));
+    await this.assertIdentityNotBanned({ email: dto.email });
 
     const otp = sixDigits();
     const locale = dto.locale ?? ctx.locale ?? user.locale;
@@ -837,6 +859,10 @@ export class AuthService {
 
     if (!user) {
       this.assertNotDisposable(p.email);
+      await this.assertIdentityNotBanned({
+        email: p.email,
+        [p.providerField]: p.providerId,
+      });
 
       // A guest who signs in keeps their id: progress, friends and rooms stay.
       const guest = guestUserId
@@ -972,6 +998,7 @@ export class AuthService {
     let carriedGuest = false;
 
     if (!user) {
+      await this.assertIdentityNotBanned({ phone: p.phone });
       // A guest who signs in keeps their id: progress, friends and rooms stay.
       const guest = guestUserId
         ? await this.prisma.user.findFirst({

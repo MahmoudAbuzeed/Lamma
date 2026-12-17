@@ -18,7 +18,12 @@ import { FeatureFlagService } from '../feature-flag/feature-flag.service';
 import { RealtimeService } from '../realtime/realtime.service';
 import { RoomService } from '../room/room.service';
 import { EntitlementService } from '../subscription/entitlement.service';
-import { CallRoomsService } from './call-rooms.service';
+import { randomBytes } from 'crypto';
+import {
+  CallRoomsService,
+  isWatchIdentity,
+  WATCH_IDENTITY_PREFIX,
+} from './call-rooms.service';
 import { coded } from '../i18n';
 import { recordServerEvent } from '../analytics/server-events';
 
@@ -143,6 +148,37 @@ export class LivekitService {
     };
   }
 
+  /**
+   * A moderator's seat in a room's call: subscribe only, and `hidden`, so
+   * LiveKit lists it to nobody in the room. The identity is not the user id
+   * (`WATCH_IDENTITY_PREFIX`), and the call is not marked as started by it.
+   * Null when this server has no LiveKit.
+   */
+  async watchToken(watcherId: string, roomId: string) {
+    if (!this.isConfigured()) return null;
+    const identity = `${WATCH_IDENTITY_PREFIX}${watcherId}-${randomBytes(4).toString('hex')}`;
+    const at = new AccessToken(this.apiKey, this.apiSecret, {
+      identity,
+      name: 'Lamma',
+      ttl: '1h',
+    });
+    at.addGrant({
+      roomJoin: true,
+      room: this.roomName(roomId),
+      hidden: true,
+      canPublish: false,
+      canSubscribe: true,
+      canPublishData: false,
+      canUpdateOwnMetadata: false,
+    });
+    return {
+      url: this.url,
+      token: await at.toJwt(),
+      roomName: this.roomName(roomId),
+      identity,
+    };
+  }
+
   async mute(hostId: string, roomId: string, userId?: string) {
     await this.rooms.assertHost(hostId, roomId);
     const client = this.calls.client;
@@ -151,6 +187,7 @@ export class LivekitService {
     const participants = await client.listParticipants(room).catch(() => []);
     let muted = 0;
     for (const p of participants) {
+      if (isWatchIdentity(p.identity)) continue;
       if (userId && p.identity !== userId) continue;
       if (p.identity === hostId && !userId) continue;
       for (const t of p.tracks) {
@@ -197,7 +234,8 @@ export class LivekitService {
     if (
       roomId &&
       (event.event === 'participant_joined' ||
-        event.event === 'participant_left')
+        event.event === 'participant_left') &&
+      !isWatchIdentity(event.participant?.identity)
     ) {
       this.realtime.toRoom(roomId, 'media:participant', {
         userId: event.participant?.identity ?? null,

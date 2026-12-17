@@ -480,8 +480,8 @@ describe('auth (e2e)', () => {
       const banned = await anon(t).post('/auth/refresh', {
         refreshToken: a.refreshToken,
       });
-      expect(banned.status).toBe(401);
-      expect(banned.body.code).toBe('UNAUTHORIZED');
+      expect(banned.status).toBe(403);
+      expect(banned.body.code).toBe('ACCOUNT_SUSPENDED');
     });
 
     it('requires the refreshToken field and nothing else', async () => {

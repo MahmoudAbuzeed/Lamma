@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { FeatureFlagService } from '../feature-flag/feature-flag.service';
@@ -11,6 +15,7 @@ import { HouseAuthorService } from './house-author.service';
 import { StaffAuthService } from './staff/staff-auth.service';
 import { STAFF_SIGNUP_SOURCE } from './staff/staff.constants';
 import { HOUSE_USERNAMES } from '../pack/pack.constants';
+import { ModerationService } from '../moderation/moderation.service';
 
 /** Who an account is, as the admin pages label it. */
 export function userKind(u: {
@@ -33,6 +38,7 @@ export class AdminService {
     private readonly redis: RedisService,
     private readonly house: HouseAuthorService,
     private readonly staff: StaffAuthService,
+    private readonly moderation: ModerationService,
   ) {}
 
   /** Who is signed in to the admin pages, and where that admin comes from. */
@@ -140,9 +146,11 @@ export class AdminService {
         country: true,
         locale: true,
         isAdmin: true,
+        isSuperAdmin: true,
         isGuest: true,
         isBanned: true,
         banReason: true,
+        bannedAt: true,
         trustLevel: true,
         xp: true,
         coins: true,
@@ -152,13 +160,17 @@ export class AdminService {
         subscription: {
           select: { planSlug: true, status: true, currentPeriodEnd: true },
         },
+        _count: { select: { warnings: true } },
       },
     });
     const hasMore = rows.length > limit;
-    const page = (hasMore ? rows.slice(0, limit) : rows).map((u) => ({
-      ...u,
-      kind: userKind(u),
-    }));
+    const page = (hasMore ? rows.slice(0, limit) : rows).map(
+      ({ _count, ...u }) => ({
+        ...u,
+        kind: userKind(u),
+        warningCount: _count.warnings,
+      }),
+    );
     return {
       items: page,
       nextCursor: hasMore ? page[page.length - 1].id : null,
@@ -178,10 +190,12 @@ export class AdminService {
         country: true,
         locale: true,
         isAdmin: true,
+        isSuperAdmin: true,
         isGuest: true,
         isBanned: true,
         banReason: true,
         bannedAt: true,
+        bannedById: true,
         trustLevel: true,
         xp: true,
         coins: true,
@@ -199,6 +213,7 @@ export class AdminService {
             reports: true,
             hostedRooms: true,
             deviceTokens: true,
+            warnings: true,
           },
         },
         auditLogs: {
@@ -220,48 +235,93 @@ export class AdminService {
       where: { authorId: id },
       _count: true,
     });
+    const { bannedById, ...shown } = user;
+    const bannedBy = bannedById
+      ? await this.prisma.user.findUnique({
+          where: { id: bannedById },
+          select: { id: true, name: true },
+        })
+      : null;
     return {
-      ...user,
+      ...shown,
       kind: userKind(user),
+      bannedBy,
+      warningCount: user._count.warnings,
       quizzesByStatus: Object.fromEntries(
         byStatus.map((b) => [b.status, b._count]),
       ),
     };
   }
 
-  async updateUser(adminId: string, id: string, dto: UpdateUserDto) {
+  /**
+   * Roles and trust, and a ban or its end (through `ModerationService`, so a
+   * ban signs the player out everywhere). Only an Architecto admin, through
+   * the admin pages, may make a player a super admin.
+   */
+  async updateUser(
+    actor: { id: string; isStaff?: boolean },
+    id: string,
+    dto: UpdateUserDto,
+  ) {
     const exists = await this.prisma.user.findUnique({
       where: { id },
-      select: { id: true },
+      select: { id: true, isBanned: true, isSuperAdmin: true },
     });
     if (!exists) throw new NotFoundException(coded('USER_NOT_FOUND'));
-    const user = await this.prisma.user.update({
-      where: { id },
-      data: {
-        ...(dto.isAdmin !== undefined && { isAdmin: dto.isAdmin }),
-        ...(dto.trustLevel !== undefined && { trustLevel: dto.trustLevel }),
-        ...(dto.isBanned !== undefined && {
-          isBanned: dto.isBanned,
-          bannedAt: dto.isBanned ? new Date() : null,
-          banReason: dto.isBanned ? (dto.banReason ?? 'Banned by admin') : null,
-        }),
-      },
-      select: {
-        id: true,
-        isAdmin: true,
-        trustLevel: true,
-        isBanned: true,
-        banReason: true,
-      },
-    });
+    if (dto.isSuperAdmin !== undefined && !actor.isStaff)
+      throw new ForbiddenException(coded('STAFF_TOKEN_REQUIRED'));
+    const roles: Prisma.UserUpdateInput = {
+      ...(dto.isAdmin !== undefined && { isAdmin: dto.isAdmin }),
+      ...(dto.trustLevel !== undefined && { trustLevel: dto.trustLevel }),
+      ...(dto.isSuperAdmin !== undefined && {
+        isSuperAdmin: dto.isSuperAdmin,
+      }),
+    };
+    if (Object.keys(roles).length)
+      await this.prisma.user.update({ where: { id }, data: roles });
+    if (dto.isBanned === true && !exists.isBanned)
+      await this.moderation.ban(
+        actor.id,
+        id,
+        { reason: dto.banReason ?? 'Banned by admin' },
+        'admin',
+      );
+    else if (dto.isBanned === true && dto.banReason)
+      await this.prisma.user.update({
+        where: { id },
+        data: { banReason: dto.banReason },
+      });
+    else if (dto.isBanned === false && exists.isBanned)
+      await this.moderation.unban(actor.id, id);
     await this.audit.log({
-      userId: adminId,
+      userId: actor.id,
       action: 'admin.update_user',
       resource: 'user',
       resourceId: id,
       metadata: dto as Record<string, unknown>,
     });
-    return user;
+    if (
+      dto.isSuperAdmin !== undefined &&
+      dto.isSuperAdmin !== exists.isSuperAdmin
+    )
+      await this.audit.log({
+        userId: actor.id,
+        action: 'admin.set_super_admin',
+        resource: 'user',
+        resourceId: id,
+        metadata: { isSuperAdmin: dto.isSuperAdmin },
+      });
+    return this.prisma.user.findUniqueOrThrow({
+      where: { id },
+      select: {
+        id: true,
+        isAdmin: true,
+        isSuperAdmin: true,
+        trustLevel: true,
+        isBanned: true,
+        banReason: true,
+      },
+    });
   }
 
   listFlags() {

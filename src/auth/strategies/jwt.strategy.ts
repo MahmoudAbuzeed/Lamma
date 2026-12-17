@@ -28,6 +28,10 @@ export interface AuthUser {
   isGuest: boolean;
   locale: string;
   trustLevel: number;
+  /** Uses the moderator tools (`ModeratorGuard`). */
+  isSuperAdmin?: boolean;
+  /** Came with a token Architecto signed for one of its admins (AdminGuard). */
+  isStaff?: boolean;
 }
 
 @Injectable()
@@ -63,6 +67,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
           email: true,
           name: true,
           isAdmin: true,
+          isSuperAdmin: true,
           isGuest: true,
           isBanned: true,
           banReason: true,
@@ -74,12 +79,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       this.redis.client.get(sessionsRevokedKey(payload.sub)),
     ]);
     if (!user) throw new UnauthorizedException(coded('UNAUTHORIZED'));
-    if (revokedAt && (payload.iat ?? 0) * 1000 < Number(revokedAt)) {
-      throw new UnauthorizedException(coded('SESSION_SIGNED_OUT'));
-    }
-    if (!user.isEmailVerified) {
-      throw new UnauthorizedException(coded('EMAIL_NOT_VERIFIED'));
-    }
+    // Before the sign-out check: a ban signs the account out too, and the app
+    // must show the ban rather than the sign-in screen.
     if (user.isBanned) {
       throw new ForbiddenException(
         user.banReason
@@ -87,11 +88,18 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
           : coded('ACCOUNT_SUSPENDED'),
       );
     }
+    if (revokedAt && (payload.iat ?? 0) * 1000 < Number(revokedAt)) {
+      throw new UnauthorizedException(coded('SESSION_SIGNED_OUT'));
+    }
+    if (!user.isEmailVerified) {
+      throw new UnauthorizedException(coded('EMAIL_NOT_VERIFIED'));
+    }
     return {
       id: user.id,
       email: user.email,
       name: user.name,
       isAdmin: user.isAdmin,
+      isSuperAdmin: user.isSuperAdmin,
       isGuest: user.isGuest,
       locale: user.locale,
       trustLevel: user.trustLevel,

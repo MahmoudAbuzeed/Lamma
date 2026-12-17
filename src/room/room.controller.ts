@@ -1,7 +1,9 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
   Param,
   Post,
   Query,
@@ -44,7 +46,8 @@ export class RoomController {
       this.push.notifyFriendsRoomOpened(
         userId,
         state.room.id,
-        state.room.code,
+        // The host is in the room, so its code is in the state.
+        state.room.code ?? '',
         state.room.title,
       ),
       'push.room_opened',
@@ -64,6 +67,22 @@ export class RoomController {
   @ApiQuery({ name: 'lang', required: false, enum: SUPPORTED_LOCALES })
   publicRooms(@OptionalLang() lang?: Locale, @Query('cursor') cursor?: string) {
     return this.rooms.publicRooms(lang, cursor);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Get('rooms/lobby')
+  @ApiOperation({
+    summary:
+      'Home list: open public rooms and listed private rooms, with what you can do in each (`access`)',
+  })
+  @ApiQuery({ name: 'lang', required: false, enum: SUPPORTED_LOCALES })
+  lobby(
+    @CurrentUser('id') userId: string,
+    @OptionalLang() lang?: Locale,
+    @Query('cursor') cursor?: string,
+  ) {
+    return this.rooms.lobby(userId, lang, cursor);
   }
 
   @Get('rooms/code/:code')
@@ -97,6 +116,62 @@ export class RoomController {
   @Get('invites/:code')
   resolveInvite(@Param('code') code: string) {
     return this.rooms.resolveInvite(code);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Throttle({ medium: { limit: 10, ttl: 60_000 } })
+  @Post('rooms/:id/requests')
+  @ApiOperation({
+    summary: "Ask a listed private room's host to let you in",
+  })
+  requestJoin(@CurrentUser('id') userId: string, @Param('id') id: string) {
+    return this.rooms.requestJoin(userId, id);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Delete('rooms/:id/requests/mine')
+  @ApiOperation({ summary: 'Take back your request to join' })
+  cancelJoinRequest(
+    @CurrentUser('id') userId: string,
+    @Param('id') id: string,
+  ) {
+    return this.rooms.cancelJoinRequest(userId, id);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Get('rooms/:id/requests')
+  @ApiOperation({ summary: 'Host: requests to join waiting for an answer' })
+  joinRequests(@CurrentUser('id') userId: string, @Param('id') id: string) {
+    return this.rooms.joinRequests(userId, id);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Post('rooms/:id/requests/:requestId/approve')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'Host: let a player in' })
+  approveJoinRequest(
+    @CurrentUser('id') userId: string,
+    @Param('id') id: string,
+    @Param('requestId') requestId: string,
+  ) {
+    return this.rooms.decideJoinRequest(userId, id, requestId, true);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Post('rooms/:id/requests/:requestId/reject')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'Host: turn a player down' })
+  rejectJoinRequest(
+    @CurrentUser('id') userId: string,
+    @Param('id') id: string,
+    @Param('requestId') requestId: string,
+  ) {
+    return this.rooms.decideJoinRequest(userId, id, requestId, false);
   }
 
   @ApiBearerAuth('bearer')

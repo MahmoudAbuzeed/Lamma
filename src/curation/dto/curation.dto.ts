@@ -84,9 +84,23 @@ export class CreateReportDto {
 }
 
 export class ResolveReportDto {
-  @IsIn(['dismiss', 'unlist', 'remove', 'ban_user', 'delete_comment'])
-  action: 'dismiss' | 'unlist' | 'remove' | 'ban_user' | 'delete_comment';
+  @IsIn([
+    'dismiss',
+    'unlist',
+    'remove',
+    'ban_user',
+    'warn_user',
+    'delete_comment',
+  ])
+  action:
+    | 'dismiss'
+    | 'unlist'
+    | 'remove'
+    | 'ban_user'
+    | 'warn_user'
+    | 'delete_comment';
 
+  /** For `ban_user` and `warn_user`, what the player reads (the report's reason when absent). */
   @IsOptional()
   @IsString()
   @MaxLength(300)

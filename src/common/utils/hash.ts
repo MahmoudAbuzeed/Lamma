@@ -32,6 +32,11 @@ export function phoneHash(e164: string): string {
   return sha256Hex(`phone:${e164}|${pepper()}`);
 }
 
+/** Stable hash of a sign-in provider's subject (Google's or Apple's `sub`). */
+export function subjectHash(provider: 'google' | 'apple', sub: string): string {
+  return sha256Hex(`${provider}:${sub}|${pepper()}`);
+}
+
 /**
  * What is stored in place of a sign-in code sent to a phone. Bound to the
  * number, so the same six digits sent to two numbers leave different digests.

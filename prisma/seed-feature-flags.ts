@@ -91,6 +91,12 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     category: 'modules',
     enabled: false,
   },
+  {
+    key: 'room_lobby',
+    label: 'Rooms on home: listed private rooms take join requests',
+    category: 'modules',
+    enabled: false,
+  },
   // AI
   {
     key: 'ai_enabled',

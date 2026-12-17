@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.37.0
+# Lamma mobile handoff (Flutter) — v0.38.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.37.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.38.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -18,9 +18,9 @@ What you receive:
 | `contracts/fixtures/*.json` | 50 golden quizzes, five per format, covering every prompt medium and answer input, with placeholder pictures. `npm run db:seed:fixtures` adds them to a local database when you need them (`npm run db:clean-test-content` removes them); the default seed loads the launch catalogue instead (`content/catalog`), the same quizzes production gets. |
 | `tools/reference-client`, `test/e2e/*.e2e-spec.ts` | Headless TypeScript clients that do everything the app does: the reference client plays every fixture, and the e2e suites (one per area, plus `socket-room`, `socket-match`, `socket-showdown`) show the exact request and event order for every route. |
 
-Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth (3.1 phone sign-in, 3.2 Sign in with Apple) · 4 REST conventions and
-route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes · 8 Realtime (8.1 Aflam, 8.2 Teams) · 9
-Audio/video · 10 Media · 11 Studio (11.6 content rules) · 12 Social, push, presence · 13 Gamification · 14
+Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth (3.1 phone sign-in, 3.2 Sign in with Apple, 3.3 warnings and a banned account) · 4 REST conventions and
+route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes · 8 Realtime (8.1 Aflam, 8.2 Teams, 8.3 rooms on home and join requests) · 9
+Audio/video · 10 Media · 11 Studio (11.6 content rules) · 12 Social, push, presence (12.1 moderator tools) · 13 Gamification · 14
 Monetization plumbing · 15 Observability · 16 Recommended Flutter architecture · 17 Acceptance
 checklist · Appendix A error codes · Appendix B a room match, event by event.
 
@@ -131,7 +131,7 @@ All routes are under `/api/auth`. Tokens are RS256 JWTs; public keys at `GET /ap
 | Phone | `GET phone/countries` → the countries for the picker → `POST phone/start { phone, country?, locale?, powSolution?, turnstileToken? }` → `{ message, phone, channel, expiresInSeconds, resendInSeconds }` and a 6-digit code by SMS or on WhatsApp (`channel`) → `POST phone/verify { phone, otp, ageConfirmed: true, name?, signupSource?, guestUserId? }` → session + `isNewUser`. One flow for sign-up and login; only while the `phone_auth` flag is `true`. Shapes, limits and errors: section 3.1. |
 | Guest | `POST guest { name?, locale?, country? }` → session with `user.isGuest = true`. Without a `name` (or with a blank one) the guest is called `ضيف 4821` when their locale (`locale`, else `Accept-Language`, else `ar-EG`) is Arabic and `Guest 4821` otherwise, with four random digits, so two unnamed guests at one table differ; ask the player for a name and send it, or let them set it later with `PATCH me { name }`. Keep the guest `user.id` and pass it as `guestUserId` on Google or Apple sign-in or on `phone/verify`, **with the guest's access token as the bearer**, so progress carries over: the guest is upgraded in place when that Google or Apple identity (and its email), or that phone number, has no account yet (`isNewUser: true`); when an account already exists the guest's progress is not merged. Without that bearer (none, expired, or another user's) `guestUserId` is ignored and a new account is made; user ids are public, so the id alone proves nothing. Refresh first if the guest's access token has expired. 403 `GUEST_PLAY_OFF` when the `guest_play` flag is off. Guests cannot publish, enter leaderboards, request AI drafts, subscribe, comment or send friend requests (`GUEST_RESTRICTED`). |
 | Guest → email | With the guest's bearer: `POST guest/upgrade { name, email, password, ageConfirmed: true, locale?, country?, signupSource? }` → `{ requiresVerification: true, email }` and a code by email → `POST guest/upgrade/verify { otp }` → a session for the **same `user.id`** with `isGuest: false` (XP, plays, rooms and friends are kept; the guest's tokens stay valid). `POST guest/upgrade/resend` mails a new code. Nothing exists under the email until the code is confirmed, the guest keeps playing meanwhile, and a second `guest/upgrade` replaces the first. Errors: 403 `NOT_A_GUEST`, 409 `EMAIL_ALREADY_REGISTERED` (at the request, or at the code when the email was registered meanwhile), 400 `DISPOSABLE_EMAIL`, 400 `OTP_INVALID`, 403 `OTP_LOCKED`. `register` from a guest still creates a separate empty account: use this flow instead. |
-| Refresh | `POST refresh { refreshToken }` → a full session (`{ user, accessToken, refreshToken }`). Access lasts 6 h, refresh 30 d. **Each refresh token is single-use**: store the new one immediately. Reusing an old one, or one revoked by logout, returns 401 (`REFRESH_INVALID`, `REFRESH_REVOKED`, `REFRESH_NOT_REFRESH`, `SESSION_SIGNED_OUT`) → go to sign-in. A refresh token used as a bearer is 401 `REFRESH_AS_ACCESS`. |
+| Refresh | `POST refresh { refreshToken }` → a full session (`{ user, accessToken, refreshToken }`). Access lasts 6 h, refresh 30 d. **Each refresh token is single-use**: store the new one immediately. Reusing an old one, or one revoked by logout, returns 401 (`REFRESH_INVALID`, `REFRESH_REVOKED`, `REFRESH_NOT_REFRESH`, `SESSION_SIGNED_OUT`) → go to sign-in. A refresh token used as a bearer is 401 `REFRESH_AS_ACCESS`. A banned account gets 403 `ACCOUNT_SUSPENDED` / `ACCOUNT_SUSPENDED_REASON` instead (section 3.3), even though the ban also signed it out. |
 | Logout | `POST logout { refreshToken?, everywhere? }` (bearer required). With `refreshToken` that token is revoked; with `everywhere: true` every refresh and access token issued before now is revoked (401 `SESSION_SIGNED_OUT` on REST, `reason: session signed out` at the socket handshake). Clear local tokens afterwards. |
 | Profile | `GET me`, `PATCH me { name?, username?, avatarMediaId?, avatarUrl?, bio?, locale?, country?, timezone?, pushEnabled?, leaguesEnabled? }`. The picture is set with `avatarMediaId` (a `READY` image the caller uploaded, section 10) and read as `avatarUrl`; `avatarMediaId: null` or `avatarUrl: null` removes it, and any other `avatarUrl` is 400 `VALIDATION`. |
 | Password | `POST forgot-password { email }` → code by email → `POST reset-password { email, code, password }` (8–128 characters). A wrong code is 400 `OTP_INVALID`; five wrong codes, counted together with sign-up `verify-otp`, lock both for 15 minutes (403 `OTP_LOCKED`, `params.mins`). |
@@ -143,7 +143,7 @@ Session shape:
 ```json
 {
   "user": { "id", "email|null", "phone|null", "name", "username", "avatarUrl", "bio", "locale", "country", "timezone",
-            "isAdmin", "isGuest", "isEmailVerified", "trustLevel", "xp", "coins", "pushEnabled",
+            "isAdmin", "isSuperAdmin", "isGuest", "isEmailVerified", "trustLevel", "xp", "coins", "pushEnabled",
             "leaguesEnabled", "createdAt", "subscription": { "planSlug", "status", "currentPeriodEnd" } | null },
   "accessToken": "…", "refreshToken": "…"
 }
@@ -151,7 +151,8 @@ Session shape:
 
 `email` is `null` for a guest and for an account that signed up with a phone number; `phone`
 (E.164, `+201001234567`) is `null` for every other account. Only the owner sees either: both are
-in the session and `GET me`, never in another player's profile.
+in the session and `GET me`, never in another player's profile. `isSuperAdmin` is true for a
+moderator: show the moderator tools (section 12.1) only then.
 
 Error envelope for every non-2xx response:
 `{ statusCode, timestamp, path, method, code, message, locale, params?, details?, errors?, error? }`.
@@ -424,6 +425,37 @@ While the flag is off such an account is deleted without a revocation, as before
 `appleAuthorizationCode` may be sent on any deletion: an account that has a kept token does not
 need it, and an account Apple never signed in ignores it.
 
+### 3.3 Warnings and a banned account
+
+Lamma's moderators may warn a player or ban the account. Both reach the app live and on the
+next start.
+
+**A warning.** While the socket is connected the player gets `moderation:warning { warning: { id,
+reason, createdAt }, warningCount, serverNow }`; with the app closed, a push of kind
+`moderation_warning` (its text does not say why). On every start and every return to the
+foreground read `GET /api/me/warnings` → `{ items: [{ id, reason, createdAt }], warningCount }`
+(the warnings not yet acknowledged, oldest first). Show each in a dialog that cannot be
+dismissed: the `reason` as written, and one button ("I understand" / «فهمت») that sends
+`POST /api/me/warnings/{id}/ack` → `{ id, acknowledgedAt }` (idempotent; 404
+`WARNING_NOT_FOUND` for another player's id). `warningCount` counts every warning the account
+has had; a dialog may say "this is warning number N".
+
+**A ban.** A banned account is signed out of everything at once: every socket gets
+`account:suspended { reason, serverNow }` and is then closed, its rooms and match seats are left
+(the room sees `room:player_left { kicked: true }`), its Showdown queue is cancelled, and no
+token it holds is honoured again. Treat these four the same way: sign out on the device (drop
+the tokens, the socket and any LiveKit call), then show a screen that says the account is
+suspended, with the reason when there is one, and the support address. Do not retry or refresh.
+
+| Signal | Where |
+|---|---|
+| `account:suspended { reason }` | socket, while connected |
+| `error { code: 'ACCOUNT_SUSPENDED' \| 'ACCOUNT_SUSPENDED_REASON', reason: 'banned', banReason }` | socket handshake |
+| 403 `ACCOUNT_SUSPENDED` / `ACCOUNT_SUSPENDED_REASON` (`params.reason`) | any REST call, `refresh`, `login`, `verify-otp`, Google, Apple, `phone/verify` |
+| 403 `ACCOUNT_SUSPENDED` (no reason) | a new account with the email, phone number, Google or Apple account of a banned one: email sign-up, `guest/upgrade`, `google/mobile`, `apple/mobile`, `phone/verify` |
+
+Only a moderator lifts a ban; the player then signs in again (the old tokens stay dead).
+
 ## 4. REST conventions and route index
 
 - JSON everywhere (`content-type: application/json`). Unknown body fields are rejected with 400,
@@ -446,7 +478,7 @@ Route index (request bodies in `contracts/openapi.json`, response shapes in the 
 
 | Area | Routes |
 |---|---|
-| Auth | `POST auth/register`, `verify-otp`, `resend-otp`, `login`, `refresh`, `logout`, `guest`, `guest/upgrade`, `guest/upgrade/verify`, `guest/upgrade/resend`, `google/mobile`, `apple/challenge`, `apple/mobile`, `phone/start`, `phone/verify`, `forgot-password`, `reset-password`; `GET/PATCH auth/me`; `DELETE auth/account`; `GET auth/jwks`, `auth/pow/challenge`, `auth/phone/countries` |
+| Auth | `POST auth/register`, `verify-otp`, `resend-otp`, `login`, `refresh`, `logout`, `guest`, `guest/upgrade`, `guest/upgrade/verify`, `guest/upgrade/resend`, `google/mobile`, `apple/challenge`, `apple/mobile`, `phone/start`, `phone/verify`, `forgot-password`, `reset-password`; `GET/PATCH auth/me`; `DELETE auth/account`; `GET auth/jwks`, `auth/pow/challenge`, `auth/phone/countries`; `GET me/warnings`, `POST me/warnings/:id/ack` (section 3.3) |
 | Catalogue | `GET quizzes`, `quizzes/:id`, `quizzes/:id/leaderboard`, `quizzes/:id/bingo-card`; `GET categories`, `maps`, `maps/:ref`; `GET search`, `discover`, `discover/random`, `creators/:username`; `GET feature-flags` |
 | Play | `POST quizzes/:id/check`, `quizzes/:id/plays`, `quizzes/:id/disputes`; `GET me/plays`, `me/bank-progress`; `POST recognition/handwriting`, `recognition/voice` |
 | Community | `GET/POST quizzes/:id/comments`, `DELETE comments/:id`, `PUT quizzes/:id/rating`, `POST/DELETE quizzes/:id/favorite`, `GET me/favorites`, `POST reports` |
@@ -455,14 +487,16 @@ Route index (request bodies in `contracts/openapi.json`, response shapes in the 
 | AI packs | `POST packs/ai`, `GET packs/ai/mine`, `GET packs/ai/:id`, `POST packs/ai/:id/feedback` |
 | Studio | `GET/POST studio/quizzes`, `GET/DELETE studio/quizzes/:id`, `PUT …/draft`, `POST …/publish`, `POST …/ai-draft`, `GET …/analytics`, `GET/POST …/collaborators`, `DELETE …/collaborators/:userId`, `GET …/versions`, `GET …/versions/:n`, `POST …/versions/:n/restore`; `POST studio/imports/parse`, `imports/document`, `imports/photo`, `imports/voice`; `POST studio/aliases`, `studio/grid/slots`, `studio/grid/clues`, `studio/images/:mediaId/suggest`; `GET studio/voices`, `POST studio/tts` |
 | Media | `POST media/presign`, `media/:id/complete`; `GET/DELETE media/:id`; `GET media/:id/avatar` |
-| Rooms and matches | `POST rooms`, `GET rooms/mine`, `rooms/public`, `rooms/code/:code`, `rooms/:id`; `POST rooms/:id/invites`, `rooms/:id/start`, `rooms/:id/close`; `GET invites/:code`; `GET matches/:id`; `POST rooms/:id/livekit/token`, `rooms/:id/livekit/mute`, `rooms/:id/livekit/kick` |
+| Rooms and matches | `POST rooms`, `GET rooms/mine`, `rooms/public`, `rooms/lobby`, `rooms/code/:code`, `rooms/:id`; `POST rooms/:id/invites`, `rooms/:id/start`, `rooms/:id/close`; `POST rooms/:id/requests`, `DELETE rooms/:id/requests/mine`, `GET rooms/:id/requests`, `POST rooms/:id/requests/:requestId/approve`, `…/reject` (section 8.3); `GET invites/:code`; `GET matches/:id`; `POST rooms/:id/livekit/token`, `rooms/:id/livekit/mute`, `rooms/:id/livekit/kick` |
 | Social and push | `GET social/friends`, `DELETE social/friends/:userId`, `GET/POST social/requests`, `POST social/requests/:id/accept`, `…/decline`, `GET social/blocked`, `POST/DELETE social/block/:userId`, `GET social/users`, `social/presence`, `POST social/invite-link`, `social/invite-link/:code/accept`; `POST push/devices`, `DELETE push/devices/:token` |
 | Gamification | `GET me/progress`, `me/streak`, `me/badges`, `leagues/me`, `POST leagues/preference`, `GET daily` |
 | Curation (curators, editors) | `GET curation/me`, `curation/queue`, `POST curation/quizzes/:id/pick`, `DELETE curation/quizzes/:id/pick/:type`, `POST curation/apply` |
 | Subscription (flag-off) | `GET subscription/plans`, `subscription/me`, `POST subscription/checkout`, `subscription/cancel` |
 | Analytics | `POST analytics/events` |
+| Moderation (super admins only, section 12.1) | `GET admin/moderation/banned`, `admin/moderation/warned`, `admin/moderation/users/:id`, `admin/moderation/rooms`, `admin/moderation/rooms/:id`; `POST admin/moderation/users/:id/warnings`, `…/ban`, `…/unban`, `admin/moderation/rooms/:id/watch` |
 
-Admin routes (`/api/admin/*`) serve the Lamma admin pages of the Architecto web app and are not part of the app.
+Admin routes (`/api/admin/*`) serve the Lamma admin pages of the Architecto web app and are not
+part of the app, except `/api/admin/moderation/*`, which a super admin calls with their own session.
 
 ### 4.1 Localization
 
@@ -856,7 +890,9 @@ Connection:
 - Connect to `<API_URL>/game` with `transports: ['websocket']` and `auth: { token: <access JWT> }`
   (`socket_io_client`). Refresh tokens are rejected; banned users, email accounts that
   have not verified their address, and tokens issued before logout-everywhere are disconnected
-  with an `error` event (`reason` says which).
+  with an `error` event (`reason` says which; a ban is `reason: 'banned'` with `code`
+  `ACCOUNT_SUSPENDED` or `ACCOUNT_SUSPENDED_REASON`, section 3.3). An account banned while
+  connected gets `account:suspended` and is disconnected.
 - **Wait for the `hello { userId, serverNow, recovered }` event before sending anything.** The
   connect ack arrives before authentication finishes; a `room:join` sent earlier fails with
   `UNAUTHORIZED`.
@@ -871,7 +907,8 @@ Rooms:
 - Create with `POST /api/rooms { title?, lang?, visibility?, settings? }` → `{ room: { id, code, settings, … } }`;
   settings are `maxPlayers` (2–12, or `null` for no limit; plan-limited: 8 free, no limit on Pro),
   `maxSpectators` (≤ 50), `videoEnabled` (forced off in PUBLIC rooms and in rooms with no player
-  limit), `allowLateJoin`, `lang`, `hostVoice`, `autoRematch`, and the lobby
+  limit), `allowLateJoin`, `lang`, `hostVoice`, `autoRematch`, `listed` (a private room on the
+  home list, section 8.3), and the lobby
   preview `nextQuizId` / `nextModeId` / `nextDifficulty` (nullable; what the host intends to start, shown
   to everyone through `room:settings_changed`; `room:start` still names the quiz and mode;
   `nextDifficulty` is `EASY | MEDIUM | HARD | RANDOM`), and the start options of the next match
@@ -1342,6 +1379,60 @@ room.localParticipant?.setTrackSubscriptionPermissions(allParticipantsAllowed: t
   they are not affected.
 - Tell the players: a small "team only" mark on the microphone while the huddle is on.
 
+### 8.3 Rooms on home and join requests
+
+Flag `room_lobby` (fail-closed, seeded off): while `GET /feature-flags` reads it off, keep the
+existing "Public rooms" section and hide everything below; the routes answer 403
+`ROOM_LOBBY_OFF`.
+
+**The list.** `GET /api/rooms/lobby?lang=&cursor=` → `{ items, nextCursor }`, 20 a page, newest
+activity first. It holds every open public room and every private room whose host left
+"Show on home" on (`settings.listed`, default `true`), without rooms whose host is banned or is
+blocked either way with you. An item:
+
+```json
+{ "id", "code": "482913" | null, "title", "lang", "visibility": "PUBLIC" | "PRIVATE", "status",
+  "settings", "createdAt", "lastActivityAt", "host": { "id", "name", "username", "avatarUrl" },
+  "members": 3, "access": "OPEN" | "MEMBER" | "REQUEST" | "PENDING" | "APPROVED" | "REJECTED" }
+```
+
+`code` is `null` for a private room: the code opens it, so it reaches only its members. (So
+`GET /api/rooms/:id` now answers `room.code: null` for a private room you are not in.) Show by
+`access`:
+
+| `access` | Button | Does |
+|---|---|---|
+| `OPEN` | Join | `room:join { roomId }` (a public room) |
+| `MEMBER` | Open | you are in it already |
+| `REQUEST` | Ask to join | `POST /api/rooms/:id/requests` |
+| `PENDING` | Requested (tap to cancel) | `DELETE /api/rooms/:id/requests/mine` → `{ cancelled }` |
+| `APPROVED` | Join | `room:join { roomId }` with no code |
+| `REJECTED` | Declined (greyed) | the host said no in the last ten minutes |
+
+`POST /api/rooms/:id/requests` → `{ request: { id, status, createdAt, decidedAt } }` (10 a
+minute; asking again while waiting or approved returns the same request). Refusals: 404
+`ROOM_NOT_FOUND`, 409 `ALREADY_IN_ROOM`, 409 `JOIN_REQUEST_NOT_NEEDED` (a public room: join it),
+403 `ROOM_NOT_LISTED`, 403 `ROOM_UNAVAILABLE` (a block), 403 `JOIN_REQUEST_COOLDOWN`
+(`params.minutes`). The answer arrives as `room:join_request_decided { roomId, requestId,
+status: 'APPROVED' | 'REJECTED' }`; show a snackbar with "Join" for an approval (with the app
+closed, an approval comes as a push of kind `join_request_approved`, `data.roomId`). A kick
+turns an approval into a refusal, and closing the room expires every request.
+
+**The host.** `RoomState.joinRequests` (in the `room:join` ack, `GET /api/rooms/:id`) lists the
+waiting requests, oldest first, for the host only: `[{ id, user: { id, name, username,
+avatarUrl }, createdAt }]`. Live: `room:join_request { roomId, request, pending }` adds one and
+`room:join_request_cancelled { roomId, requestId, pending }` removes one (taken back, or the
+player can no longer come in); `pending` is the count for a badge. With the app closed the host
+gets a push of kind `join_request` (`data.roomId`, `data.requestId`). Answer with
+`POST /api/rooms/:id/requests/:requestId/approve` or `…/reject` → `{ request: { id, status,
+decidedAt }, pending }` (403 `NOT_HOST`; 404 `JOIN_REQUEST_NOT_FOUND` once it was answered or
+taken back: drop it). `GET /api/rooms/:id/requests` → `{ items }` reads the list again. A host
+who takes over after a migration sees the same list.
+
+**The switch.** Create a private room with `settings.listed` (default `true`) and change it with
+`room:settings { patch: { listed } }`: a "Show on home" switch, shown for private rooms only (a
+public room is always listed).
+
 ## 9. Audio/video
 
 `POST /api/rooms/:id/livekit/token` → `{ url, token, roomName, canPublish, videoAllowed, policy }`
@@ -1690,11 +1781,41 @@ Push: register the FCM token with `POST /api/push/devices { token, platform: IOS
 remove it with `DELETE /api/push/devices/:token` (only removes your own device). While the socket is connected notifications
 arrive as the `notify` socket event instead of a push. `data.kind` is one of `invite`,
 `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`,
-`friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `generic`. Data keys: `invite` → `roomId`,
+`friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `moderation_warning`, `join_request`, `join_request_approved`, `generic`. Data keys: `invite` → `roomId`,
 `roomCode`, `inviteCode`; `room_opened_by_friend` → `roomId`, `roomCode`; `match_starting` →
 `roomId`, `roomCode`, `matchId`; `friend_request`, `friend_accepted`, `friend_joined_app` →
-`userId`; `pack_ready`, `pack_failed` → `packId`, `status`; `quiz_approved`, `quiz_declined` → `quizId`, `status`, `reason?`. Deep-link on `data.roomCode` /
+`userId`; `pack_ready`, `pack_failed` → `packId`, `status`; `quiz_approved`, `quiz_declined` → `quizId`, `status`, `reason?`; `moderation_warning` → `warningId` (open the app and read `GET me/warnings`, section 3.3); `join_request` → `roomId`, `requestId` (open the room's requests); `join_request_approved` → `roomId` (offer Join). Deep-link on `data.roomCode` /
 `data.inviteCode` when present and open the pack on `data.packId`.
+
+### 12.1 Moderator tools (super admins)
+
+Shown only when `user.isSuperAdmin` is true (an Architecto admin sets it from the admin pages;
+the app can never set it). Every route below answers 403 `SUPER_ADMIN_REQUIRED` to anyone else,
+and an admin, another super admin, staff and Lamma's own accounts can never be warned or banned
+(403 `MODERATION_PROTECTED`). A reason is 2–500 characters for a warning and 2–300 for a ban, and
+passes the content rules (400 `CONTENT_POLICY`, section 11.6).
+
+| Screen | Calls |
+|---|---|
+| All rooms | `GET /api/admin/moderation/rooms?status=&visibility=&search=&cursor=` → `{ items: [{ id, code, title, lang, visibility, listed, status, host, members, callActive, match: { id, kind, startedAt, quiz \| null, mode } \| null, … }], nextCursor }`: every open room, private and unlisted ones too (`search` matches the title, the code or the host) |
+| Watch a room | `mod:watch { roomId }` (below) |
+| A player | `GET /api/admin/moderation/users/:id` → `{ id, name, username, avatarUrl, email, phone, isBanned, banReason, bannedAt, bannedBy, warningCount, warnings: [{ id, reason, roomId, createdAt, acknowledgedAt, issuedBy }] }`. Warn: `POST …/users/:id/warnings { reason, roomId? }` → `{ warning, warningCount }`. Ban: `POST …/users/:id/ban { reason, roomId? }` → the card. Unban: `POST …/users/:id/unban` → the card. When `warningCount` is already 1 or more, say so in the warn dialog and offer Ban beside Warn; nothing bans by itself |
+| Banned | `GET /api/admin/moderation/banned?search=&cursor=` → `{ items: [{ id, name, username, avatarUrl, email, banReason, bannedAt, bannedBy, warningCount }], nextCursor }` |
+| Warned | `GET /api/admin/moderation/warned?search=&cursor=` → `{ items: [{ id, name, username, avatarUrl, email, isBanned, bannedAt, warningCount, lastWarnedAt }], nextCursor }` |
+
+**Unseen watch.** `mod:watch { roomId }` → `{ snapshot: RoomState, match: MatchSnapshot | null,
+livekit: { url, token, roomName, identity } | null }`. From then on the socket hears every event
+the room hears, as a spectator would, but it is not a member: it is not in the players or the
+spectators, nobody gets `room:player_joined` or `media:participant` for it, and anything it sends
+that needs membership is refused. Render the lobby and the match read-only from the same events
+(`snapshot.me.role` is `OBSERVER`) and send nothing but `mod:unwatch`. Join LiveKit with the
+`livekit` token, subscribe-only: it is `hidden`, so the call lists it to nobody; show no
+microphone or camera controls, and a banner "Hidden: nobody in the room can see you". Leave with
+`mod:unwatch` (or `room:leave`, which says nothing to the room for a watcher) and disconnect
+LiveKit. Watching is refused in a room you play in (`ALREADY_IN_ROOM`). A watcher does not get
+what goes to one side only (team proposals and locks, the Aflam title). Every watch is written to
+the audit log with the moderator's name. Each player row there offers Warn and Ban, with the
+room's id as `roomId`.
 
 ## 13. Gamification
 
@@ -1861,6 +1982,10 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `ACCOUNT_LOCKED`, `OTP_LOCKED`, `OTP_INVALID`, `SIGNUP_VELOCITY`, `REFRESH_REVOKED`, `SESSION_SIGNED_OUT`, `NOT_A_GUEST` | auth | section 3; `NOT_A_GUEST`: the caller already has an account, so `guest/upgrade` does not apply |
 | `APPLE_CHALLENGE_INVALID`, `APPLE_CHALLENGE_REQUIRED`, `APPLE_TOKEN_INVALID`, `APPLE_CONFIRM_REQUIRED`, `APPLE_CODE_INVALID`, `APPLE_UNAVAILABLE` | Sign in with Apple | section 3.2: start the attempt again from a new challenge; the build must be updated (or the token came without its challenge); the token or its nonce is wrong; confirm with Apple before the account is deleted; Apple refused that confirmation; Apple could not be asked |
 | `PHONE_AUTH_OFF`, `PHONE_AUTH_UNAVAILABLE`, `PHONE_INVALID`, `PHONE_COUNTRY_UNSUPPORTED`, `PHONE_UNREACHABLE`, `PHONE_CODE_COOLDOWN`, `PHONE_CODE_LIMIT` | phone sign-in | section 3.1: flag off (hide the entry point); no code can be sent now; not a mobile number; country not open (`params.countries`); the sender refused the number (`params.channel`); wait `params.seconds`; daily budget of the number or the address used up |
+| `ACCOUNT_SUSPENDED`, `ACCOUNT_SUSPENDED_REASON` | everywhere | section 3.3: the account is banned; sign out on the device and show the ban (`params.reason`) |
+| `WARNING_NOT_FOUND` | warnings | section 3.3: not one of your warnings |
+| `ROOM_LOBBY_OFF`, `ROOM_NOT_LISTED`, `JOIN_REQUEST_NOT_NEEDED`, `ALREADY_IN_ROOM`, `JOIN_REQUEST_COOLDOWN`, `JOIN_REQUEST_NOT_FOUND` | rooms on home (section 8.3) | flag off (keep the old list); the host hid the room from home; a public room needs no request (join it); you are in the room already (also `mod:watch` in your own room); wait `params.minutes`; the request was answered or taken back |
+| `SUPER_ADMIN_REQUIRED`, `MODERATION_PROTECTED` | moderator tools (section 12.1) | not a super admin (hide the tools); that account cannot be warned or banned |
 | `ERROR` | sockets | an unexpected server failure; retry or resync |
 | `HTTP_<status>` | sockets | only for a body without a code; rooms, matches and quizzes answer specific `*_NOT_FOUND` codes |
 

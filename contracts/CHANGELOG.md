@@ -3,6 +3,70 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.38.0 (2026-12-17)
+Moderation (warnings, bans that end every session, a super admin's unseen room watch) and a
+"Rooms" list on home where a private room takes join requests. Additions, except that a ban
+now reads as a ban everywhere and a private room's code is no longer handed to outsiders. The
+home list and requests stay off until `room_lobby` is turned on (`GET /feature-flags`, seeded
+off), so an app on 0.37 sees nothing new there.
+
+- Bans. A banned account is signed out at once: every socket gets `account:suspended
+  { reason, serverNow }` and is closed, its rooms, match seats and Showdown queue are left
+  (the rooms hear `room:player_left { kicked: true }`), and no token is honoured again.
+  `POST /auth/refresh` for a banned account answers 403 `ACCOUNT_SUSPENDED` or
+  `ACCOUNT_SUSPENDED_REASON` (`params.reason`), where it answered 401 `UNAUTHORIZED`; so does a
+  proven code on `POST /auth/verify-otp`. The socket handshake refuses one with `error { code:
+  'ACCOUNT_SUSPENDED' | 'ACCOUNT_SUSPENDED_REASON', message, reason: 'banned', banReason }`
+  (it was `UNAUTHORIZED` with `reason: 'user unavailable'`). While the ban stands, a new
+  account with the same email, phone number, Google or Apple account is refused with 403
+  `ACCOUNT_SUSPENDED` (email sign-up, guest upgrade, Google, Apple, phone).
+- Warnings. New `moderation:warning { warning: { id, reason, createdAt }, warningCount,
+  serverNow }` to a warned player who is online; offline, a push of kind `moderation_warning`
+  whose text does not carry the reason. New routes `GET /me/warnings` → `{ items: [{ id,
+  reason, createdAt }], warningCount }` (not yet acknowledged, oldest first) and `POST
+  /me/warnings/{id}/ack` → `{ id, acknowledgedAt }` (404 `WARNING_NOT_FOUND`).
+- `GET /auth/me` gains `isSuperAdmin: boolean`. A super admin (set only from the admin pages)
+  may use the moderator routes under `/admin/moderation/*` with their own session: `GET banned`,
+  `GET warned`, `GET users/{id}`, `POST users/{id}/warnings { reason, roomId? }`, `POST
+  users/{id}/ban { reason, roomId? }`, `POST users/{id}/unban`, `GET rooms`, `GET rooms/{id}`,
+  `POST rooms/{id}/watch`. Anyone else gets 403 `SUPER_ADMIN_REQUIRED`; an admin, a super
+  admin, staff and Lamma's own accounts cannot be warned or banned (403
+  `MODERATION_PROTECTED`). A reason passes the content rules (400 `CONTENT_POLICY`).
+- Unseen watch. New socket events `mod:watch { roomId }` → `{ snapshot: RoomState, match:
+  MatchSnapshot | null, livekit: { url, token, roomName, identity } | null }` and `mod:unwatch
+  { roomId? }`. The watcher hears the room's events as a spectator does, is never a member,
+  and nobody in the room is told; `snapshot.me.role` is `OBSERVER`. The call token is
+  listen-only and `hidden`. Every watch is audited. Payloads sent to one side only (team
+  proposals, the Aflam title) do not reach a watcher.
+- Home list. New route `GET /rooms/lobby?lang=&cursor=` → `{ items: [{ id, code, title, lang,
+  visibility, status, settings, createdAt, lastActivityAt, host, members, access }],
+  nextCursor }`: open public rooms and listed private rooms, newest activity first, 20 a page,
+  without rooms of a banned host or of a host blocked either way. `code` is null for a private
+  room. `access` is `OPEN` (public: join directly), `MEMBER`, `REQUEST`, `PENDING`, `APPROVED`
+  (join without a code) or `REJECTED` (ten minutes, then `REQUEST` again). 403
+  `ROOM_LOBBY_OFF` while the flag is off.
+- Join requests. `POST /rooms/{id}/requests` → `{ request: { id, status, createdAt, decidedAt
+  } }` (10 a minute; asking again while waiting or approved returns the same request). Refusals:
+  404 `ROOM_NOT_FOUND`, 409 `ALREADY_IN_ROOM`, 409 `JOIN_REQUEST_NOT_NEEDED` (a public room),
+  403 `ROOM_NOT_LISTED`, 403 `ROOM_UNAVAILABLE` (a block), 403 `JOIN_REQUEST_COOLDOWN`
+  (`params.minutes`). `DELETE /rooms/{id}/requests/mine` → `{ cancelled }`. The host: `GET
+  /rooms/{id}/requests` → `{ items: JoinRequestView[] }`, `POST
+  /rooms/{id}/requests/{requestId}/approve` and `/reject` → `{ request, pending }` (404
+  `JOIN_REQUEST_NOT_FOUND` once answered or taken back). New socket events to the host:
+  `room:join_request { roomId, request: { id, user, createdAt }, pending, serverNow }` and
+  `room:join_request_cancelled { roomId, requestId, pending, serverNow }`; to the player:
+  `room:join_request_decided { roomId, requestId, status: 'APPROVED' | 'REJECTED', serverNow
+  }`. New push kinds `join_request` (to the host) and `join_request_approved`. An approved
+  player joins with `room:join { roomId }` and no code; being kicked turns the approval into a
+  refusal, and closing the room expires every request.
+- `RoomState`: `room.code` is `null` for a private room read by someone not in it (`GET
+  /rooms/{id}`); new `joinRequests: JoinRequestView[]` (`{ id, user: { id, name, username,
+  avatarUrl }, createdAt }`, waiting requests oldest first, filled for the host only);
+  `me.role` may be `OBSERVER` (an unseen watcher).
+- Room settings: new `listed: boolean` (default `true`), whether a private room shows on home
+  for join requests; ignored for a public room. `schemas/room-settings.schema.json`.
+- `notify` kinds gain `moderation_warning`, `join_request` and `join_request_approved`.
+
 ## 0.37.0 (2026-12-17)
 What testers asked for after parties on iPhone and Android. Shapes are additions only; two
 values change: a new room's code is six digits, and the party finale takes only three bets.

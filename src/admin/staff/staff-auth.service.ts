@@ -20,7 +20,7 @@ export class StaffAuthService {
 
   async authenticate(token: string): Promise<AuthUser> {
     const claims = await this.verifier.verify(token);
-    return this.identities.resolve(claims);
+    return { ...(await this.identities.resolve(claims)), isStaff: true };
   }
 
   get bridgeEnabled(): boolean {

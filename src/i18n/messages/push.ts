@@ -90,6 +90,36 @@ export const push = defineMessages({
     ar: '«{title}» ما زالت لك تلعبها مع أصدقائك',
     en: '“{title}” is still yours to play with friends',
   },
+  'moderation_warning.title': {
+    'ar-EG': 'رسالة من فريق لمّة',
+    ar: 'رسالة من فريق لمّة',
+    en: 'A message from the Lamma team',
+  },
+  'moderation_warning.body': {
+    'ar-EG': 'افتح التطبيق واقراها',
+    ar: 'افتح التطبيق لقراءتها',
+    en: 'Open the app to read it',
+  },
+  'join_request.title': {
+    'ar-EG': '{name} عايز يدخل الروم',
+    ar: '{name} يطلب الانضمام إلى الغرفة',
+    en: '{name} asks to join your room',
+  },
+  'join_request.body': {
+    'ar-EG': 'وافق أو ارفض من الروم',
+    ar: 'اقبل الطلب أو ارفضه من الغرفة',
+    en: 'Approve or decline from the room',
+  },
+  'join_request_approved.title': {
+    'ar-EG': 'الهوست وافق على طلبك',
+    ar: 'وافق المضيف على طلبك',
+    en: 'The host let you in',
+  },
+  'join_request_approved.body': {
+    'ar-EG': 'ادخل الروم دلوقتي',
+    ar: 'ادخل الغرفة الآن',
+    en: 'Join the room now',
+  },
   'match_starting.title': {
     'ar-EG': 'المباراة هتبدأ',
     ar: 'المباراة على وشك البدء',

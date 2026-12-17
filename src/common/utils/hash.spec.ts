@@ -1,4 +1,4 @@
-import { emailHash, hashIp, phoneHash, sha256Hex } from './hash';
+import { emailHash, hashIp, phoneHash, sha256Hex, subjectHash } from './hash';
 
 describe('hash utils', () => {
   it('emailHash is deterministic and collapses gmail aliases', () => {
@@ -23,6 +23,14 @@ describe('hash utils', () => {
     expect(phoneHash('+201001234568')).not.toBe(h);
     expect(h).not.toContain('201001234567');
     expect(h).not.toBe(emailHash('+201001234567'));
+  });
+
+  it('subjectHash keeps Google and Apple apart and hides the subject', () => {
+    const g = subjectHash('google', '1234567890');
+    expect(g).toMatch(/^[0-9a-f]{64}$/);
+    expect(subjectHash('google', '1234567890')).toBe(g);
+    expect(subjectHash('apple', '1234567890')).not.toBe(g);
+    expect(g).not.toContain('1234567890');
   });
 
   it('sha256Hex produces stable 64-char hex', () => {

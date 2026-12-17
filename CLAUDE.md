@@ -223,6 +223,15 @@ site/           the landing page's static files and the emails' pictures (site/m
   that. Sides, captains and names are Redis only (`room:{id}:teams`, shared with Aflam, and
   `room:{id}:team-info`). Team names pass `checkContent`. Private team voice is the app's
   (LiveKit track subscription permissions); the server moves nobody.
+- **Moderation** (`src/moderation`). A ban goes only through `ModerationService.ban`: it also
+  hashes the account's identities into `BannedIdentity`, ends every token, socket, room seat and
+  join request, and sends `account:suspended`. Anywhere that refuses a banned account checks the
+  ban before the sign-out mark the ban sets, so the app hears the ban. Anything new that makes an
+  account calls `isIdentityBanned`. A super admin (`isSuperAdmin`, set only with an Architecto
+  token) may watch a room unseen: the socket has `client.data.watching`, never `roomId`, and the
+  LiveKit identity starts with `watch-`. Anything new that announces members, presence or call
+  participants must skip both. A private room's code goes only to its members
+  (`RoomState.room.code` is null for an outsider).
 - **Socket.IO adapter channels are scoped per Redis DB** (`redis-io.adapter.ts`); pub/sub is
   global across DBs, so without it a test app shutting down disconnects a dev server's sockets.
 - **Prettier reflows code**, so after any scripted/exact-string edit re-verify with grep; CI runs

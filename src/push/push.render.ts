@@ -11,6 +11,9 @@ export type PushKind =
   | 'pack_failed'
   | 'quiz_approved'
   | 'quiz_declined'
+  | 'moderation_warning'
+  | 'join_request'
+  | 'join_request_approved'
   | 'generic';
 
 export type PushVars = Record<string, string | number | null | undefined>;

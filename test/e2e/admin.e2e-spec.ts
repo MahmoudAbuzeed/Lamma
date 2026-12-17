@@ -175,6 +175,7 @@ describe('admin (e2e)', () => {
       expect(ban.body).toEqual({
         id: target.id,
         isAdmin: false,
+        isSuperAdmin: false,
         trustLevel: expect.any(Number),
         isBanned: true,
         banReason: 'spam',

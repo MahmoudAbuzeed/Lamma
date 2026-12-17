@@ -21,6 +21,7 @@ import {
 } from './dto/curation.dto';
 import { coded } from '../i18n';
 import { CONTENT_RULES_PROMPT } from '../content-policy/content-policy';
+import { ModerationService } from '../moderation/moderation.service';
 
 const STATUS_RANK: Record<QuizStatus, number> = {
   DRAFT: 0,
@@ -51,6 +52,7 @@ export class CurationService {
     private readonly audit: AuditService,
     private readonly ai: AiService,
     private readonly push: PushService,
+    private readonly moderation: ModerationService,
   ) {}
 
   // ─── Roles ────────────────────────────────────────────────────────
@@ -625,34 +627,15 @@ export class CurationService {
             data: { deletedAt: new Date() },
           });
         break;
-      case 'ban_user': {
-        const targetUser =
-          report.targetType === 'USER'
-            ? report.targetId
-            : report.targetType === 'QUIZ'
-              ? (
-                  await this.prisma.quiz.findUnique({
-                    where: { id: report.targetId },
-                    select: { authorId: true },
-                  })
-                )?.authorId
-              : report.targetType === 'COMMENT'
-                ? (
-                    await this.prisma.comment.findUnique({
-                      where: { id: report.targetId },
-                      select: { userId: true },
-                    })
-                  )?.userId
-                : undefined;
-        if (targetUser)
-          await this.prisma.user.update({
-            where: { id: targetUser },
-            data: {
-              isBanned: true,
-              banReason: dto.note ?? report.reason,
-              bannedAt: new Date(),
-            },
-          });
+      case 'ban_user':
+      case 'warn_user': {
+        const targetUser = await this.reportedUser(report);
+        if (!targetUser) break;
+        const reason = dto.note ?? report.reason;
+        if (dto.action === 'ban_user')
+          await this.moderation.ban(adminId, targetUser, { reason }, 'admin');
+        else
+          await this.moderation.warn(adminId, targetUser, { reason }, 'admin');
         break;
       }
       default:
@@ -677,5 +660,32 @@ export class CurationService {
       'audit.report',
     );
     return updated;
+  }
+
+  /** The player a report is about: the user, or the author of the quiz or comment. */
+  private async reportedUser(report: {
+    targetType: string;
+    targetId: string;
+  }): Promise<string | undefined> {
+    switch (report.targetType) {
+      case 'USER':
+        return report.targetId;
+      case 'QUIZ':
+        return (
+          await this.prisma.quiz.findUnique({
+            where: { id: report.targetId },
+            select: { authorId: true },
+          })
+        )?.authorId;
+      case 'COMMENT':
+        return (
+          await this.prisma.comment.findUnique({
+            where: { id: report.targetId },
+            select: { userId: true },
+          })
+        )?.userId;
+      default:
+        return undefined;
+    }
   }
 }

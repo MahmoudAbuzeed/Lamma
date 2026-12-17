@@ -22,6 +22,36 @@ export const liveErrors = defineMessages({
     ar: 'الغرف العامة غير متاحة حاليًا.',
     en: 'Public rooms are unavailable.',
   },
+  ROOM_LOBBY_OFF: {
+    'ar-EG': 'قايمة الرومات مش متاحة دلوقتي.',
+    ar: 'قائمة الغرف غير متاحة حاليًا.',
+    en: 'The rooms list is unavailable.',
+  },
+  ROOM_NOT_LISTED: {
+    'ar-EG': 'الروم ده مش بيستقبل طلبات دخول، محتاج دعوة.',
+    ar: 'هذه الغرفة لا تستقبل طلبات انضمام، وتحتاج إلى دعوة.',
+    en: 'This room takes no join requests; it needs an invite.',
+  },
+  JOIN_REQUEST_NOT_NEEDED: {
+    'ar-EG': 'الروم ده عام، ادخل على طول.',
+    ar: 'هذه الغرفة عامة، يمكنك الدخول مباشرة.',
+    en: 'This room is public; join it directly.',
+  },
+  ALREADY_IN_ROOM: {
+    'ar-EG': 'إنت في الروم ده بالفعل.',
+    ar: 'أنت في هذه الغرفة بالفعل.',
+    en: 'You are already in this room.',
+  },
+  JOIN_REQUEST_COOLDOWN: {
+    'ar-EG': 'الهوست رفض طلبك. استنى {minutes} دقيقة قبل ما تطلب تاني.',
+    ar: 'رفض المضيف طلبك. انتظر {minutes} دقيقة قبل أن تطلب مرة أخرى.',
+    en: 'The host declined your request. Wait {minutes} minute(s) before asking again.',
+  },
+  JOIN_REQUEST_NOT_FOUND: {
+    'ar-EG': 'طلب الدخول ده مش موجود أو اتقفل.',
+    ar: 'طلب الانضمام هذا غير موجود أو تم إغلاقه.',
+    en: 'This join request was not found or is closed.',
+  },
   ROOM_PRIVATE: {
     'ar-EG': 'الروم ده خاص، محتاج دعوة.',
     ar: 'هذه الغرفة خاصة وتحتاج إلى دعوة.',

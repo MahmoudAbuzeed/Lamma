@@ -79,6 +79,7 @@ describe('rooms (e2e)', () => {
         allowLateJoin: true,
         lang: 'ar-EG',
         autoRematch: true,
+        listed: true,
       });
       expect(
         t.app.get(JsonSchemaService).validate('room-settings', room.settings),

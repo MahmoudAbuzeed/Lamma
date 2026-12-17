@@ -40,6 +40,7 @@ import { GameModule } from './realtime/game.module';
 import { RoomModule } from './room/room.module';
 import { LivekitModule } from './livekit/livekit.module';
 import { ShowdownModule } from './showdown/showdown.module';
+import { ModerationModule } from './moderation/moderation.module';
 import { SocialModule } from './social/social.module';
 import { PushModule } from './push/push.module';
 import { GamificationModule } from './gamification/gamification.module';
@@ -115,6 +116,7 @@ import { AppController } from './app.controller';
     RoomModule,
     LivekitModule,
     ShowdownModule,
+    ModerationModule,
     GameModule,
     SocialModule,
     GamificationModule,

@@ -51,7 +51,7 @@ describe('FeatureFlagController', () => {
     'adds voice_calls, on only where LiveKit is configured (configured: %s)',
     async (livekit, enabled) => {
       const res = await make([row('rooms', true)], livekit).getAll();
-      expect(res).toHaveLength(4);
+      expect(res).toHaveLength(5);
       expect(res[1]).toEqual({
         key: VOICE_CALLS_FLAG,
         enabled,
@@ -81,7 +81,7 @@ describe('FeatureFlagController', () => {
           category: 'modules',
         },
       ]);
-      expect(res).toHaveLength(4);
+      expect(res).toHaveLength(5);
     },
   );
 
@@ -119,7 +119,7 @@ describe('FeatureFlagController', () => {
         category: 'modules',
       });
       expect(res.filter((f) => f.key === PHONE_AUTH_FLAG)).toHaveLength(1);
-      expect(res).toHaveLength(4);
+      expect(res).toHaveLength(5);
     },
   );
 
@@ -144,4 +144,18 @@ describe('FeatureFlagController', () => {
       expect(aflam[0]).toMatchObject({ enabled, category: 'modules' });
     },
   );
+
+  it.each([
+    [undefined, false],
+    [true, true],
+    [false, false],
+  ])('room_lobby with a stored row %s reads %s', async (stored, enabled) => {
+    const res = await make(
+      stored === undefined ? [] : [row('room_lobby', stored)],
+      true,
+    ).getAll();
+    const lobby = res.filter((f) => f.key === 'room_lobby');
+    expect(lobby).toHaveLength(1);
+    expect(lobby[0]).toMatchObject({ enabled, category: 'modules' });
+  });
 });

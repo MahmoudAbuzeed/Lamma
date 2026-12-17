@@ -1,7 +1,8 @@
 # Realtime event catalog (v0.21, as implemented)
 
 Namespace `/game`, WebSocket transport only. Auth: `handshake.auth.token` = access JWT
-(refresh tokens are rejected; banned users are disconnected). On connect the server emits
+(refresh tokens are rejected; a banned user is refused with `error { reason: 'banned' }`, and
+one banned while connected gets `account:suspended` and is disconnected). On connect the server emits
 `hello { userId, serverNow, recovered }`. Socket.IO connection-state recovery is on
 (2 minutes): a quick reconnect restores room membership; afterwards call `room:join` again
 and use the `match` snapshot in its ack.
@@ -13,7 +14,7 @@ switch on `code`.
 Codes you will meet: `UNAUTHORIZED`, `RATE_LIMITED` (20 events/s, 5 answers/s per socket),
 `BAD_REQUEST`, `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_UNAVAILABLE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`,
 `MODE_NOT_APPLICABLE`, `SHOWDOWN_OFF`, `ROOMS_OFF`, `AFLAM_OFF`, `AFLAM_TEAMS`, `AFLAM_NEEDS_VIDEO`,
-`TEAMS_OFF`, `TEAM_EMPTY`, `NOT_CAPTAIN`, `CONTENT_POLICY`,
+`TEAMS_OFF`, `TEAM_EMPTY`, `NOT_CAPTAIN`, `CONTENT_POLICY`, `SUPER_ADMIN_REQUIRED`, `ALREADY_IN_ROOM`,
 the specific `*_NOT_FOUND` codes, and
 `ERROR` for an unexpected server failure.
 
@@ -26,7 +27,7 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 
 | Event | Payload | Ack data |
 |---|---|---|
-| `room:join` | `{ roomId }` or `{ code }`, plus `inviteCode?` for private rooms | `snapshot: RoomState`, `match: MatchSnapshot \| null` (`RoomState.scheduledRematch` is the auto-rematch countdown in progress, `{ afterMatchId, quizId, modeId, difficulty, startsAt } \| null`: rejoining during it, count down to `startsAt`) |
+| `room:join` | `{ roomId }` or `{ code }`, plus `inviteCode?` for private rooms (a player whose join request the host approved joins a private room with `{ roomId }` alone) | `snapshot: RoomState`, `match: MatchSnapshot \| null` (`RoomState.scheduledRematch` is the auto-rematch countdown in progress, `{ afterMatchId, quizId, modeId, difficulty, startsAt } \| null`: rejoining during it, count down to `startsAt`) |
 | `room:leave` | `{ roomId }` | — |
 | `room:settings` | `{ roomId, patch: Partial<RoomSettings> }` (host; also accepted: the patch keys flat on the body, `roomId` defaulting to the joined room, and `modeId`/`quizId` for `nextModeId`/`nextQuizId`; turning `autoRematch` off during a countdown cancels it at once with `room:rematch_cancelled` `disabled`; the patch may carry `nextDifficulty: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM' \| null`, the start options of the next match `nextItemCount: 1..100 \| null`, `nextItemSeconds: 5..120 \| null`, `nextPartyFlow: 'referee' \| 'table' \| null` and `nextHostPlays: boolean \| null`, and `maxPlayers: null` for no player limit on a plan that allows it) | `settings` |
 | `room:kick` | `{ roomId, userId }` (host) | — |
@@ -56,6 +57,8 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 | `match:media_ready` | `{ matchId, itemIdx }` after preloading the item's media | — |
 | `showdown:queue` | `{ lang?: 'ar-EG' \| 'ar' \| 'en', quizId? }` (`lang` defaults to the user's locale; legacy `ar-SA` is read as `ar`) | `queued: true`, `matched?: { roomId, matchId }` |
 | `showdown:cancel` | `{}` | `cancelled` |
+| `mod:watch` | `{ roomId }` (a super admin only; see "Unseen watch" below) | `snapshot: RoomState` (with the room's code, `me.role: 'OBSERVER'`), `match: MatchSnapshot \| null`, `livekit: { url, token, roomName, identity } \| null` (a hidden, listen-only seat; null without LiveKit); `SUPER_ADMIN_REQUIRED`, `ALREADY_IN_ROOM` (the caller plays in that room), `ROOM_NOT_FOUND` |
+| `mod:unwatch` | `{ roomId? }` (the room watched now when absent) | — |
 
 `payload` by `input.kind`: typed/handwriting/voice `{ text }`; mcq `{ optionId }`;
 true_false `{ value }`; tap_region `{ regionId }` (pool option id for CLICKABLE); drag_order
@@ -75,6 +78,9 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `room:role_changed` | `{ userId, role, serverNow }` |
 | `room:teams_changed` | `{ teams: { userId: 0 \| 1 }, teamInfo: [{ team: 0 \| 1, name: string \| null, color: 'red' \| 'blue', captainId: userId \| null }], serverNow }` (the sides changed: `room:team`, `room:teams`, `room:team_edit`, or a member with a side left, was kicked or became a spectator. Replace the lobby's sides with it. `teamInfo` always has both sides, side 0 first; a null `name` shows the default for its `color`; `captainId` is the captain the side chose while they still sit on it, else its first player by join time, null for a side with nobody. The same values are `RoomState.teams` and `RoomState.teamInfo`) |
 | `room:kicked` | `{ roomId }` (to the kicked user) |
+| `room:join_request` | `{ roomId, request: { id, user: { id, name, username, avatarUrl }, createdAt }, pending, serverNow }` (to the room's host: a player asked to come in; `pending` is how many requests now wait. Answer with `POST /rooms/{id}/requests/{requestId}/approve` or `/reject`) |
+| `room:join_request_cancelled` | `{ roomId, requestId, pending, serverNow }` (to the host: the player took the request back, or can no longer come in. Drop it from the list) |
+| `room:join_request_decided` | `{ roomId, requestId, status: 'APPROVED' \| 'REJECTED', serverNow }` (to the player who asked. Approved: `room:join { roomId }` with no code) |
 | `room:closed` | `{ roomId, serverNow }` |
 | `room:rematch_scheduled` | `{ roomId, afterMatchId, quizId, modeId, difficulty, startsAt, serverNow }` (settings.autoRematch; show a countdown to `startsAt`; `difficulty` is the room's choice, RANDOM is drawn again at the start) |
 | `room:rematch_cancelled` | `{ roomId, reason: 'disabled' \| 'host_away' \| 'not_enough_players' \| 'start_failed', serverNow }` (sent as soon as the cause happens: the host turns `autoRematch` off, fewer than two connected players remain, or the host goes away with no connected player to take over; a host who goes away during the countdown otherwise hands the room over at once (`room:host_changed`) and the countdown goes on) |
@@ -118,11 +124,38 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `social:friend_accepted` | `{ friend, serverNow }` |
 | `subscription:changed` | `{ planSlug, status, until?, serverNow }` to the user whose plan changed: a purchase, a renewal, auto-renew turned off or on, a failed payment, expiry, a transfer to or from another account, granted or refunded pass days. `status` is `ACTIVE`, `CANCELLED`, `PAST_DUE` or `EXPIRED`; `until` is when paid access ends, absent when there is none. Read `GET /subscription/me` again: this event says that something changed, not what the user may do. |
 | `showdown:matched` | `{ roomId, code, quizId, opponent, isBot, serverNow }` |
-| `notify` | `{ kind, title, body, data, serverNow }` (`title`/`body` in the recipient's locale; push delivered over the socket while online; `kind` is one of `invite`, `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`, `friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `generic`) |
+| `moderation:warning` | `{ warning: { id, reason, createdAt }, warningCount, serverNow }` (to a warned player: show `reason` in a dialog that only "I understand" closes, which sends `POST /me/warnings/{id}/ack`. `warningCount` counts every warning the account has had. Offline, the player gets a `moderation_warning` push instead and reads it from `GET /me/warnings`) |
+| `account:suspended` | `{ reason, serverNow }` (the account was banned; the socket is closed right after. Sign out on the device and show the ban with `reason`; every request now answers 403 `ACCOUNT_SUSPENDED_REASON`) |
+| `notify` | `{ kind, title, body, data, serverNow }` (`title`/`body` in the recipient's locale; push delivered over the socket while online; `kind` is one of `invite`, `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`, `friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `moderation_warning` (`data: { warningId }`; the text does not say why), `join_request` (to a host, `data: { roomId, requestId }`), `join_request_approved` (`data: { roomId }`), `generic`) |
 | `badge:unlocked` | `{ badges: [{ slug, level, name, description, nameAr, nameEn, icon, xpReward }], xpGain, serverNow }` (`name`/`description` in the user's locale) |
 | `progress` | `{ streak, missions, xp, serverNow }` after a live match |
 | `server:restart` | `{ inSeconds, serverNow }` — reconnect with backoff |
-| `error` | `{ code, message, reason? }` (`message` localized from the handshake `Accept-Language`; `reason` is the English cause: `missing token`, `refresh token`, `user unavailable`, `email not verified`, `session signed out`, or a JWT error) |
+| `error` | `{ code, message, reason?, banReason? }` (`message` localized from the handshake `Accept-Language`; `reason` is the English cause: `missing token`, `refresh token`, `user unavailable`, `email not verified`, `session signed out`, or a JWT error, all with `code: 'UNAUTHORIZED'`; or `banned`, with `code` `ACCOUNT_SUSPENDED` or `ACCOUNT_SUSPENDED_REASON` and `banReason: string \| null`: show the ban, do not retry) |
+
+## Rooms on home and join requests
+
+`GET /rooms/lobby` (flag `room_lobby`) lists open public rooms and the private rooms whose
+host left `settings.listed` on (the default). A private room's code is never in the list, and
+`RoomState.room.code` is `null` for a private room read by someone who is not in it. Each item's
+`access` says what to show: `OPEN` join directly, `MEMBER` open it, `REQUEST` ask
+(`POST /rooms/{id}/requests`), `PENDING` waiting (cancel with
+`DELETE /rooms/{id}/requests/mine`), `APPROVED` join with `room:join { roomId }`, `REJECTED`
+turned down in the last ten minutes. The host sees the waiting requests in
+`RoomState.joinRequests` (empty for everyone else; a host who takes over after a migration
+sees them too) and live through `room:join_request` and `room:join_request_cancelled`. A kick
+turns the player's approval into a refusal; closing the room expires every request.
+
+## Unseen watch (moderators)
+
+A super admin (`GET /auth/me` → `isSuperAdmin`) may watch any open room, private and unlisted
+ones included, with `mod:watch`. The socket then hears every event sent to the room, as a
+spectator does, but is no member: it is not in `RoomState.players` or `spectators`, nobody gets
+`room:player_joined`, `room:presence` or `media:participant` for it, and anything it sends that
+needs membership is refused. Payloads sent to one side only (team proposals and locks, the
+Aflam title) do not reach it. The LiveKit token in the ack subscribes only and joins `hidden`,
+so the call lists it to nobody; its identity starts with `watch-`, never the user id.
+`room:join` into another room, `room:leave`, `mod:unwatch` and a disconnect each end the watch,
+silently. Every watch is written to the audit log.
 
 ## Phases and timing
 

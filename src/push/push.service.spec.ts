@@ -119,6 +119,20 @@ describe('PushService', () => {
       expect(await make().send('u1', msg)).toBe('skipped');
     });
 
+    it('is skipped for a banned user, socket and push alike', async () => {
+      realtime.isOnline.mockResolvedValue(true);
+      prisma.user.findUnique.mockResolvedValue({
+        pushEnabled: true,
+        locale: 'en',
+        isBanned: true,
+      });
+      expect(
+        await make({ FIREBASE_SERVICE_ACCOUNT_B64: FIREBASE }).send('u1', msg),
+      ).toBe('skipped');
+      expect(realtime.events('notify')).toHaveLength(0);
+      expect(mockSend).not.toHaveBeenCalled();
+    });
+
     it('goes over the socket when the user is online, in their locale', async () => {
       realtime.isOnline.mockResolvedValue(true);
       expect(

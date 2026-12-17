@@ -29,6 +29,22 @@ const USERS: Record<string, Record<string, unknown>> = {
     name: 'B',
     locale: 'en',
     isBanned: true,
+    banReason: null,
+    isEmailVerified: true,
+  },
+  bannedWhy: {
+    id: 'bannedWhy',
+    name: 'B',
+    locale: 'en',
+    isBanned: true,
+    banReason: 'abuse in a room',
+    isEmailVerified: true,
+  },
+  mod: {
+    id: 'mod',
+    name: 'Mod',
+    locale: 'en',
+    isBanned: false,
     isEmailVerified: true,
   },
   unverified: {
@@ -130,6 +146,18 @@ function setup() {
   const push = {
     notifyMatchStarting: jest.fn().mockResolvedValue(undefined),
   };
+  const moderation = {
+    isSuperAdmin: jest.fn((id: string) => Promise.resolve(id === 'mod')),
+    watch: jest.fn((_by: string, roomId: string) =>
+      Promise.resolve({
+        room: { room: { id: roomId }, me: { role: 'OBSERVER' } },
+        match: null,
+      }),
+    ),
+    watchCallToken: jest
+      .fn()
+      .mockResolvedValue({ url: 'ws://lk', token: 't', identity: 'watch-x' }),
+  };
   const gw = new GameGateway(
     jwt,
     prisma as any,
@@ -139,6 +167,7 @@ function setup() {
     showdown as any,
     redis as any,
     push as any,
+    moderation as any,
   );
   const serverEmit = jest.fn();
   const peer = { leave: jest.fn() };
@@ -162,6 +191,7 @@ function setup() {
     serverEmit,
     peer,
     push,
+    moderation,
   };
 }
 
@@ -236,8 +266,32 @@ describe('GameGateway handshake', () => {
   it('rejects an unknown user', () =>
     rejected(makeSocket({ token: access('ghost') }), 'user unavailable'));
 
-  it('rejects a banned user', () =>
-    rejected(makeSocket({ token: access('banned') }), 'user unavailable'));
+  it.each([
+    ['banned', 'ACCOUNT_SUSPENDED', null],
+    ['bannedWhy', 'ACCOUNT_SUSPENDED_REASON', 'abuse in a room'],
+  ])(
+    'tells %s it is banned, even when the ban signed it out',
+    async (id, code, banReason) => {
+      const k = setup();
+      await k.redis.client.set(
+        `auth:revoked:${id}`,
+        String(Date.now() + 60_000),
+      );
+      const s = makeSocket({ token: access(id) });
+      sockets.push(s);
+      await k.gw.handleConnection(s as any);
+      expect(s.disconnect).toHaveBeenCalledWith(true);
+      expect(s.emit).toHaveBeenCalledTimes(1);
+      expect(s.emit).toHaveBeenCalledWith('error', {
+        code,
+        message: expect.any(String),
+        reason: 'banned',
+        banReason,
+      });
+      expect(s.data.userId).toBeUndefined();
+      expect(k.realtime.setPresence).not.toHaveBeenCalled();
+    },
+  );
 
   it('rejects an access token issued before logout-everywhere', () =>
     rejected(
@@ -632,6 +686,85 @@ describe('GameGateway room handlers', () => {
     expect(k.realtime.setPresence).toHaveBeenLastCalledWith('u1', {
       status: 'online',
     });
+  });
+
+  it('mod:watch is for super admins only', async () => {
+    const k = setup();
+    const s = await connect(k);
+    expect(errCode(await k.gw.watch(s as any, { roomId: 'r9' }))).toBe(
+      'SUPER_ADMIN_REQUIRED',
+    );
+    expect(errCode(await k.gw.watch(s as any, {} as any))).toBe('BAD_REQUEST');
+    expect(s.join).not.toHaveBeenCalledWith('room:r9');
+    expect(k.moderation.watch).not.toHaveBeenCalled();
+  });
+
+  it('mod:watch hears the room unseen: no member, no presence, no event', async () => {
+    const k = setup();
+    const s = await connect(k, 'mod');
+    k.realtime.setPresence.mockClear();
+    const ack: any = await k.gw.watch(s as any, { roomId: 'r9' });
+    expect(ack).toEqual({
+      ok: true,
+      snapshot: { room: { id: 'r9' }, me: { role: 'OBSERVER' } },
+      match: null,
+      livekit: { url: 'ws://lk', token: 't', identity: 'watch-x' },
+    });
+    expect(k.moderation.watch).toHaveBeenCalledWith('mod', 'r9', 'socket');
+    expect(s.join).toHaveBeenCalledWith('room:r9');
+    expect(s.data.watching).toBe('r9');
+    expect(s.data.roomId).toBeUndefined();
+    expect(k.rooms.join).not.toHaveBeenCalled();
+    expect(k.rooms.markConnected).not.toHaveBeenCalled();
+    expect(k.serverEmit).not.toHaveBeenCalled();
+    expect(s.roomEmit).not.toHaveBeenCalled();
+    expect(k.realtime.setPresence).not.toHaveBeenCalled();
+  });
+
+  it('mod:watch moves between rooms and refuses the room it plays in', async () => {
+    const k = setup();
+    const s = await connect(k, 'mod');
+    await k.gw.watch(s as any, { roomId: 'r1' });
+    await k.gw.watch(s as any, { roomId: 'r2' });
+    expect(s.leave).toHaveBeenCalledWith('room:r1');
+    expect(s.data.watching).toBe('r2');
+    s.data.roomId = 'r3';
+    expect(errCode(await k.gw.watch(s as any, { roomId: 'r3' }))).toBe(
+      'ALREADY_IN_ROOM',
+    );
+  });
+
+  it('a watcher leaves without a word to the room', async () => {
+    const k = setup();
+    const s = await connect(k, 'mod');
+    await k.gw.watch(s as any, { roomId: 'r9' });
+    expect(await k.gw.leave(s as any, { roomId: 'r9' })).toEqual({ ok: true });
+    expect(s.leave).toHaveBeenCalledWith('room:r9');
+    expect(s.data.watching).toBeUndefined();
+    expect(k.rooms.leave).not.toHaveBeenCalled();
+    expect(k.engine.onDisconnect).not.toHaveBeenCalled();
+    expect(k.serverEmit).not.toHaveBeenCalled();
+    expect(await k.gw.unwatch(s as any, {})).toEqual({ ok: true });
+  });
+
+  it('joining a room for real ends the watch', async () => {
+    const k = setup();
+    const s = await connect(k, 'mod');
+    await k.gw.watch(s as any, { roomId: 'r9' });
+    await k.gw.join(s as any, { roomId: 'r10' });
+    expect(s.leave).toHaveBeenCalledWith('room:r9');
+    expect(s.data.watching).toBeUndefined();
+    expect(s.data.roomId).toBe('r10');
+  });
+
+  it("a watcher's media_ready never opens a question", async () => {
+    const k = setup();
+    const s = await connect(k, 'mod');
+    await k.gw.watch(s as any, { roomId: 'r9' });
+    expect(
+      await k.gw.mediaReady(s as any, { matchId: 'm1', itemIdx: 0 }),
+    ).toEqual({ ok: true });
+    expect(k.engine.mediaReady).not.toHaveBeenCalled();
   });
 
   it('room:settings passes the patch (or {}) to the service', async () => {

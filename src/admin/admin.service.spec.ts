@@ -12,6 +12,7 @@ describe('AdminService', () => {
   let ai: { isAvailable: jest.Mock; recentUsage: jest.Mock };
   let audit: ReturnType<typeof makeAudit>;
   let redis: { ping: jest.Mock };
+  let moderation: { ban: jest.Mock; unban: jest.Mock };
   let svc: AdminService;
 
   beforeEach(() => {
@@ -26,6 +27,10 @@ describe('AdminService', () => {
     ai = { isAvailable: jest.fn(() => false), recentUsage: jest.fn(() => []) };
     audit = makeAudit();
     redis = { ping: jest.fn().mockResolvedValue(true) };
+    moderation = {
+      ban: jest.fn().mockResolvedValue({}),
+      unban: jest.fn().mockResolvedValue({}),
+    };
     svc = new AdminService(
       prisma as never,
       flags as never,
@@ -34,6 +39,7 @@ describe('AdminService', () => {
       redis as never,
       { id: jest.fn().mockResolvedValue('house-1') } as never,
       { bridgeEnabled: true } as never,
+      moderation as never,
     );
   });
 
@@ -120,16 +126,13 @@ describe('AdminService', () => {
 
   describe('users', () => {
     it('searches email, name and username case-insensitively and pages', async () => {
-      prisma.user.findMany.mockResolvedValue([
-        { id: 'a' },
-        { id: 'b' },
-        { id: 'c' },
-      ]);
+      const row = (id: string) => ({ id, _count: { warnings: 1 } });
+      prisma.user.findMany.mockResolvedValue([row('a'), row('b'), row('c')]);
       const page = await svc.users('Tester', undefined, 2);
       expect(page).toEqual({
         items: [
-          { id: 'a', kind: 'player' },
-          { id: 'b', kind: 'player' },
+          { id: 'a', kind: 'player', warningCount: 1 },
+          { id: 'b', kind: 'player', warningCount: 1 },
         ],
         nextCursor: 'b',
       });
@@ -169,7 +172,9 @@ describe('AdminService', () => {
     );
 
     it('lists everyone without a search and continues from a cursor', async () => {
-      prisma.user.findMany.mockResolvedValue([{ id: 'z' }]);
+      prisma.user.findMany.mockResolvedValue([
+        { id: 'z', _count: { warnings: 0 } },
+      ]);
       const page = await svc.users(undefined, 'b');
       expect(page.nextCursor).toBeNull();
       expect(prisma.user.findMany.mock.calls[0][0]).toMatchObject({
@@ -187,10 +192,16 @@ describe('AdminService', () => {
     });
 
     it('user never selects secrets', async () => {
-      prisma.user.findUnique.mockResolvedValue({ id: 'x' });
+      prisma.user.findUnique.mockResolvedValue({
+        id: 'x',
+        bannedById: null,
+        _count: { warnings: 3 },
+      });
       prisma.quiz.groupBy.mockResolvedValue([{ status: 'LAB', _count: 2 }]);
       const user = await svc.user('x');
       expect(user.quizzesByStatus).toEqual({ LAB: 2 });
+      expect(user).toMatchObject({ warningCount: 3, bannedBy: null });
+      expect(user).not.toHaveProperty('bannedById');
       const select = prisma.user.findUnique.mock.calls[0][0].select;
       expect(select.passwordHash).toBeUndefined();
       expect(select.phone).toBe(true);
@@ -204,20 +215,20 @@ describe('AdminService', () => {
   describe('updateUser', () => {
     it('404s for an unknown user without writing', async () => {
       await expect(
-        svc.updateUser('admin', 'missing', { trustLevel: 1 }),
+        svc.updateUser({ id: 'admin' }, 'missing', { trustLevel: 1 }),
       ).rejects.toMatchObject({ status: 404 });
       expect(prisma.user.update).not.toHaveBeenCalled();
     });
 
-    it('bans with a default reason and audits the change', async () => {
-      prisma.user.update.mockResolvedValue({ id: 'u', isBanned: true });
-      await svc.updateUser('admin', 'u', { isBanned: true });
-      const data = prisma.user.update.mock.calls[0][0].data;
-      expect(data).toEqual({
-        isBanned: true,
-        bannedAt: expect.any(Date),
-        banReason: 'Banned by admin',
-      });
+    it('bans through moderation with a default reason and audits the change', async () => {
+      await svc.updateUser({ id: 'admin' }, 'u', { isBanned: true });
+      expect(moderation.ban).toHaveBeenCalledWith(
+        'admin',
+        'u',
+        { reason: 'Banned by admin' },
+        'admin',
+      );
+      expect(prisma.user.update).not.toHaveBeenCalled();
       expect(audit.log).toHaveBeenCalledWith({
         userId: 'admin',
         action: 'admin.update_user',
@@ -227,27 +238,63 @@ describe('AdminService', () => {
       });
     });
 
-    it('unban clears the ban fields; other fields pass through', async () => {
-      await svc.updateUser('admin', 'u', {
+    it('a banned user only gets a new reason, not a second ban', async () => {
+      prisma.user.findUnique.mockResolvedValue({ id: 'u', isBanned: true });
+      await svc.updateUser({ id: 'admin' }, 'u', {
+        isBanned: true,
+        banReason: 'spam again',
+      });
+      expect(moderation.ban).not.toHaveBeenCalled();
+      expect(prisma.user.update.mock.calls[0][0].data).toEqual({
+        banReason: 'spam again',
+      });
+    });
+
+    it('unbans through moderation; other fields pass through', async () => {
+      prisma.user.findUnique.mockResolvedValue({ id: 'u', isBanned: true });
+      await svc.updateUser({ id: 'admin' }, 'u', {
         isBanned: false,
         banReason: 'ignored',
         trustLevel: 2,
         isAdmin: false,
       });
+      expect(moderation.unban).toHaveBeenCalledWith('admin', 'u');
       expect(prisma.user.update.mock.calls[0][0].data).toEqual({
         isAdmin: false,
         trustLevel: 2,
-        isBanned: false,
-        bannedAt: null,
-        banReason: null,
       });
     });
 
     it('only touches the given fields', async () => {
-      await svc.updateUser('admin', 'u', { trustLevel: 1 });
+      await svc.updateUser({ id: 'admin' }, 'u', { trustLevel: 1 });
       expect(prisma.user.update.mock.calls[0][0].data).toEqual({
         trustLevel: 1,
       });
+      expect(moderation.ban).not.toHaveBeenCalled();
+      expect(moderation.unban).not.toHaveBeenCalled();
+    });
+
+    it('makes a super admin only for an Architecto admin', async () => {
+      await expect(
+        svc.updateUser({ id: 'admin' }, 'u', { isSuperAdmin: true }),
+      ).rejects.toMatchObject({
+        status: 403,
+        response: { code: 'STAFF_TOKEN_REQUIRED' },
+      });
+      expect(prisma.user.update).not.toHaveBeenCalled();
+
+      await svc.updateUser({ id: 'staff', isStaff: true }, 'u', {
+        isSuperAdmin: true,
+      });
+      expect(prisma.user.update.mock.calls[0][0].data).toEqual({
+        isSuperAdmin: true,
+      });
+      expect(audit.log).toHaveBeenCalledWith(
+        expect.objectContaining({
+          action: 'admin.set_super_admin',
+          metadata: { isSuperAdmin: true },
+        }),
+      );
     });
   });
 

@@ -7,6 +7,8 @@ import {
   RoomService,
   DEFAULT_ROOM_PLAYER_CEILING,
   DEFAULT_ROOM_SETTINGS,
+  JOIN_REQUEST_COOLDOWN_MS,
+  lobbyAccess,
 } from './room.service';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
 import {
@@ -816,6 +818,35 @@ describe('RoomService', () => {
       expect((await svc.state(ROOM)).me).toBeUndefined();
     });
 
+    it('keeps a private room code from anyone not in it', async () => {
+      prisma.room.findUnique.mockResolvedValue(roomRow());
+      expect((await svc.state(ROOM, 'stranger')).room.code).toBeNull();
+      expect((await svc.state(ROOM, HOST)).room.code).toBe('ABC234');
+      // The server's own reads (no viewer) keep it.
+      expect((await svc.state(ROOM)).room.code).toBe('ABC234');
+      prisma.room.findUnique.mockResolvedValue(
+        roomRow({ visibility: 'PUBLIC' }),
+      );
+      expect((await svc.state(ROOM, 'stranger')).room.code).toBe('ABC234');
+    });
+
+    it('shows the waiting requests to the host only', async () => {
+      prisma.room.findUnique.mockResolvedValue(
+        roomRow({ members: [member(HOST, 'HOST'), member('p2', 'PLAYER')] }),
+      );
+      const waiting = [
+        { id: 'jr1', createdAt: new Date(), user: { id: 'u5', name: 'U5' } },
+      ];
+      prisma.roomJoinRequest.findMany.mockResolvedValue(waiting);
+      expect((await svc.state(ROOM, HOST)).joinRequests).toEqual(waiting);
+      expect((await svc.state(ROOM, 'p2')).joinRequests).toEqual([]);
+      expect(prisma.roomJoinRequest.findMany).toHaveBeenCalledTimes(1);
+      expect(prisma.roomJoinRequest.findMany.mock.calls[0][0].where).toEqual({
+        roomId: ROOM,
+        status: 'PENDING',
+      });
+    });
+
     it('is 404 for an unknown room', async () => {
       prisma.room.findUnique.mockResolvedValue(null);
       await expect(svc.state(ROOM)).rejects.toMatchObject({
@@ -883,6 +914,29 @@ describe('RoomService', () => {
       joinRoom();
       await expect(svc.join('u1', ROOM)).rejects.toMatchObject({
         response: { code: 'ROOM_PRIVATE' },
+      });
+    });
+
+    it.each(['PENDING', 'REJECTED', 'CANCELLED', 'EXPIRED'])(
+      'a %s request does not open a private room',
+      async (status) => {
+        joinRoom();
+        prisma.roomJoinRequest.findUnique.mockResolvedValue({ status });
+        await expect(svc.join('u1', ROOM)).rejects.toMatchObject({
+          response: { code: 'ROOM_PRIVATE' },
+        });
+      },
+    );
+
+    it('an approved request opens a private room without the code', async () => {
+      joinRoom();
+      prisma.roomJoinRequest.findUnique.mockResolvedValue({
+        status: 'APPROVED',
+      });
+      await svc.join('u1', ROOM);
+      expect(prisma.roomMember.upsert).toHaveBeenCalled();
+      expect(prisma.roomJoinRequest.findUnique.mock.calls[0][0].where).toEqual({
+        roomId_userId: { roomId: ROOM, userId: 'u1' },
       });
     });
 
@@ -1353,6 +1407,19 @@ describe('RoomService', () => {
       });
       expect(calls.remove).toHaveBeenCalledTimes(1);
       expect(calls.remove).toHaveBeenCalledWith(ROOM, 'u1');
+      // An approval would let them straight back in.
+      expect(prisma.roomJoinRequest.updateMany).toHaveBeenCalledWith({
+        where: {
+          roomId: ROOM,
+          userId: 'u1',
+          status: { in: ['PENDING', 'APPROVED'] },
+        },
+        data: {
+          status: 'REJECTED',
+          decidedById: HOST,
+          decidedAt: expect.any(Date),
+        },
+      });
     });
 
     it('promote to player is refused when the room is full', async () => {
@@ -1466,6 +1533,416 @@ describe('RoomService', () => {
       expect([...(await svc.connectedSet(ROOM))]).toEqual(['u1']);
       await svc.markConnected(ROOM, 'u1', false);
       expect((await svc.connectedSet(ROOM)).size).toBe(0);
+    });
+  });
+
+  describe('home list and join requests', () => {
+    const NOW = Date.parse('2026-12-17T12:00:00Z');
+
+    it('lobbyAccess says what the viewer can do', () => {
+      const at = (ms: number) => new Date(NOW - ms);
+      expect(lobbyAccess('PUBLIC', false, undefined, NOW)).toBe('OPEN');
+      expect(lobbyAccess('PRIVATE', true, undefined, NOW)).toBe('MEMBER');
+      expect(lobbyAccess('PUBLIC', true, undefined, NOW)).toBe('MEMBER');
+      expect(lobbyAccess('PRIVATE', false, undefined, NOW)).toBe('REQUEST');
+      for (const status of ['PENDING', 'APPROVED'] as const)
+        expect(
+          lobbyAccess('PRIVATE', false, { status, decidedAt: null }, NOW),
+        ).toBe(status);
+      expect(
+        lobbyAccess(
+          'PRIVATE',
+          false,
+          { status: 'REJECTED', decidedAt: at(60_000) },
+          NOW,
+        ),
+      ).toBe('REJECTED');
+      expect(
+        lobbyAccess(
+          'PRIVATE',
+          false,
+          { status: 'REJECTED', decidedAt: at(JOIN_REQUEST_COOLDOWN_MS + 1) },
+          NOW,
+        ),
+      ).toBe('REQUEST');
+      for (const status of ['CANCELLED', 'EXPIRED'] as const)
+        expect(
+          lobbyAccess('PRIVATE', false, { status, decidedAt: null }, NOW),
+        ).toBe('REQUEST');
+    });
+
+    describe('lobby', () => {
+      const listed = (over: Record<string, unknown> = {}) => ({
+        id: 'r1',
+        code: '123456',
+        title: 'Room',
+        lang: 'ar-EG',
+        visibility: 'PRIVATE',
+        status: 'LOBBY',
+        settings: {},
+        host: { id: HOST, name: 'Host' },
+        _count: { members: 3 },
+        members: [],
+        joinRequests: [],
+        ...over,
+      });
+
+      it('is off until room_lobby is turned on', async () => {
+        await expect(svc.lobby('u1')).rejects.toMatchObject({
+          response: { code: 'ROOM_LOBBY_OFF' },
+        });
+        expect(prisma.room.findMany).not.toHaveBeenCalled();
+      });
+
+      it('lists public rooms and listed private ones, never a private code', async () => {
+        flags.set('room_lobby', true);
+        prisma.friendship.findMany.mockResolvedValue([]);
+        prisma.room.findMany.mockResolvedValue([
+          listed(),
+          listed({ id: 'r2', visibility: 'PUBLIC', code: '654321' }),
+          listed({
+            id: 'r3',
+            members: [{ role: 'PLAYER' }],
+          }),
+          listed({
+            id: 'r4',
+            joinRequests: [{ status: 'PENDING', decidedAt: null }],
+          }),
+        ]);
+        const page = await svc.lobby('u1', 'ar-EG');
+        expect(
+          page.items.map((r) => [r.id, r.code, r.access, r.members]),
+        ).toEqual([
+          ['r1', null, 'REQUEST', 3],
+          ['r2', '654321', 'OPEN', 3],
+          ['r3', null, 'MEMBER', 3],
+          ['r4', null, 'PENDING', 3],
+        ]);
+        expect(page.items[0].settings).toEqual(DEFAULT_ROOM_SETTINGS);
+        expect(page.nextCursor).toBeNull();
+        const where = prisma.room.findMany.mock.calls[0][0].where;
+        expect(where).toEqual({
+          status: { not: 'CLOSED' },
+          OR: [
+            { visibility: 'PUBLIC' },
+            { visibility: 'PRIVATE', listed: true },
+          ],
+          host: { isBanned: false },
+          lang: 'ar-EG',
+        });
+      });
+
+      it('leaves out the rooms of hosts blocked either way, and pages', async () => {
+        flags.set('room_lobby', true);
+        prisma.friendship.findMany.mockResolvedValue([
+          { requesterId: 'u1', addresseeId: 'h2' },
+          { requesterId: 'h3', addresseeId: 'u1' },
+        ]);
+        prisma.room.findMany.mockResolvedValue([
+          listed({ id: 'a' }),
+          listed({ id: 'b' }),
+          listed({ id: 'c' }),
+        ]);
+        const page = await svc.lobby('u1', undefined, 'z', 2);
+        expect(page.items.map((r) => r.id)).toEqual(['a', 'b']);
+        expect(page.nextCursor).toBe('b');
+        const args = prisma.room.findMany.mock.calls[0][0];
+        expect(args.where.hostUserId).toEqual({ notIn: ['h2', 'h3'] });
+        expect(args).toMatchObject({ take: 3, cursor: { id: 'z' }, skip: 1 });
+      });
+    });
+
+    describe('requestJoin', () => {
+      const target = (over: Record<string, unknown> = {}) =>
+        prisma.room.findUnique.mockResolvedValue({
+          id: ROOM,
+          status: 'LOBBY',
+          visibility: 'PRIVATE',
+          listed: true,
+          hostUserId: HOST,
+          members: [{ userId: HOST }],
+          ...over,
+        });
+      const created = {
+        id: 'jr1',
+        status: 'PENDING',
+        createdAt: new Date(),
+        decidedAt: null,
+        user: { id: 'u1', name: 'Mona', username: null, avatarUrl: null },
+      };
+
+      beforeEach(() => {
+        flags.set('room_lobby', true);
+        prisma.friendship.findFirst.mockResolvedValue(null);
+        prisma.roomJoinRequest.findUnique.mockResolvedValue(null);
+        prisma.roomJoinRequest.upsert.mockResolvedValue(created);
+        prisma.roomJoinRequest.count.mockResolvedValue(1);
+      });
+
+      it('is off with the flag', async () => {
+        flags.set('room_lobby', false);
+        await expect(svc.requestJoin('u1', ROOM)).rejects.toMatchObject({
+          response: { code: 'ROOM_LOBBY_OFF' },
+        });
+      });
+
+      it.each([
+        ['an unknown room', null, 'ROOM_NOT_FOUND'],
+        ['a closed room', { status: 'CLOSED' }, 'ROOM_NOT_FOUND'],
+        [
+          'a room the player is in',
+          { members: [{ userId: HOST }, { userId: 'u1' }] },
+          'ALREADY_IN_ROOM',
+        ],
+        ['a public room', { visibility: 'PUBLIC' }, 'JOIN_REQUEST_NOT_NEEDED'],
+        ['an unlisted room', { listed: false }, 'ROOM_NOT_LISTED'],
+      ])('refuses %s', async (_l, over, code) => {
+        if (over === null) prisma.room.findUnique.mockResolvedValue(null);
+        else target(over);
+        await expect(svc.requestJoin('u1', ROOM)).rejects.toMatchObject({
+          response: { code },
+        });
+        expect(prisma.roomJoinRequest.upsert).not.toHaveBeenCalled();
+      });
+
+      it('refuses a player blocked with someone in the room', async () => {
+        target();
+        prisma.friendship.findFirst.mockResolvedValue({ id: 'f1' });
+        await expect(svc.requestJoin('u1', ROOM)).rejects.toMatchObject({
+          response: { code: 'ROOM_UNAVAILABLE' },
+        });
+      });
+
+      it('asks the host, by event when online', async () => {
+        target();
+        realtime.isOnline.mockResolvedValue(true);
+        await expect(svc.requestJoin('u1', ROOM)).resolves.toEqual({
+          request: {
+            id: 'jr1',
+            status: 'PENDING',
+            createdAt: expect.any(Date),
+            decidedAt: null,
+          },
+        });
+        expect(realtime.events('room:join_request')).toEqual([
+          {
+            to: `user:${HOST}`,
+            event: 'room:join_request',
+            payload: {
+              roomId: ROOM,
+              request: {
+                id: 'jr1',
+                user: created.user,
+                createdAt: expect.any(Date),
+              },
+              pending: 1,
+              serverNow: expect.any(Number),
+            },
+          },
+        ]);
+        expect(push.send).not.toHaveBeenCalled();
+      });
+
+      it('pushes a host whose app is closed', async () => {
+        target();
+        await svc.requestJoin('u1', ROOM);
+        expect(push.send).toHaveBeenCalledWith(HOST, {
+          kind: 'join_request',
+          vars: { name: 'Mona' },
+          data: { roomId: ROOM, requestId: 'jr1' },
+        });
+      });
+
+      it('asking again while waiting or approved changes nothing', async () => {
+        target();
+        for (const status of ['PENDING', 'APPROVED']) {
+          prisma.roomJoinRequest.findUnique.mockResolvedValue({
+            id: 'jr1',
+            status,
+          });
+          await expect(svc.requestJoin('u1', ROOM)).resolves.toEqual({
+            request: { id: 'jr1', status },
+          });
+        }
+        expect(prisma.roomJoinRequest.upsert).not.toHaveBeenCalled();
+        expect(realtime.events('room:join_request')).toHaveLength(0);
+      });
+
+      it('waits ten minutes after a no, then asks afresh', async () => {
+        target();
+        prisma.roomJoinRequest.findUnique.mockResolvedValue({
+          id: 'jr1',
+          status: 'REJECTED',
+          decidedAt: new Date(Date.now() - 2 * 60_000),
+        });
+        await expect(svc.requestJoin('u1', ROOM)).rejects.toMatchObject({
+          response: { code: 'JOIN_REQUEST_COOLDOWN' },
+        });
+        prisma.roomJoinRequest.findUnique.mockResolvedValue({
+          id: 'jr1',
+          status: 'REJECTED',
+          decidedAt: new Date(Date.now() - JOIN_REQUEST_COOLDOWN_MS - 1000),
+        });
+        await svc.requestJoin('u1', ROOM);
+        expect(
+          prisma.roomJoinRequest.upsert.mock.calls[0][0].update,
+        ).toMatchObject({
+          status: 'PENDING',
+          decidedAt: null,
+          decidedById: null,
+        });
+      });
+    });
+
+    describe('the host answers', () => {
+      const hostRoom = () =>
+        prisma.room.findUnique.mockResolvedValue({
+          hostUserId: HOST,
+          status: 'LOBBY',
+          settings: {},
+          visibility: 'PRIVATE',
+        });
+
+      it('only the host sees and answers requests', async () => {
+        hostRoom();
+        await expect(svc.joinRequests('u1', ROOM)).rejects.toMatchObject({
+          response: { code: 'NOT_HOST' },
+        });
+        await expect(
+          svc.decideJoinRequest('u1', ROOM, 'jr1', true),
+        ).rejects.toMatchObject({ response: { code: 'NOT_HOST' } });
+        prisma.roomJoinRequest.findMany.mockResolvedValue([{ id: 'jr1' }]);
+        await expect(svc.joinRequests(HOST, ROOM)).resolves.toEqual({
+          items: [{ id: 'jr1' }],
+        });
+      });
+
+      it('approves a waiting request and tells the player', async () => {
+        hostRoom();
+        prisma.roomJoinRequest.updateMany.mockResolvedValue({ count: 1 });
+        prisma.roomJoinRequest.findUniqueOrThrow.mockResolvedValue({
+          id: 'jr1',
+          userId: 'u1',
+          status: 'APPROVED',
+          decidedAt: new Date(),
+        });
+        prisma.roomJoinRequest.count.mockResolvedValue(0);
+        const res = await svc.decideJoinRequest(HOST, ROOM, 'jr1', true);
+        expect(res).toEqual({
+          request: {
+            id: 'jr1',
+            status: 'APPROVED',
+            decidedAt: expect.any(Date),
+          },
+          pending: 0,
+        });
+        expect(prisma.roomJoinRequest.updateMany).toHaveBeenCalledWith({
+          where: { id: 'jr1', roomId: ROOM, status: 'PENDING' },
+          data: {
+            status: 'APPROVED',
+            decidedById: HOST,
+            decidedAt: expect.any(Date),
+          },
+        });
+        expect(realtime.events('room:join_request_decided')[0]).toMatchObject({
+          to: 'user:u1',
+          payload: { roomId: ROOM, requestId: 'jr1', status: 'APPROVED' },
+        });
+        expect(push.send).toHaveBeenCalledWith('u1', {
+          kind: 'join_request_approved',
+          data: { roomId: ROOM },
+        });
+      });
+
+      it('a no is said by event only, never pushed', async () => {
+        hostRoom();
+        prisma.roomJoinRequest.updateMany.mockResolvedValue({ count: 1 });
+        prisma.roomJoinRequest.findUniqueOrThrow.mockResolvedValue({
+          id: 'jr1',
+          userId: 'u1',
+          status: 'REJECTED',
+          decidedAt: new Date(),
+        });
+        await svc.decideJoinRequest(HOST, ROOM, 'jr1', false);
+        expect(
+          realtime.events('room:join_request_decided')[0].payload,
+        ).toMatchObject({ status: 'REJECTED' });
+        expect(push.send).not.toHaveBeenCalled();
+      });
+
+      it('a request already answered or taken back is 404', async () => {
+        hostRoom();
+        prisma.roomJoinRequest.updateMany.mockResolvedValue({ count: 0 });
+        await expect(
+          svc.decideJoinRequest(HOST, ROOM, 'jr1', true),
+        ).rejects.toMatchObject({
+          response: { code: 'JOIN_REQUEST_NOT_FOUND' },
+        });
+        expect(realtime.emitted).toHaveLength(0);
+      });
+    });
+
+    describe('taking requests back', () => {
+      it('the player cancels a waiting request and the host is told', async () => {
+        prisma.roomJoinRequest.findUnique.mockResolvedValue({
+          id: 'jr1',
+          status: 'PENDING',
+          room: { hostUserId: HOST },
+        });
+        prisma.roomJoinRequest.count.mockResolvedValue(0);
+        await expect(svc.cancelJoinRequest('u1', ROOM)).resolves.toEqual({
+          cancelled: true,
+        });
+        expect(prisma.roomJoinRequest.update).toHaveBeenCalledWith({
+          where: { id: 'jr1' },
+          data: { status: 'CANCELLED' },
+        });
+        expect(realtime.events('room:join_request_cancelled')[0]).toMatchObject(
+          {
+            to: `user:${HOST}`,
+            payload: { roomId: ROOM, requestId: 'jr1', pending: 0 },
+          },
+        );
+      });
+
+      it('cancelling nothing, or an answered request, changes nothing', async () => {
+        prisma.roomJoinRequest.findUnique.mockResolvedValueOnce(null);
+        await expect(svc.cancelJoinRequest('u1', ROOM)).resolves.toEqual({
+          cancelled: false,
+        });
+        prisma.roomJoinRequest.findUnique.mockResolvedValueOnce({
+          id: 'jr1',
+          status: 'APPROVED',
+          room: { hostUserId: HOST },
+        });
+        await expect(svc.cancelJoinRequest('u1', ROOM)).resolves.toEqual({
+          cancelled: false,
+        });
+        expect(prisma.roomJoinRequest.update).not.toHaveBeenCalled();
+      });
+
+      it("a banned player's open requests all end", async () => {
+        prisma.roomJoinRequest.findMany.mockResolvedValue([
+          { id: 'jr1', roomId: 'r1', room: { hostUserId: 'h1' } },
+          { id: 'jr2', roomId: 'r2', room: { hostUserId: 'h2' } },
+        ]);
+        await svc.cancelJoinRequestsOf('u1');
+        expect(prisma.roomJoinRequest.updateMany).toHaveBeenCalledWith({
+          where: { id: { in: ['jr1', 'jr2'] } },
+          data: { status: 'CANCELLED' },
+        });
+        expect(
+          realtime.events('room:join_request_cancelled').map((e) => e.to),
+        ).toEqual(['user:h1', 'user:h2']);
+      });
+
+      it('closing a room expires its open requests', async () => {
+        await svc.close(ROOM);
+        expect(prisma.roomJoinRequest.updateMany).toHaveBeenCalledWith({
+          where: { roomId: ROOM, status: { in: ['PENDING', 'APPROVED'] } },
+          data: { status: 'EXPIRED' },
+        });
+      });
     });
   });
 

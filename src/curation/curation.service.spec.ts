@@ -16,13 +16,18 @@ function setup(opts: { aiAvailable?: boolean } = {}) {
     }),
   };
   const push = { send: jest.fn().mockResolvedValue('push') };
+  const moderation = {
+    ban: jest.fn().mockResolvedValue({}),
+    warn: jest.fn().mockResolvedValue({}),
+  };
   const service = new CurationService(
     prisma as any,
     audit as any,
     ai as any,
     push as any,
+    moderation as any,
   );
-  return { service, prisma, audit, ai, push };
+  return { service, prisma, audit, ai, push, moderation };
 }
 
 function roles(
@@ -644,42 +649,65 @@ describe('CurationService reports', () => {
       ['QUIZ', 'q1', { authorId: 'u9' }],
       ['COMMENT', 'c1', { userId: 'u9' }],
     ])('ban_user on a %s report bans its owner', async (type, id, owner) => {
-      const { service, prisma } = setup();
+      const { service, prisma, moderation } = setup();
       prisma.report.findUnique.mockResolvedValue(
         report({ targetType: type, targetId: id }),
       );
       prisma.quiz.findUnique.mockResolvedValue(owner);
       prisma.comment.findUnique.mockResolvedValue(owner);
       await service.resolve('a', 'r1', { action: 'ban_user', note: 'bye' });
-      expect(prisma.user.update).toHaveBeenCalledWith({
-        where: { id: 'u9' },
-        data: {
-          isBanned: true,
-          banReason: 'bye',
-          bannedAt: expect.any(Date),
-        },
-      });
+      expect(moderation.ban).toHaveBeenCalledWith(
+        'a',
+        'u9',
+        { reason: 'bye' },
+        'admin',
+      );
+      expect(prisma.user.update).not.toHaveBeenCalled();
+    });
+
+    it('warn_user warns the owner through moderation', async () => {
+      const { service, prisma, moderation } = setup();
+      prisma.report.findUnique.mockResolvedValue(
+        report({ targetType: 'QUIZ', targetId: 'q1' }),
+      );
+      prisma.quiz.findUnique.mockResolvedValue({ authorId: 'u9' });
+      await service.resolve('a', 'r1', { action: 'warn_user' });
+      expect(moderation.warn).toHaveBeenCalledWith(
+        'a',
+        'u9',
+        { reason: 'spam' },
+        'admin',
+      );
+      expect(moderation.ban).not.toHaveBeenCalled();
+      expect(prisma.report.update.mock.calls[0][0].data.status).toBe(
+        'ACTIONED',
+      );
     });
 
     it('ban_user without a resolvable owner bans nobody', async () => {
-      const { service, prisma } = setup();
+      const { service, prisma, moderation } = setup();
       prisma.report.findUnique.mockResolvedValue(
         report({ targetType: 'ROOM', targetId: 'room' }),
       );
       await service.resolve('a', 'r1', { action: 'ban_user' });
-      expect(prisma.user.update).not.toHaveBeenCalled();
+      expect(moderation.ban).not.toHaveBeenCalled();
       expect(prisma.report.update.mock.calls[0][0].data.status).toBe(
         'ACTIONED',
       );
     });
 
     it('ban_user falls back to the report reason', async () => {
-      const { service, prisma } = setup();
+      const { service, prisma, moderation } = setup();
       prisma.report.findUnique.mockResolvedValue(
         report({ targetType: 'USER', targetId: 'u9' }),
       );
       await service.resolve('a', 'r1', { action: 'ban_user' });
-      expect(prisma.user.update.mock.calls[0][0].data.banReason).toBe('spam');
+      expect(moderation.ban).toHaveBeenCalledWith(
+        'a',
+        'u9',
+        { reason: 'spam' },
+        'admin',
+      );
     });
   });
 });

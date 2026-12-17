@@ -3,6 +3,17 @@ import { ConfigService } from '@nestjs/config';
 import { RoomServiceClient, TrackSource } from 'livekit-server-sdk';
 
 /**
+ * A moderator watching a room joins its call under an identity with this
+ * prefix (`watch-<userId>-<nonce>`), never their user id: nothing that mirrors
+ * the call to the room may show it.
+ */
+export const WATCH_IDENTITY_PREFIX = 'watch-';
+
+export function isWatchIdentity(identity: string | null | undefined): boolean {
+  return !!identity && identity.startsWith(WATCH_IDENTITY_PREFIX);
+}
+
+/**
  * Who is in a room's LiveKit call and what they may publish there.
  *
  * A LiveKit token only opens the door: once connected, a participant stays

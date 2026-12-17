@@ -80,9 +80,9 @@ export class PushService {
     if (!this.flags.isEnabled('push')) return 'skipped';
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
-      select: { pushEnabled: true, locale: true },
+      select: { pushEnabled: true, locale: true, isBanned: true },
     });
-    if (!user) return 'skipped';
+    if (!user || user.isBanned) return 'skipped';
     const { title, body } = renderPush(user.locale, msg);
     if (await this.realtime.isOnline(userId)) {
       this.realtime.toUser(userId, 'notify', {

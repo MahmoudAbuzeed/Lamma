@@ -1,11 +1,18 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { MemberRole, Prisma, Room, RoomStatus } from '@prisma/client';
+import {
+  JoinRequestStatus,
+  MemberRole,
+  Prisma,
+  Room,
+  RoomStatus,
+} from '@prisma/client';
 import { randomBytes, randomInt } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
@@ -45,6 +52,8 @@ export interface RoomSettings {
   lang: string;
   hostVoice?: string;
   autoRematch?: boolean;
+  /** A private room on the home list (`Room.listed`); public rooms always are. */
+  listed?: boolean;
   /** Lobby preview of what the host will start; `room:start` is still authoritative. */
   nextQuizId?: string | null;
   nextModeId?: string | null;
@@ -67,7 +76,29 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   allowLateJoin: true,
   lang: DEFAULT_LOCALE,
   autoRematch: false,
+  listed: true,
 };
+
+/** How long a player the host turned down waits before asking again. */
+/** Fail-closed: the home list and join requests wait for the app's screens. */
+export const ROOM_LOBBY_FLAG = 'room_lobby';
+export const JOIN_REQUEST_COOLDOWN_MS = 10 * 60_000;
+
+/** What a player may do about a room on the home list. */
+export type LobbyAccess =
+  'OPEN' | 'MEMBER' | 'REQUEST' | 'PENDING' | 'APPROVED' | 'REJECTED';
+
+/** A request as its room's host sees it. */
+export interface JoinRequestView {
+  id: string;
+  user: {
+    id: string;
+    name: string;
+    username: string | null;
+    avatarUrl: string | null;
+  };
+  createdAt: Date;
+}
 
 /**
  * Seats in a room with no player limit unless `ROOM_PLAYER_CEILING` says otherwise.
@@ -99,7 +130,8 @@ export interface RoomPlayer {
 export interface RoomState {
   room: {
     id: string;
-    code: string;
+    /** Null for someone outside a private room: the code opens it. */
+    code: string | null;
     title: string | null;
     lang: string;
     visibility: string;
@@ -118,7 +150,10 @@ export interface RoomState {
   teamInfo: TeamInfo[];
   /** The auto-rematch countdown in progress, so a client that rejoins can show it. */
   scheduledRematch: ScheduledRematch | null;
-  me?: { role: MemberRole };
+  /** Pending requests to join, for the host only; empty for everyone else. */
+  joinRequests: JoinRequestView[];
+  /** `OBSERVER`: a moderator watching unseen (`mod:watch`). */
+  me?: { role: MemberRole | 'OBSERVER' };
 }
 
 /** What `room:rematch_scheduled` announced, kept until the rematch starts or is cancelled. */
@@ -132,6 +167,30 @@ export interface ScheduledRematch {
 
 export type RematchCancelReason =
   'disabled' | 'host_away' | 'not_enough_players' | 'start_failed';
+
+/** What the viewer can do about a room on the home list. */
+export function lobbyAccess(
+  visibility: 'PRIVATE' | 'PUBLIC',
+  isMember: boolean,
+  request?: { status: JoinRequestStatus; decidedAt: Date | null },
+  now = Date.now(),
+): LobbyAccess {
+  if (isMember) return 'MEMBER';
+  if (visibility === 'PUBLIC') return 'OPEN';
+  switch (request?.status) {
+    case 'PENDING':
+      return 'PENDING';
+    case 'APPROVED':
+      return 'APPROVED';
+    case 'REJECTED':
+      return request.decidedAt &&
+        request.decidedAt.getTime() + JOIN_REQUEST_COOLDOWN_MS > now
+        ? 'REJECTED'
+        : 'REQUEST';
+    default:
+      return 'REQUEST';
+  }
+}
 
 @Injectable()
 export class RoomService {
@@ -601,6 +660,7 @@ export class RoomService {
             lang: settings.lang,
             visibility: dto.visibility ?? 'PRIVATE',
             settings: settings as unknown as Prisma.InputJsonValue,
+            listed: settings.listed !== false,
             members: { create: { userId, role: 'HOST' } },
           },
         });
@@ -662,10 +722,18 @@ export class RoomService {
       teams,
       await this.storedTeamInfo(roomId),
     );
+    // Private rooms are listed on home, so their ids are public: the code,
+    // which opens the room, goes only to whoever is already in it.
+    const outsider =
+      userId !== undefined && !me && room.visibility === 'PRIVATE';
+    const joinRequests =
+      userId !== undefined && userId === room.hostUserId
+        ? await this.pendingRequests(roomId)
+        : [];
     return {
       room: {
         id: room.id,
-        code: room.code,
+        code: outsider ? null : room.code,
         title: room.title,
         lang: room.lang,
         visibility: room.visibility,
@@ -681,6 +749,7 @@ export class RoomService {
       teams,
       teamInfo: info,
       scheduledRematch: await this.pendingRematch(roomId),
+      joinRequests,
       ...(me && { me: { role: me.role } }),
     };
   }
@@ -715,9 +784,10 @@ export class RoomService {
         throw new ForbiddenException(coded('ROOM_UNAVAILABLE'));
       if (room.visibility === 'PRIVATE') {
         const ok =
-          inviteCode &&
-          (inviteCode.toUpperCase() === room.code ||
-            (await this.consumeInvite(inviteCode, roomId, userId)));
+          (inviteCode &&
+            (inviteCode.toUpperCase() === room.code ||
+              (await this.consumeInvite(inviteCode, roomId, userId)))) ||
+          (await this.hasApprovedRequest(roomId, userId));
         if (!ok) throw new ForbiddenException(coded('ROOM_PRIVATE'));
       }
       const settings = this.settingsOf(room);
@@ -871,6 +941,7 @@ export class RoomService {
       data: {
         settings: settings as unknown as Prisma.InputJsonValue,
         lang: settings.lang,
+        listed: settings.listed !== false,
       },
     });
     this.realtime.toRoom(roomId, 'room:settings_changed', {
@@ -889,6 +960,11 @@ export class RoomService {
     await this.prisma.roomMember.updateMany({
       where: { roomId, userId, leftAt: null },
       data: { leftAt: new Date() },
+    });
+    // An approval would let them straight back in.
+    await this.prisma.roomJoinRequest.updateMany({
+      where: { roomId, userId, status: { in: ['PENDING', 'APPROVED'] } },
+      data: { status: 'REJECTED', decidedById: hostId, decidedAt: new Date() },
     });
     await this.markConnected(roomId, userId, false);
     await this.clearTeam(roomId, userId);
@@ -939,6 +1015,10 @@ export class RoomService {
     await this.prisma.room.update({
       where: { id: roomId },
       data: { status: 'CLOSED', closedAt: new Date() },
+    });
+    await this.prisma.roomJoinRequest.updateMany({
+      where: { roomId, status: { in: ['PENDING', 'APPROVED'] } },
+      data: { status: 'EXPIRED' },
     });
     await this.redis.client.del(
       `room:${roomId}:connected`,
@@ -1024,6 +1104,298 @@ export class RoomService {
       members: r.room._count.members,
       myRole: r.role,
     }));
+  }
+
+  // ─── Home list and join requests ──────────────────────────────────
+
+  /**
+   * The rooms on home: open public rooms and the private rooms their hosts
+   * list, newest activity first. Rooms of a banned host and rooms whose host
+   * and the viewer blocked one another are left out. A private room's code is
+   * never in it; `access` says what the viewer can do.
+   */
+  async lobby(viewerId: string, lang?: string, cursor?: string, limit = 20) {
+    if (!this.flags.isExplicitlyEnabled(ROOM_LOBBY_FLAG))
+      throw new ForbiddenException(coded('ROOM_LOBBY_OFF'));
+    const blocks = await this.prisma.friendship.findMany({
+      where: {
+        status: 'BLOCKED',
+        OR: [{ requesterId: viewerId }, { addresseeId: viewerId }],
+      },
+      select: { requesterId: true, addresseeId: true },
+    });
+    const blocked = blocks.map((b) =>
+      b.requesterId === viewerId ? b.addresseeId : b.requesterId,
+    );
+    const rows = await this.prisma.room.findMany({
+      where: {
+        status: { not: 'CLOSED' },
+        OR: [{ visibility: 'PUBLIC' }, { visibility: 'PRIVATE', listed: true }],
+        host: { isBanned: false },
+        ...(blocked.length && { hostUserId: { notIn: blocked } }),
+        ...(lang && { lang }),
+      },
+      orderBy: [{ lastActivityAt: 'desc' }, { id: 'asc' }],
+      take: limit + 1,
+      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
+      select: {
+        id: true,
+        code: true,
+        title: true,
+        lang: true,
+        visibility: true,
+        status: true,
+        settings: true,
+        createdAt: true,
+        lastActivityAt: true,
+        host: { select: PLAYER_SELECT },
+        _count: { select: { members: { where: { leftAt: null } } } },
+        members: {
+          where: { userId: viewerId, leftAt: null },
+          select: { role: true },
+        },
+        joinRequests: {
+          where: { userId: viewerId },
+          select: { status: true, decidedAt: true },
+        },
+      },
+    });
+    const hasMore = rows.length > limit;
+    const page = hasMore ? rows.slice(0, limit) : rows;
+    return {
+      items: page.map(
+        ({ _count, members, joinRequests, code, settings, ...r }) => ({
+          ...r,
+          code: r.visibility === 'PUBLIC' ? code : null,
+          settings: this.settingsOf({ settings }),
+          members: _count.members,
+          access: lobbyAccess(
+            r.visibility,
+            members.length > 0,
+            joinRequests[0],
+          ),
+        }),
+      ),
+      nextCursor: hasMore ? page[page.length - 1].id : null,
+    };
+  }
+
+  /** Asks a listed private room's host to let the player in. */
+  async requestJoin(userId: string, roomId: string) {
+    if (!this.flags.isExplicitlyEnabled(ROOM_LOBBY_FLAG))
+      throw new ForbiddenException(coded('ROOM_LOBBY_OFF'));
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: {
+        id: true,
+        status: true,
+        visibility: true,
+        listed: true,
+        hostUserId: true,
+        members: { where: { leftAt: null }, select: { userId: true } },
+      },
+    });
+    if (!room || room.status === 'CLOSED')
+      throw new NotFoundException(coded('ROOM_NOT_FOUND'));
+    if (room.members.some((m) => m.userId === userId))
+      throw new ConflictException(coded('ALREADY_IN_ROOM'));
+    if (room.visibility === 'PUBLIC')
+      throw new ConflictException(coded('JOIN_REQUEST_NOT_NEEDED'));
+    if (!room.listed) throw new ForbiddenException(coded('ROOM_NOT_LISTED'));
+    if (
+      await this.blockedAcross(userId, [
+        room.hostUserId,
+        ...room.members.map((m) => m.userId),
+      ])
+    )
+      throw new ForbiddenException(coded('ROOM_UNAVAILABLE'));
+
+    const existing = await this.prisma.roomJoinRequest.findUnique({
+      where: { roomId_userId: { roomId, userId } },
+      select: { id: true, status: true, createdAt: true, decidedAt: true },
+    });
+    if (existing?.status === 'PENDING' || existing?.status === 'APPROVED')
+      return { request: existing };
+    if (existing?.status === 'REJECTED' && existing.decidedAt) {
+      const waitMs =
+        existing.decidedAt.getTime() + JOIN_REQUEST_COOLDOWN_MS - Date.now();
+      if (waitMs > 0)
+        throw new ForbiddenException(
+          coded('JOIN_REQUEST_COOLDOWN', {
+            minutes: Math.ceil(waitMs / 60_000),
+          }),
+        );
+    }
+    const fresh = {
+      status: 'PENDING' as const,
+      createdAt: new Date(),
+      decidedAt: null,
+      decidedById: null,
+    };
+    const request = await this.prisma.roomJoinRequest.upsert({
+      where: { roomId_userId: { roomId, userId } },
+      update: fresh,
+      create: { roomId, userId, ...fresh },
+      select: {
+        id: true,
+        status: true,
+        createdAt: true,
+        decidedAt: true,
+        user: {
+          select: { id: true, name: true, username: true, avatarUrl: true },
+        },
+      },
+    });
+    const pending = await this.pendingCount(roomId);
+    this.realtime.toUser(room.hostUserId, 'room:join_request', {
+      roomId,
+      request: {
+        id: request.id,
+        user: request.user,
+        createdAt: request.createdAt,
+      },
+      pending,
+      serverNow: Date.now(),
+    });
+    // Online, the host has the event above; the push is for a closed app.
+    if (!(await this.realtime.isOnline(room.hostUserId)))
+      await this.push
+        .send(room.hostUserId, {
+          kind: 'join_request',
+          vars: { name: request.user.name },
+          data: { roomId, requestId: request.id },
+        })
+        .catch(() => undefined);
+    const { user: _user, ...view } = request;
+    return { request: view };
+  }
+
+  /** The player takes back a request the host has not answered. */
+  async cancelJoinRequest(userId: string, roomId: string) {
+    const request = await this.prisma.roomJoinRequest.findUnique({
+      where: { roomId_userId: { roomId, userId } },
+      select: {
+        id: true,
+        status: true,
+        room: { select: { hostUserId: true } },
+      },
+    });
+    if (request?.status !== 'PENDING') return { cancelled: false };
+    await this.prisma.roomJoinRequest.update({
+      where: { id: request.id },
+      data: { status: 'CANCELLED' },
+    });
+    this.realtime.toUser(
+      request.room.hostUserId,
+      'room:join_request_cancelled',
+      {
+        roomId,
+        requestId: request.id,
+        pending: await this.pendingCount(roomId),
+        serverNow: Date.now(),
+      },
+    );
+    return { cancelled: true };
+  }
+
+  /** Host: the requests still waiting for an answer, oldest first. */
+  async joinRequests(hostId: string, roomId: string) {
+    await this.assertHost(hostId, roomId);
+    return { items: await this.pendingRequests(roomId) };
+  }
+
+  /** Host: lets a player in, or turns them down. */
+  async decideJoinRequest(
+    hostId: string,
+    roomId: string,
+    requestId: string,
+    approve: boolean,
+  ) {
+    await this.assertHost(hostId, roomId);
+    const status: JoinRequestStatus = approve ? 'APPROVED' : 'REJECTED';
+    const { count } = await this.prisma.roomJoinRequest.updateMany({
+      where: { id: requestId, roomId, status: 'PENDING' },
+      data: { status, decidedById: hostId, decidedAt: new Date() },
+    });
+    if (!count) throw new NotFoundException(coded('JOIN_REQUEST_NOT_FOUND'));
+    const request = await this.prisma.roomJoinRequest.findUniqueOrThrow({
+      where: { id: requestId },
+      select: { id: true, userId: true, status: true, decidedAt: true },
+    });
+    this.realtime.toUser(request.userId, 'room:join_request_decided', {
+      roomId,
+      requestId,
+      status,
+      serverNow: Date.now(),
+    });
+    if (approve && !(await this.realtime.isOnline(request.userId)))
+      await this.push
+        .send(request.userId, {
+          kind: 'join_request_approved',
+          data: { roomId },
+        })
+        .catch(() => undefined);
+    return {
+      request: {
+        id: request.id,
+        status: request.status,
+        decidedAt: request.decidedAt,
+      },
+      pending: await this.pendingCount(roomId),
+    };
+  }
+
+  /** A banned player's open requests end, and their hosts are told. */
+  async cancelJoinRequestsOf(userId: string) {
+    const open = await this.prisma.roomJoinRequest.findMany({
+      where: { userId, status: { in: ['PENDING', 'APPROVED'] } },
+      select: {
+        id: true,
+        roomId: true,
+        room: { select: { hostUserId: true } },
+      },
+    });
+    if (!open.length) return;
+    await this.prisma.roomJoinRequest.updateMany({
+      where: { id: { in: open.map((r) => r.id) } },
+      data: { status: 'CANCELLED' },
+    });
+    for (const r of open)
+      this.realtime.toUser(r.room.hostUserId, 'room:join_request_cancelled', {
+        roomId: r.roomId,
+        requestId: r.id,
+        pending: await this.pendingCount(r.roomId),
+        serverNow: Date.now(),
+      });
+  }
+
+  private async pendingRequests(roomId: string): Promise<JoinRequestView[]> {
+    const rows = await this.prisma.roomJoinRequest.findMany({
+      where: { roomId, status: 'PENDING' },
+      orderBy: { createdAt: 'asc' },
+      select: {
+        id: true,
+        createdAt: true,
+        user: {
+          select: { id: true, name: true, username: true, avatarUrl: true },
+        },
+      },
+    });
+    return rows;
+  }
+
+  private pendingCount(roomId: string): Promise<number> {
+    return this.prisma.roomJoinRequest.count({
+      where: { roomId, status: 'PENDING' },
+    });
+  }
+
+  private async hasApprovedRequest(roomId: string, userId: string) {
+    const row = await this.prisma.roomJoinRequest.findUnique({
+      where: { roomId_userId: { roomId, userId } },
+      select: { status: true },
+    });
+    return row?.status === 'APPROVED';
   }
 
   // ─── Invites ──────────────────────────────────────────────────────

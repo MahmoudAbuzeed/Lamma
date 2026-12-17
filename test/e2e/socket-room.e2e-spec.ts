@@ -95,9 +95,13 @@ describe('socket rooms (e2e)', () => {
       });
       const res = await connectRejected(t, banned.accessToken);
       expect(res.payload).toMatchObject({
-        code: 'UNAUTHORIZED',
-        reason: 'user unavailable',
+        code: 'ACCOUNT_SUSPENDED',
+        reason: 'banned',
+        banReason: null,
       });
+      expect(res.payload.message).toBe(
+        translate('ar-EG', 'errors.ACCOUNT_SUSPENDED'),
+      );
     });
 
     it('localizes the refusal from Accept-Language', async () => {

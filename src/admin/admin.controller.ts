@@ -43,11 +43,11 @@ export class AdminController {
 
   @Patch('users/:id')
   updateUser(
-    @CurrentUser('id') adminId: string,
+    @CurrentUser() actor: { id: string; isStaff?: boolean },
     @Param('id') id: string,
     @Body() dto: UpdateUserDto,
   ) {
-    return this.admin.updateUser(adminId, id, dto);
+    return this.admin.updateUser(actor, id, dto);
   }
 
   @Get('feature-flags')

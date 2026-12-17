@@ -159,6 +159,21 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [ ] Register the sender domain for Hide My Email relay addresses (Apple Developer → Services → Sign in with Apple for Email Communication), or those players get no mail
 - [ ] iOS push: upload the same `.p8` as the APNs authentication key in the Firebase console (`docs/GO_LIVE.md`, "Sign in with Apple: the key")
 
+## 21. Moderation and the home rooms list (2026-12-17, contracts 0.38.0)
+
+- [x] Warnings (`UserWarning`; `moderation:warning` live, a `moderation_warning` push otherwise, `GET /me/warnings` and the ack), bans through `ModerationService` only (the account, a keyed hash of its email, phone, Google and Apple identities in `BannedIdentity`, every token, socket, room, match seat, Showdown queue and join request ended at once), unban, the banned and warned lists, `isSuperAdmin` set only with an Architecto token, `ModeratorGuard` on `/admin/moderation/*`, a report's new `warn_user` action
+- [x] The unseen watch: `mod:watch` / `mod:unwatch` and `POST /admin/moderation/rooms/:id/watch` (a `hidden`, subscribe-only LiveKit seat under a `watch-` identity), audited as `moderation.watch_room`; the webhook mirror and host mute skip watchers
+- [x] Ban signals read as a ban: refresh, `verify-otp`, the JWT strategy and the socket handshake check the ban before the sign-out mark (403 `ACCOUNT_SUSPENDED(_REASON)`, handshake `reason: 'banned'`); push skips a banned user
+- [x] Home list and join requests behind the fail-closed `room_lobby` flag (seeded off, computed in `GET /feature-flags`): `GET /rooms/lobby`, requests with a ten-minute wait after a no, the host's list in `RoomState.joinRequests` and live events, an approval opening `room:join` without a code, a kick refusing, a close expiring; `settings.listed` ("Show on home", default on)
+- [x] A private room's code is no longer sent to someone outside it (`GET /rooms/:id` gave it to any signed-in user, and the list would have made every private room's id public)
+- [x] Terms and privacy (ar and en): the unseen watch, warnings and bans, and the hashes kept while a ban lasts
+- [x] Unit specs, e2e `moderation`, `socket-watch` and `room-lobby`; handoff sections 3.3, 8.3 and 12.1
+- [x] The admin pages (Architecto, `/admin/lamma/moderation` and `/admin/lamma/live/:id/watch`): the blocked and warned lists, warn (with the earlier warnings and Block instead), block, unblock and the super admin switch on a player's page, Watch on the Live rooms page, and a watch page with the call (`livekit-client`, audio started by a click) and the room read every 3 s
+- [x] The Flutter app (vendored 0.38.0): the blocked screen and the four ban signals, the warning gate over every screen, the Rooms section on Party Home, the host's requests button and sheet, «Show on home» on the create, host-party and settings sheets, and for a super admin the Moderation screen (rooms, blocked, warned), Moderate on a player in a room, and the watch screen (`mod:watch`, a listen-only LiveKit seat, re-watched on reconnect)
+- [ ] By hand with a real call: a watcher joined with the hidden token is listed by LiveKit's `listParticipants` to nobody in the room, on the local server and on LiveKit Cloud
+- [ ] Turn `room_lobby` on once the app's Rooms section ships
+- [ ] Known limits: a banned person can come back as a guest or with a new email, phone or Google account (no device fingerprint); a watcher does not get what is sent to one side only (team proposals, the Aflam title); deleting a banned account leaves its identity hashes in place (unban first to lift them)
+
 ## Local environment note (2026-11-03, later)
 - Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke passed against it before the smokes were replaced by the e2e suite (section 12). Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
 - Rate limits key by user for a verified access token and by IP otherwise (`UserThrottlerGuard` verifies the bearer itself because it runs before `JwtAuthGuard`).

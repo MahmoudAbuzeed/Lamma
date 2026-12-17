@@ -137,6 +137,26 @@ export const authErrors = defineMessages({
     ar: 'اسم المستخدم هذا محجوز.',
     en: 'Username is taken.',
   },
+  SUPER_ADMIN_REQUIRED: {
+    'ar-EG': 'الأداة دي لفريق الإشراف بس.',
+    ar: 'هذه الأداة لفريق الإشراف فقط.',
+    en: 'Moderator access required.',
+  },
+  STAFF_TOKEN_REQUIRED: {
+    'ar-EG': 'التغيير ده بيتعمل من صفحات الأدمن بس.',
+    ar: 'يتم هذا التغيير من صفحات الإدارة فقط.',
+    en: 'This change is made from the admin pages only.',
+  },
+  MODERATION_PROTECTED: {
+    'ar-EG': 'مينفعش تحذّر أو تحظر الحساب ده.',
+    ar: 'لا يمكن تحذير هذا الحساب أو حظره.',
+    en: 'This account cannot be warned or blocked.',
+  },
+  WARNING_NOT_FOUND: {
+    'ar-EG': 'التحذير ده مش موجود.',
+    ar: 'هذا التحذير غير موجود.',
+    en: 'Warning not found.',
+  },
   ACCOUNT_PROTECTED: {
     'ar-EG': 'الحساب ده محمي ومينفعش يتمسح من هنا.',
     ar: 'هذا الحساب محمي ولا يمكن حذفه من هنا.',

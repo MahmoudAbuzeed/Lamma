@@ -32,7 +32,8 @@ Local development: `docker compose up -d postgres redis livekit` (ports 5434, 63
 | Platform | `config`, `prisma`, `redis`, `queue`, `common`, `audit`, `feature-flag`, `mail`, `phone-code`, `sentry.ts` | Env validation (Joi), Prisma client + advisory locks for crons, Redis clients, BullMQ queues/workers, guards, pipes, exceptions, throttler storage, audit log, flags + `@RequireFeature` guard, the mail and WhatsApp code senders |
 | Identity | `auth`, `subscription` | Email + OTP, Google/Apple token exchange (Apple bound to a single-use challenge; its refresh token kept sealed and revoked when the account is deleted: `AppleAccountService`), phone number + a code by SMS or WhatsApp (`PhoneAuthService` for the flow, `PhoneCodeStore` for the code and its budgets in Redis, `AuthService.phoneLogin` for the account), guest sessions and upgrade, RS256 JWT with refresh rotation and a Redis `jti` denylist, logout (single/everywhere), 13+ gate, anti-abuse (velocity, tombstones, Turnstile, proof of work); plans, capabilities, entitlements, providers, webhooks, reconcile cron |
 | Content | `quiz`, `answer-match`, `mode`, `scoring`, `taxonomy`, `media`, `recognition`, `studio`, `curation`, `community`, `discovery`, `playlist` | Quiz document model and validation, answer normalization/matching, mode rules and official modes, pure scoring, categories and maps, upload pipeline, handwriting/voice fallbacks, creator helpers and imports, publishing pipeline and moderation, comments/ratings/favorites, search and feeds, playlists |
-| Live | `room`, `match`, `realtime`, `livekit`, `showdown`, `social`, `push` | Rooms and invites, the match engine, the socket gateway, LiveKit tokens/controls/webhooks, matchmaking and the bot, friends/presence/invite links, device tokens and fan-out |
+| Live | `room`, `match`, `realtime`, `livekit`, `showdown`, `social`, `push` | Rooms and invites, the home list and join requests, the match engine, the socket gateway, LiveKit tokens/controls/webhooks, matchmaking and the bot, friends/presence/invite links, device tokens and fan-out |
+| Safety | `moderation` | Warnings, bans (the account and its identities, every session ended at once), the moderator routes for super admins and Architecto admins (`ModeratorGuard`), and the unseen room watch |
 | Engagement | `gamification`, `badge`, `daily`, `pack`, `analytics`, `admin` | Streaks, leagues, XP, 138 badge definitions with a metric engine, Daily Dose and missions, AI packs (themed bundles chosen and partly written by the AI behind guardrails), first-party events, the admin API behind the Lamma pages of the Architecto web app |
 
 Everything that is pure (document validation, normalizer, scoring, mode rules, Bingo cards, grid
@@ -60,6 +61,17 @@ apart from the one file that reads the Quran text; it is not ported: the app rea
   `en`; `ar-SA` is folded into `ar`.
 - Logging is pino JSON; every request carries an id; audit writes are best effort and never fail
   a request.
+- Moderation (`src/moderation`). Every ban goes through `ModerationService.ban`, whichever page
+  asks (the moderator routes, `PATCH /admin/users/:id`, a report's `ban_user`): it sets the ban
+  and writes a keyed hash of each identity the account signs in with to `BannedIdentity`
+  (email unless a placeholder, phone, Google and Apple `sub`; no foreign key, so the row
+  outlives a deleted account), sets `auth:revoked:{userId}`, leaves every room as `room:leave`
+  does, cancels Showdown and the player's join requests, sends `account:suspended` and closes the
+  player's sockets through the Redis adapter. A ban is checked before the sign-out mark
+  everywhere (JWT strategy, refresh, socket handshake), so the app is told of the ban rather
+  than of a sign-out. Every route that makes an account (email, guest upgrade, Google, Apple,
+  phone) refuses a banned identity. Super admins (`User.isSuperAdmin`, set only with a token
+  Architecto signed) and Architecto admins pass `ModeratorGuard`; an app admin alone does not.
 - Swagger builds `contracts/openapi.json` (`npm run contracts:export`); CI fails when the export
   drifts or when a contract file changes without a `contracts/VERSION` bump and changelog entry.
 
@@ -178,6 +190,12 @@ teams: the common phases; QUESTION ends when both sides have locked
 side states: PAUSED (everyone gone ≤ 60 s), ABORTED
 ```
 
+- The unseen watch: `mod:watch` puts a super admin's socket in `room:{id}` with
+  `client.data.watching` set and `client.data.roomId` not, so the socket hears the room but is no
+  member (no `RoomMember` row, no `markConnected`, no presence, nothing broadcast), and every
+  handler that needs membership refuses it. Its LiveKit token is `hidden`, subscribe-only, under
+  a `watch-` identity that the webhook mirror and host mute skip. Anything new that announces
+  members or call participants must skip watchers the same way.
 - State lives in Redis under `match:{id}` (hash: phase, `phaseSeq`, timestamps, item index),
   `match:{id}:players` (hash of `PlayerState` JSON), per-item answer hashes, buzz winners, ready
   sets, and a 6 h TTL. Postgres gets `Match`, `MatchPlayer` and `Answer` rows at each REVEAL and

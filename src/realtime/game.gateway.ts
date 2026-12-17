@@ -18,6 +18,7 @@ import { MatchEngine } from '../match/match.engine';
 import { ShowdownService } from '../showdown/showdown.service';
 import { RedisService } from '../redis/redis.service';
 import { PushService } from '../push/push.service';
+import { ModerationService } from '../moderation/moderation.service';
 import { runInBackground } from '../common/utils/run-in-background';
 import { sessionsRevokedKey } from '../auth/auth.service';
 import type { AnswerPayload } from '../quiz/quiz-document';
@@ -33,6 +34,11 @@ interface SocketData {
   name: string;
   locale: Locale;
   roomId?: string;
+  /**
+   * The room a moderator watches unseen (`mod:watch`): the socket hears the
+   * room, but is no member, not connected there and never announced.
+   */
+  watching?: string;
   rtt: number;
   heartbeat?: NodeJS.Timeout;
   bucket: { tokens: number; at: number };
@@ -84,6 +90,7 @@ export class GameGateway
     private readonly showdown: ShowdownService,
     private readonly redis: RedisService,
     private readonly push: PushService,
+    private readonly moderation: ModerationService,
   ) {}
 
   afterInit(server: Server) {
@@ -127,6 +134,7 @@ export class GameGateway
             id: true,
             name: true,
             isBanned: true,
+            banReason: true,
             isEmailVerified: true,
             locale: true,
           },
@@ -134,10 +142,31 @@ export class GameGateway
         this.redis.client.get(sessionsRevokedKey(payload.sub)),
       ]);
       if (!user) throw new Error('user unavailable');
+      // Before the sign-out check: a ban signs the account out too, and the
+      // app shows the ban, not the sign-in screen.
+      if (user.isBanned) {
+        const locale = resolveLocale({
+          userLocale: user.locale,
+          acceptLanguage: client.handshake.headers['accept-language'],
+        });
+        client.emit('error', {
+          code: user.banReason
+            ? 'ACCOUNT_SUSPENDED_REASON'
+            : 'ACCOUNT_SUSPENDED',
+          message: user.banReason
+            ? t(locale, 'errors.ACCOUNT_SUSPENDED_REASON', {
+                reason: user.banReason,
+              })
+            : t(locale, 'errors.ACCOUNT_SUSPENDED'),
+          reason: 'banned',
+          banReason: user.banReason,
+        });
+        client.disconnect(true);
+        return;
+      }
       if (revokedAt && (payload.iat ?? 0) * 1000 < Number(revokedAt))
         throw new Error('session signed out');
       if (!user.isEmailVerified) throw new Error('email not verified');
-      if (user.isBanned) throw new Error('user unavailable');
       client.data.userId = user.id;
       client.data.name = user.name;
       client.data.locale = resolveLocale({
@@ -224,6 +253,11 @@ export class GameGateway
         });
       if (client.data.roomId && client.data.roomId !== roomId)
         await this.leave(client, { roomId: client.data.roomId });
+      if (client.data.watching) {
+        if (client.data.watching !== roomId)
+          await client.leave(`room:${client.data.watching}`);
+        client.data.watching = undefined;
+      }
       const state = await this.rooms.join(
         client.data.userId,
         roomId,
@@ -259,6 +293,69 @@ export class GameGateway
     }
   }
 
+  /**
+   * A super admin watches a room unseen: the socket joins the room's channel
+   * and hears what a spectator hears, with no member row, no presence and no
+   * event to anyone. It can send nothing the room would see: every room and
+   * match event checks membership. The ack carries a hidden, listen-only call
+   * seat. Audited.
+   */
+  @SubscribeMessage('mod:watch')
+  async watch(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { roomId: string },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    if (typeof body?.roomId !== 'string')
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['roomId required'],
+      });
+    try {
+      if (!(await this.moderation.isSuperAdmin(client.data.userId)))
+        return fail(client.data.locale, 'SUPER_ADMIN_REQUIRED');
+      if (client.data.roomId === body.roomId)
+        return fail(client.data.locale, 'ALREADY_IN_ROOM');
+      const view = await this.moderation.watch(
+        client.data.userId,
+        body.roomId,
+        'socket',
+      );
+      if (client.data.roomId)
+        await this.leave(client, { roomId: client.data.roomId });
+      if (client.data.watching && client.data.watching !== body.roomId)
+        await client.leave(`room:${client.data.watching}`);
+      await client.join(`room:${body.roomId}`);
+      client.data.watching = body.roomId;
+      return {
+        ok: true,
+        snapshot: view.room,
+        match: view.match,
+        livekit: await this.moderation.watchCallToken(
+          client.data.userId,
+          body.roomId,
+        ),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  @SubscribeMessage('mod:unwatch')
+  async unwatch(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { roomId?: string },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    const roomId = body?.roomId ?? client.data.watching;
+    if (roomId && client.data.watching === roomId) {
+      await client.leave(`room:${roomId}`);
+      client.data.watching = undefined;
+    }
+    return { ok: true };
+  }
+
   @SubscribeMessage('room:leave')
   async leave(
     @ConnectedSocket() client: GameSocket,
@@ -266,8 +363,11 @@ export class GameGateway
   ): Promise<Ack> {
     const g = this.guard(client);
     if (g) return g;
-    const roomId = body?.roomId ?? client.data.roomId;
+    const roomId = body?.roomId ?? client.data.roomId ?? client.data.watching;
     if (!roomId) return { ok: true };
+    // A watcher was never in the room: leaving must not announce them.
+    if (client.data.watching === roomId && client.data.roomId !== roomId)
+      return this.unwatch(client, { roomId });
     try {
       const matchId = await this.rooms.currentMatchId(roomId);
       if (matchId) await this.engine.onDisconnect(matchId, client.data.userId);
@@ -977,6 +1077,8 @@ export class GameGateway
   ): Promise<Ack> {
     const g = this.guard(client);
     if (g) return g;
+    // Readiness is counted per sender; a watcher must not open a question.
+    if (client.data.watching) return { ok: true };
     try {
       await this.engine.mediaReady(
         body.matchId,

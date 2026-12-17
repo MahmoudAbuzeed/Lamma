@@ -13,6 +13,7 @@
     "lang": { "enum": ["ar-EG", "ar", "en"] },
     "hostVoice": { "type": "string", "maxLength": 60, "description": "AI host voice id; omitted = default for lang." },
     "autoRematch": { "type": "boolean", "default": false },
+    "listed": { "type": "boolean", "default": true, "description": "A private room is shown on the home list (GET /rooms/lobby), where players ask the host to let them in. Off: only an invite or the code opens it. Public rooms are always listed and ignore it." },
     "nextQuizId": { "type": ["string", "null"], "maxLength": 64, "description": "Lobby preview: the quiz the host intends to start; room:start still names the quiz." },
     "nextModeId": { "type": ["string", "null"], "maxLength": 64, "description": "Lobby preview: the mode (id or slug) the host intends to start." },
     "nextDifficulty": { "enum": ["EASY", "MEDIUM", "HARD", "RANDOM", null], "description": "Lobby preview: the level the host will start at; RANDOM is drawn at room:start. Missing or null means MEDIUM." },

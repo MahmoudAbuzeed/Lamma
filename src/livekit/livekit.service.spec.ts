@@ -215,6 +215,40 @@ describe('LivekitService', () => {
     });
   });
 
+  describe('watchToken', () => {
+    it('is null without LiveKit', async () => {
+      await expect(make({}).watchToken('mod', ROOM)).resolves.toBeNull();
+    });
+
+    it('is a hidden, listen-only seat under an identity that is not the user id', async () => {
+      const res = await make().watchToken('mod', ROOM);
+      expect(res).toMatchObject({
+        url: ENV.LIVEKIT_URL,
+        roomName: 'room-r1',
+        identity: expect.stringMatching(/^watch-mod-[0-9a-f]{8}$/),
+      });
+      const claims = await new TokenVerifier(KEY, SECRET).verify(res!.token);
+      expect(claims.sub).toBe(res!.identity);
+      expect(claims.video).toMatchObject({
+        roomJoin: true,
+        room: 'room-r1',
+        hidden: true,
+        canPublish: false,
+        canSubscribe: true,
+        canPublishData: false,
+      });
+      expect(Number(claims.exp) - Number(claims.nbf)).toBeLessThanOrEqual(3600);
+      expect(prisma.room.updateMany).not.toHaveBeenCalled();
+      expect(prisma.room.update).not.toHaveBeenCalled();
+    });
+
+    it('gives each watch its own identity', async () => {
+      const a = await make().watchToken('mod', ROOM);
+      const b = await make().watchToken('mod', ROOM);
+      expect(a!.identity).not.toBe(b!.identity);
+    });
+  });
+
   describe('host controls', () => {
     const participant = (identity: string, tracks: object[]) => ({
       identity,
@@ -248,6 +282,23 @@ describe('LivekitService', () => {
         byHost: true,
         userId: null,
       });
+    });
+
+    it('mute-all never touches a hidden watcher', async () => {
+      mockRoomClient.listParticipants.mockResolvedValue([
+        participant('watch-mod-0a1b2c3d', [
+          { type: TrackType.AUDIO, muted: false, sid: 'w1' },
+        ]),
+        participant('a', [{ type: TrackType.AUDIO, muted: false, sid: 'a1' }]),
+      ]);
+      await expect(make().mute(HOST, ROOM)).resolves.toEqual({ muted: 1 });
+      expect(mockRoomClient.mutePublishedTrack).toHaveBeenCalledTimes(1);
+      expect(mockRoomClient.mutePublishedTrack).toHaveBeenCalledWith(
+        'room-r1',
+        'a',
+        'a1',
+        true,
+      );
     });
 
     it('mute targets one user when given', async () => {
@@ -336,6 +387,22 @@ describe('LivekitService', () => {
         payload: { userId: 'u1', joined },
       });
     });
+
+    it.each(['participant_joined', 'participant_left'])(
+      'says nothing to the room when a watcher is %s',
+      async (event) => {
+        const { raw, auth } = await signedWebhook({
+          event,
+          room: { name: 'room-r1' },
+          participant: { identity: 'watch-mod-0a1b2c3d' },
+        });
+        await expect(make().webhook(raw, auth)).resolves.toEqual({
+          ok: true,
+          event,
+        });
+        expect(realtime.events('media:participant')).toHaveLength(0);
+      },
+    );
 
     it('clears the room on room_finished', async () => {
       const { raw, auth } = await signedWebhook({

@@ -129,6 +129,25 @@ describe('JwtStrategy', () => {
     });
   });
 
+  it('says a ban before the sign-out the ban also set', async () => {
+    const { strategy, redis } = setup({ isBanned: true, banReason: 'abuse' });
+    await redis.client.set('auth:revoked:u1', String(Date.now()));
+    const err = await failure(
+      strategy.validate({ sub: 'u1', email: 'e', iat: nowSec() - 60 }),
+    );
+    expect(err).toMatchObject({
+      status: 403,
+      code: 'ACCOUNT_SUSPENDED_REASON',
+    });
+  });
+
+  it('exposes isSuperAdmin, read fresh on every request', async () => {
+    const { strategy } = setup({ isSuperAdmin: true });
+    await expect(
+      strategy.validate({ sub: 'u1', email: 'e' }),
+    ).resolves.toMatchObject({ id: 'u1', isSuperAdmin: true });
+  });
+
   it('rejects an access token issued before logout-everywhere', async () => {
     const { strategy, redis } = setup();
     const iat = nowSec() - 60;
