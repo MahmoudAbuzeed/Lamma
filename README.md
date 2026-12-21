@@ -629,8 +629,8 @@ Never commit real keys. `.env` is git-ignored.
 
 ```mermaid
 flowchart LR
-    DEV["git push main"] --> CI["ci.yml<br/>lint · tsc · unit + coverage ·<br/>migrations · contracts · build ·<br/>integration · e2e · admin build"]
-    CI --> DEP["deploy-backend.yml<br/>image → ECR (git SHA tag)"]
+    DEV["git push main"] --> DEP["deploy-backend.yml<br/>image → ECR (git SHA tag)"]
+    CI["ci.yml, started by hand<br/>lint · tsc · unit + coverage ·<br/>migrations · contracts · build ·<br/>integration · e2e · admin build"]
     DEP --> ECS["ECS Fargate ARM64<br/>rolling update,<br/>circuit breaker"]
     ECS --- ALB["ALB<br/>no stickiness,<br/>long idle timeout"]
     ECS --- RDS[("RDS Postgres")]

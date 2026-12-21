@@ -559,7 +559,7 @@ Fold groups (`into`):
 
 ## Before committing and pushing
 
-- **A push to `main` deploys to production** (`deploy-backend.yml` runs after CI is green). A
+- **A push to `main` deploys to production** (`deploy-backend.yml` runs on the push; no CI runs before it). A
   commit that adds picture questions needs Mahmoud to run `npm run content:media -- upload`
   first. Without it, those pictures show broken.
 - Commit only when Mahmoud asks. Put no AI attribution anywhere (`CLAUDE.md`).

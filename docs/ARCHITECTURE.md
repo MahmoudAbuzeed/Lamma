@@ -317,7 +317,7 @@ TTL; nothing in Redis is a system of record except the running match.
   room settings), `events.md` (every socket event with payloads), `answer-match.md` +
   `vectors.json`, `fixtures/` (50 golden quizzes, five per format), `content-rules.json` (the
   content rules' constants, written by `contracts:export`).
-- Three Jest layers, all in CI:
+- Three Jest layers, run locally before a push (CI runs them only when started by hand):
   - **Unit** (`src/**/*.spec.ts`): every service and pure module against hand mocks
     (`test/kit/mocks.ts`); pure modules use the shared fixtures and `vectors.json`. Coverage gate:
     80% lines overall, 90% on the pure modules.
@@ -339,8 +339,9 @@ TTL; nothing in Redis is a system of record except the running match.
 
 ## 9. Deployment
 
-`.github/workflows/ci.yml` runs lint, type-check, migrations on a fresh Postgres, unit tests
-with the coverage gate, the contracts check, the build, and the integration and e2e suites. `deploy-backend.yml` mirrors
+`.github/workflows/ci.yml`, started by hand only, runs lint, type-check, migrations on a fresh
+Postgres, unit tests with the coverage gate, the contracts check, the build, and the integration
+and e2e suites. `deploy-backend.yml` runs on every push to `main` without waiting for it, and mirrors
 the Architecto pattern (ECR image tagged with the git SHA, cloned ECS task definition, rolling
 update with circuit breaker). Production infrastructure (ECS Fargate behind an ALB with no
 stickiness and a long idle timeout, RDS, ElastiCache, LiveKit Cloud, S3 + CloudFront, Secrets

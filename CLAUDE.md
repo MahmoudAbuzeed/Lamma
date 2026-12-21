@@ -50,7 +50,7 @@ npx tsc -p tsconfig.build.json --noEmit && npm run lint && npx jest --coverage &
 npm run test:int && npm run test:e2e        # need postgres + redis from docker compose; no API process
 ```
 
-Tests, three layers, all in CI:
+Tests, three layers (CI runs them only when started by hand, so the checks above are the gate):
 - **Unit** `src/**/*.spec.ts` next to the source; hand mocks from `test/kit/mocks.ts`
   (`makePrisma`, `makeRedis`, `makeFlags`, `makeConfig`, `makeQueue`, `makeRealtime`).
   `--coverage` enforces 80% lines overall and 90% on the pure modules (package.json `jest`).
@@ -70,12 +70,12 @@ Tests, three layers, all in CI:
   (`workerIdleMemoryLimit` in `test/jest-e2e.json`). In one process every suite's app stays in
   memory (45 to 70 MB each), and the whole run passes the 2 GB heap of the CI runner, so
   `npm run test:e2e` must not get `--runInBand` back; a single file may still be run with it.
-- **CI runs none of this for a content-only push.** A push whose changes since the last commit
-  CI passed on `main` are all under `content/` or in `docs/BANK_RUN.md` (a question-bank commit)
-  ends green in under a minute and deploys, so its green run says nothing about the bank: a
-  bank is checked by the bank run before it commits and by `verify-catalog` at the release
-  (the deploy turns red; the API keeps serving the catalogue it had). The decision is the
-  `scope` step in `ci.yml`, and every later step carries its `if`.
+- **Nothing runs them on a push.** CI is started by hand only (`gh workflow run CI`), and
+  every push to `main` deploys at once (`deploy-backend.yml`), so the checks above run before
+  a push. A question-bank commit is checked by the bank run before it commits and by
+  `verify-catalog` at the release (the deploy turns red; the API keeps serving the catalogue
+  it had). A run started by hand still skips everything when the changes since the last green
+  push run are all under `content/` or in `docs/BANK_RUN.md` (the `scope` step in `ci.yml`).
 
 `tools/smoke-real-services.ts` needs real keys in the API's environment and is run by the user.
 `npm run ref:play` is the mobile developer's reference client (not run in CI; the e2e suite
@@ -108,15 +108,15 @@ test/           kit/ (harness, actors, sockets, mocks, fakes), integration/, e2e
 tools/          smoke-real-services.ts, smoke-mail.ts, smoke-phone-code.ts, reference client, contracts export, load/k6-live.js,
                 landing/ and mail/ (preview, asset build)
 site/           the landing page's static files and the emails' pictures (site/mail), served at /site/ on the link host (site/README.md)
-.github/        ci.yml (lint, tsc, unit+coverage, migrations, contracts, build, integration, e2e), deploy-backend.yml
+.github/        ci.yml (by hand: lint, tsc, unit+coverage, migrations, contracts, build, integration, e2e), deploy-backend.yml (every push to main)
 ```
 
 ## Rules that bite
 
 - **Contracts discipline.** Any change to `contracts/openapi.json`, `schemas/*`, `events.md`,
   `answer-match.md`, `vectors.json` or `fixtures/` needs a `contracts/VERSION` bump and a
-  `CHANGELOG.md` entry; `npm run contracts:export` regenerates OpenAPI and CI runs
-  `contracts:check`. New endpoints also go into `docs/MOBILE_HANDOFF.md`.
+  `CHANGELOG.md` entry; `npm run contracts:export` regenerates OpenAPI and
+  `npm run contracts:check` verifies both. New endpoints also go into `docs/MOBILE_HANDOFF.md`.
 - **Content rules.** Three rules hold for the catalogue, for what players publish and for what
   the AI writes (`src/content-policy`, pure; `content/README.md` has them in full): religion is
   Islam only (no other religion, god, mythology or feast as a subject; a church or temple only
@@ -234,8 +234,8 @@ site/           the landing page's static files and the emails' pictures (site/m
   (`RoomState.room.code` is null for an outsider).
 - **Socket.IO adapter channels are scoped per Redis DB** (`redis-io.adapter.ts`); pub/sub is
   global across DBs, so without it a test app shutting down disconnects a dev server's sockets.
-- **Prettier reflows code**, so after any scripted/exact-string edit re-verify with grep; CI runs
-  eslint with the prettier rule.
+- **Prettier reflows code**, so after any scripted/exact-string edit re-verify with grep; `npm run lint`
+  runs eslint with the prettier rule.
 - **Migrations** follow the Architecto rules: enum changes `DROP DEFAULT` → `ALTER TYPE … USING` →
   `SET DEFAULT`; array columns backfilled + `NOT NULL` + `DEFAULT ARRAY[]`; FKs cascade unless a row
   must survive; seeds are idempotent upserts and never overwrite admin-toggled flags.

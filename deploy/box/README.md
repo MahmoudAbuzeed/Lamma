@@ -1,7 +1,7 @@
 # deploy/box — the backend on one EC2 box
 
 Synced to `/opt/lamma` on the box by the deploy workflow (`.github/workflows/deploy-backend.yml`,
-which runs after every green CI run on `main`) and run with Docker Compose. Infrastructure (the instance, buckets, DNS, roles) lives in
+which runs on every push to `main`) and run with Docker Compose. Infrastructure (the instance, buckets, DNS, roles) lives in
 `architecto-infra` under `live/lamma/`; its README holds the runbook.
 
 | File | Role |

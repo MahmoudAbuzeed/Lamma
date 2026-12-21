@@ -1,9 +1,9 @@
 name: CI
 
+# Started by hand only (Actions → CI → Run workflow, or `gh workflow run CI`): a push to main
+# deploys without waiting for it (deploy-backend.yml).
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
