@@ -80,6 +80,8 @@ export interface CatalogQuizFile {
    * play is one round of this many questions (`src/quiz/bank-draw.ts`).
    */
   drawCount?: number;
+  /** Initial premium flag. Later changes belong to the admin. */
+  premium?: boolean;
   /** The media `id` used as the quiz cover. */
   cover?: string;
   /** Where the facts come from, for reviewers; never shown to players. */
@@ -438,6 +440,8 @@ export function catalogProblems(
     add('write the title with Western digits, as the app does');
   if (!LANGS.includes(file.lang)) add(`unknown lang ${file.lang}`);
   if (!STATUSES.includes(file.status)) add(`unknown status ${file.status}`);
+  if (file.premium !== undefined && typeof file.premium !== 'boolean')
+    add('premium must be true or false');
   if (file.doc?.format !== file.format) add('doc.format differs from format');
   if ((file.doc as { media?: unknown })?.media)
     add('doc.media comes from media.json; remove it from quiz.json');

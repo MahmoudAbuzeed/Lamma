@@ -1,0 +1,3131 @@
+{
+  "title": "فزّورة القعدة",
+  "description": "مين سرّب النتيجة؟ ومين أكل آخر حتة؟ ركّز في التفصيلة اللي تقلب الإجابة.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "just-for-fun",
+  "subcategory": "riddles",
+  "tags": [
+    "party",
+    "فوازير",
+    "منطق"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 1500,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "اتسرق آخر جناح فراخ. علي قال «بسمة أكلته»، بسمة قالت «مش أنا»، آدم قال «مش أنا». واحد بس صادق والفاعل منهم. مين أكله؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "مستحيل نعرف"
+            },
+            {
+              "id": "q1b",
+              "text": "آدم"
+            },
+            {
+              "id": "q1c",
+              "text": "علي"
+            },
+            {
+              "id": "q1d",
+              "text": "بسمة"
+            }
+          ],
+          "correctOptionId": "q1b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "علي وبسمة عكس بعض، فلازم آدم بيكدب."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "أول واحد يكتب النتيجة حرق الماتش. نور ردّت على ياسر، وياسر كان بيرد على مي، وعمر ردّ على نور. مين بدأ؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "مي"
+            },
+            {
+              "id": "q2b",
+              "text": "ياسر"
+            },
+            {
+              "id": "q2c",
+              "text": "نور"
+            },
+            {
+              "id": "q2d",
+              "text": "عمر"
+            }
+          ],
+          "correctOptionId": "q2a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الرد دايمًا بعد الرسالة اللي بيرد عليها."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "سيف و3 صحاب في سيلفي صف واحد. هدى بين علي ومنى مباشرة، وعلي على الطرف. لو منى تالت واحدة من الشمال، مين أقصى اليمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "سيف"
+            },
+            {
+              "id": "q3b",
+              "text": "علي"
+            },
+            {
+              "id": "q3c",
+              "text": "منى"
+            },
+            {
+              "id": "q3d",
+              "text": "هدى"
+            }
+          ],
+          "correctOptionId": "q3a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "من الشمال علي ثم هدى ثم منى، فاضل سيف."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "تيشيرت بـ200، سعره زاد 10٪ وبعدين نزل 10٪ من الجديد. بقى بكام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "202"
+            },
+            {
+              "id": "q4b",
+              "text": "200"
+            },
+            {
+              "id": "q4c",
+              "text": "196"
+            },
+            {
+              "id": "q4d",
+              "text": "198"
+            }
+          ],
+          "correctOptionId": "q4d"
+        },
+        "difficulty": "EASY",
+        "explanation": "زاد 20 ونزل 22."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "لو رميت زهرين عاديين، أنهي مجموع من دول له أكبر عدد طرق يطلع بيها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "6"
+            },
+            {
+              "id": "q5b",
+              "text": "8"
+            },
+            {
+              "id": "q5c",
+              "text": "9"
+            },
+            {
+              "id": "q5d",
+              "text": "7"
+            }
+          ],
+          "correctOptionId": "q5d"
+        },
+        "difficulty": "HARD",
+        "explanation": "المجموع 7 ليه 6 طرق، لكل رقم في الأول مكمل واحد في التاني."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "صينية بتاخد قطعتين توست في المرة وكل وش ياخد دقيقة. أقل وقت لتحميص 3 قطع على الوشين كام دقيقة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "5"
+            },
+            {
+              "id": "q6b",
+              "text": "4"
+            },
+            {
+              "id": "q6c",
+              "text": "6"
+            },
+            {
+              "id": "q6d",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "q6d"
+        },
+        "difficulty": "EASY",
+        "explanation": "حمّص أولى وتانية، اقلب الأولى وحط التالتة، وبعدها الوش الباقي للتانية والتالتة."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "جروب فيه 6، كل واحد بعت فويس واحد للكل. كل واحد سمع كل الفويسات إلا بتاعه مرة. كام مرة حد سمع فويس؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "15"
+            },
+            {
+              "id": "q7b",
+              "text": "36"
+            },
+            {
+              "id": "q7c",
+              "text": "30"
+            },
+            {
+              "id": "q7d",
+              "text": "25"
+            }
+          ],
+          "correctOptionId": "q7c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل فويس سمعه خمسة."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "لو اللوكيشن على بعد 900 متر، وبتقرّب منه 100 متر كل دقيقة، بعد كام دقيقة هتبقى قطعت ضعف اللي فاضل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "7"
+            },
+            {
+              "id": "q8b",
+              "text": "6"
+            },
+            {
+              "id": "q8c",
+              "text": "4"
+            },
+            {
+              "id": "q8d",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "q8b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "600 وراك و300 قدامك."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "عندك شبكة 3 في 3 مربعات صغيرة. كام مربع إجمالا بكل الأحجام وأضلاعه على الخطوط؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "14"
+            },
+            {
+              "id": "q9b",
+              "text": "15"
+            },
+            {
+              "id": "q9c",
+              "text": "9"
+            },
+            {
+              "id": "q9d",
+              "text": "13"
+            }
+          ],
+          "correctOptionId": "q9a"
+        },
+        "difficulty": "HARD",
+        "explanation": "9 صغار و4 متوسطين وواحد كبير."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "مراية قدّام ساعة بعقارب بيّنت الوقت 2:50. لو المينا من غير أرقام، الحقيقي كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "9:10"
+            },
+            {
+              "id": "q10b",
+              "text": "8:10"
+            },
+            {
+              "id": "q10c",
+              "text": "9:50"
+            },
+            {
+              "id": "q10d",
+              "text": "10:10"
+            }
+          ],
+          "correctOptionId": "q10a"
+        },
+        "difficulty": "HARD",
+        "explanation": "صورة العقارب في المراية بتكمّل الوقت الحقيقي لـ12 ساعة."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "صورة لولد، وراجل معندوش إخوات بيقول «أبو الولد ده هو ابن أبويا». الصورة لمين بالنسبة له؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "ابنه"
+            },
+            {
+              "id": "q11b",
+              "text": "حفيده"
+            },
+            {
+              "id": "q11c",
+              "text": "أبوه"
+            },
+            {
+              "id": "q11d",
+              "text": "هو نفسه"
+            }
+          ],
+          "correctOptionId": "q11a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ابن أبوه الوحيد هو الراجل نفسه، يبقى هو أبو الولد."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "آخر 4 صور عندك سيلفي، إيصال، قطة، منيو بالترتيب من الأقدم. مسحت تاني أحدث صورة. إيه اللي راح؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "المنيو"
+            },
+            {
+              "id": "q12b",
+              "text": "السيلفي"
+            },
+            {
+              "id": "q12c",
+              "text": "الإيصال"
+            },
+            {
+              "id": "q12d",
+              "text": "القطة"
+            }
+          ],
+          "correctOptionId": "q12d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ابدأ العدّ من المنيو."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "عرضين على نفس الجزمة بـ1000. خصم 30٪ أو 20٪ وبعده 10٪ على الجديد. أنهي أوفر وبكام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "الأول بـ20"
+            },
+            {
+              "id": "q13b",
+              "text": "الأول بـ10"
+            },
+            {
+              "id": "q13c",
+              "text": "التاني بـ20"
+            },
+            {
+              "id": "q13d",
+              "text": "الاتنين زي بعض"
+            }
+          ],
+          "correctOptionId": "q13a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الأول 700 والتاني 720."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "طلعت من الدور التاني للخامس في 45 ثانية. بنفس المعدل من التاني للتامن كام ثانية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "120"
+            },
+            {
+              "id": "q14b",
+              "text": "75"
+            },
+            {
+              "id": "q14c",
+              "text": "90"
+            },
+            {
+              "id": "q14d",
+              "text": "105"
+            }
+          ],
+          "correctOptionId": "q14c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الأول 3 أدوار، التاني 6."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "الطباخ عنده 3 أنواع صوص و4 أنواع عيش ونوعين جبنة. لو بنختار واحد من كل نوع، كام سندوتش مختلف؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "9"
+            },
+            {
+              "id": "q15b",
+              "text": "12"
+            },
+            {
+              "id": "q15c",
+              "text": "24"
+            },
+            {
+              "id": "q15d",
+              "text": "18"
+            }
+          ],
+          "correctOptionId": "q15c"
+        },
+        "difficulty": "HARD",
+        "explanation": "لكل عيش 6 تركيبات من الصوص والجبنة."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "6 كوبايات في صف، أول 3 مليانين والباقي فاضي. هتصب محتوى واحدة في غيرها وترجّعها عشان يبقوا بالتبادل. تفضّي أنهي واحدة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "الأولى"
+            },
+            {
+              "id": "q16b",
+              "text": "التالتة"
+            },
+            {
+              "id": "q16c",
+              "text": "الرابعة"
+            },
+            {
+              "id": "q16d",
+              "text": "التانية"
+            }
+          ],
+          "correctOptionId": "q16d"
+        },
+        "difficulty": "HARD",
+        "explanation": "صب التانية في الخامسة ورجّعها مكانها."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "اللي وصل قبل عمر على طول طلب بطاطس. ريم وصلت بعد نور وقبل عمر، ومفيش غيرهم. البطاطس لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "عمر"
+            },
+            {
+              "id": "q17b",
+              "text": "مش معروف"
+            },
+            {
+              "id": "q17c",
+              "text": "نور"
+            },
+            {
+              "id": "q17d",
+              "text": "ريم"
+            }
+          ],
+          "correctOptionId": "q17d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نور ثم ريم ثم عمر."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "فويس صاحبك 6 دقايق. سمعت أول دقيقتين عادي والباقي على سرعة الضعف. ضاع من عمرك كام دقيقة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "6"
+            },
+            {
+              "id": "q18b",
+              "text": "4"
+            },
+            {
+              "id": "q18c",
+              "text": "3"
+            },
+            {
+              "id": "q18d",
+              "text": "5"
+            }
+          ],
+          "correctOptionId": "q18b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أول دقيقتين ومعاهم دقيقتين للأربع الباقيين."
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "الساعة دقّت 4 دقات في 6 ثواني من أول دقة لآخر دقة. بنفس الإيقاع 7 دقات ياخدوا كام ثانية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "9"
+            },
+            {
+              "id": "q19b",
+              "text": "10"
+            },
+            {
+              "id": "q19c",
+              "text": "14"
+            },
+            {
+              "id": "q19d",
+              "text": "12"
+            }
+          ],
+          "correctOptionId": "q19d"
+        },
+        "difficulty": "EASY",
+        "explanation": "بين الأربع دقات 3 فواصل، كل فاصل ثانيتين، وبين السبعة 6 فواصل."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "بطولة خروج مغلوب فيها 23 فريق ومن غير ماتش مركز تالت. عشان يبقى بطل واحد نحتاج كام ماتش؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "21"
+            },
+            {
+              "id": "q20b",
+              "text": "22"
+            },
+            {
+              "id": "q20c",
+              "text": "24"
+            },
+            {
+              "id": "q20d",
+              "text": "23"
+            }
+          ],
+          "correctOptionId": "q20b"
+        },
+        "difficulty": "HARD",
+        "explanation": "كل ماتش بيخرّج فريق واحد ولازم يخرج 22 فريق."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "أنا وإنت معانا 90. لو إدّيتك 15 هيبقى معاك ضعف اللي معايا. أنا معايا كام قبل ما أدّيك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "30"
+            },
+            {
+              "id": "q21b",
+              "text": "40"
+            },
+            {
+              "id": "q21c",
+              "text": "45"
+            },
+            {
+              "id": "q21d",
+              "text": "60"
+            }
+          ],
+          "correctOptionId": "q21c"
+        },
+        "difficulty": "HARD",
+        "explanation": "بعدها معايا 30 ومعاك 60، يبقى قبلها معايا 45."
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "بث الماتش عندك متأخر 40 ثانية وصاحبك متأخر 15 عن الملعب. هيصرخ «جون» قبلك بكام ثانية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "40"
+            },
+            {
+              "id": "q22b",
+              "text": "25"
+            },
+            {
+              "id": "q22c",
+              "text": "15"
+            },
+            {
+              "id": "q22d",
+              "text": "55"
+            }
+          ],
+          "correctOptionId": "q22b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفرق بين التأخيرين هو زمن الحرق."
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "نور وسارة ومها طلبوا لاتيه وشاي وعصير. مها خدت الساقع الوحيد وهو العصير. سارة طلبها من غير لبن. اللاتيه لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "نور"
+            },
+            {
+              "id": "q23b",
+              "text": "مش معروف"
+            },
+            {
+              "id": "q23c",
+              "text": "سارة"
+            },
+            {
+              "id": "q23d",
+              "text": "مها"
+            }
+          ],
+          "correctOptionId": "q23a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مها العصير وسارة الشاي."
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلم بدأ 8:40 ومدته 105 دقايق غير استراحة ربع ساعة. خرجنا من السينما الساعة كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "10:40"
+            },
+            {
+              "id": "q24b",
+              "text": "10:25"
+            },
+            {
+              "id": "q24c",
+              "text": "11:00"
+            },
+            {
+              "id": "q24d",
+              "text": "10:55"
+            }
+          ],
+          "correctOptionId": "q24a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "105 و15 يبقوا ساعتين."
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "شنطة فيها 7 كور حمرا و4 زرقا. أقل عدد تسحبه من غير ما تبص عشان تضمن كورتين زرق؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "9"
+            },
+            {
+              "id": "q25b",
+              "text": "5"
+            },
+            {
+              "id": "q25c",
+              "text": "6"
+            },
+            {
+              "id": "q25d",
+              "text": "8"
+            }
+          ],
+          "correctOptionId": "q25a"
+        },
+        "difficulty": "HARD",
+        "explanation": "ممكن أول 7 يطلعوا حمر، فمحتاج اتنين كمان."
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "فيديو مدته دقيقتين على سرعة مرة ونص. بعد دقيقة حقيقية، فاضل كام ثانية مشاهدة بنفس السرعة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "40"
+            },
+            {
+              "id": "q26b",
+              "text": "20"
+            },
+            {
+              "id": "q26c",
+              "text": "30"
+            },
+            {
+              "id": "q26d",
+              "text": "60"
+            }
+          ],
+          "correctOptionId": "q26b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الدقيقتين بقوا 80 ثانية، خلصنا منهم 60."
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "في البلاي ليست 5 أغاني، كل واحدة اتشغلت مرة وبعدين القائمة اتعادت بنفس الترتيب. الأغنية رقم 18 ترتيبها كام في الأصل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "الرابعة"
+            },
+            {
+              "id": "q27b",
+              "text": "التانية"
+            },
+            {
+              "id": "q27c",
+              "text": "الخامسة"
+            },
+            {
+              "id": "q27d",
+              "text": "التالتة"
+            }
+          ],
+          "correctOptionId": "q27d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بعد 15 أغنية رجعنا لأول القائمة."
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "آدم ويوسف ومروان لعبوا بطولتين. بطل البلايستيشن خسر الدومينو، يوسف كسب الدومينو ومروان خسر الاتنين. مين بطل البلايستيشن؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "آدم"
+            },
+            {
+              "id": "q28b",
+              "text": "مش معروف"
+            },
+            {
+              "id": "q28c",
+              "text": "يوسف"
+            },
+            {
+              "id": "q28d",
+              "text": "مروان"
+            }
+          ],
+          "correctOptionId": "q28a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "يوسف كسب الدومينو ومروان مكسبش حاجة."
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "ساعة ديجيتال بنظام 24 ساعة من 00:00 لحد 23:59. كام مرة الأرقام الأربعة تبقى زي بعض؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "4"
+            },
+            {
+              "id": "q29b",
+              "text": "2"
+            },
+            {
+              "id": "q29c",
+              "text": "6"
+            },
+            {
+              "id": "q29d",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "q29d"
+        },
+        "difficulty": "HARD",
+        "explanation": "بس 00:00 و11:11 و22:22."
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "كوباية مليانة للآخر، فيها تلجة طافية من نفس الميّه. بعد ما تدوب من غير تبخر يحصل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "الميّه تفيض"
+            },
+            {
+              "id": "q30b",
+              "text": "يتوقف على شكل التلجة"
+            },
+            {
+              "id": "q30c",
+              "text": "المنسوب ينزل"
+            },
+            {
+              "id": "q30d",
+              "text": "المنسوب ثابت"
+            }
+          ],
+          "correctOptionId": "q30d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "التلجة الطافية أزاحت وزنها ميّه من الأول."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "في ميتينج، 7 فاتحين كاميرا و5 فاتحين مايك، و3 فاتحين الاتنين. كام شخص فاتح حاجة واحدة بس؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "6"
+            },
+            {
+              "id": "q31b",
+              "text": "8"
+            },
+            {
+              "id": "q31c",
+              "text": "4"
+            },
+            {
+              "id": "q31d",
+              "text": "9"
+            }
+          ],
+          "correctOptionId": "q31a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "4 كاميرا بس واتنين مايك بس."
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "طلبت 3 مشروبات، واحد من كل نوع. الكافيه عنده 4 أنواع. كام مجموعة طلبات مختلفة لو الترتيب مش فارق؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "12"
+            },
+            {
+              "id": "q32b",
+              "text": "4"
+            },
+            {
+              "id": "q32c",
+              "text": "24"
+            },
+            {
+              "id": "q32d",
+              "text": "6"
+            }
+          ],
+          "correctOptionId": "q32b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل اختيار بيتحدد بالمشروب اللي ما طلبتوش."
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "تيم و3 صحاب طلبوا من 4 مطاعم. كل واحد أخد كيس حد تاني. لو سلمى ونور بدّلوا أكياسهم مع بعض بس، كيس عمر راح لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "تيم"
+            },
+            {
+              "id": "q33b",
+              "text": "عمر"
+            },
+            {
+              "id": "q33c",
+              "text": "سلمى"
+            },
+            {
+              "id": "q33d",
+              "text": "نور"
+            }
+          ],
+          "correctOptionId": "q33a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "فضل كيسين لازم يكونوا اتبدلوا برضه."
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "دوري من 6 فرق، كل فريق بيلعب مع كل فريق تاني رايح جاي. كام ماتش في الدوري؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "15"
+            },
+            {
+              "id": "q34b",
+              "text": "30"
+            },
+            {
+              "id": "q34c",
+              "text": "25"
+            },
+            {
+              "id": "q34d",
+              "text": "36"
+            }
+          ],
+          "correctOptionId": "q34b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل فريق له 5 ماتشات على أرضه، فالمجموع 30."
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "واحد قطع بيتزا بـ3 خطوط مستقيمة كاملة من غير ما يحرّك القطع. أكبر عدد حتت كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "7"
+            },
+            {
+              "id": "q35b",
+              "text": "6"
+            },
+            {
+              "id": "q35c",
+              "text": "8"
+            },
+            {
+              "id": "q35d",
+              "text": "9"
+            }
+          ],
+          "correctOptionId": "q35a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الخط التاني يوصلها لـ4، والتالت لو قطع الاتنين في نقط مختلفة يزود 3."
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "الموبايل بيعمل باك أب كل يومين ابتداء من السبت، وبيسألك عن التحديث كل 3 أيام من نفس السبت. هيتلمّوا تاني يوم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "الخميس"
+            },
+            {
+              "id": "q36b",
+              "text": "الأحد"
+            },
+            {
+              "id": "q36c",
+              "text": "السبت"
+            },
+            {
+              "id": "q36d",
+              "text": "الجمعة"
+            }
+          ],
+          "correctOptionId": "q36d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بعد 6 أيام من السبت."
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "إنت و3 صحاب طلبتوا بـ400 والتوصيل 40. كود الخصم شال ربع تمن الأكل بس. كل واحد يدفع كام بالتساوي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "90"
+            },
+            {
+              "id": "q37b",
+              "text": "82.5"
+            },
+            {
+              "id": "q37c",
+              "text": "85"
+            },
+            {
+              "id": "q37d",
+              "text": "80"
+            }
+          ],
+          "correctOptionId": "q37c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "300 بعد الخصم ومعاهم 40 توصيل على أربعة."
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "السواق قال فاضل نص الطريق. بعد 10 كيلو قال فاضل ربعه من المشوار الأصلي. المشوار كله كام كيلو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "30"
+            },
+            {
+              "id": "q38b",
+              "text": "50"
+            },
+            {
+              "id": "q38c",
+              "text": "40"
+            },
+            {
+              "id": "q38d",
+              "text": "20"
+            }
+          ],
+          "correctOptionId": "q38c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "العشرة كيلو ربع الطريق."
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "جبنا 3 سندوتشات وعصير بـ105، وسندوتش وعصير بـ45. العصير بكام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "20"
+            },
+            {
+              "id": "q39b",
+              "text": "15"
+            },
+            {
+              "id": "q39c",
+              "text": "25"
+            },
+            {
+              "id": "q39d",
+              "text": "30"
+            }
+          ],
+          "correctOptionId": "q39b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفرق 60 تمن سندوتشين، فالواحد بـ30."
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "3 علب لافتاتهم تفاح بس وبرتقال بس والاتنين سوا، وكل اللافتات غلط. تسحب ثمرة من أنهي لافتة عشان تعرف التلاتة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "التفاح بس"
+            },
+            {
+              "id": "q40b",
+              "text": "المشكل"
+            },
+            {
+              "id": "q40c",
+              "text": "أي واحدة"
+            },
+            {
+              "id": "q40d",
+              "text": "البرتقال بس"
+            }
+          ],
+          "correctOptionId": "q40b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المشكل أكيد فيه نوع واحد، ومعرفة النوع بتجبر مكان العلبتين."
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "الموبايل قدّم ساعتك 10 دقايق بالغلط. التاكسي بييجي 8:15 حقيقي، وشاشتك بتقول 8:20. فاضل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "15 دقيقة"
+            },
+            {
+              "id": "q41b",
+              "text": "فات 5 دقايق"
+            },
+            {
+              "id": "q41c",
+              "text": "5 دقايق"
+            },
+            {
+              "id": "q41d",
+              "text": "فات ربع ساعة"
+            }
+          ],
+          "correctOptionId": "q41c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الساعة الحقيقية لسه 8:10."
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "6 صحاب اتفقوا يعزموا واحد منهم. الفاتورة 600 واللي هيدفعوا متساويين. نصيب كل دافع زاد كام عن القسمة على الستة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "20"
+            },
+            {
+              "id": "q42b",
+              "text": "120"
+            },
+            {
+              "id": "q42c",
+              "text": "25"
+            },
+            {
+              "id": "q42d",
+              "text": "100"
+            }
+          ],
+          "correctOptionId": "q42a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بدل 100 بقى 120."
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "لعبة طاولة على الموبايل، الزهرين مجموعهم 9. أنهي رقم مستحيل يبقى على واحد منهم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "2"
+            },
+            {
+              "id": "q43b",
+              "text": "5"
+            },
+            {
+              "id": "q43c",
+              "text": "4"
+            },
+            {
+              "id": "q43d",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "q43a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مع الاتنين محتاج 7 والزهر آخره 6."
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "على ترابيزة مدوّرة فيها 10 كراسي مرقّمين بالترتيب من 1 لـ10، مين قصاد كرسي 8؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "5"
+            },
+            {
+              "id": "q44b",
+              "text": "4"
+            },
+            {
+              "id": "q44c",
+              "text": "3"
+            },
+            {
+              "id": "q44d",
+              "text": "2"
+            }
+          ],
+          "correctOptionId": "q44c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بنمشي 5 كراسي ونكمّل من 1 بعد 10."
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "في الضلمة عندك شرابات أسود وأبيض وكحلي. تسحب كام فردة على الأقل عشان تضمن اتنين نفس اللون؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "3"
+            },
+            {
+              "id": "q45b",
+              "text": "6"
+            },
+            {
+              "id": "q45c",
+              "text": "4"
+            },
+            {
+              "id": "q45d",
+              "text": "5"
+            }
+          ],
+          "correctOptionId": "q45c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أسوأ احتمال أول تلات فرد كل واحدة لون، الرابعة لازم تكرر."
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "باسورد الواي فاي آخره يومين ورا بعض من الشهر، مجموعهم 31. أنهي يوم هو التاني؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "17"
+            },
+            {
+              "id": "q46b",
+              "text": "16"
+            },
+            {
+              "id": "q46c",
+              "text": "14"
+            },
+            {
+              "id": "q46d",
+              "text": "15"
+            }
+          ],
+          "correctOptionId": "q46b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "15 وبعده 16."
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "مطعم بياخد 10٪ خدمة وبعدين 10٪ ضريبة على الإجمالي بالخدمة. طلب بـ100. الفاتورة كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "110"
+            },
+            {
+              "id": "q47b",
+              "text": "121"
+            },
+            {
+              "id": "q47c",
+              "text": "120"
+            },
+            {
+              "id": "q47d",
+              "text": "122"
+            }
+          ],
+          "correctOptionId": "q47b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الضريبة على 110 يعني 11."
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "على باب السينما 10 أشخاص، كل اتنين بتذكرة دبل. لو واحد مشي قبل الشراء والباقي مصممين على دبل بس، كام تذكرة دبل تكفي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "6"
+            },
+            {
+              "id": "q48b",
+              "text": "4"
+            },
+            {
+              "id": "q48c",
+              "text": "5"
+            },
+            {
+              "id": "q48d",
+              "text": "9"
+            }
+          ],
+          "correctOptionId": "q48c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "التاسع هياخد تذكرة فيها مكان فاضي."
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "علبة بسكويت مليانة وزنها كيلو، ولما أكلت نص البسكويت بقت 560 جرام. العلبة فاضية كام جرام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "60"
+            },
+            {
+              "id": "q49b",
+              "text": "120"
+            },
+            {
+              "id": "q49c",
+              "text": "110"
+            },
+            {
+              "id": "q49d",
+              "text": "140"
+            }
+          ],
+          "correctOptionId": "q49b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نص البسكويت 440، كله 880، والباقي للعلبة."
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "في بيت 5 إخوات ولاد وكل واحد له أخت واحدة بس، وكلهم من نفس الأب والأم. كام طفل في البيت؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "8"
+            },
+            {
+              "id": "q50b",
+              "text": "10"
+            },
+            {
+              "id": "q50c",
+              "text": "7"
+            },
+            {
+              "id": "q50d",
+              "text": "6"
+            }
+          ],
+          "correctOptionId": "q50d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نفس البنت أخت الخمسة."
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "بتبعت ميم لاتنين، وكل واحد فيهم بعته لاتنين جداد مختلفين. كام شخص شاف الميم معاك لو الكل فتحه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "7"
+            },
+            {
+              "id": "q51b",
+              "text": "6"
+            },
+            {
+              "id": "q51c",
+              "text": "5"
+            },
+            {
+              "id": "q51d",
+              "text": "8"
+            }
+          ],
+          "correctOptionId": "q51a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "إنت واتنين وأربعة."
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "فيه 3 بيتزات متساوية لستة. اتنين مشيوا قبل الأكل. نصيب الواحد زاد قد إيه من بيتزا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "نص"
+            },
+            {
+              "id": "q52b",
+              "text": "تمن"
+            },
+            {
+              "id": "q52c",
+              "text": "ربع"
+            },
+            {
+              "id": "q52d",
+              "text": "تلت"
+            }
+          ],
+          "correctOptionId": "q52c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "من نص بيتزا لتلات أرباع."
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "الأوردر وصل بعد 40 دقيقة. أول ربع الوقت تحضير وآخر نصه توصيل، والباقي السواق مستني. استنى كام دقيقة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "15"
+            },
+            {
+              "id": "q53b",
+              "text": "20"
+            },
+            {
+              "id": "q53c",
+              "text": "10"
+            },
+            {
+              "id": "q53d",
+              "text": "30"
+            }
+          ],
+          "correctOptionId": "q53c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شيل 10 تحضير و20 توصيل من الأربعين."
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "أول إمبارح كان اليوم اللي بعد التلات. بعد بكرة يبقى إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "الاثنين"
+            },
+            {
+              "id": "q54b",
+              "text": "الأحد"
+            },
+            {
+              "id": "q54c",
+              "text": "الجمعة"
+            },
+            {
+              "id": "q54d",
+              "text": "السبت"
+            }
+          ],
+          "correctOptionId": "q54b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أول إمبارح أربع، النهارده جمعة، وبعد بكرة حد."
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "كافيه بيقول اشتري 3 وخد الرابعة هدية. لو محتاجين 18 كوباية بنفس السعر، ندفع تمن كام واحدة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "12"
+            },
+            {
+              "id": "q55b",
+              "text": "13"
+            },
+            {
+              "id": "q55c",
+              "text": "15"
+            },
+            {
+              "id": "q55d",
+              "text": "14"
+            }
+          ],
+          "correctOptionId": "q55d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "4 مجموعات بأربع هدايا، وكوبايتين لوحدهم."
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "ريل 15 ثانية شغال لووب. بعد 53 ثانية من البداية وإنت بتدوّر على صاحبك في الكادر، فات كام ثانية من اللفّة الحالية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "13"
+            },
+            {
+              "id": "q56b",
+              "text": "5"
+            },
+            {
+              "id": "q56c",
+              "text": "8"
+            },
+            {
+              "id": "q56d",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "q56c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "3 لفات خدوا 45 ثانية وفات 8 من الرابعة."
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "سلمى دفعت 200 وعمر دفع 100. فيهم 60 طلب خاص بسلمى والباقي بالنص. عمر يرجّع لها كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "50"
+            },
+            {
+              "id": "q57b",
+              "text": "20"
+            },
+            {
+              "id": "q57c",
+              "text": "40"
+            },
+            {
+              "id": "q57d",
+              "text": "30"
+            }
+          ],
+          "correctOptionId": "q57b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نص المشترك 120، عمر دفع 100 بس."
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "بطولة فيفا 8 لاعيبة خروج مغلوب. إنت رفعت الكاس ومفيش إعفاءات. لعبت كام ماتش بنفسك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "3"
+            },
+            {
+              "id": "q58b",
+              "text": "5"
+            },
+            {
+              "id": "q58c",
+              "text": "7"
+            },
+            {
+              "id": "q58d",
+              "text": "4"
+            }
+          ],
+          "correctOptionId": "q58a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ربع نهائي ونص نهائي ونهائي."
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "رميت سهم على هدف أرقامه 3 و5 و8، كل رمية بتصيب رقم. أنهي مجموع مستحيل من رميتين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "12"
+            },
+            {
+              "id": "q59b",
+              "text": "11"
+            },
+            {
+              "id": "q59c",
+              "text": "13"
+            },
+            {
+              "id": "q59d",
+              "text": "10"
+            }
+          ],
+          "correctOptionId": "q59a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الممكن 6 و8 و10 و11 و13 و16."
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "منى سابعة من قدام وتاسعة من ورا. الطابور كله كام شخص؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "14"
+            },
+            {
+              "id": "q60b",
+              "text": "17"
+            },
+            {
+              "id": "q60c",
+              "text": "16"
+            },
+            {
+              "id": "q60d",
+              "text": "15"
+            }
+          ],
+          "correctOptionId": "q60d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لو جمعت المركزين هتحسب منى مرتين."
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "عمر مع 3 صحاب على ترابيزة مربعة. مها قصاد ملك وعلي على يمين ملك. لو كل واحد على ضلع، مين قصاد علي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "مها"
+            },
+            {
+              "id": "q61b",
+              "text": "عمر"
+            },
+            {
+              "id": "q61c",
+              "text": "ملك"
+            },
+            {
+              "id": "q61d",
+              "text": "مش معروف"
+            }
+          ],
+          "correctOptionId": "q61b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أول اتنين قصاد بعض، والاتنين الباقيين قصاد بعض."
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "اتنين بيتخانقوا على آخر حتة. من بيتزا 8 قطع أكل علي ضعف مها، وسيف قدّ مها، ومها أكلت واحدة. فاضل كام فعلًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "3"
+            },
+            {
+              "id": "q62b",
+              "text": "1"
+            },
+            {
+              "id": "q62c",
+              "text": "2"
+            },
+            {
+              "id": "q62d",
+              "text": "4"
+            }
+          ],
+          "correctOptionId": "q62d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "علي أكل اتنين ومها وسيف واحدة لكل واحد."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "في شنطة عشوائية 4 شرابات سود و4 بيض. أقل كام تسحب عشان تضمن زوج من كل لون؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "6"
+            },
+            {
+              "id": "q63b",
+              "text": "4"
+            },
+            {
+              "id": "q63c",
+              "text": "7"
+            },
+            {
+              "id": "q63d",
+              "text": "5"
+            }
+          ],
+          "correctOptionId": "q63a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ممكن أول أربعة يطلعوا نفس اللون، بعدها اتنين من التاني."
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "كل 5 أغطية إزازات بعصير هدية بغطا جديد. اشتريت 21 إزازة وشربتهم وبدّلت لآخر فرصة، شربت كام واحدة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "27"
+            },
+            {
+              "id": "q64b",
+              "text": "25"
+            },
+            {
+              "id": "q64c",
+              "text": "26"
+            },
+            {
+              "id": "q64d",
+              "text": "24"
+            }
+          ],
+          "correctOptionId": "q64c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أول تبديل يديك 4، ومع الغطا الفاضل تاخد الخامسة."
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "الموبايل فضي 20 نقطة مئوية في نص ساعة فيديو. بدأت على 70٪. بنفس المعدل هتشوف 10٪ بعد كام دقيقة من البداية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "75"
+            },
+            {
+              "id": "q65b",
+              "text": "60"
+            },
+            {
+              "id": "q65c",
+              "text": "90"
+            },
+            {
+              "id": "q65d",
+              "text": "105"
+            }
+          ],
+          "correctOptionId": "q65c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "60 نقطة فرق، يعني 3 أنصاف ساعة."
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "أوضة فيها 5 أشخاص، كل واحد سلّم مرة على كل واحد غيره. فيه كام سلام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "25"
+            },
+            {
+              "id": "q66b",
+              "text": "15"
+            },
+            {
+              "id": "q66c",
+              "text": "10"
+            },
+            {
+              "id": "q66d",
+              "text": "20"
+            }
+          ],
+          "correctOptionId": "q66c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل واحد سلّم 4 مرات، وكل سلام بين اتنين فاتحسب مرتين."
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "المنيو بيقول «وفر 25٪» أو «خد 30 جنيه خصم». عند فاتورة كام يبقوا نفس الحاجة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "120"
+            },
+            {
+              "id": "q67b",
+              "text": "150"
+            },
+            {
+              "id": "q67c",
+              "text": "100"
+            },
+            {
+              "id": "q67d",
+              "text": "90"
+            }
+          ],
+          "correctOptionId": "q67a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "التلاتين ربع 120."
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "5 صحاب قاعدين دايرة. كل نقلة الكل بيمرّر موبايل للي على يمينه. بعد كام نقلة كل واحد هيمسك موبايله الأصلي لأول مرة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "5"
+            },
+            {
+              "id": "q68b",
+              "text": "10"
+            },
+            {
+              "id": "q68c",
+              "text": "4"
+            },
+            {
+              "id": "q68d",
+              "text": "6"
+            }
+          ],
+          "correctOptionId": "q68a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لفة كاملة حوالين خمس أماكن."
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "علي وزين في فريقين مختلفين. سيف مش مع زين ونور مش مع علي. لو فريقين بس، مين مع نور؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "زين"
+            },
+            {
+              "id": "q69b",
+              "text": "علي"
+            },
+            {
+              "id": "q69c",
+              "text": "سيف"
+            },
+            {
+              "id": "q69d",
+              "text": "ولا حد"
+            }
+          ],
+          "correctOptionId": "q69a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سيف مع علي، ونور في الفريق التاني."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "صورة عليها 20 لايك. 5 شالوا اللايك، منهم 3 رجّعوه، وجم 4 جداد. العداد وقف على كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "26"
+            },
+            {
+              "id": "q70b",
+              "text": "22"
+            },
+            {
+              "id": "q70c",
+              "text": "24"
+            },
+            {
+              "id": "q70d",
+              "text": "18"
+            }
+          ],
+          "correctOptionId": "q70b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "خسرنا اتنين من القدام وزدنا أربعة."
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "ميني باص الرحلة بنقسمه بالتساوي. 5 كانوا هيدفعوا 120 لكل واحد. سادس اتشجّع وجه. كل واحد وفّر كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "20"
+            },
+            {
+              "id": "q71b",
+              "text": "15"
+            },
+            {
+              "id": "q71c",
+              "text": "30"
+            },
+            {
+              "id": "q71d",
+              "text": "24"
+            }
+          ],
+          "correctOptionId": "q71a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الـ600 على ستة بدل خمسة."
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "خدنا صورة كل 5 دقايق من أول القعدة لحد ما مشينا بعد نص ساعة، وفيه صورة أول ما وصلنا وواحدة وإحنا ماشيين. كام صورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "6"
+            },
+            {
+              "id": "q72b",
+              "text": "5"
+            },
+            {
+              "id": "q72c",
+              "text": "7"
+            },
+            {
+              "id": "q72d",
+              "text": "8"
+            }
+          ],
+          "correctOptionId": "q72c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البداية وبعدها 6 فواصل."
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "العربية شالت 4 ركاب. الشلة 13 والسواق مش محسوب. لو لازم يرجع ياخد الباقي، هيرجع لهم كام مرة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "4"
+            },
+            {
+              "id": "q73b",
+              "text": "3"
+            },
+            {
+              "id": "q73c",
+              "text": "2"
+            },
+            {
+              "id": "q73d",
+              "text": "5"
+            }
+          ],
+          "correctOptionId": "q73b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "4 مشاوير رايح، من غير رجوع بعد الرابع."
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "كريم قال «كلنا بنكدب دلوقتي». لو مفيش غيره هو وسيف اللي اتكلموا وكل واحد قال جملة، مين فيهم صادق؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "كريم بس"
+            },
+            {
+              "id": "q74b",
+              "text": "سيف بس"
+            },
+            {
+              "id": "q74c",
+              "text": "ولا واحد"
+            },
+            {
+              "id": "q74d",
+              "text": "الاتنين"
+            }
+          ],
+          "correctOptionId": "q74b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لو كريم صادق يكون بيكدب. يبقى كداب وسيف لازم يكون صادق."
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "شاحن واحد، موبايلك محتاج 20 دقيقة وموبايل صاحبك 35. بدأتوا 7:40 وبدلتوا فورًا. هتخلصوا إمتى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "8:45"
+            },
+            {
+              "id": "q75b",
+              "text": "8:15"
+            },
+            {
+              "id": "q75c",
+              "text": "8:35"
+            },
+            {
+              "id": "q75d",
+              "text": "8:25"
+            }
+          ],
+          "correctOptionId": "q75c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الاتنين محتاجين 55 دقيقة ورا بعض."
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "أربع صحاب كل واحد لازم يبقى في صورة مع كل واحد تاني لوحدهم. كام صورة مختلفة من غير ما نكرر ثنائي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "6"
+            },
+            {
+              "id": "q76b",
+              "text": "12"
+            },
+            {
+              "id": "q76c",
+              "text": "4"
+            },
+            {
+              "id": "q76d",
+              "text": "8"
+            }
+          ],
+          "correctOptionId": "q76a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الأول مع تلاتة، والتاني مع اتنين جداد، وآخر اتنين سوا."
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "أحمد كان في نص طابور مكوّن من 11. لما اللي قدامه كلهم دخلوا السينما واتنين من آخر الصف مشيوا، بقوا كام معاه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "5"
+            },
+            {
+              "id": "q77b",
+              "text": "6"
+            },
+            {
+              "id": "q77c",
+              "text": "4"
+            },
+            {
+              "id": "q77d",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "q77c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان وراه 5، فاضل منهم 3 وهو الرابع."
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "خصم 30٪ بحد أقصى 50 جنيه. طلبك بـ300 والتوصيل ببلاش. إيه اللي هيتخصم من الكارت؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "270"
+            },
+            {
+              "id": "q78b",
+              "text": "250"
+            },
+            {
+              "id": "q78c",
+              "text": "260"
+            },
+            {
+              "id": "q78d",
+              "text": "210"
+            }
+          ],
+          "correctOptionId": "q78b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الـ90 خصم وقفوا عند السقف، 50."
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "واحدة من 3 علب فيها التورتة. على الأولى «هنا»، والتانية «في الأولى»، والتالتة «مش هنا». لو واحدة بس صح، نفتح أنهي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "علبة 3"
+            },
+            {
+              "id": "q79b",
+              "text": "علبة 2"
+            },
+            {
+              "id": "q79c",
+              "text": "المعلومات ناقصة"
+            },
+            {
+              "id": "q79d",
+              "text": "علبة 1"
+            }
+          ],
+          "correctOptionId": "q79b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أول جملتين زي بعض فلازم غلط، والتالتة بتستبعد نفسها."
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "عندك 8 سكرين شوت، كل واحدة مكررة مرتين زيادة. مسحت النسخ الزيادة بس من الـ24. مسحت كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "16"
+            },
+            {
+              "id": "q80b",
+              "text": "8"
+            },
+            {
+              "id": "q80c",
+              "text": "18"
+            },
+            {
+              "id": "q80d",
+              "text": "12"
+            }
+          ],
+          "correctOptionId": "q80a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل صورة اتشال لها نسختين."
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "على رف 9 كوبايات. كل يوم بناخد التالتة من الشمال من اللي فاضلين. في تالت يوم هناخد رقم كام من الترتيب الأصلي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "5"
+            },
+            {
+              "id": "q81b",
+              "text": "6"
+            },
+            {
+              "id": "q81c",
+              "text": "9"
+            },
+            {
+              "id": "q81d",
+              "text": "7"
+            }
+          ],
+          "correctOptionId": "q81a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أول اتنين مكانهم ثابت، والباقي بيتحرك شمال."
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "أسانسير بيقف في الأدوار الزوجية بس. إنت في الأرضي وعايز الدور 7 بأقل سلالم. كام دور مختلف ممكن تنزل فيه من الأسانسير؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "4"
+            },
+            {
+              "id": "q82b",
+              "text": "3"
+            },
+            {
+              "id": "q82c",
+              "text": "2"
+            },
+            {
+              "id": "q82d",
+              "text": "1"
+            }
+          ],
+          "correctOptionId": "q82c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اطلع من السادس أو انزل من التامن."
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "عرض «التاني بنص التمن» على الأرخص في كل جوز. طلبنا برجر بـ180 وبرجر بـ120. وفّرنا كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "60"
+            },
+            {
+              "id": "q83b",
+              "text": "75"
+            },
+            {
+              "id": "q83c",
+              "text": "90"
+            },
+            {
+              "id": "q83d",
+              "text": "120"
+            }
+          ],
+          "correctOptionId": "q83a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الخصم بيتحسب على الـ120 بس."
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "ندى رفعت ستوري قبل مي وبعد ملك، ورنا قبل ملك. مين نزلت الستوري قبل الأخيرة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "ملك"
+            },
+            {
+              "id": "q84b",
+              "text": "رنا"
+            },
+            {
+              "id": "q84c",
+              "text": "مي"
+            },
+            {
+              "id": "q84d",
+              "text": "ندى"
+            }
+          ],
+          "correctOptionId": "q84d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الترتيب رنا، ملك، ندى، مي."
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "خدت سيلفي في مراية، والكاميرا قلبت الصورة يمين وشمال مرة كمان. كتابة التيشيرت هتبان إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "دايرة ربع لفة"
+            },
+            {
+              "id": "q85b",
+              "text": "معكوسة"
+            },
+            {
+              "id": "q85c",
+              "text": "مقلوبة فوق لتحت"
+            },
+            {
+              "id": "q85d",
+              "text": "عادية"
+            }
+          ],
+          "correctOptionId": "q85d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قلبتين متتاليتين على نفس المحور بيلغوا بعض."
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "كرسي السينما رقم 12. الصف بدأ برقم 5 وانتهى برقم 19. كام كرسي على شمالك لو الأرقام بتزيد ناحية اليمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "8"
+            },
+            {
+              "id": "q86b",
+              "text": "6"
+            },
+            {
+              "id": "q86c",
+              "text": "7"
+            },
+            {
+              "id": "q86d",
+              "text": "12"
+            }
+          ],
+          "correctOptionId": "q86c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "من 5 لـ11 سبع كراسي."
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "كافيه بيدي ختم مع كل قهوة مدفوعة وبعد 5 أختام قهوة هدية. بدأت بختمين وطلبت 4. أقل كام واحدة تدفع تمنها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "4"
+            },
+            {
+              "id": "q87b",
+              "text": "3"
+            },
+            {
+              "id": "q87c",
+              "text": "2"
+            },
+            {
+              "id": "q87d",
+              "text": "1"
+            }
+          ],
+          "correctOptionId": "q87b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "تلات أختام كمان والرابعة هدية."
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "بنتفرج على مسلسل من 10 حلقات. كل ليلة حلقتين والجمعة إجازة. لو بدأنا التلات هنحرق النهاية يوم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "السبت"
+            },
+            {
+              "id": "q88b",
+              "text": "الاتنين"
+            },
+            {
+              "id": "q88c",
+              "text": "الجمعة"
+            },
+            {
+              "id": "q88d",
+              "text": "الأحد"
+            }
+          ],
+          "correctOptionId": "q88d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "تلات وأربع وخميس وسبت وحد."
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلم في البيت وسهرة برّه وكورة في 3 أيام ورا بعض. الكورة قبل الخروجة، والفيلم مش أول ولا آخر يوم. إيه اللي بعد الفيلم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "يوم راحة"
+            },
+            {
+              "id": "q89b",
+              "text": "مفيش حاجة"
+            },
+            {
+              "id": "q89c",
+              "text": "ماتش كورة"
+            },
+            {
+              "id": "q89d",
+              "text": "الخروج بالليل"
+            }
+          ],
+          "correctOptionId": "q89d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفيلم في النص والكورة قبل السهرة."
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "الستوري بتختفي بعد 24 ساعة. نزلت الجمعة 10 بليل واتفرجت عليها السبت 8 الصبح. فاضل لها كام ساعة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "14"
+            },
+            {
+              "id": "q90b",
+              "text": "12"
+            },
+            {
+              "id": "q90c",
+              "text": "16"
+            },
+            {
+              "id": "q90d",
+              "text": "10"
+            }
+          ],
+          "correctOptionId": "q90a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عدّى ساعتين قبل نص الليل و8 بعده."
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "تلاتة عايزين يقعدوا جنب بعض في 3 كراسي. كريم مصرّ يقعد على طرف. كام ترتيب ينفع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "4"
+            },
+            {
+              "id": "q91b",
+              "text": "2"
+            },
+            {
+              "id": "q91c",
+              "text": "6"
+            },
+            {
+              "id": "q91d",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "q91a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "طرفين لكريم، وفي كل مرة الاتنين الباقيين ممكن يبدّلوا."
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "كل 4 ساندوتشات مدفوعين معاهم واحد هدية. لو عايزين 12 بالظبط، أقل عدد نحاسب عليه كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "10"
+            },
+            {
+              "id": "q92b",
+              "text": "11"
+            },
+            {
+              "id": "q92c",
+              "text": "8"
+            },
+            {
+              "id": "q92d",
+              "text": "9"
+            }
+          ],
+          "correctOptionId": "q92a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "العشرة معاهم اتنين هدية، التسعة يوصلوك لـ11 بس."
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "في طابور الفشار، كنت الرابع. اتنين قدامك مشيوا وواحد دخل قدامك. بقيت الكام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "التالت"
+            },
+            {
+              "id": "q93b",
+              "text": "الخامس"
+            },
+            {
+              "id": "q93c",
+              "text": "التاني"
+            },
+            {
+              "id": "q93d",
+              "text": "الرابع"
+            }
+          ],
+          "correctOptionId": "q93a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كانوا تلاتة قدامك وبقوا اتنين."
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "في مكالمة فيديو نهى شايفة 5 غيرها، وكل واحد فاتح لوحده. اتنين قفلوا وواحد منهم رجع باسم تاني. بقوا كام شخص؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "4"
+            },
+            {
+              "id": "q94b",
+              "text": "7"
+            },
+            {
+              "id": "q94c",
+              "text": "6"
+            },
+            {
+              "id": "q94d",
+              "text": "5"
+            }
+          ],
+          "correctOptionId": "q94d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بدأنا بستة بما فيهم نهى، وغاب واحد بس في الآخر."
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "في مسابقة معلومات 3 نقط للصح وناقص نقطة للغلط. جاوبنا 5 وجبنا 7. كام غلطة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "2"
+            },
+            {
+              "id": "q95b",
+              "text": "3"
+            },
+            {
+              "id": "q95c",
+              "text": "1"
+            },
+            {
+              "id": "q95d",
+              "text": "4"
+            }
+          ],
+          "correctOptionId": "q95a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "3 صح بتسعة ناقص غلطتين."
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "ريم دفعت 300 لعشا 3، ونور دفعت 60 للمواصلات للكل، ومي ولا حاجة. لو بالتساوي، نور لسه المفروض تدفع كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "60"
+            },
+            {
+              "id": "q96b",
+              "text": "40"
+            },
+            {
+              "id": "q96c",
+              "text": "120"
+            },
+            {
+              "id": "q96d",
+              "text": "80"
+            }
+          ],
+          "correctOptionId": "q96a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نصيبها 120 دفعت نصه."
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "كل اللي شافوا الحلقة ضحكوا، وبعض اللي ضحكوا ناموا. مين أكيد ما شافش الحلقة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "اللي فضل صاحي"
+            },
+            {
+              "id": "q97b",
+              "text": "اللي نام"
+            },
+            {
+              "id": "q97c",
+              "text": "اللي ضحك"
+            },
+            {
+              "id": "q97d",
+              "text": "اللي ما ضحكش"
+            }
+          ],
+          "correctOptionId": "q97d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الضحك شرط للي اتفرج، النوم مش شرط."
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "في ضربات ترجيح، كل فريق سدّد 3 مرات. أنهي نتيجة تنهي الترجيح ساعتها من غير ركلة رابعة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "3-0"
+            },
+            {
+              "id": "q98b",
+              "text": "3-1"
+            },
+            {
+              "id": "q98c",
+              "text": "2-0"
+            },
+            {
+              "id": "q98d",
+              "text": "2-1"
+            }
+          ],
+          "correctOptionId": "q98a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللي متأخر بـ3 فاضل له محاولتين."
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "معاك 3 تيشيرتات وشورتين. تيشيرت واحد مش بيليق غير على شورت واحد، والباقي كله ينفع. كام طقم مقبول؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "4"
+            },
+            {
+              "id": "q99b",
+              "text": "5"
+            },
+            {
+              "id": "q99c",
+              "text": "3"
+            },
+            {
+              "id": "q99d",
+              "text": "6"
+            }
+          ],
+          "correctOptionId": "q99b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شيل طقم واحد من ستة."
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "عندك 3 شواحن، واحد بس بايظ، وموبايل مضمون. في أسوأ حالة كام تجربة تكفي تحدد البايظ؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "2"
+            },
+            {
+              "id": "q100b",
+              "text": "3"
+            },
+            {
+              "id": "q100c",
+              "text": "4"
+            },
+            {
+              "id": "q100d",
+              "text": "1"
+            }
+          ],
+          "correctOptionId": "q100a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لو أول اتنين شغالين يبقى التالت بايظ من غير تجربة."
+      }
+    ]
+  }
+}

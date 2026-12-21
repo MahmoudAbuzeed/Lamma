@@ -1,0 +1,3075 @@
+{
+  "title": "حزّر بالإيموجي",
+  "description": "فكّ المشهد من الإيموجي. ركّز في اللي حصل، مش بس اسم الفيلم أو اللعبة.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "just-for-fun",
+  "subcategory": "emoji",
+  "tags": [
+    "party",
+    "إيموجي",
+    "فوازير"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 1500,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏨💸🚕🎮"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "موضوع عائلي"
+            },
+            {
+              "id": "q1b",
+              "text": "اللعبة 5"
+            },
+            {
+              "id": "q1c",
+              "text": "ديبو"
+            },
+            {
+              "id": "q1d",
+              "text": "أشغال شقة جدًا"
+            }
+          ],
+          "correctOptionId": "q1b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وسيم مدير الفندق اتزنق لدرجة إنه اشتغل سواق."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👩‍👧‍👦🎒🎓🤫"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "بالطو"
+            },
+            {
+              "id": "q2b",
+              "text": "عايشة الدور"
+            },
+            {
+              "id": "q2c",
+              "text": "كامل العدد"
+            },
+            {
+              "id": "q2d",
+              "text": "ميد تيرم"
+            }
+          ],
+          "correctOptionId": "q2b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الأم عايشة دخلت الجامعة بهوية بنت أختها."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👶👶➕👶👶🎙️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "موضوع عائلي"
+            },
+            {
+              "id": "q3b",
+              "text": "أشغال شقة جدًا"
+            },
+            {
+              "id": "q3c",
+              "text": "إخواتي"
+            },
+            {
+              "id": "q3d",
+              "text": "بابا جه"
+            }
+          ],
+          "correctOptionId": "q3b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ياسمين المذيعة وتوأمين مرتين."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🌰🍋🌶️🍅🥤"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "شوربة عدس"
+            },
+            {
+              "id": "q4b",
+              "text": "سحلب"
+            },
+            {
+              "id": "q4c",
+              "text": "سوبيا"
+            },
+            {
+              "id": "q4d",
+              "text": "حمص الشام"
+            }
+          ],
+          "correctOptionId": "q4d"
+        },
+        "difficulty": "HARD",
+        "explanation": "بيتقال له كمان حلبسة."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🐼🧸🏭🇪🇬"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "بنك الحظ"
+            },
+            {
+              "id": "q5b",
+              "text": "طير إنت"
+            },
+            {
+              "id": "q5c",
+              "text": "لا تراجع ولا استسلام"
+            },
+            {
+              "id": "q5d",
+              "text": "صنع في مصر"
+            }
+          ],
+          "correctOptionId": "q5d"
+        },
+        "difficulty": "EASY",
+        "explanation": "دبدوب باندا بيبدّل حياته مع صاحب محل لعب."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👬👮‍♂️🎭🎉"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "الحريفة"
+            },
+            {
+              "id": "q6b",
+              "text": "بنك الحظ"
+            },
+            {
+              "id": "q6c",
+              "text": "البدلة"
+            },
+            {
+              "id": "q6d",
+              "text": "نادي الرجال السري"
+            }
+          ],
+          "correctOptionId": "q6c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👨‍🏫🎭🏦💶🇪🇸"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "لوپين"
+            },
+            {
+              "id": "q7b",
+              "text": "بريزون بريك"
+            },
+            {
+              "id": "q7c",
+              "text": "شيرلوك"
+            },
+            {
+              "id": "q7d",
+              "text": "لا كاسا دي بابيل"
+            }
+          ],
+          "correctOptionId": "q7d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أسامي أفراد العصابة مستعارة من مدن."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🫘🏃🚪👑"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "أمونج أس"
+            },
+            {
+              "id": "q8b",
+              "text": "فول جايز"
+            },
+            {
+              "id": "q8c",
+              "text": "ماينكرافت"
+            },
+            {
+              "id": "q8d",
+              "text": "روكت ليج"
+            }
+          ],
+          "correctOptionId": "q8b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🧱🟡⚫🇩🇪"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "بايرن ميونخ"
+            },
+            {
+              "id": "q9b",
+              "text": "فولفسبورج"
+            },
+            {
+              "id": "q9c",
+              "text": "بوروسيا دورتموند"
+            },
+            {
+              "id": "q9d",
+              "text": "باير ليفركوزن"
+            }
+          ],
+          "correctOptionId": "q9c"
+        },
+        "difficulty": "HARD",
+        "explanation": "مدرج الجمهور الجنوبي مشهور بلقب الحائط الأصفر."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🥩🍚🥛🇯🇴"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "منسف"
+            },
+            {
+              "id": "q10b",
+              "text": "كبسة"
+            },
+            {
+              "id": "q10c",
+              "text": "مقلوبة"
+            },
+            {
+              "id": "q10d",
+              "text": "مندي"
+            }
+          ],
+          "correctOptionId": "q10a"
+        },
+        "difficulty": "HARD",
+        "explanation": "اللبن الجميد بيميّز الطبق ده."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏫🔄🏫⚽🏆"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "العالمي"
+            },
+            {
+              "id": "q11b",
+              "text": "الزمهلاوية"
+            },
+            {
+              "id": "q11c",
+              "text": "الحريفة"
+            },
+            {
+              "id": "q11d",
+              "text": "كابتن مصر"
+            }
+          ],
+          "correctOptionId": "q11c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👬👨‍🦰🏘️🇺🇸"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "بدل الحدوتة تلاتة"
+            },
+            {
+              "id": "q12b",
+              "text": "نيللي وشريهان"
+            },
+            {
+              "id": "q12c",
+              "text": "الكبير أوي"
+            },
+            {
+              "id": "q12d",
+              "text": "اللعبة"
+            }
+          ],
+          "correctOptionId": "q12c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في المزاريطة الكبير وجوني بيكتشفوا إن ليهم أخ تالت اسمه حزلقوم."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍃🪨🟢🍵🥛"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "لاتيه فستق"
+            },
+            {
+              "id": "q13b",
+              "text": "ماتشا لاتيه"
+            },
+            {
+              "id": "q13c",
+              "text": "شاي كرك"
+            },
+            {
+              "id": "q13d",
+              "text": "آيس تي"
+            }
+          ],
+          "correctOptionId": "q13b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏥🧠🔁👮‍♂️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "اللي بالي بالك"
+            },
+            {
+              "id": "q14b",
+              "text": "اللمبي"
+            },
+            {
+              "id": "q14c",
+              "text": "اللمبي 8 جيجا"
+            },
+            {
+              "id": "q14d",
+              "text": "عوكل"
+            }
+          ],
+          "correctOptionId": "q14a"
+        },
+        "difficulty": "HARD",
+        "explanation": "المخ في حتة والجسم في حتة تانية بعد عملية زرع."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏙️🛶🌉🐈🫖"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "إسطنبول"
+            },
+            {
+              "id": "q15b",
+              "text": "إزمير"
+            },
+            {
+              "id": "q15c",
+              "text": "أنطاليا"
+            },
+            {
+              "id": "q15d",
+              "text": "أنقرة"
+            }
+          ],
+          "correctOptionId": "q15a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🥊👩🛡️🩺"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "البدلة"
+            },
+            {
+              "id": "q16b",
+              "text": "كابتن مصر"
+            },
+            {
+              "id": "q16c",
+              "text": "عصابة الماكس"
+            },
+            {
+              "id": "q16d",
+              "text": "روكي الغلابة"
+            }
+          ],
+          "correctOptionId": "q16d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👩‍👧‍👦🚤🎣⚖️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "البحث عن علا"
+            },
+            {
+              "id": "q17b",
+              "text": "تحت الوصاية"
+            },
+            {
+              "id": "q17c",
+              "text": "إخواتي"
+            },
+            {
+              "id": "q17d",
+              "text": "كامل العدد"
+            }
+          ],
+          "correctOptionId": "q17b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍓🥛🎾🌱"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "أمريكا المفتوحة"
+            },
+            {
+              "id": "q18b",
+              "text": "ويمبلدون"
+            },
+            {
+              "id": "q18c",
+              "text": "رولان جاروس"
+            },
+            {
+              "id": "q18d",
+              "text": "أستراليا المفتوحة"
+            }
+          ],
+          "correctOptionId": "q18b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الفراولة بالكريمة من تقاليد الجمهور هناك."
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "emoji",
+          "text": "💙🦔💨💍"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "كيربي"
+            },
+            {
+              "id": "q19b",
+              "text": "سونيك"
+            },
+            {
+              "id": "q19c",
+              "text": "بيكاتشو"
+            },
+            {
+              "id": "q19d",
+              "text": "كراش"
+            }
+          ],
+          "correctOptionId": "q19b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🌴🫒🧂🏊‍♂️🏜️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "الداخلة"
+            },
+            {
+              "id": "q20b",
+              "text": "سيوة"
+            },
+            {
+              "id": "q20c",
+              "text": "الفرافرة"
+            },
+            {
+              "id": "q20d",
+              "text": "الخارجة"
+            }
+          ],
+          "correctOptionId": "q20b"
+        },
+        "difficulty": "HARD",
+        "explanation": "فيها بحيرات ملح وبساتين زيتون."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👪⚡👪🚪🔒"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "جوازة توكسيك"
+            },
+            {
+              "id": "q21b",
+              "text": "إكس مراتي"
+            },
+            {
+              "id": "q21c",
+              "text": "وقفة رجالة"
+            },
+            {
+              "id": "q21d",
+              "text": "وش في وش"
+            }
+          ],
+          "correctOptionId": "q21d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🚲🧇💡🔤🙃"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "سترينجر ثينجز"
+            },
+            {
+              "id": "q22b",
+              "text": "بلاك ميرور"
+            },
+            {
+              "id": "q22c",
+              "text": "وينزداي"
+            },
+            {
+              "id": "q22d",
+              "text": "دارك"
+            }
+          ],
+          "correctOptionId": "q22a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "emoji",
+          "text": "☕🛋️🗽👫👫👫"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "كيف قابلت أمكما"
+            },
+            {
+              "id": "q23b",
+              "text": "المكتب"
+            },
+            {
+              "id": "q23c",
+              "text": "فريندز"
+            },
+            {
+              "id": "q23d",
+              "text": "سينفيلد"
+            }
+          ],
+          "correctOptionId": "q23c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🕶️👮🎒🎓"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "تيمور وشفيقة"
+            },
+            {
+              "id": "q24b",
+              "text": "ملاكي إسكندرية"
+            },
+            {
+              "id": "q24c",
+              "text": "عبود على الحدود"
+            },
+            {
+              "id": "q24d",
+              "text": "الباشا تلميذ"
+            }
+          ],
+          "correctOptionId": "q24d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الظابط بيدخل الجامعة في مهمة سرية."
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏝️📵📱🎥📈"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "لف ودوران"
+            },
+            {
+              "id": "q25b",
+              "text": "ريستارت"
+            },
+            {
+              "id": "q25c",
+              "text": "فاصل من اللحظات اللذيذة"
+            },
+            {
+              "id": "q25d",
+              "text": "بيت الروبي"
+            }
+          ],
+          "correctOptionId": "q25d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "هرب من السوشيال ميديا ورجع لها تريند."
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🧑‍🦲🗺️💪🔒👬"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "بريزون بريك"
+            },
+            {
+              "id": "q26b",
+              "text": "شيرلوك"
+            },
+            {
+              "id": "q26c",
+              "text": "لا كاسا دي بابيل"
+            },
+            {
+              "id": "q26d",
+              "text": "لوست"
+            }
+          ],
+          "correctOptionId": "q26a"
+        },
+        "difficulty": "HARD",
+        "explanation": "مايكل شايل مخطط السجن على جسمه."
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "emoji",
+          "text": "⬜🟨🟩🔤🌅"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "سكرابل"
+            },
+            {
+              "id": "q27b",
+              "text": "ووردل"
+            },
+            {
+              "id": "q27c",
+              "text": "وصلة"
+            },
+            {
+              "id": "q27d",
+              "text": "سودوكو"
+            }
+          ],
+          "correctOptionId": "q27b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🧢👓⚽⌚"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "المحقق كونان"
+            },
+            {
+              "id": "q28b",
+              "text": "سندباد"
+            },
+            {
+              "id": "q28c",
+              "text": "عدنان"
+            },
+            {
+              "id": "q28d",
+              "text": "الكابتن ماجد"
+            }
+          ],
+          "correctOptionId": "q28a"
+        },
+        "difficulty": "HARD",
+        "explanation": "ساعته بتطلّع إبرة منوّمة."
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👩‍🎤👩‍🎤👩‍🎤🎹🚆🌴"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "بحبك"
+            },
+            {
+              "id": "q29b",
+              "text": "الهوى سلطان"
+            },
+            {
+              "id": "q29c",
+              "text": "رحلة 404"
+            },
+            {
+              "id": "q29d",
+              "text": "مقسوم"
+            }
+          ],
+          "correctOptionId": "q29d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍚🥛🧈🏺🔥"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "أم علي"
+            },
+            {
+              "id": "q30b",
+              "text": "رز معمر"
+            },
+            {
+              "id": "q30c",
+              "text": "رز بلبن"
+            },
+            {
+              "id": "q30d",
+              "text": "بليلة"
+            }
+          ],
+          "correctOptionId": "q30b"
+        },
+        "difficulty": "HARD",
+        "explanation": "وش الطاجن بيتحمّر في الفرن."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "emoji",
+          "text": "📼🎸🎤🔍👨‍👧"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "بالطو"
+            },
+            {
+              "id": "q31b",
+              "text": "سوتس بالعربي"
+            },
+            {
+              "id": "q31c",
+              "text": "الصندوق"
+            },
+            {
+              "id": "q31d",
+              "text": "ريڤو"
+            }
+          ],
+          "correctOptionId": "q31d"
+        },
+        "difficulty": "EASY",
+        "explanation": "مريم بتحاول تفهم علاقة أبوها بفرقة التسعينات."
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🤖🤖🏠👫"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "الرجل العناب"
+            },
+            {
+              "id": "q32b",
+              "text": "الكبير أوي"
+            },
+            {
+              "id": "q32c",
+              "text": "الواد سيد الشحات"
+            },
+            {
+              "id": "q32d",
+              "text": "في بيتنا روبوت"
+            }
+          ],
+          "correctOptionId": "q32d"
+        },
+        "difficulty": "EASY",
+        "explanation": "زومبا ولذيذ من اختراعات يوسف."
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🃏👑🏰🌉🏰"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "روبلوكس"
+            },
+            {
+              "id": "q33b",
+              "text": "كلاش أوف كلانس"
+            },
+            {
+              "id": "q33c",
+              "text": "كلاش رويال"
+            },
+            {
+              "id": "q33d",
+              "text": "كاندي كراش"
+            }
+          ],
+          "correctOptionId": "q33c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🪐⌚📚🌽👨‍👧"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "المريخي"
+            },
+            {
+              "id": "q34b",
+              "text": "بين النجوم"
+            },
+            {
+              "id": "q34c",
+              "text": "الوصول"
+            },
+            {
+              "id": "q34d",
+              "text": "جاذبية"
+            }
+          ],
+          "correctOptionId": "q34b"
+        },
+        "difficulty": "HARD",
+        "explanation": "ساعة إيد مورف بتلعب دور في وصول رسالة أبوها."
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏨📉👔👨‍👧💵"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "بابا جه"
+            },
+            {
+              "id": "q35b",
+              "text": "اللعبة"
+            },
+            {
+              "id": "q35c",
+              "text": "كامل العدد"
+            },
+            {
+              "id": "q35d",
+              "text": "موضوع عائلي"
+            }
+          ],
+          "correctOptionId": "q35a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🎭🚣‍♂️🌊🌉"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "نابولي"
+            },
+            {
+              "id": "q36b",
+              "text": "البندقية"
+            },
+            {
+              "id": "q36c",
+              "text": "ميلانو"
+            },
+            {
+              "id": "q36d",
+              "text": "روما"
+            }
+          ],
+          "correctOptionId": "q36b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍞🍚🥩🧄🍅"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "كشري"
+            },
+            {
+              "id": "q37b",
+              "text": "فتة مصرية"
+            },
+            {
+              "id": "q37c",
+              "text": "كبسة"
+            },
+            {
+              "id": "q37d",
+              "text": "مقلوبة"
+            }
+          ],
+          "correctOptionId": "q37b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏥🧠❓👊👬"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "شقو"
+            },
+            {
+              "id": "q38b",
+              "text": "العارف"
+            },
+            {
+              "id": "q38c",
+              "text": "أحمد وأحمد"
+            },
+            {
+              "id": "q38d",
+              "text": "سيكو سيكو"
+            }
+          ],
+          "correctOptionId": "q38c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏨🛎️🕵️‍♂️👧🔎"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "جراند أوتيل"
+            },
+            {
+              "id": "q39b",
+              "text": "طريقي"
+            },
+            {
+              "id": "q39c",
+              "text": "هذا المساء"
+            },
+            {
+              "id": "q39d",
+              "text": "تحت السيطرة"
+            }
+          ],
+          "correctOptionId": "q39a"
+        },
+        "difficulty": "HARD",
+        "explanation": "علي بيدخل الفندق عشان يدوّر على أخته المختفية."
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🚌🎈🪂🧱🕺"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "ببجي"
+            },
+            {
+              "id": "q40b",
+              "text": "فورتنايت"
+            },
+            {
+              "id": "q40c",
+              "text": "أبيكس ليجندز"
+            },
+            {
+              "id": "q40d",
+              "text": "فري فاير"
+            }
+          ],
+          "correctOptionId": "q40b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🤖🌱🗑️🚀"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "روبوتات"
+            },
+            {
+              "id": "q41b",
+              "text": "بيج هيرو 6"
+            },
+            {
+              "id": "q41c",
+              "text": "العملاق الحديدي"
+            },
+            {
+              "id": "q41d",
+              "text": "وول إي"
+            }
+          ],
+          "correctOptionId": "q41d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "emoji",
+          "text": "📚👧👦🌀🏰"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "لهفة"
+            },
+            {
+              "id": "q42b",
+              "text": "جت سليمة"
+            },
+            {
+              "id": "q42c",
+              "text": "نيللي وشريهان"
+            },
+            {
+              "id": "q42d",
+              "text": "عايشة الدور"
+            }
+          ],
+          "correctOptionId": "q42b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍞🥛🥜🔥🥄"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "بسبوسة"
+            },
+            {
+              "id": "q43b",
+              "text": "مهلبية"
+            },
+            {
+              "id": "q43c",
+              "text": "أم علي"
+            },
+            {
+              "id": "q43d",
+              "text": "كنافة"
+            }
+          ],
+          "correctOptionId": "q43c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الرقاق أو العجينة المورّقة بتتشرب اللبن قبل التحمير."
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🐰🦊🕵️🐍🏙️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "العصر الجليدي"
+            },
+            {
+              "id": "q44b",
+              "text": "زوتوبيا 2"
+            },
+            {
+              "id": "q44c",
+              "text": "كونغ فو باندا 4"
+            },
+            {
+              "id": "q44d",
+              "text": "الحياة السرية للحيوانات"
+            }
+          ],
+          "correctOptionId": "q44b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🚪👧😱⚡🏭"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "مصنع الشوكولاتة"
+            },
+            {
+              "id": "q45b",
+              "text": "الجميلة والوحش"
+            },
+            {
+              "id": "q45c",
+              "text": "شركة المرعبين المحدودة"
+            },
+            {
+              "id": "q45d",
+              "text": "الوحوش ضد الفضائيين"
+            }
+          ],
+          "correctOptionId": "q45c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صوت الأطفال هو اللي بيشغّل المدينة."
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏢🗝️👩‍💼⚔️👨‍💼⌛"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "موضوع عائلي"
+            },
+            {
+              "id": "q46b",
+              "text": "كامل العدد"
+            },
+            {
+              "id": "q46c",
+              "text": "6 شهور"
+            },
+            {
+              "id": "q46d",
+              "text": "الهرشة السابعة"
+            }
+          ],
+          "correctOptionId": "q46c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اتنين مبيعات على شغلانة عقارات واحدة."
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🥐➕🍪🔥"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "رول قرفة"
+            },
+            {
+              "id": "q47b",
+              "text": "كرونت"
+            },
+            {
+              "id": "q47c",
+              "text": "كروكي"
+            },
+            {
+              "id": "q47d",
+              "text": "وافل بلجيكي"
+            }
+          ],
+          "correctOptionId": "q47c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍄🔧👨‍🔧👑"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "ميجا مان"
+            },
+            {
+              "id": "q48b",
+              "text": "كراش"
+            },
+            {
+              "id": "q48c",
+              "text": "ماريو"
+            },
+            {
+              "id": "q48d",
+              "text": "سونيك"
+            }
+          ],
+          "correctOptionId": "q48c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏜️🪱🥁🏄"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "أفاتار طريق الماء"
+            },
+            {
+              "id": "q49b",
+              "text": "المريخي"
+            },
+            {
+              "id": "q49c",
+              "text": "حرب النجوم"
+            },
+            {
+              "id": "q49d",
+              "text": "كثيب الجزء الثاني"
+            }
+          ],
+          "correctOptionId": "q49d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🥋🕶️👧👦🏡"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "بلبل حيران"
+            },
+            {
+              "id": "q50b",
+              "text": "زكي شان"
+            },
+            {
+              "id": "q50c",
+              "text": "مطب صناعي"
+            },
+            {
+              "id": "q50d",
+              "text": "كده رضا"
+            }
+          ],
+          "correctOptionId": "q50b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "زكي شغلته الجديدة بودي جارد لأسرة كاملة."
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "emoji",
+          "text": "✈️🪂🏝️🔵🍗"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "فورتنايت"
+            },
+            {
+              "id": "q51b",
+              "text": "فري فاير"
+            },
+            {
+              "id": "q51c",
+              "text": "كول أوف ديوتي"
+            },
+            {
+              "id": "q51d",
+              "text": "ببجي"
+            }
+          ],
+          "correctOptionId": "q51d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفراخ هي عشا الفايز."
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍫💚🥜🧵🏙️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "شوكولاتة دبي"
+            },
+            {
+              "id": "q52b",
+              "text": "كنافة نابلسية"
+            },
+            {
+              "id": "q52c",
+              "text": "براونيز فستق"
+            },
+            {
+              "id": "q52d",
+              "text": "بقلاوة"
+            }
+          ],
+          "correctOptionId": "q52a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🥪👨‍🍳⏲️📋🔥"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "ماستر شيف"
+            },
+            {
+              "id": "q53b",
+              "text": "فريندز"
+            },
+            {
+              "id": "q53c",
+              "text": "ذا بير"
+            },
+            {
+              "id": "q53d",
+              "text": "ذا أوفيس"
+            }
+          ],
+          "correctOptionId": "q53c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👨👨👨🪪💞"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "كده رضا"
+            },
+            {
+              "id": "q54b",
+              "text": "آسف على الإزعاج"
+            },
+            {
+              "id": "q54c",
+              "text": "ظرف طارق"
+            },
+            {
+              "id": "q54d",
+              "text": "ميدو مشاكل"
+            }
+          ],
+          "correctOptionId": "q54a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أحمد حلمي لعب تلات إخوات عايشين ببطاقة واحدة."
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "emoji",
+          "text": "✂️💇‍♀️🚕🏠💍"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "عايشة الدور"
+            },
+            {
+              "id": "q55b",
+              "text": "80 باكو"
+            },
+            {
+              "id": "q55c",
+              "text": "إخواتي"
+            },
+            {
+              "id": "q55d",
+              "text": "كامل العدد"
+            }
+          ],
+          "correctOptionId": "q55b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🦅🛫🏙️🩵🎩⚽"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "محمد النني"
+            },
+            {
+              "id": "q56b",
+              "text": "رياض محرز"
+            },
+            {
+              "id": "q56c",
+              "text": "محمد صلاح"
+            },
+            {
+              "id": "q56d",
+              "text": "عمر مرموش"
+            }
+          ],
+          "correctOptionId": "q56d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "من نسور فرانكفورت لهاتريك السيتي."
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "emoji",
+          "text": "📷🔍🌿🔤🌐"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "جوجل مابس"
+            },
+            {
+              "id": "q57b",
+              "text": "جوجل إيرث"
+            },
+            {
+              "id": "q57c",
+              "text": "جوجل صور"
+            },
+            {
+              "id": "q57d",
+              "text": "جوجل لينس"
+            }
+          ],
+          "correctOptionId": "q57d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏰🌊📚🚋"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "بورسعيد"
+            },
+            {
+              "id": "q58b",
+              "text": "السويس"
+            },
+            {
+              "id": "q58c",
+              "text": "دمياط"
+            },
+            {
+              "id": "q58d",
+              "text": "الإسكندرية"
+            }
+          ],
+          "correctOptionId": "q58d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🎓🩺🌾🪑😳"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "بالطو"
+            },
+            {
+              "id": "q59b",
+              "text": "الهرشة السابعة"
+            },
+            {
+              "id": "q59c",
+              "text": "حالة خاصة"
+            },
+            {
+              "id": "q59d",
+              "text": "كشف مستعجل"
+            }
+          ],
+          "correctOptionId": "q59a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "تكليف في الريف وكرسي المدير في انتظار الدكتور الجديد."
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🇵🇹🧤🚫🚫🚫"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "إدواردو"
+            },
+            {
+              "id": "q60b",
+              "text": "جوزيه سا"
+            },
+            {
+              "id": "q60c",
+              "text": "روي باتريسيو"
+            },
+            {
+              "id": "q60d",
+              "text": "ديوجو كوستا"
+            }
+          ],
+          "correctOptionId": "q60d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "emoji",
+          "text": "📞🎧👩‍💻🕵️‍♂️❤️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "ميدو مشاكل"
+            },
+            {
+              "id": "q61b",
+              "text": "صايع بحر"
+            },
+            {
+              "id": "q61c",
+              "text": "ظرف طارق"
+            },
+            {
+              "id": "q61d",
+              "text": "مطب صناعي"
+            }
+          ],
+          "correctOptionId": "q61c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "طارق شغال في شركة موبايل وبيحاول يوصّل لبنت من رقمها."
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🧠🧡😰🏒🚨"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "قلبًا وقالبًا 2"
+            },
+            {
+              "id": "q62b",
+              "text": "البحث عن دوري"
+            },
+            {
+              "id": "q62c",
+              "text": "العناصر"
+            },
+            {
+              "id": "q62d",
+              "text": "الأسرة الذكية"
+            }
+          ],
+          "correctOptionId": "q62a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "القلق دخل غرفة التحكم في معسكر الهوكي."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🐪⛰️🌹🏛️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "البتراء"
+            },
+            {
+              "id": "q63b",
+              "text": "جرش"
+            },
+            {
+              "id": "q63c",
+              "text": "تدمر"
+            },
+            {
+              "id": "q63d",
+              "text": "بعلبك"
+            }
+          ],
+          "correctOptionId": "q63a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لون الصخر هو سر لقب المدينة الوردية."
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🌳👊🪵⛏️💎"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "ماينكرافت"
+            },
+            {
+              "id": "q64b",
+              "text": "ستارديو فالي"
+            },
+            {
+              "id": "q64c",
+              "text": "فورتنايت"
+            },
+            {
+              "id": "q64d",
+              "text": "ديد سيلز"
+            }
+          ],
+          "correctOptionId": "q64a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🐟🍚🧅⚓"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "كبسة فراخ"
+            },
+            {
+              "id": "q65b",
+              "text": "مقلوبة باذنجان"
+            },
+            {
+              "id": "q65c",
+              "text": "مجبوس لحم"
+            },
+            {
+              "id": "q65d",
+              "text": "صيادية"
+            }
+          ],
+          "correctOptionId": "q65d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البصل المحمّر سر لون الرز الغامق."
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "emoji",
+          "text": "💵🎓⚽🎭"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "مرجان أحمد مرجان"
+            },
+            {
+              "id": "q66b",
+              "text": "الباشا تلميذ"
+            },
+            {
+              "id": "q66c",
+              "text": "أصحاب ولا بيزنس"
+            },
+            {
+              "id": "q66d",
+              "text": "الثلاثة يشتغلونها"
+            }
+          ],
+          "correctOptionId": "q66a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مرجان دخل الجامعة اللي ولاده بيدرسوا فيها."
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🐀🎩👨‍🍳🕹️🍲"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "حياة حشرة"
+            },
+            {
+              "id": "q67b",
+              "text": "طباخ الملك"
+            },
+            {
+              "id": "q67c",
+              "text": "خلطبيطة بالصلصة"
+            },
+            {
+              "id": "q67d",
+              "text": "الطباخ الصغير"
+            }
+          ],
+          "correctOptionId": "q67c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍚🐟🥑🔥🥄"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "بوكي بول"
+            },
+            {
+              "id": "q68b",
+              "text": "أونيجيري"
+            },
+            {
+              "id": "q68c",
+              "text": "سوشي بيك"
+            },
+            {
+              "id": "q68d",
+              "text": "ساشيمي"
+            }
+          ],
+          "correctOptionId": "q68c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "emoji",
+          "text": "📦🃏⚽🧪🤝"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "كارير مود"
+            },
+            {
+              "id": "q69b",
+              "text": "فولتا"
+            },
+            {
+              "id": "q69c",
+              "text": "ألتميت تيم"
+            },
+            {
+              "id": "q69d",
+              "text": "برو كلوبز"
+            }
+          ],
+          "correctOptionId": "q69c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بتفتح باكات وتظبط الكيمياء بين اللاعيبة."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👒🏴‍☠️💪↔️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "لوفي"
+            },
+            {
+              "id": "q70b",
+              "text": "سانجي"
+            },
+            {
+              "id": "q70c",
+              "text": "زورو"
+            },
+            {
+              "id": "q70d",
+              "text": "شانكس"
+            }
+          ],
+          "correctOptionId": "q70a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍅🥒🌿🥖🍋"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "سلطة يوناني"
+            },
+            {
+              "id": "q71b",
+              "text": "تبولة"
+            },
+            {
+              "id": "q71c",
+              "text": "بابا غنوج"
+            },
+            {
+              "id": "q71d",
+              "text": "فتوش"
+            }
+          ],
+          "correctOptionId": "q71d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "العيش المقرمش بيفرّقها عن التبولة."
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🟢🔴🍪☂️⭕🔺⬛"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "أليس في بوردرلاند"
+            },
+            {
+              "id": "q72b",
+              "text": "دارك"
+            },
+            {
+              "id": "q72c",
+              "text": "لاكاسا دي بابيل"
+            },
+            {
+              "id": "q72d",
+              "text": "لعبة الحبار"
+            }
+          ],
+          "correctOptionId": "q72d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏺💨⏪⏱️🔁"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "مكتوب عليا"
+            },
+            {
+              "id": "q73b",
+              "text": "خالد نور وولده نور خالد"
+            },
+            {
+              "id": "q73c",
+              "text": "الصفارة"
+            },
+            {
+              "id": "q73d",
+              "text": "جت سليمة"
+            }
+          ],
+          "correctOptionId": "q73c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الزمن بيرجع بالنفخ في قطعة أثرية."
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🚀👩‍🚀🔧📢🗳️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "فول جايز"
+            },
+            {
+              "id": "q74b",
+              "text": "ماينكرافت"
+            },
+            {
+              "id": "q74c",
+              "text": "روبلوكس"
+            },
+            {
+              "id": "q74d",
+              "text": "أمونج أس"
+            }
+          ],
+          "correctOptionId": "q74d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المهام بتقف أول ما حد يطلب اجتماع للتصويت."
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏫👨‍🏫👓👵"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "السفارة في العمارة"
+            },
+            {
+              "id": "q75b",
+              "text": "الدرس الخصوصي"
+            },
+            {
+              "id": "q75c",
+              "text": "الناظر"
+            },
+            {
+              "id": "q75d",
+              "text": "غبي منه فيه"
+            }
+          ],
+          "correctOptionId": "q75c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "علاء ولي الدين لعب الأب والأم والابن."
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🩷🏖️🚗🛼👠"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "يوميات أميرة"
+            },
+            {
+              "id": "q76b",
+              "text": "فتيات لئيمات"
+            },
+            {
+              "id": "q76c",
+              "text": "كرويلا"
+            },
+            {
+              "id": "q76d",
+              "text": "باربي"
+            }
+          ],
+          "correctOptionId": "q76d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🎧📊📅🎤📲"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "بودكاست آبل"
+            },
+            {
+              "id": "q77b",
+              "text": "سبوتيفاي رابد"
+            },
+            {
+              "id": "q77c",
+              "text": "ساوند كلاود"
+            },
+            {
+              "id": "q77d",
+              "text": "شازام"
+            }
+          ],
+          "correctOptionId": "q77b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍵🥛⚫⚫🇹🇼"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "آيس موكا"
+            },
+            {
+              "id": "q78b",
+              "text": "ماتشا لاتيه"
+            },
+            {
+              "id": "q78c",
+              "text": "فرابيه"
+            },
+            {
+              "id": "q78d",
+              "text": "بابل تي"
+            }
+          ],
+          "correctOptionId": "q78d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "emoji",
+          "text": "💇‍♀️💰🎭🏦"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "بـ100 وش"
+            },
+            {
+              "id": "q79b",
+              "text": "نيللي وشريهان"
+            },
+            {
+              "id": "q79c",
+              "text": "الكبير أوي"
+            },
+            {
+              "id": "q79d",
+              "text": "لهفة"
+            }
+          ],
+          "correctOptionId": "q79a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سكر ونصاب محترف اسمه عمر بيكوّنوا عصابة."
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🌱🥔🚀🔴👨‍🚀"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "جاذبية"
+            },
+            {
+              "id": "q80b",
+              "text": "أبولو 13"
+            },
+            {
+              "id": "q80c",
+              "text": "بين النجوم"
+            },
+            {
+              "id": "q80d",
+              "text": "المريخي"
+            }
+          ],
+          "correctOptionId": "q80d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مارك بيحاول يزرع بطاطس على المريخ."
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🛎️🧳🐩🐈🌙"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "بابا جه"
+            },
+            {
+              "id": "q81b",
+              "text": "ديبو"
+            },
+            {
+              "id": "q81c",
+              "text": "الهرشة السابعة"
+            },
+            {
+              "id": "q81d",
+              "text": "جراند أوتيل"
+            }
+          ],
+          "correctOptionId": "q81b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "emoji",
+          "text": "☕🍬💧🥄💪🥛"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "موكا"
+            },
+            {
+              "id": "q82b",
+              "text": "أفوجاتو"
+            },
+            {
+              "id": "q82c",
+              "text": "قهوة دالجونا"
+            },
+            {
+              "id": "q82d",
+              "text": "آيس لاتيه"
+            }
+          ],
+          "correctOptionId": "q82c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🏛️🌙🗿🏃⚽"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "لص بغداد"
+            },
+            {
+              "id": "q83b",
+              "text": "الحرب العالمية الثالثة"
+            },
+            {
+              "id": "q83c",
+              "text": "الكنز"
+            },
+            {
+              "id": "q83d",
+              "text": "بنك الحظ"
+            }
+          ],
+          "correctOptionId": "q83b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كورة بتدخل متحف وبتبدأ حكاية خميس مع التماثيل."
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "emoji",
+          "text": "📦🚪🌀🏡👨‍👩‍👦"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "واحد تاني"
+            },
+            {
+              "id": "q84b",
+              "text": "إكس مراتي"
+            },
+            {
+              "id": "q84c",
+              "text": "فاصل من اللحظات اللذيذة"
+            },
+            {
+              "id": "q84d",
+              "text": "بيت الروبي"
+            }
+          ],
+          "correctOptionId": "q84c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🖐️🖤🏫🎻💃"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "أشياء غريبة"
+            },
+            {
+              "id": "q85b",
+              "text": "دارك"
+            },
+            {
+              "id": "q85c",
+              "text": "أكاديمية المظلة"
+            },
+            {
+              "id": "q85d",
+              "text": "وينزداي"
+            }
+          ],
+          "correctOptionId": "q85d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "emoji",
+          "text": "😴🌅💪✍️🔮"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "الصفارة"
+            },
+            {
+              "id": "q86b",
+              "text": "حالة خاصة"
+            },
+            {
+              "id": "q86c",
+              "text": "مكتوب عليا"
+            },
+            {
+              "id": "q86d",
+              "text": "الوصية"
+            }
+          ],
+          "correctOptionId": "q86c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🔵🥶🥶🥶🥶⏱️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "فيل فودين"
+            },
+            {
+              "id": "q87b",
+              "text": "جاكسون"
+            },
+            {
+              "id": "q87c",
+              "text": "كول بالمر"
+            },
+            {
+              "id": "q87d",
+              "text": "دي بروين"
+            }
+          ],
+          "correctOptionId": "q87c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أربع احتفالات في شوط واحد قدام برايتون."
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🐶🐱👨‍⚕️🎂🧞"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "سمير وشهير وبهير"
+            },
+            {
+              "id": "q88b",
+              "text": "إكس لارج"
+            },
+            {
+              "id": "q88c",
+              "text": "طير إنت"
+            },
+            {
+              "id": "q88d",
+              "text": "كده رضا"
+            }
+          ],
+          "correctOptionId": "q88c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بهيج دكتور بيطري بيتمنّى يغيّر شخصيته."
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🚐👨‍👩‍👦🧠🏅"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "كابتن مصر"
+            },
+            {
+              "id": "q89b",
+              "text": "من أجل زيكو"
+            },
+            {
+              "id": "q89c",
+              "text": "بيت الروبي"
+            },
+            {
+              "id": "q89d",
+              "text": "الحريفة"
+            }
+          ],
+          "correctOptionId": "q89b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🦉📱🔥📅😡"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "بابل"
+            },
+            {
+              "id": "q90b",
+              "text": "دوولينجو"
+            },
+            {
+              "id": "q90c",
+              "text": "ميمرايز"
+            },
+            {
+              "id": "q90d",
+              "text": "باصو"
+            }
+          ],
+          "correctOptionId": "q90b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🚙🚀⚽🥅⏱️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "روكت ليج"
+            },
+            {
+              "id": "q91b",
+              "text": "فورزا هورايزن"
+            },
+            {
+              "id": "q91c",
+              "text": "ماريو كارت"
+            },
+            {
+              "id": "q91d",
+              "text": "أسبالت"
+            }
+          ],
+          "correctOptionId": "q91a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "emoji",
+          "text": "📺🎤📰🏃"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "صاحب صاحبه"
+            },
+            {
+              "id": "q92b",
+              "text": "اللي بالي بالك"
+            },
+            {
+              "id": "q92c",
+              "text": "عندليب الدقي"
+            },
+            {
+              "id": "q92d",
+              "text": "جاءنا البيان التالي"
+            }
+          ],
+          "correctOptionId": "q92d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍉🍉💎🛏️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "بنك الحظ"
+            },
+            {
+              "id": "q93b",
+              "text": "الكنز"
+            },
+            {
+              "id": "q93c",
+              "text": "العميل صفر"
+            },
+            {
+              "id": "q93d",
+              "text": "مرعي البريمو"
+            }
+          ],
+          "correctOptionId": "q93d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🍄🏚️🎒🎸👨‍👧"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "ذا لاست أوف أس"
+            },
+            {
+              "id": "q94b",
+              "text": "دارك"
+            },
+            {
+              "id": "q94c",
+              "text": "لوست"
+            },
+            {
+              "id": "q94d",
+              "text": "ذا ووكينج ديد"
+            }
+          ],
+          "correctOptionId": "q94a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🧑‍🍳🧑‍🍳🍅🔥⏲️🧯"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "فاكهة النينجا"
+            },
+            {
+              "id": "q95b",
+              "text": "هي داي"
+            },
+            {
+              "id": "q95c",
+              "text": "كاندي كراش"
+            },
+            {
+              "id": "q95d",
+              "text": "أوفركوكد"
+            }
+          ],
+          "correctOptionId": "q95d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🔧📹🚗👁️"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "ساعته وتاريخه"
+            },
+            {
+              "id": "q96b",
+              "text": "النص"
+            },
+            {
+              "id": "q96c",
+              "text": "ميد تيرم"
+            },
+            {
+              "id": "q96d",
+              "text": "عين سحرية"
+            }
+          ],
+          "correctOptionId": "q96d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🛠️📱💑📹📈"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "الهرم الرابع"
+            },
+            {
+              "id": "q97b",
+              "text": "العارف"
+            },
+            {
+              "id": "q97c",
+              "text": "ريستارت"
+            },
+            {
+              "id": "q97d",
+              "text": "إكس مراتي"
+            }
+          ],
+          "correctOptionId": "q97c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🤖🏝️🥚🐣🪿"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "وول إي"
+            },
+            {
+              "id": "q98b",
+              "text": "الروبوت البري"
+            },
+            {
+              "id": "q98c",
+              "text": "بيج هيرو 6"
+            },
+            {
+              "id": "q98d",
+              "text": "الهجرة"
+            }
+          ],
+          "correctOptionId": "q98b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "emoji",
+          "text": "👨‍🔬💥👨‍👦🟰👬"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "خالد نور وولده نور خالد"
+            },
+            {
+              "id": "q99b",
+              "text": "الصفارة"
+            },
+            {
+              "id": "q99c",
+              "text": "اللعبة"
+            },
+            {
+              "id": "q99d",
+              "text": "في بيتنا روبوت"
+            }
+          ],
+          "correctOptionId": "q99a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "emoji",
+          "text": "🔔⏱️🤳🔄📸"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "بي ريل"
+            },
+            {
+              "id": "q100b",
+              "text": "تيك توك"
+            },
+            {
+              "id": "q100c",
+              "text": "إنستجرام"
+            },
+            {
+              "id": "q100d",
+              "text": "سناب شات"
+            }
+          ],
+          "correctOptionId": "q100a"
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

@@ -155,6 +155,13 @@ describe('catalogue', () => {
     ]);
   });
 
+  it('accepts only a boolean for the initial premium flag', () => {
+    write('gk', quiz({ premium: true }));
+    expect(problems()).toEqual([]);
+    write('gk', quiz({ premium: 'yes' }));
+    expect(problems()).toEqual(['gk: premium must be true or false']);
+  });
+
   it('names a picture with no renditions, a missing rendition, a missing licence and a bad cover', () => {
     write(
       'pics',

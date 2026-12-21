@@ -16,12 +16,16 @@ import { repoRoot } from './paths';
  */
 export async function verifyCatalog(prisma: PrismaClient): Promise<void> {
   const root = repoRoot();
-  const files = loadCatalog(root).filter((e) => e.slug.startsWith('topic-'));
+  const catalog = loadCatalog(root);
+  const files = catalog.filter((e) => e.slug.startsWith('topic-'));
+  const packs = catalog.filter(
+    (e) => e.file.premium && !e.slug.startsWith('topic-'),
+  );
   if (!files.length) throw new Error('No question banks found in the image');
   assertUniqueBankOwners(catalogBankOwners(files));
   let checker: ReturnType<typeof catalogCheck> | undefined;
   let total = 0;
-  for (const file of files) {
+  for (const file of [...packs, ...files]) {
     const edits = await prisma.catalogQuestionEdit.findMany({
       where: { slug: file.slug },
       select: {
@@ -52,6 +56,8 @@ export async function verifyCatalog(prisma: PrismaClient): Promise<void> {
       select: {
         id: true,
         format: true,
+        status: true,
+        isPremium: true,
         publishedVersion: true,
         itemCount: true,
         drawCount: true,
@@ -79,6 +85,13 @@ export async function verifyCatalog(prisma: PrismaClient): Promise<void> {
       throw new Error(
         `${entry.slug}: published bank differs from the image catalogue`,
       );
+    // Admins can change access after creation. Report the live setting
+    // without treating an intentional change as a failed deployment.
+    if (file.file.premium)
+      console.log(
+        `${entry.slug}: ${quiz.itemCount} questions, published v${quiz.publishedVersion}, status=${quiz.status}, premium=${quiz.isPremium}`,
+      );
+    if (!file.slug.startsWith('topic-')) continue;
     const levels = { EASY: 0, MEDIUM: 0, HARD: 0 };
     for (const item of entry.doc.items) {
       if (!item.difficulty)

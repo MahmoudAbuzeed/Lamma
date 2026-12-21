@@ -60,6 +60,33 @@ describe('published bank verification', () => {
     });
   });
 
+  it('reads back premium packs and reports the current admin setting', async () => {
+    const [bank] = loadCatalog('');
+    (loadCatalog as jest.Mock).mockReturnValue([
+      bank,
+      { ...bank, slug: 'party', file: { ...bank.file, premium: true } },
+    ]);
+    findMany.mockResolvedValueOnce([
+      {
+        id: 'party',
+        format: 'MULTIPLE_CHOICE',
+        drawCount: 10,
+        itemCount: 1,
+        publishedVersion: 1,
+        status: 'FEATURED',
+        isPremium: false,
+      },
+    ]);
+    await verifyCatalog(prisma);
+    expect(findMany).toHaveBeenCalledWith({
+      where: { tags: { has: 'catalog:party' } },
+      select: expect.objectContaining({ status: true, isPremium: true }),
+    });
+    expect(console.log).toHaveBeenCalledWith(
+      'party: 1 questions, published v1, status=FEATURED, premium=false',
+    );
+  });
+
   it('rejects stale content even when the item count is unchanged', async () => {
     findUnique.mockResolvedValue({
       doc: { ...doc, items: [{ ...doc.items[0], prompt: { text: 'Old' } }] },

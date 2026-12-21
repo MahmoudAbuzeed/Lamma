@@ -1,0 +1,3049 @@
+{
+  "title": "قولها بالمصري",
+  "description": "فويس في الجروب، رد من المدير أو كلمة في منيو. اختار التعبير المصري اللي يجيب المعنى بالظبط.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "language",
+  "subcategory": "egyptian-dialect",
+  "tags": [
+    "party",
+    "لهجات",
+    "كلام مصري"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 1500,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "كريم اختفى ساعة الحساب، وأول ما دفعنا بعت «كنت لسه هحوّل». لو شايف إنه قاصد يفلت تقول عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "عمل البحر طحينة"
+            },
+            {
+              "id": "q1b",
+              "text": "عمل من الحبة قبة"
+            },
+            {
+              "id": "q1c",
+              "text": "عمل السبعة وذمتها"
+            },
+            {
+              "id": "q1d",
+              "text": "عمل نفسه من بنها"
+            }
+          ],
+          "correctOptionId": "q1d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بنقولها على اللي عارف وبيمثّل إنه مش واخد باله."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "بعتّ لصاحبك سكرين شوت بتشتكي من المدير. بعتها للمدير نفسه. لو بتلوم نفسك تقول إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "جبت لنفسي الكلام"
+            },
+            {
+              "id": "q2b",
+              "text": "جبت ورا"
+            },
+            {
+              "id": "q2c",
+              "text": "جبت الديب من ديله"
+            },
+            {
+              "id": "q2d",
+              "text": "جبت من الآخر"
+            }
+          ],
+          "correctOptionId": "q2a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "متفقين نشوف الفيلم من غير حرق. صاحبك قال «أنا بس هقول مين اللي طلع عايش». كده عمل إيه في المفاجأة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "فوّتها"
+            },
+            {
+              "id": "q3b",
+              "text": "لمّها"
+            },
+            {
+              "id": "q3c",
+              "text": "لبّسها"
+            },
+            {
+              "id": "q3d",
+              "text": "حرقها"
+            }
+          ],
+          "correctOptionId": "q3d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "نداء «روبابيكيا» المشهور، لو فكّيت «roba vecchia» بالإيطالي هتلاقي معناها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "الأدوات النحاسية"
+            },
+            {
+              "id": "q4b",
+              "text": "العربيات المستعملة"
+            },
+            {
+              "id": "q4c",
+              "text": "الحاجات القديمة"
+            },
+            {
+              "id": "q4d",
+              "text": "الأقمشة الجديدة"
+            }
+          ],
+          "correctOptionId": "q4c"
+        },
+        "difficulty": "EASY",
+        "explanation": "«Roba» حاجات و«vecchia» قديمة."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "«Coiffeuse» في كتالوج عفش، بعيد عن محل الكوافير، تبقى إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "صالون"
+            },
+            {
+              "id": "q5b",
+              "text": "تسريحة"
+            },
+            {
+              "id": "q5c",
+              "text": "بوفية"
+            },
+            {
+              "id": "q5d",
+              "text": "مكتبة"
+            }
+          ],
+          "correctOptionId": "q5b"
+        },
+        "difficulty": "HARD",
+        "explanation": "دي ترابيزة للزينة غالبا معاها مراية."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "في المغرب قدّموا لك «أتاي» بالنعناع. ده إيه عندنا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "قهوة"
+            },
+            {
+              "id": "q6b",
+              "text": "كركديه"
+            },
+            {
+              "id": "q6c",
+              "text": "شاي"
+            },
+            {
+              "id": "q6d",
+              "text": "قرفة"
+            }
+          ],
+          "correctOptionId": "q6c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "«أنا خدت على القهوة» غير «أنا خدت القهوة». الـ«على» هنا زوّدت معنى إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "طلبت"
+            },
+            {
+              "id": "q7b",
+              "text": "استلفت"
+            },
+            {
+              "id": "q7c",
+              "text": "اشتريت"
+            },
+            {
+              "id": "q7d",
+              "text": "اتعودت"
+            }
+          ],
+          "correctOptionId": "q7d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "زميلك بيقول لك «سهلة أوي» على شغل هو مش هيشارك فيه. أنهي رد معناه إنه مش حاسس بتعبك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "إيدك تتلف في حرير"
+            },
+            {
+              "id": "q8b",
+              "text": "إيدك خفيفة"
+            },
+            {
+              "id": "q8c",
+              "text": "إيدك طويلة"
+            },
+            {
+              "id": "q8d",
+              "text": "إيدك في الميّه"
+            }
+          ],
+          "correctOptionId": "q8d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي أكلة اسمها في التركي مرتبط بفعل «doldurmak»، يعني يملا حاجة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "دولمة"
+            },
+            {
+              "id": "q9b",
+              "text": "كفتة"
+            },
+            {
+              "id": "q9c",
+              "text": "بوريك"
+            },
+            {
+              "id": "q9d",
+              "text": "كباب"
+            }
+          ],
+          "correctOptionId": "q9a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الكوسة والفلفل المحشيين بيتقال عليهم «dolma»."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "مكتوب «un biglietto» في محطة القطر بإيطاليا. إيه المقصود بالمصري؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "تذاكر"
+            },
+            {
+              "id": "q10b",
+              "text": "شباك تذاكر"
+            },
+            {
+              "id": "q10c",
+              "text": "تذكرة"
+            },
+            {
+              "id": "q10d",
+              "text": "مفتش تذاكر"
+            }
+          ],
+          "correctOptionId": "q10c"
+        },
+        "difficulty": "HARD",
+        "explanation": "ممكن كمان تبقى ورقة صغيرة مكتوب فيها رسالة."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "تسمع «هسّه» كتير في العراق. «تعال هسّه» يعني تعالى إمتى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "بعد بكرة"
+            },
+            {
+              "id": "q11b",
+              "text": "دلوقتي"
+            },
+            {
+              "id": "q11c",
+              "text": "بكرة"
+            },
+            {
+              "id": "q11d",
+              "text": "إمبارح"
+            }
+          ],
+          "correctOptionId": "q11b"
+        },
+        "difficulty": "EASY",
+        "explanation": "في الشام هتسمع «هلّق» لنفس الوقت."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "إيه الفرق بين «فلان عِشرة» و«فلان عَشَرة على عَشَرة» لو بنحكي عن صاحب قديم؟ الأولى بتوصف إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "جودة شغله"
+            },
+            {
+              "id": "q12b",
+              "text": "عدد شلته"
+            },
+            {
+              "id": "q12c",
+              "text": "الصحوبية الطويلة"
+            },
+            {
+              "id": "q12d",
+              "text": "سنه"
+            }
+          ],
+          "correctOptionId": "q12c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "فاضل دقيقة على آخر ميعاد ورفعت الملف. تلحق تقول سلّمته إمتى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "على رواقة"
+            },
+            {
+              "id": "q13b",
+              "text": "في الوقت القاتل"
+            },
+            {
+              "id": "q13c",
+              "text": "من بدري بدري"
+            },
+            {
+              "id": "q13d",
+              "text": "بعد الهنا بسنة"
+            }
+          ],
+          "correctOptionId": "q13b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "اسم «البيتي فور» جاي من «petits fours». كلمة «fours» لوحدها معناها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "قوالب"
+            },
+            {
+              "id": "q14b",
+              "text": "صواني"
+            },
+            {
+              "id": "q14c",
+              "text": "ملاعق"
+            },
+            {
+              "id": "q14d",
+              "text": "أفران"
+            }
+          ],
+          "correctOptionId": "q14d"
+        },
+        "difficulty": "HARD",
+        "explanation": "«Four» يعني فرن، والتسمية معناها الحرفي أفران صغيرة."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "لما الجمهور الإيطالي يطلب «bis» بعد الأغنية، عايز المغني يعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "يعلّي صوته"
+            },
+            {
+              "id": "q15b",
+              "text": "يعيدها تاني"
+            },
+            {
+              "id": "q15c",
+              "text": "يغيّر اللحن"
+            },
+            {
+              "id": "q15d",
+              "text": "يقدّم الفرقة"
+            }
+          ],
+          "correctOptionId": "q15b"
+        },
+        "difficulty": "HARD",
+        "explanation": "«Bis» في الحفلات طلب لإعادة الأداء."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك قالك «بلاش تحطّني في الكادر» وبعدها طلب منك «كروب». عايزك تعمل إيه في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "تغيّر الخلفية"
+            },
+            {
+              "id": "q16b",
+              "text": "تغبّش الصورة كلها"
+            },
+            {
+              "id": "q16c",
+              "text": "تقصّ الطرف اللي هو فيه"
+            },
+            {
+              "id": "q16d",
+              "text": "تعدل الإضاءة"
+            }
+          ],
+          "correctOptionId": "q16c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "«ده غالي عليّا» في محل ساعات، و«ده غالي عندي» عن ساعة جدّك. إيه اللي غيّرته التانية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "الساعة مستعملة"
+            },
+            {
+              "id": "q17b",
+              "text": "الماركة أصلية"
+            },
+            {
+              "id": "q17c",
+              "text": "القيمة معنوية"
+            },
+            {
+              "id": "q17d",
+              "text": "السعر زاد"
+            }
+          ],
+          "correctOptionId": "q17c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "بتسلّم الشغل لزميلك وقال «سيبه عليّا». أنهي رد منك معناه إنك واثق فيه وهتطمن؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "أنام على ودني"
+            },
+            {
+              "id": "q18b",
+              "text": "أضرب أخماس في أسداس"
+            },
+            {
+              "id": "q18c",
+              "text": "أخبط دماغي في الحيط"
+            },
+            {
+              "id": "q18d",
+              "text": "أحط إيدي على قلبي"
+            }
+          ],
+          "correctOptionId": "q18a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "في المغرب «الزنقة» ممكن تلاقي اسمها على يافطة عنوان. دي إيه بالمصري؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "المدخل"
+            },
+            {
+              "id": "q19b",
+              "text": "الدور"
+            },
+            {
+              "id": "q19c",
+              "text": "السطح"
+            },
+            {
+              "id": "q19d",
+              "text": "الشارع"
+            }
+          ],
+          "correctOptionId": "q19d"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "لو سمعت عامل بيقول «il padrone» عن حد في المحل في إيطاليا، ممكن يقصد مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "سايق التاكسي"
+            },
+            {
+              "id": "q20b",
+              "text": "صاحب العمل"
+            },
+            {
+              "id": "q20c",
+              "text": "بواب العمارة"
+            },
+            {
+              "id": "q20d",
+              "text": "مساعد الطباخ"
+            }
+          ],
+          "correctOptionId": "q20b"
+        },
+        "difficulty": "HARD",
+        "explanation": "«Padrone di casa» صاحب البيت."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "ورق العنب في التركي ممكن تلاقيه باسم «sarma». الفعل «sarmak» معناه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "يتقلي"
+            },
+            {
+              "id": "q21b",
+              "text": "يتفرم"
+            },
+            {
+              "id": "q21c",
+              "text": "يتشوي"
+            },
+            {
+              "id": "q21d",
+              "text": "يتلفّ"
+            }
+          ],
+          "correctOptionId": "q21d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الاسم جاي من حركة اللف نفسها."
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "«اتلمّينا» في بيت كريم غير «اتلمّ» اللي أمه قالتها له لما زوّد الهزار. هي قصدها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "قرّب الكراسي"
+            },
+            {
+              "id": "q22b",
+              "text": "اقعد جنبنا"
+            },
+            {
+              "id": "q22c",
+              "text": "لمّ الحاجة"
+            },
+            {
+              "id": "q22d",
+              "text": "اظبط تصرّفاتك"
+            }
+          ],
+          "correctOptionId": "q22d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "زميلك حل مشكلة كبيرة وبيرد على الشكر «يا عم ده أنا مادوستش غير زرار». بيعمل إيه في اللي عمله؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "بيهوّن منه"
+            },
+            {
+              "id": "q23b",
+              "text": "بيفخّم فيه"
+            },
+            {
+              "id": "q23c",
+              "text": "بيعايرك بيه"
+            },
+            {
+              "id": "q23d",
+              "text": "بيمنّ بيه"
+            }
+          ],
+          "correctOptionId": "q23a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "في مطعم كويتي طلبت «عيش» مع الفراخ. إيه اللي هيبقى في الطبق غالبا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "لحمة"
+            },
+            {
+              "id": "q24b",
+              "text": "سمك"
+            },
+            {
+              "id": "q24c",
+              "text": "رز"
+            },
+            {
+              "id": "q24d",
+              "text": "فاكهة"
+            }
+          ],
+          "correctOptionId": "q24c"
+        },
+        "difficulty": "HARD",
+        "explanation": "في مصر الكلمة دي هي الخبز."
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبة محل بتطلب «كُستبان» عشان صباعها. بتشتغل في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "النجارة"
+            },
+            {
+              "id": "q25b",
+              "text": "السباكة"
+            },
+            {
+              "id": "q25c",
+              "text": "الحدادة"
+            },
+            {
+              "id": "q25d",
+              "text": "الخياطة"
+            }
+          ],
+          "correctOptionId": "q25d"
+        },
+        "difficulty": "HARD",
+        "explanation": "الكستبان بيتلبس في طرف الصباع للحماية من الإبرة."
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "كتب «فيه خبر كبير» وقفل النت عشان الناس تفضل تسأله. لعب على أنهي وتر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "حرق دمنا من الفضول"
+            },
+            {
+              "id": "q26b",
+              "text": "طيّب خاطرنا"
+            },
+            {
+              "id": "q26c",
+              "text": "جاب لنا المفيد"
+            },
+            {
+              "id": "q26d",
+              "text": "قطع الشك باليقين"
+            }
+          ],
+          "correctOptionId": "q26a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك «طلع من المولد بلا حمص» رغم إنه كان منظّم الرحلة. رجع بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "ولا ميزة لنفسه"
+            },
+            {
+              "id": "q27b",
+              "text": "بأقل من حقه شوية"
+            },
+            {
+              "id": "q27c",
+              "text": "بمكسب متأخر"
+            },
+            {
+              "id": "q27d",
+              "text": "بنصيبه من التذاكر"
+            }
+          ],
+          "correctOptionId": "q27a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "حد عرض مساعدة بس عشان شكله قدام المدير وهو عارف إنك خلصت. عرض من أنهي نوع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "عزومة مراكبية"
+            },
+            {
+              "id": "q28b",
+              "text": "خدمة من العين دي"
+            },
+            {
+              "id": "q28c",
+              "text": "شهامة في وقتها"
+            },
+            {
+              "id": "q28d",
+              "text": "رد جميل"
+            }
+          ],
+          "correctOptionId": "q28a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك العراقي بيقطّع «ركّي» ساقع في الحر. هتاكل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "مشمش"
+            },
+            {
+              "id": "q29b",
+              "text": "بطيخ"
+            },
+            {
+              "id": "q29c",
+              "text": "برقوق"
+            },
+            {
+              "id": "q29d",
+              "text": "خوخ"
+            }
+          ],
+          "correctOptionId": "q29b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في المغرب هتسمع لنفس الفاكهة اسم «دلّاح»."
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "لو جمب اسم الطبق «frutti di mare»، كلمة «mare» لوحدها تعني إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "النار"
+            },
+            {
+              "id": "q30b",
+              "text": "الأرض"
+            },
+            {
+              "id": "q30c",
+              "text": "الهوا"
+            },
+            {
+              "id": "q30d",
+              "text": "البحر"
+            }
+          ],
+          "correctOptionId": "q30d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الاسم كله معناه الحرفي فواكه البحر."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك قال «مش هرد عليه عشان ما أدّيلوش لقطة». مش عايز يديله إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "نسخة من الصورة"
+            },
+            {
+              "id": "q31b",
+              "text": "انتباه الناس"
+            },
+            {
+              "id": "q31c",
+              "text": "فرصة يعتذر"
+            },
+            {
+              "id": "q31d",
+              "text": "حقه في الرد"
+            }
+          ],
+          "correctOptionId": "q31b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "لما تقول «الراجل ده واصل» وإنت لسه مستني الراجل يوصل، إيه اللي ممكن تقصده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "عنده معارف ونفوذ"
+            },
+            {
+              "id": "q32b",
+              "text": "عارف الطريق"
+            },
+            {
+              "id": "q32c",
+              "text": "بيوصل في معاده"
+            },
+            {
+              "id": "q32d",
+              "text": "قريب من المكان"
+            }
+          ],
+          "correctOptionId": "q32a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "المسؤول قال «هنشيل الاجتماع». واحد فتح اللابتوب وجهز الشغل مكانه. هو فهم الاجتماع حصله إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "اتلغى"
+            },
+            {
+              "id": "q33b",
+              "text": "اتنقل أونلاين"
+            },
+            {
+              "id": "q33c",
+              "text": "اتقسم نصين"
+            },
+            {
+              "id": "q33d",
+              "text": "اتقدّم"
+            }
+          ],
+          "correctOptionId": "q33a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبي اللبناني قال «انطرني تحت». أنزل أعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "أستنى"
+            },
+            {
+              "id": "q34b",
+              "text": "أنزل"
+            },
+            {
+              "id": "q34c",
+              "text": "أبص"
+            },
+            {
+              "id": "q34d",
+              "text": "أرجع"
+            }
+          ],
+          "correctOptionId": "q34a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "«Échappement» في ورشة فرنسية. هتقول للصنايعي في مصر يبص على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "الكلاكس"
+            },
+            {
+              "id": "q35b",
+              "text": "الكبوت"
+            },
+            {
+              "id": "q35c",
+              "text": "الشكمان"
+            },
+            {
+              "id": "q35d",
+              "text": "الرادياتير"
+            }
+          ],
+          "correctOptionId": "q35c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "«Pot d’échappement» جزء من نظام طرد العادم."
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك قال «عيب عليك» وهو بيرجع لك الفلوس وبيصرّ يعزمك. يقصد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "إنت نسيت البقشيش"
+            },
+            {
+              "id": "q36b",
+              "text": "إنت دفعت أقل من نصيبك"
+            },
+            {
+              "id": "q36c",
+              "text": "ماتحرجنيش وسيبها عليّا"
+            },
+            {
+              "id": "q36d",
+              "text": "إنت مديون لي من زمان"
+            }
+          ],
+          "correctOptionId": "q36c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "«ليّا عندك كلمة» غير «ليّا كلمة عليك». في التانية أنا واثق في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "إنك مديون لي"
+            },
+            {
+              "id": "q37b",
+              "text": "إنك حافظ سرّي"
+            },
+            {
+              "id": "q37c",
+              "text": "إنك بتسمع كلامي"
+            },
+            {
+              "id": "q37d",
+              "text": "إنك عايز تعاتبني"
+            }
+          ],
+          "correctOptionId": "q37c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "في آخر الانترفيو قالوا لك «هنتصل بيك». لو الرد معلّقك من غير آه ولا لأ يبقى سايبينك فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "في السليم"
+            },
+            {
+              "id": "q38b",
+              "text": "على نور"
+            },
+            {
+              "id": "q38c",
+              "text": "على الرف"
+            },
+            {
+              "id": "q38d",
+              "text": "في الصورة"
+            }
+          ],
+          "correctOptionId": "q38c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "مغربي بيحط «الفرماج» في الساندوتش. أنهي حاجة هتزودها له؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "عيش"
+            },
+            {
+              "id": "q39b",
+              "text": "لبن"
+            },
+            {
+              "id": "q39c",
+              "text": "بيض"
+            },
+            {
+              "id": "q39d",
+              "text": "جبنة"
+            }
+          ],
+          "correctOptionId": "q39d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الكلمة قريبة من «fromage» بالفرنساوي."
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "موظف المحطة في باريس عرض عليك «aller-retour». أنهي نوع تذكرة ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "ذهاب وعودة"
+            },
+            {
+              "id": "q40b",
+              "text": "اتجاه واحد"
+            },
+            {
+              "id": "q40c",
+              "text": "تغيير محطة"
+            },
+            {
+              "id": "q40d",
+              "text": "درجة أولى"
+            }
+          ],
+          "correctOptionId": "q40a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "«Retour» هي الرجوع."
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "شفت الاسكرين من غير آخر سطرين، حكمت على صاحبك واتسرعت. بالمصري خدت الكلام إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "على محمل الجد"
+            },
+            {
+              "id": "q41b",
+              "text": "على عماك"
+            },
+            {
+              "id": "q41c",
+              "text": "على مهلك"
+            },
+            {
+              "id": "q41d",
+              "text": "على نفسك"
+            }
+          ],
+          "correctOptionId": "q41b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "«فلان ده تقيل في مجاله» مدح، لكن «دَمّه تقيل» في القعدة نقد لإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "مواعيده"
+            },
+            {
+              "id": "q42b",
+              "text": "بطء ردّه"
+            },
+            {
+              "id": "q42c",
+              "text": "كسله"
+            },
+            {
+              "id": "q42d",
+              "text": "هزاره"
+            }
+          ],
+          "correctOptionId": "q42d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "كل مرة زميلك يغلط يبعثك إنت تعتذر للعميل. إنت بقيت بالنسباله إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "عينه في المكان"
+            },
+            {
+              "id": "q43b",
+              "text": "دراعه اليمين"
+            },
+            {
+              "id": "q43c",
+              "text": "وش مدفع"
+            },
+            {
+              "id": "q43d",
+              "text": "ضهر وسند"
+            }
+          ],
+          "correctOptionId": "q43c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك المغربي شاور لك وقال «گلس». بيطلب منك تعمل إيه بالمصري؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "اقعد"
+            },
+            {
+              "id": "q44b",
+              "text": "ادخل"
+            },
+            {
+              "id": "q44c",
+              "text": "امشي"
+            },
+            {
+              "id": "q44d",
+              "text": "اطلع"
+            }
+          ],
+          "correctOptionId": "q44a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "المصور قال «الصورة مهزوزة» وصاحبك قال «الصورة محروقة» بسبب الشمس. التاني عايز يظبط إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "التعريض للنور"
+            },
+            {
+              "id": "q45b",
+              "text": "اختيار العدسة"
+            },
+            {
+              "id": "q45c",
+              "text": "تثبيت الإيد"
+            },
+            {
+              "id": "q45d",
+              "text": "زاوية الوقفة"
+            }
+          ],
+          "correctOptionId": "q45a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "أربع دقايق فويس عن الرجيم، وردّيت «عالمي يا نجم» وإنت حتى ما سمعتش. ده مدح ولا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "تلميح"
+            },
+            {
+              "id": "q46b",
+              "text": "عتاب"
+            },
+            {
+              "id": "q46c",
+              "text": "تشجيع"
+            },
+            {
+              "id": "q46d",
+              "text": "تسليك"
+            }
+          ],
+          "correctOptionId": "q46d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "اتنين طلبوا حساب، واحد قال «الليلة دي عندي»، والتاني قال «طب علّم عليها». يقصد إيه غالبًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "زوّد البقشيش"
+            },
+            {
+              "id": "q47b",
+              "text": "قسّمها بالتساوي"
+            },
+            {
+              "id": "q47c",
+              "text": "اطلب فاتورة"
+            },
+            {
+              "id": "q47d",
+              "text": "افتكرها عشان أردها"
+            }
+          ],
+          "correctOptionId": "q47d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "اتفقتوا تزودوا المرتب. يوم الإمضا قالوا المقصود نزود عدد ساعات الشغل. كده الشركة عملت إيه في الكلام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "اختصرته"
+            },
+            {
+              "id": "q48b",
+              "text": "لمّته"
+            },
+            {
+              "id": "q48c",
+              "text": "لَوَته"
+            },
+            {
+              "id": "q48d",
+              "text": "وزنته"
+            }
+          ],
+          "correctOptionId": "q48c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "عراقي قال لك «باوع هنا». المفروض تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "استنى"
+            },
+            {
+              "id": "q49b",
+              "text": "شوف"
+            },
+            {
+              "id": "q49c",
+              "text": "اسمع"
+            },
+            {
+              "id": "q49d",
+              "text": "اسأل"
+            }
+          ],
+          "correctOptionId": "q49b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "عربية حالتها «فابريكا جوّه» في إعلان مستعمل. البياع بيتكلم عن أنهي حاجة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "صوت الموتور"
+            },
+            {
+              "id": "q50b",
+              "text": "تكييف المصنع"
+            },
+            {
+              "id": "q50c",
+              "text": "فرش الكراسي الأصلي"
+            },
+            {
+              "id": "q50d",
+              "text": "دهان الدواخل الأصلي"
+            }
+          ],
+          "correctOptionId": "q50d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "واحد بعت «أنا تمام» وبعدها 14 رسالة عتاب. لو لسه شايل منك، نقول واخد إيه منك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "على قد عقله"
+            },
+            {
+              "id": "q51b",
+              "text": "على حسّه"
+            },
+            {
+              "id": "q51c",
+              "text": "على خاطره"
+            },
+            {
+              "id": "q51d",
+              "text": "على عاتقه"
+            }
+          ],
+          "correctOptionId": "q51c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "الكابتن «ركن» لاعب من غير ما يركن عربيته. دور اللاعب في الخطة بقى إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "قائد الفريق"
+            },
+            {
+              "id": "q52b",
+              "text": "أول منفّذ للركنيات"
+            },
+            {
+              "id": "q52c",
+              "text": "برّه حساباته"
+            },
+            {
+              "id": "q52d",
+              "text": "أساسي في الدفاع"
+            }
+          ],
+          "correctOptionId": "q52c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "قال «الملف اتبعت» قبل ما تسأله، ولقيت الملف وصل فعلًا من امبارح. كان عامل إيه للسؤال؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "عامل حسابه"
+            },
+            {
+              "id": "q53b",
+              "text": "عامل دماغه"
+            },
+            {
+              "id": "q53c",
+              "text": "عامل فيها"
+            },
+            {
+              "id": "q53d",
+              "text": "عامل مش واخد باله"
+            }
+          ],
+          "correctOptionId": "q53a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "بتصور فيديو عن تجهيز الفرح، والناس عايزة «الكواليس». تبعت أنهي لقطة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "لقطة الدخول النهائية"
+            },
+            {
+              "id": "q54b",
+              "text": "محاولات ظبط الطرحة قبل التصوير"
+            },
+            {
+              "id": "q54c",
+              "text": "آخر كادر في الفيديو"
+            },
+            {
+              "id": "q54d",
+              "text": "صورة الأفيش الرسمي"
+            }
+          ],
+          "correctOptionId": "q54b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "اتفرجت على حلقة وكتبت عن النهاية، قالوا لك «حطّ تحذير سبويلر». تكتب إيه بالمصري؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "فيه فاصل"
+            },
+            {
+              "id": "q55b",
+              "text": "فيه إعلان"
+            },
+            {
+              "id": "q55c",
+              "text": "فيه حرق"
+            },
+            {
+              "id": "q55d",
+              "text": "فيه إعادة"
+            }
+          ],
+          "correctOptionId": "q55c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "المدير قال «محتاج حد فاضي»، فصاحبك راح عاملك منشن من غير ما يستأذنك. بالمصري عمل فيك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "لبّسك"
+            },
+            {
+              "id": "q56b",
+              "text": "كبّرك"
+            },
+            {
+              "id": "q56c",
+              "text": "ظبّطك"
+            },
+            {
+              "id": "q56d",
+              "text": "عدّاك"
+            }
+          ],
+          "correctOptionId": "q56a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "«أعمل لك شاي؟» ردّ «لأ تسلم»، وبعد ما نزل الشاي قال «تسلم». إيه اللي اتغيّر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "اعتذار عن الطلب وبعدها شكر"
+            },
+            {
+              "id": "q57b",
+              "text": "إصرار وبعدها عتاب"
+            },
+            {
+              "id": "q57c",
+              "text": "طلب تأجيل وبعدها رفض"
+            },
+            {
+              "id": "q57d",
+              "text": "موافقة وبعدها اعتذار"
+            }
+          ],
+          "correctOptionId": "q57a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "إنت اللي سهرت في العرض، وزميلك شال اسمك وحط اسمه. كده عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "سرقك السرحان"
+            },
+            {
+              "id": "q58b",
+              "text": "سرق منك الوقت"
+            },
+            {
+              "id": "q58c",
+              "text": "سرق مجهودك"
+            },
+            {
+              "id": "q58d",
+              "text": "سرق الأضواء بالصدفة"
+            }
+          ],
+          "correctOptionId": "q58c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "واحد قال «جبتها من حسابي، بس لو طلعت وحشة ماتحسبهاش عليّا». الجزء التاني معناه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "رجّع لي تمنها"
+            },
+            {
+              "id": "q59b",
+              "text": "اخصمها من الفاتورة"
+            },
+            {
+              "id": "q59c",
+              "text": "ما تلومنيش عليها"
+            },
+            {
+              "id": "q59d",
+              "text": "زوّد عليها هدية تانية"
+            }
+          ],
+          "correctOptionId": "q59c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "«السعر نهائي» وبعدها حد يسأل «آخرك كام على الجاد؟». عايز يعرف إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "أقل سعر تقبله"
+            },
+            {
+              "id": "q60b",
+              "text": "ميعاد المعاينة"
+            },
+            {
+              "id": "q60c",
+              "text": "تكلفة التوصيل"
+            },
+            {
+              "id": "q60d",
+              "text": "مدة الضمان"
+            }
+          ],
+          "correctOptionId": "q60a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "اتنين في الجروب بيردوا على بعض، كل واحد فاهم إن التاني بيتكلم عن فرح مختلف. ده حوار إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "حوار طرشان"
+            },
+            {
+              "id": "q61b",
+              "text": "حوار من القلب"
+            },
+            {
+              "id": "q61c",
+              "text": "حوار في المضمون"
+            },
+            {
+              "id": "q61d",
+              "text": "حوار على المكشوف"
+            }
+          ],
+          "correctOptionId": "q61a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "لاعب «باع صاحبه» قدام الجون وهو معاه الكورة. لو بيتكلموا عن الأنانية، حصل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "ساب له الضربة"
+            },
+            {
+              "id": "q62b",
+              "text": "شوّط بدل ما يباصي له"
+            },
+            {
+              "id": "q62c",
+              "text": "بدّل مركزه معاه"
+            },
+            {
+              "id": "q62d",
+              "text": "خرج عشان ينزله"
+            }
+          ],
+          "correctOptionId": "q62b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "كل واحد في الاجتماع بيقول للتاني «عدّيها المرّة دي». لو طالبين منك تعدّي غلطة، تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "تحسبها عليهم"
+            },
+            {
+              "id": "q63b",
+              "text": "تحكي تفاصيلها"
+            },
+            {
+              "id": "q63c",
+              "text": "تسلّمها لغيرك"
+            },
+            {
+              "id": "q63d",
+              "text": "تتغاضى عنها"
+            }
+          ],
+          "correctOptionId": "q63d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك «اتثبّت» لما شاف الفاتورة، ومحدش لمسه. أقرب معنى في القعدة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "طلب الحساب يتقسم"
+            },
+            {
+              "id": "q64b",
+              "text": "اتأكد من الرقم"
+            },
+            {
+              "id": "q64c",
+              "text": "اعترض بصوت عالي"
+            },
+            {
+              "id": "q64d",
+              "text": "اتصدم وسكت"
+            }
+          ],
+          "correctOptionId": "q64d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحب الشقة قال «الشقة على الطوب»، وبعدها قال «والسعر على المفتاح». التاني يقصد السعر وهي عاملة إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "متشطبة وجاهزة"
+            },
+            {
+              "id": "q65b",
+              "text": "بعقد إيجار"
+            },
+            {
+              "id": "q65c",
+              "text": "مفروشة بالكامل"
+            },
+            {
+              "id": "q65d",
+              "text": "من غير شبابيك"
+            }
+          ],
+          "correctOptionId": "q65a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "كنت بتقنع الشلة ننزل، ولما لقيت الخروجة غالية قلت نتفرج في البيت. كده عملت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "جبت آخري"
+            },
+            {
+              "id": "q66b",
+              "text": "جبت ورا"
+            },
+            {
+              "id": "q66c",
+              "text": "جبت سيرتهم"
+            },
+            {
+              "id": "q66d",
+              "text": "جبت حقي"
+            }
+          ],
+          "correctOptionId": "q66b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "«الحساب علينا» على القهوة و«الحساب يجمع» في خناقة. التانية فيها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "طلب خصم"
+            },
+            {
+              "id": "q67b",
+              "text": "مجاملة"
+            },
+            {
+              "id": "q67c",
+              "text": "عزومة جماعية"
+            },
+            {
+              "id": "q67d",
+              "text": "وعيد مؤجل"
+            }
+          ],
+          "correctOptionId": "q67d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "مشكلة اتقفلت من شهر، حد راح باعت «للجميع» وفتحها تاني. بالمصري نكش إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "سيرة طيبة"
+            },
+            {
+              "id": "q68b",
+              "text": "الدفاتر القديمة"
+            },
+            {
+              "id": "q68c",
+              "text": "الورق على المكشوف"
+            },
+            {
+              "id": "q68d",
+              "text": "أصل الحكاية"
+            }
+          ],
+          "correctOptionId": "q68b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "مخرج الريل قال «سيب الصورة وغيّر الفويس أوفر». إيه اللي هتسجله تاني؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "المزيكا"
+            },
+            {
+              "id": "q69b",
+              "text": "المؤثرات"
+            },
+            {
+              "id": "q69c",
+              "text": "التعليق الصوتي"
+            },
+            {
+              "id": "q69d",
+              "text": "صوت المكان"
+            }
+          ],
+          "correctOptionId": "q69c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "حد بيقول «اتعمل عليّا فيلم» وهو ما راحش السينما. بيشتكي من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "نقده قدام الناس"
+            },
+            {
+              "id": "q70b",
+              "text": "حكاية هو ألّفها"
+            },
+            {
+              "id": "q70c",
+              "text": "خطة لخداعه"
+            },
+            {
+              "id": "q70d",
+              "text": "تصويره من بعيد"
+            }
+          ],
+          "correctOptionId": "q70c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "كل ما تسأله هنخرج إمتى يقول «ابقى فكّرني». لو بيمطّ في المواعيد عشان يتهرّب يبقى بيعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "بيساوم"
+            },
+            {
+              "id": "q71b",
+              "text": "بيستعجل"
+            },
+            {
+              "id": "q71c",
+              "text": "بيشوّق"
+            },
+            {
+              "id": "q71d",
+              "text": "بيسوّف"
+            }
+          ],
+          "correctOptionId": "q71d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "حد طلب «الخام» بعد ما شاف فيديو الفرح دقيقتين. إيه اللي مستنيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "نسخة من غير موسيقى"
+            },
+            {
+              "id": "q72b",
+              "text": "التصوير قبل المونتاج"
+            },
+            {
+              "id": "q72c",
+              "text": "نسخة للموبايل"
+            },
+            {
+              "id": "q72d",
+              "text": "إعلان قصير"
+            }
+          ],
+          "correctOptionId": "q72b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "دخل الاجتماع عشان يهدّي العميل، خرج واعده إننا هنسلّم امبارح. لو وعده بكل المستحيل نقول عمل له إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "الواجب وزيادة"
+            },
+            {
+              "id": "q73b",
+              "text": "الحسابات صح"
+            },
+            {
+              "id": "q73c",
+              "text": "البحر طحينة"
+            },
+            {
+              "id": "q73d",
+              "text": "ألف حساب"
+            }
+          ],
+          "correctOptionId": "q73c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "لو المذيع قال «خدنا فاصل عالهوا» وبعدها «إحنا أوف إير»، دلوقتي إيه اللي مش واصل للجمهور؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "تسجيل الحلقة القديمة"
+            },
+            {
+              "id": "q74b",
+              "text": "كل إعلانات القناة"
+            },
+            {
+              "id": "q74c",
+              "text": "تردد القناة"
+            },
+            {
+              "id": "q74d",
+              "text": "كلام الاستوديو الحالي"
+            }
+          ],
+          "correctOptionId": "q74d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك بيلعب «على الحبلين» في خناقة فريقين. ده بيحاول يعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "يختار طرفه من الأول"
+            },
+            {
+              "id": "q75b",
+              "text": "يفضّ الخناقة قدام الكل"
+            },
+            {
+              "id": "q75c",
+              "text": "يبعد عن الطرفين"
+            },
+            {
+              "id": "q75d",
+              "text": "يكسب الطرفين من ورا بعض"
+            }
+          ],
+          "correctOptionId": "q75d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "قعدت تلمّح إنك عايز عزومة، صاحبك قال «من الآخر إنت عايز إيه؟». عايزك تتكلم إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "بالقطّارة"
+            },
+            {
+              "id": "q76b",
+              "text": "على بلاطة"
+            },
+            {
+              "id": "q76c",
+              "text": "على الهادي"
+            },
+            {
+              "id": "q76d",
+              "text": "بالحب"
+            }
+          ],
+          "correctOptionId": "q76b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك قال «مش هقدر أدخل اللايف، ابعت لي الهايلايتس». تبعت له إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "التسجيل كامل"
+            },
+            {
+              "id": "q77b",
+              "text": "لينك البث الجاي"
+            },
+            {
+              "id": "q77c",
+              "text": "التعليقات بس"
+            },
+            {
+              "id": "q77d",
+              "text": "أهم اللقطات"
+            }
+          ],
+          "correctOptionId": "q77d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "أول ما اتعيّن بقى هو اللي بيأمر مديره. أنهي تعبير فيه قلب للأدوار دي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "اتقلبت الآية"
+            },
+            {
+              "id": "q78b",
+              "text": "اتعدلت المايلة"
+            },
+            {
+              "id": "q78c",
+              "text": "اتفتحت له الأبواب"
+            },
+            {
+              "id": "q78d",
+              "text": "اتلمّ الدور"
+            }
+          ],
+          "correctOptionId": "q78a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "قالوا له «ده إنت جايب التايهة» بعد ما أعلن إن الصيف حر. إيه اللي بيعملوه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "بيطلبوا دليل"
+            },
+            {
+              "id": "q79b",
+              "text": "بيشكروه على التنبيه"
+            },
+            {
+              "id": "q79c",
+              "text": "بيتريقوا على البديهي"
+            },
+            {
+              "id": "q79d",
+              "text": "بيغيّروا الموضوع"
+            }
+          ],
+          "correctOptionId": "q79c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "متخانقين في الجروب، وسارة ردّت بإفيه خلّى الاتنين يضحكوا. عملت إيه في الجو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "ولّعته"
+            },
+            {
+              "id": "q80b",
+              "text": "سخّنته"
+            },
+            {
+              "id": "q80c",
+              "text": "لطّفته"
+            },
+            {
+              "id": "q80d",
+              "text": "كهربته"
+            }
+          ],
+          "correctOptionId": "q80c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "لما سألته على الحساب قال لك «خالصة» وبصّ للنادل. عايزك تفهم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "كل واحد هيدفع نصه"
+            },
+            {
+              "id": "q81b",
+              "text": "هيتحاسب بعدين"
+            },
+            {
+              "id": "q81c",
+              "text": "اتدفعت خلاص"
+            },
+            {
+              "id": "q81d",
+              "text": "الفاتورة لسه مجتش"
+            }
+          ],
+          "correctOptionId": "q81c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "العميل مصمم على خط عريض، والمصمم عايزه رفيع. استقروا على المتوسط. عملوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "مسكوا الخيط من أوله"
+            },
+            {
+              "id": "q82b",
+              "text": "مسكوا عليه غلطة"
+            },
+            {
+              "id": "q82c",
+              "text": "مسكوا العصاية من النص"
+            },
+            {
+              "id": "q82d",
+              "text": "مسكوا في بعض"
+            }
+          ],
+          "correctOptionId": "q82c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "أخوك قال «شد حيلك» قبل الماتش، وقالها تاني بعد الخسارة. المرة التانية أقرب لإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "استعجال"
+            },
+            {
+              "id": "q83b",
+              "text": "مواساة"
+            },
+            {
+              "id": "q83c",
+              "text": "اتفاق"
+            },
+            {
+              "id": "q83d",
+              "text": "تحذير"
+            }
+          ],
+          "correctOptionId": "q83b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "طلبت منه رأيه في صورة البروفايل. قال لك «هو المهم إنك مبسوط». النقد وصل بس إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "من غير لف"
+            },
+            {
+              "id": "q84b",
+              "text": "وش لوش بصراحة"
+            },
+            {
+              "id": "q84c",
+              "text": "من تحت لتحت"
+            },
+            {
+              "id": "q84d",
+              "text": "على بلاطة"
+            }
+          ],
+          "correctOptionId": "q84c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "بعد ساعتين من «أنا نازل أهو» ردّيت «من الدور الكام بقالك ساعتين؟». بتلمّح لإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "إنه ما اتحركش أصلًا"
+            },
+            {
+              "id": "q85b",
+              "text": "إنه غيّر العنوان"
+            },
+            {
+              "id": "q85c",
+              "text": "إنه نسي رقم الدور"
+            },
+            {
+              "id": "q85d",
+              "text": "إن الأسانسير عطّل"
+            }
+          ],
+          "correctOptionId": "q85a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "اتسألت تخلص إمتى، قلت الخميس وإنت مش متأكد حتى من الشهر. لو قلت أي ميعاد وخلاص، عملت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "ضربت ميعاد من عندك"
+            },
+            {
+              "id": "q86b",
+              "text": "غيّرت ميعادك"
+            },
+            {
+              "id": "q86c",
+              "text": "قدّمت الميعاد"
+            },
+            {
+              "id": "q86d",
+              "text": "ربطت ميعاد"
+            }
+          ],
+          "correctOptionId": "q86a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "قال «مش هجيب سيرة الناس اللي بتيجي متأخر» وهو باصص لساعتك. ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "تَلقيح"
+            },
+            {
+              "id": "q87b",
+              "text": "تَطْبيل"
+            },
+            {
+              "id": "q87c",
+              "text": "تَعويم"
+            },
+            {
+              "id": "q87d",
+              "text": "تَسليك"
+            }
+          ],
+          "correctOptionId": "q87a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الكلام ليك حتى لو اسمك ما اتقالش."
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "العربية «سحبت» على المطلع وصاحبها «سحب علينا» في الخروجة. هو عمل إيه معانا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "طنّشنا"
+            },
+            {
+              "id": "q88b",
+              "text": "وصلنا"
+            },
+            {
+              "id": "q88c",
+              "text": "سبقنا بدقايق"
+            },
+            {
+              "id": "q88d",
+              "text": "استنانا"
+            }
+          ],
+          "correctOptionId": "q88a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبتك بتبيع أونلاين وقالت لك «اعملي منشن مش شير». هي عايزاك تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "تحفظ البوست عندك"
+            },
+            {
+              "id": "q89b",
+              "text": "تشاور لحسابها بالاسم"
+            },
+            {
+              "id": "q89c",
+              "text": "تبعت الرابط في الخاص"
+            },
+            {
+              "id": "q89d",
+              "text": "تعيد نشر البوست"
+            }
+          ],
+          "correctOptionId": "q89b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "مريم «عملت سين» من غير ما تعمل مشهد. إيه اللي بان للي باعت لها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "إنها بعتت الرسالة لحد"
+            },
+            {
+              "id": "q90b",
+              "text": "إنها مسحت الشات"
+            },
+            {
+              "id": "q90c",
+              "text": "إنها بتكتب"
+            },
+            {
+              "id": "q90d",
+              "text": "إنها شافت الرسالة"
+            }
+          ],
+          "correctOptionId": "q90d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "الفريق خسر الصفقة وحمّلوا المتدرب اللي كان في إجازة المسؤولية. عملوه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "كبش فدا"
+            },
+            {
+              "id": "q91b",
+              "text": "فرس الرهان"
+            },
+            {
+              "id": "q91c",
+              "text": "رقم صعب"
+            },
+            {
+              "id": "q91d",
+              "text": "حصان أسود"
+            }
+          ],
+          "correctOptionId": "q91a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "كنت هترد رد يزعل، فمسحت الرسالة قبل الإرسال. أنهي تعبير معناه إنك منعت نفسك في آخر لحظة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "بلعت ريقي"
+            },
+            {
+              "id": "q92b",
+              "text": "لساني فلت"
+            },
+            {
+              "id": "q92c",
+              "text": "مسكت لساني"
+            },
+            {
+              "id": "q92d",
+              "text": "لساني اتعقد"
+            }
+          ],
+          "correctOptionId": "q92c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "«فكّني» في الميكروباص طلب فكة. في نص نقاش إنت زهقت منه، بتطلب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "اديني فرصة أرد"
+            },
+            {
+              "id": "q93b",
+              "text": "سيبني في حالي"
+            },
+            {
+              "id": "q93c",
+              "text": "فهمني واحدة واحدة"
+            },
+            {
+              "id": "q93d",
+              "text": "اختصر طلبك"
+            }
+          ],
+          "correctOptionId": "q93b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "«عايزها على نوتة» عند البقال، بدل ما تفتح تطبيق الملاحظات، هتعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "تسجّلها دَين"
+            },
+            {
+              "id": "q94b",
+              "text": "تكتب تقييم"
+            },
+            {
+              "id": "q94c",
+              "text": "تصوّر السعر"
+            },
+            {
+              "id": "q94d",
+              "text": "تدفع مقدم"
+            }
+          ],
+          "correctOptionId": "q94a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "«ادّيني وش» قبل السيلفي غير «إنت ليه مش مدّيني وش؟» بعد الخناقة. التانية عتاب على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "الضحك الكتير"
+            },
+            {
+              "id": "q95b",
+              "text": "المقاطعة في الكلام"
+            },
+            {
+              "id": "q95c",
+              "text": "الغياب عن الصورة"
+            },
+            {
+              "id": "q95d",
+              "text": "التجاهل"
+            }
+          ],
+          "correctOptionId": "q95d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "أول ما الكورة دخلت، صاحبك مسح توقعه القديم وكتب الجديد كأنه من إمبارح. بنقول بيظبّط إيه بعد النتيجة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "بيحط النقط على الحروف"
+            },
+            {
+              "id": "q96b",
+              "text": "بيظبط كلامه على المقاس"
+            },
+            {
+              "id": "q96c",
+              "text": "بيحسبها بالورقة والقلم"
+            },
+            {
+              "id": "q96d",
+              "text": "بيجيب الموضوع من أوله"
+            }
+          ],
+          "correctOptionId": "q96b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "اتقال على تعليق إنه «واخد ريتش أعلى من البوست». المقارنة في عدد مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "اللي كتبوا رد"
+            },
+            {
+              "id": "q97b",
+              "text": "اللي بعتوه لصحابهم"
+            },
+            {
+              "id": "q97c",
+              "text": "اللي داسوا إعجاب"
+            },
+            {
+              "id": "q97d",
+              "text": "الناس اللي وصل لهم"
+            }
+          ],
+          "correctOptionId": "q97d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "«صاحبك ده بيعمل من الفسيخ شربات». لو قالوها بعد ما مونتج فيديو حلو من تصوير مهزوز، دي شهادة بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "التوفير في التكلفة"
+            },
+            {
+              "id": "q98b",
+              "text": "الاستعجال في التسليم"
+            },
+            {
+              "id": "q98c",
+              "text": "حسن التصرّف بالمتاح"
+            },
+            {
+              "id": "q98d",
+              "text": "تحريف اللي حصل"
+            }
+          ],
+          "correctOptionId": "q98c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "كل ما تفتح موضوع الفلوس يقول «شوفت ماتش امبارح؟». ده بياخدك فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "على قدّك"
+            },
+            {
+              "id": "q99b",
+              "text": "على خوانة"
+            },
+            {
+              "id": "q99c",
+              "text": "في دوكة"
+            },
+            {
+              "id": "q99d",
+              "text": "من سكات"
+            }
+          ],
+          "correctOptionId": "q99c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "لسه بتكتب اقتراحك، لقيت حد بعته بالحرف قبلك. تقول له عملت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "كلت بعقلي حلاوة"
+            },
+            {
+              "id": "q100b",
+              "text": "حطّيت الكلام في بُقّي"
+            },
+            {
+              "id": "q100c",
+              "text": "رجّعت في كلامك"
+            },
+            {
+              "id": "q100d",
+              "text": "خدت الكلام من على لساني"
+            }
+          ],
+          "correctOptionId": "q100d"
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

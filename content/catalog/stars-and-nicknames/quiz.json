@@ -1,0 +1,3058 @@
+{
+  "title": "نجوم وألقاب",
+  "description": "لو شيلنا الأسامي من التتر، هتعرف تربط دورين لنفس النجم؟ ومعاهم أغاني وألقاب من البلاي ليست.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "entertainment",
+  "subcategory": "celebrities",
+  "tags": [
+    "party",
+    "مشاهير",
+    "أغاني",
+    "أفلام"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "timeLimitSec": 1500,
+      "shuffleItems": true,
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "كشف على أهل طرشوخ الليف في «بالطو» ودخل الحلبة في «بطل العالم». مين اللي بدّل البالطو بالجوانتي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "أحمد داش"
+            },
+            {
+              "id": "q1b",
+              "text": "أحمد غزي"
+            },
+            {
+              "id": "q1c",
+              "text": "علي قاسم"
+            },
+            {
+              "id": "q1d",
+              "text": "عصام عمر"
+            }
+          ],
+          "correctOptionId": "q1d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وفي «عين سحرية» شال عدّة تركيب الكاميرات."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "لو شفيق بتاع «الصفارة» رجع لتلاتينات القاهرة، هيلاقي وشّه على أنهي نشال بطل مسلسل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "حزلقوم في الكبير"
+            },
+            {
+              "id": "q2b",
+              "text": "ألفي في فقرة الساحر"
+            },
+            {
+              "id": "q2c",
+              "text": "عمر في بـ100 وش"
+            },
+            {
+              "id": "q2d",
+              "text": "عبد العزيز النُص"
+            }
+          ],
+          "correctOptionId": "q2d"
+        },
+        "difficulty": "EASY",
+        "explanation": "أحمد أمين صاحب الدورين."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "بالنهار ياسمين بتدوّر على مساعدة في «أشغال شقة»، وبالليل لمى بتخطط مع مِكس وألفي. مين في التترين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "دينا الشربيني"
+            },
+            {
+              "id": "q3b",
+              "text": "رنا رئيس"
+            },
+            {
+              "id": "q3c",
+              "text": "ياسمينا العبد"
+            },
+            {
+              "id": "q3d",
+              "text": "أسماء جلال"
+            }
+          ],
+          "correctOptionId": "q3d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لمى من «فقرة الساحر»."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "لو شيلنا التتر، «الساحر» كان مين في «الكيت كات»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "الهرم"
+            },
+            {
+              "id": "q4b",
+              "text": "يوسف"
+            },
+            {
+              "id": "q4c",
+              "text": "الشيخ حسني"
+            },
+            {
+              "id": "q4d",
+              "text": "سليمان"
+            }
+          ],
+          "correctOptionId": "q4c"
+        },
+        "difficulty": "HARD",
+        "explanation": "محمود عبد العزيز بيسوق موتوسيكل في مشهد شهير."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "شخصية «بهجت» في «مدرسة المشاغبين» و«سرحان» في «شاهد ما شافش حاجة». مين لعب الاتنين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "سعيد صالح"
+            },
+            {
+              "id": "q5b",
+              "text": "يونس شلبي"
+            },
+            {
+              "id": "q5c",
+              "text": "عادل إمام"
+            },
+            {
+              "id": "q5d",
+              "text": "أحمد زكي"
+            }
+          ],
+          "correctOptionId": "q5c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "من «الدشاش» لدور المحامي زكي في «عين سحرية»، مين انتقل من قدام محمد سعد لقدام عصام عمر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "دياب"
+            },
+            {
+              "id": "q6b",
+              "text": "فتحي عبد الوهاب"
+            },
+            {
+              "id": "q6c",
+              "text": "باسم سمرة"
+            },
+            {
+              "id": "q6d",
+              "text": "بيومي فؤاد"
+            }
+          ],
+          "correctOptionId": "q6c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي وقف بين اتنين اسمهم كريم في أغنية «سمع هس» في «بيت الروبي»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "محمد حماقي"
+            },
+            {
+              "id": "q7b",
+              "text": "أحمد سعد"
+            },
+            {
+              "id": "q7c",
+              "text": "رامي صبري"
+            },
+            {
+              "id": "q7d",
+              "text": "محمود العسيلي"
+            }
+          ],
+          "correctOptionId": "q7d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "مين نقل من شخصية عمر النصاب مع سكر في «بـ100 وش» لمدرب رياضي مع دينا الشربيني في «اتنين غيرنا»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "آسر ياسين"
+            },
+            {
+              "id": "q8b",
+              "text": "محمد ممدوح"
+            },
+            {
+              "id": "q8c",
+              "text": "كريم فهمي"
+            },
+            {
+              "id": "q8d",
+              "text": "عمرو يوسف"
+            }
+          ],
+          "correctOptionId": "q8a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "مين صوته بيجمع «حرمت أحبك» و«بتونس بيك»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "وردة"
+            },
+            {
+              "id": "q9b",
+              "text": "شادية"
+            },
+            {
+              "id": "q9c",
+              "text": "فايزة أحمد"
+            },
+            {
+              "id": "q9d",
+              "text": "نجاة الصغيرة"
+            }
+          ],
+          "correctOptionId": "q9a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "في سهرة نجوم المغرب، مين هيغنّي أغنيته «يوم ورا يوم»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "جنات"
+            },
+            {
+              "id": "q10b",
+              "text": "سميرة سعيد"
+            },
+            {
+              "id": "q10c",
+              "text": "لطيفة"
+            },
+            {
+              "id": "q10d",
+              "text": "أسماء لمنور"
+            }
+          ],
+          "correctOptionId": "q10b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "لو جمعنا أبطال «عزمي وأشجان» تاني في رمضان 2025، هنلاقيهم في أنهي مسلسل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "أشغال شقة جدًا"
+            },
+            {
+              "id": "q11b",
+              "text": "كامل العدد ++"
+            },
+            {
+              "id": "q11c",
+              "text": "عقبال عندكوا"
+            },
+            {
+              "id": "q11d",
+              "text": "النص"
+            }
+          ],
+          "correctOptionId": "q11c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي نجم كان بيرقص في «اليوم الحلو ده» في فيلم «عمهم» والصوت لأحمد سعد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "كريم فهمي"
+            },
+            {
+              "id": "q12b",
+              "text": "محمد رمضان"
+            },
+            {
+              "id": "q12c",
+              "text": "محمد إمام"
+            },
+            {
+              "id": "q12d",
+              "text": "أحمد عز"
+            }
+          ],
+          "correctOptionId": "q12c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "قدّام محمد ممدوح في «إكس مراتي» بيعالج الناس، وقدام أسماء جلال في «أشغال شقة» شغله طب شرعي. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "محمد أنور"
+            },
+            {
+              "id": "q13b",
+              "text": "أكرم حسني"
+            },
+            {
+              "id": "q13c",
+              "text": "هشام ماجد"
+            },
+            {
+              "id": "q13d",
+              "text": "مصطفى غريب"
+            }
+          ],
+          "correctOptionId": "q13c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "مين صاحب الأغنيتين «كوكب تاني» و«زي ما هي حبها»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "علي الحجار"
+            },
+            {
+              "id": "q14b",
+              "text": "مدحت صالح"
+            },
+            {
+              "id": "q14c",
+              "text": "محمد منير"
+            },
+            {
+              "id": "q14d",
+              "text": "محمد الحلو"
+            }
+          ],
+          "correctOptionId": "q14b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي لقب من دول لصاحب أغنية «جانا الهوى»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "الكينج"
+            },
+            {
+              "id": "q15b",
+              "text": "موسيقار الأجيال"
+            },
+            {
+              "id": "q15c",
+              "text": "الهضبة"
+            },
+            {
+              "id": "q15d",
+              "text": "العندليب الأسمر"
+            }
+          ],
+          "correctOptionId": "q15d"
+        },
+        "difficulty": "EASY",
+        "explanation": "عبد الحليم حافظ غنّاها في «أبي فوق الشجرة»."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "الصوت اللي بيغني «على باب السيما» في «ريڤو» هو نفسه صوت «يا أبيض يا أسود». مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "هاني الدقاق"
+            },
+            {
+              "id": "q16b",
+              "text": "أحمد بهاء"
+            },
+            {
+              "id": "q16c",
+              "text": "أمير عيد"
+            },
+            {
+              "id": "q16d",
+              "text": "عزيز مرقة"
+            }
+          ],
+          "correctOptionId": "q16c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "لو بتدور على «البخت» في تتر «بيمبو» مع أحمد مالك، مين الرابر اللي هتلاقي اسمه في التمثيل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "مروان موسى"
+            },
+            {
+              "id": "q17b",
+              "text": "عفروتو"
+            },
+            {
+              "id": "q17c",
+              "text": "مروان بابلو"
+            },
+            {
+              "id": "q17d",
+              "text": "ويجز"
+            }
+          ],
+          "correctOptionId": "q17d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "الأب اللي بيدوّر على طريقة يربّي بيها أولاده في «كتالوج» هو بطل «ڤوي! ڤوي! ڤوي!». مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "أحمد السعدني"
+            },
+            {
+              "id": "q18b",
+              "text": "محمد فراج"
+            },
+            {
+              "id": "q18c",
+              "text": "عمرو يوسف"
+            },
+            {
+              "id": "q18d",
+              "text": "شريف سلامة"
+            }
+          ],
+          "correctOptionId": "q18b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي مطربة غنّت «سيدي وصالك» وكمان «أكتبلك تعهد»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "أنغام"
+            },
+            {
+              "id": "q19b",
+              "text": "نانسي عجرم"
+            },
+            {
+              "id": "q19c",
+              "text": "إليسا"
+            },
+            {
+              "id": "q19d",
+              "text": "شيرين عبد الوهاب"
+            }
+          ],
+          "correctOptionId": "q19a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "«الزعيم» عمل دور مين في «مدرسة المشاغبين»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "بهجت الأباصيري"
+            },
+            {
+              "id": "q20b",
+              "text": "منصور"
+            },
+            {
+              "id": "q20c",
+              "text": "أحمد الشاعر"
+            },
+            {
+              "id": "q20d",
+              "text": "مرسي الزناتي"
+            }
+          ],
+          "correctOptionId": "q20a"
+        },
+        "difficulty": "EASY",
+        "explanation": "عادل إمام هنا تلميذ، وفي «شاهد ما شافش حاجة» بقى مذيع أطفال."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "في «اللعبة» لو بدّلنا اسم شيماء باسمها على أغلفة الأغاني، هنكتب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "ساندي"
+            },
+            {
+              "id": "q21b",
+              "text": "دنيا سمير غانم"
+            },
+            {
+              "id": "q21c",
+              "text": "روبي"
+            },
+            {
+              "id": "q21d",
+              "text": "مي كساب"
+            }
+          ],
+          "correctOptionId": "q21d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "مين من أصحاب الألقاب دول غنّى «طبيب جراح»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "فنان العرب"
+            },
+            {
+              "id": "q22b",
+              "text": "سلطان الطرب"
+            },
+            {
+              "id": "q22c",
+              "text": "أمير الغناء العربي"
+            },
+            {
+              "id": "q22d",
+              "text": "القيصر"
+            }
+          ],
+          "correctOptionId": "q22b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صوت جورج وسوف."
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "من عربي مساعد حمدي لسلطان أخو حجاج في «هي كيميا؟!». مين غيّر العيلة دي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "أكرم حسني"
+            },
+            {
+              "id": "q23b",
+              "text": "مصطفى غريب"
+            },
+            {
+              "id": "q23c",
+              "text": "محمد أنور"
+            },
+            {
+              "id": "q23d",
+              "text": "أحمد أمين"
+            }
+          ],
+          "correctOptionId": "q23b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "مين صوته بيجمع «لون عيونك» و«إحساس جديد»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "نانسي عجرم"
+            },
+            {
+              "id": "q24b",
+              "text": "أنغام"
+            },
+            {
+              "id": "q24c",
+              "text": "إليسا"
+            },
+            {
+              "id": "q24d",
+              "text": "شيرين عبد الوهاب"
+            }
+          ],
+          "correctOptionId": "q24a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "من «البخت» لكاس العالم في قطر. أنهي أغنية لويجز كانت ضمن موسيقى المونديال؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "دورك جاي"
+            },
+            {
+              "id": "q25b",
+              "text": "بعودة يا بلادي"
+            },
+            {
+              "id": "q25c",
+              "text": "كيفي كده"
+            },
+            {
+              "id": "q25d",
+              "text": "عز العرب"
+            }
+          ],
+          "correctOptionId": "q25d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "مين خلع بدلة «الفتوة» ولبس هدوم «جودر» في حكايات ألف ليلة وليلة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "أمير كرارة"
+            },
+            {
+              "id": "q26b",
+              "text": "أحمد العوضي"
+            },
+            {
+              "id": "q26c",
+              "text": "محمد رمضان"
+            },
+            {
+              "id": "q26d",
+              "text": "ياسر جلال"
+            }
+          ],
+          "correctOptionId": "q26d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي لقب من دول لصاحب أغنية «الدنيا ربيع»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "جارة القمر"
+            },
+            {
+              "id": "q27b",
+              "text": "السندريلا"
+            },
+            {
+              "id": "q27c",
+              "text": "كوكب الشرق"
+            },
+            {
+              "id": "q27d",
+              "text": "الشحرورة"
+            }
+          ],
+          "correctOptionId": "q27b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سعاد حسني غنّتها في «أميرة حبي أنا»."
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "بين اللي دخلوا مكتب أماني النجار في «حالة خاصة»، مين المغني صاحب «فلتت مني» مع دينا الشربيني؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "حسن أبو الروس"
+            },
+            {
+              "id": "q28b",
+              "text": "أحمد سعد"
+            },
+            {
+              "id": "q28c",
+              "text": "محمود العسيلي"
+            },
+            {
+              "id": "q28d",
+              "text": "أبو"
+            }
+          ],
+          "correctOptionId": "q28a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي مطرب غنّى «عينيا بتحبك» وكمان «كل مرة»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "عمرو دياب"
+            },
+            {
+              "id": "q29b",
+              "text": "محمد حماقي"
+            },
+            {
+              "id": "q29c",
+              "text": "مصطفى قمر"
+            },
+            {
+              "id": "q29d",
+              "text": "تامر حسني"
+            }
+          ],
+          "correctOptionId": "q29d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "لو حد قال لك «الهضبة» نزل ألبوم آخر 2023 على أنغامي، تختار أنهي اسم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "مكانك"
+            },
+            {
+              "id": "q30b",
+              "text": "معدي الناس"
+            },
+            {
+              "id": "q30c",
+              "text": "كل حياتي"
+            },
+            {
+              "id": "q30d",
+              "text": "سهران"
+            }
+          ],
+          "correctOptionId": "q30a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "حاتم صلاح تنقّل مع شفيق بين حكايات «الصفارة». لو رجّعناه المزاريطة هتناديه بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "فزاع"
+            },
+            {
+              "id": "q31b",
+              "text": "نفادي"
+            },
+            {
+              "id": "q31c",
+              "text": "هجرس"
+            },
+            {
+              "id": "q31d",
+              "text": "أشرف"
+            }
+          ],
+          "correctOptionId": "q31b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي أغنية لو طلبتها من «فنان العرب» تبقى اخترت من أغانيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "تعالي"
+            },
+            {
+              "id": "q32b",
+              "text": "تناديك"
+            },
+            {
+              "id": "q32c",
+              "text": "الأماكن"
+            },
+            {
+              "id": "q32d",
+              "text": "قارئة الفنجان"
+            }
+          ],
+          "correctOptionId": "q32c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللقب ده لمحمد عبده."
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "دُريّة في العالم الموازي بتاع هشام ماجد بقت عفاف مع تامر حسني في «ريستارت». مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "رنا رئيس"
+            },
+            {
+              "id": "q33b",
+              "text": "أسماء جلال"
+            },
+            {
+              "id": "q33c",
+              "text": "هنا الزاهد"
+            },
+            {
+              "id": "q33d",
+              "text": "ياسمينا العبد"
+            }
+          ],
+          "correctOptionId": "q33c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "الكاسيت عليه «مشاعر» و«آه يا ليل». ده شريط لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "أنغام"
+            },
+            {
+              "id": "q34b",
+              "text": "شيرين عبد الوهاب"
+            },
+            {
+              "id": "q34c",
+              "text": "إليسا"
+            },
+            {
+              "id": "q34d",
+              "text": "نانسي عجرم"
+            }
+          ],
+          "correctOptionId": "q34b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "«هيجيلي موجوع» و«قولوله سماح» لنفس المطرب. مين صاحب جرعة الدراما دي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "تامر عاشور"
+            },
+            {
+              "id": "q35b",
+              "text": "بهاء سلطان"
+            },
+            {
+              "id": "q35c",
+              "text": "رامي جمال"
+            },
+            {
+              "id": "q35d",
+              "text": "رامي صبري"
+            }
+          ],
+          "correctOptionId": "q35a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "اختار الدويتو اللي كان في «ماما حامل» ورجع في «جوازة توكسيك»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "يسرا وماجد الكدواني"
+            },
+            {
+              "id": "q36b",
+              "text": "شيرين وسيد رجب"
+            },
+            {
+              "id": "q36c",
+              "text": "ليلى علوي وبيومي فؤاد"
+            },
+            {
+              "id": "q36d",
+              "text": "لبلبة وصلاح عبد الله"
+            }
+          ],
+          "correctOptionId": "q36c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "لو هنكتب لقب المطرب على غلاف «تملي معاك»، نكتب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "موسيقار الأجيال"
+            },
+            {
+              "id": "q37b",
+              "text": "الهضبة"
+            },
+            {
+              "id": "q37c",
+              "text": "الكينج"
+            },
+            {
+              "id": "q37d",
+              "text": "العندليب الأسمر"
+            }
+          ],
+          "correctOptionId": "q37b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عمرو دياب صوّر الكليب في التشيك."
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "في «حالة خاصة» لو نديم طلب أغنية من فرقته المفضلة، هتلاقي أنهي موسيقار على الكيبورد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "يحيى خليل"
+            },
+            {
+              "id": "q38b",
+              "text": "عمر خيرت"
+            },
+            {
+              "id": "q38c",
+              "text": "هشام نزيه"
+            },
+            {
+              "id": "q38d",
+              "text": "هاني شنودة"
+            }
+          ],
+          "correctOptionId": "q38d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "«حدوتة مصرية» و«الليلة يا سمرا» بصوت نفس النجم. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "علي الحجار"
+            },
+            {
+              "id": "q39b",
+              "text": "محمد منير"
+            },
+            {
+              "id": "q39c",
+              "text": "محمد الحلو"
+            },
+            {
+              "id": "q39d",
+              "text": "مدحت صالح"
+            }
+          ],
+          "correctOptionId": "q39b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "أحمد سعد بيشتكي من اختياراته في أغنية أنهي فيلم لأحمد فهمي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "كلب بلدي"
+            },
+            {
+              "id": "q40b",
+              "text": "العارف"
+            },
+            {
+              "id": "q40c",
+              "text": "مستر إكس"
+            },
+            {
+              "id": "q40d",
+              "text": "عصابة الماكس"
+            }
+          ],
+          "correctOptionId": "q40c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "في «ريڤو» شادي أشرف وراه مطرب فرقة حقيقية. هتسمعه لايف مع أنهي فريق؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "كايروكي"
+            },
+            {
+              "id": "q41b",
+              "text": "وسط البلد"
+            },
+            {
+              "id": "q41c",
+              "text": "شارموفرز"
+            },
+            {
+              "id": "q41d",
+              "text": "مسار إجباري"
+            }
+          ],
+          "correctOptionId": "q41a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أمير عيد غنّى في الفرقتين، واحدة على الشاشة والتانية على المسرح."
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "شخصية «فاطمة» في «لن أعيش في جلباب أبي» و«فرنسا» في «اللمبي». مين لعب الاتنين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "عبلة كامل"
+            },
+            {
+              "id": "q42b",
+              "text": "ليلى علوي"
+            },
+            {
+              "id": "q42c",
+              "text": "يسرا"
+            },
+            {
+              "id": "q42d",
+              "text": "سماح أنور"
+            }
+          ],
+          "correctOptionId": "q42a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "اسمها على أفيش «العميل صفر» وراجعة مع أحمد أمين في «النص التاني». مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "آية سماحة"
+            },
+            {
+              "id": "q43b",
+              "text": "أسماء جلال"
+            },
+            {
+              "id": "q43c",
+              "text": "هدى المفتي"
+            },
+            {
+              "id": "q43d",
+              "text": "أسماء أبو اليزيد"
+            }
+          ],
+          "correctOptionId": "q43d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحب لقب «القيصر» غنّى أنهي أغنية من دول؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "نور العين"
+            },
+            {
+              "id": "q44b",
+              "text": "حبيبي يا بعدهم"
+            },
+            {
+              "id": "q44c",
+              "text": "سهر الليالي"
+            },
+            {
+              "id": "q44d",
+              "text": "مدرسة الحب"
+            }
+          ],
+          "correctOptionId": "q44d"
+        },
+        "difficulty": "EASY",
+        "explanation": "أغنية لكاظم الساهر من شعر نزار قباني."
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "كريم محمود عبد العزيز غنّى «الغزالة رايقة» مع طفل. اسمه إيه في التتر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "آدم وهدان"
+            },
+            {
+              "id": "q45b",
+              "text": "محمد أسامة"
+            },
+            {
+              "id": "q45c",
+              "text": "جان رامز"
+            },
+            {
+              "id": "q45d",
+              "text": "أحمد داش"
+            }
+          ],
+          "correctOptionId": "q45b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "في كشف طلبة «ميد تيرم» هتلاقي أنهي رابر مع ياسمينا العبد وجلا هشام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "مروان موسى"
+            },
+            {
+              "id": "q46b",
+              "text": "زياد ظاظا"
+            },
+            {
+              "id": "q46c",
+              "text": "أبيوسف"
+            },
+            {
+              "id": "q46d",
+              "text": "ويجز"
+            }
+          ],
+          "correctOptionId": "q46b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "الكاسيت عليه «أحلى حاجة فيكي» و«ما بلاش». ده شريط لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "محمد حماقي"
+            },
+            {
+              "id": "q47b",
+              "text": "تامر حسني"
+            },
+            {
+              "id": "q47c",
+              "text": "عمرو دياب"
+            },
+            {
+              "id": "q47d",
+              "text": "مصطفى قمر"
+            }
+          ],
+          "correctOptionId": "q47a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "بطل «الدشاش» رجع بشكل مختلف عن اللمبي وبوحة. مين صاحب التلات شخصيات؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "محمد سعد"
+            },
+            {
+              "id": "q48b",
+              "text": "أحمد حلمي"
+            },
+            {
+              "id": "q48c",
+              "text": "أحمد مكي"
+            },
+            {
+              "id": "q48d",
+              "text": "محمد هنيدي"
+            }
+          ],
+          "correctOptionId": "q48a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "على الأفيش اسم فني، وفي شهادة الميلاد «ميشيل ديمتري شلهوب». مين النجم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "عمر الشريف"
+            },
+            {
+              "id": "q49b",
+              "text": "أحمد رمزي"
+            },
+            {
+              "id": "q49c",
+              "text": "يوسف وهبي"
+            },
+            {
+              "id": "q49d",
+              "text": "رشدي أباظة"
+            }
+          ],
+          "correctOptionId": "q49a"
+        },
+        "difficulty": "EASY",
+        "explanation": "في «لورنس العرب» لعب دور الشريف علي."
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "دنيا سمير غانم لبست جوانتي الملاكمة في «روكي الغلابة». أنهي فيلم من دول كانت بطلته قبلها مع هشام ماجد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "لا تراجع ولا استسلام"
+            },
+            {
+              "id": "q50b",
+              "text": "لف ودوران"
+            },
+            {
+              "id": "q50c",
+              "text": "تسليم أهالي"
+            },
+            {
+              "id": "q50d",
+              "text": "إكس لارج"
+            }
+          ],
+          "correctOptionId": "q50c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "نور انضمت لعيلة الشيف إبراهيم في «موضوع عائلي». اسمها إيه في المسلسل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "مريم"
+            },
+            {
+              "id": "q51b",
+              "text": "ليلى"
+            },
+            {
+              "id": "q51c",
+              "text": "زينب"
+            },
+            {
+              "id": "q51d",
+              "text": "سارة"
+            }
+          ],
+          "correctOptionId": "q51a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "مين من أصحاب الألقاب دول غنّى «زي العسل»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "جارة القمر"
+            },
+            {
+              "id": "q52b",
+              "text": "السندريلا"
+            },
+            {
+              "id": "q52c",
+              "text": "الشحرورة"
+            },
+            {
+              "id": "q52d",
+              "text": "كوكب الشرق"
+            }
+          ],
+          "correctOptionId": "q52c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صاحبة اللقب هي صباح."
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "بعد ما لعب ولعة في «ولاد الشمس»، بص على أفيش «6 أيام» هتلاقي مين من الولاد واقف مع آية سماحة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "أحمد مالك"
+            },
+            {
+              "id": "q53b",
+              "text": "علي قاسم"
+            },
+            {
+              "id": "q53c",
+              "text": "أحمد غزي"
+            },
+            {
+              "id": "q53d",
+              "text": "طه دسوقي"
+            }
+          ],
+          "correctOptionId": "q53a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "مين صوته بيجمع «أنا وليلى» و«زيديني عشقا»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "ملحم زين"
+            },
+            {
+              "id": "q54b",
+              "text": "كاظم الساهر"
+            },
+            {
+              "id": "q54c",
+              "text": "وائل كفوري"
+            },
+            {
+              "id": "q54d",
+              "text": "صابر الرباعي"
+            }
+          ],
+          "correctOptionId": "q54b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي ممثل من مسرح مصر لبس يونيفورم الفندق في مسلسل فيه نزلاء بأربع رجلين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "محمد أنور"
+            },
+            {
+              "id": "q55b",
+              "text": "علي ربيع"
+            },
+            {
+              "id": "q55c",
+              "text": "مصطفى خاطر"
+            },
+            {
+              "id": "q55d",
+              "text": "حمدي الميرغني"
+            }
+          ],
+          "correctOptionId": "q55a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "لو شغّلنا «ريستارت» بعد «بحبك»، أنهي مطرب هنلاقيه في البطولة قدام هنا الزاهد في الاتنين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "محمد حماقي"
+            },
+            {
+              "id": "q56b",
+              "text": "رامي صبري"
+            },
+            {
+              "id": "q56c",
+              "text": "أحمد سعد"
+            },
+            {
+              "id": "q56d",
+              "text": "تامر حسني"
+            }
+          ],
+          "correctOptionId": "q56d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي لقب من دول لصاحب أغنية «زيديني عشقا»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "القيصر"
+            },
+            {
+              "id": "q57b",
+              "text": "أمير الغناء العربي"
+            },
+            {
+              "id": "q57c",
+              "text": "فنان العرب"
+            },
+            {
+              "id": "q57d",
+              "text": "سلطان الطرب"
+            }
+          ],
+          "correctOptionId": "q57a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كاظم الساهر غنّى قصايد كتير لنزار قباني."
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "من «الهرشة السابعة» لـ«لام شمسية» مين نقلت من دور نادين لدور المدرسة نيللي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "آية سماحة"
+            },
+            {
+              "id": "q58b",
+              "text": "رنا رئيس"
+            },
+            {
+              "id": "q58c",
+              "text": "هدى المفتي"
+            },
+            {
+              "id": "q58d",
+              "text": "أمينة خليل"
+            }
+          ],
+          "correctOptionId": "q58d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "مين ظهر في «مدرسة المشاغبين» بدور منصور وفي «العيال كبرت» بدور عاطف؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "سعيد صالح"
+            },
+            {
+              "id": "q59b",
+              "text": "عادل إمام"
+            },
+            {
+              "id": "q59c",
+              "text": "أحمد زكي"
+            },
+            {
+              "id": "q59d",
+              "text": "يونس شلبي"
+            }
+          ],
+          "correctOptionId": "q59d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "في مسلسل «ميد تيرم»، مين الممثلة اللي كانت ظهرت قبل كده في «مسار إجباري» بدور فرح أخت عصام عمر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "رنا رئيس"
+            },
+            {
+              "id": "q60b",
+              "text": "ياسمينا العبد"
+            },
+            {
+              "id": "q60c",
+              "text": "جلا هشام"
+            },
+            {
+              "id": "q60d",
+              "text": "نور إيهاب"
+            }
+          ],
+          "correctOptionId": "q60b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "نجم «المشروع إكس» اسمه يوسف في الفيلم ويحيى في «الفيل الأزرق». مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "أحمد عز"
+            },
+            {
+              "id": "q61b",
+              "text": "كريم عبد العزيز"
+            },
+            {
+              "id": "q61c",
+              "text": "آسر ياسين"
+            },
+            {
+              "id": "q61d",
+              "text": "أحمد السقا"
+            }
+          ],
+          "correctOptionId": "q61b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "أغنية «بنت النور» تودّيك لأنهي لقب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "فنان العرب"
+            },
+            {
+              "id": "q62b",
+              "text": "سلطان الطرب"
+            },
+            {
+              "id": "q62c",
+              "text": "القيصر"
+            },
+            {
+              "id": "q62d",
+              "text": "أمير الغناء العربي"
+            }
+          ],
+          "correctOptionId": "q62a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللقب لمحمد عبده."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "ورثت مشاكل عيلة كاملة بدور سارة بنت الشيف إبراهيم في «موضوع عائلي». مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "آية سماحة"
+            },
+            {
+              "id": "q63b",
+              "text": "هنا الزاهد"
+            },
+            {
+              "id": "q63c",
+              "text": "أسماء جلال"
+            },
+            {
+              "id": "q63d",
+              "text": "رنا رئيس"
+            }
+          ],
+          "correctOptionId": "q63d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ماجد الكدواني اكتشف إنه أبوها وبقى الوصي عليها."
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "لو عنوان الشريط «جارة القمر»، أنهي أغنية من دول مكانها عليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "أيظن"
+            },
+            {
+              "id": "q64b",
+              "text": "بتونس بيك"
+            },
+            {
+              "id": "q64c",
+              "text": "إن كنت ناسي"
+            },
+            {
+              "id": "q64d",
+              "text": "كان عنا طاحون"
+            }
+          ],
+          "correctOptionId": "q64d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المطربة هي فيروز."
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "بتسمع «3 دقات» من غير فيديو. أنهي نجمة سينما هتسمعها بتغنّي مع أبو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "ليلى علوي"
+            },
+            {
+              "id": "q65b",
+              "text": "هند صبري"
+            },
+            {
+              "id": "q65c",
+              "text": "لبلبة"
+            },
+            {
+              "id": "q65d",
+              "text": "يسرا"
+            }
+          ],
+          "correctOptionId": "q65d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "أحمد بحر في تتر «الحريفة 2» هتعرفه أسرع لو قريت اسم أنهي حاجة من عند العطار؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "كمون"
+            },
+            {
+              "id": "q66b",
+              "text": "كزبرة"
+            },
+            {
+              "id": "q66c",
+              "text": "شطة"
+            },
+            {
+              "id": "q66d",
+              "text": "زعتر"
+            }
+          ],
+          "correctOptionId": "q66b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "مين فيهم أغنية لـ«الشحرورة»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "ليلة حب"
+            },
+            {
+              "id": "q67b",
+              "text": "ساعات ساعات"
+            },
+            {
+              "id": "q67c",
+              "text": "سألوني الناس"
+            },
+            {
+              "id": "q67d",
+              "text": "ساكن قصادي"
+            }
+          ],
+          "correctOptionId": "q67b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صباح غنّتها في فيلم «ليلة بكى فيها القمر»."
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "حطّ «جت سليمة» و«عايشة الدور» و«روكي الغلابة» في سيرة ذاتية واحدة. تخص مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "ياسمين عبد العزيز"
+            },
+            {
+              "id": "q68b",
+              "text": "دنيا سمير غانم"
+            },
+            {
+              "id": "q68c",
+              "text": "نيللي كريم"
+            },
+            {
+              "id": "q68d",
+              "text": "منة شلبي"
+            }
+          ],
+          "correctOptionId": "q68b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مرة بتسافر بالكتاب ومرة بتدخل الجامعة ومرة بتحرس رجل أعمال."
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "«سلطان الطرب» هو الصوت اللي ورا أنهي أغنية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "الأماكن"
+            },
+            {
+              "id": "q69b",
+              "text": "كلام الناس"
+            },
+            {
+              "id": "q69c",
+              "text": "زيديني عشقا"
+            },
+            {
+              "id": "q69d",
+              "text": "بحبك وحشتيني"
+            }
+          ],
+          "correctOptionId": "q69b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جورج وسوف هو أبو وديع كمان."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "لو أحمد سعد قال «وسّع وسّع»، مين المطربة صاحبة «الحلق» و«غلبان» في نفس موسم صيف 2022؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "إليسا"
+            },
+            {
+              "id": "q70b",
+              "text": "نانسي عجرم"
+            },
+            {
+              "id": "q70c",
+              "text": "أصالة"
+            },
+            {
+              "id": "q70d",
+              "text": "أنغام"
+            }
+          ],
+          "correctOptionId": "q70c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "في «الهوى سلطان»، سارة وعلي صحاب من زمان. مين علي قدام منة شلبي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "أحمد السعدني"
+            },
+            {
+              "id": "q71b",
+              "text": "آسر ياسين"
+            },
+            {
+              "id": "q71c",
+              "text": "أحمد داود"
+            },
+            {
+              "id": "q71d",
+              "text": "محمد فراج"
+            }
+          ],
+          "correctOptionId": "q71c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي أغنية لو طلبتها من «الكينج» تبقى اخترت من أغانيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "حبيبي يا نور العين"
+            },
+            {
+              "id": "q72b",
+              "text": "شبابيك"
+            },
+            {
+              "id": "q72c",
+              "text": "ميال"
+            },
+            {
+              "id": "q72d",
+              "text": "جرح تاني"
+            }
+          ],
+          "correctOptionId": "q72b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "محمد منير غنّاها من كلمات مجدي نجيب."
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "من وسط زحمة عيال «كامل العدد»، مين بيعمل دور أحمد جوز ليلى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "عمرو يوسف"
+            },
+            {
+              "id": "q73b",
+              "text": "محمد فراج"
+            },
+            {
+              "id": "q73c",
+              "text": "شريف سلامة"
+            },
+            {
+              "id": "q73d",
+              "text": "محمد شاهين"
+            }
+          ],
+          "correctOptionId": "q73c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "مين بطل «الهرشة السابعة» اللي رجع مع أمينة خليل في «لام شمسية» بدور وسام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "محمد شاهين"
+            },
+            {
+              "id": "q74b",
+              "text": "محمد فراج"
+            },
+            {
+              "id": "q74c",
+              "text": "شريف سلامة"
+            },
+            {
+              "id": "q74d",
+              "text": "أحمد داود"
+            }
+          ],
+          "correctOptionId": "q74a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "صوت «داري يا قلبي» رجع يفتّش عن الهدوء في «رايق». مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "أبو"
+            },
+            {
+              "id": "q75b",
+              "text": "مسلم"
+            },
+            {
+              "id": "q75c",
+              "text": "حمزة نمرة"
+            },
+            {
+              "id": "q75d",
+              "text": "أمير عيد"
+            }
+          ],
+          "correctOptionId": "q75c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "من «كامل العدد» مع شريف سلامة لـ«لا ترد ولا تستبدل» مع أحمد السعدني، مين البطلة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "دينا الشربيني"
+            },
+            {
+              "id": "q76b",
+              "text": "رنا رئيس"
+            },
+            {
+              "id": "q76c",
+              "text": "آية سماحة"
+            },
+            {
+              "id": "q76d",
+              "text": "ياسمينا العبد"
+            }
+          ],
+          "correctOptionId": "q76a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "نطلع من صالون «80 باكو» وننادي بوسي باسمها في التتر. ننادي على مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "هدى المفتي"
+            },
+            {
+              "id": "q77b",
+              "text": "دينا الشربيني"
+            },
+            {
+              "id": "q77c",
+              "text": "ياسمينا العبد"
+            },
+            {
+              "id": "q77d",
+              "text": "رنا رئيس"
+            }
+          ],
+          "correctOptionId": "q77a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "أحمد بتاع «أحمد وأحمد» اللي عمل «مستر إكس» كمان، لقبه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "فهمي"
+            },
+            {
+              "id": "q78b",
+              "text": "عز"
+            },
+            {
+              "id": "q78c",
+              "text": "السقا"
+            },
+            {
+              "id": "q78d",
+              "text": "مكي"
+            }
+          ],
+          "correctOptionId": "q78a"
+        },
+        "difficulty": "EASY",
+        "explanation": "السقا هو أحمد التاني في الفيلم."
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "مثّل محامي اسمه نديم في «حالة خاصة» وبعدين بقى صاحب ولعة في «ولاد الشمس». مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "أحمد غزي"
+            },
+            {
+              "id": "q79b",
+              "text": "طه دسوقي"
+            },
+            {
+              "id": "q79c",
+              "text": "أحمد داش"
+            },
+            {
+              "id": "q79d",
+              "text": "علي قاسم"
+            }
+          ],
+          "correctOptionId": "q79b"
+        },
+        "difficulty": "EASY",
+        "explanation": "في «الصفارة» كان أخو شفيق."
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "«تيجي نسيب» عنوان الأغنية والألبوم في 2024. صوت مين ورا السؤال؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "شيرين"
+            },
+            {
+              "id": "q80b",
+              "text": "أصالة"
+            },
+            {
+              "id": "q80c",
+              "text": "أنغام"
+            },
+            {
+              "id": "q80d",
+              "text": "إليسا"
+            }
+          ],
+          "correctOptionId": "q80c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "من «وتقابل حبيب» لـ«وننسى اللي كان» مين شريك ياسمين عبد العزيز في البطولة في الاتنين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "أحمد السعدني"
+            },
+            {
+              "id": "q81b",
+              "text": "محمد شاهين"
+            },
+            {
+              "id": "q81c",
+              "text": "محمد فراج"
+            },
+            {
+              "id": "q81d",
+              "text": "كريم فهمي"
+            }
+          ],
+          "correctOptionId": "q81d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "لو الدكتور اللي بتحرسه دنيا سمير غانم في «روكي الغلابة» وقّع روشتة باسمه الحقيقي، هيكتب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "محمد فراج"
+            },
+            {
+              "id": "q82b",
+              "text": "أكرم حسني"
+            },
+            {
+              "id": "q82c",
+              "text": "أحمد حلمي"
+            },
+            {
+              "id": "q82d",
+              "text": "محمد ممدوح"
+            }
+          ],
+          "correctOptionId": "q82d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "لبس البدلة مع تامر حسني واشتغل أب بالطلب في «بابا جه». مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "أحمد أمين"
+            },
+            {
+              "id": "q83b",
+              "text": "أحمد فهمي"
+            },
+            {
+              "id": "q83c",
+              "text": "أكرم حسني"
+            },
+            {
+              "id": "q83d",
+              "text": "محمد أنور"
+            }
+          ],
+          "correctOptionId": "q83c"
+        },
+        "difficulty": "EASY",
+        "explanation": "وفي «مكتوب عليا» كان اسمه جلال."
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "أماني النجار في «حالة خاصة» بتختار محامين، وقبلها كانت قدام هنيدي في «بلية ودماغه العالية». مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "غادة عادل"
+            },
+            {
+              "id": "q84b",
+              "text": "نيللي كريم"
+            },
+            {
+              "id": "q84c",
+              "text": "إيمي سمير غانم"
+            },
+            {
+              "id": "q84d",
+              "text": "منة شلبي"
+            }
+          ],
+          "correctOptionId": "q84a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "حطّ «يمكن خير» و«حياتي مش تمام» ورا بعض. مين المطرب اللي ماغيّرناهوش؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "رامي صبري"
+            },
+            {
+              "id": "q85b",
+              "text": "محمد حماقي"
+            },
+            {
+              "id": "q85c",
+              "text": "رامي جمال"
+            },
+            {
+              "id": "q85d",
+              "text": "تامر عاشور"
+            }
+          ],
+          "correctOptionId": "q85a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "لو دورنا على بطلي «سيكو سيكو» في مسلسلاتهم، هنشغّل «بالطو» ومعاه أنهي عمل لطه دسوقي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "6 شهور"
+            },
+            {
+              "id": "q86b",
+              "text": "حالة خاصة"
+            },
+            {
+              "id": "q86c",
+              "text": "ديبو"
+            },
+            {
+              "id": "q86d",
+              "text": "فخر الدلتا"
+            }
+          ],
+          "correctOptionId": "q86b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "دويتو إبراهيم وعلي في «جراند أوتيل» رجع في «شقو». مين الاتنين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "محمد فراج وأحمد السعدني"
+            },
+            {
+              "id": "q87b",
+              "text": "آسر ياسين وأحمد داود"
+            },
+            {
+              "id": "q87c",
+              "text": "عمرو يوسف ومحمد ممدوح"
+            },
+            {
+              "id": "q87d",
+              "text": "أحمد مالك وطه دسوقي"
+            }
+          ],
+          "correctOptionId": "q87c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "لو ناديت «يا كريم» في «بيت الروبي» الاتنين ممكن يردوا. مين فيهم كان إبراهيم اللي عايز يبعد عن النت؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "كريم محمود عبد العزيز"
+            },
+            {
+              "id": "q88b",
+              "text": "كريم فهمي"
+            },
+            {
+              "id": "q88c",
+              "text": "كريم عبد العزيز"
+            },
+            {
+              "id": "q88d",
+              "text": "كريم قاسم"
+            }
+          ],
+          "correctOptionId": "q88c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "أصعب من تحدّيات مازو إنه يبقى ابن كريم محمود عبد العزيز في «خالد نور وولده نور خالد». مين الابن؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "شيكو"
+            },
+            {
+              "id": "q89b",
+              "text": "أحمد فهمي"
+            },
+            {
+              "id": "q89c",
+              "text": "أحمد أمين"
+            },
+            {
+              "id": "q89d",
+              "text": "محمد أنور"
+            }
+          ],
+          "correctOptionId": "q89a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسم الابن اسم الأب بالمقلوب."
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "من التصوير في البحر في «تحت الوصاية» للمطار في «رحلة 404». مين بطلة الرحلتين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "ريهام عبد الغفور"
+            },
+            {
+              "id": "q90b",
+              "text": "إيمي سمير غانم"
+            },
+            {
+              "id": "q90c",
+              "text": "منة شلبي"
+            },
+            {
+              "id": "q90d",
+              "text": "منى زكي"
+            }
+          ],
+          "correctOptionId": "q90d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "لو جمعت «الهنا اللي أنا فيه» و«طلقني» في سهرة هتشوف دينا الشربيني مرتين مع أنهي كريم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "كريم قاسم"
+            },
+            {
+              "id": "q91b",
+              "text": "كريم محمود عبد العزيز"
+            },
+            {
+              "id": "q91c",
+              "text": "كريم عبد العزيز"
+            },
+            {
+              "id": "q91d",
+              "text": "كريم فهمي"
+            }
+          ],
+          "correctOptionId": "q91b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "«فخر الدلتا» على الأفيش اسم نجم قديم لكن الوش جديد. بطل مسلسل 2026 اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "أحمد رمزي"
+            },
+            {
+              "id": "q92b",
+              "text": "أحمد مظهر"
+            },
+            {
+              "id": "q92c",
+              "text": "صلاح ذو الفقار"
+            },
+            {
+              "id": "q92d",
+              "text": "عمر الشريف"
+            }
+          ],
+          "correctOptionId": "q92a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "دكتور أحمد في «كامل العدد» رجع قدام مين في «على قد الحب» في رمضان 2026؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "ريهام عبد الغفور"
+            },
+            {
+              "id": "q93b",
+              "text": "منة شلبي"
+            },
+            {
+              "id": "q93c",
+              "text": "ياسمين عبد العزيز"
+            },
+            {
+              "id": "q93d",
+              "text": "نيللي كريم"
+            }
+          ],
+          "correctOptionId": "q93d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "لو ماجد في «الحريفة» علّق الجزمة وراح يبيع شقق في «6 شهور»، مين فضل على الأفيش؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "نور النبوي"
+            },
+            {
+              "id": "q94b",
+              "text": "طه دسوقي"
+            },
+            {
+              "id": "q94c",
+              "text": "أحمد مالك"
+            },
+            {
+              "id": "q94d",
+              "text": "عصام عمر"
+            }
+          ],
+          "correctOptionId": "q94a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي مطربة من دول كانت واحدة من «إخواتي» جنب نيللي كريم وكندة علوش؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "روبي"
+            },
+            {
+              "id": "q95b",
+              "text": "شيرين عبد الوهاب"
+            },
+            {
+              "id": "q95c",
+              "text": "أنغام"
+            },
+            {
+              "id": "q95d",
+              "text": "مي كساب"
+            }
+          ],
+          "correctOptionId": "q95a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "في «إن غاب القط» مين نقل من فقرة الساحر قدام طه دسوقي لبطولة فيلم قدام آسر ياسين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "أسماء جلال"
+            },
+            {
+              "id": "q96b",
+              "text": "هدى المفتي"
+            },
+            {
+              "id": "q96c",
+              "text": "هنا الزاهد"
+            },
+            {
+              "id": "q96d",
+              "text": "رنا رئيس"
+            }
+          ],
+          "correctOptionId": "q96a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "عيلة دخلت تشتغل في بيت واحد ومخبّيين إنهم قرايب. مين النجمة اللي مع محمد سعد في «فاميلي بيزنس»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "نيللي كريم"
+            },
+            {
+              "id": "q97b",
+              "text": "منى زكي"
+            },
+            {
+              "id": "q97c",
+              "text": "غادة عادل"
+            },
+            {
+              "id": "q97d",
+              "text": "هند صبري"
+            }
+          ],
+          "correctOptionId": "q97c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "من دول مين نزل من استوديو التحليل على تتر «الحريفة» في دور شلش؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "عماد متعب"
+            },
+            {
+              "id": "q98b",
+              "text": "محمد زيدان"
+            },
+            {
+              "id": "q98c",
+              "text": "حازم إمام"
+            },
+            {
+              "id": "q98d",
+              "text": "ميدو"
+            }
+          ],
+          "correctOptionId": "q98d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "السينما جمعت أحمد مالك وسلمى أبو ضيف بأنهي رابر في «إيجي بست»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "ويجز"
+            },
+            {
+              "id": "q99b",
+              "text": "مروان بابلو"
+            },
+            {
+              "id": "q99c",
+              "text": "عفروتو"
+            },
+            {
+              "id": "q99d",
+              "text": "مروان موسى"
+            }
+          ],
+          "correctOptionId": "q99b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "بتبيع عقارات في «فراولة» وواحدة من أربع أخوات في «إخواتي». مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "نيللي كريم"
+            },
+            {
+              "id": "q100b",
+              "text": "منى زكي"
+            },
+            {
+              "id": "q100c",
+              "text": "ياسمين عبد العزيز"
+            },
+            {
+              "id": "q100d",
+              "text": "إيمي سمير غانم"
+            }
+          ],
+          "correctOptionId": "q100a"
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

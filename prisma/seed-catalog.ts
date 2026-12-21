@@ -47,7 +47,7 @@ type Db = Prisma.TransactionClient;
  *   pages: rewritten, taken out, or put here from another quiz) are applied
  *   over the files, under the lock the admin pages take; `chooseSeedEntry`
  *   says what happens when the files moved on since.
- * - `isPremium` is the admins' too: the seed never writes it.
+ * - The file sets isPremium at creation only. Admin changes survive re-seeding.
  */
 export async function seedCatalog(
   prisma: PrismaClient,
@@ -274,6 +274,7 @@ async function seedQuiz(
         authorId: refs.authorId,
         format: file.format,
         status: file.status,
+        isPremium: file.premium === true,
         defaultModeId: refs.defaultModeId,
         publishedVersion: 1,
         draftVersion: 2,
