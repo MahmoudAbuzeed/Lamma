@@ -520,6 +520,8 @@ describe('media and files (e2e)', () => {
       const link = await t.http.get(local(res.body.avatarUrl)).redirects(0);
       expect(link.status).toBe(302);
       expect(link.headers['cache-control']).toBe('public, max-age=300');
+      // A page on another origin shows it: the admin pages, a web client.
+      expect(link.headers['cross-origin-resource-policy']).toBe('cross-origin');
       expect(link.headers.location).toBe(asset.urls.variants.thumb);
 
       const img = await t.http
@@ -562,6 +564,9 @@ describe('media and files (e2e)', () => {
       );
       expect(hits.map((h) => h.status)).toEqual(Array(25).fill(302));
       expect(hits[0].headers.location).toMatch(/\/800\.webp/);
+      expect(hits[0].headers['cross-origin-resource-policy']).toBe(
+        'cross-origin',
+      );
       expect(
         (await one.get(`/media/no-such-asset/cover`).redirects(0)).status,
       ).toBe(404);

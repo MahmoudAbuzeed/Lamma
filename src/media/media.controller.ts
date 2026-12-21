@@ -20,6 +20,17 @@ import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { ReqLocale } from '../i18n';
 import type { Locale } from '../i18n';
 
+/**
+ * An `<img>` on another origin (the admin pages, a web client) follows this
+ * redirect, and helmet's same-origin resource policy would make the browser
+ * drop the picture before it reaches storage.
+ */
+function pictureRedirect(res: Response, target: string): void {
+  res.setHeader('cache-control', 'public, max-age=300');
+  res.setHeader('cross-origin-resource-policy', 'cross-origin');
+  res.redirect(302, target);
+}
+
 @ApiTags('media')
 @Controller('media')
 export class MediaController {
@@ -55,9 +66,7 @@ export class MediaController {
     summary: 'Redirect to the profile-picture thumbnail; the link in avatarUrl',
   })
   async avatar(@Param('id') id: string, @Res() res: Response) {
-    const target = await this.media.avatarTarget(id);
-    res.setHeader('cache-control', 'public, max-age=300');
-    res.redirect(302, target);
+    pictureRedirect(res, await this.media.avatarTarget(id));
   }
 
   // Cover art loads in lists of quiz cards: unthrottled, like avatars.
@@ -68,9 +77,7 @@ export class MediaController {
       'Redirect to a quiz cover (the 800 px image); the link for coverMediaId',
   })
   async cover(@Param('id') id: string, @Res() res: Response) {
-    const target = await this.media.coverTarget(id);
-    res.setHeader('cache-control', 'public, max-age=300');
-    res.redirect(302, target);
+    pictureRedirect(res, await this.media.coverTarget(id));
   }
 
   @ApiBearerAuth('bearer')
