@@ -224,25 +224,15 @@ describe('AdminBillingController', () => {
     );
   });
 
-  it.each([
-    [undefined, undefined, undefined, 50],
-    ['u1', '20', 'u1', 20],
-    ['', '9999', undefined, 200],
-    ['u1', '-4', 'u1', 1],
-    ['u1', 'abc', 'u1', 50],
-  ])(
-    'lists payment events (userId %p, limit %p)',
-    async (userId, limit, wantUser, wantLimit) => {
-      const { ctl, subscriptions } = build();
-      await (limit === undefined
-        ? ctl.events(userId)
-        : ctl.events(userId, limit));
-      expect(subscriptions.paymentEvents).toHaveBeenCalledWith(
-        wantUser,
-        wantLimit,
-      );
-    },
-  );
+  it('lists payment events by the page asked for', async () => {
+    const { ctl, subscriptions } = build();
+    await ctl.events({ userId: 'u1', page: 2, pageSize: 20 });
+    expect(subscriptions.paymentEvents).toHaveBeenCalledWith({
+      userId: 'u1',
+      page: 2,
+      pageSize: 20,
+    });
+  });
 
   it('rejects unknown capabilities and plans', () => {
     const { ctl, entitlements } = build();

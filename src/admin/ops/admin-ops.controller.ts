@@ -16,6 +16,7 @@ import { AdminGuard } from '../../common/guards/admin.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { AdminOpsService } from './admin-ops.service';
 import { AdminPushService } from './admin-push.service';
+import { PageQuery } from '../../common/pagination';
 import {
   AdminCommentsQuery,
   BroadcastDto,
@@ -154,7 +155,7 @@ export class AdminOpsController {
   }
 
   @Get('push/broadcasts')
-  broadcasts() {
-    return this.push.history();
+  broadcasts(@Query() q: PageQuery) {
+    return this.push.history(q);
   }
 }

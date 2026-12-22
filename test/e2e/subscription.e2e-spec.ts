@@ -872,7 +872,7 @@ describe('subscription and billing', () => {
         `/admin/billing/events?userId=${ghost}`,
       );
       expect(log.status).toBe(200);
-      expect(log.body).toEqual([
+      expect(log.body.items).toEqual([
         expect.objectContaining({
           provider: 'REVENUECAT',
           rawType: 'INITIAL_PURCHASE',
@@ -919,12 +919,13 @@ describe('subscription and billing', () => {
         `/admin/billing/events?userId=${u.id}`,
       );
       expect(res.status).toBe(200);
-      expect(res.body.map((e: any) => [e.rawType, e.outcome])).toEqual([
+      expect(res.body).toMatchObject({ total: 3, page: 0, pageSize: 50 });
+      expect(res.body.items.map((e: any) => [e.rawType, e.outcome])).toEqual([
         ['TEST', 'ignored'],
         ['INITIAL_PURCHASE', 'duplicate'],
         ['INITIAL_PURCHASE', 'applied'],
       ]);
-      expect(res.body[2]).toMatchObject({
+      expect(res.body.items[2]).toMatchObject({
         eventId: purchase.id,
         type: 'subscription_activated',
         productId: 'pro_annual',
@@ -932,12 +933,14 @@ describe('subscription and billing', () => {
         price: 799.99,
         currency: 'EGP',
       });
-      const one = await client(t, admin).get(
-        `/admin/billing/events?userId=${u.id}&limit=1`,
+      const second = await client(t, admin).get(
+        `/admin/billing/events?userId=${u.id}&pageSize=1&page=1`,
       );
-      expect(one.body).toHaveLength(1);
-      const all = await client(t, admin).get('/admin/billing/events?limit=3');
-      expect(all.body).toHaveLength(3);
+      expect(second.body.items).toEqual([res.body.items[1]]);
+      const all = await client(t, admin).get(
+        '/admin/billing/events?pageSize=3',
+      );
+      expect(all.body.items).toHaveLength(3);
     });
   });
 
@@ -1040,7 +1043,7 @@ describe('subscription and billing', () => {
       const log = await client(t, admin).get(
         `/admin/billing/events?userId=${u.id}`,
       );
-      expect(log.body[0]).toMatchObject({
+      expect(log.body.items[0]).toMatchObject({
         type: 'store_sync',
         environment: 'SANDBOX',
         outcome: 'applied',

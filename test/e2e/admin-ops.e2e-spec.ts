@@ -230,6 +230,7 @@ describe('admin operations (e2e)', () => {
     });
     const res = await as().get('/admin/billing/subscriptions?provider=MANUAL');
     expect(res.status).toBe(200);
+    expect(res.body.total).toBeGreaterThanOrEqual(1);
     expect(res.body.items).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -293,6 +294,8 @@ describe('admin operations (e2e)', () => {
       );
       const history = await as().get('/admin/push/broadcasts');
       expect(history.status).toBe(200);
+      expect(history.body).toMatchObject({ page: 0, pageSize: 30 });
+      expect(history.body.items).toHaveLength(Math.min(30, history.body.total));
     });
   });
 });

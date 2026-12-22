@@ -579,15 +579,19 @@ describe('packs (e2e)', () => {
       );
     });
 
-    it('lists all packs, newest first, with a cursor', async () => {
+    it('lists all packs, newest first, by numbered pages', async () => {
       const u = await signUp(t);
       const p = (await request(u)).body;
-      const list = await client(t, admin).get('/admin/ai-packs');
+      const list = await client(t, admin).get('/admin/ai-packs?pageSize=1');
       expect(list.status).toBe(200);
+      expect(list.body).toMatchObject({ page: 0, pageSize: 1 });
       expect(list.body.items[0].id).toBe(p.id);
       expect(list.body.items[0].user.id).toBe(u.id);
       expect(list.body.items[0].generatedQuiz).toBeNull();
-      const next = await client(t, admin).get(`/admin/ai-packs?cursor=${p.id}`);
+      const next = await client(t, admin).get(
+        '/admin/ai-packs?pageSize=1&page=1',
+      );
+      expect(next.body.total).toBe(list.body.total);
       expect(next.body.items.some((x: any) => x.id === p.id)).toBe(false);
     });
 

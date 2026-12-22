@@ -10,7 +10,13 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AdminService } from './admin.service';
-import { SetFlagDto, UpdateUserDto } from './dto/admin.dto';
+import {
+  AdminAuditQuery,
+  AdminUsersQuery,
+  SetFlagDto,
+  UpdateUserDto,
+} from './dto/admin.dto';
+import { PageOrCursorQuery } from '../common/pagination';
 import { AdminGuard } from '../common/guards/admin.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 
@@ -32,8 +38,8 @@ export class AdminController {
   }
 
   @Get('users')
-  users(@Query('search') search?: string, @Query('cursor') cursor?: string) {
-    return this.admin.users(search, cursor);
+  users(@Query() q: AdminUsersQuery) {
+    return this.admin.users(q);
   }
 
   @Get('users/:id')
@@ -70,8 +76,8 @@ export class AdminController {
   }
 
   @Get('review-queue')
-  reviewQueue(@Query('cursor') cursor?: string) {
-    return this.admin.reviewQueue(cursor);
+  reviewQueue(@Query() q: PageOrCursorQuery) {
+    return this.admin.reviewQueue(q);
   }
 
   @Get('review-queue/:id')
@@ -80,11 +86,7 @@ export class AdminController {
   }
 
   @Get('audit')
-  audits(
-    @Query('action') action?: string,
-    @Query('userId') userId?: string,
-    @Query('cursor') cursor?: string,
-  ) {
-    return this.admin.audits(action, userId, cursor);
+  audits(@Query() q: AdminAuditQuery) {
+    return this.admin.audits(q);
   }
 }

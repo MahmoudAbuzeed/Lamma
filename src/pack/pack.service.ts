@@ -7,7 +7,7 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
-import { AiPackStatus, Prisma } from '@prisma/client';
+import { Prisma } from '@prisma/client';
 import { randomBytes } from 'crypto';
 import { CRON_LOCK, PrismaService } from '../prisma/prisma.service';
 import { coded } from '../i18n';
@@ -20,7 +20,12 @@ import { CurationService } from '../curation/curation.service';
 import { CATEGORY_REF_SELECT } from '../quiz/quiz-card';
 import { PackLimitsService } from './pack-limits.service';
 import { PackGeneratorService, themeTitle } from './pack-generator.service';
-import { PackFeedbackDto, RequestPackDto } from './dto/pack.dto';
+import {
+  AdminPacksQuery,
+  PackFeedbackDto,
+  RequestPackDto,
+} from './dto/pack.dto';
+import { pageWindow } from '../common/pagination';
 import {
   LAMMA_AI_USERNAME,
   PACK_AUTO_REMOVE_REPORTS,
@@ -329,20 +334,23 @@ export class PackService {
 
   // ─── Admin ────────────────────────────────────────────────────────
 
-  async adminList(status?: AiPackStatus, cursor?: string, limit = 30) {
-    const rows = await this.prisma.aiPack.findMany({
-      where: status ? { status } : undefined,
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-      take: limit + 1,
-      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
-      include: {
-        ...PACK_INCLUDE,
-        user: { select: { id: true, name: true, username: true } },
-      },
-    });
-    const hasMore = rows.length > limit;
-    const page = hasMore ? rows.slice(0, limit) : rows;
-    const generatedIds = page
+  async adminList(q: AdminPacksQuery = {}) {
+    const where: Prisma.AiPackWhereInput = q.status ? { status: q.status } : {};
+    const { page, pageSize, skip, take } = pageWindow(q, 30);
+    const [rows, total] = await Promise.all([
+      this.prisma.aiPack.findMany({
+        where,
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        skip,
+        take,
+        include: {
+          ...PACK_INCLUDE,
+          user: { select: { id: true, name: true, username: true } },
+        },
+      }),
+      this.prisma.aiPack.count({ where }),
+    ]);
+    const generatedIds = rows
       .map((p) => p.generatedQuizId)
       .filter((x): x is string => !!x);
     const notes = generatedIds.length
@@ -353,7 +361,7 @@ export class PackService {
       : [];
     const byId = new Map(notes.map((n) => [n.id, n]));
     return {
-      items: page.map((p) => ({
+      items: rows.map((p) => ({
         ...this.view(p),
         user: p.user,
         usage: p.usage,
@@ -361,7 +369,9 @@ export class PackService {
           ? (byId.get(p.generatedQuizId) ?? null)
           : null,
       })),
-      nextCursor: hasMore ? page[page.length - 1].id : null,
+      total,
+      page,
+      pageSize,
     };
   }
 

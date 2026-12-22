@@ -38,7 +38,11 @@ import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { AdminGuard } from '../common/guards/admin.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { coded, ReqLocale } from '../i18n';
-import { PaymentsPreviewDto, SetCapabilityDto } from './dto/subscription.dto';
+import {
+  PaymentEventsQuery,
+  PaymentsPreviewDto,
+  SetCapabilityDto,
+} from './dto/subscription.dto';
 import type { Locale } from '../i18n';
 
 class CheckoutDto {
@@ -214,11 +218,8 @@ export class AdminBillingController {
     summary:
       'Payment events as they arrived and what was done with each, newest first; ?userId narrows to one user',
   })
-  events(@Query('userId') userId?: string, @Query('limit') limit = '50') {
-    return this.subscriptions.paymentEvents(
-      userId || undefined,
-      Math.min(200, Math.max(1, Number(limit) || 50)),
-    );
+  events(@Query() q: PaymentEventsQuery) {
+    return this.subscriptions.paymentEvents(q);
   }
 
   @Get('capabilities')

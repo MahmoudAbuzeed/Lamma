@@ -14,6 +14,7 @@ import { RoomService } from '../../room/room.service';
 import { HOUSE_USERNAMES } from '../../pack/pack.constants';
 import { coded } from '../../i18n';
 import { STAFF_SIGNUP_SOURCE } from '../staff/staff.constants';
+import { pageWindow } from '../../common/pagination';
 import type {
   AdminCommentsQuery,
   DailyRangeQuery,
@@ -26,12 +27,6 @@ const PAGE = 30;
 /** Matches the refresh token's life, as a sign-out everywhere does. */
 const REVOKE_TTL_SECONDS = 45 * 24 * 3600;
 const SYSTEM_DOMAIN = '@system.invalid';
-
-const page = <T extends { id: string }>(rows: T[], limit = PAGE) => {
-  const hasMore = rows.length > limit;
-  const items = hasMore ? rows.slice(0, limit) : rows;
-  return { items, nextCursor: hasMore ? items[items.length - 1].id : null };
-};
 
 const utcDay = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -115,29 +110,34 @@ export class AdminOpsService {
   // ─── Comments ─────────────────────────────────────────────────────
 
   async comments(q: AdminCommentsQuery) {
-    const rows = await this.prisma.comment.findMany({
-      where: {
-        ...(q.quizId && { quizId: q.quizId }),
-        ...(q.userId && { userId: q.userId }),
-        ...(q.q?.trim() && {
-          body: { contains: q.q.trim(), mode: 'insensitive' },
-        }),
-        ...(q.deleted !== 'true' && { deletedAt: null }),
-      },
-      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
-      take: PAGE + 1,
-      ...(q.cursor && { cursor: { id: q.cursor }, skip: 1 }),
-      select: {
-        id: true,
-        body: true,
-        parentId: true,
-        createdAt: true,
-        deletedAt: true,
-        user: { select: { id: true, name: true, username: true } },
-        quiz: { select: { id: true, title: true, lang: true } },
-      },
-    });
-    return page(rows);
+    const where: Prisma.CommentWhereInput = {
+      ...(q.quizId && { quizId: q.quizId }),
+      ...(q.userId && { userId: q.userId }),
+      ...(q.q?.trim() && {
+        body: { contains: q.q.trim(), mode: 'insensitive' },
+      }),
+      ...(q.deleted !== 'true' && { deletedAt: null }),
+    };
+    const { page, pageSize, skip, take } = pageWindow(q, PAGE);
+    const [items, total] = await Promise.all([
+      this.prisma.comment.findMany({
+        where,
+        orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+        skip,
+        take,
+        select: {
+          id: true,
+          body: true,
+          parentId: true,
+          createdAt: true,
+          deletedAt: true,
+          user: { select: { id: true, name: true, username: true } },
+          quiz: { select: { id: true, title: true, lang: true } },
+        },
+      }),
+      this.prisma.comment.count({ where }),
+    ]);
+    return { items, total, page, pageSize };
   }
 
   async deleteComment(adminId: string, commentId: string) {
@@ -397,30 +397,37 @@ export class AdminOpsService {
   // ─── Subscriptions ────────────────────────────────────────────────
 
   async subscriptions(q: SubscriptionsQuery) {
-    const rows = await this.prisma.subscription.findMany({
-      where: {
-        ...(q.status && { status: q.status }),
-        ...(q.provider && { provider: q.provider }),
-        ...(q.planSlug && { planSlug: q.planSlug }),
-      },
-      orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
-      take: PAGE + 1,
-      ...(q.cursor && { cursor: { id: q.cursor }, skip: 1 }),
-      select: {
-        id: true,
-        planSlug: true,
-        status: true,
-        provider: true,
-        billingCycle: true,
-        currentPeriodEnd: true,
-        passUntil: true,
-        cancelledAt: true,
-        createdAt: true,
-        updatedAt: true,
-        user: { select: { id: true, name: true, username: true, email: true } },
-      },
-    });
-    return page(rows);
+    const where: Prisma.SubscriptionWhereInput = {
+      ...(q.status && { status: q.status }),
+      ...(q.provider && { provider: q.provider }),
+      ...(q.planSlug && { planSlug: q.planSlug }),
+    };
+    const { page, pageSize, skip, take } = pageWindow(q, PAGE);
+    const [items, total] = await Promise.all([
+      this.prisma.subscription.findMany({
+        where,
+        orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
+        skip,
+        take,
+        select: {
+          id: true,
+          planSlug: true,
+          status: true,
+          provider: true,
+          billingCycle: true,
+          currentPeriodEnd: true,
+          passUntil: true,
+          cancelledAt: true,
+          createdAt: true,
+          updatedAt: true,
+          user: {
+            select: { id: true, name: true, username: true, email: true },
+          },
+        },
+      }),
+      this.prisma.subscription.count({ where }),
+    ]);
+    return { items, total, page, pageSize };
   }
 
   // ─── Live rooms ───────────────────────────────────────────────────
@@ -429,44 +436,49 @@ export class AdminOpsService {
     const where: Prisma.RoomWhereInput = q.status
       ? { status: q.status }
       : { status: { in: ['OPEN', 'IN_MATCH'] } };
-    const rows = await this.prisma.room.findMany({
-      where,
-      orderBy: [{ lastActivityAt: 'desc' }, { id: 'asc' }],
-      take: PAGE + 1,
-      ...(q.cursor && { cursor: { id: q.cursor }, skip: 1 }),
-      select: {
-        id: true,
-        code: true,
-        title: true,
-        lang: true,
-        visibility: true,
-        status: true,
-        createdAt: true,
-        lastActivityAt: true,
-        closedAt: true,
-        host: { select: { id: true, name: true, username: true } },
-        _count: { select: { members: { where: { leftAt: null } } } },
-        matches: {
-          where: { status: 'RUNNING' },
-          orderBy: { startedAt: 'desc' },
-          take: 1,
-          select: {
-            id: true,
-            kind: true,
-            startedAt: true,
-            quiz: { select: { id: true, title: true } },
+    const { page, pageSize, skip, take } = pageWindow(q, PAGE);
+    const [rows, total] = await Promise.all([
+      this.prisma.room.findMany({
+        where,
+        orderBy: [{ lastActivityAt: 'desc' }, { id: 'asc' }],
+        skip,
+        take,
+        select: {
+          id: true,
+          code: true,
+          title: true,
+          lang: true,
+          visibility: true,
+          status: true,
+          createdAt: true,
+          lastActivityAt: true,
+          closedAt: true,
+          host: { select: { id: true, name: true, username: true } },
+          _count: { select: { members: { where: { leftAt: null } } } },
+          matches: {
+            where: { status: 'RUNNING' },
+            orderBy: { startedAt: 'desc' },
+            take: 1,
+            select: {
+              id: true,
+              kind: true,
+              startedAt: true,
+              quiz: { select: { id: true, title: true } },
+            },
           },
         },
-      },
-    });
-    const { items, nextCursor } = page(rows);
+      }),
+      this.prisma.room.count({ where }),
+    ]);
     return {
-      items: items.map(({ _count, matches, ...r }) => ({
+      items: rows.map(({ _count, matches, ...r }) => ({
         ...r,
         members: _count.members,
         match: matches[0] ?? null,
       })),
-      nextCursor,
+      total,
+      page,
+      pageSize,
     };
   }
 

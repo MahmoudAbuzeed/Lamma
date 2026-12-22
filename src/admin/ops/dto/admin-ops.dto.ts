@@ -15,6 +15,7 @@ import {
   MinLength,
 } from 'class-validator';
 import { IsLocale } from '../../../i18n';
+import { PageQuery } from '../../../common/pagination';
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -25,7 +26,7 @@ export class ReasonDto {
   reason: string;
 }
 
-export class AdminCommentsQuery {
+export class AdminCommentsQuery extends PageQuery {
   @IsOptional()
   @IsUUID()
   quizId?: string;
@@ -44,10 +45,6 @@ export class AdminCommentsQuery {
   @IsOptional()
   @IsIn(['true', 'false'])
   deleted?: 'true' | 'false';
-
-  @IsOptional()
-  @IsString()
-  cursor?: string;
 }
 
 export class DailyRangeQuery {
@@ -93,7 +90,7 @@ export class MissionsQuery {
   lang?: string;
 }
 
-export class SubscriptionsQuery {
+export class SubscriptionsQuery extends PageQuery {
   @IsOptional()
   @IsEnum(SubscriptionStatus)
   status?: SubscriptionStatus;
@@ -106,21 +103,13 @@ export class SubscriptionsQuery {
   @IsString()
   @MaxLength(60)
   planSlug?: string;
-
-  @IsOptional()
-  @IsString()
-  cursor?: string;
 }
 
-export class RoomsQuery {
+export class RoomsQuery extends PageQuery {
   /** Open and in-match rooms when absent. */
   @IsOptional()
   @IsEnum(RoomStatus)
   status?: RoomStatus;
-
-  @IsOptional()
-  @IsString()
-  cursor?: string;
 }
 
 export const BROADCAST_LANGS = ['all', 'ar', 'en'] as const;

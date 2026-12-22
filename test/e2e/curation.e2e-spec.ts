@@ -80,7 +80,8 @@ describe('curation (e2e)', () => {
         status: 'OPEN',
         reporter: { id: reporter.id },
       });
-      expect('nextCursor' in open.body).toBe(true);
+      expect(open.body).toMatchObject({ page: 0, pageSize: 50 });
+      expect(open.body.total).toBeGreaterThanOrEqual(1);
 
       const resolved = await client(t, admin).post(
         `/admin/curation/reports/${rep.body.id}/resolve`,
@@ -791,19 +792,19 @@ describe('curation (e2e)', () => {
       });
       try {
         const seen: string[] = [];
-        let cursor: string | null = null;
-        do {
-          const page: any = await client(t, admin).get(
-            `/admin/curation/reports?status=ACTIONED${cursor ? `&cursor=${cursor}` : ''}`,
+        let total = Infinity;
+        for (let page = 0; page * 50 < total; page++) {
+          const res = await client(t, admin).get(
+            `/admin/curation/reports?status=ACTIONED&page=${page}`,
           );
-          expect(page.status).toBe(200);
+          expect(res.status).toBe(200);
+          total = res.body.total;
           seen.push(
-            ...page.body.items
+            ...res.body.items
               .filter((r: any) => r.reporterId === reporter.id)
               .map((r: any) => r.id),
           );
-          cursor = page.body.nextCursor;
-        } while (cursor);
+        }
         expect(seen).toHaveLength(120);
         expect(new Set(seen).size).toBe(120);
       } finally {

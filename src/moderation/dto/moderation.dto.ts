@@ -8,6 +8,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
+import { PageOrCursorQuery } from '../../common/pagination';
 
 /** Shown to the player as written; passes the content rules. */
 export class WarnUserDto {
@@ -35,18 +36,15 @@ export class BanUserDto {
   roomId?: string;
 }
 
-export class ModerationListQuery {
+/** The released app pages these by cursor, the admin pages by number. */
+export class ModerationListQuery extends PageOrCursorQuery {
   @IsOptional()
   @IsString()
   @MaxLength(100)
   search?: string;
-
-  @IsOptional()
-  @IsString()
-  cursor?: string;
 }
 
-export class ModerationRoomsQuery {
+export class ModerationRoomsQuery extends PageOrCursorQuery {
   /** Open and in-match rooms when absent. */
   @IsOptional()
   @IsEnum(RoomStatus)
@@ -61,8 +59,4 @@ export class ModerationRoomsQuery {
   @IsString()
   @MaxLength(100)
   search?: string;
-
-  @IsOptional()
-  @IsString()
-  cursor?: string;
 }

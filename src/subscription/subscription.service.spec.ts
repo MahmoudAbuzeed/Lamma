@@ -1373,15 +1373,23 @@ describe('SubscriptionService', () => {
       );
     });
 
-    it('lists payment events newest first, for one user or for everyone', async () => {
-      await svc.paymentEvents('u1', 20);
-      await svc.paymentEvents(undefined, 50);
+    it('pages payment events newest first, for one user or for everyone', async () => {
+      prisma.paymentEventLog.findMany.mockResolvedValue([]);
+      prisma.paymentEventLog.count.mockResolvedValue(21);
+      await expect(
+        svc.paymentEvents({ userId: 'u1', page: 1, pageSize: 20 }),
+      ).resolves.toEqual({ items: [], total: 21, page: 1, pageSize: 20 });
+      await svc.paymentEvents();
+      const orderBy = [{ createdAt: 'desc' }, { id: 'asc' }];
       expect(
         prisma.paymentEventLog.findMany.mock.calls.map((c: [unknown]) => c[0]),
       ).toEqual([
-        { where: { userId: 'u1' }, orderBy: { createdAt: 'desc' }, take: 20 },
-        { where: undefined, orderBy: { createdAt: 'desc' }, take: 50 },
+        { where: { userId: 'u1' }, orderBy, skip: 20, take: 20 },
+        { where: {}, orderBy, skip: 0, take: 50 },
       ]);
+      expect(prisma.paymentEventLog.count).toHaveBeenCalledWith({
+        where: { userId: 'u1' },
+      });
     });
   });
 

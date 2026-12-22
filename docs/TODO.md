@@ -174,6 +174,13 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [ ] Turn `room_lobby` on once the app's Rooms section ships
 - [ ] Known limits: a banned person can come back as a guest or with a new email, phone or Google account (no device fingerprint); a watcher does not get what is sent to one side only (team proposals, the Aflam title); deleting a banned account leaves its identity hashes in place (unban first to lift them)
 
+## 22. Admin lists paged by number (2026-12-22, contracts 0.39.0)
+
+- [x] Every admin list answers `{ items, total, page, pageSize }` for `?page=` (from 0) and `?pageSize=` (up to 200): users, audit, quizzes, comments, rooms, subscriptions, store events, push history, curation applications and reports, AI packs, and the moderation lists (`src/common/pagination.ts`)
+- [x] The four the app calls (`/admin/moderation/rooms`, `banned`, `warned`, `/admin/review-queue`) still take `?cursor=` and answer `nextCursor` beside the page, so the released app pages them as before
+- [x] The admin pages (Architecto): numbered pages under every list in place of "Load more" (`usePagedList`, `Pager`); the player page's quizzes, the store events and the push history, which showed only the latest rows, are paged too
+- [ ] Once no app build pages those four by cursor, drop `?cursor=` there too
+
 ## Local environment note (2026-11-03, later)
 - Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke passed against it before the smokes were replaced by the e2e suite (section 12). Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
 - Rate limits key by user for a verified access token and by IP otherwise (`UserThrottlerGuard` verifies the bearer itself because it runs before `JwtAuthGuard`).

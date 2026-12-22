@@ -105,11 +105,23 @@ describe('AdminOpsService', () => {
 
   it('lists live comments unless deleted ones are asked for', async () => {
     prisma.comment.findMany.mockResolvedValue([]);
-    await svc.comments({ q: ' rude ' });
-    expect(prisma.comment.findMany.mock.calls[0][0].where).toEqual({
+    prisma.comment.count.mockResolvedValue(0);
+    await expect(svc.comments({ q: ' rude ', page: 1 })).resolves.toEqual({
+      items: [],
+      total: 0,
+      page: 1,
+      pageSize: 30,
+    });
+    const where = {
       body: { contains: 'rude', mode: 'insensitive' },
       deletedAt: null,
+    };
+    expect(prisma.comment.findMany.mock.calls[0][0]).toMatchObject({
+      where,
+      skip: 30,
+      take: 30,
     });
+    expect(prisma.comment.count).toHaveBeenCalledWith({ where });
     await svc.comments({ deleted: 'true' });
     expect(prisma.comment.findMany.mock.calls[1][0].where).toEqual({});
   });
@@ -222,15 +234,42 @@ describe('AdminOpsService', () => {
     expect(out.items[0]).toMatchObject({ started: 10, completed: 4 });
   });
 
+  it('pages subscriptions by their filters, the latest change first', async () => {
+    prisma.subscription.findMany.mockResolvedValue([{ id: 's1' }]);
+    prisma.subscription.count.mockResolvedValue(41);
+    const out = await svc.subscriptions({
+      status: 'ACTIVE',
+      provider: 'PAYMOB',
+      page: 1,
+      pageSize: 40,
+    });
+    const where = { status: 'ACTIVE', provider: 'PAYMOB' };
+    expect(prisma.subscription.findMany.mock.calls[0][0]).toMatchObject({
+      where,
+      orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
+      skip: 40,
+      take: 40,
+    });
+    expect(prisma.subscription.count).toHaveBeenCalledWith({ where });
+    expect(out).toEqual({
+      items: [{ id: 's1' }],
+      total: 41,
+      page: 1,
+      pageSize: 40,
+    });
+  });
+
   it('shows rooms with their members and running match', async () => {
     prisma.room.findMany.mockResolvedValue([
       { id: 'r1', _count: { members: 3 }, matches: [{ id: 'm1' }] },
     ]);
+    prisma.room.count.mockResolvedValue(1);
     const out = await svc.liveRooms({});
-    expect(prisma.room.findMany.mock.calls[0][0].where).toEqual({
-      status: { in: ['OPEN', 'IN_MATCH'] },
-    });
+    const where = { status: { in: ['OPEN', 'IN_MATCH'] } };
+    expect(prisma.room.findMany.mock.calls[0][0].where).toEqual(where);
+    expect(prisma.room.count).toHaveBeenCalledWith({ where });
     expect(out.items[0]).toMatchObject({ members: 3, match: { id: 'm1' } });
+    expect(out).toMatchObject({ total: 1, page: 0, pageSize: 30 });
   });
 
   it('closes a room once and records why', async () => {

@@ -200,6 +200,12 @@ describe('moderation: warnings, bans, super admins (e2e)', () => {
           lastWarnedAt: expect.any(String),
         }),
       ]);
+      expect(warned.body).toMatchObject({
+        total: 1,
+        page: 0,
+        pageSize: 30,
+        nextCursor: null,
+      });
       expect(
         await t.prisma.auditLog.count({
           where: { action: 'moderation.warn', resourceId: player.id },
@@ -349,6 +355,17 @@ describe('moderation: warnings, bans, super admins (e2e)', () => {
           warningCount: 0,
         }),
       ]);
+      expect(banned.body).toMatchObject({
+        total: 1,
+        page: 0,
+        pageSize: 30,
+        nextCursor: null,
+      });
+      const afterCursor = await client(t, mod).get(
+        `/admin/moderation/banned?search=${encodeURIComponent(player.email)}&cursor=${player.id}`,
+      );
+      expect(afterCursor.status).toBe(200);
+      expect(afterCursor.body.items).toEqual([]);
       const audit = await t.prisma.auditLog.findFirst({
         where: { action: 'moderation.ban', resourceId: player.id },
       });

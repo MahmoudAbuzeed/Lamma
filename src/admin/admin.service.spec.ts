@@ -127,14 +127,17 @@ describe('AdminService', () => {
   describe('users', () => {
     it('searches email, name and username case-insensitively and pages', async () => {
       const row = (id: string) => ({ id, _count: { warnings: 1 } });
-      prisma.user.findMany.mockResolvedValue([row('a'), row('b'), row('c')]);
-      const page = await svc.users('Tester', undefined, 2);
+      prisma.user.findMany.mockResolvedValue([row('a'), row('b')]);
+      prisma.user.count.mockResolvedValue(7);
+      const page = await svc.users({ search: 'Tester', page: 1, pageSize: 2 });
       expect(page).toEqual({
         items: [
           { id: 'a', kind: 'player', warningCount: 1 },
           { id: 'b', kind: 'player', warningCount: 1 },
         ],
-        nextCursor: 'b',
+        total: 7,
+        page: 1,
+        pageSize: 2,
       });
       const args = prisma.user.findMany.mock.calls[0][0];
       expect(args.where.OR).toEqual([
@@ -142,7 +145,8 @@ describe('AdminService', () => {
         { name: { contains: 'Tester', mode: 'insensitive' } },
         { username: { contains: 'Tester', mode: 'insensitive' } },
       ]);
-      expect(args.take).toBe(3);
+      expect(args).toMatchObject({ skip: 2, take: 2 });
+      expect(prisma.user.count).toHaveBeenCalledWith({ where: args.where });
       expect(args.select.passwordHash).toBeUndefined();
       expect(args.select.phone).toBe(true);
     });
@@ -155,7 +159,7 @@ describe('AdminService', () => {
       'also searches the phone by the digits of %s',
       async (search, digits) => {
         prisma.user.findMany.mockResolvedValue([]);
-        await svc.users(search);
+        await svc.users({ search });
         expect(prisma.user.findMany.mock.calls[0][0].where.OR).toContainEqual({
           phone: { contains: digits },
         });
@@ -166,21 +170,22 @@ describe('AdminService', () => {
       'leaves the phone out of a search for %s',
       async (search) => {
         prisma.user.findMany.mockResolvedValue([]);
-        await svc.users(search);
+        await svc.users({ search });
         expect(prisma.user.findMany.mock.calls[0][0].where.OR).toHaveLength(3);
       },
     );
 
-    it('lists everyone without a search and continues from a cursor', async () => {
+    it('lists everyone without a search, 30 a page from the first', async () => {
       prisma.user.findMany.mockResolvedValue([
         { id: 'z', _count: { warnings: 0 } },
       ]);
-      const page = await svc.users(undefined, 'b');
-      expect(page.nextCursor).toBeNull();
+      prisma.user.count.mockResolvedValue(1);
+      const page = await svc.users();
+      expect(page).toMatchObject({ total: 1, page: 0, pageSize: 30 });
       expect(prisma.user.findMany.mock.calls[0][0]).toMatchObject({
         where: {},
-        cursor: { id: 'b' },
-        skip: 1,
+        skip: 0,
+        take: 30,
       });
     });
 
@@ -371,29 +376,60 @@ describe('AdminService', () => {
 
   it('reviewQueue lists REVIEW quizzes oldest first', async () => {
     prisma.quiz.findMany.mockResolvedValue([{ id: 'q' }]);
-    await expect(svc.reviewQueue()).resolves.toEqual({
+    prisma.quiz.count.mockResolvedValue(31);
+    await expect(svc.reviewQueue({ page: 1 })).resolves.toEqual({
       items: [{ id: 'q' }],
+      total: 31,
+      page: 1,
+      pageSize: 30,
       nextCursor: null,
     });
     expect(prisma.quiz.findMany.mock.calls[0][0]).toMatchObject({
       where: { status: 'REVIEW' },
       orderBy: [{ updatedAt: 'asc' }, { id: 'asc' }],
+      skip: 30,
       take: 31,
     });
+    expect(prisma.quiz.count).toHaveBeenCalledWith({
+      where: { status: 'REVIEW' },
+    });
+  });
+
+  it('reviewQueue still pages by cursor for the app', async () => {
+    prisma.quiz.findMany.mockResolvedValue([{ id: 'a' }, { id: 'b' }]);
+    prisma.quiz.count.mockResolvedValue(9);
+    const page = await svc.reviewQueue({ cursor: 'c0', pageSize: 1 });
+    expect(prisma.quiz.findMany.mock.calls[0][0]).toMatchObject({
+      cursor: { id: 'c0' },
+      skip: 1,
+      take: 2,
+    });
+    expect(page).toMatchObject({ items: [{ id: 'a' }], nextCursor: 'a' });
   });
 
   it('audits filters by action prefix and user', async () => {
     prisma.auditLog.findMany.mockResolvedValue([]);
-    await svc.audits('admin.', 'u1', 'c1', 10);
+    prisma.auditLog.count.mockResolvedValue(0);
+    await svc.audits({
+      action: 'admin.',
+      userId: 'u1',
+      page: 2,
+      pageSize: 10,
+    });
+    const where = { action: { startsWith: 'admin.' }, userId: 'u1' };
     expect(prisma.auditLog.findMany.mock.calls[0][0]).toEqual({
-      where: { action: { startsWith: 'admin.' }, userId: 'u1' },
+      where,
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
-      take: 11,
-      cursor: { id: 'c1' },
-      skip: 1,
+      skip: 20,
+      take: 10,
       include: { user: { select: { name: true, email: true } } },
     });
+    expect(prisma.auditLog.count).toHaveBeenCalledWith({ where });
     await svc.audits();
-    expect(prisma.auditLog.findMany.mock.calls[1][0].where).toEqual({});
+    expect(prisma.auditLog.findMany.mock.calls[1][0]).toMatchObject({
+      where: {},
+      skip: 0,
+      take: 50,
+    });
   });
 });

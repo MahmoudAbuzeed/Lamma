@@ -507,15 +507,13 @@ describe('studio quizzes (e2e)', () => {
 
       const admin = await asAdmin(t);
       const queuedIds = new Set<string>();
-      let cursor: string | null = null;
-      do {
-        const queue = await as(admin).get(
-          `/admin/review-queue${cursor ? `?cursor=${cursor}` : ''}`,
-        );
+      let total = Infinity;
+      for (let page = 0; page * 30 < total && !queuedIds.has(pub.id); page++) {
+        const queue = await as(admin).get(`/admin/review-queue?page=${page}`);
         expect(queue.status).toBe(200);
+        total = queue.body.total;
         for (const q of queue.body.items) queuedIds.add(q.id);
-        cursor = queue.body.nextCursor;
-      } while (cursor && !queuedIds.has(pub.id));
+      }
       expect(queuedIds.has(pub.id)).toBe(true);
       const item = await as(admin).get(`/admin/review-queue/${pub.id}`);
       expect(item.status).toBe(200);

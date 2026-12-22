@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
-import { PickType, ReportStatus } from '@prisma/client';
+import { PickType } from '@prisma/client';
 import { CurationService } from './curation.service';
 import {
   ApplyCuratorDto,
@@ -19,12 +19,13 @@ import {
   CreateReportDto,
   ModerateStatusDto,
   PickDto,
+  ReportsQuery,
   ResolveReportDto,
 } from './dto/curation.dto';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { AdminGuard } from '../common/guards/admin.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
-import { OptionalEnumPipe } from '../common/pipes/optional-enum.pipe';
+import { PageQuery } from '../common/pagination';
 
 @ApiTags('curation')
 @ApiBearerAuth('bearer')
@@ -136,16 +137,13 @@ export class AdminCurationController {
   }
 
   @Get('applications')
-  applications(@Query('cursor') cursor?: string) {
-    return this.curation.applications(cursor);
+  applications(@Query() q: PageQuery) {
+    return this.curation.applications(q);
   }
 
   @Get('reports')
-  reports(
-    @Query('status', new OptionalEnumPipe(ReportStatus)) status?: ReportStatus,
-    @Query('cursor') cursor?: string,
-  ) {
-    return this.curation.reports(status ?? 'OPEN', cursor);
+  reports(@Query() q: ReportsQuery) {
+    return this.curation.reports(q.status ?? 'OPEN', q);
   }
 
   @Post('reports/:id/resolve')

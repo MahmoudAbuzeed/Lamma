@@ -3,6 +3,23 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.39.0 (2026-12-22)
+The admin lists are paged by number, so the admin pages show page numbers in place of "Load
+more". Nothing changes for the app: the four admin routes it calls keep their cursor.
+
+- `GET /admin/moderation/rooms`, `/admin/moderation/banned`, `/admin/moderation/warned` and
+  `/admin/review-queue` (the routes the app calls) take `?page=` (from 0) and `?pageSize=`
+  (1–200) beside `?cursor=`, which still wins when given, and answer `{ items, total, page,
+  pageSize, nextCursor }`: `nextCursor` as before, plus how many rows match.
+- The admin pages' other lists are paged by number only: `?page=` and `?pageSize=` in place of
+  `?cursor=`, answering `{ items, total, page, pageSize }` (`?cursor=` is now refused with 400
+  `VALIDATION`): `GET /admin/users`, `/admin/audit`, `/admin/quizzes` (`?pageSize=` in place of
+  `?limit=`), `/admin/comments`, `/admin/rooms`, `/admin/billing/subscriptions`,
+  `/admin/curation/applications`, `/admin/curation/reports` and `/admin/ai-packs`.
+  `/admin/billing/events` (was a bare array, `?limit=`) and `/admin/push/broadcasts` (was the
+  latest 50 as a bare array) answer the same page. Default page sizes: 50 for the audit log,
+  curation applications, reports and store events; 30 for the rest.
+
 ## 0.38.1 (2026-12-22)
 A solo round of a question bank follows the level the player picked. An addition: an app that
 does not send the parameter is dealt mixed rounds as before.

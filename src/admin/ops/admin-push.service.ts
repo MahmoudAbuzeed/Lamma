@@ -15,6 +15,7 @@ import { PushService } from '../../push/push.service';
 import { QueueService } from '../../queue/queue.service';
 import { QUEUES } from '../../queue/queue.constants';
 import { coded } from '../../i18n';
+import { PageQuery, pageWindow } from '../../common/pagination';
 import type { BroadcastDto } from './dto/admin-ops.dto';
 
 const LOCK_KEY = 'admin:push:broadcast';
@@ -104,18 +105,27 @@ export class AdminPushService implements OnModuleInit {
     return { recipients, ready, sent: true };
   }
 
-  async history() {
-    return this.prisma.auditLog.findMany({
-      where: { action: 'admin.push.broadcast' },
-      orderBy: { createdAt: 'desc' },
-      take: 50,
-      select: {
-        id: true,
-        metadata: true,
-        createdAt: true,
-        user: { select: { name: true } },
-      },
-    });
+  async history(q: PageQuery = {}) {
+    const where: Prisma.AuditLogWhereInput = {
+      action: 'admin.push.broadcast',
+    };
+    const { page, pageSize, skip, take } = pageWindow(q, 30);
+    const [items, total] = await Promise.all([
+      this.prisma.auditLog.findMany({
+        where,
+        orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+        skip,
+        take,
+        select: {
+          id: true,
+          metadata: true,
+          createdAt: true,
+          user: { select: { name: true } },
+        },
+      }),
+      this.prisma.auditLog.count({ where }),
+    ]);
+    return { items, total, page, pageSize };
   }
 
   private async deliver(job: BroadcastJob) {

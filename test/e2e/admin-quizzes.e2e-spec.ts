@@ -246,17 +246,18 @@ describe('admin quizzes and house packs (e2e)', () => {
     expectCode(await as().get('/admin/quizzes?status=NOPE'), 400);
   });
 
-  it('serves pages of the size asked, up to 200', async () => {
-    const one = await as().get('/admin/quizzes?limit=1');
+  it('serves numbered pages of the size asked, up to 200', async () => {
+    const one = await as().get('/admin/quizzes?pageSize=1');
     expect(one.status).toBe(200);
     expect(one.body.items).toHaveLength(1);
-    expect(one.body.nextCursor).toBe(one.body.items[0].id);
-    const next = await as().get(
-      `/admin/quizzes?limit=1&cursor=${one.body.nextCursor}`,
+    expect(one.body).toMatchObject({ page: 0, pageSize: 1 });
+    expect(one.body.total).toBeGreaterThan(1);
+    const past = await as().get(
+      `/admin/quizzes?pageSize=1&page=${one.body.total}`,
     );
-    expect(next.body.items[0].id).not.toBe(one.body.items[0].id);
-    expectCode(await as().get('/admin/quizzes?limit=201'), 400);
-    expectCode(await as().get('/admin/quizzes?limit=0'), 400);
+    expect(past.body).toMatchObject({ items: [], total: one.body.total });
+    expectCode(await as().get('/admin/quizzes?pageSize=201'), 400);
+    expectCode(await as().get('/admin/quizzes?cursor=x'), 400);
   });
 
   describe('studio helpers', () => {

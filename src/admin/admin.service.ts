@@ -9,7 +9,17 @@ import { FeatureFlagService } from '../feature-flag/feature-flag.service';
 import { AiService } from '../ai/ai.service';
 import { AuditService } from '../audit/audit.service';
 import { RedisService } from '../redis/redis.service';
-import { UpdateUserDto } from './dto/admin.dto';
+import {
+  AdminAuditQuery,
+  AdminUsersQuery,
+  UpdateUserDto,
+} from './dto/admin.dto';
+import {
+  PageOrCursorQuery,
+  pageOrCursorWindow,
+  pageWindow,
+  withNextCursor,
+} from '../common/pagination';
 import { coded } from '../i18n';
 import { HouseAuthorService } from './house-author.service';
 import { StaffAuthService } from './staff/staff-auth.service';
@@ -118,7 +128,8 @@ export class AdminService {
     };
   }
 
-  async users(search?: string, cursor?: string, limit = 30) {
+  async users(q: AdminUsersQuery = {}) {
+    const search = q.search;
     // Numbers are stored as E.164, so a search typed the local way
     // (010 0123 4567) is matched on its digits without the leading zero.
     const digits = (search ?? '').replace(/\D/g, '').replace(/^0+/, '');
@@ -132,48 +143,50 @@ export class AdminService {
           ],
         }
       : {};
-    const rows = await this.prisma.user.findMany({
-      where,
-      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
-      take: limit + 1,
-      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
-      select: {
-        id: true,
-        email: true,
-        phone: true,
-        name: true,
-        username: true,
-        country: true,
-        locale: true,
-        isAdmin: true,
-        isSuperAdmin: true,
-        isGuest: true,
-        isBanned: true,
-        banReason: true,
-        bannedAt: true,
-        trustLevel: true,
-        xp: true,
-        coins: true,
-        lastLoginAt: true,
-        createdAt: true,
-        signupSource: true,
-        subscription: {
-          select: { planSlug: true, status: true, currentPeriodEnd: true },
+    const { page, pageSize, skip, take } = pageWindow(q, 30);
+    const [rows, total] = await Promise.all([
+      this.prisma.user.findMany({
+        where,
+        orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+        skip,
+        take,
+        select: {
+          id: true,
+          email: true,
+          phone: true,
+          name: true,
+          username: true,
+          country: true,
+          locale: true,
+          isAdmin: true,
+          isSuperAdmin: true,
+          isGuest: true,
+          isBanned: true,
+          banReason: true,
+          bannedAt: true,
+          trustLevel: true,
+          xp: true,
+          coins: true,
+          lastLoginAt: true,
+          createdAt: true,
+          signupSource: true,
+          subscription: {
+            select: { planSlug: true, status: true, currentPeriodEnd: true },
+          },
+          _count: { select: { warnings: true } },
         },
-        _count: { select: { warnings: true } },
-      },
-    });
-    const hasMore = rows.length > limit;
-    const page = (hasMore ? rows.slice(0, limit) : rows).map(
-      ({ _count, ...u }) => ({
+      }),
+      this.prisma.user.count({ where }),
+    ]);
+    return {
+      items: rows.map(({ _count, ...u }) => ({
         ...u,
         kind: userKind(u),
         warningCount: _count.warnings,
-      }),
-    );
-    return {
-      items: page,
-      nextCursor: hasMore ? page[page.length - 1].id : null,
+      })),
+      total,
+      page,
+      pageSize,
     };
   }
 
@@ -367,32 +380,39 @@ export class AdminService {
     };
   }
 
-  async reviewQueue(cursor?: string, limit = 30) {
-    const rows = await this.prisma.quiz.findMany({
-      where: { status: 'REVIEW' },
-      orderBy: [{ updatedAt: 'asc' }, { id: 'asc' }],
-      take: limit + 1,
-      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
-      select: {
-        id: true,
-        title: true,
-        format: true,
-        lang: true,
-        reviewNotes: true,
-        publishedVersion: true,
-        itemCount: true,
-        coverMediaId: true,
-        updatedAt: true,
-        author: {
-          select: { id: true, name: true, username: true, trustLevel: true },
+  /** The released app pages this by cursor, the admin pages by number. */
+  async reviewQueue(q: PageOrCursorQuery = {}) {
+    const where: Prisma.QuizWhereInput = { status: 'REVIEW' };
+    const window = pageOrCursorWindow(q, 30);
+    const [rows, total] = await Promise.all([
+      this.prisma.quiz.findMany({
+        where,
+        orderBy: [{ updatedAt: 'asc' }, { id: 'asc' }],
+        ...window.rows,
+        select: {
+          id: true,
+          title: true,
+          format: true,
+          lang: true,
+          reviewNotes: true,
+          publishedVersion: true,
+          itemCount: true,
+          coverMediaId: true,
+          updatedAt: true,
+          author: {
+            select: { id: true, name: true, username: true, trustLevel: true },
+          },
         },
-      },
-    });
-    const hasMore = rows.length > limit;
-    const page = hasMore ? rows.slice(0, limit) : rows;
+      }),
+      this.prisma.quiz.count({ where }),
+    ]);
+    const { items, nextCursor } = withNextCursor(rows, window.pageSize);
     return {
-      items: page,
-      nextCursor: hasMore ? page[page.length - 1].id : null,
+      items,
+      total,
+      page: window.page,
+      pageSize: window.pageSize,
+      nextCursor,
     };
   }
 
@@ -431,23 +451,23 @@ export class AdminService {
     return { ...quiz, doc: version?.doc ?? null };
   }
 
-  async audits(action?: string, userId?: string, cursor?: string, limit = 50) {
-    const rows = await this.prisma.auditLog.findMany({
-      where: {
-        ...(action && { action: { startsWith: action } }),
-        ...(userId && { userId }),
-      },
-      // The id breaks ties, or a page boundary between rows of one timestamp skips some.
-      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
-      take: limit + 1,
-      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
-      include: { user: { select: { name: true, email: true } } },
-    });
-    const hasMore = rows.length > limit;
-    const page = hasMore ? rows.slice(0, limit) : rows;
-    return {
-      items: page,
-      nextCursor: hasMore ? page[page.length - 1].id : null,
+  async audits(q: AdminAuditQuery = {}) {
+    const where: Prisma.AuditLogWhereInput = {
+      ...(q.action && { action: { startsWith: q.action } }),
+      ...(q.userId && { userId: q.userId }),
     };
+    const { page, pageSize, skip, take } = pageWindow(q, 50);
+    const [items, total] = await Promise.all([
+      this.prisma.auditLog.findMany({
+        where,
+        // The id breaks ties, or rows of one timestamp may land on two pages or none.
+        orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+        skip,
+        take,
+        include: { user: { select: { name: true, email: true } } },
+      }),
+      this.prisma.auditLog.count({ where }),
+    ]);
+    return { items, total, page, pageSize };
   }
 }

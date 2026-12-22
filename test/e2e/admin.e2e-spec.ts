@@ -115,25 +115,35 @@ describe('admin (e2e)', () => {
       });
     });
 
-    it('pages with a cursor', async () => {
+    it('pages by number with the total that matches', async () => {
       const tag = randomUUID().slice(0, 8);
       await t.prisma.user.createMany({
         data: Array.from({ length: 31 }, (_, i) => ({
           email: `page-${tag}-${i}@test.local`,
-          name: `Pager ${i}`,
+          name: `Pager ${tag} ${i}`,
           password: 'x',
         })),
       });
       const first = await client(t, admin).get('/admin/users');
       expect(first.status).toBe(200);
       expect(first.body.items).toHaveLength(30);
-      expect(typeof first.body.nextCursor).toBe('string');
-      const next = await client(t, admin).get(
-        `/admin/users?cursor=${first.body.nextCursor}`,
-      );
+      expect(first.body).toMatchObject({ page: 0, pageSize: 30 });
+      expect(first.body.total).toBeGreaterThanOrEqual(31);
+      const next = await client(t, admin).get('/admin/users?page=1');
       expect(next.status).toBe(200);
       const ids = new Set(first.body.items.map((u: any) => u.id));
       expect(next.body.items.some((u: any) => ids.has(u.id))).toBe(false);
+
+      const mine = await client(t, admin).get(
+        `/admin/users?search=${tag}&pageSize=20&page=1`,
+      );
+      expect(mine.body).toMatchObject({ total: 31, page: 1, pageSize: 20 });
+      expect(mine.body.items).toHaveLength(11);
+    });
+
+    it('refuses a page size past 200', async () => {
+      const res = await client(t, admin).get('/admin/users?pageSize=201');
+      expect(res.status).toBe(400);
     });
   });
 
@@ -368,6 +378,8 @@ describe('admin (e2e)', () => {
     it('lists REVIEW quizzes oldest first with their author', async () => {
       const res = await client(t, admin).get('/admin/review-queue');
       expect(res.status).toBe(200);
+      expect(res.body).toMatchObject({ page: 0, pageSize: 30 });
+      expect(res.body.total).toBeGreaterThanOrEqual(1);
       expect(res.body).toHaveProperty('nextCursor');
       const mine = res.body.items.find((q: any) => q.id === quizId);
       expect(mine).toMatchObject({
@@ -378,6 +390,22 @@ describe('admin (e2e)', () => {
       });
       const stamps = res.body.items.map((q: any) => Date.parse(q.updatedAt));
       expect([...stamps].sort((a, b) => a - b)).toEqual(stamps);
+    });
+
+    it('still pages by cursor, as the app does', async () => {
+      const first = await client(t, admin).get(
+        '/admin/review-queue?pageSize=1',
+      );
+      const after = await client(t, admin).get(
+        `/admin/review-queue?cursor=${first.body.items[0].id}`,
+      );
+      expect(after.status).toBe(200);
+      expect(after.body.items.map((q: any) => q.id)).not.toContain(
+        first.body.items[0].id,
+      );
+      expect(first.body.nextCursor).toBe(
+        first.body.total > 1 ? first.body.items[0].id : null,
+      );
     });
   });
 
@@ -398,7 +426,12 @@ describe('admin (e2e)', () => {
 
     it('is empty for an action nobody performed', async () => {
       const res = await client(t, admin).get('/admin/audit?action=nothing.');
-      expect(res.body).toEqual({ items: [], nextCursor: null });
+      expect(res.body).toEqual({
+        items: [],
+        total: 0,
+        page: 0,
+        pageSize: 50,
+      });
     });
   });
 
@@ -415,15 +448,14 @@ describe('admin (e2e)', () => {
       });
       try {
         const seen: string[] = [];
-        let cursor: string | null = null;
-        do {
-          const page: any = await client(t, admin).get(
-            `/admin/audit?action=${action}${cursor ? `&cursor=${cursor}` : ''}`,
+        for (let page = 0; page < 3; page++) {
+          const res = await client(t, admin).get(
+            `/admin/audit?action=${action}&page=${page}`,
           );
-          expect(page.status).toBe(200);
-          seen.push(...page.body.items.map((r: any) => r.id));
-          cursor = page.body.nextCursor;
-        } while (cursor);
+          expect(res.status).toBe(200);
+          expect(res.body.total).toBe(120);
+          seen.push(...res.body.items.map((r: any) => r.id));
+        }
         expect(seen).toHaveLength(120);
         expect(new Set(seen).size).toBe(120);
       } finally {

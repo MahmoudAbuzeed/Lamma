@@ -1,22 +1,20 @@
 import { PickType, QuizFormat, QuizStatus } from '@prisma/client';
-import { Transform, Type } from 'class-transformer';
+import { Transform } from 'class-transformer';
 import {
   IsArray,
   IsBoolean,
   IsEnum,
   IsIn,
-  IsInt,
   IsOptional,
   IsString,
   IsUUID,
-  Max,
   MaxLength,
-  Min,
   ValidateIf,
 } from 'class-validator';
 import { IsLocale } from '../../../i18n';
 import { PresignDto } from '../../../media/dto/media.dto';
 import { UpdateDraftDto } from '../../../quiz/dto/quiz.dto';
+import { PageQuery } from '../../../common/pagination';
 
 const commaList = ({ value }: { value: unknown }) =>
   typeof value === 'string'
@@ -29,7 +27,7 @@ const commaList = ({ value }: { value: unknown }) =>
 export const QUIZ_SOURCES = ['house', 'catalog', 'community', 'ai'] as const;
 export type QuizSource = (typeof QUIZ_SOURCES)[number];
 
-export class AdminQuizListQuery {
+export class AdminQuizListQuery extends PageQuery {
   /** Comma separated; every status when absent. */
   @IsOptional()
   @Transform(commaList)
@@ -78,18 +76,6 @@ export class AdminQuizListQuery {
   @IsOptional()
   @IsIn(['new', 'updated', 'plays'])
   sort?: 'new' | 'updated' | 'plays';
-
-  @IsOptional()
-  @IsString()
-  cursor?: string;
-
-  /** Rows a page, 30 when absent: the whole catalogue (about 120) fits in one page of 200. */
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  @Max(200)
-  limit?: number;
 }
 
 export const ADMIN_PUBLISH_STATUSES = [

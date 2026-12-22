@@ -482,9 +482,15 @@ describe('PackService admin', () => {
     h.prisma.quiz.findMany.mockResolvedValue([
       { id: 'g1', reviewNotes: { verdict: 'pass' }, status: 'UNLISTED' },
     ]);
-    const page = await h.service.adminList('READY');
-    expect(h.prisma.aiPack.findMany.mock.calls[0][0].where).toEqual({
-      status: 'READY',
+    h.prisma.aiPack.count.mockResolvedValue(2);
+    const page = await h.service.adminList({ status: 'READY' });
+    expect(h.prisma.aiPack.findMany.mock.calls[0][0]).toMatchObject({
+      where: { status: 'READY' },
+      skip: 0,
+      take: 30,
+    });
+    expect(h.prisma.aiPack.count).toHaveBeenCalledWith({
+      where: { status: 'READY' },
     });
     expect(page.items[0]).toMatchObject({
       id: 'a',
@@ -493,14 +499,14 @@ describe('PackService admin', () => {
       generatedQuiz: { id: 'g1', status: 'UNLISTED' },
     });
     expect(page.items[1].generatedQuiz).toBeNull();
-    expect(page.nextCursor).toBeNull();
+    expect(page).toMatchObject({ total: 2, page: 0, pageSize: 30 });
   });
 
   it('adminList skips the notes query when nothing was generated', async () => {
     const h = setup();
     h.prisma.aiPack.findMany.mockResolvedValue([packRow({ user: null })]);
     await h.service.adminList();
-    expect(h.prisma.aiPack.findMany.mock.calls[0][0].where).toBeUndefined();
+    expect(h.prisma.aiPack.findMany.mock.calls[0][0].where).toEqual({});
     expect(h.prisma.quiz.findMany).not.toHaveBeenCalled();
   });
 

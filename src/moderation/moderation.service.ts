@@ -23,6 +23,11 @@ import { checkContent } from '../content-policy/content-policy';
 import { violationOf } from '../content-policy/policy-report';
 import { quranIndex } from '../content-policy/quran-corpus';
 import { coded } from '../i18n';
+import {
+  pageOrCursorWindow,
+  pageWindow,
+  withNextCursor,
+} from '../common/pagination';
 import { identityHashes } from './banned-identity';
 import type {
   BanUserDto,
@@ -358,22 +363,28 @@ export class ModerationService {
 
   /** Banned accounts, most recent ban first. */
   async banned(q: ModerationListQuery) {
-    const rows = await this.prisma.user.findMany({
-      where: { isBanned: true, ...userSearch(q.search) },
-      orderBy: [{ bannedAt: 'desc' }, { id: 'asc' }],
-      take: PAGE + 1,
-      ...(q.cursor && { cursor: { id: q.cursor }, skip: 1 }),
-      select: {
-        ...PERSON_SELECT,
-        email: true,
-        banReason: true,
-        bannedAt: true,
-        bannedById: true,
-        _count: { select: { warnings: true } },
-      },
-    });
-    const hasMore = rows.length > PAGE;
-    const items = hasMore ? rows.slice(0, PAGE) : rows;
+    const where: Prisma.UserWhereInput = {
+      isBanned: true,
+      ...userSearch(q.search),
+    };
+    const window = pageOrCursorWindow(q, PAGE);
+    const [rows, total] = await Promise.all([
+      this.prisma.user.findMany({
+        where,
+        orderBy: [{ bannedAt: 'desc' }, { id: 'asc' }],
+        ...window.rows,
+        select: {
+          ...PERSON_SELECT,
+          email: true,
+          banReason: true,
+          bannedAt: true,
+          bannedById: true,
+          _count: { select: { warnings: true } },
+        },
+      }),
+      this.prisma.user.count({ where }),
+    ]);
+    const { items, nextCursor } = withNextCursor(rows, window.pageSize);
     const people = await this.people(items.map((r) => r.bannedById));
     return {
       items: items.map(({ _count, bannedById, email, ...r }) => ({
@@ -382,30 +393,39 @@ export class ModerationService {
         bannedBy: bannedById ? (people.get(bannedById) ?? null) : null,
         warningCount: _count.warnings,
       })),
-      nextCursor: hasMore ? items[items.length - 1].id : null,
+      total,
+      page: window.page,
+      pageSize: window.pageSize,
+      nextCursor,
     };
   }
 
   /**
-   * Players with at least one warning, most recently warned first. The cursor
+   * Players with at least one warning, most recently warned first. Its cursor
    * is the offset of the next page.
    */
   async warned(q: ModerationListQuery) {
-    const offset = Math.max(0, Number.parseInt(q.cursor ?? '0', 10) || 0);
     const search = userSearch(q.search);
-    const groups = await this.prisma.userWarning.groupBy({
-      by: ['userId'],
-      where: Object.keys(search).length ? { user: search } : {},
-      _count: { _all: true },
-      _max: { createdAt: true },
-      orderBy: [{ _max: { createdAt: 'desc' } }, { userId: 'asc' }],
-      skip: offset,
-      take: PAGE + 1,
-    });
-    const hasMore = groups.length > PAGE;
-    const page = hasMore ? groups.slice(0, PAGE) : groups;
+    const { page, pageSize, skip } = pageWindow(q, PAGE);
+    const offset =
+      q.cursor === undefined
+        ? skip
+        : Math.max(0, Number.parseInt(q.cursor, 10) || 0);
+    const [found, total] = await Promise.all([
+      this.prisma.userWarning.groupBy({
+        by: ['userId'],
+        where: Object.keys(search).length ? { user: search } : {},
+        _count: { _all: true },
+        _max: { createdAt: true },
+        orderBy: [{ _max: { createdAt: 'desc' } }, { userId: 'asc' }],
+        skip: offset,
+        take: pageSize + 1,
+      }),
+      this.prisma.user.count({ where: { ...search, warnings: { some: {} } } }),
+    ]);
+    const groups = found.slice(0, pageSize);
     const users = await this.prisma.user.findMany({
-      where: { id: { in: page.map((g) => g.userId) } },
+      where: { id: { in: groups.map((g) => g.userId) } },
       select: {
         ...PERSON_SELECT,
         email: true,
@@ -415,7 +435,7 @@ export class ModerationService {
     });
     const byId = new Map(users.map((u) => [u.id, u]));
     return {
-      items: page.flatMap((g) => {
+      items: groups.flatMap((g) => {
         const u = byId.get(g.userId);
         if (!u) return [];
         const { email, ...rest } = u;
@@ -428,7 +448,10 @@ export class ModerationService {
           },
         ];
       }),
-      nextCursor: hasMore ? String(offset + PAGE) : null,
+      total,
+      page,
+      pageSize,
+      nextCursor: found.length > pageSize ? String(offset + pageSize) : null,
     };
   }
 
@@ -481,41 +504,43 @@ export class ModerationService {
         ],
       }),
     };
-    const rows = await this.prisma.room.findMany({
-      where,
-      orderBy: [{ lastActivityAt: 'desc' }, { id: 'asc' }],
-      take: PAGE + 1,
-      ...(q.cursor && { cursor: { id: q.cursor }, skip: 1 }),
-      select: {
-        id: true,
-        code: true,
-        title: true,
-        lang: true,
-        visibility: true,
-        listed: true,
-        status: true,
-        createdAt: true,
-        lastActivityAt: true,
-        closedAt: true,
-        livekitRoom: true,
-        host: { select: PERSON_SELECT },
-        _count: { select: { members: { where: { leftAt: null } } } },
-        matches: {
-          where: { status: 'RUNNING' },
-          orderBy: { startedAt: 'desc' },
-          take: 1,
-          select: {
-            id: true,
-            kind: true,
-            startedAt: true,
-            quiz: { select: { id: true, title: true } },
-            mode: { select: { id: true, slug: true, name: true } },
+    const window = pageOrCursorWindow(q, PAGE);
+    const [rows, total] = await Promise.all([
+      this.prisma.room.findMany({
+        where,
+        orderBy: [{ lastActivityAt: 'desc' }, { id: 'asc' }],
+        ...window.rows,
+        select: {
+          id: true,
+          code: true,
+          title: true,
+          lang: true,
+          visibility: true,
+          listed: true,
+          status: true,
+          createdAt: true,
+          lastActivityAt: true,
+          closedAt: true,
+          livekitRoom: true,
+          host: { select: PERSON_SELECT },
+          _count: { select: { members: { where: { leftAt: null } } } },
+          matches: {
+            where: { status: 'RUNNING' },
+            orderBy: { startedAt: 'desc' },
+            take: 1,
+            select: {
+              id: true,
+              kind: true,
+              startedAt: true,
+              quiz: { select: { id: true, title: true } },
+              mode: { select: { id: true, slug: true, name: true } },
+            },
           },
         },
-      },
-    });
-    const hasMore = rows.length > PAGE;
-    const items = hasMore ? rows.slice(0, PAGE) : rows;
+      }),
+      this.prisma.room.count({ where }),
+    ]);
+    const { items, nextCursor } = withNextCursor(rows, window.pageSize);
     return {
       items: items.map(({ _count, matches, livekitRoom, ...r }) => ({
         ...r,
@@ -523,7 +548,10 @@ export class ModerationService {
         callActive: livekitRoom !== null,
         match: matches[0] ?? null,
       })),
-      nextCursor: hasMore ? items[items.length - 1].id : null,
+      total,
+      page: window.page,
+      pageSize: window.pageSize,
+      nextCursor,
     };
   }
 

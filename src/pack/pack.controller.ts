@@ -9,9 +9,9 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
-import { AiPackStatus } from '@prisma/client';
 import { PackService } from './pack.service';
 import {
+  AdminPacksQuery,
   MinePacksQuery,
   PackFeedbackDto,
   RequestPackDto,
@@ -19,7 +19,6 @@ import {
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { AdminGuard } from '../common/guards/admin.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
-import { OptionalEnumPipe } from '../common/pipes/optional-enum.pipe';
 
 @ApiTags('packs')
 @ApiBearerAuth('bearer')
@@ -67,11 +66,8 @@ export class AdminPackController {
   constructor(private readonly packs: PackService) {}
 
   @Get()
-  list(
-    @Query('status', new OptionalEnumPipe(AiPackStatus)) status?: AiPackStatus,
-    @Query('cursor') cursor?: string,
-  ) {
-    return this.packs.adminList(status, cursor);
+  list(@Query() q: AdminPacksQuery) {
+    return this.packs.adminList(q);
   }
 
   @Post(':id/retract')

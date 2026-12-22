@@ -477,15 +477,24 @@ describe('CurationService admin', () => {
 
   it('applications reads the audit log with paging', async () => {
     const { service, prisma } = setup();
-    prisma.auditLog.findMany.mockResolvedValue([{ id: 'a' }, { id: 'b' }]);
-    const page = await service.applications('c', 1);
+    prisma.auditLog.findMany.mockResolvedValue([{ id: 'b' }]);
+    prisma.auditLog.count.mockResolvedValue(2);
+    const page = await service.applications({ page: 1, pageSize: 1 });
     expect(prisma.auditLog.findMany.mock.calls[0][0]).toMatchObject({
       where: { action: 'curation.apply' },
-      take: 2,
-      cursor: { id: 'c' },
+      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       skip: 1,
+      take: 1,
     });
-    expect(page).toEqual({ items: [{ id: 'a' }], nextCursor: 'a' });
+    expect(prisma.auditLog.count).toHaveBeenCalledWith({
+      where: { action: 'curation.apply' },
+    });
+    expect(page).toEqual({
+      items: [{ id: 'b' }],
+      total: 2,
+      page: 1,
+      pageSize: 1,
+    });
   });
 });
 
@@ -562,15 +571,25 @@ describe('CurationService reports', () => {
   it('reports lists by status with paging', async () => {
     const { service, prisma } = setup();
     prisma.report.findMany.mockResolvedValue([]);
-    await service.reports();
+    prisma.report.count.mockResolvedValue(0);
+    await expect(service.reports()).resolves.toEqual({
+      items: [],
+      total: 0,
+      page: 0,
+      pageSize: 50,
+    });
     expect(prisma.report.findMany.mock.calls[0][0].where).toEqual({
       status: 'OPEN',
     });
-    await service.reports('DISMISSED', 'c');
+    await service.reports('DISMISSED', { page: 2 });
     expect(prisma.report.findMany.mock.calls[1][0]).toMatchObject({
       where: { status: 'DISMISSED' },
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
-      cursor: { id: 'c' },
+      skip: 100,
+      take: 50,
+    });
+    expect(prisma.report.count).toHaveBeenLastCalledWith({
+      where: { status: 'DISMISSED' },
     });
   });
 

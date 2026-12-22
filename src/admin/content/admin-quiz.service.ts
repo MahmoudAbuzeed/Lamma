@@ -21,6 +21,7 @@ import {
   LAMMA_USERNAME,
 } from '../../pack/pack.constants';
 import { coded } from '../../i18n';
+import { pageWindow } from '../../common/pagination';
 import { HouseAuthorService } from '../house-author.service';
 import type {
   AdminPublishStatus,
@@ -109,19 +110,23 @@ export class AdminQuizService {
           ? [{ updatedAt: 'desc' }, { id: 'asc' }]
           : [{ createdAt: 'desc' }, { id: 'asc' }];
 
-    const limit = q.limit ?? PAGE;
-    const rows = await this.prisma.quiz.findMany({
-      where: and.length ? { AND: and } : {},
-      orderBy,
-      take: limit + 1,
-      ...(q.cursor && { cursor: { id: q.cursor }, skip: 1 }),
-      select: ROW_SELECT,
-    });
-    const hasMore = rows.length > limit;
-    const page = hasMore ? rows.slice(0, limit) : rows;
+    const where: Prisma.QuizWhereInput = and.length ? { AND: and } : {};
+    const { page, pageSize, skip, take } = pageWindow(q, PAGE);
+    const [rows, total] = await Promise.all([
+      this.prisma.quiz.findMany({
+        where,
+        orderBy,
+        skip,
+        take,
+        select: ROW_SELECT,
+      }),
+      this.prisma.quiz.count({ where }),
+    ]);
     return {
-      items: page.map((r) => this.row(r)),
-      nextCursor: hasMore ? page[page.length - 1].id : null,
+      items: rows.map((r) => this.row(r)),
+      total,
+      page,
+      pageSize,
     };
   }
 

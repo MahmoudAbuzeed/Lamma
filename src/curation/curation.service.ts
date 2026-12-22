@@ -10,6 +10,7 @@ import { AuditService } from '../audit/audit.service';
 import { AiService } from '../ai/ai.service';
 import { PushService } from '../push/push.service';
 import { runInBackground } from '../common/utils/run-in-background';
+import { PageQuery, pageWindow } from '../common/pagination';
 import {
   ApplyCuratorDto,
   AssignCuratorDto,
@@ -429,27 +430,27 @@ export class CurationService {
     return { received: true, open: sub.curators.length === 0 };
   }
 
-  async applications(cursor?: string, limit = 50) {
-    const rows = await this.prisma.auditLog.findMany({
-      where: { action: 'curation.apply' },
-      orderBy: { createdAt: 'desc' },
-      take: limit + 1,
-      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
-      select: {
-        id: true,
-        userId: true,
-        resourceId: true,
-        metadata: true,
-        createdAt: true,
-        user: { select: { name: true, username: true, email: true } },
-      },
-    });
-    const hasMore = rows.length > limit;
-    const page = hasMore ? rows.slice(0, limit) : rows;
-    return {
-      items: page,
-      nextCursor: hasMore ? page[page.length - 1].id : null,
-    };
+  async applications(q: PageQuery = {}) {
+    const where: Prisma.AuditLogWhereInput = { action: 'curation.apply' };
+    const { page, pageSize, skip, take } = pageWindow(q, 50);
+    const [items, total] = await Promise.all([
+      this.prisma.auditLog.findMany({
+        where,
+        orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+        skip,
+        take,
+        select: {
+          id: true,
+          userId: true,
+          resourceId: true,
+          metadata: true,
+          createdAt: true,
+          user: { select: { name: true, username: true, email: true } },
+        },
+      }),
+      this.prisma.auditLog.count({ where }),
+    ]);
+    return { items, total, page, pageSize };
   }
 
   // ─── Reports ──────────────────────────────────────────────────────
@@ -515,28 +516,31 @@ export class CurationService {
 
   async reports(
     status: 'OPEN' | 'ACTIONED' | 'DISMISSED' = 'OPEN',
-    cursor?: string,
-    limit = 50,
+    q: PageQuery = {},
   ) {
-    const rows = await this.prisma.report.findMany({
-      where: { status },
-      // The id breaks ties, or a page boundary between rows of one timestamp skips some.
-      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
-      take: limit + 1,
-      ...(cursor && { cursor: { id: cursor }, skip: 1 }),
-      include: {
-        reporter: { select: { id: true, name: true, username: true } },
-      },
-    });
-    const hasMore = rows.length > limit;
-    const page = hasMore ? rows.slice(0, limit) : rows;
-    const targets = await this.reportTargets(page);
+    const { page, pageSize, skip, take } = pageWindow(q, 50);
+    const [rows, total] = await Promise.all([
+      this.prisma.report.findMany({
+        where: { status },
+        // The id breaks ties, or rows of one timestamp may land on two pages or none.
+        orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+        skip,
+        take,
+        include: {
+          reporter: { select: { id: true, name: true, username: true } },
+        },
+      }),
+      this.prisma.report.count({ where: { status } }),
+    ]);
+    const targets = await this.reportTargets(rows);
     return {
-      items: page.map((r) => ({
+      items: rows.map((r) => ({
         ...r,
         target: targets.get(`${r.targetType}:${r.targetId}`) ?? null,
       })),
-      nextCursor: hasMore ? page[page.length - 1].id : null,
+      total,
+      page,
+      pageSize,
     };
   }
 

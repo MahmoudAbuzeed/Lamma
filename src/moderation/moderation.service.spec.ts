@@ -426,7 +426,7 @@ describe('ModerationService', () => {
   });
 
   describe('lists', () => {
-    it('banned: pages by id and names who banned', async () => {
+    it('banned: pages by number and names who banned', async () => {
       const k = setup();
       const row = (id: string) => ({
         id,
@@ -440,7 +440,8 @@ describe('ModerationService', () => {
           Array.from({ length: 31 }, (_, i) => row(`u${i}`)),
         )
         .mockResolvedValueOnce([{ id: 'mod', name: 'Mod' }]);
-      const page = await k.service.banned({ search: ' bad ' });
+      k.prisma.user.count.mockResolvedValue(91);
+      const page = await k.service.banned({ search: ' bad ', page: 2 });
       expect(page.items).toHaveLength(30);
       expect(page.items[0]).toEqual({
         id: 'u0',
@@ -449,15 +450,35 @@ describe('ModerationService', () => {
         bannedBy: { id: 'mod', name: 'Mod' },
         warningCount: 1,
       });
-      expect(page.nextCursor).toBe('u29');
+      expect(page).toMatchObject({
+        total: 91,
+        page: 2,
+        pageSize: 30,
+        nextCursor: 'u29',
+      });
       const args = k.prisma.user.findMany.mock.calls[0][0];
+      expect(args).toMatchObject({ skip: 60, take: 31 });
       expect(args.where.isBanned).toBe(true);
       expect(args.where.OR[0]).toEqual({
         name: { contains: 'bad', mode: 'insensitive' },
       });
+      expect(k.prisma.user.count).toHaveBeenCalledWith({ where: args.where });
     });
 
-    it('warned: counts per player, newest first, by offset', async () => {
+    it('banned: the app still pages by cursor', async () => {
+      const k = setup();
+      k.prisma.user.findMany.mockResolvedValueOnce([]);
+      k.prisma.user.count.mockResolvedValue(30);
+      const page = await k.service.banned({ cursor: 'u29' });
+      expect(k.prisma.user.findMany.mock.calls[0][0]).toMatchObject({
+        cursor: { id: 'u29' },
+        skip: 1,
+        take: 31,
+      });
+      expect(page).toMatchObject({ items: [], nextCursor: null });
+    });
+
+    it('warned: counts per player, newest first, by page', async () => {
       const k = setup();
       k.prisma.userWarning.groupBy.mockResolvedValue([
         {
@@ -474,7 +495,8 @@ describe('ModerationService', () => {
       k.prisma.user.findMany.mockResolvedValue([
         { id: 'u1', name: 'U', email: 'u@example.com', isBanned: false },
       ]);
-      const page = await k.service.warned({ cursor: '30' });
+      k.prisma.user.count.mockResolvedValue(32);
+      const page = await k.service.warned({ page: 1 });
       expect(page).toEqual({
         items: [
           {
@@ -486,6 +508,9 @@ describe('ModerationService', () => {
             lastWarnedAt: new Date('2026-12-17'),
           },
         ],
+        total: 32,
+        page: 1,
+        pageSize: 30,
         nextCursor: null,
       });
       expect(k.prisma.userWarning.groupBy.mock.calls[0][0]).toMatchObject({
@@ -493,6 +518,31 @@ describe('ModerationService', () => {
         skip: 30,
         take: 31,
       });
+      expect(k.prisma.user.count).toHaveBeenCalledWith({
+        where: { warnings: { some: {} } },
+      });
+    });
+
+    it('warned: the app still pages by an offset cursor', async () => {
+      const k = setup();
+      k.prisma.userWarning.groupBy.mockResolvedValue(
+        Array.from({ length: 3 }, (_, i) => ({
+          userId: `u${i}`,
+          _count: { _all: 1 },
+          _max: { createdAt: new Date('2026-12-17') },
+        })),
+      );
+      k.prisma.user.findMany.mockResolvedValue([]);
+      k.prisma.user.count.mockResolvedValue(9);
+      const page = await k.service.warned({ cursor: '4', pageSize: 2 });
+      expect(k.prisma.userWarning.groupBy.mock.calls[0][0]).toMatchObject({
+        skip: 4,
+        take: 3,
+      });
+      expect(k.prisma.user.findMany.mock.calls[0][0].where).toEqual({
+        id: { in: ['u0', 'u1'] },
+      });
+      expect(page.nextCursor).toBe('6');
     });
   });
 
@@ -556,7 +606,9 @@ describe('ModerationService', () => {
           matches: [],
         },
       ]);
+      k.prisma.room.count.mockResolvedValue(1);
       const page = await k.service.liveRooms({ search: 'quiz' });
+      expect(page).toMatchObject({ total: 1, page: 0, pageSize: 30 });
       expect(page.items).toEqual([
         {
           id: 'r1',

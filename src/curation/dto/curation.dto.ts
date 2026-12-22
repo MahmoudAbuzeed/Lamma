@@ -1,4 +1,11 @@
-import { PickType, QuizStatus, ReportTarget } from '@prisma/client';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  PickType,
+  QuizStatus,
+  ReportStatus,
+  ReportTarget,
+} from '@prisma/client';
+import { Transform } from 'class-transformer';
 import {
   IsEnum,
   IsIn,
@@ -7,6 +14,7 @@ import {
   IsUUID,
   MaxLength,
 } from 'class-validator';
+import { PageQuery } from '../../common/pagination';
 
 export class PickDto {
   @IsEnum(PickType)
@@ -105,4 +113,15 @@ export class ResolveReportDto {
   @IsString()
   @MaxLength(300)
   note?: string;
+}
+
+export class ReportsQuery extends PageQuery {
+  /** OPEN when absent or empty. */
+  @ApiPropertyOptional({ enum: ReportStatus })
+  @IsOptional()
+  @Transform(({ value }: { value: unknown }) =>
+    value === '' ? undefined : value,
+  )
+  @IsEnum(ReportStatus)
+  status?: ReportStatus;
 }

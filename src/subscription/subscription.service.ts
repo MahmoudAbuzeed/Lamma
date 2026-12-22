@@ -15,6 +15,8 @@ import {
   SubscriptionStatus,
 } from '@prisma/client';
 import { PrismaService, CRON_LOCK } from '../prisma/prisma.service';
+import { pageWindow } from '../common/pagination';
+import type { PaymentEventsQuery } from './dto/subscription.dto';
 import { AuditService } from '../audit/audit.service';
 import { RealtimeService } from '../realtime/realtime.service';
 import { PaymentProviderRegistry } from './providers/payment-provider.registry';
@@ -857,13 +859,22 @@ export class SubscriptionService {
     return user;
   }
 
-  /** The payment events of one user, or the latest of everyone, newest first. */
-  paymentEvents(userId: string | undefined, limit: number) {
-    return this.prisma.paymentEventLog.findMany({
-      where: userId ? { userId } : undefined,
-      orderBy: { createdAt: 'desc' },
-      take: limit,
-    });
+  /** The payment events of one user, or of everyone, newest first. */
+  async paymentEvents(q: PaymentEventsQuery = {}) {
+    const where: Prisma.PaymentEventLogWhereInput = q.userId
+      ? { userId: q.userId }
+      : {};
+    const { page, pageSize, skip, take } = pageWindow(q, 50);
+    const [items, total] = await Promise.all([
+      this.prisma.paymentEventLog.findMany({
+        where,
+        orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+        skip,
+        take,
+      }),
+      this.prisma.paymentEventLog.count({ where }),
+    ]);
+    return { items, total, page, pageSize };
   }
 
   /**

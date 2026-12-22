@@ -1,5 +1,8 @@
-import { Type } from 'class-transformer';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { AiPackStatus } from '@prisma/client';
+import { Transform, Type } from 'class-transformer';
 import {
+  IsEnum,
   IsIn,
   IsInt,
   IsOptional,
@@ -9,6 +12,7 @@ import {
   Min,
 } from 'class-validator';
 import { IsLocale } from '../../i18n';
+import { PageQuery } from '../../common/pagination';
 import { DIFFICULTY_LEVELS, type DifficultyLevel } from '../../mode/difficulty';
 
 export class RequestPackDto {
@@ -59,4 +63,15 @@ export class MinePacksQuery {
   @Min(1)
   @Max(50)
   limit?: number;
+}
+
+export class AdminPacksQuery extends PageQuery {
+  /** Every status when absent or empty. */
+  @ApiPropertyOptional({ enum: AiPackStatus })
+  @IsOptional()
+  @Transform(({ value }: { value: unknown }) =>
+    value === '' ? undefined : value,
+  )
+  @IsEnum(AiPackStatus)
+  status?: AiPackStatus;
 }

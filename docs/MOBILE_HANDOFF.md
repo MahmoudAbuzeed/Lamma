@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.38.1
+# Lamma mobile handoff (Flutter) — v0.39.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.38.1**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.39.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -1806,11 +1806,15 @@ passes the content rules (400 `CONTENT_POLICY`, section 11.6).
 
 | Screen | Calls |
 |---|---|
-| All rooms | `GET /api/admin/moderation/rooms?status=&visibility=&search=&cursor=` → `{ items: [{ id, code, title, lang, visibility, listed, status, host, members, callActive, match: { id, kind, startedAt, quiz \| null, mode } \| null, … }], nextCursor }`: every open room, private and unlisted ones too (`search` matches the title, the code or the host) |
+| All rooms | `GET /api/admin/moderation/rooms?status=&visibility=&search=&cursor=` → `{ items: [{ id, code, title, lang, visibility, listed, status, host, members, callActive, match: { id, kind, startedAt, quiz \| null, mode } \| null, … }], nextCursor, total, page, pageSize }`: every open room, private and unlisted ones too (`search` matches the title, the code or the host) |
 | Watch a room | `mod:watch { roomId }` (below) |
 | A player | `GET /api/admin/moderation/users/:id` → `{ id, name, username, avatarUrl, email, phone, isBanned, banReason, bannedAt, bannedBy, warningCount, warnings: [{ id, reason, roomId, createdAt, acknowledgedAt, issuedBy }] }`. Warn: `POST …/users/:id/warnings { reason, roomId? }` → `{ warning, warningCount }`. Ban: `POST …/users/:id/ban { reason, roomId? }` → the card. Unban: `POST …/users/:id/unban` → the card. When `warningCount` is already 1 or more, say so in the warn dialog and offer Ban beside Warn; nothing bans by itself |
-| Banned | `GET /api/admin/moderation/banned?search=&cursor=` → `{ items: [{ id, name, username, avatarUrl, email, banReason, bannedAt, bannedBy, warningCount }], nextCursor }` |
-| Warned | `GET /api/admin/moderation/warned?search=&cursor=` → `{ items: [{ id, name, username, avatarUrl, email, isBanned, bannedAt, warningCount, lastWarnedAt }], nextCursor }` |
+| Banned | `GET /api/admin/moderation/banned?search=&cursor=` → `{ items: [{ id, name, username, avatarUrl, email, banReason, bannedAt, bannedBy, warningCount }], nextCursor, total, page, pageSize }` |
+| Warned | `GET /api/admin/moderation/warned?search=&cursor=` → `{ items: [{ id, name, username, avatarUrl, email, isBanned, bannedAt, warningCount, lastWarnedAt }], nextCursor, total, page, pageSize }` |
+
+The three lists page by `cursor` as every other list in the app does; `total` is how many rows
+match (for a count beside the title), and `page`/`pageSize` serve the admin pages, which page
+by number (`?page=` from 0, `?pageSize=` up to 200) and may be ignored here.
 
 **Unseen watch.** `mod:watch { roomId }` → `{ snapshot: RoomState, match: MatchSnapshot | null,
 livekit: { url, token, roomName, identity } | null }`. From then on the socket hears every event

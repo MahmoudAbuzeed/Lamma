@@ -3968,11 +3968,25 @@
         "operationId": "AdminCurationController_applications",
         "parameters": [
           {
-            "name": "cursor",
-            "required": true,
+            "name": "page",
+            "required": false,
             "in": "query",
+            "description": "From 0",
             "schema": {
-              "type": "string"
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
             }
           },
           {
@@ -4010,19 +4024,38 @@
         "operationId": "AdminCurationController_reports",
         "parameters": [
           {
-            "name": "status",
-            "required": true,
+            "name": "page",
+            "required": false,
             "in": "query",
+            "description": "From 0",
             "schema": {
-              "type": "string"
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
             }
           },
           {
-            "name": "cursor",
-            "required": true,
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
             "in": "query",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "OPEN",
+                "ACTIONED",
+                "DISMISSED"
+              ]
             }
           },
           {
@@ -4112,6 +4145,37 @@
         "operationId": "ModerationController_banned",
         "parameters": [
           {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "From 0",
+            "schema": {
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "The previous answer's `nextCursor`; wins over `page`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "Accept-Language",
             "in": "header",
             "required": false,
@@ -4146,6 +4210,37 @@
       "get": {
         "operationId": "ModerationController_warned",
         "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "From 0",
+            "schema": {
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "The previous answer's `nextCursor`; wins over `page`",
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "Accept-Language",
             "in": "header",
@@ -4373,6 +4468,37 @@
       "get": {
         "operationId": "ModerationController_rooms",
         "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "From 0",
+            "schema": {
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "The previous answer's `nextCursor`; wins over `page`",
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "Accept-Language",
             "in": "header",
@@ -6061,17 +6187,32 @@
         "operationId": "AdminController_users",
         "parameters": [
           {
-            "name": "search",
-            "required": true,
+            "name": "page",
+            "required": false,
             "in": "query",
+            "description": "From 0",
             "schema": {
-              "type": "string"
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
             }
           },
           {
-            "name": "cursor",
-            "required": true,
+            "name": "pageSize",
+            "required": false,
             "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Email, name, @username or phone digits",
             "schema": {
               "type": "string"
             }
@@ -6374,9 +6515,32 @@
         "operationId": "AdminController_reviewQueue",
         "parameters": [
           {
-            "name": "cursor",
-            "required": true,
+            "name": "page",
+            "required": false,
             "in": "query",
+            "description": "From 0",
+            "schema": {
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "The previous answer's `nextCursor`; wins over `page`",
             "schema": {
               "type": "string"
             }
@@ -6458,24 +6622,39 @@
         "operationId": "AdminController_audits",
         "parameters": [
           {
-            "name": "action",
-            "required": true,
+            "name": "page",
+            "required": false,
             "in": "query",
+            "description": "From 0",
+            "schema": {
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "action",
+            "required": false,
+            "in": "query",
+            "description": "An action, or its prefix (`admin.`)",
             "schema": {
               "type": "string"
             }
           },
           {
             "name": "userId",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "cursor",
-            "required": true,
+            "required": false,
             "in": "query",
             "schema": {
               "type": "string"
@@ -6515,6 +6694,28 @@
       "get": {
         "operationId": "AdminQuizController_list",
         "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "From 0",
+            "schema": {
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
           {
             "name": "Accept-Language",
             "in": "header",
@@ -7725,6 +7926,28 @@
         "operationId": "AdminOpsController_comments",
         "parameters": [
           {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "From 0",
+            "schema": {
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
+          {
             "name": "Accept-Language",
             "in": "header",
             "required": false,
@@ -8101,6 +8324,28 @@
         "operationId": "AdminOpsController_subscriptions",
         "parameters": [
           {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "From 0",
+            "schema": {
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
+          {
             "name": "Accept-Language",
             "in": "header",
             "required": false,
@@ -8134,6 +8379,28 @@
       "get": {
         "operationId": "AdminOpsController_rooms",
         "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "From 0",
+            "schema": {
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
           {
             "name": "Accept-Language",
             "in": "header",
@@ -8266,6 +8533,28 @@
       "get": {
         "operationId": "AdminOpsController_broadcasts",
         "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "From 0",
+            "schema": {
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
           {
             "name": "Accept-Language",
             "in": "header",
@@ -9464,19 +9753,39 @@
         "operationId": "AdminPackController_list",
         "parameters": [
           {
-            "name": "status",
-            "required": true,
+            "name": "page",
+            "required": false,
             "in": "query",
+            "description": "From 0",
             "schema": {
-              "type": "string"
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
             }
           },
           {
-            "name": "cursor",
-            "required": true,
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
             "in": "query",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "READY",
+                "FAILED",
+                "EXPIRED"
+              ]
             }
           },
           {
@@ -9959,9 +10268,32 @@
         "operationId": "AdminBillingController_events",
         "parameters": [
           {
-            "name": "userId",
-            "required": true,
+            "name": "page",
+            "required": false,
             "in": "query",
+            "description": "From 0",
+            "schema": {
+              "minimum": 0,
+              "maximum": 10000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Rows a page; the list's own size when absent",
+            "schema": {
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "Only this user’s events",
             "schema": {
               "type": "string"
             }
