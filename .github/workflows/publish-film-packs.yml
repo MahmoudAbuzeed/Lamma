@@ -1,0 +1,51 @@
+# Publishes only the two reviewed drafts already on the production box.
+# The script refuses edits, other versions, and mismatched media.
+name: Publish approved film packs
+on: workflow_dispatch
+permissions:
+  id-token: write
+  contents: read
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'MahmoudAbuzeed/Lamma'
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/lamma-backend-deploy
+          aws-region: ${{ vars.AWS_REGION || 'eu-central-1' }}
+      - name: Verify images, publish both banks and read them back
+        env:
+          INSTANCE_ID: ${{ vars.BOX_INSTANCE_ID }}
+        run: |
+          set -euo pipefail
+          cat > params.json <<'JSON'
+          {"commands":[
+            "set -eu",
+            "cd /opt/lamma",
+            "test -s publish-film-packs.cjs",
+            "docker compose exec -T api node -e \"$(cat publish-film-packs.cjs)\""
+          ],"executionTimeout":["1200"]}
+          JSON
+          id=$(aws ssm send-command --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript \
+            --comment "Release both approved premium film packs" --parameters file://params.json \
+            --query Command.CommandId --output text)
+          for i in $(seq 1 245); do
+            result=$(aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE_ID" --output json 2>/dev/null || echo '{}')
+            case "$(jq -r '.Status // "Pending"' <<< "$result")" in
+              Pending|InProgress|Delayed) sleep 5 ;;
+              *)
+                output=$(jq -r '.StandardOutputContent' <<< "$result")
+                grep -E '^(Verified |film-stills-)' <<< "$output" || true
+                jq -r '.StandardErrorContent' <<< "$result" | grep '^Film publication failed' || true
+                jq -e '.Status == "Success"' <<< "$result" >/dev/null
+                test "$(grep -c 'FEATURED premium=true published=1 typed=500 draw=10' <<< "$output")" = 2
+                grep -q '^Verified 1000 READY' <<< "$output"
+                exit 0 ;;
+            esac
+          done
+          exit 1
