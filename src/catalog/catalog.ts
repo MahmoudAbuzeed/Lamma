@@ -535,6 +535,13 @@ export function bucketRecordProblems(m: CatalogMedia): string[] {
   return out;
 }
 
+/** A question's words with its emoji: `normalize` drops them, and in an emoji riddle they are the question. */
+function askedBy(text: string): string {
+  const emoji =
+    text.match(/\p{Extended_Pictographic}|\p{Regional_Indicator}/gu) ?? [];
+  return `${normalize(text)}${emoji.join('')}`;
+}
+
 /**
  * What keeps a quiz with `drawCount` from being a question bank: a pool of
  * multiple-choice questions, large enough and of mixed difficulty, that a
@@ -601,13 +608,15 @@ export function bankProblems(entry: CatalogEntry): string[] {
       else shown.set(item.prompt.mediaId!, item.id);
       continue;
     }
-    const prompt = normalize(item.prompt?.text ?? '');
+    const prompt = askedBy(item.prompt?.text ?? '');
     const twin = prompts.get(prompt);
     if (twin) out.push(`item ${item.id} asks the same question as ${twin}`);
     else prompts.set(prompt, item.id);
   }
+  // A premium pack is one hand-picked pool of mixed levels; a round short of a
+  // level is filled from the nearest one (LEVEL_FALLBACK).
   for (const [level, count] of Object.entries(levels))
-    if (count < items.length * BANK_MIN_LEVEL_SHARE)
+    if (!file.premium && count < items.length * BANK_MIN_LEVEL_SHARE)
       out.push(
         `a question bank keeps at least ${BANK_MIN_LEVEL_SHARE * 100}% of its questions ${level}; it has ${count} of ${items.length}`,
       );

@@ -770,6 +770,9 @@ They also appear in search, discover and the category lists like any quiz; tell 
 `drawCount !== null` and show "`drawCount` questions a round · `itemCount` in the topic". The
 Daily Dose and AI packs never pick a bank.
 
+Lamma's premium packs are banks as well (10 questions a round), so they carry the `topic` tag:
+ask for the topics with `premium=false`, and give the premium packs their own section.
+
 **In a room.** A match or a Showdown on a bank plays one round: the host's `itemCount` when
 they chose one, else `drawCount` (`match:started.quiz.itemCount` is the number played).
 - **The level chooses the questions.** When the start names a level (`room:start.difficulty`,

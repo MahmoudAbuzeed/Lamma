@@ -13,6 +13,7 @@
   "difficulty": "MEDIUM",
   "status": "FEATURED",
   "premium": true,
+  "drawCount": 10,
   "doc": {
     "version": 1,
     "format": "MULTIPLE_CHOICE",
@@ -21,8 +22,6 @@
       "allowedInputs": [
         "mcq"
       ],
-      "timeLimitSec": 1500,
-      "shuffleItems": true,
       "shuffleOptions": true
     },
     "items": [

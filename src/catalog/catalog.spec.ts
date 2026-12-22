@@ -9,6 +9,7 @@ import { assertUniqueBankOwners, catalogBankOwners } from './bank-ownership';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
+import { bankPool, drawFromBank } from '../quiz/bank-draw';
 import {
   attributionOf,
   BANK_MIN_POOL,
@@ -748,6 +749,7 @@ describe('a question bank in the catalogue', () => {
     expect(problemsOf(bank({}, lopsided))).toEqual([
       'topic: a question bank keeps at least 10% of its questions HARD; it has 3 of 40',
     ]);
+    expect(problemsOf(bank({ premium: true }, lopsided))).toEqual([]);
   });
 
   it('asks no question twice', () => {
@@ -758,6 +760,19 @@ describe('a question bank in the catalogue', () => {
     };
     expect(problemsOf(bank({}, twice))).toEqual([
       'topic: item q9 asks the same question as q2',
+    ]);
+    const riddles = pool(40);
+    const riddle = (i: number, emoji: string) => {
+      riddles[i] = {
+        ...riddles[i],
+        prompt: { kind: 'text', text: `Which film is this? ${emoji}` },
+      };
+    };
+    riddle(2, '🚢🧊');
+    riddle(9, '👑🦁');
+    riddle(12, '🚢🧊');
+    expect(problemsOf(bank({}, riddles))).toEqual([
+      'topic: item q12 asks the same question as q2',
     ]);
   });
 });
@@ -815,12 +830,34 @@ describe('the launch catalogue in content/catalog', () => {
   it('gives every topic a pool worth coming back to', () => {
     // A round is ten questions and a player meets a question three times at
     // most: 300 questions are thirty rounds before anything repeats.
-    const topics = entries.filter((e) => e.file.drawCount != null);
+    const topics = entries.filter(
+      (e) => e.file.drawCount != null && !e.file.premium,
+    );
     const thin = topics
       .filter((e) => e.doc.items.length < 300)
       .map((e) => `${e.slug}: ${e.doc.items.length}`);
     expect(thin).toEqual([]);
     expect(topics.length).toBeGreaterThanOrEqual(50);
+  });
+
+  it('plays every premium pack a round at a time, new questions first', () => {
+    const premium = entries.filter((e) => e.file.premium);
+    expect(premium.length).toBeGreaterThanOrEqual(10);
+    for (const e of premium) {
+      const n = e.file.drawCount!;
+      expect({ slug: e.slug, n }).toEqual({ slug: e.slug, n: 10 });
+      const pool = bankPool(e.doc, e.file.difficulty ?? 'MEDIUM');
+      const seen: Record<string, number> = {};
+      for (let round = 0; round < Math.floor(pool.length / n); round++) {
+        const ids = drawFromBank(pool, seen, n);
+        expect(ids).toHaveLength(n);
+        for (const id of ids) {
+          expect(seen[id]).toBeUndefined();
+          seen[id] = 1;
+        }
+      }
+      expect(Object.keys(seen)).toHaveLength(pool.length);
+    }
   });
 
   it('keeps no bank the content rules retired', () => {

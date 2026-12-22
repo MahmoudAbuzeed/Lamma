@@ -151,7 +151,8 @@ What `bankProblems` (`src/catalog/catalog.ts`) asks of one:
 - `drawCount` from 5 to 20, and at least 31 questions (the Daily Dose and AI packs pick quizzes of
   up to 30, and must never pick a bank);
 - every item has a `difficulty`, and each level (easy, medium, hard; expert counts as hard) holds
-  at least 10% of the pool: a round is 40% easy, 40% medium and 20% hard while the pool allows;
+  at least 10% of the pool: a round is 40% easy, 40% medium and 20% hard while the pool allows
+  (a `premium` pack is excused: its rounds are filled from the nearest level);
 - no `shuffleItems` (a round is asked easy to hard) and no question asked twice.
 
 Keep item ids stable when a bank grows or is rewritten: players' history is kept per item id, so

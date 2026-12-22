@@ -1,6 +1,6 @@
 import { JwtService } from '@nestjs/jwt';
 import { createTestApp, resetThrottles, TestApp } from '../kit/app';
-import { Actor, client, guest, signUp } from '../kit/actors';
+import { Actor, asAdmin, client, guest, signUp } from '../kit/actors';
 import {
   bankDoc,
   fixtureQuiz,
@@ -102,6 +102,44 @@ describe('question banks (e2e)', () => {
       const again = await read(bank, player);
       expect(idsOf(again)).toEqual(ids);
       expect(again.body.bank).toEqual(first.body.bank);
+    });
+
+    it('deals a premium pack in rounds too, and never repeats a question before the pool is through', async () => {
+      const pack = await seedBank(t.prisma, { items: 40, drawCount: 10 });
+      extra.push(pack);
+      await t.prisma.quiz.update({
+        where: { id: pack.id },
+        data: { isPremium: true },
+      });
+      const player = await signUp(t);
+      const granted = await client(t, await asAdmin(t)).post(
+        `/admin/billing/users/${player.id}/grant-days`,
+        { days: 3, reason: 'e2e' },
+      );
+      expect(granted.status).toBe(201);
+      const dealt = new Set<string>();
+      for (let round = 1; round <= 4; round++) {
+        const ids = idsOf(await read(pack, player));
+        expect(ids).toHaveLength(10);
+        ids.forEach((id) => dealt.add(id));
+        expect(dealt.size).toBe(round * 10);
+        const played = await play(pack, player, ids);
+        expect(played.status).toBe(201);
+        expect(played.body.total).toBe(10);
+      }
+
+      const lists = await Promise.all(
+        ['true', 'false'].map((premium) =>
+          client(t, player).get(
+            `/quizzes?tag=topic&premium=${premium}&sort=new&limit=50`,
+          ),
+        ),
+      );
+      const [premium, plain] = lists.map((r) =>
+        (r.body.items as Json[]).map((q) => q.id),
+      );
+      expect(premium).toContain(pack.id);
+      expect(plain).not.toContain(pack.id);
     });
 
     it('deals each player their own round, and a reader without a token one that is not kept', async () => {
