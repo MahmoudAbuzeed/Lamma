@@ -1,3 +1,4 @@
+import { watchChannel } from '../moderation/room-watch.service';
 import { BeforeApplicationShutdown, Logger } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import {
@@ -255,7 +256,8 @@ export class GameGateway
         await this.leave(client, { roomId: client.data.roomId });
       if (client.data.watching) {
         if (client.data.watching !== roomId)
-          await client.leave(`room:${client.data.watching}`);
+          await this.stopHearing(client, client.data.watching);
+        else await client.leave(watchChannel(roomId));
         client.data.watching = undefined;
       }
       const state = await this.rooms.join(
@@ -294,7 +296,7 @@ export class GameGateway
   }
 
   /**
-   * A super admin watches a room unseen: the socket joins the room's channel
+   * A super admin watches a reported room unseen: the socket joins the room's channel
    * and hears what a spectator hears, with no member row, no presence and no
    * event to anyone. It can send nothing the room would see: every room and
    * match event checks membership. The ack carries a hidden, listen-only call
@@ -324,16 +326,18 @@ export class GameGateway
       if (client.data.roomId)
         await this.leave(client, { roomId: client.data.roomId });
       if (client.data.watching && client.data.watching !== body.roomId)
-        await client.leave(`room:${client.data.watching}`);
-      await client.join(`room:${body.roomId}`);
+        await this.stopHearing(client, client.data.watching);
+      await client.join([`room:${body.roomId}`, watchChannel(body.roomId)]);
       client.data.watching = body.roomId;
       return {
         ok: true,
         snapshot: view.room,
         match: view.match,
+        until: view.until,
         livekit: await this.moderation.watchCallToken(
           client.data.userId,
           body.roomId,
+          view.until,
         ),
       };
     } catch (err) {
@@ -350,10 +354,15 @@ export class GameGateway
     if (g) return g;
     const roomId = body?.roomId ?? client.data.watching;
     if (roomId && client.data.watching === roomId) {
-      await client.leave(`room:${roomId}`);
+      await this.stopHearing(client, roomId);
       client.data.watching = undefined;
     }
     return { ok: true };
+  }
+
+  private async stopHearing(client: GameSocket, roomId: string) {
+    await client.leave(`room:${roomId}`);
+    await client.leave(watchChannel(roomId));
   }
 
   @SubscribeMessage('room:leave')

@@ -181,6 +181,14 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [x] The admin pages (Architecto): numbered pages under every list in place of "Load more" (`usePagedList`, `Pager`); the player page's quizzes, the store events and the push history, which showed only the latest rows, are paged too
 - [ ] Once no app build pages those four by cursor, drop `?cursor=` there too
 
+## 23. A room is watched only after a report (2026-12-22, contracts 0.39.1)
+- [x] `RoomWatchService`: a player's open report on a `ROOM` opens it to super admins within 2 hours, for 30 minutes from the first watch; a report by the team opens nothing; the sweep and a closed report put watchers out of the socket channel and the call; the call token ends with the window
+- [x] A private room's code is null in the moderator, admin and report answers
+- [x] Every new report is mailed to `REPORT_EMAIL` (else `CONTACT_EMAIL`), 30 an hour at most
+- [x] The privacy, terms and support pages say it, dated 22 December 2026
+- [ ] By hand with a real call: a watcher is dropped from the call when the report is closed
+- [ ] Known limits: a report about a person (`USER`) does not open their room; the team is not stopped from reporting with a second, ordinary account
+
 ## Local environment note (2026-11-03, later)
 - Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke passed against it before the smokes were replaced by the e2e suite (section 12). Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
 - Rate limits key by user for a verified access token and by IP otherwise (`UserThrottlerGuard` verifies the bearer itself because it runs before `JwtAuthGuard`).

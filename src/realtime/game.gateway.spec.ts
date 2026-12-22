@@ -77,6 +77,8 @@ function makeSocket(
   };
 }
 
+const UNTIL = new Date('2026-12-22T20:30:00Z');
+
 function setup() {
   const prisma = makePrisma();
   prisma.user.findUnique.mockImplementation(({ where }: any) =>
@@ -152,6 +154,7 @@ function setup() {
       Promise.resolve({
         room: { room: { id: roomId }, me: { role: 'OBSERVER' } },
         match: null,
+        until: UNTIL,
       }),
     ),
     watchCallToken: jest
@@ -708,10 +711,11 @@ describe('GameGateway room handlers', () => {
       ok: true,
       snapshot: { room: { id: 'r9' }, me: { role: 'OBSERVER' } },
       match: null,
+      until: UNTIL,
       livekit: { url: 'ws://lk', token: 't', identity: 'watch-x' },
     });
     expect(k.moderation.watch).toHaveBeenCalledWith('mod', 'r9', 'socket');
-    expect(s.join).toHaveBeenCalledWith('room:r9');
+    expect(s.join).toHaveBeenCalledWith(['room:r9', 'watch:r9']);
     expect(s.data.watching).toBe('r9');
     expect(s.data.roomId).toBeUndefined();
     expect(k.rooms.join).not.toHaveBeenCalled();

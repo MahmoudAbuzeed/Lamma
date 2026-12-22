@@ -3,7 +3,7 @@ import { Locale } from '../i18n';
 /** The one address the privacy, terms and support pages give for every request. */
 export const LAMMA_SUPPORT_EMAIL = 'support@lamma.archeticto.com';
 
-export const LEGAL_UPDATED = '2026-12-17';
+export const LEGAL_UPDATED = '2026-12-22';
 
 /** What `DELETE /auth/account` requires in `confirmation` (`DeleteAccountDto`). */
 export const DELETE_ACCOUNT_PHRASE = 'DELETE MY ACCOUNT';
@@ -53,7 +53,7 @@ export interface LegalUi {
 export const LEGAL_UI: Record<LegalLang, LegalUi> = {
   ar: {
     updated: 'آخر تحديث:',
-    date: '14 ديسمبر 2026',
+    date: '22 ديسمبر 2026',
     contents: 'في الصفحة دي',
     contact: 'عندك سؤال أو محتاج مساعدة؟ ابعتلنا:',
     switchLabel: 'English',
@@ -66,7 +66,7 @@ export const LEGAL_UI: Record<LegalLang, LegalUi> = {
   },
   en: {
     updated: 'Last updated:',
-    date: '14 December 2026',
+    date: '22 December 2026',
     contents: 'On this page',
     contact: 'A question, or need a hand? Write to us:',
     switchLabel: 'العربية',
@@ -136,7 +136,7 @@ const privacyAr: LegalDoc = {
       body: [
         [
           '**المكالمات الصوتية والفيديو في الرومات:** الصوت والصورة بيروحوا على الهوا للي معاك في الروم عن طريق خدمة المكالمات LiveKit. مش بنسجّل المكالمات.',
-          '**الإشراف على الرومات:** عشان الرومات تفضل آمنة، فريق الإشراف في لمّة ممكن يدخل أي روم، حتى الرومات الخاصة، من غير ما يظهر لحد، ويتفرّج ويسمع على الهوا (الصوت والصورة واللعب). ده مش تسجيل: مش بنحتفظ بالصوت ولا بالصورة. كل دخول زي ده بيتسجّل عندنا باسم اللي دخل.',
+          '**الإشراف على الرومات:** محدش من فريقنا يقدر يشوف أو يسمع روم إلا لو حد بلّغ عنه. لو روم اتبلّغ عنه، حتى لو خاص، مشرف في لمّة ممكن يدخله من غير ما يظهر لحد، ويتفرّج ويسمع على الهوا (الصوت والصورة واللعب) لمدة 30 دقيقة بالكتير، أو لحد ما البلاغ يتقفل. ده مش تسجيل: مش بنحتفظ بالصوت ولا بالصورة. كل دخول زي ده بيتسجّل عندنا باسم اللي دخل.',
           '**الإجابة بالصوت:** التطبيق بيستخدم الأول خدمة التعرّف على الكلام اللي في موبايلك (بتاعة Apple أو Google، وممكن تبعت الصوت لسيرفراتهم حسب شروطهم). لو موبايلك مش بيفهم اللغة، التطبيق بيسجّل لحد 5 ثواني ويبعتهم لسيرفرنا، وسيرفرنا بيبعتهم لـ Microsoft Azure Speech عشان يحوّلهم لكلام مكتوب. مش بنحتفظ بالتسجيل.',
           '**إملاء الأسئلة بالصوت في محرر الكويز:** لحد 60 ثانية صوت، بيمشوا نفس الطريق، ومش بنحتفظ بيهم.',
           '**الإجابة بخط إيدك:** موبايلك بيحاول يقراها الأول. لو ما عرفش، صورة الكتابة بتروح لسيرفرنا، ومزوّد الذكاء الاصطناعي بتاعنا بيقراها. مش بنحتفظ بالصورة.',
@@ -235,7 +235,7 @@ const privacyAr: LegalDoc = {
       body: [
         [
           '**اللاعيبة التانيين:** اسمك اللي بيظهر، واسم المستخدم، وصورتك، والنبذة، وبلدك، والكويزات اللي نشرتها، وكومنتاتك، ونقطك في لوحات الشرف والدوريات، وإجاباتك ونتايجك في الماتشات اللي بتلعبوها سوا. ولو بعت لينك دعوة، اللي يفتحه هيشوف اسمك واسم الروم.',
-          '**فريق لمّة:** المسؤولين عندنا بيشوفوا اللي محتاجينه عشان يراجعوا البلاغات والكويزات المنشورة ويحلّوا مشاكل الحسابات. وفريق الإشراف ممكن يدخل أي روم من غير ما يظهر، ويشوف ويسمع اللي بيحصل فيه على الهوا (شوف «الصوت والكاميرا والصور» فوق).',
+          '**فريق لمّة:** المسؤولين عندنا بيشوفوا اللي محتاجينه عشان يراجعوا البلاغات والكويزات المنشورة ويحلّوا مشاكل الحسابات. ولو روم اتبلّغ عنه بس، فريق الإشراف ممكن يدخله من غير ما يظهر، ويشوف ويسمع اللي بيحصل فيه على الهوا (شوف «الصوت والكاميرا والصور» فوق).',
           '**لو القانون طلب:** ممكن نشارك بيانات لو ده مطلوب قانونًا، أو عشان نحمي حد من أذى حقيقي.',
         ],
         'والشركات اللي بتساعدنا نشغّل لمّة، وبتستخدم البيانات عشان تقدّملنا الخدمة بس:',
@@ -389,7 +389,7 @@ const privacyEn: LegalDoc = {
       body: [
         [
           '**Voice and video calls in rooms:** audio and video travel live to the people in the room through our call provider, LiveKit. We do not record calls.',
-          "**Room moderation:** to keep rooms safe, Lamma's moderation team may join any room, private rooms included, without being shown to anyone, and watch and listen live (voice, video and the game). Nothing is recorded: we keep no audio or video. Each such visit is logged on our side under the name of the moderator.",
+          '**Room moderation:** nobody on our team can see or hear a room unless someone reports it. When a room is reported, private rooms included, a Lamma moderator may join it without being shown to anyone, and watch and listen live (voice, video and the game) for up to 30 minutes, or until the report is closed. Nothing is recorded: we keep no audio or video. Each such visit is logged on our side under the name of the moderator.',
           "**Spoken answers:** the app first uses your phone's own speech recognition (Apple's or Google's, which may send the audio to their servers under their terms). If your phone can't recognise the language, the app records up to 5 seconds and sends it to our server, which passes it to Microsoft Azure Speech to turn it into text. We don't keep the recording.",
           "**Dictating questions in the quiz editor:** up to 60 seconds of audio take the same route, and we don't keep them.",
           "**Handwritten answers:** your phone tries to read them first. If it can't, the picture of the writing goes to our server and our AI provider reads it. We don't keep the picture.",
@@ -488,7 +488,7 @@ const privacyEn: LegalDoc = {
       body: [
         [
           '**Other players:** your display name, username, picture, bio, country, the quizzes you publish, your comments, your scores on leaderboards and in leagues, and your answers and results in the matches you play together. If you send an invite link, whoever opens it sees your name and the room name.',
-          '**The Lamma team:** our admins see what they need to review reports and published quizzes and to solve account problems. Our moderation team may join any room without being shown and see and hear what happens in it live (see "Voice, camera and pictures" above).',
+          '**The Lamma team:** our admins see what they need to review reports and published quizzes and to solve account problems. Only when a room is reported, our moderation team may join it without being shown and see and hear what happens in it live (see "Voice, camera and pictures" above).',
           '**When the law requires it:** we may share data when legally required, or to protect someone from real harm.',
         ],
         'And the companies that help us run Lamma, which use the data only to provide their service to us:',
@@ -663,7 +663,7 @@ const termsAr: LegalDoc = {
           'فريقنا بيراجع البلاغات، وممكن يخفي كويز أو يشيله، أو يمسح كومنت، أو يقفل حساب.',
           'الصور اللي بتترفع بتتفحص أوتوماتيك، وممكن تترفض.',
           'تقدر تعمل بلوك لحد من قايمة صحابك.',
-          'المكالمات مش بتتسجّل. بس عشان الرومات تفضل آمنة، فريق الإشراف ممكن يدخل أي روم، حتى الرومات الخاصة، من غير ما يظهر لحد، ويتفرّج ويسمع على الهوا.',
+          'المكالمات مش بتتسجّل. ومحدش من فريقنا يقدر يشوف أو يسمع روم إلا لو حد بلّغ عنه: ساعتها مشرف ممكن يدخله، حتى لو خاص، من غير ما يظهر لحد، ويتفرّج ويسمع على الهوا لمدة 30 دقيقة بالكتير.',
           'لو حد خالف القواعد، ممكن نبعتله تحذير بيظهرله في التطبيق، أو نحظر حسابه. الحساب المحظور بيخرج من كل الأجهزة على طول، ومش بيقدر يدخل، ولا يعمل حساب جديد بنفس الإيميل أو الرقم أو حساب Google أو Apple، لحد ما الحظر يتشال.',
           'لو حد ضايقك في مكالمة، اطلع من الروم وابعتلنا على {email}.',
         ],
@@ -817,7 +817,7 @@ const termsEn: LegalDoc = {
           'Our team reviews reports and may hide or remove a quiz, delete a comment or close an account.',
           'Uploaded pictures are checked automatically and may be rejected.',
           'You can block someone from your friends list.',
-          "Calls aren't recorded. To keep rooms safe, our moderation team may join any room, private rooms included, without being shown to anyone, and watch and listen live.",
+          "Calls aren't recorded. Nobody on our team can see or hear a room unless someone reports it: then a moderator may join it, private rooms included, without being shown to anyone, and watch and listen live for up to 30 minutes.",
           "If someone breaks the rules, we may send them a warning they see in the app, or block their account. A blocked account is signed out on every device at once and can't sign in, or sign up again with the same email, phone number, Google or Apple account, until the block is lifted.",
           'If someone bothers you in a call, leave the room and write to {email}.',
         ],

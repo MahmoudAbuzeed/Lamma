@@ -956,6 +956,8 @@ model Report {
   aiVerdict    Json?
   resolvedById String?
   resolvedAt   DateTime?
+  // When a moderator first opened the reported room's call; the watch window runs from it.
+  watchOpenedAt DateTime?
   createdAt    DateTime     @default(now())
 
   @@index([status, createdAt])

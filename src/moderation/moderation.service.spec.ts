@@ -1,3 +1,4 @@
+import { ForbiddenException } from '@nestjs/common';
 import {
   makeAudit,
   makePrisma,
@@ -21,6 +22,8 @@ const PLAYER: Row = {
   isBanned: false,
   signupSource: null,
 };
+
+const UNTIL = new Date('2026-12-22T20:30:00Z');
 
 function setup(target: Row | null = PLAYER) {
   const prisma = makePrisma();
@@ -73,9 +76,17 @@ function setup(target: Row | null = PLAYER) {
     snapshot: jest.fn().mockResolvedValue({ matchId: 'm1' }),
   };
   const livekit = {
-    watchToken: jest.fn().mockResolvedValue({ token: 't' }),
+    watchToken: jest
+      .fn()
+      .mockResolvedValue({ token: 't', identity: 'watch-mod-1' }),
   };
   const showdown = { cancel: jest.fn().mockResolvedValue({}) };
+  const watches = {
+    accessOf: jest.fn().mockResolvedValue(new Map()),
+    assertReported: jest.fn().mockResolvedValue({ reports: 1, until: null }),
+    open: jest.fn().mockResolvedValue(UNTIL),
+    rememberSeat: jest.fn().mockResolvedValue(undefined),
+  };
   const service = new ModerationService(
     prisma as any,
     redis as any,
@@ -86,6 +97,7 @@ function setup(target: Row | null = PLAYER) {
     engine as any,
     livekit as any,
     showdown as any,
+    watches as any,
   );
   return {
     service,
@@ -100,6 +112,7 @@ function setup(target: Row | null = PLAYER) {
     engine,
     livekit,
     showdown,
+    watches,
   };
 }
 
@@ -601,12 +614,16 @@ describe('ModerationService', () => {
           id: 'r1',
           listed: false,
           visibility: 'PRIVATE',
+          code: '123456',
           livekitRoom: 'room-r1',
           _count: { members: 3 },
           matches: [],
         },
       ]);
       k.prisma.room.count.mockResolvedValue(1);
+      k.watches.accessOf.mockResolvedValue(
+        new Map([['r1', { reports: 1, until: null }]]),
+      );
       const page = await k.service.liveRooms({ search: 'quiz' });
       expect(page).toMatchObject({ total: 1, page: 0, pageSize: 30 });
       expect(page.items).toEqual([
@@ -614,6 +631,8 @@ describe('ModerationService', () => {
           id: 'r1',
           listed: false,
           visibility: 'PRIVATE',
+          code: null,
+          watch: { reports: 1, until: null },
           members: 3,
           callActive: true,
           match: null,
@@ -625,30 +644,37 @@ describe('ModerationService', () => {
       expect(where.listed).toBeUndefined();
     });
 
-    it('watches an open room as an observer, and audits it', async () => {
+    const superAdmin = (k: ReturnType<typeof setup>) =>
+      k.prisma.user.findUnique.mockResolvedValue({
+        isSuperAdmin: true,
+        isBanned: false,
+      });
+
+    it('watches a reported room as an observer without its code, and audits it', async () => {
       const k = setup();
+      superAdmin(k);
       k.prisma.room.findUnique.mockResolvedValue({
         id: 'r1',
         status: 'IN_MATCH',
         visibility: 'PRIVATE',
       });
       k.rooms.state.mockResolvedValue({
-        room: { id: 'r1', code: '123456', currentMatchId: 'm1' },
+        room: {
+          id: 'r1',
+          code: '123456',
+          visibility: 'PRIVATE',
+          currentMatchId: 'm1',
+        },
         players: [],
         spectators: [],
       } as any);
       const view = await k.service.watch('mod', 'r1', 'app');
-      expect(k.rooms.state).toHaveBeenCalledWith('r1');
-      expect(k.engine.snapshot).toHaveBeenCalledWith('m1');
-      expect(view).toEqual({
-        room: {
-          room: { id: 'r1', code: '123456', currentMatchId: 'm1' },
-          players: [],
-          spectators: [],
-          me: { role: 'OBSERVER' },
-        },
+      expect(view).toMatchObject({
+        room: { room: { id: 'r1', code: null }, me: { role: 'OBSERVER' } },
         match: { matchId: 'm1' },
+        until: UNTIL,
       });
+      expect(k.watches.open).toHaveBeenCalledWith('r1');
       expect(k.audit.log).toHaveBeenCalledWith({
         userId: 'mod',
         action: 'moderation.watch_room',
@@ -656,6 +682,39 @@ describe('ModerationService', () => {
         resourceId: 'r1',
         metadata: { visibility: 'PRIVATE', via: 'app' },
       });
+    });
+
+    it('nobody watches a room no player reported, nor reads its view', async () => {
+      const k = setup();
+      superAdmin(k);
+      k.prisma.room.findUnique.mockResolvedValue({
+        id: 'r1',
+        status: 'OPEN',
+        visibility: 'PUBLIC',
+      });
+      k.watches.assertReported.mockRejectedValue(
+        new ForbiddenException({ code: 'ROOM_NOT_REPORTED' }),
+      );
+      for (const p of [
+        k.service.watch('mod', 'r1', 'panel'),
+        k.service.roomView('r1'),
+      ])
+        expect(await failure(p)).toMatchObject({
+          status: 403,
+          code: 'ROOM_NOT_REPORTED',
+        });
+      expect(k.watches.open).not.toHaveBeenCalled();
+      expect(k.audit.log).not.toHaveBeenCalled();
+      expect(k.rooms.state).not.toHaveBeenCalled();
+    });
+
+    it('an admin who is no super admin watches nothing, reported or not', async () => {
+      const k = setup();
+      k.prisma.user.findUnique.mockResolvedValue({ isSuperAdmin: false });
+      expect(
+        await failure(k.service.watch('mod', 'r1', 'panel')),
+      ).toMatchObject({ status: 403, code: 'SUPER_ADMIN_REQUIRED' });
+      expect(k.watches.open).not.toHaveBeenCalled();
     });
 
     it('a match that is gone reads as none', async () => {
@@ -671,6 +730,7 @@ describe('ModerationService', () => {
 
     it('will not watch a closed or unknown room', async () => {
       const k = setup();
+      superAdmin(k);
       k.prisma.room.findUnique.mockResolvedValueOnce(null);
       expect(
         await failure(k.service.watch('mod', 'r1', 'panel')),
@@ -687,10 +747,15 @@ describe('ModerationService', () => {
 
     it('hands out the hidden call seat', async () => {
       const k = setup();
-      await expect(k.service.watchCallToken('mod', 'r1')).resolves.toEqual({
-        token: 't',
-      });
-      expect(k.livekit.watchToken).toHaveBeenCalledWith('mod', 'r1');
+      await expect(
+        k.service.watchCallToken('mod', 'r1', UNTIL),
+      ).resolves.toEqual({ token: 't', identity: 'watch-mod-1' });
+      expect(k.livekit.watchToken).toHaveBeenCalledWith('mod', 'r1', UNTIL);
+      expect(k.watches.rememberSeat).toHaveBeenCalledWith(
+        'r1',
+        'watch-mod-1',
+        UNTIL,
+      );
     });
   });
 

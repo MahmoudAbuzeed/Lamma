@@ -3,8 +3,8 @@ import {
   ForbiddenException,
   NotFoundException,
 } from '@nestjs/common';
-import { makeAudit, makePrisma } from '../../test/kit/mocks';
-import { CurationService } from './curation.service';
+import { makeAudit, makePrisma, makeRedis } from '../../test/kit/mocks';
+import { CurationService, REPORT_MAILS_PER_HOUR } from './curation.service';
 
 function setup(opts: { aiAvailable?: boolean } = {}) {
   const prisma = makePrisma();
@@ -20,14 +20,31 @@ function setup(opts: { aiAvailable?: boolean } = {}) {
     ban: jest.fn().mockResolvedValue({}),
     warn: jest.fn().mockResolvedValue({}),
   };
+  const watches = { endClosed: jest.fn().mockResolvedValue(undefined) };
+  const mail = {
+    sendReportNotificationEmail: jest.fn().mockResolvedValue(undefined),
+  };
+  const redis = makeRedis();
   const service = new CurationService(
     prisma as any,
     audit as any,
     ai as any,
     push as any,
     moderation as any,
+    watches as any,
+    mail as any,
+    redis as any,
   );
-  return { service, prisma, audit, ai, push, moderation };
+  return {
+    service,
+    prisma,
+    audit,
+    ai,
+    push,
+    moderation,
+    watches,
+    mail,
+  };
 }
 
 function roles(
@@ -533,6 +550,66 @@ describe('CurationService reports', () => {
     });
     await flush();
     expect(ai.generateJson).not.toHaveBeenCalled();
+  });
+
+  it('mails the team what was reported, without the code of a private room', async () => {
+    const { service, prisma, mail } = setup();
+    prisma.room.findUnique.mockResolvedValue({ id: 'room1' });
+    prisma.room.findMany.mockResolvedValue([
+      {
+        id: 'room1',
+        code: '123456',
+        visibility: 'PRIVATE',
+        title: null,
+        status: 'OPEN',
+        host: { id: 'h', name: 'Sara', username: 'sara' },
+      },
+    ]);
+    prisma.report.findFirst.mockResolvedValue(null);
+    prisma.report.create.mockResolvedValue({ id: 'r1' });
+    prisma.user.findUnique.mockResolvedValue({ name: null, username: 'omar' });
+    await service.report('u1', {
+      targetType: 'ROOM',
+      targetId: 'room1',
+      reason: 'harassment',
+    });
+    await flush();
+    await flush();
+    expect(mail.sendReportNotificationEmail).toHaveBeenCalledWith({
+      targetType: 'ROOM',
+      target: 'Sara',
+      reason: 'harassment',
+      details: undefined,
+      reporter: '@omar',
+    });
+  });
+
+  it('stops mailing after the hourly number, and still files the report', async () => {
+    const { service, prisma, mail } = setup();
+    prisma.report.findFirst.mockResolvedValue(null);
+    prisma.report.create.mockResolvedValue({ id: 'r1' });
+    prisma.quiz.findMany.mockResolvedValue([]);
+    for (let i = 0; i <= REPORT_MAILS_PER_HOUR; i++)
+      await service.report('u1', dto);
+    await flush();
+    await flush();
+    expect(prisma.report.create).toHaveBeenCalledTimes(
+      REPORT_MAILS_PER_HOUR + 1,
+    );
+    expect(mail.sendReportNotificationEmail).toHaveBeenCalledTimes(
+      REPORT_MAILS_PER_HOUR,
+    );
+  });
+
+  it('refuses a report about a room that does not exist', async () => {
+    const { service, prisma } = setup();
+    prisma.room.findUnique.mockResolvedValue(null);
+    expect(
+      await code(
+        service.report('u1', { ...dto, targetType: 'ROOM', targetId: 'no' }),
+      ),
+    ).toBe('ROOM_NOT_FOUND');
+    expect(prisma.report.create).not.toHaveBeenCalled();
   });
 
   it('triages a quiz report in the background when the AI is on', async () => {

@@ -23,6 +23,20 @@ import {
 import { coded } from '../i18n';
 import { CONTENT_RULES_PROMPT } from '../content-policy/content-policy';
 import { ModerationService } from '../moderation/moderation.service';
+import { RoomWatchService } from '../moderation/room-watch.service';
+import { MailService } from '../mail/mail.service';
+import { RedisService } from '../redis/redis.service';
+
+/** Report mails sent in an hour, whoever reports. */
+export const REPORT_MAILS_PER_HOUR = 30;
+
+interface Person {
+  name: string | null;
+  username: string | null;
+}
+
+const nameOf = (p?: Person | null) =>
+  p?.name || (p?.username ? `@${p.username}` : null);
 
 const STATUS_RANK: Record<QuizStatus, number> = {
   DRAFT: 0,
@@ -54,6 +68,9 @@ export class CurationService {
     private readonly ai: AiService,
     private readonly push: PushService,
     private readonly moderation: ModerationService,
+    private readonly watches: RoomWatchService,
+    private readonly mail: MailService,
+    private readonly redis: RedisService,
   ) {}
 
   // ─── Roles ────────────────────────────────────────────────────────
@@ -456,8 +473,18 @@ export class CurationService {
   // ─── Reports ──────────────────────────────────────────────────────
 
   async report(userId: string, dto: CreateReportDto) {
+    const isRoom = dto.targetType === 'ROOM';
+    if (isRoom) {
+      const room = await this.prisma.room.findUnique({
+        where: { id: dto.targetId },
+        select: { id: true },
+      });
+      if (!room) throw new NotFoundException(coded('ROOM_NOT_FOUND'));
+    }
     const existing = await this.prisma.report.findFirst({
       where: {
+        // A room is reported again once its last report no longer opens it.
+        ...(isRoom && RoomWatchService.openingReports()),
         reporterId: userId,
         targetType: dto.targetType,
         targetId: dto.targetId,
@@ -478,7 +505,35 @@ export class CurationService {
     if (dto.targetType === 'QUIZ' && this.ai.isAvailable()) {
       runInBackground(this.triageReport(report.id), 'report.triage');
     }
+    runInBackground(this.mailReport(userId, dto), 'report.mail');
     return { id: report.id, duplicate: false };
+  }
+
+  /** Tells the team by mail, up to a number an hour that a flood of reports cannot pass. */
+  private async mailReport(userId: string, dto: CreateReportDto) {
+    const key = `report:mails:${Math.floor(Date.now() / 3_600_000)}`;
+    const sent = await this.redis.client.incr(key);
+    if (sent === 1) await this.redis.client.expire(key, 3_600);
+    if (sent > REPORT_MAILS_PER_HOUR) return;
+    const [reporter, targets] = await Promise.all([
+      this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { name: true, username: true },
+      }),
+      this.reportTargets([dto]),
+    ]);
+    const target = targets.get(`${dto.targetType}:${dto.targetId}`) as
+      | { title?: string | null; body?: string; user?: Person | null }
+      | undefined;
+    const who = nameOf(target?.user);
+    const what = target?.title ?? target?.body ?? null;
+    await this.mail.sendReportNotificationEmail({
+      targetType: dto.targetType,
+      target: [what, who].filter(Boolean).join(' · ') || null,
+      reason: dto.reason,
+      details: dto.details,
+      reporter: nameOf(reporter),
+    });
   }
 
   private async triageReport(reportId: string) {
@@ -576,6 +631,7 @@ export class CurationService {
             select: {
               id: true,
               code: true,
+              visibility: true,
               title: true,
               status: true,
               host: person,
@@ -599,7 +655,8 @@ export class CurationService {
     for (const u of users) out.set(`USER:${u.id}`, { user: u });
     for (const r of rooms)
       out.set(`ROOM:${r.id}`, {
-        title: r.title ?? r.code,
+        // A private room's code lets its holder in: the team is not shown it.
+        title: r.title ?? (r.visibility === 'PRIVATE' ? null : r.code),
         status: r.status,
         user: r.host,
       });
@@ -653,6 +710,8 @@ export class CurationService {
         resolvedAt: new Date(),
       },
     });
+    if (report.targetType === 'ROOM')
+      await this.watches.endClosed([report.targetId]);
     runInBackground(
       this.audit.log({
         userId: adminId,

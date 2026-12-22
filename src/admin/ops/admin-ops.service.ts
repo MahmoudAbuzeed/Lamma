@@ -473,6 +473,7 @@ export class AdminOpsService {
     return {
       items: rows.map(({ _count, matches, ...r }) => ({
         ...r,
+        code: r.visibility === 'PRIVATE' ? null : r.code,
         members: _count.members,
         match: matches[0] ?? null,
       })),

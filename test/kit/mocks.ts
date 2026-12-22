@@ -123,6 +123,7 @@ export function makeRedis() {
       return Promise.resolve(1);
     }),
     hgetall: jest.fn((k: string) => Promise.resolve(Object.fromEntries(h(k)))),
+    hkeys: jest.fn((k: string) => Promise.resolve([...h(k).keys()])),
     hdel: jest.fn((k: string, ...f: string[]) =>
       Promise.resolve(f.filter((x) => h(k).delete(x)).length),
     ),

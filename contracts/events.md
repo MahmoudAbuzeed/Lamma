@@ -14,7 +14,7 @@ switch on `code`.
 Codes you will meet: `UNAUTHORIZED`, `RATE_LIMITED` (20 events/s, 5 answers/s per socket),
 `BAD_REQUEST`, `NOT_HOST`, `ROOM_PRIVATE`, `ROOM_UNAVAILABLE`, `ROOM_FULL`, `MATCH_RUNNING`, `NO_PLAYERS`,
 `MODE_NOT_APPLICABLE`, `SHOWDOWN_OFF`, `ROOMS_OFF`, `AFLAM_OFF`, `AFLAM_TEAMS`, `AFLAM_NEEDS_VIDEO`,
-`TEAMS_OFF`, `TEAM_EMPTY`, `NOT_CAPTAIN`, `CONTENT_POLICY`, `SUPER_ADMIN_REQUIRED`, `ALREADY_IN_ROOM`,
+`TEAMS_OFF`, `TEAM_EMPTY`, `NOT_CAPTAIN`, `CONTENT_POLICY`, `SUPER_ADMIN_REQUIRED`, `ROOM_NOT_REPORTED`, `ALREADY_IN_ROOM`,
 the specific `*_NOT_FOUND` codes, and
 `ERROR` for an unexpected server failure.
 
@@ -57,7 +57,7 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 | `match:media_ready` | `{ matchId, itemIdx }` after preloading the item's media | — |
 | `showdown:queue` | `{ lang?: 'ar-EG' \| 'ar' \| 'en', quizId? }` (`lang` defaults to the user's locale; legacy `ar-SA` is read as `ar`) | `queued: true`, `matched?: { roomId, matchId }` |
 | `showdown:cancel` | `{}` | `cancelled` |
-| `mod:watch` | `{ roomId }` (a super admin only; see "Unseen watch" below) | `snapshot: RoomState` (with the room's code, `me.role: 'OBSERVER'`), `match: MatchSnapshot \| null`, `livekit: { url, token, roomName, identity } \| null` (a hidden, listen-only seat; null without LiveKit); `SUPER_ADMIN_REQUIRED`, `ALREADY_IN_ROOM` (the caller plays in that room), `ROOM_NOT_FOUND` |
+| `mod:watch` | `{ roomId }` (a super admin only, in a reported room; see "Unseen watch" below) | `snapshot: RoomState` (`me.role: 'OBSERVER'`; a private room's `code` is null), `match: MatchSnapshot \| null`, `until` (ISO time the watch ends), `livekit: { url, token, roomName, identity } \| null` (a hidden, listen-only seat; null without LiveKit); `SUPER_ADMIN_REQUIRED`, `ROOM_NOT_REPORTED`, `ALREADY_IN_ROOM` (the caller plays in that room), `ROOM_NOT_FOUND` |
 | `mod:unwatch` | `{ roomId? }` (the room watched now when absent) | — |
 
 `payload` by `input.kind`: typed/handwriting/voice `{ text }`; mcq `{ optionId }`;
@@ -78,6 +78,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `room:role_changed` | `{ userId, role, serverNow }` |
 | `room:teams_changed` | `{ teams: { userId: 0 \| 1 }, teamInfo: [{ team: 0 \| 1, name: string \| null, color: 'red' \| 'blue', captainId: userId \| null }], serverNow }` (the sides changed: `room:team`, `room:teams`, `room:team_edit`, or a member with a side left, was kicked or became a spectator. Replace the lobby's sides with it. `teamInfo` always has both sides, side 0 first; a null `name` shows the default for its `color`; `captainId` is the captain the side chose while they still sit on it, else its first player by join time, null for a side with nobody. The same values are `RoomState.teams` and `RoomState.teamInfo`) |
 | `room:kicked` | `{ roomId }` (to the kicked user) |
+| `mod:watch_ended` | `{ roomId, serverNow }` (to an unseen watcher: the room is closed to moderators again. Leave the call and the screen) |
 | `room:join_request` | `{ roomId, request: { id, user: { id, name, username, avatarUrl }, createdAt }, pending, serverNow }` (to the room's host: a player asked to come in; `pending` is how many requests now wait. Answer with `POST /rooms/{id}/requests/{requestId}/approve` or `/reject`) |
 | `room:join_request_cancelled` | `{ roomId, requestId, pending, serverNow }` (to the host: the player took the request back, or can no longer come in. Drop it from the list) |
 | `room:join_request_decided` | `{ roomId, requestId, status: 'APPROVED' \| 'REJECTED', serverNow }` (to the player who asked. Approved: `room:join { roomId }` with no code) |
@@ -147,8 +148,10 @@ turns the player's approval into a refusal; closing the room expires every reque
 
 ## Unseen watch (moderators)
 
-A super admin (`GET /auth/me` → `isSuperAdmin`) may watch any open room, private and unlisted
-ones included, with `mod:watch`. The socket then hears every event sent to the room, as a
+A super admin (`GET /auth/me` → `isSuperAdmin`) may watch an open room, private and unlisted ones
+included, with `mod:watch`, only when a player has reported it (`ROOM_NOT_REPORTED` otherwise; a
+report by the team does not count): within 2 hours of the report, for 30 minutes from the first
+watch or until the report is closed, when `mod:watch_ended` is sent. The socket then hears every event sent to the room, as a
 spectator does, but is no member: it is not in `RoomState.players` or `spectators`, nobody gets
 `room:player_joined`, `room:presence` or `media:participant` for it, and anything it sends that
 needs membership is refused. Payloads sent to one side only (team proposals and locks, the

@@ -217,11 +217,17 @@ describe('LivekitService', () => {
 
   describe('watchToken', () => {
     it('is null without LiveKit', async () => {
-      await expect(make({}).watchToken('mod', ROOM)).resolves.toBeNull();
+      await expect(
+        make({}).watchToken('mod', ROOM, new Date(Date.now() + 600_000)),
+      ).resolves.toBeNull();
     });
 
     it('is a hidden, listen-only seat under an identity that is not the user id', async () => {
-      const res = await make().watchToken('mod', ROOM);
+      const res = await make().watchToken(
+        'mod',
+        ROOM,
+        new Date(Date.now() + 600_000),
+      );
       expect(res).toMatchObject({
         url: ENV.LIVEKIT_URL,
         roomName: 'room-r1',
@@ -243,8 +249,16 @@ describe('LivekitService', () => {
     });
 
     it('gives each watch its own identity', async () => {
-      const a = await make().watchToken('mod', ROOM);
-      const b = await make().watchToken('mod', ROOM);
+      const a = await make().watchToken(
+        'mod',
+        ROOM,
+        new Date(Date.now() + 600_000),
+      );
+      const b = await make().watchToken(
+        'mod',
+        ROOM,
+        new Date(Date.now() + 600_000),
+      );
       expect(a!.identity).not.toBe(b!.identity);
     });
   });

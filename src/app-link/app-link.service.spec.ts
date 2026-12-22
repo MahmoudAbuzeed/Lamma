@@ -499,7 +499,7 @@ describe('AppLinkService', () => {
         expect(html).toContain(`<h1>${ar}</h1>`);
         expect(html).toContain(`<title>${ar} · لمّة</title>`);
         expect(html).toContain(`href="mailto:${LAMMA_SUPPORT_EMAIL}"`);
-        expect(html).toContain('<time datetime="2026-12-17">');
+        expect(html).toContain('<time datetime="2026-12-22">');
         expect(html).toContain(`href="/${kind}?lang=en" hreflang="en"`);
         expect(html).not.toContain('noindex');
       },

@@ -91,6 +91,35 @@ describe('MailService', () => {
     expect(body.html).toContain('/site/mail/nour-cheer.gif');
   });
 
+  it('mails a report to REPORT_EMAIL, else CONTACT_EMAIL, else nobody', async () => {
+    ok();
+    const report = {
+      targetType: 'ROOM',
+      target: 'Sara',
+      reason: 'harassment',
+      reporter: 'Omar',
+    };
+    const to = async (env: Record<string, string>) => {
+      fetchMock.mockClear();
+      await make({
+        RESEND_API_KEY: 're_key',
+        ...env,
+      }).sendReportNotificationEmail(report);
+      const call = fetchMock.mock.calls[0];
+      return call ? JSON.parse(call[1].body).to : null;
+    };
+    expect(await to({})).toBeNull();
+    expect(await to({ CONTACT_EMAIL: 'team@lamma.game' })).toEqual([
+      'team@lamma.game',
+    ]);
+    expect(
+      await to({
+        CONTACT_EMAIL: 'team@lamma.game',
+        REPORT_EMAIL: 'reports@lamma.game',
+      }),
+    ).toEqual(['reports@lamma.game']);
+  });
+
   it('logs instead of sending when no transport is set', async () => {
     const service = make();
     const log = jest

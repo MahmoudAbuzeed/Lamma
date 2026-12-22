@@ -4567,7 +4567,7 @@
             "bearer": []
           }
         ],
-        "summary": "A room as an unseen watcher sees it (no call seat)",
+        "summary": "A reported room as an unseen watcher sees it (no call seat)",
         "tags": [
           "moderation"
         ]
@@ -4610,7 +4610,7 @@
             "bearer": []
           }
         ],
-        "summary": "Watch a room unseen: its state, the running match and a hidden, listen-only call seat",
+        "summary": "Watch a reported room unseen (super admins only): its state, the running match and a hidden, listen-only call seat",
         "tags": [
           "moderation"
         ]

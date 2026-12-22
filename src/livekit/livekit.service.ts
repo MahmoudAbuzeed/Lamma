@@ -154,13 +154,13 @@ export class LivekitService {
    * (`WATCH_IDENTITY_PREFIX`), and the call is not marked as started by it.
    * Null when this server has no LiveKit.
    */
-  async watchToken(watcherId: string, roomId: string) {
+  async watchToken(watcherId: string, roomId: string, until: Date) {
     if (!this.isConfigured()) return null;
     const identity = `${WATCH_IDENTITY_PREFIX}${watcherId}-${randomBytes(4).toString('hex')}`;
     const at = new AccessToken(this.apiKey, this.apiSecret, {
       identity,
       name: 'Lamma',
-      ttl: '1h',
+      ttl: Math.max(1, Math.ceil((until.getTime() - Date.now()) / 1000)),
     });
     at.addGrant({
       roomJoin: true,

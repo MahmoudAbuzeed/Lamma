@@ -5,7 +5,8 @@ export type MailKind =
   | 'password-changed'
   | 'locked'
   | 'deleted'
-  | 'new-user';
+  | 'new-user'
+  | 'report';
 
 export interface SentMail {
   kind: MailKind;
@@ -53,6 +54,11 @@ export class FakeMailService {
   }
   sendNewUserNotificationEmail(user: { email?: string; phone?: string }) {
     return this.push({ kind: 'new-user', to: user.email ?? user.phone ?? '' });
+  }
+
+  /** Filed under the reason, as the address is the server's own setting. */
+  sendReportNotificationEmail(report: { targetType: string }) {
+    return this.push({ kind: 'report', to: report.targetType });
   }
 
   /** Most recent code of a kind sent to an address; waits briefly because sends run in the background. */

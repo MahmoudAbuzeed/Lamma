@@ -29,6 +29,13 @@ describe('unseen room watch (e2e)', () => {
     open.push(c);
     return c;
   };
+  /** A player reports the room; the answer carries the report's id. */
+  const report = (who: Actor, roomId = r.roomId) =>
+    client(t, who).post('/reports', {
+      targetType: 'ROOM',
+      targetId: roomId,
+      reason: 'harassment',
+    });
   const silent = async (c: GameClient, event: string, ms = 400) => {
     await sleep(ms);
     return !c.events.some((e) => e.event === event);
@@ -58,6 +65,44 @@ describe('unseen room watch (e2e)', () => {
     await t.close();
   });
 
+  it('nobody watches a room that was not reported, and a report by the team opens nothing', async () => {
+    const staff = client(t, { accessToken: await architecto.token(subject) });
+    const refused = async () => {
+      for (const res of [
+        await client(t, mod).post(`/admin/moderation/rooms/${r.roomId}/watch`),
+        await client(t, mod).get(`/admin/moderation/rooms/${r.roomId}`),
+        await staff.get(`/admin/moderation/rooms/${r.roomId}`),
+      ]) {
+        expect(res.status).toBe(403);
+        expect(res.body.code).toBe('ROOM_NOT_REPORTED');
+        expect(res.body.livekit).toBeUndefined();
+      }
+      const c = await conn(mod);
+      expect(await c.emit('mod:watch', { roomId: r.roomId })).toMatchObject({
+        ok: false,
+        error: { code: 'ROOM_NOT_REPORTED' },
+      });
+    };
+    await refused();
+    expect((await report(mod)).status).toBe(201);
+    await refused();
+    const missing = await report(player, randomUUID());
+    expect(missing.status).toBe(404);
+  });
+
+  it('a player outside the room reports it, and the team gets a mail', async () => {
+    const passerBy = await signUp(t);
+    const res = await report(passerBy);
+    expect(res.status).toBe(201);
+    expect(res.body.duplicate).toBe(false);
+    expect((await report(passerBy)).body).toEqual({
+      id: res.body.id,
+      duplicate: true,
+    });
+    await sleep(200);
+    expect(t.mail.count('ROOM', 'report')).toBeGreaterThanOrEqual(1);
+  });
+
   it('lists every open room to a moderator, unlisted private ones too', async () => {
     const res = await client(t, mod).get('/admin/moderation/rooms');
     expect(res.status).toBe(200);
@@ -69,11 +114,13 @@ describe('unseen room watch (e2e)', () => {
       callActive: false,
       match: null,
       host: { id: host.id },
+      code: null,
+      watch: { reports: 1, until: null },
     });
     const one = await client(t, mod).get(`/admin/moderation/rooms/${r.roomId}`);
     expect(one.status).toBe(200);
     expect(one.body.room).toMatchObject({
-      room: { id: r.roomId, code: r.code },
+      room: { id: r.roomId, code: null },
       me: { role: 'OBSERVER' },
     });
     expect(one.body.room.players.map((p: any) => p.userId)).toEqual([
@@ -87,8 +134,18 @@ describe('unseen room watch (e2e)', () => {
 
   it('the panel gets a hidden, listen-only call seat, and the watch is audited', async () => {
     const staff = client(t, { accessToken: await architecto.token(subject) });
+    const early = await staff.post(`/admin/moderation/rooms/${r.roomId}/watch`);
+    expect(early.status).toBe(403);
+    expect(early.body.code).toBe('SUPER_ADMIN_REQUIRED');
+    await t.prisma.user.updateMany({
+      where: { staffIdentity: { subject } },
+      data: { isSuperAdmin: true },
+    });
     const res = await staff.post(`/admin/moderation/rooms/${r.roomId}/watch`);
     expect(res.status).toBe(200);
+    const left = new Date(res.body.until).getTime() - Date.now();
+    expect(left).toBeGreaterThan(29 * 60_000);
+    expect(left).toBeLessThanOrEqual(30 * 60_000);
     expect(res.body.room.me).toEqual({ role: 'OBSERVER' });
     const { livekit } = res.body;
     expect(livekit).toMatchObject({
@@ -97,6 +154,7 @@ describe('unseen room watch (e2e)', () => {
       identity: expect.stringMatching(/^watch-/),
     });
     const claims = decode(livekit.token);
+    expect(claims.exp * 1000 - Date.now()).toBeLessThanOrEqual(31 * 60_000);
     expect(claims.sub).toBe(livekit.identity);
     expect(claims.video).toMatchObject({
       room: `room-${r.roomId}`,
@@ -138,7 +196,7 @@ describe('unseen room watch (e2e)', () => {
     const ack = await watcher.emit('mod:watch', { roomId: r.roomId });
     expect(ack.ok).toBe(true);
     expect(ack.snapshot).toMatchObject({
-      room: { id: r.roomId, code: r.code },
+      room: { id: r.roomId, code: null },
       me: { role: 'OBSERVER' },
     });
     expect(ack.snapshot.players.map((p: any) => p.userId)).not.toContain(
@@ -252,6 +310,47 @@ describe('unseen room watch (e2e)', () => {
       ok: false,
       error: { code: 'ALREADY_IN_ROOM' },
     });
+  });
+
+  it('closing the reports puts the watcher out and shuts the room again', async () => {
+    const watcher = await conn(mod);
+    expect((await watcher.emit('mod:watch', { roomId: r.roomId })).ok).toBe(
+      true,
+    );
+    const staff = client(t, { accessToken: await architecto.token(subject) });
+    const reports = await t.prisma.report.findMany({
+      where: { targetType: 'ROOM', targetId: r.roomId, status: 'OPEN' },
+    });
+    for (const { id } of reports) {
+      const res = await staff.post(`/admin/curation/reports/${id}/resolve`, {
+        action: 'dismiss',
+      });
+      expect(res.status).toBe(201);
+    }
+    await watcher.waitFor('mod:watch_ended', (p) => p.roomId === r.roomId);
+    watcher.clear();
+    await r.clients[0].emit('room:settings', {
+      roomId: r.roomId,
+      patch: { videoEnabled: false },
+    });
+    expect(await silent(watcher, 'room:settings_changed')).toBe(true);
+    expect(
+      (await watcher.emit('mod:watch', { roomId: r.roomId })).error.code,
+    ).toBe('ROOM_NOT_REPORTED');
+  });
+
+  it('a window that has run out is shut, until a player reports again', async () => {
+    const filed = await report(player);
+    await t.prisma.report.update({
+      where: { id: filed.body.id },
+      data: { watchOpenedAt: new Date(Date.now() - 31 * 60_000) },
+    });
+    const watch = () =>
+      client(t, mod).post(`/admin/moderation/rooms/${r.roomId}/watch`);
+    expect((await watch()).status).toBe(403);
+    const again = await report(player);
+    expect(again.body.duplicate).toBe(false);
+    expect((await watch()).status).toBe(200);
   });
 
   it('the room code stays from a player who is not in the room', async () => {

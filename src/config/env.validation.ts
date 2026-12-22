@@ -130,6 +130,7 @@ export const envValidationSchema = Joi.object({
   MAIL_FROM: inProduction(liveMailFrom, optionalString),
   MAIL_FROM_NAME: optionalString,
   CONTACT_EMAIL: optionalString,
+  REPORT_EMAIL: optionalString,
 
   // Sign-in codes go by SMS (Twilio) or WhatsApp (Meta Cloud API). A provider
   // counts once all three of its keys are set; with none, codes are logged

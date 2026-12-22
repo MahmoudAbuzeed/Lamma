@@ -3,6 +3,7 @@ import { MAIL_SCENES } from '../mail-layout';
 import { accountDeletedTemplate } from './account-deleted.template';
 import { accountLockedTemplate } from './account-locked.template';
 import { newUserNotificationTemplate } from './new-user-notification.template';
+import { reportNotificationTemplate } from './report-notification.template';
 import { otpTemplate } from './otp.template';
 import { passwordChangedTemplate } from './password-changed.template';
 import { passwordResetCodeTemplate } from './password-reset-code.template';
@@ -181,5 +182,29 @@ describe('mail templates', () => {
       expect(tpl.text).not.toContain('Email:');
       expect(linksOf(tpl.body)).toEqual([]);
     });
+  });
+
+  it('the report notice escapes what players wrote and says how to act on a room', () => {
+    const at = new Date('2026-12-22T18:00:00Z');
+    const room = reportNotificationTemplate(
+      {
+        targetType: 'ROOM',
+        target: '<b>Sara</b>',
+        reason: 'harassment',
+        details: '<script>x</script>',
+        reporter: 'Omar',
+      },
+      at,
+    );
+    expect(room.subject).toBe('🚩 Lamma report: room, harassment');
+    expect(room.body).toContain('&lt;script&gt;');
+    expect(room.body).not.toContain('<script>');
+    expect(room.text).toContain('30 minutes');
+    const quiz = reportNotificationTemplate(
+      { targetType: 'QUIZ', target: null, reason: 'spam', reporter: null },
+      at,
+    );
+    expect(quiz.text).toContain('About: a quiz');
+    expect(quiz.text).not.toContain('Details');
   });
 });

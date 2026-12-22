@@ -1,3 +1,4 @@
+import { RoomWatchService } from './room-watch.service';
 import {
   BadRequestException,
   ForbiddenException,
@@ -63,6 +64,11 @@ const TARGET_SELECT = {
 
 type Target = Prisma.UserGetPayload<{ select: typeof TARGET_SELECT }>;
 
+/** A private room's code lets its holder in, so the team is never shown one. */
+function shownCode(room: { visibility: string; code: string | null }) {
+  return room.visibility === 'PRIVATE' ? null : room.code;
+}
+
 /** Who is acting: a moderator route, or the admin pages (`AdminGuard`). */
 export type ModerationScope = 'moderator' | 'admin';
 
@@ -96,6 +102,7 @@ export class ModerationService {
     private readonly engine: MatchEngine,
     private readonly livekit: LivekitService,
     private readonly showdown: ShowdownService,
+    private readonly watches: RoomWatchService,
   ) {}
 
   // ─── Accounts ─────────────────────────────────────────────────────
@@ -541,9 +548,12 @@ export class ModerationService {
       this.prisma.room.count({ where }),
     ]);
     const { items, nextCursor } = withNextCursor(rows, window.pageSize);
+    const access = await this.watches.accessOf(items.map((r) => r.id));
     return {
       items: items.map(({ _count, matches, livekitRoom, ...r }) => ({
         ...r,
+        code: shownCode(r),
+        watch: access.get(r.id) ?? null,
         members: _count.members,
         callActive: livekitRoom !== null,
         match: matches[0] ?? null,
@@ -556,13 +566,14 @@ export class ModerationService {
   }
 
   /**
-   * A room as an unseen watcher sees it: the state with its code, `me.role`
-   * `OBSERVER`, and the running match's snapshot as a spectator gets it.
+   * A reported room as an unseen watcher sees it: `me.role` `OBSERVER`, and the
+   * running match's snapshot as a spectator gets it.
    */
   async roomView(roomId: string): Promise<{
     room: RoomState;
     match: unknown;
   }> {
+    await this.watches.assertReported(roomId);
     const state = await this.roomService.state(roomId);
     const matchId = state.room.currentMatchId;
     let match: unknown = null;
@@ -573,25 +584,38 @@ export class ModerationService {
         match = null;
       }
     }
-    return { room: { ...state, me: { role: 'OBSERVER' } }, match };
+    return {
+      room: {
+        ...state,
+        room: { ...state.room, code: shownCode(state.room) },
+        me: { role: 'OBSERVER' },
+      },
+      match,
+    };
   }
 
   /**
-   * Opens a room to a moderator, unseen: no member row, no event to the room,
-   * and a LiveKit seat nobody in the call is shown. Every watch is audited.
+   * Opens a reported room to a super admin, unseen: no member row, no event to
+   * the room, and a LiveKit seat nobody in the call is shown. The first watch
+   * starts the window the report gives (`RoomWatchService`). Every watch is
+   * audited.
    */
   async watch(
     watcherId: string,
     roomId: string,
     via: 'panel' | 'app' | 'socket',
   ) {
+    if (!(await this.isSuperAdmin(watcherId)))
+      throw new ForbiddenException(coded('SUPER_ADMIN_REQUIRED'));
     const room = await this.prisma.room.findUnique({
       where: { id: roomId },
       select: { id: true, status: true, visibility: true },
     });
     if (!room || room.status === 'CLOSED')
       throw new NotFoundException(coded('ROOM_NOT_FOUND'));
+    await this.watches.assertReported(roomId);
     const view = await this.roomView(roomId);
+    const until = await this.watches.open(roomId);
     await this.audit.log({
       userId: watcherId,
       action: 'moderation.watch_room',
@@ -599,12 +623,14 @@ export class ModerationService {
       resourceId: roomId,
       metadata: { visibility: room.visibility, via },
     });
-    return view;
+    return { ...view, until };
   }
 
   /** The hidden call seat, for a watcher already let in by `watch`. */
-  watchCallToken(watcherId: string, roomId: string) {
-    return this.livekit.watchToken(watcherId, roomId);
+  async watchCallToken(watcherId: string, roomId: string, until: Date) {
+    const seat = await this.livekit.watchToken(watcherId, roomId, until);
+    await this.watches.rememberSeat(roomId, seat?.identity ?? '-', until);
+    return seat;
   }
 
   /** Whether a player may use the moderator tools from the app. */

@@ -1,3 +1,7 @@
+import {
+  reportNotificationTemplate,
+  type ReportNotice,
+} from './templates/report-notification.template';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { siteAssets } from '../app-link/landing/landing.assets';
@@ -66,6 +70,7 @@ export class MailService {
   private readonly fromEmail: string;
   private readonly fromName: string;
   private readonly contactEmail: string;
+  private readonly reportEmail: string;
   private readonly appLinkBase: string;
   private readonly year = new Date().getFullYear();
   /** The pictures and fonts an email shows are files of `site/` on the link host. */
@@ -75,6 +80,7 @@ export class MailService {
     this.fromEmail = config.get<string>('MAIL_FROM', 'noreply@example.com');
     this.fromName = config.get<string>('MAIL_FROM_NAME', 'Lamma');
     this.contactEmail = config.get<string>('CONTACT_EMAIL', '');
+    this.reportEmail = config.get<string>('REPORT_EMAIL', '');
     this.appLinkBase = config
       .get<string>('APP_LINK_BASE', 'https://app.example.com')
       .replace(/\/+$/, '');
@@ -206,6 +212,13 @@ export class MailService {
       accountDeletedTemplate(l, name, this.appLinkBase),
       l,
     );
+  }
+
+  /** A player's report, to whoever answers them; always English. */
+  async sendReportNotificationEmail(report: ReportNotice): Promise<void> {
+    const to = this.reportEmail || this.contactEmail;
+    if (!to) return;
+    await this.sendTemplated(to, reportNotificationTemplate(report), 'en');
   }
 
   /** Internal notice to the team; always English. */

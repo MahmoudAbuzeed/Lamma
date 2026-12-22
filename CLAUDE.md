@@ -228,7 +228,9 @@ site/           the landing page's static files and the emails' pictures (site/m
   join request, and sends `account:suspended`. Anywhere that refuses a banned account checks the
   ban before the sign-out mark the ban sets, so the app hears the ban. Anything new that makes an
   account calls `isIdentityBanned`. A super admin (`isSuperAdmin`, set only with an Architecto
-  token) may watch a room unseen: the socket has `client.data.watching`, never `roomId`, and the
+  token) may watch a room unseen only while a player's report opens it (`RoomWatchService`: within
+  2 hours of the report, 30 minutes from the first watch, never by a report from the team), and
+  no admin answer carries a private room's code: the socket has `client.data.watching`, never `roomId`, and the
   LiveKit identity starts with `watch-`. Anything new that announces members, presence or call
   participants must skip both. A private room's code goes only to its members
   (`RoomState.room.code` is null for an outsider).

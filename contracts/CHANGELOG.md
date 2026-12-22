@@ -3,6 +3,23 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.39.1 (2026-12-22)
+A room can be watched only after a player has reported it. An app on 0.39.0 keeps working: its
+Watch button answers `ROOM_NOT_REPORTED` for every other room.
+
+- `mod:watch`, `POST /admin/moderation/rooms/{id}/watch` and `GET /admin/moderation/rooms/{id}`
+  answer 403 `ROOM_NOT_REPORTED` unless the room has an open report by a player (one by an admin
+  or a super admin does not count). A report opens its room if it is watched within 2 hours, for
+  30 minutes from the first watch. The panel's watch also needs a super admin
+  (`SUPER_ADMIN_REQUIRED`). Both watches answer `until`, and the call seat's token ends then.
+- New socket event `mod:watch_ended { roomId, serverNow }` to a watcher when the window or the
+  last report closes: the socket has left the room and the call seat is taken back.
+- `GET /admin/moderation/rooms` items gain `watch: { reports, until } | null` (null: closed to
+  moderators). A private room's `code` is null in every moderator and admin answer.
+- `POST /reports` for a `ROOM` answers 404 `ROOM_NOT_FOUND` for an unknown one. Any signed-in
+  player may report a room, in it or not. The same player may report it again once their last
+  report no longer opens it (it was `duplicate: true` while that one stayed open).
+
 ## 0.39.0 (2026-12-22)
 The admin lists are paged by number, so the admin pages show page numbers in place of "Load
 more". Nothing changes for the app: the four admin routes it calls keep their cursor.

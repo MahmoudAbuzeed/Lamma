@@ -103,7 +103,7 @@ export class ModerationController {
 
   @Get('rooms/:id')
   @ApiOperation({
-    summary: 'A room as an unseen watcher sees it (no call seat)',
+    summary: 'A reported room as an unseen watcher sees it (no call seat)',
   })
   room(@Param('id') id: string) {
     return this.moderation.roomView(id);
@@ -113,7 +113,7 @@ export class ModerationController {
   @HttpCode(200)
   @ApiOperation({
     summary:
-      'Watch a room unseen: its state, the running match and a hidden, listen-only call seat',
+      'Watch a reported room unseen (super admins only): its state, the running match and a hidden, listen-only call seat',
   })
   async watch(@CurrentUser() actor: StaffAwareActor, @Param('id') id: string) {
     const view = await this.moderation.watch(
@@ -123,7 +123,7 @@ export class ModerationController {
     );
     return {
       ...view,
-      livekit: await this.moderation.watchCallToken(actor.id, id),
+      livekit: await this.moderation.watchCallToken(actor.id, id, view.until),
     };
   }
 }

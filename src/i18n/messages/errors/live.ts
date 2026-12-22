@@ -127,6 +127,11 @@ export const liveErrors = defineMessages({
     ar: 'هذه الغرفة غير موجودة أو أُغلقت.',
     en: 'Room not found.',
   },
+  ROOM_NOT_REPORTED: {
+    'ar-EG': 'محدش يقدر يشوف الروم ده غير لو اتبلّغ عنه.',
+    ar: 'لا يمكن مشاهدة هذه الغرفة إلا إذا أُبلغ عنها.',
+    en: 'A room can be watched only after a report about it.',
+  },
   ROOM_CODE_UNAVAILABLE: {
     'ar-EG': 'معرفناش نعمل كود للروم، جرب تاني.',
     ar: 'تعذّر إنشاء رمز للغرفة، حاول مجددًا.',

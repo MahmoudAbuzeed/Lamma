@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.39.0
+# Lamma mobile handoff (Flutter) — v0.39.1
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.39.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.39.1**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -1806,8 +1806,8 @@ passes the content rules (400 `CONTENT_POLICY`, section 11.6).
 
 | Screen | Calls |
 |---|---|
-| All rooms | `GET /api/admin/moderation/rooms?status=&visibility=&search=&cursor=` → `{ items: [{ id, code, title, lang, visibility, listed, status, host, members, callActive, match: { id, kind, startedAt, quiz \| null, mode } \| null, … }], nextCursor, total, page, pageSize }`: every open room, private and unlisted ones too (`search` matches the title, the code or the host) |
-| Watch a room | `mod:watch { roomId }` (below) |
+| All rooms | `GET /api/admin/moderation/rooms?status=&visibility=&search=&cursor=` → `{ items: [{ id, code, title, lang, visibility, listed, status, host, members, callActive, match: { id, kind, startedAt, quiz \| null, mode } \| null, … }], nextCursor, total, page, pageSize }`: every open room, private and unlisted ones too; `code` is null for a private one, and `watch: { reports, until } \| null` says whether it may be watched (null: no) (`search` matches the title, the code or the host) |
+| Watch a room | `mod:watch { roomId }` (below), only where `watch` is not null |
 | A player | `GET /api/admin/moderation/users/:id` → `{ id, name, username, avatarUrl, email, phone, isBanned, banReason, bannedAt, bannedBy, warningCount, warnings: [{ id, reason, roomId, createdAt, acknowledgedAt, issuedBy }] }`. Warn: `POST …/users/:id/warnings { reason, roomId? }` → `{ warning, warningCount }`. Ban: `POST …/users/:id/ban { reason, roomId? }` → the card. Unban: `POST …/users/:id/unban` → the card. When `warningCount` is already 1 or more, say so in the warn dialog and offer Ban beside Warn; nothing bans by itself |
 | Banned | `GET /api/admin/moderation/banned?search=&cursor=` → `{ items: [{ id, name, username, avatarUrl, email, banReason, bannedAt, bannedBy, warningCount }], nextCursor, total, page, pageSize }` |
 | Warned | `GET /api/admin/moderation/warned?search=&cursor=` → `{ items: [{ id, name, username, avatarUrl, email, isBanned, bannedAt, warningCount, lastWarnedAt }], nextCursor, total, page, pageSize }` |
@@ -1816,8 +1816,13 @@ The three lists page by `cursor` as every other list in the app does; `total` is
 match (for a count beside the title), and `page`/`pageSize` serve the admin pages, which page
 by number (`?page=` from 0, `?pageSize=` up to 200) and may be ignored here.
 
-**Unseen watch.** `mod:watch { roomId }` → `{ snapshot: RoomState, match: MatchSnapshot | null,
-livekit: { url, token, roomName, identity } | null }`. From then on the socket hears every event
+**Unseen watch.** Only a room a player has reported (`POST /api/reports`, target `ROOM`; anyone
+signed in may, in the room or not) can be watched: within 2 hours of the report, for 30 minutes
+from the first watch or until the report is closed. Otherwise the answer is `ROOM_NOT_REPORTED`,
+and a report by an admin or a super admin opens nothing. `mod:watch { roomId }` → `{ snapshot:
+RoomState, match: MatchSnapshot | null, until, livekit: { url, token, roomName, identity } | null }`.
+At `until`, or when the report is closed, `mod:watch_ended { roomId }` arrives and the call seat is
+taken back: leave the screen. While it lasts the socket hears every event
 the room hears, as a spectator would, but it is not a member: it is not in the players or the
 spectators, nobody gets `room:player_joined` or `media:participant` for it, and anything it sends
 that needs membership is refused. Render the lobby and the match read-only from the same events
@@ -1998,6 +2003,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `ACCOUNT_SUSPENDED`, `ACCOUNT_SUSPENDED_REASON` | everywhere | section 3.3: the account is banned; sign out on the device and show the ban (`params.reason`) |
 | `WARNING_NOT_FOUND` | warnings | section 3.3: not one of your warnings |
 | `ROOM_LOBBY_OFF`, `ROOM_NOT_LISTED`, `JOIN_REQUEST_NOT_NEEDED`, `ALREADY_IN_ROOM`, `JOIN_REQUEST_COOLDOWN`, `JOIN_REQUEST_NOT_FOUND` | rooms on home (section 8.3) | flag off (keep the old list); the host hid the room from home; a public room needs no request (join it); you are in the room already (also `mod:watch` in your own room); wait `params.minutes`; the request was answered or taken back |
+| `ROOM_NOT_REPORTED` | watching a room (section 12.1) | no player's report opens it: say so, offer nothing |
 | `SUPER_ADMIN_REQUIRED`, `MODERATION_PROTECTED` | moderator tools (section 12.1) | not a super admin (hide the tools); that account cannot be warned or banned |
 | `ERROR` | sockets | an unexpected server failure; retry or resync |
 | `HTTP_<status>` | sockets | only for a body without a code; rooms, matches and quizzes answer specific `*_NOT_FOUND` codes |
