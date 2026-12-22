@@ -155,6 +155,15 @@ describe('premium packs (e2e)', () => {
     expect(other.body.doc.items.length).toBeGreaterThan(0);
   });
 
+  it('is on no section of the home feed, however new', async () => {
+    const feed = (await as(free).get(`/discover?lang=${open.lang}`)).body;
+    const ids = Object.values(feed as Record<string, Json[]>)
+      .flat()
+      .map((c) => c.id);
+    expect(ids).toContain(open.id);
+    expect(ids).not.toContain(quiz.id);
+  });
+
   it('opens for a paid plan, and for its own maker', async () => {
     const me = await as(pro).get('/subscription/me');
     expect(me.body.capabilities.premiumPacks).toBe(true);

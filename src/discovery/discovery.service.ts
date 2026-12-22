@@ -96,7 +96,10 @@ export class DiscoveryService {
     return { items: shape(rows), query: term };
   }
 
-  /** Home feed sections. `country` personalizes "near you", `userId` powers "for you". */
+  /**
+   * Home feed sections. `country` personalizes "near you", `userId` powers "for you".
+   * Never a premium pack: the app shows those in a section of their own.
+   */
   async discover(lang: string, country?: string | null, userId?: string) {
     const [featured, popular, fresh, nearYou, forYou] = await Promise.all([
       this.section(
@@ -123,7 +126,7 @@ export class DiscoveryService {
   private async section(where: Prisma.Sql, orderBy: Prisma.Sql, limit: number) {
     const rows = await this.prisma.$queryRaw<QuizCardRow[]>`
       SELECT ${CARD} FROM "Quiz" q JOIN "User" u ON u."id" = q."authorId"
-      WHERE ${where} ORDER BY ${orderBy} LIMIT ${limit}`;
+      WHERE NOT q."isPremium" AND ${where} ORDER BY ${orderBy} LIMIT ${limit}`;
     return shape(rows);
   }
 
@@ -135,7 +138,7 @@ export class DiscoveryService {
       JOIN "User" pu ON pu."id" = p."userId" AND pu."country" = ${country}
       JOIN "Quiz" q ON q."id" = p."quizId"
       JOIN "User" u ON u."id" = q."authorId"
-      WHERE p."createdAt" > NOW() - INTERVAL '30 days' AND q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang}
+      WHERE p."createdAt" > NOW() - INTERVAL '30 days' AND NOT q."isPremium" AND q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang}
       GROUP BY q."id", u."id" ORDER BY "score" DESC LIMIT 10`;
     return shape(rows);
   }
@@ -149,6 +152,7 @@ export class DiscoveryService {
       )
       SELECT ${CARD} FROM "Quiz" q JOIN "User" u ON u."id" = q."authorId"
       WHERE q."status"::text = ANY(${PUBLIC_STATUSES}) AND q."lang" = ${lang}
+        AND NOT q."isPremium"
         AND q."categoryId" IN (SELECT "categoryId" FROM affinity)
         AND NOT EXISTS (SELECT 1 FROM "QuizPlay" p2 WHERE p2."quizId" = q."id" AND p2."userId" = ${userId})
       ORDER BY q."plays" DESC LIMIT 10`;

@@ -270,10 +270,10 @@ Known and not handled yet:
 
 ## Launch perks
 
-Nothing is sold at launch. Two paid-plan perks are open to everyone meanwhile, and the app labels
+Nothing is sold at launch. Three paid-plan perks are open to everyone meanwhile, and the app labels
 them "free for now":
 
-- `LAUNCH_PERKS=biggerRooms,creatorAnalytics` in `deploy/box/env.prod`: the seed creates one
+- `LAUNCH_PERKS=biggerRooms,creatorAnalytics,premiumPacks` in `deploy/box/env.prod`: the seed creates one
   `free` × capability row per key, once. It never updates a row, so a perk an admin turned off
   stays off on the next deploy.
 - `ROOM_PLAYER_CEILING=30` there too: every host can now open a room with no player limit, and

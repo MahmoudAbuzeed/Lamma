@@ -557,7 +557,7 @@ picture by position. A quiz that was never published (only its author sees it) c
 (`limit` 20 by default, at most 50; `formats` is a comma list that replaces `format`; `tag=party` lists the starter packs for parties; `tag=topic` lists the question banks and nothing else (section 5.5); `source=community` lists only what players made and shared, never Lamma's own catalogue or AI quizzes, and with `sort=popular` the most played first) → `{ items, nextCursor }` of cards in the same shape.
 
 **Premium packs.** An admin marks a pack premium. Every quiz card the API returns carries
-`isPremium: boolean`, and a premium pack stays on every list, in search and in its category:
+`isPremium: boolean`, and a premium pack stays in the quiz list, in search and in its category:
 show it with a lock, never hide it. It is played by a plan that holds the `premiumPacks`
 capability (`subscription/me`; Pro holds it, and an admin may open it to the free plan, in which
 case it is listed in `launchPerks` like any other).
@@ -577,7 +577,8 @@ case it is listed in `launchPerks` like any other).
   without it both are listed. Likewise `bank=true` lists only question banks and `bank=false`
   only quizzes played whole (0.37.0): `tag=party&bank=false` is every starter pack, however
   little played, without the topics.
-- Nothing chosen for the player is premium: the Daily quiz, `discover/random`, the quizzes of an
+- Nothing chosen for the player is premium: the Daily quiz, `GET /api/discover` (every section;
+  give premium packs a section of their own from `premium=true`), `discover/random`, the quizzes of an
   AI pack and Showdown's own choice. A Showdown `quizId` that is premium answers 404
   `SHOWDOWN_QUIZ_UNAVAILABLE`.
 
