@@ -3,6 +3,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import type { Difficulty, Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { coded } from '../i18n';
+import type { DifficultyLevel } from '../mode/difficulty';
 import {
   asSeenMap,
   bankPool,
@@ -42,6 +43,7 @@ const ROW_SELECT = {
   drawId: true,
   drawVersion: true,
   drawItemIds: true,
+  drawLevel: true,
   prevVersion: true,
   prevItemIds: true,
 } satisfies Prisma.QuizBankProgressSelect;
@@ -112,10 +114,14 @@ export class QuizBankService {
   constructor(private readonly prisma: PrismaService) {}
 
   /** A round for a reader with no account: drawn fresh, kept nowhere. */
-  anonymousRound(quiz: BankQuiz, doc: QuizDocument): BankRound {
+  anonymousRound(
+    quiz: BankQuiz,
+    doc: QuizDocument,
+    level?: DifficultyLevel,
+  ): BankRound {
     const pool = bankPool(doc, quiz.difficulty);
     return {
-      itemIds: drawFromBank(pool, {}, quiz.drawCount, this.rng),
+      itemIds: drawFromBank(pool, {}, quiz.drawCount, this.rng, { level }),
       bank: {
         drawId: null,
         drawCount: quiz.drawCount,
@@ -124,12 +130,19 @@ export class QuizBankService {
     };
   }
 
-  /** The round this player holds on `version`, dealing one when there is none. */
+  /**
+   * The round this player holds on `version`, dealing one when there is none.
+   * A reader that names a level gets a round dealt for it: one they hold of
+   * another level goes back unseen. A play of that one is then scored as a
+   * round the server did not deal, and `prev*` keeps guarding the last play
+   * against a second send.
+   */
   async openRound(
     userId: string,
     quiz: BankQuiz,
     version: number,
     doc: QuizDocument,
+    level?: DifficultyLevel,
   ): Promise<BankRound> {
     const pool = bankPool(doc, quiz.difficulty);
     const poolIds = pool.map((i) => i.id);
@@ -146,12 +159,16 @@ export class QuizBankService {
       },
     });
     const key = { userId_quizId: { userId, quizId: quiz.id } };
+    const stands = (row: {
+      drawVersion: number | null;
+      drawLevel: Difficulty | null;
+    }) => row.drawVersion === version && (!level || row.drawLevel === level);
 
     const held = await this.prisma.quizBankProgress.findUnique({
       where: key,
       select: ROW_SELECT,
     });
-    if (held?.drawId && held.drawVersion === version)
+    if (held?.drawId && stands(held))
       return state(
         pruneSeen(asSeenMap(held.seen), poolIds),
         held.drawId,
@@ -171,16 +188,19 @@ export class QuizBankService {
       });
       const stored = asSeenMap(row?.seen);
       const seen = pruneSeen(stored, poolIds);
-      if (row?.drawId && row.drawVersion === version)
+      if (row?.drawId && stands(row))
         return state(seen, row.drawId, row.drawItemIds);
 
-      const itemIds = drawFromBank(pool, seen, quiz.drawCount, this.rng);
+      const itemIds = drawFromBank(pool, seen, quiz.drawCount, this.rng, {
+        level,
+      });
       const drawId = itemIds.length ? randomUUID() : null;
       // A round dealt from an older version may still be played out: it
       // becomes the previous round, so its play is scored against it.
-      const superseded = row?.drawId
-        ? { prevVersion: row.drawVersion, prevItemIds: row.drawItemIds }
-        : null;
+      const superseded =
+        row?.drawId && row.drawVersion !== version
+          ? { prevVersion: row.drawVersion, prevItemIds: row.drawItemIds }
+          : null;
       const pruned = Object.keys(seen).length !== Object.keys(stored).length;
       if (drawId || superseded || pruned)
         await tx.quizBankProgress.update({
@@ -191,6 +211,7 @@ export class QuizBankService {
             drawVersion: drawId ? version : null,
             drawItemIds: itemIds,
             drawnAt: drawId ? new Date() : null,
+            drawLevel: drawId ? (level ?? null) : null,
             ...superseded,
           },
         });
@@ -257,6 +278,7 @@ export class QuizBankService {
           drawVersion: null,
           drawItemIds: [],
           drawnAt: null,
+          drawLevel: null,
         },
       });
       return { closed: true, seen: next };

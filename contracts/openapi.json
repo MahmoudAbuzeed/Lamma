@@ -1816,6 +1816,20 @@
             }
           },
           {
+            "name": "difficulty",
+            "required": false,
+            "in": "query",
+            "description": "Question banks only: the level the round is dealt for; an unplayed round of another level is swapped",
+            "schema": {
+              "enum": [
+                "EASY",
+                "MEDIUM",
+                "HARD"
+              ],
+              "type": "string"
+            }
+          },
+          {
             "name": "Accept-Language",
             "in": "header",
             "required": false,

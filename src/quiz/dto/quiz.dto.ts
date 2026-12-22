@@ -186,6 +186,13 @@ export class SubmitPlayDto {
   difficulty?: DifficultyLevel;
 }
 
+export class GetQuizQuery {
+  /** The level a question bank's round is dealt for; without it the round mixes the levels. */
+  @IsOptional()
+  @IsIn(DIFFICULTY_LEVELS)
+  difficulty?: DifficultyLevel;
+}
+
 export class BingoCardQuery {
   @IsString()
   modeId: string;

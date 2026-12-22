@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.38.0
+# Lamma mobile handoff (Flutter) — v0.38.1
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.38.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.38.1**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -731,6 +731,11 @@ once, `roundsLeft` how many rounds are still to deal (the one in this response i
   submitted for it. So the quiz page, the play screen and a room screen may all read the quiz;
   the play that follows answers the round they all saw. The next read after that play deals
   another round, so refetch the quiz before "Next round" and never replay a cached copy.
+- **The level chooses the questions** (0.38.1): `GET /api/quizzes/:id?difficulty=EASY|MEDIUM|HARD`
+  deals a round of that level, filled from the nearest one when it runs out of unseen questions.
+  Send it when the play starts, with the level the play is submitted at (draw `RANDOM` first). It
+  swaps an unplayed round of another level, so the quiz page and the lobby read without it. If a
+  finished play of this quiz still waits in the outbox, send that first.
 - Questions the player has not been dealt come first: a player goes through the whole pool
   before any question returns. No question is dealt to one player more than **3 times**. When
   fewer than 3 questions are left, the topic is finished for that player: the response is 200

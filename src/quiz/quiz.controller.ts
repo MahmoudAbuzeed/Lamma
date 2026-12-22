@@ -28,6 +28,7 @@ import {
   ListQuizzesQuery,
   SubmitPlayDto,
   BingoCardQuery,
+  GetQuizQuery,
   UpdateDraftDto,
   PublishQuizDto,
   QuizVisibilityDto,
@@ -42,6 +43,7 @@ import {
 } from '../common/guards/optional-jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { searchQuery } from '../common/utils/search-term';
+import { DIFFICULTY_LEVELS } from '../mode/difficulty';
 import { ReqLocale } from '../i18n';
 import type { Locale } from '../i18n';
 
@@ -65,13 +67,22 @@ export class QuizController {
     summary:
       'Quiz card + sanitized document + answer keys + compatible modes; a question bank returns one round',
   })
+  @ApiQuery({
+    name: 'difficulty',
+    enum: DIFFICULTY_LEVELS,
+    required: false,
+    description:
+      'Question banks only: the level the round is dealt for; an unplayed round of another level is swapped',
+  })
   get(
     @Param('id') id: string,
+    @Query() q: GetQuizQuery,
     @Req() req: MaybeExpiredRequest,
     @CurrentUser('id') userId?: string,
   ) {
     return this.quizzes.getPublic(id, userId, {
       tokenExpired: req.tokenExpired === true,
+      level: q.difficulty,
     });
   }
 

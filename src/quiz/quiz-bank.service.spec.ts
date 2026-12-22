@@ -144,6 +144,39 @@ describe('QuizBankService', () => {
       });
     });
 
+    it('deals a round of the level asked for, and keeps it on a read that names none', async () => {
+      const h = harness();
+      const doc = docOf(60);
+      const levelOf = new Map(doc.items.map((i) => [i.id, i.difficulty]));
+      const hard = await h.service.openRound('u1', QUIZ, 1, doc, 'HARD');
+      expect(hard.itemIds).toHaveLength(10);
+      expect(new Set(hard.itemIds.map((id) => levelOf.get(id)))).toEqual(
+        new Set(['HARD']),
+      );
+      expect(h.row()).toMatchObject({ drawLevel: 'HARD' });
+      expect(await h.service.openRound('u1', QUIZ, 1, doc)).toEqual(hard);
+      expect(await h.service.openRound('u1', QUIZ, 1, doc, 'HARD')).toEqual(
+        hard,
+      );
+    });
+
+    it('swaps an unplayed round of another level, unseen, and leaves the last play guarded', async () => {
+      const h = harness({
+        prevVersion: 1,
+        prevItemIds: ['q50', 'q51', 'q52'],
+      });
+      const doc = docOf(60);
+      const mixed = await h.service.openRound('u1', QUIZ, 1, doc);
+      const easy = await h.service.openRound('u1', QUIZ, 1, doc, 'EASY');
+      expect(easy.bank.drawId).not.toBe(mixed.bank.drawId);
+      expect(h.row()).toMatchObject({
+        seen: {},
+        drawLevel: 'EASY',
+        prevVersion: 1,
+        prevItemIds: ['q50', 'q51', 'q52'],
+      });
+    });
+
     it('answers a finished bank with no round, and writes nothing', async () => {
       const seen: SeenMap = {};
       for (let i = 0; i < 40; i++) seen[`q${i}`] = BANK_MAX_VIEWS;

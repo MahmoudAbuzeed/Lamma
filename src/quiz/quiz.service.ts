@@ -35,7 +35,11 @@ import { QUEUES } from '../queue/queue.constants';
 import { GamificationService } from '../gamification/gamification.service';
 import { scorePlay, PlayScoreItem } from '../scoring/scoring';
 import { isTeamPlay, type ModeRules } from '../mode/mode-rules';
-import { applyDifficulty, contentDifficultiesFor } from '../mode/difficulty';
+import {
+  applyDifficulty,
+  contentDifficultiesFor,
+  type DifficultyLevel,
+} from '../mode/difficulty';
 import {
   bingoSize,
   buildCard,
@@ -811,12 +815,13 @@ export class QuizService {
 
   /**
    * Public view: card + sanitized published document + answer keys + compatible modes.
-   * A question bank returns one round of its pool instead of the document.
+   * A question bank returns one round of its pool instead of the document,
+   * of `opts.level` when the reader names one.
    */
   async getPublic(
     quizId: string,
     userId?: string,
-    opts: { tokenExpired?: boolean } = {},
+    opts: { tokenExpired?: boolean; level?: DifficultyLevel } = {},
   ) {
     const quiz = await this.prisma.quiz.findUnique({
       where: { id: quizId },
@@ -882,8 +887,9 @@ export class QuizService {
             bankQuiz,
             quiz.publishedVersion,
             full,
+            opts.level,
           )
-        : this.bank.anonymousRound(bankQuiz, full);
+        : this.bank.anonymousRound(bankQuiz, full, opts.level);
     const myBestOf = () =>
       userId
         ? this.prisma.leaderboardEntry.findMany({

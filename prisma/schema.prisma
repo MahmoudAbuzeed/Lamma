@@ -715,6 +715,8 @@ model QuizBankProgress {
   drawVersion Int?
   drawItemIds String[]  @default([])
   drawnAt     DateTime?
+  // The level that round was dealt for; null for one of mixed levels.
+  drawLevel   Difficulty?
   // The round before it, so a play sent twice is scored against what it was dealt.
   prevVersion Int?
   prevItemIds String[]  @default([])

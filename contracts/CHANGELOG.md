@@ -3,6 +3,15 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.38.1 (2026-12-22)
+A solo round of a question bank follows the level the player picked. An addition: an app that
+does not send the parameter is dealt mixed rounds as before.
+
+- `GET /quizzes/{id}` takes `difficulty` (`EASY | MEDIUM | HARD`; anything else is 400). On a
+  question bank the round is dealt for that level, filled from the nearest one when the player
+  has no unseen question of it left. An unplayed round of another level is swapped. See
+  `difficulty.md`, "Topic rounds alone".
+
 ## 0.38.0 (2026-12-17)
 Moderation (warnings, bans that end every session, a super admin's unseen room watch) and a
 "Rooms" list on home where a private room takes join requests. Additions, except that a ban

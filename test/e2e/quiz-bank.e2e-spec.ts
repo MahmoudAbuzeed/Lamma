@@ -142,6 +142,42 @@ describe('question banks (e2e)', () => {
       expect(plain).not.toContain(pack.id);
     });
 
+    it('deals the level the player picked, new questions first, then the nearest level', async () => {
+      // 12 of its 60 questions are hard: one whole round and two more.
+      const topic = await seedBank(t.prisma, { items: 60, drawCount: 10 });
+      extra.push(topic);
+      const player = await signUp(t);
+      const at = (difficulty: string) =>
+        client(t, player).get(`/quizzes/${topic.id}?difficulty=${difficulty}`);
+      const levels = (res: { body: Json }) =>
+        (res.body.doc.items as Json[]).map((i) => i.difficulty as string);
+
+      const mixed = await read(topic, player);
+      const hard = await at('HARD');
+      expect(hard.status).toBe(200);
+      expect(new Set(levels(hard))).toEqual(new Set(['HARD']));
+      expect(hard.body.bank).toMatchObject({ seen: 0, roundsLeft: 18 });
+      expect(hard.body.bank.drawId).not.toBe(mixed.body.bank.drawId);
+      expect(idsOf(await read(topic, player))).toEqual(idsOf(hard));
+
+      const played = await play(topic, player, idsOf(hard), {
+        difficulty: 'HARD',
+      });
+      expect(played.status).toBe(201);
+      expect(played.body).toMatchObject({ total: 10, correct: 10 });
+      expect(played.body.rank).not.toBeNull();
+
+      const more = await at('HARD');
+      expect(idsOf(more).filter((id) => idsOf(hard).includes(id))).toEqual([]);
+      expect(levels(more)).toContain('HARD');
+      expect(levels(more)).toContain('MEDIUM');
+      expect(levels(more)).not.toContain('EASY');
+
+      expect((await at('RANDOM')).status).toBe(400);
+      const anon = await client(t).get(`/quizzes/${topic.id}?difficulty=EASY`);
+      expect(new Set(levels(anon))).toEqual(new Set(['EASY']));
+    });
+
     it('deals each player their own round, and a reader without a token one that is not kept', async () => {
       const [a, b] = await Promise.all([signUp(t), signUp(t)]);
       const [ra, rb, anon] = await Promise.all([
