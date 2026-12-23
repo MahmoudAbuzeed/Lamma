@@ -15,7 +15,7 @@ import { runInBackground } from '../common/utils/run-in-background';
 import { searchTerm } from '../common/utils/search-term';
 import { coded } from '../i18n';
 
-const USER_SELECT = {
+export const USER_SELECT = {
   id: true,
   name: true,
   username: true,

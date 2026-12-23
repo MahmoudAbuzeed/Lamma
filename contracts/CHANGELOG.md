@@ -3,6 +3,35 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.40.0 (2026-12-23)
+The record between two players, and its reset when both agree. Everything here is new: an app
+on 0.39 is not affected. Section 12.2 of the handoff has the types.
+
+- Two players have a record over every live match both finished as ranked players (a room
+  match of any size and mode, Showdown). It is read from the matches already stored, so it
+  starts with every match played before this version; nothing is recorded by the app.
+- `GET /social/head-to-head/{userId}` → `HeadToHead`: `{ user, record: { played, wins, losses,
+  draws, together, lastPlayedAt }, since, resets, reset }`, mine against that player. Zeros for
+  two players with no match. 400 `BAD_REQUEST` for my own id, 404 `USER_NOT_FOUND`.
+- `GET /social/head-to-head?ids=&limit=` → `{ items: HeadToHead[] }`: everyone I have a record
+  with, the latest opponent first (`limit` 1 to 100, 50 when absent; `ids` narrows it to those
+  players, at most 100, separated by commas).
+- `GET /social/head-to-head/{userId}/games?cursor=` → `{ items: HeadToHeadGame[], nextCursor }`,
+  the matches behind the record, newest first, 20 a page. A game carries `outcome`: `WIN`,
+  `LOSS`, `DRAW` or `TOGETHER` (same team).
+- `POST /social/head-to-head/{userId}/reset` → `{ status, headToHead }`. It is one player's
+  yes: `PENDING` after the first (the other player is told and has 7 days), `RESET` once the
+  other player sends the same call, and the record counts from that moment. Sent again by the
+  one who asked it stays `PENDING` and tells nobody. 409 `HEAD_TO_HEAD_EMPTY` with nothing to
+  reset, 403 `USER_BLOCKED` when either blocked the other, 30 an hour.
+- `DELETE /social/head-to-head/{userId}/reset` → `{ status: "NONE", headToHead }`: takes back
+  my request, or declines the other player's. Nothing waiting is not an error.
+- New socket event `social:head_to_head_reset { status, headToHead, serverNow }` to the other
+  player: `REQUESTED`, `RESET`, `DECLINED` or `WITHDRAWN`, with `headToHead` as the receiver
+  sees the pair.
+- New `notify` / push kinds `head_to_head_reset_request` and `head_to_head_reset_done`, both
+  with `data: { userId }` (the other player).
+
 ## 0.39.2 (2026-12-22)
 A room everyone went away from is closed by the server. Until now a room closed only when its
 last member sent `room:leave`, so a room whose members all closed the app stayed open, in

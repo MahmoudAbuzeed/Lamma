@@ -32,7 +32,7 @@ Local development: `docker compose up -d postgres redis livekit` (ports 5434, 63
 | Platform | `config`, `prisma`, `redis`, `queue`, `common`, `audit`, `feature-flag`, `mail`, `phone-code`, `sentry.ts` | Env validation (Joi), Prisma client + advisory locks for crons, Redis clients, BullMQ queues/workers, guards, pipes, exceptions, throttler storage, audit log, flags + `@RequireFeature` guard, the mail and WhatsApp code senders |
 | Identity | `auth`, `subscription` | Email + OTP, Google/Apple token exchange (Apple bound to a single-use challenge; its refresh token kept sealed and revoked when the account is deleted: `AppleAccountService`), phone number + a code by SMS or WhatsApp (`PhoneAuthService` for the flow, `PhoneCodeStore` for the code and its budgets in Redis, `AuthService.phoneLogin` for the account), guest sessions and upgrade, RS256 JWT with refresh rotation and a Redis `jti` denylist, logout (single/everywhere), 13+ gate, anti-abuse (velocity, tombstones, Turnstile, proof of work); plans, capabilities, entitlements, providers, webhooks, reconcile cron |
 | Content | `quiz`, `answer-match`, `mode`, `scoring`, `taxonomy`, `media`, `recognition`, `studio`, `curation`, `community`, `discovery`, `playlist` | Quiz document model and validation, answer normalization/matching, mode rules and official modes, pure scoring, categories and maps, upload pipeline, handwriting/voice fallbacks, creator helpers and imports, publishing pipeline and moderation, comments/ratings/favorites, search and feeds, playlists |
-| Live | `room`, `match`, `realtime`, `livekit`, `showdown`, `social`, `push` | Rooms and invites, the home list and join requests, the match engine, the socket gateway, LiveKit tokens/controls/webhooks, matchmaking and the bot, friends/presence/invite links, device tokens and fan-out |
+| Live | `room`, `match`, `realtime`, `livekit`, `showdown`, `social`, `push` | Rooms and invites, the home list and join requests, the match engine, the socket gateway, LiveKit tokens/controls/webhooks, matchmaking and the bot, friends/presence/invite links and the record between two players, device tokens and fan-out |
 | Safety | `moderation` | Warnings, bans (the account and its identities, every session ended at once), the moderator routes for super admins and Architecto admins (`ModeratorGuard`), and the unseen room watch |
 | Engagement | `gamification`, `badge`, `daily`, `pack`, `analytics`, `admin` | Streaks, leagues, XP, 138 badge definitions with a metric engine, Daily Dose and missions, AI packs (themed bundles chosen and partly written by the AI behind guardrails), first-party events, the admin API behind the Lamma pages of the Architecto web app |
 
@@ -277,6 +277,19 @@ side states: PAUSED (everyone gone ≤ 60 s), ABORTED
   was kept, or after Redis lost it) gets one and waits the same time.
 - Matchmaking (`showdown`): Redis sorted sets per quiz/category/lang, pair within 10 s or play the
   scripted bot (`bot@system.invalid`).
+- The record between two players (`social/head-to-head.service.ts`) is not stored: it is read
+  from `MatchPlayer`, joined to itself on the match, over `FINISHED` matches in which both
+  have a `finalRank` and neither is a bot. One SQL `CASE` (`OUTCOME`) says how a match went for
+  the one asking: the same team is `TOGETHER`; in Teams and Aflam, where every member carries
+  the team's rank, the rank decides; anywhere else the players' own points do, and equal points
+  are a draw (the standings break that tie by streak and then by seat, which is no result
+  between two people). So every match ever finished counts, and nothing is written at the
+  podium. `HeadToHead` holds only what a pair agreed: `resetAt`, from which the record counts,
+  and a reset one of them asked for. A pair has one row (`pairOf` orders the ids). A reset
+  takes both: each player's yes is the same call, the first stores the request and the second
+  moves `resetAt`, and every write is an `updateMany` that names the state it expects, so two
+  calls at once reset once. A request lapses after 7 days (`RESET_REQUEST_TTL_MS`), read, never
+  swept. `MatchPlayer` is indexed by `userId` for these reads.
 
 ## 6. Queues, crons and locks
 

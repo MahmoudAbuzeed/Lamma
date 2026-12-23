@@ -198,6 +198,14 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [x] The Flutter app: a rejoin after a reconnect that is refused with `ROOM_NOT_FOUND` closes the lobby (`GameSocket.onRejoinRefused`); before, a lobby brought back from the background stayed on a room that had closed
 - [ ] Known limit: in a room others keep open, the seat of a member who never comes back is held until the room closes, and counts toward `maxPlayers`
 
+## 25. The record between two players (2026-12-23, contracts 0.40.0)
+
+- [x] `GET /social/head-to-head`, `/:userId` and `/:userId/games`: wins, losses, draws and matches on the same team over every live match both finished, read from `MatchPlayer` (so matches from before this version count); `MatchPlayer` indexed by `userId`
+- [x] The reset takes both: `POST /social/head-to-head/:userId/reset` is one player's yes (`PENDING`, then `RESET` on the other's), `DELETE` takes it back or declines, a request lapses after 7 days; `HeadToHead` row per pair (`resetAt`, `resetCount`, the waiting request); `social:head_to_head_reset` and the kinds `head_to_head_reset_request` / `head_to_head_reset_done`; what a reset wiped is kept as `srv.head_to_head_reset`
+- [x] Unit (`head-to-head.spec.ts`, `head-to-head.service.spec.ts`), integration (`head-to-head.int-spec.ts`: every mode's outcome, what is left out, the reset's cut, two yeses at once) and e2e (`head-to-head.e2e-spec.ts`, with one match played through the engine)
+- [x] The app (`../Lamma-flutter`, contracts vendored at 0.40.0): the record with one player (`/head-to-head/:userId`: the score, its games, the reset asked, agreed, declined or taken back, live over `social:head_to_head_reset`) and everyone a player has a score with (`/head-to-head`), opened from a friend's row, the room player sheet and the two notifications
+- [ ] Known limits: in a user-made mode where teammates answer alone, two players on different teams are compared by their own points, not by which team won; the admin pages show nothing of a pair's record or its resets; a reset cannot be undone (the matches stay, so support can read the old record by hand)
+
 ## Local environment note (2026-11-03, later)
 - Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke passed against it before the smokes were replaced by the e2e suite (section 12). Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
 - Rate limits key by user for a verified access token and by IP otherwise (`UserThrottlerGuard` verifies the bearer itself because it runs before `JwtAuthGuard`).

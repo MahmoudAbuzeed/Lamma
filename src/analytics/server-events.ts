@@ -18,7 +18,8 @@ export type ServerEvent =
   | 'streak_lost'
   | 'call_join'
   | 'room_seats_full'
-  | 'phone_code_sent';
+  | 'phone_code_sent'
+  | 'head_to_head_reset';
 
 const logger = new Logger('ServerEvents');
 

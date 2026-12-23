@@ -86,6 +86,8 @@ model User {
   missionProgress      MissionProgress[]
   friendshipsRequested Friendship[]        @relation("FriendRequester")
   friendshipsReceived  Friendship[]        @relation("FriendAddressee")
+  headToHeadLow        HeadToHead[]        @relation("HeadToHeadLow")
+  headToHeadHigh       HeadToHead[]        @relation("HeadToHeadHigh")
   invitesSent          Invite[]
   deviceTokens         DeviceToken[]
   hostedRooms          Room[]              @relation("RoomHost")
@@ -1068,6 +1070,29 @@ model Friendship {
   @@index([requesterId, status])
 }
 
+// What two players agreed about the record between them. The record itself is
+// read from the matches both finished (MatchPlayer); a pair has a row only once
+// one of them has asked to reset it.
+model HeadToHead {
+  id                 String    @id @default(uuid())
+  // The pair in the order `pairOf` gives, so two players share one row.
+  userLowId          String
+  userLow            User      @relation("HeadToHeadLow", fields: [userLowId], references: [id], onDelete: Cascade)
+  userHighId         String
+  userHigh           User      @relation("HeadToHeadHigh", fields: [userHighId], references: [id], onDelete: Cascade)
+  // Matches that ended at or before this are not counted.
+  resetAt            DateTime?
+  resetCount         Int       @default(0)
+  // One of the two, while the other has not answered; both null otherwise.
+  resetRequestedById String?
+  resetRequestedAt   DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([userLowId, userHighId])
+  @@index([userHighId])
+}
+
 enum InviteKind {
   ROOM
   FRIEND
@@ -1283,6 +1308,7 @@ model MatchPlayer {
   isBot        Boolean @default(false)
 
   @@unique([matchId, userId])
+  @@index([userId])
 }
 
 model Answer {

@@ -192,4 +192,9 @@ export const liveErrors = defineMessages({
     ar: 'طلب الصداقة هذا غير موجود.',
     en: 'Friend request not found.',
   },
+  HEAD_TO_HEAD_EMPTY: {
+    'ar-EG': 'مفيش نتيجة بينكم تتصفّر لسه.',
+    ar: 'لا توجد نتيجة بينكما لتصفيرها بعد.',
+    en: 'There is no score between you to reset yet.',
+  },
 });

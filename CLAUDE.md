@@ -240,6 +240,12 @@ site/           the landing page's static files and the emails' pictures (site/m
   LiveKit identity starts with `watch-`. Anything new that announces members, presence or call
   participants must skip both. A private room's code goes only to its members
   (`RoomState.room.code` is null for an outsider).
+- **The record between two players** (`src/social/head-to-head.service.ts`) is read from
+  `MatchPlayer` of `FINISHED` matches, never stored, so anything new that ends a match must
+  leave `finalScore`, `finalRank` and `team` on every ranked player as the podium does, and a
+  new mode whose winner is a team's has to be named in the `OUTCOME` SQL (it compares ranks
+  for Teams and Aflam, points elsewhere). `HeadToHead` keeps only the pair's reset
+  (`pairOf` orders the two ids); a reset needs both players' `POST …/reset`.
 - **Socket.IO adapter channels are scoped per Redis DB** (`redis-io.adapter.ts`); pub/sub is
   global across DBs, so without it a test app shutting down disconnects a dev server's sockets.
 - **Prettier reflows code**, so after any scripted/exact-string edit re-verify with grep; `npm run lint`

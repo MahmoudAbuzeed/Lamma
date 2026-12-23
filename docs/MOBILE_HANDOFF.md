@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.39.2
+# Lamma mobile handoff (Flutter) — v0.40.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.39.2**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.40.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -20,7 +20,7 @@ What you receive:
 
 Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth (3.1 phone sign-in, 3.2 Sign in with Apple, 3.3 warnings and a banned account) · 4 REST conventions and
 route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes · 8 Realtime (8.1 Aflam, 8.2 Teams, 8.3 rooms on home and join requests) · 9
-Audio/video · 10 Media · 11 Studio (11.6 content rules) · 12 Social, push, presence (12.1 moderator tools) · 13 Gamification · 14
+Audio/video · 10 Media · 11 Studio (11.6 content rules) · 12 Social, push, presence (12.1 moderator tools, 12.2 the record between two players) · 13 Gamification · 14
 Monetization plumbing · 15 Observability · 16 Recommended Flutter architecture · 17 Acceptance
 checklist · Appendix A error codes · Appendix B a room match, event by event.
 
@@ -462,8 +462,10 @@ Only a moderator lifts a ban; the player then signs in again (the old tokens sta
   so send only documented fields.
 - Paged lists take `?cursor=` → `{ items, nextCursor }` (`nextCursor` null at the end). Only
   `GET quizzes`, `packs/ai/mine` and `search` honour `?limit=`; the other paged lists (`me/plays`,
-  comments, `me/favorites`, `playlists`, `rooms/public`) use a fixed page size. Some lists are
+  comments, `me/favorites`, `playlists`, `rooms/public`, `social/head-to-head/:userId/games`) use
+  a fixed page size. Some lists are
   not paged at all: `social/friends` and `social/users` (at most 20) are bare arrays,
+  `social/head-to-head` is `{ items }` (at most `limit`),
   `social/requests` is `{ incoming, outgoing }`, `social/presence` an object keyed by user id,
   `search` is `{ items, query }`; `studio/quizzes`, `modes`, `modes/mine`, `playlists/mine` and
   `rooms/mine` return everything at once.
@@ -488,7 +490,7 @@ Route index (request bodies in `contracts/openapi.json`, response shapes in the 
 | Studio | `GET/POST studio/quizzes`, `GET/DELETE studio/quizzes/:id`, `PUT …/draft`, `POST …/publish`, `POST …/ai-draft`, `GET …/analytics`, `GET/POST …/collaborators`, `DELETE …/collaborators/:userId`, `GET …/versions`, `GET …/versions/:n`, `POST …/versions/:n/restore`; `POST studio/imports/parse`, `imports/document`, `imports/photo`, `imports/voice`; `POST studio/aliases`, `studio/grid/slots`, `studio/grid/clues`, `studio/images/:mediaId/suggest`; `GET studio/voices`, `POST studio/tts` |
 | Media | `POST media/presign`, `media/:id/complete`; `GET/DELETE media/:id`; `GET media/:id/avatar` |
 | Rooms and matches | `POST rooms`, `GET rooms/mine`, `rooms/public`, `rooms/lobby`, `rooms/code/:code`, `rooms/:id`; `POST rooms/:id/invites`, `rooms/:id/start`, `rooms/:id/close`; `POST rooms/:id/requests`, `DELETE rooms/:id/requests/mine`, `GET rooms/:id/requests`, `POST rooms/:id/requests/:requestId/approve`, `…/reject` (section 8.3); `GET invites/:code`; `GET matches/:id`; `POST rooms/:id/livekit/token`, `rooms/:id/livekit/mute`, `rooms/:id/livekit/kick` |
-| Social and push | `GET social/friends`, `DELETE social/friends/:userId`, `GET/POST social/requests`, `POST social/requests/:id/accept`, `…/decline`, `GET social/blocked`, `POST/DELETE social/block/:userId`, `GET social/users`, `social/presence`, `POST social/invite-link`, `social/invite-link/:code/accept`; `POST push/devices`, `DELETE push/devices/:token` |
+| Social and push | `GET social/friends`, `DELETE social/friends/:userId`, `GET/POST social/requests`, `POST social/requests/:id/accept`, `…/decline`, `GET social/blocked`, `POST/DELETE social/block/:userId`, `GET social/users`, `social/presence`, `POST social/invite-link`, `social/invite-link/:code/accept`; `GET social/head-to-head`, `social/head-to-head/:userId`, `social/head-to-head/:userId/games`, `POST/DELETE social/head-to-head/:userId/reset` (section 12.2); `POST push/devices`, `DELETE push/devices/:token` |
 | Gamification | `GET me/progress`, `me/streak`, `me/badges`, `leagues/me`, `POST leagues/preference`, `GET daily` |
 | Curation (curators, editors) | `GET curation/me`, `curation/queue`, `POST curation/quizzes/:id/pick`, `DELETE curation/quizzes/:id/pick/:type`, `POST curation/apply` |
 | Subscription (flag-off) | `GET subscription/plans`, `subscription/me`, `POST subscription/checkout`, `subscription/cancel` |
@@ -1798,10 +1800,10 @@ Push: register the FCM token with `POST /api/push/devices { token, platform: IOS
 remove it with `DELETE /api/push/devices/:token` (only removes your own device). While the socket is connected notifications
 arrive as the `notify` socket event instead of a push. `data.kind` is one of `invite`,
 `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`,
-`friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `moderation_warning`, `join_request`, `join_request_approved`, `generic`. Data keys: `invite` → `roomId`,
+`friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `moderation_warning`, `join_request`, `join_request_approved`, `head_to_head_reset_request`, `head_to_head_reset_done`, `generic`. Data keys: `invite` → `roomId`,
 `roomCode`, `inviteCode`; `room_opened_by_friend` → `roomId`, `roomCode`; `match_starting` →
 `roomId`, `roomCode`, `matchId`; `friend_request`, `friend_accepted`, `friend_joined_app` →
-`userId`; `pack_ready`, `pack_failed` → `packId`, `status`; `quiz_approved`, `quiz_declined` → `quizId`, `status`, `reason?`; `moderation_warning` → `warningId` (open the app and read `GET me/warnings`, section 3.3); `join_request` → `roomId`, `requestId` (open the room's requests); `join_request_approved` → `roomId` (offer Join). Deep-link on `data.roomCode` /
+`userId`; `pack_ready`, `pack_failed` → `packId`, `status`; `quiz_approved`, `quiz_declined` → `quizId`, `status`, `reason?`; `moderation_warning` → `warningId` (open the app and read `GET me/warnings`, section 3.3); `join_request` → `roomId`, `requestId` (open the room's requests); `join_request_approved` → `roomId` (offer Join); `head_to_head_reset_request`, `head_to_head_reset_done` → `userId` (open the record with that player, section 12.2). Deep-link on `data.roomCode` /
 `data.inviteCode` when present and open the pack on `data.packId`.
 
 ### 12.1 Moderator tools (super admins)
@@ -1842,6 +1844,107 @@ LiveKit. Watching is refused in a room you play in (`ALREADY_IN_ROOM`). A watche
 what goes to one side only (team proposals and locks, the Aflam title). Every watch is written to
 the audit log with the moderator's name. Each player row there offers Warn and Ban, with the
 room's id as `roomId`.
+
+### 12.2 The record between two players (head-to-head)
+
+Any two players have a running record of the live matches both finished: «إنت 5 : 3 أحمد».
+The app records nothing and starts nothing: the server reads the record from the matches it
+already stores, so it also holds every match played before 0.40.0. Two players need not be
+friends. Either of them can ask to reset it, and it is reset only when the other agrees.
+
+**What counts.** A match that reached its podium, in which both were ranked players: a room
+match of any size and any mode, and Showdown. Not counted: a solo play, a match that was ended
+early, a bot, a spectator, a party's host who only referees, a player moved to the audience
+before the end. In a room of six, every pair of the six gets that match in its record.
+
+| `outcome` (mine) | When |
+|---|---|
+| `TOGETHER` | We finished on the same team (Teams, Aflam, any mode with teams). Counted in `together`, a win or loss for neither |
+| `WIN`, `LOSS` | Teams and Aflam: my team's rank against theirs. Every other mode: my points against theirs |
+| `DRAW` | Teams: both sides finished level (both rank 1). Every other mode: equal points. The podium still lists one of two equal scores first; the record does not read that as a win |
+
+```ts
+type HeadToHead = {
+  user: { id: string; name: string; username: string | null; avatarUrl: string | null;
+          country: string | null; xp: number };   // the other player
+  record: {
+    played: number;        // wins + losses + draws + together
+    wins: number;          // mine
+    losses: number;        // mine, so the other player's wins
+    draws: number;
+    together: number;
+    lastPlayedAt: string | null;   // null while played is 0
+  };
+  since: string | null;    // when the record was last reset; null: never
+  resets: number;          // how many times it has been
+  reset: null | {          // a reset one of us agreed to and the other has not answered
+    requestedBy: string;   // user id
+    byMe: boolean;
+    requestedAt: string;
+    expiresAt: string;     // 7 days after requestedAt; then it is as if nobody asked
+  };
+};
+
+type HeadToHeadGame = {
+  matchId: string;
+  endedAt: string;
+  kind: 'ROOM' | 'SHOWDOWN' | 'LIVE5';
+  outcome: 'WIN' | 'LOSS' | 'DRAW' | 'TOGETHER';
+  mode: { id: string; slug: string | null; name: string };   // name in my locale for an official mode
+  quiz: { id: string; title: string } | null;                // null for a match with no quiz (Aflam)
+  // With a team (`team` not null) `score` is not that player's own points (in Teams and Aflam
+  // the team scores): show the outcome there, and the two numbers only when both teams are null.
+  me:   { score: number; rank: number; team: number | null };
+  them: { score: number; rank: number; team: number | null };
+  players: number;         // ranked players in that match, bots left out
+};
+```
+
+| Route | Answer |
+|---|---|
+| `GET /api/social/head-to-head/:userId` | `HeadToHead`, mine against that player. All zeros for two players with no match. 400 `BAD_REQUEST` for my own id, 404 `USER_NOT_FOUND` |
+| `GET /api/social/head-to-head?ids=a,b&limit=` | `{ items: HeadToHead[] }`: everyone I have a record with since our last reset, the latest opponent first. `limit` 1 to 100 (50 when absent), not paged. `ids` narrows it to those players (at most 100): one call for a friends list or a room's members; a player with nothing counted is simply not in `items` |
+| `GET /api/social/head-to-head/:userId/games?cursor=` | `{ items: HeadToHeadGame[], nextCursor }`, the matches behind the record, newest first, 20 a page |
+| `POST /api/social/head-to-head/:userId/reset` | `{ status: 'PENDING' \| 'RESET', headToHead }`: my yes to a reset (below). 409 `HEAD_TO_HEAD_EMPTY`, 403 `USER_BLOCKED`, 30 an hour |
+| `DELETE /api/social/head-to-head/:userId/reset` | `{ status: 'NONE', headToHead }`: takes back my request, or declines theirs. 200 also when nothing was waiting |
+
+```json
+{
+  "user": { "id": "6f1c…", "name": "أحمد", "username": "ahmed", "avatarUrl": null, "country": "EG", "xp": 1240 },
+  "record": { "played": 9, "wins": 5, "losses": 3, "draws": 0, "together": 1, "lastPlayedAt": "2026-12-22T19:04:11.512Z" },
+  "since": "2026-11-30T21:15:02.000Z",
+  "resets": 1,
+  "reset": { "requestedBy": "6f1c…", "byMe": false, "requestedAt": "2026-12-23T08:00:00.000Z", "expiresAt": "2026-12-30T08:00:00.000Z" }
+}
+```
+
+**The reset takes both players, and both send the same call.** `POST …/reset` is one player's
+yes:
+
+1. The first yes answers `PENDING`. The other player gets `social:head_to_head_reset` with
+   `status: 'REQUESTED'` (and, like any notification, `notify` while connected or a push
+   otherwise, kind `head_to_head_reset_request`, `data.userId` = who asked). Nothing changes in
+   the record yet. Sent again by the same player it stays `PENDING`, keeps its `requestedAt` and
+   tells nobody.
+2. The other player answers with the same `POST …/reset` (to my id) → `RESET`: `record` is all
+   zeros, `since` is now, `resets` is one more, and `reset` is null. I get
+   `social:head_to_head_reset` with `status: 'RESET'` and the kind `head_to_head_reset_done`.
+   Or they answer `DELETE …/reset`, and I get `status: 'DECLINED'`.
+3. Before an answer I can take it back with `DELETE …/reset`; they get `status: 'WITHDRAWN'`.
+   With no answer in 7 days the request is gone by itself (`reset` reads null, no event).
+
+So show «صفّر النتيجة» while `reset` is null, «مستني موافقة {name}» with a way to take it back
+while `reset.byMe`, and «{name} عايز يصفّر النتيجة: موافق / لأ» while `reset` is there and not
+mine. A reset wipes nothing from the players' history elsewhere (XP, leaderboards, plays): it
+only moves the point this record counts from, and matches from before it are no longer listed
+by `…/games`. It cannot be undone. `409 HEAD_TO_HEAD_EMPTY` means there is nothing counted to
+reset; `403 USER_BLOCKED` that one of the two blocked the other (the record still reads, and a
+waiting request can still be declined).
+
+`social:head_to_head_reset { status, headToHead, serverNow }` carries the pair as the receiver
+sees it (`headToHead.user` is the player who acted): replace what the screen holds for that
+player with it. The record itself changes when a match ends, with no event: read it again when
+a podium is left or the screen is opened.
 
 ## 13. Gamification
 
@@ -1952,7 +2055,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
-| v0.37 (current) | Room codes of six digits typed on a number pad, older letter codes still accepted when pasted or opened from a link; the finale offers exactly the bets of `rules.party.finale.bets` (`[0, 10, 20]`) and shows a silent player's lost bet; the party picker lists Lamma's starter packs with `tag=party&bank=false` (`test/e2e/rooms.e2e-spec.ts`, `socket-party*.e2e-spec.ts`, `quiz-bank.e2e-spec.ts`). |
+| v0.40 (current) | The record between two players (section 12.2): the score against a player from `GET social/head-to-head/:userId` and its matches from `…/games`; one call with `ids` for a friends list or a room; a reset asked with `POST …/reset`, shown to the other player from `social:head_to_head_reset` or `reset.byMe === false`, agreed with the same call or declined with `DELETE`, and the record at zeros for both after it (`test/e2e/head-to-head.e2e-spec.ts`). |
+| v0.37 | Room codes of six digits typed on a number pad, older letter codes still accepted when pasted or opened from a link; the finale offers exactly the bets of `rules.party.finale.bets` (`[0, 10, 20]`) and shows a silent player's lost bet; the party picker lists Lamma's starter packs with `tag=party&bank=false` (`test/e2e/rooms.e2e-spec.ts`, `socket-party*.e2e-spec.ts`, `quiz-bank.e2e-spec.ts`). |
 | v0.36 | Sign in with Apple bound to a challenge (section 3.2): `apple/challenge` before every attempt, its `nonce` given to Apple unchanged, `challengeId` and `authorizationCode` sent with the token; `APPLE_CHALLENGE_INVALID` and `APPLE_TOKEN_INVALID` start the attempt again, `APPLE_CHALLENGE_REQUIRED` says to update the app; deleting an Apple account handles 409 `APPLE_CONFIRM_REQUIRED` by asking Apple again and resending with `appleAuthorizationCode`, and 400 `APPLE_CODE_INVALID` / 503 `APPLE_UNAVAILABLE` leave the account in place (`test/e2e/auth.e2e-spec.ts`, "Sign in with Apple bound to a challenge"). |
 | v0.35 | Premium packs (section 5.1): a lock on every card with `isPremium: true`; a pack page that shows the card and the paywall when `GET /quizzes/:id` answers `locked: true` (no `doc`); the paywall on 403 `PREMIUM_REQUIRED` from a solo play, a check, a Bingo card and, for the host only, from starting a room game; no lock once `subscription/me` shows `premiumPacks` (`test/e2e/premium-packs.e2e-spec.ts`). |
 | v0.34 | Teams (section 8.2), shown only while `team_play` is `true`: two panels and a bench in the lobby (`room:team`, the host's shuffle and clear, the captain's name and hand-over with `room:team_edit`), drawn from `room:teams_changed { teams, teamInfo }`; the huddle (`match:suggest`, teammates' proposals from `match:team_suggestion`); the lock button for the captain only (`match:answer`, `not_captain`); the other side shown as locked without its answer; the reveal with `perTeam` and the members' proposals; the team table from `TeamRow[]`, a draw when both ranks are 1; the armband following `match:teams`; each team's microphone private while QUESTION is open (`test/e2e/socket-teams.e2e-spec.ts`). |
@@ -2010,6 +2114,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `PHONE_AUTH_OFF`, `PHONE_AUTH_UNAVAILABLE`, `PHONE_INVALID`, `PHONE_COUNTRY_UNSUPPORTED`, `PHONE_UNREACHABLE`, `PHONE_CODE_COOLDOWN`, `PHONE_CODE_LIMIT` | phone sign-in | section 3.1: flag off (hide the entry point); no code can be sent now; not a mobile number; country not open (`params.countries`); the sender refused the number (`params.channel`); wait `params.seconds`; daily budget of the number or the address used up |
 | `ACCOUNT_SUSPENDED`, `ACCOUNT_SUSPENDED_REASON` | everywhere | section 3.3: the account is banned; sign out on the device and show the ban (`params.reason`) |
 | `WARNING_NOT_FOUND` | warnings | section 3.3: not one of your warnings |
+| `HEAD_TO_HEAD_EMPTY` | the record between two players | section 12.2: nothing is counted between the two, so there is nothing to reset |
 | `ROOM_LOBBY_OFF`, `ROOM_NOT_LISTED`, `JOIN_REQUEST_NOT_NEEDED`, `ALREADY_IN_ROOM`, `JOIN_REQUEST_COOLDOWN`, `JOIN_REQUEST_NOT_FOUND` | rooms on home (section 8.3) | flag off (keep the old list); the host hid the room from home; a public room needs no request (join it); you are in the room already (also `mod:watch` in your own room); wait `params.minutes`; the request was answered or taken back |
 | `ROOM_NOT_REPORTED` | watching a room (section 12.1) | no player's report opens it: say so, offer nothing |
 | `SUPER_ADMIN_REQUIRED`, `MODERATION_PROTECTED` | moderator tools (section 12.1) | not a super admin (hide the tools); that account cannot be warned or banned |

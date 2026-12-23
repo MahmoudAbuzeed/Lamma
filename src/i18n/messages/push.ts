@@ -120,6 +120,26 @@ export const push = defineMessages({
     ar: 'ادخل الغرفة الآن',
     en: 'Join the room now',
   },
+  'head_to_head_reset_request.title': {
+    'ar-EG': '{name} عايز يصفّر النتيجة بينكم',
+    ar: '{name} يريد تصفير النتيجة بينكما',
+    en: '{name} wants to reset the score between you',
+  },
+  'head_to_head_reset_request.body': {
+    'ar-EG': 'وافق أو ارفض من التطبيق',
+    ar: 'وافق أو ارفض من التطبيق',
+    en: 'Agree or decline in the app',
+  },
+  'head_to_head_reset_done.title': {
+    'ar-EG': '{name} وافق والنتيجة اتصفّرت',
+    ar: '{name} وافق وصُفّرت النتيجة',
+    en: '{name} agreed and the score is reset',
+  },
+  'head_to_head_reset_done.body': {
+    'ar-EG': 'العدّ بينكم بيبدأ من الأول',
+    ar: 'العدّ بينكما يبدأ من جديد',
+    en: 'The count between you starts again',
+  },
   'match_starting.title': {
     'ar-EG': 'المباراة هتبدأ',
     ar: 'المباراة على وشك البدء',

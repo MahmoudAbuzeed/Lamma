@@ -14,6 +14,8 @@ export type PushKind =
   | 'moderation_warning'
   | 'join_request'
   | 'join_request_approved'
+  | 'head_to_head_reset_request'
+  | 'head_to_head_reset_done'
   | 'generic';
 
 export type PushVars = Record<string, string | number | null | undefined>;
