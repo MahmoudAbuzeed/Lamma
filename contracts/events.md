@@ -29,13 +29,13 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 |---|---|---|
 | `room:join` | `{ roomId }` or `{ code }`, plus `inviteCode?` for private rooms (a player whose join request the host approved joins a private room with `{ roomId }` alone) | `snapshot: RoomState`, `match: MatchSnapshot \| null` (`RoomState.scheduledRematch` is the auto-rematch countdown in progress, `{ afterMatchId, quizId, modeId, difficulty, startsAt } \| null`: rejoining during it, count down to `startsAt`) |
 | `room:leave` | `{ roomId }` | — |
-| `room:settings` | `{ roomId, patch: Partial<RoomSettings> }` (host; also accepted: the patch keys flat on the body, `roomId` defaulting to the joined room, and `modeId`/`quizId` for `nextModeId`/`nextQuizId`; turning `autoRematch` off during a countdown cancels it at once with `room:rematch_cancelled` `disabled`; the patch may carry `nextDifficulty: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM' \| null`, the start options of the next match `nextItemCount: 1..100 \| null`, `nextItemSeconds: 5..120 \| null`, `nextPartyFlow: 'referee' \| 'table' \| null` and `nextHostPlays: boolean \| null`, and `maxPlayers: null` for no player limit on a plan that allows it) | `settings` |
+| `room:settings` | `{ roomId, patch: Partial<RoomSettings> }` (host; also accepted: the patch keys flat on the body, `roomId` defaulting to the joined room, and `modeId`/`quizId` for `nextModeId`/`nextQuizId`; turning `autoRematch` off during a countdown cancels it at once with `room:rematch_cancelled` `disabled`; the patch may carry `nextDifficulty: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM' \| null`, the start options of the next match `nextItemCount: 1..100 \| null`, `nextItemSeconds: 5..120 \| null`, `nextPartyFlow: 'referee' \| 'table' \| null`, `nextHostPlays: boolean \| null` and `nextAnswerWay: 'choices' \| 'typing' \| null` (0.41.0), and `maxPlayers: null` for no player limit on a plan that allows it) | `settings` |
 | `room:kick` | `{ roomId, userId }` (host) | — |
 | `room:promote` | `{ roomId, userId, role: 'PLAYER' \| 'SPECTATOR' }` (host) | `role` |
 | `room:team` | `{ roomId, team: 0 \| 1 \| null, userId? }` in the lobby: a player takes a side for the next match played in two teams (Aflam, Teams), or leaves it with `null`. `userId` names another player and is the host's only. The room hears `room:teams_changed` | `teams: { userId: 0 \| 1 }` (the room's players who have a side); `BAD_REQUEST` (a side that is not 0, 1 or null; a spectator), `NOT_HOST`, `MATCH_RUNNING`, `JOIN_ROOM_FIRST`, `ROOM_NOT_FOUND` |
 | `room:teams` | `{ roomId, action: 'shuffle' \| 'clear' }` (host, in the lobby). `shuffle` deals every player a side at random, the sides level or one apart; `clear` takes everyone off their side. The room hears `room:teams_changed` | `teams`, `teamInfo` (as in `room:teams_changed`); `BAD_REQUEST`, `NOT_HOST`, `MATCH_RUNNING`, `ROOM_NOT_FOUND` |
 | `room:team_edit` | `{ roomId, team: 0 \| 1, name?: string \| null, captainId?: userId }` in the lobby, from that side's captain or the host; at least one of `name` and `captainId`. `name` (at most 24 characters after trimming; `null` or empty goes back to the default) names the side; `captainId` (a player of that side) hands the armband over. The room hears `room:teams_changed` | `teams`, `teamInfo`; `NOT_CAPTAIN` (neither that side's captain nor the host), `CONTENT_POLICY` (the name breaks `contracts/content-rules.json`; `errors: [{ rule, code, path: 'name', term?, message }]`), `BAD_REQUEST` (`details`: a name too long, a `captainId` who is not a player of that side, a `team` that is not 0 or 1), `MATCH_RUNNING`, `ROOM_NOT_FOUND` |
-| `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM', itemCount?, itemSeconds?, partyFlow?: 'referee' \| 'table', hostPlays? }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`. On a question bank a named level also chooses the round's questions ("Topic rounds in a match" there); with none the round is mixed. The four start options each fall back to their `settings.next…` key, then to the quiz and the mode as written; see "Start options" below. A malformed one answers `BAD_REQUEST` with `details`. **Aflam**: `{ roomId, modeId: 'aflam', targetScore?: 3..30, actSeconds?: 30..300, difficulty? }` with no `quizId`; see "Aflam" below. Every other mode answers `BAD_REQUEST` (`details: ['quizId is required']`) without one) | `matchId` |
+| `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM', itemCount?, itemSeconds?, partyFlow?: 'referee' \| 'table', hostPlays?, answerWay?: 'choices' \| 'typing' }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`. On a question bank a named level also chooses the round's questions ("Topic rounds in a match" there); with none the round is mixed. The five start options each fall back to their `settings.next…` key, then to the quiz and the mode as written; see "Start options" below. A malformed one answers `BAD_REQUEST` with `details`. **Aflam**: `{ roomId, modeId: 'aflam', targetScore?: 3..30, actSeconds?: 30..300, difficulty? }` with no `quizId`; see "Aflam" below. Every other mode answers `BAD_REQUEST` (`details: ['quizId is required']`) without one) | `matchId` |
 | `room:ping` | `{ t?, rtt? }` — send your measured RTT so the server credits up to 150 ms on answers (`match:ping` is the same event) | `t, serverNow` |
 | `media:state` | `{ roomId, mic, cam }` (UI mirror only) | — |
 | `match:answer` | `{ matchId, itemIdx, seq, answerId: uuid, payload, wager? }` — `seq` is the `phaseSeq` of the QUESTION phase. Party: `wager` is the confidence value for this item (integer 1..itemCount, not yet spent), sent with the answer instead of a `match:wager` before it; ignored on the finale item | `status: 'accepted' \| 'dup' \| 'late' \| 'wrong_phase' \| 'locked' \| 'not_player' \| 'beaten' \| 'bad_wager' \| 'not_captain'`, `serverMs`. Teams: this is the captain locking the team's one answer; anyone else gets `not_captain` and nothing is stored, and a second lock for the same question is a `dup` (see "Teams" below). `bad_wager` (the value is out of range or spent; nothing was stored, send again) comes with `remaining: number[]`. A party answer that carried `wager`, and every answer in the table flow, also returns `wager` (the stake it was scored against) and, on a main item, `remaining` (the values still unspent). Table flow: `peers: [{ userId, payload, wager }]`, the answers already in (absent in a room of more than 12 players). A `dup` returns the same extras for the answer that was stored first |
@@ -74,6 +74,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `room:player_left` | `{ userId, kicked?, serverNow }` |
 | `room:presence` | `{ userId, connected: false, serverNow }` (socket dropped; the member stays) |
 | `room:host_changed` | `{ hostUserId, serverNow }` |
+| `room:info_changed` | `{ title: string \| null, ownerUserId: userId \| null, serverNow }` (0.41.0: the room was renamed, pinned or unpinned. Replace both in `RoomState.room`; `ownerUserId` is null in a room that is not pinned) |
 | `room:settings_changed` | `{ settings, serverNow }` |
 | `room:role_changed` | `{ userId, role, serverNow }` |
 | `room:teams_changed` | `{ teams: { userId: 0 \| 1 }, teamInfo: [{ team: 0 \| 1, name: string \| null, color: 'red' \| 'blue', captainId: userId \| null }], serverNow }` (the sides changed: `room:team`, `room:teams`, `room:team_edit`, or a member with a side left, was kicked or became a spectator. Replace the lobby's sides with it. `teamInfo` always has both sides, side 0 first; a null `name` shows the default for its `color`; `captainId` is the captain the side chose while they still sit on it, else its first player by join time, null for a side with nobody. The same values are `RoomState.teams` and `RoomState.teamInfo`) |
@@ -128,7 +129,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `showdown:matched` | `{ roomId, code, quizId, opponent, isBot, serverNow }` |
 | `moderation:warning` | `{ warning: { id, reason, createdAt }, warningCount, serverNow }` (to a warned player: show `reason` in a dialog that only "I understand" closes, which sends `POST /me/warnings/{id}/ack`. `warningCount` counts every warning the account has had. Offline, the player gets a `moderation_warning` push instead and reads it from `GET /me/warnings`) |
 | `account:suspended` | `{ reason, serverNow }` (the account was banned; the socket is closed right after. Sign out on the device and show the ban with `reason`; every request now answers 403 `ACCOUNT_SUSPENDED_REASON`) |
-| `notify` | `{ kind, title, body, data, serverNow }` (`title`/`body` in the recipient's locale; push delivered over the socket while online; `kind` is one of `invite`, `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`, `friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `moderation_warning` (`data: { warningId }`; the text does not say why), `join_request` (to a host, `data: { roomId, requestId }`), `join_request_approved` (`data: { roomId }`), `head_to_head_reset_request` and `head_to_head_reset_done` (`data: { userId }`, the other player; section 12.2 of the handoff), `generic`) |
+| `notify` | `{ kind, title, body, data, serverNow }` (`title`/`body` in the recipient's locale; push delivered over the socket while online; `kind` is one of `invite`, `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`, `friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `moderation_warning` (`data: { warningId }`; the text does not say why), `join_request` (to a host, `data: { roomId, requestId }`), `join_request_approved` (`data: { roomId }`), `room_call` (0.41.0; `data: { roomId, roomCode }`: somebody is in a pinned room of yours and wants to play), `head_to_head_reset_request` and `head_to_head_reset_done` (`data: { userId }`, the other player; section 12.2 of the handoff), `generic`) |
 | `badge:unlocked` | `{ badges: [{ slug, level, name, description, nameAr, nameEn, icon, xpReward }], xpGain, serverNow }` (`name`/`description` in the user's locale) |
 | `progress` | `{ streak, missions, xp, serverNow }` after a live match |
 | `server:restart` | `{ inSeconds, serverNow }` — reconnect with backoff |
@@ -164,7 +165,8 @@ silently. Every watch is written to the audit log.
 ## Phases and timing
 
 ```
-STARTING(3s; 8s for Showdown) → ROUND_INTRO(3s or until everyone sent media_ready)
+STARTING(3s; 8s for Showdown) → ROUND_INTRO(3s, or up to 8s for an item with a picture, a sound or a
+  video; ends as soon as everyone sent media_ready)
   → QUESTION(itemTimeMs) → LOCKED(250ms) → REVEAL(4s) → … → LEADERBOARD(5s, every 5 items)
   → … → PODIUM(15s) → ENDED
 Side states: PAUSED (no connected players, aborts after 60s) → ABORTED; the host's match:end → ABORTED from any phase before PODIUM
@@ -209,6 +211,9 @@ After a pause: STARTING(5s, aflam.resumed) → the interrupted turn again from A
   death: one wrong answer eliminates. Wager: send `match:wager` before answering.
 - Host migration: if the host socket is gone for 15 s the earliest connected player becomes
   host (`room:host_changed`); during an auto-rematch countdown that happens at once.
+- A pinned room (`RoomState.room.ownerUserId` set, 0.41.0) is run by its owner whenever they are
+  in it, between matches; while they are away, by the earliest player there, a spectator too. When
+  the last one leaves it is emptied, not closed.
 - Party: with `hostPlays` off the host is the referee (match role SPECTATOR, absent from the
   standings, `not_player` on answers) and keeps host control through `match:next` and
   `match:override`; after host migration the new host both plays and referees. Each player
@@ -219,13 +224,18 @@ After a pause: STARTING(5s, aflam.resumed) → the interrupted turn again from A
   one of `rules.party.finale.bets` (`[0, 10, 20]`); the finale answer scores `±bet`, and a player
   who bet and sends no answer loses the bet too (`−bet` at REVEAL), so scores may go negative.
 - Start options (`room:start`, or the room settings `nextItemCount`, `nextItemSeconds`,
-  `nextPartyFlow`, `nextHostPlays`, which an auto-rematch reads again; `ROOM` matches only):
+  `nextPartyFlow`, `nextHostPlays`, `nextAnswerWay`, which an auto-rematch reads again; `ROOM`
+  matches only):
   `itemCount` plays that many of the quiz's items, drawn at start (the authored order is kept
   unless the mode or the quiz shuffles; more than the quiz has plays them all; Trivia Bingo
   always plays the whole quiz), and `match:started.quiz.itemCount`, `match:phase.itemCount` and
   the party values `1..itemCount` follow it. `itemSeconds` replaces the seconds of a per-item
   timer, whatever the level made of them; other timers ignore it. `partyFlow` and `hostPlays`
   set `rules.party.flow` and `rules.party.hostPlays` of a party mode; other modes ignore them.
+  `answerWay: 'typing'` sets `rules.answerWay` for the whole match: a client shows no choices for
+  a question whose choices are all words, takes text, and sends the `optionId` that text names,
+  or the text when it names none (a miss). Questions of pictures, maps, order and the like are
+  answered as ever. Trivia Bingo and Showdown always show the choices.
   The result is in `match:started.rules` and the snapshot `rules`: read the flow from there. A
   match that opts into nothing plays the mode exactly as written (no `flow` key).
 - Party, table flow (`rules.party.flow === 'table'`; everything in this bullet is absent from

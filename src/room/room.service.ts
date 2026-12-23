@@ -27,7 +27,7 @@ import { coded, DEFAULT_LOCALE, toLocale } from '../i18n';
 import { recordServerEvent } from '../analytics/server-events';
 import { voiceById } from '../tts/voices';
 import type { DifficultyChoice } from '../mode/difficulty';
-import type { PartyFlow } from '../mode/mode-rules';
+import type { AnswerWay, PartyFlow } from '../mode/mode-rules';
 import type { AflamTeam } from '../match/aflam/aflam.types';
 import { isAflamTeam } from '../match/aflam/aflam-turns';
 import {
@@ -64,6 +64,7 @@ export interface RoomSettings {
   nextItemSeconds?: number | null;
   nextPartyFlow?: PartyFlow | null;
   nextHostPlays?: boolean | null;
+  nextAnswerWay?: AnswerWay | null;
   /** Start options of the next Aflam match. */
   nextTargetScore?: number | null;
   nextActSeconds?: number | null;
@@ -115,6 +116,23 @@ export const ROOM_CODE_ATTEMPTS = 10;
  * room and code within this time; `RoomSweepService` closes the room after it.
  */
 export const ROOM_EMPTY_CLOSE_MS = 30 * 60_000;
+
+/** Players a pinned room remembers; one more can play and is not remembered. */
+export const PINNED_ROOM_KEEPERS = 30;
+
+/** Rooms one player can have pinned at a time. */
+export const PINNED_ROOMS_PER_OWNER = 3;
+
+/** A pinned room's players are called at most this often... */
+export const ROOM_CALL_ROOM_SEC = 10 * 60;
+/** ...and one player about the same room at most this often. */
+export const ROOM_CALL_PLAYER_SEC = 30 * 60;
+
+/** Rooms with somebody seated: a pinned room everyone left is not on any list. */
+const SEATED = {
+  some: { leftAt: null },
+} satisfies Prisma.RoomMemberListRelationFilter;
+
 const PLAYER_SELECT = {
   id: true,
   name: true,
@@ -148,6 +166,8 @@ export interface RoomState {
     createdAt: Date;
     livekitRoom: string | null;
     currentMatchId: string | null;
+    /** The owner of a pinned room, which stays when everyone leaves; else null. */
+    ownerUserId: string | null;
   };
   players: RoomPlayer[];
   spectators: RoomPlayer[];
@@ -174,6 +194,20 @@ export interface ScheduledRematch {
 
 export type RematchCancelReason =
   'disabled' | 'host_away' | 'not_enough_players' | 'start_failed';
+
+/** A room's name as it is stored: one line, checked against the content policy. */
+export function roomTitle(raw?: string | null): string | null {
+  const title = (raw ?? '').replace(/\s+/g, ' ').trim();
+  if (!title) return null;
+  const { blocked } = checkContent({ title }, quranIndex());
+  if (blocked.length)
+    throw new BadRequestException(
+      coded('CONTENT_POLICY', undefined, {
+        errors: blocked.map((hit) => violationOf({ ...hit, path: 'title' })),
+      }),
+    );
+  return title;
+}
 
 /** What the viewer can do about a room on the home list. */
 export function lobbyAccess(
@@ -700,6 +734,7 @@ export class RoomService {
       userId,
       dto.visibility ?? 'PRIVATE',
     );
+    const title = roomTitle(dto.title);
     let room: Room | null = null;
     for (let attempt = 0; attempt < ROOM_CODE_ATTEMPTS && !room; attempt++) {
       try {
@@ -707,7 +742,7 @@ export class RoomService {
           data: {
             code: this.code(),
             hostUserId: userId,
-            title: dto.title,
+            title,
             lang: settings.lang,
             visibility: dto.visibility ?? 'PRIVATE',
             settings: settings as unknown as Prisma.InputJsonValue,
@@ -794,6 +829,7 @@ export class RoomService {
         createdAt: room.createdAt,
         livekitRoom: room.livekitRoom,
         currentMatchId: await this.currentMatchId(roomId),
+        ownerUserId: room.pinnedById ?? null,
       },
       players,
       spectators,
@@ -822,6 +858,7 @@ export class RoomService {
     });
     if (!room || room.status === 'CLOSED')
       throw new NotFoundException(coded('ROOM_NOT_FOUND'));
+    const owner = room.pinnedById ?? null;
     const existing = room.members.find((m) => m.userId === userId);
     if (!existing) {
       // Someone in the room blocked the joiner, or the joiner blocked them: the
@@ -829,12 +866,16 @@ export class RoomService {
       if (
         await this.blockedAcross(
           userId,
-          room.members.map((m) => m.userId),
+          // A pinned room is its owner's, there or not.
+          [...room.members.map((m) => m.userId), ...(owner ? [owner] : [])],
         )
       )
         throw new ForbiddenException(coded('ROOM_UNAVAILABLE'));
+      const kept = owner ? await this.keeps(userId, roomId) : false;
       if (room.visibility === 'PRIVATE') {
         const ok =
+          userId === owner ||
+          kept ||
           (inviteCode &&
             (inviteCode.toUpperCase() === room.code ||
               (await this.consumeInvite(inviteCode, roomId, userId)))) ||
@@ -857,12 +898,24 @@ export class RoomService {
         });
       if (players >= seats || (matchRunning && !settings.allowLateJoin))
         role = 'SPECTATOR';
-      if (role === 'SPECTATOR' && spectators >= settings.maxSpectators)
+      if (
+        role === 'SPECTATOR' &&
+        spectators >= settings.maxSpectators &&
+        userId !== owner
+      )
         throw new ForbiddenException(coded('ROOM_FULL'));
+      // Whoever plays in a pinned room keeps it, up to its limit of players.
+      const keptAt =
+        owner && !kept && (await this.keepsRoom(roomId)) ? new Date() : null;
       await this.prisma.roomMember.upsert({
         where: { roomId_userId: { roomId, userId } },
-        update: { role, leftAt: null, joinedAt: new Date() },
-        create: { roomId, userId, role },
+        update: {
+          role,
+          leftAt: null,
+          joinedAt: new Date(),
+          ...(keptAt && { keptAt }),
+        },
+        create: { roomId, userId, role, ...(keptAt && { keptAt }) },
       });
       await this.prisma.room.update({
         where: { id: roomId },
@@ -870,11 +923,71 @@ export class RoomService {
       });
     }
     await this.markConnected(roomId, userId, true);
+    if (owner) await this.settleHost(roomId, userId);
     return this.state(roomId, userId);
   }
 
+  /** Whether the player keeps this pinned room, so they come back without a code. */
+  private async keeps(userId: string, roomId: string): Promise<boolean> {
+    const row = await this.prisma.roomMember.findUnique({
+      where: { roomId_userId: { roomId, userId } },
+      select: { keptAt: true },
+    });
+    return row?.keptAt != null;
+  }
+
+  /** Whether a pinned room still takes one more player to remember. */
+  private async keepsRoom(roomId: string): Promise<boolean> {
+    const kept = await this.prisma.roomMember.count({
+      where: { roomId, keptAt: { not: null } },
+    });
+    return kept < PINNED_ROOM_KEEPERS;
+  }
+
+  /**
+   * Who runs a pinned room: its owner whenever they are in it, else its host
+   * for as long as that player is here, else the earliest-joined player who is.
+   * During a match only an empty chair is filled: a host whose socket dropped
+   * has the engine's grace to come back, and a party's table is not handed over
+   * under its players. No change to a room that is not pinned.
+   */
+  async settleHost(roomId: string, arriving?: string): Promise<void> {
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: {
+        hostUserId: true,
+        pinnedById: true,
+        status: true,
+        members: {
+          where: { leftAt: null },
+          orderBy: { joinedAt: 'asc' },
+          select: { userId: true, role: true },
+        },
+      },
+    });
+    if (!room?.pinnedById || room.status === 'CLOSED') return;
+    const seated = room.members ?? [];
+    const playing = room.status !== 'OPEN';
+    if (playing && seated.some((m) => m.userId === room.hostUserId)) return;
+    let connected = await this.connectedSet(roomId);
+    // The set is a record and the sockets are the truth: a record left behind
+    // by a restart must not keep an empty room from the player who enters it.
+    if (arriving && (await this.realtime.memberSockets(roomId)) === 0)
+      connected = new Set([arriving]);
+    const here = seated.filter((m) => connected.has(m.userId));
+    const byId = (id: string) => here.find((m) => m.userId === id);
+    const next =
+      byId(room.pinnedById) ??
+      byId(room.hostUserId) ??
+      here.find((m) => m.role !== 'SPECTATOR') ??
+      here[0];
+    if (!next) return;
+    if (next.userId === room.hostUserId && next.role === 'HOST') return;
+    await this.handHost(roomId, next.userId);
+  }
+
   /** Whether [userId] and any of [others] have blocked one another. */
-  private async blockedAcross(userId: string, others: string[]) {
+  async blockedAcross(userId: string, others: string[]) {
     const ids = others.filter((id) => id !== userId);
     if (!ids.length) return false;
     const block = await this.prisma.friendship.findFirst({
@@ -933,28 +1046,361 @@ export class RoomService {
     if (opts.connectedOnly && !live) return null;
     const next = live ?? candidates[0];
     if (!next) {
+      // A pinned room is run by whoever is still in it, a spectator too, and
+      // waits for its players instead of closing.
+      const watching = await this.watcherOfPinned(roomId, connected);
+      if (watching) {
+        await this.handHost(roomId, watching);
+        return watching;
+      }
+      if (await this.rest(roomId)) return null;
       await this.close(roomId);
       return null;
     }
+    await this.handHost(roomId, next.userId);
+    return next.userId;
+  }
+
+  /** The first connected spectator of a pinned room; null for any other room. */
+  private async watcherOfPinned(roomId: string, connected: Set<string>) {
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: {
+        pinnedById: true,
+        members: {
+          where: { leftAt: null, role: 'SPECTATOR' },
+          orderBy: { joinedAt: 'asc' },
+          select: { userId: true },
+        },
+      },
+    });
+    if (!room?.pinnedById) return null;
+    return room.members.find((m) => connected.has(m.userId))?.userId ?? null;
+  }
+
+  /** Makes a seated player the host, and tells the room. */
+  private async handHost(roomId: string, userId: string) {
     await this.prisma.$transaction([
       this.prisma.room.update({
         where: { id: roomId },
-        data: { hostUserId: next.userId },
+        data: { hostUserId: userId },
       }),
       this.prisma.roomMember.updateMany({
         where: { roomId, role: 'HOST' },
         data: { role: 'PLAYER' },
       }),
       this.prisma.roomMember.update({
-        where: { roomId_userId: { roomId, userId: next.userId } },
+        where: { roomId_userId: { roomId, userId } },
         data: { role: 'HOST' },
       }),
     ]);
     this.realtime.toRoom(roomId, 'room:host_changed', {
-      hostUserId: next.userId,
+      hostUserId: userId,
       serverNow: Date.now(),
     });
-    return next.userId;
+  }
+
+  /**
+   * Empties a pinned room nobody is playing in and leaves it open for its
+   * players: every seat is free, the owner is the host again and what the last
+   * evening left behind (sides, a countdown, the call) is gone. False for a
+   * room that is not pinned. A match still running is left to the engine,
+   * whose pause timer ends it and opens the room again.
+   */
+  async rest(roomId: string): Promise<boolean> {
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: { pinnedById: true, status: true },
+    });
+    if (!room?.pinnedById || room.status === 'CLOSED') return false;
+    await this.prisma.$transaction([
+      this.prisma.roomMember.updateMany({
+        where: { roomId, leftAt: null },
+        data: { leftAt: new Date() },
+      }),
+      this.prisma.roomMember.updateMany({
+        where: { roomId, role: 'HOST' },
+        data: { role: 'PLAYER' },
+      }),
+      this.prisma.room.update({
+        where: { id: roomId },
+        data: {
+          hostUserId: room.pinnedById,
+          ...(!(await this.currentMatchId(roomId)) && { status: 'OPEN' }),
+        },
+      }),
+      // Nobody is left to answer them.
+      this.prisma.roomJoinRequest.updateMany({
+        where: { roomId, status: { in: ['PENDING', 'APPROVED'] } },
+        data: { status: 'EXPIRED' },
+      }),
+    ]);
+    await this.redis.client.del(
+      `room:${roomId}:connected`,
+      `room:${roomId}:empty-at`,
+      `room:${roomId}:teams`,
+      `room:${roomId}:team-info`,
+      `room:${roomId}:silenced`,
+      `room:${roomId}:rematch`,
+    );
+    void this.calls.close(roomId);
+    return true;
+  }
+
+  /**
+   * Pins the room to its host, who owns it from then on: it stays when everyone
+   * leaves, and everyone seated now keeps it on their home. Pinning it again
+   * only renames it.
+   */
+  async pin(
+    userId: string,
+    roomId: string,
+    title?: string,
+  ): Promise<RoomState> {
+    const room = await this.openRoom(roomId);
+    if (room.pinnedById && room.pinnedById !== userId)
+      throw new ForbiddenException(coded('NOT_ROOM_OWNER'));
+    if (!room.pinnedById && room.hostUserId !== userId)
+      throw new ForbiddenException(coded('NOT_HOST'));
+    // A 1v1 room is made for its one match and is over with it.
+    if (room.code.startsWith('SD') && room.title === 'Showdown')
+      throw new BadRequestException(
+        coded('BAD_REQUEST', undefined, {
+          details: ['a showdown room cannot be pinned'],
+        }),
+      );
+    const name = title === undefined ? room.title : roomTitle(title);
+    if (!room.pinnedById) {
+      const pinned = await this.prisma.room.count({
+        where: { pinnedById: userId, status: { not: 'CLOSED' } },
+      });
+      if (pinned >= PINNED_ROOMS_PER_OWNER)
+        throw new ConflictException(
+          coded('PINNED_ROOMS_LIMIT', { max: PINNED_ROOMS_PER_OWNER }),
+        );
+    }
+    const now = new Date();
+    const seated = await this.prisma.roomMember.findMany({
+      where: { roomId, leftAt: null },
+      orderBy: { joinedAt: 'asc' },
+      select: { userId: true },
+    });
+    const keepers = [
+      userId,
+      ...seated.map((m) => m.userId).filter((id) => id !== userId),
+    ].slice(0, PINNED_ROOM_KEEPERS);
+    await this.prisma.$transaction([
+      this.prisma.room.update({
+        where: { id: roomId },
+        data: {
+          title: name,
+          ...(!room.pinnedById && { pinnedById: userId, pinnedAt: now }),
+        },
+      }),
+      ...(room.pinnedById
+        ? []
+        : [
+            this.prisma.roomMember.updateMany({
+              where: { roomId, userId: { in: keepers } },
+              data: { keptAt: now },
+            }),
+          ]),
+    ]);
+    this.tellInfo(roomId, name, userId);
+    return this.state(roomId, userId);
+  }
+
+  /**
+   * The owner lets a pinned room go: it is an ordinary room again, on nobody's
+   * home but of those seated in it, and closes at once when nobody is.
+   */
+  async unpin(userId: string, roomId: string): Promise<{ closed: boolean }> {
+    const room = await this.openRoom(roomId);
+    if (!room.pinnedById) throw new ConflictException(coded('ROOM_NOT_PINNED'));
+    if (room.pinnedById !== userId)
+      throw new ForbiddenException(coded('NOT_ROOM_OWNER'));
+    const seated = await this.prisma.roomMember.count({
+      where: { roomId, leftAt: null },
+    });
+    if (!seated) {
+      await this.close(roomId);
+      return { closed: true };
+    }
+    await this.prisma.$transaction([
+      this.prisma.room.update({
+        where: { id: roomId },
+        data: { pinnedById: null, pinnedAt: null },
+      }),
+      this.prisma.roomMember.updateMany({
+        where: { roomId, keptAt: { not: null } },
+        data: { keptAt: null },
+      }),
+    ]);
+    this.tellInfo(roomId, room.title, null);
+    return { closed: false };
+  }
+
+  /**
+   * A player takes a pinned room off their home: they need its code to come
+   * back. Its owner has `unpin` for that.
+   */
+  async forget(userId: string, roomId: string): Promise<{ removed: true }> {
+    const room = await this.openRoom(roomId);
+    if (room.pinnedById === userId)
+      throw new BadRequestException(
+        coded('BAD_REQUEST', undefined, {
+          details: ['the owner unpins the room instead'],
+        }),
+      );
+    await this.prisma.roomMember.updateMany({
+      where: { roomId, userId },
+      data: { keptAt: null },
+    });
+    return { removed: true };
+  }
+
+  /** A pinned room is named by its owner, any other by its host. */
+  async rename(
+    userId: string,
+    roomId: string,
+    title: string,
+  ): Promise<{ title: string | null }> {
+    const room = await this.openRoom(roomId);
+    if (room.pinnedById && room.pinnedById !== userId)
+      throw new ForbiddenException(coded('NOT_ROOM_OWNER'));
+    if (!room.pinnedById && room.hostUserId !== userId)
+      throw new ForbiddenException(coded('NOT_HOST'));
+    const name = roomTitle(title);
+    await this.prisma.room.update({
+      where: { id: roomId },
+      data: { title: name },
+    });
+    this.tellInfo(roomId, name, room.pinnedById);
+    return { title: name };
+  }
+
+  /**
+   * «نادي الناس»: tells the players who keep a pinned room and are not in it
+   * that [userId] is there and wants to play. One call a room every
+   * `ROOM_CALL_ROOM_SEC`, and no player hears about the same room twice within
+   * `ROOM_CALL_PLAYER_SEC`. A call that reached nobody starts no wait.
+   */
+  async callPlayers(
+    userId: string,
+    roomId: string,
+  ): Promise<{ notified: number; away: number; nextCallAt: number | null }> {
+    const room = await this.openRoom(roomId);
+    if (!room.pinnedById) throw new ConflictException(coded('ROOM_NOT_PINNED'));
+    const rows = await this.prisma.roomMember.findMany({
+      where: { roomId, OR: [{ leftAt: null }, { keptAt: { not: null } }] },
+      select: { userId: true, leftAt: true, keptAt: true },
+    });
+    if (!rows.some((m) => m.userId === userId && m.leftAt === null))
+      throw new ForbiddenException(coded('JOIN_ROOM_FIRST'));
+    const roomKey = `room:${roomId}:called`;
+    const claimed = await this.redis.client.set(
+      roomKey,
+      '1',
+      'EX',
+      ROOM_CALL_ROOM_SEC,
+      'NX',
+    );
+    if (!claimed) {
+      const seconds = Math.max(1, await this.redis.client.ttl(roomKey));
+      throw new ConflictException(
+        coded('ROOM_CALL_COOLDOWN', {
+          minutes: Math.ceil(seconds / 60),
+          seconds,
+        }),
+      );
+    }
+    const [here, blocked, caller] = await Promise.all([
+      this.connectedSet(roomId),
+      this.blockedWith(userId),
+      this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { name: true },
+      }),
+    ]);
+    const away = rows
+      .filter((m) => m.keptAt !== null)
+      .map((m) => m.userId)
+      .filter((id) => id !== userId && !here.has(id) && !blocked.includes(id));
+    const told = await Promise.all(
+      away.map((id) => this.callOne(id, roomId, room, caller?.name)),
+    );
+    const notified = told.filter(Boolean).length;
+    if (!notified) await this.redis.client.del(roomKey);
+    return {
+      notified,
+      away: away.length,
+      nextCallAt: notified ? Date.now() + ROOM_CALL_ROOM_SEC * 1000 : null,
+    };
+  }
+
+  private async callOne(
+    userId: string,
+    roomId: string,
+    room: { code: string; title: string | null },
+    callerName?: string | null,
+  ): Promise<boolean> {
+    const key = `room:${roomId}:called:${userId}`;
+    const first = await this.redis.client.set(
+      key,
+      '1',
+      'EX',
+      ROOM_CALL_PLAYER_SEC,
+      'NX',
+    );
+    if (!first) return false;
+    const how = await this.push
+      .send(userId, {
+        kind: 'room_call',
+        vars: { name: callerName, room: room.title ?? room.code },
+        data: { roomId, roomCode: room.code },
+      })
+      .catch(() => 'skipped' as const);
+    if (how !== 'skipped') return true;
+    await this.redis.client.del(key);
+    return false;
+  }
+
+  /** Who may close the room: the owner of a pinned one, the host of another. */
+  async assertCanClose(userId: string, roomId: string) {
+    const room = await this.openRoom(roomId);
+    if (room.pinnedById) {
+      if (room.pinnedById !== userId)
+        throw new ForbiddenException(coded('NOT_ROOM_OWNER'));
+    } else if (room.hostUserId !== userId)
+      throw new ForbiddenException(coded('NOT_HOST'));
+  }
+
+  private async openRoom(roomId: string) {
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: {
+        code: true,
+        title: true,
+        status: true,
+        hostUserId: true,
+        pinnedById: true,
+      },
+    });
+    if (!room || room.status === 'CLOSED')
+      throw new NotFoundException(coded('ROOM_NOT_FOUND'));
+    return room;
+  }
+
+  private tellInfo(
+    roomId: string,
+    title: string | null,
+    ownerUserId: string | null,
+  ) {
+    this.realtime.toRoom(roomId, 'room:info_changed', {
+      title,
+      ownerUserId,
+      serverNow: Date.now(),
+    });
   }
 
   async assertHost(userId: string, roomId: string) {
@@ -965,6 +1411,7 @@ export class RoomService {
         status: true,
         settings: true,
         visibility: true,
+        pinnedById: true,
       },
     });
     if (!room || room.status === 'CLOSED')
@@ -1005,12 +1452,15 @@ export class RoomService {
   }
 
   async kick(hostId: string, roomId: string, userId: string) {
-    await this.assertHost(hostId, roomId);
+    const room = await this.assertHost(hostId, roomId);
     if (userId === hostId)
       throw new BadRequestException(coded('CANNOT_KICK_SELF'));
+    // Whoever runs a pinned room for now cannot put its owner out.
+    if (userId === room.pinnedById)
+      throw new ForbiddenException(coded('NOT_ROOM_OWNER'));
     await this.prisma.roomMember.updateMany({
       where: { roomId, userId, leftAt: null },
-      data: { leftAt: new Date() },
+      data: { leftAt: new Date(), keptAt: null },
     });
     // An approval would let them straight back in.
     await this.prisma.roomJoinRequest.updateMany({
@@ -1065,7 +1515,16 @@ export class RoomService {
   async close(roomId: string) {
     await this.prisma.room.update({
       where: { id: roomId },
-      data: { status: 'CLOSED', closedAt: new Date() },
+      data: {
+        status: 'CLOSED',
+        closedAt: new Date(),
+        pinnedById: null,
+        pinnedAt: null,
+      },
+    });
+    await this.prisma.roomMember.updateMany({
+      where: { roomId, keptAt: { not: null } },
+      data: { keptAt: null },
     });
     await this.prisma.roomJoinRequest.updateMany({
       where: { roomId, status: { in: ['PENDING', 'APPROVED'] } },
@@ -1092,6 +1551,8 @@ export class RoomService {
       where: { id: roomId, status: { not: 'CLOSED' } },
       data: { status, lastActivityAt: new Date() },
     });
+    // The owner of a pinned room who came in during the match runs it from here.
+    if (status === 'OPEN') await this.settleHost(roomId);
   }
 
   async publicRooms(lang?: string, cursor?: string, limit = 20) {
@@ -1099,6 +1560,7 @@ export class RoomService {
       where: {
         visibility: 'PUBLIC',
         status: { not: 'CLOSED' },
+        members: SEATED,
         ...(lang && { lang }),
       },
       orderBy: [{ lastActivityAt: 'desc' }, { id: 'asc' }],
@@ -1129,13 +1591,32 @@ export class RoomService {
     };
   }
 
+  /**
+   * The rooms I have a seat in and the pinned rooms I keep, pinned first. A
+   * pinned room can have nobody in it. One whose owner and I blocked one
+   * another is left out: its door is shut both ways.
+   */
   async myRooms(userId: string) {
+    const blocked = await this.blockedWith(userId);
     const rows = await this.prisma.roomMember.findMany({
-      where: { userId, leftAt: null, room: { status: { not: 'CLOSED' } } },
-      orderBy: { room: { lastActivityAt: 'desc' } },
+      where: {
+        userId,
+        OR: [{ leftAt: null }, { keptAt: { not: null } }],
+        room: {
+          status: { not: 'CLOSED' },
+          ...(blocked.length && {
+            OR: [{ pinnedById: null }, { pinnedById: { notIn: blocked } }],
+          }),
+        },
+      },
+      orderBy: [
+        { room: { pinnedAt: { sort: 'desc', nulls: 'last' } } },
+        { room: { lastActivityAt: 'desc' } },
+      ],
       take: 20,
       select: {
         role: true,
+        leftAt: true,
         room: {
           select: {
             id: true,
@@ -1145,17 +1626,36 @@ export class RoomService {
             status: true,
             visibility: true,
             hostUserId: true,
+            pinnedById: true,
             lastActivityAt: true,
             _count: { select: { members: { where: { leftAt: null } } } },
           },
         },
       },
     });
-    return rows.map((r) => ({
-      ...r.room,
-      members: r.room._count.members,
-      myRole: r.role,
+    const here = await this.connectedCounts(rows.map((r) => r.room.id));
+    return rows.map(({ role, leftAt, room: { pinnedById, ...room } }) => ({
+      ...room,
+      members: room._count.members,
+      myRole: role,
+      ownerUserId: pinnedById ?? null,
+      seated: leftAt === null,
+      connected: here.get(room.id) ?? 0,
     }));
+  }
+
+  /** Everyone the player and another blocked, whichever side did it. */
+  async blockedWith(userId: string): Promise<string[]> {
+    const rows = await this.prisma.friendship.findMany({
+      where: {
+        status: 'BLOCKED',
+        OR: [{ requesterId: userId }, { addresseeId: userId }],
+      },
+      select: { requesterId: true, addresseeId: true },
+    });
+    return rows.map((b) =>
+      b.requesterId === userId ? b.addresseeId : b.requesterId,
+    );
   }
 
   // ─── Home list and join requests ──────────────────────────────────
@@ -1169,21 +1669,13 @@ export class RoomService {
   async lobby(viewerId: string, lang?: string, cursor?: string, limit = 20) {
     if (!this.flags.isExplicitlyEnabled(ROOM_LOBBY_FLAG))
       throw new ForbiddenException(coded('ROOM_LOBBY_OFF'));
-    const blocks = await this.prisma.friendship.findMany({
-      where: {
-        status: 'BLOCKED',
-        OR: [{ requesterId: viewerId }, { addresseeId: viewerId }],
-      },
-      select: { requesterId: true, addresseeId: true },
-    });
-    const blocked = blocks.map((b) =>
-      b.requesterId === viewerId ? b.addresseeId : b.requesterId,
-    );
+    const blocked = await this.blockedWith(viewerId);
     const rows = await this.prisma.room.findMany({
       where: {
         status: { not: 'CLOSED' },
         OR: [{ visibility: 'PUBLIC' }, { visibility: 'PRIVATE', listed: true }],
         host: { isBanned: false },
+        members: SEATED,
         ...(blocked.length && { hostUserId: { notIn: blocked } }),
         ...(lang && { lang }),
       },

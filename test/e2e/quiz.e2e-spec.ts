@@ -972,7 +972,10 @@ describe('quiz (e2e)', () => {
       const minefield = await client(t, player).get(
         `/quizzes/${qid('classic-1')}/leaderboard?modeId=minefield`,
       );
-      expect(minefield.body.modeId).toBe(mode('minefield').id);
+      // Off the list of modes, and still a mode with its scores.
+      const { body: mode } = await client(t).get('/modes/minefield');
+      expect(mode.slug).toBe('minefield');
+      expect(minefield.body.modeId).toBe(mode.id);
       const country = await client(t, player).get(
         `/quizzes/${qid('classic-1')}/leaderboard?scope=country`,
       );

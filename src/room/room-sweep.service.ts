@@ -18,6 +18,10 @@ const SWEEP_PAGE = 200;
  * record that nobody is connected to it, and only while no member socket is in
  * it. The connected set is a record and the sockets are the truth: a room
  * closed under its players cannot be given back, so every doubt leaves it open.
+ *
+ * A pinned room is emptied the same way but never closed: its seats are freed
+ * and it waits for its players, and the sweep does not look at it again until
+ * somebody sits down.
  */
 @Injectable()
 export class RoomSweepService {
@@ -55,6 +59,7 @@ export class RoomSweepService {
         where: {
           status: { in: ['OPEN', 'IN_MATCH'] },
           lastActivityAt: { lt: new Date(cutoff) },
+          OR: [{ pinnedById: null }, { members: { some: { leftAt: null } } }],
           ...(after && { id: { gt: after } }),
         },
         orderBy: { id: 'asc' },
@@ -96,7 +101,9 @@ export class RoomSweepService {
         where: { roomId: room.id, status: 'RUNNING' },
         data: { status: 'ABORTED', endedAt: new Date() },
       });
+      await this.rooms.setCurrentMatch(room.id, null);
     }
+    if (await this.rooms.rest(room.id)) return false;
     await this.rooms.close(room.id);
     return true;
   }

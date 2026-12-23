@@ -4958,6 +4958,57 @@
         "tags": [
           "rooms"
         ]
+      },
+      "patch": {
+        "operationId": "RoomController_rename",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameRoomDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Rename a room (its host, or the owner of a pinned one)",
+        "tags": [
+          "rooms"
+        ]
       }
     },
     "/api/rooms/{id}/invites": {
@@ -5369,6 +5420,186 @@
             "bearer": []
           }
         ],
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/{id}/pin": {
+      "post": {
+        "operationId": "RoomController_pin",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PinRoomDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Host: pin the room, so it stays when everyone leaves and its players find it again",
+        "tags": [
+          "rooms"
+        ]
+      },
+      "delete": {
+        "operationId": "RoomController_unpin",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Owner: unpin the room; it closes when nobody is in it",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/{id}/pin/mine": {
+      "delete": {
+        "operationId": "RoomController_forget",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Take a pinned room off your home",
+        "tags": [
+          "rooms"
+        ]
+      }
+    },
+    "/api/rooms/{id}/call": {
+      "post": {
+        "operationId": "RoomController_call",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Tell the players of a pinned room that you are in it",
         "tags": [
           "rooms"
         ]
@@ -10899,6 +11130,14 @@
         "properties": {}
       },
       "StartMatchDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "RenameRoomDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "PinRoomDto": {
         "type": "object",
         "properties": {}
       },

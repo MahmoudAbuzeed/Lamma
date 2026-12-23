@@ -1538,6 +1538,28 @@ describe('AuthService', () => {
       );
     });
 
+    it("hands over another player's pinned room before it goes", async () => {
+      const { service, users, prisma } = setup();
+      users.insert({ id: 'u', email: 'u@test.local' });
+      prisma.room.findMany.mockResolvedValueOnce([
+        {
+          id: 'r1',
+          pinnedById: 'owner',
+          members: [
+            { userId: 'w', role: 'SPECTATOR' },
+            { userId: 'p', role: 'PLAYER' },
+          ],
+        },
+        { id: 'r2', pinnedById: 'owner', members: [] },
+      ]);
+      await service.deleteAccount('u');
+      expect(prisma.room.update.mock.calls.map((c: any) => c[0])).toEqual([
+        { where: { id: 'r1' }, data: { hostUserId: 'p' } },
+        { where: { id: 'r2' }, data: { hostUserId: 'owner' } },
+      ]);
+      expect(users.rows).toHaveLength(0);
+    });
+
     it('deletes a guest without a tombstone or mail', async () => {
       const { service, users, prisma, mail } = setup();
       users.insert({ id: 'g', email: 'guest+g@guest.invalid', isGuest: true });

@@ -41,6 +41,8 @@ const MAX_BYTES: Record<MediaKind, number> = {
 const AUDIO_CAP_MS = 15_000;
 const IMAGE_TIERS = [1600, 800] as const;
 const THUMB = 200;
+/** A picture's link: two hours, given out again for the first of them (`S3Driver.publicUrl`). */
+const LINK_TTL_SEC = 7200;
 
 export interface ProcessJob {
   assetId: string;
@@ -466,7 +468,7 @@ export class MediaService implements OnModuleInit {
     });
   }
 
-  async urlFor(key: string, expiresInSec = 3600): Promise<string> {
+  async urlFor(key: string, expiresInSec = LINK_TTL_SEC): Promise<string> {
     if (!this.storage) return '';
     return this.storage.publicUrl(key, expiresInSec);
   }

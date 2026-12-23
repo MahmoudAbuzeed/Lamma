@@ -821,6 +821,60 @@ describe('MatchEngine.advance routing', () => {
     });
   });
 
+  describe('an item with a picture', () => {
+    const intro = async (patch: Partial<ReturnType<typeof mcqDoc>>) => {
+      const k = makeEngine();
+      await seedMatch(k, {
+        doc: mcqDoc(2, patch),
+        phase: 'STARTING',
+        phaseSeq: 1,
+        itemIdx: -1,
+      });
+      await k.engine.advance('m1', 1);
+      const job = k.queue.add.mock.calls.find((c) => c[3]?.jobId === 'm1-2')!;
+      return { k, delay: job[3].delay as number };
+    };
+    const media = [
+      { id: 'pic', kind: 'image', assetId: 'a1' },
+      { id: 'other', kind: 'image', assetId: 'a2' },
+    ] as never;
+
+    it('waits longer for the picture, and only for its own', async () => {
+      const items = [
+        mcqItem(1, { mediaId: 'pic' }),
+        mcqItem(2, { mediaId: 'other' }),
+      ];
+      const { k, delay } = await intro({ media, items });
+      expect(delay).toBe(PHASE_MS.ROUND_INTRO_MEDIA);
+      const doc = k.media.manifestFor.mock.calls[0][0];
+      expect(doc.media.map((m: { id: string }) => m.id)).toEqual(['pic']);
+    });
+
+    it('sends the picture the regions are drawn on', async () => {
+      const { k, delay } = await intro({
+        media,
+        image: { mediaId: 'pic', width: 10, height: 10 },
+      });
+      expect(delay).toBe(PHASE_MS.ROUND_INTRO_MEDIA);
+      const doc = k.media.manifestFor.mock.calls[0][0];
+      expect(doc.media.map((m: { id: string }) => m.id)).toEqual(['pic']);
+    });
+
+    it('waits no longer for a picture box, whose pictures are rewards', async () => {
+      const { delay } = await intro({
+        media,
+        format: 'PICTURE_BOX',
+        items: [mcqItem(1, { mediaId: 'pic' }), mcqItem(2)],
+      });
+      expect(delay).toBe(PHASE_MS.ROUND_INTRO);
+    });
+
+    it('does not wait for a sound or a picture another item uses', async () => {
+      const { delay } = await intro({ media });
+      expect(delay).toBe(PHASE_MS.ROUND_INTRO);
+    });
+  });
+
   it('ROUND_INTRO → QUESTION records qStart/qSeq and schedules bots', async () => {
     const k = makeEngine();
     await seedMatch(k, {
@@ -3860,6 +3914,24 @@ describe('MatchEngine party table', () => {
       });
     });
 
+    it('typing chosen by the host reaches every player in the rules, and the call wins over the settings', async () => {
+      for (const [setting, call, expected] of [
+        ['typing', undefined, 'typing'],
+        [undefined, 'typing', 'typing'],
+        ['typing', 'choices', undefined],
+        [null, undefined, undefined],
+      ] as const) {
+        const k = makeEngine();
+        arrangeParty(k, { settings: { nextAnswerWay: setting } });
+        await k.engine.start('u1', 'room-1', {
+          quizId: 'quiz-1',
+          modeId: 'party',
+          answerWay: call,
+        });
+        expect(started(k).rules.answerWay).toBe(expected);
+      }
+    });
+
     it('the call wins over the settings and a count above the quiz plays it whole', async () => {
       const k = makeEngine();
       arrangeParty(k, {
@@ -3896,6 +3968,7 @@ describe('MatchEngine party table', () => {
       [{ itemSeconds: 500 }, 'itemSeconds must be an integer from 5 to 120'],
       [{ partyFlow: 'loud' }, 'partyFlow must be referee or table'],
       [{ hostPlays: 'yes' }, 'hostPlays must be a boolean'],
+      [{ answerWay: 'voice' }, 'answerWay must be choices or typing'],
     ])('refuses %j', async (opts: any, detail) => {
       const k = makeEngine();
       arrangeParty(k);
@@ -3921,7 +3994,11 @@ describe('MatchEngine party table', () => {
         arrangeStart(k, { doc: mcqDoc(8) });
         k.rooms.assertHost.mockResolvedValue({
           id: 'room-1',
-          settings: { nextItemCount: 2, nextItemSeconds: 60 },
+          settings: {
+            nextItemCount: 2,
+            nextItemSeconds: 60,
+            nextAnswerWay: 'typing',
+          },
         });
         await k.engine.start('u1', 'room-1', {
           quizId: 'quiz-1',
@@ -3929,6 +4006,7 @@ describe('MatchEngine party table', () => {
           kind,
         });
         const payload = started(k);
+        expect(payload.rules).not.toHaveProperty('answerWay');
         expect(payload.quiz.itemCount).toBe(kind === 'LIVE5' ? 5 : 8);
         expect(payload.itemTimeMs).toBe(10_000);
       }

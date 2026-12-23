@@ -5,6 +5,7 @@ import {
   Get,
   HttpCode,
   Param,
+  Patch,
   Post,
   Query,
   UseGuards,
@@ -17,7 +18,13 @@ import {
 } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { RoomService } from './room.service';
-import { CreateInviteDto, CreateRoomDto, StartMatchDto } from './dto/room.dto';
+import {
+  CreateInviteDto,
+  CreateRoomDto,
+  PinRoomDto,
+  RenameRoomDto,
+  StartMatchDto,
+} from './dto/room.dto';
 import { MatchEngine } from '../match/match.engine';
 import { PushService } from '../push/push.service';
 import { runInBackground } from '../common/utils/run-in-background';
@@ -195,6 +202,7 @@ export class RoomController {
       itemSeconds: dto.itemSeconds,
       partyFlow: dto.partyFlow,
       hostPlays: dto.hostPlays,
+      answerWay: dto.answerWay,
       targetScore: dto.targetScore,
       actSeconds: dto.actSeconds,
     });
@@ -209,8 +217,68 @@ export class RoomController {
   @UseGuards(JwtAuthGuard)
   @Post('rooms/:id/close')
   async close(@CurrentUser('id') userId: string, @Param('id') id: string) {
-    await this.rooms.assertHost(userId, id);
+    await this.rooms.assertCanClose(userId, id);
     return this.rooms.close(id);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Patch('rooms/:id')
+  @ApiOperation({
+    summary: 'Rename a room (its host, or the owner of a pinned one)',
+  })
+  rename(
+    @CurrentUser('id') userId: string,
+    @Param('id') id: string,
+    @Body() dto: RenameRoomDto,
+  ) {
+    return this.rooms.rename(userId, id, dto.title);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Post('rooms/:id/pin')
+  @HttpCode(200)
+  @ApiOperation({
+    summary:
+      'Host: pin the room, so it stays when everyone leaves and its players find it again',
+  })
+  pin(
+    @CurrentUser('id') userId: string,
+    @Param('id') id: string,
+    @Body() dto: PinRoomDto,
+  ) {
+    return this.rooms.pin(userId, id, dto.title);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Delete('rooms/:id/pin')
+  @ApiOperation({
+    summary: 'Owner: unpin the room; it closes when nobody is in it',
+  })
+  unpin(@CurrentUser('id') userId: string, @Param('id') id: string) {
+    return this.rooms.unpin(userId, id);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Delete('rooms/:id/pin/mine')
+  @ApiOperation({ summary: 'Take a pinned room off your home' })
+  forget(@CurrentUser('id') userId: string, @Param('id') id: string) {
+    return this.rooms.forget(userId, id);
+  }
+
+  @ApiBearerAuth('bearer')
+  @UseGuards(JwtAuthGuard)
+  @Throttle({ long: { limit: 10, ttl: 3_600_000 } })
+  @Post('rooms/:id/call')
+  @HttpCode(200)
+  @ApiOperation({
+    summary: 'Tell the players of a pinned room that you are in it',
+  })
+  call(@CurrentUser('id') userId: string, @Param('id') id: string) {
+    return this.rooms.callPlayers(userId, id);
   }
 
   @ApiBearerAuth('bearer')

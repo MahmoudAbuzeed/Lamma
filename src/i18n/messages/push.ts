@@ -20,6 +20,16 @@ export const push = defineMessages({
     ar: 'تعال والعب معه',
     en: 'Come play with them',
   },
+  'room_call.title': {
+    'ar-EG': '{name} مستنيك في {room}',
+    ar: '{name} ينتظرك في {room}',
+    en: '{name} is waiting in {room}',
+  },
+  'room_call.body': {
+    'ar-EG': 'عايز يلعب دلوقتي. ادخل على طول.',
+    ar: 'يريد اللعب الآن. ادخل مباشرة.',
+    en: 'They want to play now. Tap to join.',
+  },
   'friend_request.title': {
     'ar-EG': '{name} عايز يصاحبك',
     ar: '{name} يريد إضافتك صديقًا',

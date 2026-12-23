@@ -207,6 +207,16 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [x] The app (`../Lamma-flutter`, contracts vendored at 0.40.0): the record with one player (`/head-to-head/:userId`: the score, its games, the reset asked, agreed, declined or taken back, live over `social:head_to_head_reset`) and everyone a player has a score with (`/head-to-head`), opened from a friend's row, the room player sheet and the two notifications
 - [ ] Known limits: in a user-made mode where teammates answer alone, two players on different teams are compared by their own points, not by which team won; the admin pages show nothing of a pair's record or its resets; a reset cannot be undone (the matches stay, so support can read the old record by hand)
 
+## 26. Tester round of December 2026 (2026-12-23, contracts 0.41.0)
+
+- [x] Pinned rooms: `Room.pinnedById` / `pinnedAt` and `RoomMember.keptAt` (migration `pinned_rooms`); `RoomService.pin`, `unpin`, `forget`, `rename`, `callPlayers`; `rest` empties a pinned room everyone left where another room closes (`migrateHost`, `RoomSweepService`), and `settleHost` gives it back to its owner; an owner deleting their account lets their rooms go
+- [x] «نادي الناس»: `POST /rooms/:id/call`, the push kind `room_call`, one call a room every 10 minutes and one a player every 30 (Redis keys `room:{id}:called`, `room:{id}:called:{userId}`)
+- [x] One answer way for a match: `answerWay` (`src/match/start-options.ts`), `settings.nextAnswerWay`, `rules.answerWay`
+- [x] `GET /modes` without the modes that repeat another (`UNLISTED_MODE_SLUGS`); they still play by id or slug
+- [x] Pictures: `ROUND_INTRO` up to 8 s for an item with media (`PHASE_MS.ROUND_INTRO_MEDIA`), and a signed link is given out again for half its life, so a phone finds the picture it already has
+- [x] Ten premium packs of their own topics, each written with sources and answered by a second reader who did not see the key
+- [ ] Known limits: a pinned room is not pinned to a list the player orders; the call is a push and says nothing to a player with notifications off; the modes left out of the list are still in the database
+
 ## Local environment note (2026-11-03, later)
 - Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke passed against it before the smokes were replaced by the e2e suite (section 12). Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
 - Rate limits key by user for a verified access token and by IP otherwise (`UserThrottlerGuard` verifies the bearer itself because it runs before `JwtAuthGuard`).

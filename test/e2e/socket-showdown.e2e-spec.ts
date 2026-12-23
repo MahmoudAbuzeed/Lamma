@@ -3,6 +3,7 @@ import { createTestApp, TestApp } from '../kit/app';
 import { Actor, asAdmin, client, setFlags, signUp } from '../kit/actors';
 import { connect, GameClient } from '../kit/socket';
 import {
+  eventsOf,
   fastPhases,
   fixtureQuiz,
   playMatch,
@@ -183,6 +184,11 @@ describe('socket showdown (e2e)', () => {
         playMatch(t, ac, pending.matchId, { delayMs: 150 }),
         playMatch(t, bc, pending.matchId, { delayMs: 150 }),
       ]);
+      // Both are asked every question, whoever answers first.
+      for (const c of [ac, bc])
+        expect(
+          eventsOf(c, 'match:item', pending.matchId).map((e) => e.itemIdx),
+        ).toEqual([0, 1, 2]);
       expect(ra.podium.standings).toHaveLength(2);
       expect(rb.podium.matchId).toBe(pending.matchId);
       // First right answer takes the item; the other is beaten (or, when
@@ -216,6 +222,42 @@ describe('socket showdown (e2e)', () => {
         false,
       );
     }, 60_000);
+  });
+
+  describe('a player who drops out for a moment', () => {
+    it('joins the room again and gets the rest of the questions', async () => {
+      const quiz = await fixtureQuiz(t, 'mcq-3');
+      const [a, b] = await users(2);
+      const [ac, bc] = [await conn(a), await conn(b)];
+      for (const c of [ac, bc])
+        await c.emit('showdown:queue', { lang: 'ar-EG', quizId: quiz.id });
+      const { roomId } = await ac.waitFor('showdown:matched');
+      const { matchId } = await ac.waitFor(
+        'match:pending',
+        (e) => e.roomId === roomId,
+      );
+      for (const c of [ac, bc]) await c.emit('room:join', { roomId });
+      let back: GameClient | undefined;
+      const [, rb] = await Promise.all([
+        playMatch(t, ac, matchId, { delayMs: 300, answer: () => null }),
+        playMatch(t, bc, matchId, {
+          delayMs: 300,
+          onQuestion: async (idx, c) => {
+            if (idx !== 0 || back) return;
+            c.close();
+            back = await conn(b);
+            const joined = await back.emit('room:join', { roomId });
+            expect(joined.match).toMatchObject({ matchId });
+            return back;
+          },
+        }),
+      ]);
+      expect(rb.client).toBe(back);
+      const asked = eventsOf(back!, 'match:item', matchId).map(
+        (e) => e.itemIdx,
+      );
+      expect(asked).toEqual(quiz.doc.items.slice(1).map((_, i) => i + 1));
+    }, 120_000);
   });
 
   describe('bot fallback', () => {

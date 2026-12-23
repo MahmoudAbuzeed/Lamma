@@ -2,11 +2,7 @@ import { createTestApp, resetThrottles, TestApp } from '../kit/app';
 import { Actor, asAdmin, client, setFlags, signUp } from '../kit/actors';
 import { expectCode, publishQuiz } from '../kit/content';
 import { JsonSchemaService } from '../../src/common/schema/json-schema.service';
-import {
-  AFLAM_MODE_SLUG,
-  OFFICIAL_MODES,
-  TEAMS_MODE_SLUG,
-} from '../../src/mode/mode-rules';
+import { UNLISTED_MODE_SLUGS } from '../../src/mode/mode-rules';
 
 export const COVERS = [
   'GET /modes',
@@ -68,24 +64,34 @@ describe('modes (e2e)', () => {
     });
 
   describe('GET /modes', () => {
-    it('lists every official mode first, all valid against the schema', async () => {
+    it('lists the official modes to pick from first, all valid against the schema', async () => {
       const res = await client(t).get('/modes');
       expect(res.status).toBe(200);
       const rows = res.body as Array<Record<string, any>>;
       rows.forEach(expectMode);
       const officialSlugs = rows.filter((m) => m.isOfficial).map((m) => m.slug);
-      // Aflam and Teams are listed only while their flags are on, and both are seeded off.
-      expect(officialSlugs.sort()).toEqual(
-        OFFICIAL_MODES.map((m) => m.slug)
-          .filter(
-            (slug) => slug !== AFLAM_MODE_SLUG && slug !== TEAMS_MODE_SLUG,
-          )
-          .sort(),
-      );
+      // Aflam is listed only while its flag is on, and it is seeded off.
+      expect(officialSlugs.sort()).toEqual([
+        'buzzer',
+        'classic',
+        'party',
+        'speed-run',
+        'sudden-death',
+        'trivia-bingo',
+        'wager-party',
+      ]);
       const firstUser = rows.findIndex((m) => !m.isOfficial);
       if (firstUser >= 0)
         expect(rows.slice(firstUser).every((m) => !m.isOfficial)).toBe(true);
       expect(rows.every((m) => m.status === 'PUBLISHED')).toBe(true);
+    });
+
+    it('still answers for a mode the list leaves out', async () => {
+      for (const slug of UNLISTED_MODE_SLUGS) {
+        const res = await client(t).get(`/modes/${slug}`);
+        expect([slug, res.status]).toEqual([slug, 200]);
+        expect(res.body.slug).toBe(slug);
+      }
     });
 
     it('GET /game/modes answers the same catalog', async () => {

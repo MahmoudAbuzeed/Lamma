@@ -48,6 +48,23 @@ const code = async (p: Promise<unknown>) => {
 
 describe('ModeService', () => {
   describe('list', () => {
+    // One of each kind to pick from: the twins stay playable by slug, off the list.
+    const listed = [
+      { slug: null },
+      {
+        slug: {
+          notIn: [
+            'minefield',
+            'forced-order',
+            'random-order',
+            'live-5',
+            'showdown',
+            'teams',
+          ],
+        },
+      },
+    ];
+
     it('returns published modes, official first, filtered by format', async () => {
       const { service, prisma } = setup();
       prisma.mode.findMany.mockResolvedValue([]);
@@ -55,6 +72,7 @@ describe('ModeService', () => {
       const args = prisma.mode.findMany.mock.calls[0][0];
       expect(args.where).toEqual({
         status: 'PUBLISHED',
+        OR: listed,
         applicableFormats: { has: 'MAP' },
       });
       expect(args.orderBy[0]).toEqual({ isOfficial: 'desc' });
@@ -67,6 +85,7 @@ describe('ModeService', () => {
       await service.list();
       expect(prisma.mode.findMany.mock.calls[0][0].where).toEqual({
         status: 'PUBLISHED',
+        OR: listed,
       });
     });
 

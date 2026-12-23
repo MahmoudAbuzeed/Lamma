@@ -821,7 +821,8 @@ describe('socket match (e2e)', () => {
       const [s1, s2] = await Promise.all([signUp(t), signUp(t)]);
       const room = await openRoom(t, s1, [s2]);
       const [p1, p2] = room.clients;
-      const restoreIntro = phaseTime('ROUND_INTRO', 10_000);
+      // The question has a picture, so its intro may take the longer wait.
+      const restoreIntro = phaseTime('ROUND_INTRO_MEDIA', 10_000);
       try {
         const started = await p1.emit('room:start', {
           roomId: room.roomId,

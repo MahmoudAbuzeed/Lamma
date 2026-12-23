@@ -1,4 +1,4 @@
-import type { ModeRules, PartyFlow } from '../mode/mode-rules';
+import type { AnswerWay, ModeRules, PartyFlow } from '../mode/mode-rules';
 
 /** What a host may choose for one match on top of the quiz, the mode and the level. */
 export interface StartOptions {
@@ -8,11 +8,13 @@ export interface StartOptions {
   itemSeconds?: number | null;
   partyFlow?: PartyFlow | null;
   hostPlays?: boolean | null;
+  answerWay?: AnswerWay | null;
 }
 
 export const ITEM_COUNT_RANGE = { min: 1, max: 100 } as const;
 export const ITEM_SECONDS_RANGE = { min: 5, max: 120 } as const;
 export const PARTY_FLOWS: readonly PartyFlow[] = ['referee', 'table'];
+export const ANSWER_WAYS: readonly AnswerWay[] = ['choices', 'typing'];
 
 /** Above this many players the table flow shows who answered, not what. */
 export const PEER_FEED_MAX_PLAYERS = 12;
@@ -40,6 +42,8 @@ export function startOptionErrors(o: StartOptions): string[] {
     errors.push('partyFlow must be referee or table');
   if (o.hostPlays != null && typeof o.hostPlays !== 'boolean')
     errors.push('hostPlays must be a boolean');
+  if (o.answerWay != null && !ANSWER_WAYS.includes(o.answerWay))
+    errors.push('answerWay must be choices or typing');
   return errors;
 }
 
@@ -47,9 +51,17 @@ export function startOptionErrors(o: StartOptions): string[] {
  * The rules one match plays by. Explicit seconds replace whatever the level
  * made of the mode's timer; the party keys only reach party modes, and a
  * `referee` flow is stored as no key at all, so a match that opts into nothing
- * keeps the mode's rules unchanged.
+ * keeps the mode's rules unchanged. The same goes for `choices`, the answer
+ * way everyone had before; a Bingo card is tapped, so typing never reaches it.
  */
-export function withStartOptions(rules: ModeRules, o: StartOptions): ModeRules {
+export function withStartOptions(base: ModeRules, o: StartOptions): ModeRules {
+  const { answerWay: stored, ...plain } = base;
+  const typing = o.answerWay === 'typing' && !base.bingo.enabled;
+  const rules: ModeRules = typing
+    ? { ...plain, answerWay: 'typing' }
+    : stored
+      ? plain
+      : base;
   const seconds =
     o.itemSeconds != null && rules.timer.kind === 'perItem'
       ? o.itemSeconds

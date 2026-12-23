@@ -40,12 +40,14 @@ describe('startOptionErrors', () => {
         itemSeconds: 4,
         partyFlow: 'loud' as never,
         hostPlays: 1 as never,
+        answerWay: 'voice' as never,
       }),
     ).toEqual([
       'itemCount must be an integer from 1 to 100',
       'itemSeconds must be an integer from 5 to 120',
       'partyFlow must be referee or table',
       'hostPlays must be a boolean',
+      'answerWay must be choices or typing',
     ]);
     expect(startOptionErrors({ itemCount: '5' as never })).toHaveLength(1);
     expect(startOptionErrors({ itemSeconds: 12.5 })).toHaveLength(1);
@@ -108,6 +110,29 @@ describe('withStartOptions', () => {
     );
   });
 
+  it('typing is written into the rules, and choices leave them as they were', () => {
+    const classic = mergeRules();
+    expect(withStartOptions(classic, { answerWay: 'typing' }).answerWay).toBe(
+      'typing',
+    );
+    expect(withStartOptions(PARTY, { answerWay: 'typing' }).answerWay).toBe(
+      'typing',
+    );
+    expect(withStartOptions(classic, { answerWay: 'choices' })).toBe(classic);
+    expect(withStartOptions(classic, { answerWay: null })).toBe(classic);
+    // A rematch starts from the mode, so an old way never sticks.
+    expect(
+      withStartOptions({ ...classic, answerWay: 'typing' }, {}),
+    ).not.toHaveProperty('answerWay');
+  });
+
+  it('a Bingo card is tapped, so typing never reaches it', () => {
+    const bingo = mergeRules({ bingo: { enabled: true, size: 4 } });
+    expect(withStartOptions(bingo, { answerWay: 'typing' })).not.toHaveProperty(
+      'answerWay',
+    );
+  });
+
   it('every official mode with any option still passes the rules schema', () => {
     const schema = new JsonSchemaService();
     for (const mode of OFFICIAL_MODES) {
@@ -115,6 +140,7 @@ describe('withStartOptions', () => {
         itemSeconds: 60,
         partyFlow: 'table',
         hostPlays: true,
+        answerWay: 'typing',
       });
       expect(schema.validate('mode-rules', r)).toEqual([]);
     }

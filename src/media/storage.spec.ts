@@ -1,3 +1,4 @@
+import type { S3Client } from '@aws-sdk/client-s3';
 import { createHmac } from 'crypto';
 import { mkdtempSync, rmSync, statSync } from 'fs';
 import { readFile } from 'fs/promises';
@@ -204,6 +205,46 @@ describe('S3Driver', () => {
     expect(url).toContain('/b/a/b.webp');
     expect(url).toContain('X-Amz-Signature=');
     expect(url).toContain('X-Amz-Expires=60');
+  });
+
+  it('gives the same signed link again for half its life, then a new one', async () => {
+    const s3 = new S3Driver(cfg);
+    const now = Date.now();
+    jest.useFakeTimers({ now, doNotFake: ['nextTick', 'setImmediate'] });
+    try {
+      const first = await s3.publicUrl('a/b.webp', 60);
+      jest.setSystemTime(now + 29_000);
+      expect(await s3.publicUrl('a/b.webp', 60)).toBe(first);
+      expect(await s3.publicUrl('a/c.webp', 60)).not.toBe(first);
+      jest.setSystemTime(now + 31_000);
+      expect(await s3.publicUrl('a/b.webp', 60)).not.toBe(first);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('keeps no link past the credentials that signed it', async () => {
+    const s3 = new S3Driver(cfg);
+    const now = Date.now();
+    jest.useFakeTimers({ now, doNotFake: ['nextTick', 'setImmediate'] });
+    try {
+      // A task role's credentials with 20 s left: the link lives 20 s, so it is reused for 10.
+      const client = (s3 as unknown as { client: S3Client }).client;
+      client.config.credentials = () =>
+        Promise.resolve({
+          accessKeyId: 'ASIA',
+          secretAccessKey: 'secret',
+          sessionToken: 'token',
+          expiration: new Date(now + 20_000),
+        });
+      const first = await s3.publicUrl('a/b.webp', 3600);
+      jest.setSystemTime(now + 9_000);
+      expect(await s3.publicUrl('a/b.webp', 3600)).toBe(first);
+      jest.setSystemTime(now + 11_000);
+      expect(await s3.publicUrl('a/b.webp', 3600)).not.toBe(first);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('presigns a PUT with the content type header', async () => {

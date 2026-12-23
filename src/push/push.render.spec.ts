@@ -1,5 +1,19 @@
 import { renderPush } from './push.render';
 
+describe('room_call', () => {
+  it("names the player and the room, in the reader's language", () => {
+    const msg = {
+      kind: 'room_call' as const,
+      vars: { name: 'منى', room: 'القعدة' },
+    };
+    expect(renderPush('ar-EG', msg)).toEqual({
+      title: 'منى مستنيك في القعدة',
+      body: 'عايز يلعب دلوقتي. ادخل على طول.',
+    });
+    expect(renderPush('en', msg).title).toBe('منى is waiting in القعدة');
+  });
+});
+
 describe('renderPush', () => {
   it('renders the kind in the recipient locale with the sender name', () => {
     expect(

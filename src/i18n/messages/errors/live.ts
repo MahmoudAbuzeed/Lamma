@@ -137,6 +137,26 @@ export const liveErrors = defineMessages({
     ar: 'تعذّر إنشاء رمز للغرفة، حاول مجددًا.',
     en: 'Could not allocate a room code.',
   },
+  PINNED_ROOMS_LIMIT: {
+    'ar-EG': 'تقدر تثبّت {max} رومات بس. شيل واحد الأول.',
+    ar: 'يمكنك تثبيت {max} غرف فقط. أزل تثبيت غرفة أولًا.',
+    en: 'You can pin {max} rooms. Unpin one first.',
+  },
+  ROOM_NOT_PINNED: {
+    'ar-EG': 'الروم ده مش متثبّت.',
+    ar: 'هذه الغرفة غير مثبّتة.',
+    en: 'This room is not pinned.',
+  },
+  NOT_ROOM_OWNER: {
+    'ar-EG': 'صاحب الروم بس هو اللي يقدر يعمل كده.',
+    ar: 'صاحب الغرفة وحده يستطيع فعل ذلك.',
+    en: 'Only the owner of the room can do that.',
+  },
+  ROOM_CALL_COOLDOWN: {
+    'ar-EG': 'لسه منادي على الناس من شوية. جرّب تاني بعد {minutes} دقيقة.',
+    ar: 'نوديَ على الجميع قبل قليل. حاول مجددًا بعد {minutes} دقيقة.',
+    en: 'Everyone was called a moment ago. Try again in {minutes} min.',
+  },
   CANNOT_KICK_SELF: {
     'ar-EG': 'عشان تخرج من الروم بتاعك استخدم "خروج".',
     ar: 'لمغادرة غرفتك استخدم "مغادرة".',

@@ -1248,6 +1248,44 @@ export class AuthService {
   }
 
   /**
+   * A room is deleted with its host. Someone running another player's pinned
+   * room while its owner is away must not take it along: the next player in it
+   * takes over, or the owner when nobody is.
+   */
+  private async leavePinnedRooms(userId: string) {
+    const rooms = await this.prisma.room.findMany({
+      where: {
+        hostUserId: userId,
+        pinnedById: { not: null },
+        NOT: { pinnedById: userId },
+      },
+      select: {
+        id: true,
+        pinnedById: true,
+        members: {
+          where: { leftAt: null, userId: { not: userId } },
+          orderBy: { joinedAt: 'asc' },
+          select: { userId: true, role: true },
+        },
+      },
+    });
+    for (const room of rooms ?? []) {
+      const next =
+        room.members.find((m) => m.role !== 'SPECTATOR') ?? room.members[0];
+      await this.prisma.$transaction([
+        this.prisma.room.update({
+          where: { id: room.id },
+          data: { hostUserId: next?.userId ?? room.pinnedById! },
+        }),
+        this.prisma.roomMember.updateMany({
+          where: { roomId: room.id, userId: next?.userId ?? '' },
+          data: { role: 'HOST' },
+        }),
+      ]);
+    }
+  }
+
+  /**
    * `apple` is what became of the account's Sign in with Apple, decided
    * before this is called (`AppleAccountService.revokeForDeletion`).
    */
@@ -1288,6 +1326,7 @@ export class AuthService {
       });
     }
 
+    await this.leavePinnedRooms(userId);
     await this.prisma.user.delete({ where: { id: userId } });
 
     runInBackground(

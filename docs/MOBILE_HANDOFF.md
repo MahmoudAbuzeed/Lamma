@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.40.0
+# Lamma mobile handoff (Flutter) — v0.41.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.40.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.41.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -489,7 +489,7 @@ Route index (request bodies in `contracts/openapi.json`, response shapes in the 
 | AI packs | `POST packs/ai`, `GET packs/ai/mine`, `GET packs/ai/:id`, `POST packs/ai/:id/feedback` |
 | Studio | `GET/POST studio/quizzes`, `GET/DELETE studio/quizzes/:id`, `PUT …/draft`, `POST …/publish`, `POST …/ai-draft`, `GET …/analytics`, `GET/POST …/collaborators`, `DELETE …/collaborators/:userId`, `GET …/versions`, `GET …/versions/:n`, `POST …/versions/:n/restore`; `POST studio/imports/parse`, `imports/document`, `imports/photo`, `imports/voice`; `POST studio/aliases`, `studio/grid/slots`, `studio/grid/clues`, `studio/images/:mediaId/suggest`; `GET studio/voices`, `POST studio/tts` |
 | Media | `POST media/presign`, `media/:id/complete`; `GET/DELETE media/:id`; `GET media/:id/avatar` |
-| Rooms and matches | `POST rooms`, `GET rooms/mine`, `rooms/public`, `rooms/lobby`, `rooms/code/:code`, `rooms/:id`; `POST rooms/:id/invites`, `rooms/:id/start`, `rooms/:id/close`; `POST rooms/:id/requests`, `DELETE rooms/:id/requests/mine`, `GET rooms/:id/requests`, `POST rooms/:id/requests/:requestId/approve`, `…/reject` (section 8.3); `GET invites/:code`; `GET matches/:id`; `POST rooms/:id/livekit/token`, `rooms/:id/livekit/mute`, `rooms/:id/livekit/kick` |
+| Rooms and matches | `POST rooms`, `GET rooms/mine`, `rooms/public`, `rooms/lobby`, `rooms/code/:code`, `rooms/:id`; `PATCH rooms/:id`; `POST rooms/:id/invites`, `rooms/:id/start`, `rooms/:id/close`; `POST rooms/:id/pin`, `DELETE rooms/:id/pin`, `DELETE rooms/:id/pin/mine`, `POST rooms/:id/call`; `POST rooms/:id/requests`, `DELETE rooms/:id/requests/mine`, `GET rooms/:id/requests`, `POST rooms/:id/requests/:requestId/approve`, `…/reject` (section 8.3); `GET invites/:code`; `GET matches/:id`; `POST rooms/:id/livekit/token`, `rooms/:id/livekit/mute`, `rooms/:id/livekit/kick` |
 | Social and push | `GET social/friends`, `DELETE social/friends/:userId`, `GET/POST social/requests`, `POST social/requests/:id/accept`, `…/decline`, `GET social/blocked`, `POST/DELETE social/block/:userId`, `GET social/users`, `social/presence`, `POST social/invite-link`, `social/invite-link/:code/accept`; `GET social/head-to-head`, `social/head-to-head/:userId`, `social/head-to-head/:userId/games`, `POST/DELETE social/head-to-head/:userId/reset` (section 12.2); `POST push/devices`, `DELETE push/devices/:token` |
 | Gamification | `GET me/progress`, `me/streak`, `me/badges`, `leagues/me`, `POST leagues/preference`, `GET daily` |
 | Curation (curators, editors) | `GET curation/me`, `curation/queue`, `POST curation/quizzes/:id/pick`, `DELETE curation/quizzes/:id/pick/:type`, `POST curation/apply` |
@@ -820,7 +820,10 @@ createdAt, updatedAt }`, where `rules` is the full rules object with every defau
 `GET /api/modes/:idOrSlug` returns one. Official modes return `name` and `description` in your
 locale; user-made modes come back as written. Only published modes can be fetched or played: a
 draft (created with `publish: false`) is visible in `GET /api/modes/mine` only, and anywhere else
-its id answers 404 `MODE_NOT_FOUND`. Official slugs:
+its id answers 404 `MODE_NOT_FOUND`. The list leaves out the modes nobody has to choose between
+(0.41.0): `minefield`, `forced-order`, `random-order`, `live-5`, `showdown` (the 1v1 picks it by
+itself) and `teams`; each still plays, and `GET /api/modes/:idOrSlug` still returns it. Official
+slugs:
 `classic`, `minefield`, `forced-order`, `random-order`, `sudden-death`, `speed-run`,
 `wager-party`, `buzzer`, `live-5`, `showdown`, `trivia-bingo`, `party`, and `aflam` and `teams`
 while their flags are on. Rules schema: `contracts/schemas/mode-rules.schema.json`.
@@ -923,7 +926,7 @@ Rooms:
   preview `nextQuizId` / `nextModeId` / `nextDifficulty` (nullable; what the host intends to start, shown
   to everyone through `room:settings_changed`; `room:start` still names the quiz and mode;
   `nextDifficulty` is `EASY | MEDIUM | HARD | RANDOM`), and the start options of the next match
-  `nextItemCount` / `nextItemSeconds` / `nextPartyFlow` / `nextHostPlays` (nullable; described with
+  `nextItemCount` / `nextItemSeconds` / `nextPartyFlow` / `nextHostPlays` / `nextAnswerWay` (nullable; described with
   `room:start` below), and for Aflam `nextTargetScore` (3–30) / `nextActSeconds` (30–300)
   (nullable; section 8.1)
   (`contracts/schemas/room-settings.schema.json`).
@@ -934,7 +937,7 @@ Rooms:
   (100 by default); show such a room as having no limit and expect late arrivals as spectators.
 - Host-only: `room:settings { roomId, patch }`, `room:kick`, `room:promote { userId, role }`
   (works mid-match: the player joins the running match and scores from the current item on;
-  listen for `match:player_joined` or `match:role_changed`), `room:start { roomId, quizId, modeId, kind?, difficulty?, itemCount?, itemSeconds?, partyFlow?, hostPlays? }`
+  listen for `match:player_joined` or `match:role_changed`), `room:start { roomId, quizId, modeId, kind?, difficulty?, itemCount?, itemSeconds?, partyFlow?, hostPlays?, answerWay? }`
   (`kind: 'LIVE5'` picks five random items and always plays the `live-5` mode, whatever `modeId`
   says; `difficulty` falls back to `settings.nextDifficulty`, then `MEDIUM`, and `RANDOM` is drawn at
   the start; the start options are below). Everyone: `room:leave`, `room:ping { rtt }` (the server credits half your RTT, at most
@@ -946,8 +949,9 @@ Rooms:
   or the quiz shuffles (a count above the quiz plays it whole; Trivia Bingo always plays the whole
   quiz); `itemSeconds` (5–120) replaces the seconds of a per-item timer and is ignored by the other
   timers; `partyFlow: 'referee' | 'table'` and `hostPlays` choose how a party mode is paced and
-  whether the host answers, and are ignored by other modes. Send them on `room:start`, or store
-  them in the room settings as `nextItemCount`, `nextItemSeconds`, `nextPartyFlow`, `nextHostPlays`
+  whether the host answers, and are ignored by other modes; `answerWay: 'choices' | 'typing'`
+  (0.41.0) is how everyone answers the choice questions of the match. Send them on `room:start`, or store
+  them in the room settings as `nextItemCount`, `nextItemSeconds`, `nextPartyFlow`, `nextHostPlays`, `nextAnswerWay`
   (each nullable; `room:start` without the option reads the setting): the lobby then shows
   everyone what will be played, and an auto-rematch plays the same game again. The effective
   values come back in `match:started` (`quiz.itemCount`, `itemTimeMs`, `rules`); read them from
@@ -977,7 +981,39 @@ Rooms:
 - Synonyms accepted for other clients (keep sending the names above): `match:sync` =
   `match:resync`, `match:ping` = `room:ping`, a flat `room:settings { roomId?, …patch keys }` with
   `modeId` / `quizId` read as `nextModeId` / `nextQuizId`, and `GET /api/game/modes` = `GET /api/modes`.
+- Typing for the whole game (0.41.0): when `rules.answerWay` of the match is `typing`, show a text
+  field and no choices for every question whose choices are all words, match the text to a choice
+  on the device, and send that choice's `optionId`; text that names none is sent as it is and is a
+  miss. Say which way was picked before the start: nobody changes it during the match. A question
+  of pictures, a map or an order is answered as ever, and so are Trivia Bingo and Showdown.
 - Public lobby: `GET /api/rooms/public?lang=`; mine: `GET /api/rooms/mine`; close: `POST /api/rooms/:id/close`.
+- **Pinned rooms** (0.41.0). A room its host pins stays, with its name, when everyone leaves.
+  `RoomState.room.ownerUserId` names its owner and is null for any other room; a rename, a pin and
+  an unpin reach the room as `room:info_changed { title, ownerUserId }`.
+  - `POST /api/rooms/:id/pin { title? }` → `RoomState`: from the host, who becomes the owner (the
+    owner sending it again renames). A player owns at most 3 (409 `PINNED_ROOMS_LIMIT`,
+    `params.max`). A Showdown room cannot be pinned.
+  - Everyone seated when it is pinned, and everyone who joins later, keeps it (30 players at
+    most): it is in their `GET /api/rooms/mine` and `room:join { roomId }` takes them in with no
+    code or invite. `DELETE /api/rooms/:id/pin/mine` takes it off a player's list; they need the
+    code to come back.
+  - `GET /api/rooms/mine` puts pinned rooms first. Beside the usual fields an item has
+    `ownerUserId`, `seated` (I hold a seat now: false for a pinned room I am out of) and
+    `connected` (players in it now, 0 for an empty one).
+  - Its owner is the host whenever they are in it, between matches. While they are away the
+    earliest player there is (`room:host_changed`), and hosts games as ever, but cannot rename,
+    unpin or close the room (403 `NOT_ROOM_OWNER`) or kick its owner.
+  - `DELETE /api/rooms/:id/pin` → `{ closed }`, from the owner: it is an ordinary room again, and
+    `closed: true` when nobody was in it. An owner who deletes their account lets their rooms go.
+  - `POST /api/rooms/:id/call` → `{ notified, away, nextCallAt }`: "I am here, come and play",
+    from any player in the room to those who keep it and are not in it (`room_call`). `away` is
+    how many were missing and `notified` how many heard; `nextCallAt` (epoch ms) is when the room
+    may call again, 10 minutes later, and null when nobody was reached. Too soon is 409
+    `ROOM_CALL_COOLDOWN` with `params: { minutes, seconds }`: show the wait on the button. One
+    player hears about the same room once in 30 minutes at most.
+- `PATCH /api/rooms/:id { title }` → `{ title }` renames a room: the owner's of a pinned one, else
+  the host's. A room's name is one line of at most 80 characters and passes the content rules
+  (400 `CONTENT_POLICY`, section 11.6).
 - **A room everyone went away from** (0.39.2). A dropped socket keeps its seat: the others get
   `room:presence { connected: false }` and the player comes back with `room:join { roomId }`.
   Only `room:leave` frees a seat, and the last leave closes the room at once, so send it when
@@ -988,14 +1024,17 @@ Rooms:
   reconnect; read that code on the rejoin as "this room has closed" and leave the screen.
 
 Match loop:
-- Phases: `STARTING (3 s; 8 s for Showdown) → ROUND_INTRO (3 s or until everyone sent media_ready)
+- Phases: `STARTING (3 s; 8 s for Showdown) → ROUND_INTRO (3 s, or up to 8 s for an item with a picture,
+  a sound or a video; ends as soon as everyone sent media_ready)
   → QUESTION (itemTimeMs) → LOCKED (250 ms) → REVEAL (4 s) → … → LEADERBOARD (5 s, every 5 items)
   → … → PODIUM (15 s) → ENDED`, plus `PAUSED` and `ABORTED` (above). `itemTimeMs` is the
   per-item timer, or the quiz timer divided by the item count clamped to 8–30 s, or 30 s when the
   mode has no timer. Count down locally from `endsAt` in `match:phase`.
 - `match:item` arrives in ROUND_INTRO with the sanitized item, `preload[]` (media URLs) and the
   format extras (`pool`, `buckets`, `regions`, `image`, `mapAssetId`). Preload, then send
-  `match:media_ready { matchId, itemIdx }`; QUESTION starts when everyone is ready or after 3 s.
+  `match:media_ready { matchId, itemIdx }`; QUESTION starts when everyone is ready, or after 3 s
+  (8 s with media). Send it once the picture can be drawn, and also when it failed to load: the
+  server does not know the difference, and the others are waiting.
 - Answer with `match:answer { matchId, itemIdx, seq, answerId, payload }` where `seq` is the
   `phaseSeq` of the QUESTION phase, `answerId` is a client UUID you reuse on retry, and
   `payload` follows section 5.2. The ack status is one of `accepted`, `dup`, `late`,
@@ -1800,10 +1839,10 @@ Push: register the FCM token with `POST /api/push/devices { token, platform: IOS
 remove it with `DELETE /api/push/devices/:token` (only removes your own device). While the socket is connected notifications
 arrive as the `notify` socket event instead of a push. `data.kind` is one of `invite`,
 `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`,
-`friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `moderation_warning`, `join_request`, `join_request_approved`, `head_to_head_reset_request`, `head_to_head_reset_done`, `generic`. Data keys: `invite` → `roomId`,
+`friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `moderation_warning`, `join_request`, `join_request_approved`, `room_call`, `head_to_head_reset_request`, `head_to_head_reset_done`, `generic`. Data keys: `invite` → `roomId`,
 `roomCode`, `inviteCode`; `room_opened_by_friend` → `roomId`, `roomCode`; `match_starting` →
 `roomId`, `roomCode`, `matchId`; `friend_request`, `friend_accepted`, `friend_joined_app` →
-`userId`; `pack_ready`, `pack_failed` → `packId`, `status`; `quiz_approved`, `quiz_declined` → `quizId`, `status`, `reason?`; `moderation_warning` → `warningId` (open the app and read `GET me/warnings`, section 3.3); `join_request` → `roomId`, `requestId` (open the room's requests); `join_request_approved` → `roomId` (offer Join); `head_to_head_reset_request`, `head_to_head_reset_done` → `userId` (open the record with that player, section 12.2). Deep-link on `data.roomCode` /
+`userId`; `pack_ready`, `pack_failed` → `packId`, `status`; `quiz_approved`, `quiz_declined` → `quizId`, `status`, `reason?`; `moderation_warning` → `warningId` (open the app and read `GET me/warnings`, section 3.3); `join_request` → `roomId`, `requestId` (open the room's requests); `join_request_approved` → `roomId` (offer Join); `room_call` → `roomId`, `roomCode` (open the pinned room); `head_to_head_reset_request`, `head_to_head_reset_done` → `userId` (open the record with that player, section 12.2). Deep-link on `data.roomCode` /
 `data.inviteCode` when present and open the pack on `data.packId`.
 
 ### 12.1 Moderator tools (super admins)
@@ -2055,7 +2094,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
-| v0.40 (current) | The record between two players (section 12.2): the score against a player from `GET social/head-to-head/:userId` and its matches from `…/games`; one call with `ids` for a friends list or a room; a reset asked with `POST …/reset`, shown to the other player from `social:head_to_head_reset` or `reset.byMe === false`, agreed with the same call or declined with `DELETE`, and the record at zeros for both after it (`test/e2e/head-to-head.e2e-spec.ts`). |
+| v0.41 (current) | Rooms that stay (section 8): a pin from the host with a name, the pinned rooms on home whether anybody is in them or not, a way in without a code, and a button that calls the players who are not there with its 10-minute wait; one way of answering picked before a game (`answerWay`) and kept for all of it; a short list of modes, each with a line on how it plays; pictures waited for, up to 8 s, and a way to load one again (`test/e2e/pinned-rooms.e2e-spec.ts`, `socket-party-table`, `modes`). |
+| v0.40 | The record between two players (section 12.2): the score against a player from `GET social/head-to-head/:userId` and its matches from `…/games`; one call with `ids` for a friends list or a room; a reset asked with `POST …/reset`, shown to the other player from `social:head_to_head_reset` or `reset.byMe === false`, agreed with the same call or declined with `DELETE`, and the record at zeros for both after it (`test/e2e/head-to-head.e2e-spec.ts`). |
 | v0.37 | Room codes of six digits typed on a number pad, older letter codes still accepted when pasted or opened from a link; the finale offers exactly the bets of `rules.party.finale.bets` (`[0, 10, 20]`) and shows a silent player's lost bet; the party picker lists Lamma's starter packs with `tag=party&bank=false` (`test/e2e/rooms.e2e-spec.ts`, `socket-party*.e2e-spec.ts`, `quiz-bank.e2e-spec.ts`). |
 | v0.36 | Sign in with Apple bound to a challenge (section 3.2): `apple/challenge` before every attempt, its `nonce` given to Apple unchanged, `challengeId` and `authorizationCode` sent with the token; `APPLE_CHALLENGE_INVALID` and `APPLE_TOKEN_INVALID` start the attempt again, `APPLE_CHALLENGE_REQUIRED` says to update the app; deleting an Apple account handles 409 `APPLE_CONFIRM_REQUIRED` by asking Apple again and resending with `appleAuthorizationCode`, and 400 `APPLE_CODE_INVALID` / 503 `APPLE_UNAVAILABLE` leave the account in place (`test/e2e/auth.e2e-spec.ts`, "Sign in with Apple bound to a challenge"). |
 | v0.35 | Premium packs (section 5.1): a lock on every card with `isPremium: true`; a pack page that shows the card and the paywall when `GET /quizzes/:id` answers `locked: true` (no `doc`); the paywall on 403 `PREMIUM_REQUIRED` from a solo play, a check, a Bingo card and, for the host only, from starting a room game; no lock once `subscription/me` shows `premiumPacks` (`test/e2e/premium-packs.e2e-spec.ts`). |
@@ -2116,6 +2156,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `WARNING_NOT_FOUND` | warnings | section 3.3: not one of your warnings |
 | `HEAD_TO_HEAD_EMPTY` | the record between two players | section 12.2: nothing is counted between the two, so there is nothing to reset |
 | `ROOM_LOBBY_OFF`, `ROOM_NOT_LISTED`, `JOIN_REQUEST_NOT_NEEDED`, `ALREADY_IN_ROOM`, `JOIN_REQUEST_COOLDOWN`, `JOIN_REQUEST_NOT_FOUND` | rooms on home (section 8.3) | flag off (keep the old list); the host hid the room from home; a public room needs no request (join it); you are in the room already (also `mod:watch` in your own room); wait `params.minutes`; the request was answered or taken back |
+| `PINNED_ROOMS_LIMIT`, `ROOM_NOT_PINNED`, `NOT_ROOM_OWNER`, `ROOM_CALL_COOLDOWN` | pinned rooms (section 8) | the player owns `params.max` pinned rooms already; calling players or unpinning needs a pinned room; the room's owner only; wait `params.seconds` |
 | `ROOM_NOT_REPORTED` | watching a room (section 12.1) | no player's report opens it: say so, offer nothing |
 | `SUPER_ADMIN_REQUIRED`, `MODERATION_PROTECTED` | moderator tools (section 12.1) | not a super admin (hide the tools); that account cannot be warned or banned |
 | `ERROR` | sockets | an unexpected server failure; retry or resync |

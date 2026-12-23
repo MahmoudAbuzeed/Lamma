@@ -14,8 +14,9 @@ import {
   DIFFICULTY_CHOICES,
   type DifficultyChoice,
 } from '../../mode/difficulty';
-import type { PartyFlow } from '../../mode/mode-rules';
+import type { AnswerWay, PartyFlow } from '../../mode/mode-rules';
 import {
+  ANSWER_WAYS,
   ITEM_COUNT_RANGE,
   ITEM_SECONDS_RANGE,
   PARTY_FLOWS,
@@ -53,6 +54,7 @@ export class RoomSettingsDto {
   nextItemSeconds?: number | null;
   @IsOptional() @IsIn(PARTY_FLOWS) nextPartyFlow?: PartyFlow | null;
   @IsOptional() @IsBoolean() nextHostPlays?: boolean | null;
+  @IsOptional() @IsIn(ANSWER_WAYS) nextAnswerWay?: AnswerWay | null;
   @IsOptional()
   @IsInt()
   @Min(TARGET_SCORE_RANGE.min)
@@ -70,6 +72,16 @@ export class CreateRoomDto {
   @IsOptional() @IsLocale() lang?: string;
   @IsOptional() @IsIn(['PRIVATE', 'PUBLIC']) visibility?: 'PRIVATE' | 'PUBLIC';
   @IsOptional() @IsObject() settings?: RoomSettingsDto;
+}
+
+export class PinRoomDto {
+  /** The name it is kept under; the one it has when absent. */
+  @IsOptional() @IsString() @MaxLength(80) title?: string;
+}
+
+export class RenameRoomDto {
+  /** Empty takes the name off. */
+  @IsString() @MaxLength(80) title: string;
 }
 
 export class StartMatchDto {
@@ -92,6 +104,8 @@ export class StartMatchDto {
   itemSeconds?: number;
   @IsOptional() @IsIn(PARTY_FLOWS) partyFlow?: PartyFlow;
   @IsOptional() @IsBoolean() hostPlays?: boolean;
+  /** Choices or typing, for every choice question of the match. */
+  @IsOptional() @IsIn(ANSWER_WAYS) answerWay?: AnswerWay;
   /** Aflam only; each falls back to its `next…` room setting, then to the mode. */
   @IsOptional()
   @IsInt()

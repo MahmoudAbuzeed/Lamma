@@ -12,6 +12,7 @@ import {
   AFLAM_MODE_SLUG,
   ModeRules,
   TEAM_PLAY_FLAG,
+  UNLISTED_MODE_SLUGS,
   isTeamPlay,
   mergeRules,
   validateRuleCombination,
@@ -43,10 +44,12 @@ export class ModeService {
     private readonly schema: JsonSchemaService,
   ) {}
 
-  /** Official modes first, then published community modes. */
+  /** The modes to pick from: official ones first, then published community modes. */
   async list(format?: QuizFormat, locale?: unknown) {
     const where: Prisma.ModeWhereInput = {
       status: 'PUBLISHED',
+      // A player's mode may have no slug, which `notIn` alone would drop.
+      OR: [{ slug: null }, { slug: { notIn: [...UNLISTED_MODE_SLUGS] } }],
       ...(format && { applicableFormats: { has: format } }),
     };
     const rows = await this.prisma.mode.findMany({

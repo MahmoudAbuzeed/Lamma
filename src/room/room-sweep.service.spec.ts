@@ -14,6 +14,8 @@ describe('RoomSweepService', () => {
     markEmpty: jest.Mock;
     currentMatchId: jest.Mock;
     close: jest.Mock;
+    rest: jest.Mock;
+    setCurrentMatch: jest.Mock;
   };
   let realtime: ReturnType<typeof makeRealtime>;
   let state: { meta: jest.Mock };
@@ -39,6 +41,8 @@ describe('RoomSweepService', () => {
       markEmpty: jest.fn().mockResolvedValue(undefined),
       currentMatchId: jest.fn().mockResolvedValue(null),
       close: jest.fn().mockResolvedValue({ closed: true }),
+      rest: jest.fn().mockResolvedValue(false),
+      setCurrentMatch: jest.fn().mockResolvedValue(undefined),
     };
     realtime = makeRealtime();
     state = { meta: jest.fn().mockResolvedValue(null) };
@@ -63,9 +67,24 @@ describe('RoomSweepService', () => {
       where: {
         status: { in: ['OPEN', 'IN_MATCH'] },
         lastActivityAt: { lt: new Date(CUTOFF) },
+        // A pinned room is looked at only while somebody holds a seat in it.
+        OR: [{ pinnedById: null }, { members: { some: { leftAt: null } } }],
       },
       orderBy: { id: 'asc' },
     });
+  });
+
+  it('empties a pinned room instead of closing it, its lost match ended first', async () => {
+    found({ id: 'r1', status: 'IN_MATCH' });
+    rooms.rest.mockResolvedValue(true);
+    await expect(svc.closeEmpty(NOW)).resolves.toBe(0);
+    expect(prisma.match.updateMany).toHaveBeenCalled();
+    expect(rooms.setCurrentMatch).toHaveBeenCalledWith('r1', null);
+    expect(rooms.setCurrentMatch.mock.invocationCallOrder[0]).toBeLessThan(
+      rooms.rest.mock.invocationCallOrder[0],
+    );
+    expect(rooms.rest).toHaveBeenCalledWith('r1');
+    expect(rooms.close).not.toHaveBeenCalled();
   });
 
   it('leaves a room with someone connected', async () => {

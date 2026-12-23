@@ -3,6 +3,41 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.41.0 (2026-12-23)
+Rooms that stay, one way of answering for a whole game, and a shorter list of modes. An app on
+0.40 keeps working: everything here is a new optional field, a new route or a new event, and
+the modes left out of the list still play by their id or slug.
+
+- **Pinned rooms.** `RoomState.room.ownerUserId` is the player who pinned the room, null for
+  any other room. A pinned room is not closed when everyone leaves, and whoever plays in it
+  keeps it (up to 30 players) and joins with `room:join { roomId }`, no code needed.
+- `POST /rooms/{id}/pin { title? }` → `RoomState` (its host; sent again by the owner it only
+  renames; 409 `PINNED_ROOMS_LIMIT` with `params.max` past 3 rooms), `DELETE /rooms/{id}/pin` →
+  `{ closed }` (its owner; the room closes at once when nobody is in it),
+  `DELETE /rooms/{id}/pin/mine` → `{ removed: true }` (takes another player's room off my home).
+- `PATCH /rooms/{id} { title }` → `{ title }`: a new name, from the owner of a pinned room or
+  the host of any other. A room's name (here, in `pin` and in `POST /rooms`) is one line of at
+  most 80 characters and goes through the content rules (400 `CONTENT_POLICY`).
+- `POST /rooms/{id}/call` → `{ notified, away, nextCallAt }`: a player in a pinned room tells
+  the ones who are not that they are waiting. Once in 10 minutes for a room (409
+  `ROOM_CALL_COOLDOWN` with `params: { minutes, seconds }`), once in 30 for one player.
+- New `notify` / push kind `room_call`, `data: { roomId, roomCode }`.
+- New socket event `room:info_changed { title, ownerUserId, serverNow }` when a room is
+  renamed, pinned or unpinned.
+- `GET /rooms/mine` lists the pinned rooms I keep first, in use or not. Every item carries
+  `ownerUserId`, `seated` (I hold a seat in it now) and `connected` (players in it now).
+- `POST /rooms/{id}/close` on a pinned room is its owner's (403 `NOT_ROOM_OWNER`).
+- **One way of answering.** `answerWay: "choices" | "typing"` on `room:start` and
+  `POST /rooms/{id}/start`, `nextAnswerWay` in the room settings, `rules.answerWay` in the
+  match. With `typing` a client shows no choices for a question whose choices are words: it
+  takes text and sends the choice that text names. Missing means `choices`.
+- **Fewer modes to pick from.** `GET /modes` (and `GET /modes?format=`) no longer lists
+  `minefield`, `forced-order`, `random-order`, `live-5`, `showdown`, nor `teams`.
+  `GET /modes/{idOrSlug}` still returns each and they still play.
+- **More time for pictures.** `ROUND_INTRO` waits up to 8 seconds, in place of 3, for an item
+  that has a picture, a sound or a video. It still ends as soon as every player has sent
+  `match:media_ready`.
+
 ## 0.40.0 (2026-12-23)
 The record between two players, and its reset when both agree. Everything here is new: an app
 on 0.39 is not affected. Section 12.2 of the handoff has the types.

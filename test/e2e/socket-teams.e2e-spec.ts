@@ -140,11 +140,14 @@ describe('socket teams (e2e)', () => {
     });
     afterAll(() => restoreFlags());
 
-    it('is listed under its Arabic name, and is not a mode to play alone', async () => {
-      const modes = await client(t)
-        .get('/modes')
-        .set('Accept-Language', 'ar-EG');
-      const teams = modes.body.find((m: any) => m.slug === 'teams');
+    it('is read by its slug and left out of the list, and is not a mode to play alone', async () => {
+      const [modes, one] = await Promise.all(
+        ['/modes', '/modes/teams'].map((path) =>
+          client(t).get(path).set('Accept-Language', 'ar-EG'),
+        ),
+      );
+      expect(modes.body.map((m: any) => m.slug)).not.toContain('teams');
+      const teams = one.body;
       expect(teams).toMatchObject({ name: 'فريقين', isOfficial: true });
       expect(teams.rules.team).toEqual({
         enabled: true,

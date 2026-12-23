@@ -14,6 +14,7 @@ export type PushKind =
   | 'moderation_warning'
   | 'join_request'
   | 'join_request_approved'
+  | 'room_call'
   | 'head_to_head_reset_request'
   | 'head_to_head_reset_done'
   | 'generic';

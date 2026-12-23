@@ -156,6 +156,7 @@
         "resultSeconds": { "type": "integer", "minimum": 3, "maximum": 30 },
         "hints": { "type": "boolean" }
       }
-    }
+    },
+    "answerWay": { "enum": ["choices", "typing"], "description": "How the players answer the choice questions of this match (0.41.0), set by the start options (room:start answerWay / settings.nextAnswerWay); missing means choices. typing: a client shows no choices for a question whose choices are all words, takes text, and sends the optionId that text names, or the text when it names none. No official mode sets it and a user-made mode may not." }
   }
 }

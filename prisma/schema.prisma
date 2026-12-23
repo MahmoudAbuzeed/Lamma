@@ -91,6 +91,7 @@ model User {
   invitesSent          Invite[]
   deviceTokens         DeviceToken[]
   hostedRooms          Room[]              @relation("RoomHost")
+  pinnedRooms          Room[]              @relation("RoomPinnedBy")
   roomMemberships      RoomMember[]
   matchPlayers         MatchPlayer[]
   answers              Answer[]
@@ -1163,6 +1164,11 @@ model Room {
   // A private room shown on the home list, where players ask to join it.
   // Mirrors `settings.listed`; a public room is always listed.
   listed         Boolean        @default(true)
+  // The owner of a pinned room. It outlives the last player's leaving; without
+  // an owner the room is an ordinary one.
+  pinnedById     String?
+  pinnedBy       User?          @relation("RoomPinnedBy", fields: [pinnedById], references: [id], onDelete: SetNull)
+  pinnedAt       DateTime?
   members        RoomMember[]
   matches        Match[]
   invites        Invite[]
@@ -1174,6 +1180,7 @@ model Room {
   @@index([visibility, status, lastActivityAt(sort: Desc)])
   @@index([hostUserId, status])
   @@index([status, listed, lastActivityAt(sort: Desc)])
+  @@index([pinnedById])
 }
 
 enum JoinRequestStatus {
@@ -1217,8 +1224,12 @@ model RoomMember {
   role     MemberRole @default(PLAYER)
   joinedAt DateTime   @default(now())
   leftAt   DateTime?
+  // Set while the room is pinned: this player keeps it on their home and comes
+  // back without a code, whether or not they have a seat now.
+  keptAt   DateTime?
 
   @@unique([roomId, userId])
+  @@index([userId])
 }
 
 enum MatchKind {

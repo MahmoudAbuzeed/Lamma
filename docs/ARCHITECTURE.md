@@ -275,6 +275,12 @@ side states: PAUSED (everyone gone ≤ 60 s), ABORTED
   (`ROOM_EMPTY_CLOSE_MS`) after `room:{id}:empty-at`, the time the last connected member went,
   and only while no member socket is in the room. A room with no such record (made before it
   was kept, or after Redis lost it) gets one and waits the same time.
+- Pinned rooms: `Room.pinnedById` is the owner and `RoomMember.keptAt` marks who keeps the room
+  after leaving it (30 at most). Where any other room is closed (the last `room:leave`, the
+  sweep, no host left to take over), `RoomService.rest` empties a pinned one instead: seats,
+  sides, countdown and call go, the owner is the host again. `settleHost` gives the room to its
+  owner when they come in, or to the earliest player there. `callPlayers` pushes `room_call` to
+  the keepers who are away, limited by `room:{id}:called` and `room:{id}:called:{userId}`.
 - Matchmaking (`showdown`): Redis sorted sets per quiz/category/lang, pair within 10 s or play the
   scripted bot (`bot@system.invalid`).
 - The record between two players (`social/head-to-head.service.ts`) is not stored: it is read

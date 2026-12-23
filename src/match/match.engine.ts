@@ -30,6 +30,7 @@ import {
   TEAM_PLAY_FLAG,
   isTable,
   isTeamPlay,
+  type AnswerWay,
   type PartyFlow,
 } from '../mode/mode-rules';
 import {
@@ -345,6 +346,17 @@ export class MatchEngine {
     return this.active(players).filter((p) => !p.isBot);
   }
 
+  /** The media an item is asked with: its prompt, its choices and the picture they tap. */
+  private itemMedia(doc: QuizDocument, item: Item) {
+    return (doc.media ?? []).filter(
+      (m) =>
+        m.id === item.prompt.mediaId ||
+        m.id === item.mediaId ||
+        m.id === doc.image?.mediaId ||
+        (item.input.options ?? []).some((o) => o.mediaId === m.id),
+    );
+  }
+
   /** Media manifest for one item; PICTURE_BOX sends the whole scrambled set. */
   private preloadFor(doc: QuizDocument, item: Item) {
     // A PICTURE_BOX item's picture is its reward: preloading only that one
@@ -352,16 +364,15 @@ export class MatchEngine {
     return this.media.manifestFor(
       doc.format === 'PICTURE_BOX'
         ? sanitizeDocument(doc)
-        : {
-            ...doc,
-            media: (doc.media ?? []).filter(
-              (m) =>
-                m.id === item.prompt.mediaId ||
-                m.id === item.mediaId ||
-                (item.input.options ?? []).some((o) => o.mediaId === m.id),
-            ),
-          },
+        : { ...doc, media: this.itemMedia(doc, item) },
     );
+  }
+
+  /** A PICTURE_BOX shows its pictures only as rewards, so nobody waits for them. */
+  private introMs(doc: QuizDocument, item: Item): number {
+    return doc.format !== 'PICTURE_BOX' && this.itemMedia(doc, item).length > 0
+      ? PHASE_MS.ROUND_INTRO_MEDIA
+      : PHASE_MS.ROUND_INTRO;
   }
 
   /**
@@ -783,6 +794,7 @@ export class MatchEngine {
       itemSeconds?: number;
       partyFlow?: PartyFlow;
       hostPlays?: boolean;
+      answerWay?: AnswerWay;
       /** Aflam only. */
       targetScore?: number;
       actSeconds?: number;
@@ -887,6 +899,7 @@ export class MatchEngine {
             itemSeconds: opts.itemSeconds ?? roomSettings.nextItemSeconds,
             partyFlow: opts.partyFlow ?? roomSettings.nextPartyFlow,
             hostPlays: opts.hostPlays ?? roomSettings.nextHostPlays,
+            answerWay: opts.answerWay ?? roomSettings.nextAnswerWay,
           }
         : {};
     const rules = withStartOptions(
@@ -1249,7 +1262,7 @@ export class MatchEngine {
       ctx,
       expectedSeq,
       'ROUND_INTRO',
-      PHASE_MS.ROUND_INTRO,
+      this.introMs(ctx.doc, item),
       itemIdx,
       Math.floor(itemIdx / ROUND_SIZE),
     );

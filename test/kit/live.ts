@@ -26,6 +26,7 @@ export function fastPhases(
   Object.assign(phaseMs, {
     STARTING: 600,
     ROUND_INTRO: 500,
+    ROUND_INTRO_MEDIA: 500,
     REVEAL: 500,
     LEADERBOARD: 500,
     PODIUM: 1500,

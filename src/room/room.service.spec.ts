@@ -9,6 +9,9 @@ import {
   DEFAULT_ROOM_SETTINGS,
   JOIN_REQUEST_COOLDOWN_MS,
   lobbyAccess,
+  PINNED_ROOM_KEEPERS,
+  PINNED_ROOMS_PER_OWNER,
+  roomTitle,
 } from './room.service';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
 import {
@@ -75,6 +78,18 @@ function invite(over: Record<string, unknown> = {}) {
     ...over,
   };
 }
+
+describe('roomTitle', () => {
+  it('is one trimmed line, and nothing for an empty name', () => {
+    expect(roomTitle('  ليلة\n الجمعة ')).toBe('ليلة الجمعة');
+    expect(roomTitle('   ')).toBeNull();
+    expect(roomTitle(undefined)).toBeNull();
+  });
+
+  it('goes through the content policy', () => {
+    expect(() => roomTitle('إسرائيل')).toThrow(BadRequestException);
+  });
+});
 
 describe('RoomService', () => {
   let prisma: PrismaMock;
@@ -203,6 +218,7 @@ describe('RoomService', () => {
           nextItemSeconds: 45,
           nextPartyFlow: 'table',
           nextHostPlays: true,
+          nextAnswerWay: 'typing',
         },
       });
       expect(prisma.room.create.mock.calls[0][0].data.settings).toMatchObject({
@@ -210,6 +226,7 @@ describe('RoomService', () => {
         nextItemSeconds: 45,
         nextPartyFlow: 'table',
         nextHostPlays: true,
+        nextAnswerWay: 'typing',
       });
       await svc.create(HOST, {
         settings: {
@@ -217,6 +234,7 @@ describe('RoomService', () => {
           nextItemSeconds: null,
           nextPartyFlow: null,
           nextHostPlays: null,
+          nextAnswerWay: null,
         },
       });
       expect(prisma.room.create.mock.calls[1][0].data.settings).toMatchObject({
@@ -224,6 +242,7 @@ describe('RoomService', () => {
         nextItemSeconds: null,
         nextPartyFlow: null,
         nextHostPlays: null,
+        nextAnswerWay: null,
       });
       for (const [key, value] of [
         ['nextItemCount', 0],
@@ -232,6 +251,7 @@ describe('RoomService', () => {
         ['nextItemSeconds', 121],
         ['nextPartyFlow', 'loud'],
         ['nextHostPlays', 'yes'],
+        ['nextAnswerWay', 'voice'],
       ] as const) {
         const err = await svc
           .create(HOST, { settings: { [key]: value } })
@@ -1674,6 +1694,8 @@ describe('RoomService', () => {
           ],
           host: { isBanned: false },
           lang: 'ar-EG',
+          // A pinned room nobody is in is not a room to walk into.
+          members: { some: { leftAt: null } },
         });
       });
 
@@ -2018,13 +2040,452 @@ describe('RoomService', () => {
       });
     });
 
-    it('myRooms flattens membership rows', async () => {
+    it('myRooms flattens membership rows, a pinned room nobody is in included', async () => {
+      prisma.friendship.findMany.mockResolvedValue([]);
       prisma.roomMember.findMany.mockResolvedValue([
-        { role: 'HOST', room: { id: ROOM, _count: { members: 3 } } },
+        {
+          role: 'PLAYER',
+          leftAt: new Date(),
+          room: { id: 'r2', pinnedById: 'o', _count: { members: 0 } },
+        },
+        {
+          role: 'HOST',
+          leftAt: null,
+          room: { id: ROOM, pinnedById: null, _count: { members: 3 } },
+        },
       ]);
+      jest
+        .spyOn(svc, 'connectedCounts')
+        .mockResolvedValue(new Map([[ROOM, 2]]));
       expect(await svc.myRooms('u1')).toEqual([
-        { id: ROOM, _count: { members: 3 }, members: 3, myRole: 'HOST' },
+        {
+          id: 'r2',
+          _count: { members: 0 },
+          members: 0,
+          myRole: 'PLAYER',
+          ownerUserId: 'o',
+          seated: false,
+          connected: 0,
+        },
+        {
+          id: ROOM,
+          _count: { members: 3 },
+          members: 3,
+          myRole: 'HOST',
+          ownerUserId: null,
+          seated: true,
+          connected: 2,
+        },
       ]);
+      expect(prisma.roomMember.findMany.mock.calls[0][0].where).toEqual({
+        userId: 'u1',
+        OR: [{ leftAt: null }, { keptAt: { not: null } }],
+        room: { status: { not: 'CLOSED' } },
+      });
+    });
+
+    it('myRooms leaves out a pinned room whose owner and I blocked one another', async () => {
+      prisma.friendship.findMany.mockResolvedValue([
+        { requesterId: 'u1', addresseeId: 'o' },
+        { requesterId: 'x', addresseeId: 'u1' },
+      ]);
+      prisma.roomMember.findMany.mockResolvedValue([]);
+      await svc.myRooms('u1');
+      expect(prisma.roomMember.findMany.mock.calls[0][0].where.room.OR).toEqual(
+        [{ pinnedById: null }, { pinnedById: { notIn: ['o', 'x'] } }],
+      );
+    });
+  });
+
+  describe('pinned rooms', () => {
+    const OWNER = 'owner';
+    const pinnedRow = (over: Record<string, unknown> = {}) =>
+      roomRow({
+        status: 'OPEN',
+        code: '123456',
+        title: 'القعدة',
+        hostUserId: OWNER,
+        pinnedById: OWNER,
+        members: [],
+        ...over,
+      });
+    const given = (over: Record<string, unknown> = {}) => {
+      const row = pinnedRow(over);
+      prisma.room.findUnique.mockResolvedValue(row);
+      return row;
+    };
+    const online = (...ids: string[]) =>
+      redis.client.sadd(`room:${ROOM}:connected`, ...ids);
+    const newHost = () =>
+      realtime
+        .events('room:host_changed')
+        .map((e: any) => e.payload.hostUserId);
+
+    beforeEach(() => {
+      prisma.friendship.findFirst.mockResolvedValue(null);
+      prisma.friendship.findMany.mockResolvedValue([]);
+      prisma.roomMember.findMany.mockResolvedValue([]);
+      prisma.roomMember.count.mockResolvedValue(0);
+      prisma.room.count.mockResolvedValue(0);
+      realtime.memberSockets.mockResolvedValue(1);
+    });
+
+    describe('pin and rename', () => {
+      it('gives the room to its host and keeps it for everyone seated', async () => {
+        given({
+          pinnedById: null,
+          members: [member(OWNER, 'HOST'), member('u1', 'PLAYER')],
+        });
+        prisma.roomMember.findMany.mockResolvedValue([
+          { userId: OWNER },
+          { userId: 'u1' },
+        ]);
+        await svc.pin(OWNER, ROOM, '  قعدة   الخميس ');
+        expect(prisma.room.update).toHaveBeenCalledWith({
+          where: { id: ROOM },
+          data: {
+            title: 'قعدة الخميس',
+            pinnedById: OWNER,
+            pinnedAt: expect.any(Date),
+          },
+        });
+        expect(prisma.roomMember.updateMany).toHaveBeenCalledWith({
+          where: { roomId: ROOM, userId: { in: [OWNER, 'u1'] } },
+          data: { keptAt: expect.any(Date) },
+        });
+        expect(realtime.events('room:info_changed')[0].payload).toEqual({
+          title: 'قعدة الخميس',
+          ownerUserId: OWNER,
+          serverNow: expect.any(Number),
+        });
+      });
+
+      it('is for the host only, and never for a 1v1 room', async () => {
+        given({ pinnedById: null });
+        await expect(svc.pin('u1', ROOM)).rejects.toMatchObject({
+          response: { code: 'NOT_HOST' },
+        });
+        given({ pinnedById: null, code: 'SD12AB', title: 'Showdown' });
+        await expect(svc.pin(OWNER, ROOM)).rejects.toMatchObject({
+          response: { code: 'BAD_REQUEST' },
+        });
+        expect(prisma.room.update).not.toHaveBeenCalled();
+      });
+
+      it('stops at three rooms a player, and pinning one again only renames it', async () => {
+        prisma.room.count.mockResolvedValue(PINNED_ROOMS_PER_OWNER);
+        given({ pinnedById: null });
+        await expect(svc.pin(OWNER, ROOM)).rejects.toMatchObject({
+          response: { code: 'PINNED_ROOMS_LIMIT', params: { max: 3 } },
+        });
+        given();
+        await svc.pin(OWNER, ROOM, 'اسم تاني');
+        expect(prisma.room.update).toHaveBeenCalledWith({
+          where: { id: ROOM },
+          data: { title: 'اسم تاني' },
+        });
+        expect(prisma.roomMember.updateMany).not.toHaveBeenCalled();
+      });
+
+      it('is renamed by its owner, not by whoever runs it for now', async () => {
+        given({ hostUserId: 'u1' });
+        await expect(svc.rename('u1', ROOM, 'x')).rejects.toMatchObject({
+          response: { code: 'NOT_ROOM_OWNER' },
+        });
+        await expect(svc.rename(OWNER, ROOM, ' ')).resolves.toEqual({
+          title: null,
+        });
+        given({ pinnedById: null, hostUserId: 'u1' });
+        await expect(svc.rename('u1', ROOM, 'بتاعنا')).resolves.toEqual({
+          title: 'بتاعنا',
+        });
+        await expect(svc.rename(OWNER, ROOM, 'x')).rejects.toMatchObject({
+          response: { code: 'NOT_HOST' },
+        });
+      });
+    });
+
+    describe('unpin and forget', () => {
+      it('unpinning an empty room closes it; one in use stays as an ordinary room', async () => {
+        given();
+        await expect(svc.unpin(OWNER, ROOM)).resolves.toEqual({ closed: true });
+        expect(realtime.events('room:closed')).toHaveLength(1);
+
+        prisma.roomMember.count.mockResolvedValue(2);
+        await expect(svc.unpin(OWNER, ROOM)).resolves.toEqual({
+          closed: false,
+        });
+        expect(prisma.room.update).toHaveBeenLastCalledWith({
+          where: { id: ROOM },
+          data: { pinnedById: null, pinnedAt: null },
+        });
+        expect(realtime.events('room:info_changed')[0].payload).toMatchObject({
+          ownerUserId: null,
+        });
+        await expect(svc.unpin('u1', ROOM)).rejects.toMatchObject({
+          response: { code: 'NOT_ROOM_OWNER' },
+        });
+      });
+
+      it('a player takes the room off their home; the owner unpins instead', async () => {
+        given();
+        await expect(svc.forget('u1', ROOM)).resolves.toEqual({
+          removed: true,
+        });
+        expect(prisma.roomMember.updateMany).toHaveBeenCalledWith({
+          where: { roomId: ROOM, userId: 'u1' },
+          data: { keptAt: null },
+        });
+        await expect(svc.forget(OWNER, ROOM)).rejects.toMatchObject({
+          response: { code: 'BAD_REQUEST' },
+        });
+      });
+
+      it('only the owner closes it, and closing forgets the pin', async () => {
+        given({ hostUserId: 'u1' });
+        await expect(svc.assertCanClose('u1', ROOM)).rejects.toMatchObject({
+          response: { code: 'NOT_ROOM_OWNER' },
+        });
+        await svc.assertCanClose(OWNER, ROOM);
+        await svc.close(ROOM);
+        expect(prisma.room.update.mock.calls[0][0].data).toMatchObject({
+          status: 'CLOSED',
+          pinnedById: null,
+          pinnedAt: null,
+        });
+      });
+    });
+
+    describe('coming back', () => {
+      it('a player who keeps it needs no code, a stranger does', async () => {
+        given();
+        prisma.roomMember.findUnique.mockResolvedValue({ keptAt: new Date() });
+        await svc.join('u1', ROOM);
+        expect(prisma.roomMember.upsert.mock.calls[0][0].update).toEqual({
+          role: 'PLAYER',
+          leftAt: null,
+          joinedAt: expect.any(Date),
+        });
+        prisma.roomMember.findUnique.mockResolvedValue({ keptAt: null });
+        await expect(svc.join('u2', ROOM)).rejects.toMatchObject({
+          response: { code: 'ROOM_PRIVATE' },
+        });
+      });
+
+      it('a newcomer with the code keeps it too, up to the limit', async () => {
+        given();
+        prisma.roomMember.findUnique.mockResolvedValue(null);
+        await svc.join('u1', ROOM, '123456');
+        expect(prisma.roomMember.upsert.mock.calls[0][0].create.keptAt).toEqual(
+          expect.any(Date),
+        );
+        prisma.roomMember.count.mockResolvedValue(PINNED_ROOM_KEEPERS);
+        await svc.join('u2', ROOM, '123456');
+        expect(
+          prisma.roomMember.upsert.mock.calls[1][0].create,
+        ).not.toHaveProperty('keptAt');
+      });
+
+      it('a block with the owner shuts the door, the owner there or not', async () => {
+        given({ members: [member('u2', 'PLAYER')] });
+        const across = jest.spyOn(svc, 'blockedAcross').mockResolvedValue(true);
+        await expect(svc.join('u1', ROOM, '123456')).rejects.toMatchObject({
+          response: { code: 'ROOM_UNAVAILABLE' },
+        });
+        expect(across).toHaveBeenCalledWith('u1', ['u2', OWNER]);
+      });
+    });
+
+    describe('who runs it', () => {
+      it('whoever enters while the owner is away, until the owner is back', async () => {
+        given({ members: [member('u1', 'PLAYER')] });
+        await online('u1');
+        await svc.settleHost(ROOM, 'u1');
+        expect(newHost()).toEqual(['u1']);
+
+        given({
+          hostUserId: 'u1',
+          members: [member('u1', 'HOST'), member(OWNER, 'PLAYER')],
+        });
+        await online(OWNER);
+        await svc.settleHost(ROOM, OWNER);
+        expect(newHost()).toEqual(['u1', OWNER]);
+      });
+
+      it('nothing changes for the host already there, or in a room not pinned', async () => {
+        given({
+          hostUserId: 'u1',
+          members: [member('u1', 'HOST'), member('u2', 'PLAYER')],
+        });
+        await online('u1', 'u2');
+        await svc.settleHost(ROOM, 'u2');
+        given({ pinnedById: null, members: [member('u2', 'PLAYER')] });
+        await svc.settleHost(ROOM, 'u2');
+        expect(newHost()).toEqual([]);
+      });
+
+      it('a match keeps its host, who may only have lost the connection', async () => {
+        given({
+          status: 'IN_MATCH',
+          hostUserId: 'u1',
+          members: [member('u1', 'HOST'), member(OWNER, 'PLAYER')],
+        });
+        await online(OWNER);
+        await svc.settleHost(ROOM, OWNER);
+        expect(newHost()).toEqual([]);
+        // The match over, the owner has the room again.
+        given({
+          hostUserId: 'u1',
+          members: [member('u1', 'HOST'), member(OWNER, 'PLAYER')],
+        });
+        await online('u1');
+        await svc.setStatus(ROOM, 'OPEN');
+        expect(newHost()).toEqual([OWNER]);
+      });
+
+      it('a record of players who are long gone does not keep the room from the one who enters', async () => {
+        given({
+          hostUserId: 'u1',
+          members: [member('u1', 'HOST'), member('u2', 'PLAYER')],
+        });
+        await online('u1', 'u2');
+        realtime.memberSockets.mockResolvedValue(0);
+        await svc.settleHost(ROOM, 'u2');
+        expect(newHost()).toEqual(['u2']);
+      });
+
+      it('the last one out leaves it open and empty, the owner its host', async () => {
+        given({ hostUserId: 'u1' });
+        await online('u1');
+        await redis.client.set(`room:${ROOM}:teams`, 'x');
+        await svc.leave('u1', ROOM);
+        expect(prisma.room.update).toHaveBeenLastCalledWith({
+          where: { id: ROOM },
+          data: { hostUserId: OWNER, status: 'OPEN' },
+        });
+        expect(realtime.events('room:closed')).toEqual([]);
+        expect(await redis.client.get(`room:${ROOM}:teams`)).toBeNull();
+        expect(calls.close).toHaveBeenCalledWith(ROOM);
+      });
+
+      it('a match still running keeps the room in it when the last one leaves', async () => {
+        given({ hostUserId: 'u1', status: 'IN_MATCH' });
+        await redis.client.set(`room:${ROOM}:match`, 'm1');
+        await svc.rest(ROOM);
+        expect(prisma.room.update).toHaveBeenLastCalledWith({
+          where: { id: ROOM },
+          data: { hostUserId: OWNER },
+        });
+      });
+
+      it('a spectator still there runs it when the players are gone', async () => {
+        given({ hostUserId: 'u1', members: [{ userId: 'w1' }] });
+        await online('w1');
+        await expect(svc.leave('u1', ROOM)).resolves.toEqual({
+          left: true,
+          newHostUserId: 'w1',
+        });
+      });
+
+      it('nobody puts the owner out, and a kicked player loses the room', async () => {
+        given({ hostUserId: 'u1' });
+        await expect(svc.kick('u1', ROOM, OWNER)).rejects.toMatchObject({
+          response: { code: 'NOT_ROOM_OWNER' },
+        });
+        await svc.kick('u1', ROOM, 'u2');
+        expect(prisma.roomMember.updateMany.mock.calls[0][0].data).toEqual({
+          leftAt: expect.any(Date),
+          keptAt: null,
+        });
+      });
+    });
+
+    describe('calling the players', () => {
+      const kept = (userId: string, seated = false) => ({
+        userId,
+        leftAt: seated ? null : new Date(),
+        keptAt: new Date(),
+      });
+      const told = () => push.send.mock.calls.map((c) => c[0]);
+
+      beforeEach(() => {
+        given();
+        prisma.user.findUnique.mockResolvedValue({ name: 'منى' });
+        redis.client.ttl.mockResolvedValue(545);
+      });
+
+      it('tells everyone who keeps the room, is not in it and has no block with the caller', async () => {
+        prisma.roomMember.findMany.mockResolvedValue([
+          kept('me', true),
+          kept('here', true),
+          kept('dropped', true),
+          kept('away'),
+          kept('blocked'),
+          { userId: 'guest', leftAt: null, keptAt: null },
+        ]);
+        prisma.friendship.findMany.mockResolvedValue([
+          { requesterId: 'blocked', addresseeId: 'me' },
+        ]);
+        await online('me', 'here');
+        await expect(svc.callPlayers('me', ROOM)).resolves.toEqual({
+          notified: 2,
+          away: 2,
+          nextCallAt: expect.any(Number),
+        });
+        expect(told()).toEqual(['dropped', 'away']);
+        expect(push.send.mock.calls[0][1]).toEqual({
+          kind: 'room_call',
+          vars: { name: 'منى', room: 'القعدة' },
+          data: { roomId: ROOM, roomCode: '123456' },
+        });
+      });
+
+      it('once every ten minutes, and nobody twice within half an hour', async () => {
+        prisma.roomMember.findMany.mockResolvedValue([
+          kept('me', true),
+          kept('away'),
+        ]);
+        await svc.callPlayers('me', ROOM);
+        await expect(svc.callPlayers('me', ROOM)).rejects.toMatchObject({
+          response: {
+            code: 'ROOM_CALL_COOLDOWN',
+            params: { minutes: 10, seconds: 545 },
+          },
+        });
+        await redis.client.del(`room:${ROOM}:called`);
+        await expect(svc.callPlayers('me', ROOM)).resolves.toEqual({
+          notified: 0,
+          away: 1,
+          nextCallAt: null,
+        });
+        expect(told()).toEqual(['away']);
+      });
+
+      it('a call that reached nobody can be made again', async () => {
+        prisma.roomMember.findMany.mockResolvedValue([
+          kept('me', true),
+          kept('away'),
+        ]);
+        push.send.mockResolvedValueOnce('skipped');
+        await expect(svc.callPlayers('me', ROOM)).resolves.toMatchObject({
+          notified: 0,
+          nextCallAt: null,
+        });
+        await expect(svc.callPlayers('me', ROOM)).resolves.toMatchObject({
+          notified: 1,
+        });
+      });
+
+      it('is for someone in a pinned room', async () => {
+        prisma.roomMember.findMany.mockResolvedValue([kept('me')]);
+        await expect(svc.callPlayers('me', ROOM)).rejects.toMatchObject({
+          response: { code: 'JOIN_ROOM_FIRST' },
+        });
+        given({ pinnedById: null });
+        await expect(svc.callPlayers('me', ROOM)).rejects.toMatchObject({
+          response: { code: 'ROOM_NOT_PINNED' },
+        });
+      });
     });
   });
 

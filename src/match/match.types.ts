@@ -44,6 +44,11 @@ export interface FinaleState {
 export const PHASE_MS = {
   STARTING: 3000,
   ROUND_INTRO: 3000,
+  /**
+   * The longest wait for an item with a picture or a sound. Everyone's `match:media_ready`
+   * still opens the question at once, so only a player whose picture is slow makes it longer.
+   */
+  ROUND_INTRO_MEDIA: 8000,
   LOCKED: 250,
   REVEAL: 4000,
   LEADERBOARD: 5000,

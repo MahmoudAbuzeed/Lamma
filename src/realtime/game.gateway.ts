@@ -25,7 +25,7 @@ import { sessionsRevokedKey } from '../auth/auth.service';
 import type { AnswerPayload } from '../quiz/quiz-document';
 import type { FinaleDifficulty } from '../match/match.types';
 import type { DifficultyChoice } from '../mode/difficulty';
-import type { PartyFlow } from '../mode/mode-rules';
+import type { AnswerWay, PartyFlow } from '../mode/mode-rules';
 import { Locale, resolveLocale, t } from '../i18n';
 import { fail, fromError } from './ack';
 import type { Ack } from './ack';
@@ -284,6 +284,12 @@ export class GameGateway
           client.data.userId,
           me?.role !== 'SPECTATOR',
         );
+        // Entering a pinned room everyone left can make this player its host.
+        if (state.room.ownerUserId)
+          await this.engine.setHost(
+            state.room.currentMatchId,
+            state.room.hostUserId,
+          );
         match = await this.engine.snapshot(
           state.room.currentMatchId,
           client.data.userId,
@@ -577,6 +583,7 @@ export class GameGateway
       itemSeconds?: number;
       partyFlow?: PartyFlow;
       hostPlays?: boolean;
+      answerWay?: AnswerWay;
       targetScore?: number;
       actSeconds?: number;
     },
@@ -593,6 +600,7 @@ export class GameGateway
         itemSeconds: body.itemSeconds,
         partyFlow: body.partyFlow,
         hostPlays: body.hostPlays,
+        answerWay: body.answerWay,
         targetScore: body.targetScore,
         actSeconds: body.actSeconds,
       });

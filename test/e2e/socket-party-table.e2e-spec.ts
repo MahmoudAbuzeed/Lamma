@@ -62,6 +62,7 @@ describe('socket party, table flow (e2e)', () => {
           nextItemSeconds: 20,
           nextPartyFlow: 'table',
           nextHostPlays: true,
+          nextAnswerWay: 'typing',
         },
       });
       expect(set).toMatchObject({
@@ -71,6 +72,7 @@ describe('socket party, table flow (e2e)', () => {
           nextItemSeconds: 20,
           nextPartyFlow: 'table',
           nextHostPlays: true,
+          nextAnswerWay: 'typing',
         },
       });
       const changed = await c2.waitFor('room:settings_changed');
@@ -106,6 +108,7 @@ describe('socket party, table flow (e2e)', () => {
         itemTimeMs: 20_000,
         quiz: { itemCount: 3 },
       });
+      expect(startedEv.rules.answerWay).toBe('typing');
       expect(startedEv.rules.party).toMatchObject({
         enabled: true,
         hostPlays: true,

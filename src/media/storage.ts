@@ -46,9 +46,17 @@ export interface S3Config {
   createBucket: boolean;
 }
 
+/** How many signed links are kept for reuse; the oldest goes first. */
+const MAX_KEPT_LINKS = 20_000;
+
 export class S3Driver implements StorageDriver {
   readonly kind = 's3' as const;
   private readonly client: S3Client;
+  /** Signed links by key, given out again while at least half their life is left. */
+  private readonly links = new Map<
+    string,
+    { url: string; reuseUntil: number }
+  >();
 
   constructor(private readonly cfg: S3Config) {
     this.client = new S3Client({
@@ -114,14 +122,39 @@ export class S3Driver implements StorageDriver {
     );
   }
 
+  /**
+   * A link to the file. A signed one is a different address every time it is made, and an app
+   * keeps a picture by its address: the same link is given out again for half its life, so a
+   * picture seen a minute ago is not downloaded again.
+   */
   async publicUrl(key: string, expiresInSec: number) {
     if (this.cfg.publicUrl)
       return `${this.cfg.publicUrl.replace(/\/$/, '')}/${key}`;
-    return getSignedUrl(
+    const id = `${expiresInSec}:${key}`;
+    const kept = this.links.get(id);
+    if (kept && kept.reuseUntil > Date.now()) return kept.url;
+    const url = await getSignedUrl(
       this.client,
       new GetObjectCommand({ Bucket: this.cfg.bucket, Key: key }),
       { expiresIn: expiresInSec },
     );
+    const life = await this.linkLifeMs(expiresInSec);
+    this.links.delete(id);
+    if (life > 0) {
+      this.links.set(id, { url, reuseUntil: Date.now() + life / 2 });
+      if (this.links.size > MAX_KEPT_LINKS)
+        this.links.delete(this.links.keys().next().value as string);
+    }
+    return url;
+  }
+
+  /** A link dies with the credentials that signed it, when those run out first (a task role). */
+  private async linkLifeMs(expiresInSec: number): Promise<number> {
+    const life = expiresInSec * 1000;
+    const { expiration } = await this.client.config.credentials();
+    return expiration
+      ? Math.min(life, expiration.getTime() - Date.now())
+      : life;
   }
 
   async uploadUrl(
