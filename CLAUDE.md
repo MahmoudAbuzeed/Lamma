@@ -207,6 +207,12 @@ site/           the landing page's static files and the emails' pictures (site/m
   refresh, expired or bad token counts as anonymous), per IP otherwise, plus per-route
   `@Throttle`. A bare `@SkipThrottle()` skips nothing because the throttlers are named: use
   `@SkipThrottle(SKIP_ALL_THROTTLERS)`.
+- **Empty rooms.** A dropped socket keeps its seat (the player may come back), so only
+  `room:leave` empties a room. `RoomSweepService` closes a room 30 minutes after the last
+  connected member went (`room:{id}:empty-at`, written by `RoomService.markConnected`), and only
+  while no member socket is in it. Anything new that marks a member connected or gone goes
+  through `markConnected`; `Room.lastActivityAt` moves when a new member joins or a match
+  starts or ends, not when a socket drops, so it does not say when a room emptied.
 - **Aflam** (`src/match/aflam`, flag `aflam`, fail-closed): a match with no quiz, so
   `Match.quizId` and `match.quiz` may be null wherever a match is read. A turn ends only by
   entering `AFLAM_RESULT` (the `phaseSeq` compare-and-set is what scores once; a host

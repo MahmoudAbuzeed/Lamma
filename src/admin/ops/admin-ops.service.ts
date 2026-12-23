@@ -470,11 +470,14 @@ export class AdminOpsService {
       }),
       this.prisma.room.count({ where }),
     ]);
+    // `members` are the seats held, and a dropped socket keeps its seat.
+    const connected = await this.rooms.connectedCounts(rows.map((r) => r.id));
     return {
       items: rows.map(({ _count, matches, ...r }) => ({
         ...r,
         code: r.visibility === 'PRIVATE' ? null : r.code,
         members: _count.members,
+        connected: connected.get(r.id) ?? 0,
         match: matches[0] ?? null,
       })),
       total,

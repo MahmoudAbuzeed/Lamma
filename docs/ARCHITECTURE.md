@@ -269,7 +269,12 @@ side states: PAUSED (everyone gone ≤ 60 s), ABORTED
 - Rooms: `Room` and `RoomMember` in Postgres, connected sets and the current match pointer in
   Redis, invite codes with deep links, public lobby (audio-only), spectators, promote/demote
   mid-match, `autoRematch`, offline invite push. LiveKit room name = `room:{roomId}` so the call
-  survives rematches; spectators can only subscribe; video height follows the plan.
+  survives rematches; spectators can only subscribe; video height follows the plan. A dropped
+  socket keeps its seat, so only `room:leave` empties a room; `RoomSweepService` (every five
+  minutes, one task at a time) closes the rooms everyone dropped from: 30 minutes
+  (`ROOM_EMPTY_CLOSE_MS`) after `room:{id}:empty-at`, the time the last connected member went,
+  and only while no member socket is in the room. A room with no such record (made before it
+  was kept, or after Redis lost it) gets one and waits the same time.
 - Matchmaking (`showdown`): Redis sorted sets per quiz/category/lang, pair within 10 s or play the
   scripted bot (`bot@system.invalid`).
 
@@ -297,7 +302,8 @@ the quota refunded, READY past `expiresAt` → EXPIRED).
 `match:*` (engine; `match:{id}:aflam` and `match:{id}:aflam:turns` for an Aflam match;
 `match:{id}:teams`, `match:{id}:sug:{itemIdx}` and `match:{id}:tanswers:{itemIdx}` for a Teams
 match),
-`room:{id}:connected` / `room:{id}:match`, `room:{id}:teams` (sides taken for Aflam and
+`room:{id}:connected` / `room:{id}:match`, `room:{id}:empty-at` (when the last connected
+member went, 24 h), `room:{id}:teams` (sides taken for Aflam and
 Teams), `room:{id}:team-info` (each side's name and chosen captain, 24 h),
 `room:{id}:silenced` (the Aflam actor on stage, for the length of the turn),
 `room:{id}:aflam:used` (titles a room played, 24 h), `presence:{userId}` (60 s TTL),

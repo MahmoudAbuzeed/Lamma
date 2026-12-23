@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.39.1
+# Lamma mobile handoff (Flutter) — v0.39.2
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.39.1**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.39.2**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -976,6 +976,14 @@ Rooms:
   `match:resync`, `match:ping` = `room:ping`, a flat `room:settings { roomId?, …patch keys }` with
   `modeId` / `quizId` read as `nextModeId` / `nextQuizId`, and `GET /api/game/modes` = `GET /api/modes`.
 - Public lobby: `GET /api/rooms/public?lang=`; mine: `GET /api/rooms/mine`; close: `POST /api/rooms/:id/close`.
+- **A room everyone went away from** (0.39.2). A dropped socket keeps its seat: the others get
+  `room:presence { connected: false }` and the player comes back with `room:join { roomId }`.
+  Only `room:leave` frees a seat, and the last leave closes the room at once, so send it when
+  the player leaves on purpose. A room nobody has been connected to for 30 minutes is closed by
+  the server (30 to 35 minutes after the last member went). No member is connected to hear
+  `room:closed` then: the room is gone from `rooms/mine` and the home list, and `room:join`
+  answers `ROOM_NOT_FOUND`. A lobby that comes back from the background rejoins after the
+  reconnect; read that code on the rejoin as "this room has closed" and leave the screen.
 
 Match loop:
 - Phases: `STARTING (3 s; 8 s for Showdown) → ROUND_INTRO (3 s or until everyone sent media_ready)
@@ -1806,7 +1814,7 @@ passes the content rules (400 `CONTENT_POLICY`, section 11.6).
 
 | Screen | Calls |
 |---|---|
-| All rooms | `GET /api/admin/moderation/rooms?status=&visibility=&search=&cursor=` → `{ items: [{ id, code, title, lang, visibility, listed, status, host, members, callActive, match: { id, kind, startedAt, quiz \| null, mode } \| null, … }], nextCursor, total, page, pageSize }`: every open room, private and unlisted ones too; `code` is null for a private one, and `watch: { reports, until } \| null` says whether it may be watched (null: no) (`search` matches the title, the code or the host) |
+| All rooms | `GET /api/admin/moderation/rooms?status=&visibility=&search=&cursor=` → `{ items: [{ id, code, title, lang, visibility, listed, status, host, members, connected, callActive, match: { id, kind, startedAt, quiz \| null, mode } \| null, … }], nextCursor, total, page, pageSize }`: every open room, private and unlisted ones too; `code` is null for a private one, and `watch: { reports, until } \| null` says whether it may be watched (null: no) (`search` matches the title, the code or the host). `members` are the seats held and `connected` how many of them are connected now: a room at `connected: 0` is one everyone dropped from, and it closes after 30 minutes like that |
 | Watch a room | `mod:watch { roomId }` (below), only where `watch` is not null |
 | A player | `GET /api/admin/moderation/users/:id` → `{ id, name, username, avatarUrl, email, phone, isBanned, banReason, bannedAt, bannedBy, warningCount, warnings: [{ id, reason, roomId, createdAt, acknowledgedAt, issuedBy }] }`. Warn: `POST …/users/:id/warnings { reason, roomId? }` → `{ warning, warningCount }`. Ban: `POST …/users/:id/ban { reason, roomId? }` → the card. Unban: `POST …/users/:id/unban` → the card. When `warningCount` is already 1 or more, say so in the warn dialog and offer Ban beside Warn; nothing bans by itself |
 | Banned | `GET /api/admin/moderation/banned?search=&cursor=` → `{ items: [{ id, name, username, avatarUrl, email, banReason, bannedAt, bannedBy, warningCount }], nextCursor, total, page, pageSize }` |

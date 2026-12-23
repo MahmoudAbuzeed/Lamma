@@ -250,6 +250,11 @@ describe('admin operations (e2e)', () => {
     const roomId = room.body.room?.id ?? room.body.id;
     const live = await as().get('/admin/rooms');
     expect(live.body.items.map((r: any) => r.id)).toContain(roomId);
+    // The host holds a seat and has not connected yet.
+    expect(live.body.items.find((r: any) => r.id === roomId)).toMatchObject({
+      members: 1,
+      connected: 0,
+    });
     expectCode(await as().post(`/admin/rooms/${roomId}/close`, {}), 400);
     const closed = await as().post(`/admin/rooms/${roomId}/close`, {
       reason: 'e2e check',

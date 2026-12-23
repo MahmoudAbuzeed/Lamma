@@ -1534,6 +1534,51 @@ describe('RoomService', () => {
       await svc.markConnected(ROOM, 'u1', false);
       expect((await svc.connectedSet(ROOM)).size).toBe(0);
     });
+
+    it('the last member to go starts the wait of an empty room', async () => {
+      await svc.markConnected(ROOM, 'u1', true);
+      await svc.markConnected(ROOM, 'u2', true);
+      await svc.markConnected(ROOM, 'u1', false);
+      expect(await svc.emptySince(ROOM)).toBeNull();
+      const before = Date.now();
+      await svc.markConnected(ROOM, 'u2', false);
+      expect(await svc.emptySince(ROOM)).toBeGreaterThanOrEqual(before);
+      expect(redis.client.set).toHaveBeenCalledWith(
+        `room:${ROOM}:empty-at`,
+        expect.any(Number),
+        'EX',
+        24 * 3600,
+      );
+    });
+
+    it('a member who came back and goes again moves the wait; a room found empty keeps its record', async () => {
+      await redis.client.set(`room:${ROOM}:empty-at`, '1000');
+      await svc.markEmpty(ROOM, 5000);
+      expect(await svc.emptySince(ROOM)).toBe(1000);
+      await svc.markConnected(ROOM, 'u1', true);
+      await svc.markConnected(ROOM, 'u1', false);
+      expect(await svc.emptySince(ROOM)).toBeGreaterThan(5000);
+    });
+
+    it('markEmpty records a room nothing recorded, and close forgets it', async () => {
+      expect(await svc.emptySince(ROOM)).toBeNull();
+      await svc.markEmpty(ROOM, 5000);
+      expect(await svc.emptySince(ROOM)).toBe(5000);
+      await svc.close(ROOM);
+      expect(await svc.emptySince(ROOM)).toBeNull();
+    });
+
+    it('counts the connected members of several rooms', async () => {
+      await svc.markConnected('r1', 'a', true);
+      await svc.markConnected('r1', 'b', true);
+      expect(await svc.connectedCounts(['r1', 'r2'])).toEqual(
+        new Map([
+          ['r1', 2],
+          ['r2', 0],
+        ]),
+      );
+      expect((await svc.connectedCounts([])).size).toBe(0);
+    });
   });
 
   describe('home list and join requests', () => {

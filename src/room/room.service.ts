@@ -108,6 +108,13 @@ export const DEFAULT_ROOM_PLAYER_CEILING = 100;
 
 /** Tries at making a free room code before `ROOM_CODE_UNAVAILABLE`. */
 export const ROOM_CODE_ATTEMPTS = 10;
+
+/**
+ * How long a room stays open with nobody connected to it. A dropped socket
+ * keeps its seat, so a player whose app went away can come back to the same
+ * room and code within this time; `RoomSweepService` closes the room after it.
+ */
+export const ROOM_EMPTY_CLOSE_MS = 30 * 60_000;
 const PLAYER_SELECT = {
   id: true,
   name: true,
@@ -297,7 +304,51 @@ export class RoomService {
       await this.redis.client.expire(key, 24 * 3600);
     } else {
       await this.redis.client.srem(key, userId);
+      // The last one out starts the room's wait to be closed.
+      if (!(await this.redis.client.scard(key)))
+        await this.redis.client.set(
+          `room:${roomId}:empty-at`,
+          Date.now(),
+          'EX',
+          24 * 3600,
+        );
     }
+  }
+
+  /**
+   * When the room was last left with nobody connected (ms), or null when
+   * nothing recorded it. It says nothing while someone is connected: it is
+   * written again when they go.
+   */
+  async emptySince(roomId: string): Promise<number | null> {
+    const at = Number(await this.redis.client.get(`room:${roomId}:empty-at`));
+    return Number.isFinite(at) && at > 0 ? at : null;
+  }
+
+  /**
+   * Starts the wait of a room found empty with no record of when it emptied
+   * (made before the record was kept, or Redis lost it). A record written
+   * meanwhile by a member going away is kept.
+   */
+  async markEmpty(roomId: string, at: number) {
+    await this.redis.client.set(
+      `room:${roomId}:empty-at`,
+      at,
+      'EX',
+      24 * 3600,
+      'NX',
+    );
+  }
+
+  /** How many members of each room are connected now. */
+  async connectedCounts(roomIds: string[]): Promise<Map<string, number>> {
+    const counts = new Map<string, number>();
+    if (!roomIds.length) return counts;
+    const pipe = this.redis.client.pipeline();
+    for (const id of roomIds) pipe.scard(`room:${id}:connected`);
+    const res = (await pipe.exec()) ?? [];
+    roomIds.forEach((id, i) => counts.set(id, Number(res[i]?.[1] ?? 0)));
+    return counts;
   }
 
   async pendingRematch(roomId: string): Promise<ScheduledRematch | null> {
@@ -1022,6 +1073,7 @@ export class RoomService {
     });
     await this.redis.client.del(
       `room:${roomId}:connected`,
+      `room:${roomId}:empty-at`,
       `room:${roomId}:match`,
       `room:${roomId}:teams`,
       `room:${roomId}:team-info`,

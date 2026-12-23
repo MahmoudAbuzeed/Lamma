@@ -297,6 +297,7 @@ export function makeRealtime() {
     }),
     attach: jest.fn(),
     socketCount: jest.fn().mockResolvedValue(0),
+    memberSockets: jest.fn().mockResolvedValue(0),
     setPresence: jest.fn().mockResolvedValue(undefined),
     touchPresence: jest.fn().mockResolvedValue(undefined),
     clearPresence: jest.fn().mockResolvedValue(undefined),

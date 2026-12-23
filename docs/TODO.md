@@ -189,6 +189,15 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [ ] By hand with a real call: a watcher is dropped from the call when the report is closed
 - [ ] Known limits: a report about a person (`USER`) does not open their room; the team is not stopped from reporting with a second, ordinary account
 
+## 24. Rooms everyone went away from are closed (2026-12-22, contracts 0.39.2)
+
+- [x] `RoomSweepService` (every five minutes, under `CRON_LOCK.ROOM_CLEANUP`) closes a room 30 minutes (`ROOM_EMPTY_CLOSE_MS`) after its last connected member went. `markConnected` keeps that time in `room:{id}:empty-at`; a room with no record gets one and waits a full turn; a room with a member socket in it, or whose sockets cannot be asked, is left open; a room still `IN_MATCH` waits for the engine while the match is in Redis, and its `RUNNING` match rows are ended when it is not
+- [x] `GET /admin/moderation/rooms` (the Live rooms page and the app's Moderation screen) and `GET /admin/rooms` answer `connected` (members connected now) beside `members` (seats held)
+- [x] Unit specs (`room-sweep.service`, `room.service`, `realtime.service`, `admin-ops.service`, `moderation.service`) and e2e (`socket-room`, `socket-watch`, `admin-ops`)
+- [x] The admin pages (Architecto): the Live rooms page shows who is connected out of the seats held («1 / 3») in place of the seat count
+- [x] The Flutter app: a rejoin after a reconnect that is refused with `ROOM_NOT_FOUND` closes the lobby (`GameSocket.onRejoinRefused`); before, a lobby brought back from the background stayed on a room that had closed
+- [ ] Known limit: in a room others keep open, the seat of a member who never comes back is held until the room closes, and counts toward `maxPlayers`
+
 ## Local environment note (2026-11-03, later)
 - Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke passed against it before the smokes were replaced by the e2e suite (section 12). Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
 - Rate limits key by user for a verified access token and by IP otherwise (`UserThrottlerGuard` verifies the bearer itself because it runs before `JwtAuthGuard`).

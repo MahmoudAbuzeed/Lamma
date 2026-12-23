@@ -60,6 +60,7 @@ function setup(target: Row | null = PLAYER) {
   const push = { send: jest.fn().mockResolvedValue('push') };
   const rooms = {
     currentMatchId: jest.fn().mockResolvedValue(null),
+    connectedCounts: jest.fn().mockResolvedValue(new Map()),
     leave: jest.fn().mockResolvedValue({ left: true }),
     cancelJoinRequestsOf: jest.fn().mockResolvedValue(undefined),
     state: jest.fn((roomId: string) =>
@@ -624,7 +625,9 @@ describe('ModerationService', () => {
       k.watches.accessOf.mockResolvedValue(
         new Map([['r1', { reports: 1, until: null }]]),
       );
+      k.rooms.connectedCounts.mockResolvedValue(new Map([['r1', 1]]));
       const page = await k.service.liveRooms({ search: 'quiz' });
+      expect(k.rooms.connectedCounts).toHaveBeenCalledWith(['r1']);
       expect(page).toMatchObject({ total: 1, page: 0, pageSize: 30 });
       expect(page.items).toEqual([
         {
@@ -634,6 +637,7 @@ describe('ModerationService', () => {
           code: null,
           watch: { reports: 1, until: null },
           members: 3,
+          connected: 1,
           callActive: true,
           match: null,
         },

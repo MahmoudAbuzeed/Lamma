@@ -19,7 +19,7 @@ describe('AdminOpsService', () => {
   let audit: ReturnType<typeof makeAudit>;
   let auth: { deleteAccount: jest.Mock };
   let community: { deleteComment: jest.Mock };
-  let rooms: { close: jest.Mock };
+  let rooms: { close: jest.Mock; connectedCounts: jest.Mock };
   let svc: AdminOpsService;
 
   beforeEach(() => {
@@ -30,7 +30,10 @@ describe('AdminOpsService', () => {
     community = {
       deleteComment: jest.fn().mockResolvedValue({ deleted: true }),
     };
-    rooms = { close: jest.fn().mockResolvedValue({ closed: true }) };
+    rooms = {
+      close: jest.fn().mockResolvedValue({ closed: true }),
+      connectedCounts: jest.fn().mockResolvedValue(new Map()),
+    };
     svc = new AdminOpsService(
       prisma as never,
       redis as never,
@@ -259,12 +262,19 @@ describe('AdminOpsService', () => {
     });
   });
 
-  it('shows rooms with their members and running match', async () => {
+  it('shows rooms with their members, who is connected and the running match', async () => {
     prisma.room.findMany.mockResolvedValue([
       { id: 'r1', _count: { members: 3 }, matches: [{ id: 'm1' }] },
+      { id: 'r2', _count: { members: 2 }, matches: [] },
     ]);
     prisma.room.count.mockResolvedValue(1);
+    rooms.connectedCounts.mockResolvedValue(new Map([['r1', 1]]));
     const out = await svc.liveRooms({});
+    expect(rooms.connectedCounts).toHaveBeenCalledWith(['r1', 'r2']);
+    expect(out.items.map((r: any) => [r.members, r.connected])).toEqual([
+      [3, 1],
+      [2, 0],
+    ]);
     const where = { status: { in: ['OPEN', 'IN_MATCH'] } };
     expect(prisma.room.findMany.mock.calls[0][0].where).toEqual(where);
     expect(prisma.room.count).toHaveBeenCalledWith({ where });

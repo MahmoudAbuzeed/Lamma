@@ -3,6 +3,23 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.39.2 (2026-12-22)
+A room everyone went away from is closed by the server. Until now a room closed only when its
+last member sent `room:leave`, so a room whose members all closed the app stayed open, in
+`GET /rooms/mine` and on the home list, for good. Nothing changes on the wire.
+
+- A dropped socket still keeps its seat (`room:presence`), and the member comes back with
+  `room:join { roomId }` as before. A room nobody has been connected to for 30 minutes is
+  closed (looked at every five minutes, so 30 to 35 minutes after the last member went; a
+  match still running is ended first by its own pause timer). No member is connected to hear
+  `room:closed` then: the room is no longer in `rooms/mine`, `rooms/lobby` or `rooms/public`,
+  and `room:join` and `GET /rooms/{id}` answer `ROOM_NOT_FOUND`. A lobby screen that comes
+  back from the background must read a refused rejoin with that code as the room having
+  closed. Keep sending `room:leave` when a player leaves on purpose: it frees the seat at
+  once, and the last one closes the room at once.
+- `GET /admin/moderation/rooms` and `GET /admin/rooms` items carry `connected`, how many
+  members are connected now, beside `members`, the seats held.
+
 ## 0.39.1 (2026-12-22)
 A room can be watched only after a player has reported it. An app on 0.39.0 keeps working: its
 Watch button answers `ROOM_NOT_REPORTED` for every other room.

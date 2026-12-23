@@ -57,6 +57,23 @@ export class RealtimeService {
     }
   }
 
+  /**
+   * Sockets that are in a room as members, on every task; null when it cannot
+   * be told (no socket server here, or a task did not answer). A moderator
+   * watching is in the room's channel without being a member.
+   */
+  async memberSockets(roomId: string): Promise<number | null> {
+    if (!this.server) return null;
+    try {
+      const sockets = await this.server.in(`room:${roomId}`).fetchSockets();
+      return sockets.filter(
+        (s) => (s.data as { roomId?: string } | undefined)?.roomId === roomId,
+      ).length;
+    } catch {
+      return null;
+    }
+  }
+
   // ─── Presence ─────────────────────────────────────────────────────
 
   async setPresence(userId: string, p: Omit<Presence, 'at'>): Promise<void> {

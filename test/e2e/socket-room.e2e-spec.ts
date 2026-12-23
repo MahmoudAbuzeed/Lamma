@@ -16,6 +16,8 @@ import {
   quiesce,
 } from '../kit/live';
 import { t as translate } from '../../src/i18n';
+import { ROOM_EMPTY_CLOSE_MS } from '../../src/room/room.service';
+import { RoomSweepService } from '../../src/room/room-sweep.service';
 
 /** Socket-only suite: the REST routes it touches are declared by their own files. */
 export const COVERS: string[] = [];
@@ -384,6 +386,107 @@ describe('socket rooms (e2e)', () => {
       } finally {
         restore();
       }
+    });
+  });
+
+  describe('a room everyone went away from', () => {
+    /** The job, run as if the clock read `at`: no test waits half an hour. */
+    const sweep = (at: number) => t.app.get(RoomSweepService).closeEmpty(at);
+    const rowOf = (roomId: string) =>
+      t.prisma.room.findUniqueOrThrow({ where: { id: roomId } });
+    /** When the server saw the last socket go, once it has (and later than `after`). */
+    const emptied = async (roomId: string, after = 0) => {
+      for (let i = 0; i < 80; i++) {
+        const at = Number(await t.redis.client.get(`room:${roomId}:empty-at`));
+        if (at > after) return at;
+        await sleep(50);
+      }
+      throw new Error(`room ${roomId} never emptied`);
+    };
+
+    it('stays open while a member is connected, however long', async () => {
+      const [h] = await users(1);
+      const r = await room(h, []);
+      await sweep(Date.now() + 3 * ROOM_EMPTY_CLOSE_MS);
+      expect((await rowOf(r.roomId)).status).toBe('OPEN');
+    });
+
+    it('closes once everyone has been gone for the wait, and not before', async () => {
+      const [h, p] = await users(2);
+      const r = await room(h, [p]);
+      closeAll(...r.clients);
+      const at = await emptied(r.roomId);
+      // Nobody left: a dropped socket keeps its seat.
+      expect(
+        await t.prisma.roomMember.count({
+          where: { roomId: r.roomId, leftAt: null },
+        }),
+      ).toBe(2);
+      await sweep(at + ROOM_EMPTY_CLOSE_MS - 1000);
+      expect((await rowOf(r.roomId)).status).toBe('OPEN');
+      await sweep(at + ROOM_EMPTY_CLOSE_MS + 1000);
+      const row = await rowOf(r.roomId);
+      expect(row.status).toBe('CLOSED');
+      expect(row.closedAt).not.toBeNull();
+      expect(await t.redis.client.exists(`room:${r.roomId}:empty-at`)).toBe(0);
+      const mine = await client(t, h).get('/rooms/mine');
+      expect(mine.body.map((m: any) => m.id)).not.toContain(r.roomId);
+      const back = await conn(h);
+      expect(
+        (await back.emit('room:join', { roomId: r.roomId })).error.code,
+      ).toBe('ROOM_NOT_FOUND');
+    });
+
+    it('a member who comes back keeps the room, and going again starts the wait anew', async () => {
+      const [h] = await users(1);
+      const r = await room(h, []);
+      r.clients[0].close();
+      const first = await emptied(r.roomId);
+      const back = await conn(h);
+      expect((await back.emit('room:join', { roomId: r.roomId })).ok).toBe(
+        true,
+      );
+      await sweep(first + ROOM_EMPTY_CLOSE_MS + 1000);
+      expect((await rowOf(r.roomId)).status).toBe('OPEN');
+      back.close();
+      const second = await emptied(r.roomId, first);
+      await sweep(second + ROOM_EMPTY_CLOSE_MS - 1000);
+      expect((await rowOf(r.roomId)).status).toBe('OPEN');
+      await sweep(second + ROOM_EMPTY_CLOSE_MS + 1000);
+      expect((await rowOf(r.roomId)).status).toBe('CLOSED');
+    });
+
+    it('a room with no record of when it emptied waits a full turn first', async () => {
+      const [h] = await users(1);
+      const made = await client(t, h).post('/rooms', {
+        title: 'Never joined',
+        lang: 'ar-EG',
+      });
+      const roomId: string = made.body.room.id;
+      const seen = Date.now() + ROOM_EMPTY_CLOSE_MS + 1000;
+      await sweep(seen);
+      expect((await rowOf(roomId)).status).toBe('OPEN');
+      expect(Number(await t.redis.client.get(`room:${roomId}:empty-at`))).toBe(
+        seen,
+      );
+      await sweep(seen + ROOM_EMPTY_CLOSE_MS - 1000);
+      expect((await rowOf(roomId)).status).toBe('OPEN');
+      await sweep(seen + ROOM_EMPTY_CLOSE_MS + 1000);
+      expect((await rowOf(roomId)).status).toBe('CLOSED');
+    });
+
+    it('is left open while a member socket is in it, whatever Redis says', async () => {
+      const [h] = await users(1);
+      const r = await room(h, []);
+      // Redis lost who is connected and holds an old record; the socket is still here.
+      await t.redis.client.del(`room:${r.roomId}:connected`);
+      await t.redis.client.set(`room:${r.roomId}:empty-at`, 1);
+      await sweep(Date.now() + ROOM_EMPTY_CLOSE_MS + 1000);
+      expect((await rowOf(r.roomId)).status).toBe('OPEN');
+      r.clients[0].close();
+      const at = await emptied(r.roomId, 1);
+      await sweep(at + ROOM_EMPTY_CLOSE_MS + 1000);
+      expect((await rowOf(r.roomId)).status).toBe('CLOSED');
     });
   });
 

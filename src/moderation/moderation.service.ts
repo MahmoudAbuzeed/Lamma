@@ -549,12 +549,17 @@ export class ModerationService {
     ]);
     const { items, nextCursor } = withNextCursor(rows, window.pageSize);
     const access = await this.watches.accessOf(items.map((r) => r.id));
+    // `members` are the seats held, and a dropped socket keeps its seat.
+    const connected = await this.roomService.connectedCounts(
+      items.map((r) => r.id),
+    );
     return {
       items: items.map(({ _count, matches, livekitRoom, ...r }) => ({
         ...r,
         code: shownCode(r),
         watch: access.get(r.id) ?? null,
         members: _count.members,
+        connected: connected.get(r.id) ?? 0,
         callActive: livekitRoom !== null,
         match: matches[0] ?? null,
       })),

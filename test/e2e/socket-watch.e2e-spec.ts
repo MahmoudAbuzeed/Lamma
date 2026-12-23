@@ -111,6 +111,7 @@ describe('unseen room watch (e2e)', () => {
       visibility: 'PRIVATE',
       listed: false,
       members: 2,
+      connected: 2,
       callActive: false,
       match: null,
       host: { id: host.id },
