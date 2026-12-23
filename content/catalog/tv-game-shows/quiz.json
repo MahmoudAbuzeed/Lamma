@@ -1,0 +1,4193 @@
+{
+  "title": "برامج ومسابقات",
+  "description": "من «من سيربح المليون» لفوازير رمضان والكاميرا الخفية: اللي قعدنا كلنا قدامه.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "television",
+  "subcategory": "tv-shows",
+  "tags": [
+    "party",
+    "برامج",
+    "مسابقات",
+    "فوازير"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "drawCount": 10,
+  "sources": [
+    "q1: https://en.wikipedia.org/wiki/Who_Wants_to_Be_a_Millionaire%3F",
+    "q2: https://en.wikipedia.org/wiki/Who_Wants_to_Be_a_Millionaire%3F",
+    "q3: https://en.wikipedia.org/wiki/Who_Wants_to_Be_a_Millionaire%3F",
+    "q4: https://en.wikipedia.org/wiki/John_Carpenter_(game_show_contestant)",
+    "q5: https://en.wikipedia.org/wiki/John_Carpenter_(game_show_contestant)",
+    "q6: https://en.wikipedia.org/wiki/Judith_Keppel",
+    "q7: https://en.wikipedia.org/wiki/Judith_Keppel",
+    "q8: https://en.wikipedia.org/wiki/Keith_Strachan",
+    "q9: https://en.wikipedia.org/wiki/Who_Wants_to_Be_a_Millionaire%3F",
+    "q10: https://en.wikipedia.org/wiki/Who_Wants_to_Be_a_Millionaire%3F",
+    "q11: https://ar.wikipedia.org/wiki/%D9%85%D9%86_%D8%B3%D9%8A%D8%B1%D8%A8%D8%AD_%D8%A7%D9%84%D9%85%D9%84%D9%8A%D9%88%D9%86%D8%9F",
+    "q12: https://en.wikipedia.org/wiki/Kaun_Banega_Crorepati",
+    "q13: https://en.wikipedia.org/wiki/Slumdog_Millionaire",
+    "q14: https://en.wikipedia.org/wiki/Slumdog_Millionaire",
+    "q15: https://en.wikipedia.org/wiki/Q_%26_A_(novel)",
+    "q16: https://en.wikipedia.org/wiki/The_Voice_(franchise)",
+    "q17: https://en.wikipedia.org/wiki/The_Voice:_Ahla_Sawt",
+    "q18: https://en.wikipedia.org/wiki/The_Voice_(franchise)",
+    "q19: https://en.wikipedia.org/wiki/Star_Academy_Arabia",
+    "q20: https://en.wikipedia.org/wiki/Star_Academy_Arabia",
+    "q21: https://en.wikipedia.org/wiki/Star_Academy_Arabia",
+    "q22: https://en.wikipedia.org/wiki/Star_Academy_Arabia",
+    "q23: https://en.wikipedia.org/wiki/Arab_Idol_season_1",
+    "q24: https://en.wikipedia.org/wiki/Mohammed_Assaf",
+    "q25: https://en.wikipedia.org/wiki/Mohammed_Assaf",
+    "q26: https://en.wikipedia.org/wiki/Arab_Idol",
+    "q27: https://ar.wikipedia.org/wiki/%D8%A3%D8%B1%D8%A7%D8%A8%D8%B2_%D8%BA%D9%88%D8%AA_%D8%AA%D8%A7%D9%84%D9%86%D8%AA",
+    "q28: https://en.wikipedia.org/wiki/Arabs_Got_Talent",
+    "q29: https://en.wikipedia.org/wiki/The_Mayyas",
+    "q30: https://en.wikipedia.org/wiki/The_Mayyas",
+    "q31: https://ar.wikipedia.org/wiki/%D8%B4%D8%A7%D8%B9%D8%B1_%D8%A7%D9%84%D9%85%D9%84%D9%8A%D9%88%D9%86",
+    "q32: https://ar.wikipedia.org/wiki/%D8%AF%D9%8A%D9%88_%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%87%D9%8A%D8%B1",
+    "q33: https://en.wikipedia.org/wiki/The_X_Factor_(Arabic_TV_series)",
+    "q34: https://ar.wikipedia.org/wiki/%D8%B5%D8%A7%D8%AD%D8%A8%D8%A9_%D8%A7%D9%84%D8%B3%D8%B9%D8%A7%D8%AF%D8%A9",
+    "q35: https://ar.wikipedia.org/wiki/%D8%B5%D8%A7%D8%AD%D8%A8%D8%A9_%D8%A7%D9%84%D8%B3%D8%B9%D8%A7%D8%AF%D8%A9",
+    "q36: https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC_(%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC_%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86%D9%8A)",
+    "q37: https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D9%84%D8%A9_%D9%81%D8%A7%D9%87%D9%8A%D8%AA%D8%A7",
+    "q38: https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D9%84%D8%A9_%D9%81%D8%A7%D9%87%D9%8A%D8%AA%D8%A7",
+    "q39: https://en.wikipedia.org/wiki/Alam_Simsim",
+    "q40: https://en.wikipedia.org/wiki/Alam_Simsim",
+    "q41: https://en.wikipedia.org/wiki/Alam_Simsim",
+    "q42: https://en.wikipedia.org/wiki/Iftah_Ya_Simsim",
+    "q43: https://en.wikipedia.org/wiki/Kalam_Nawaem",
+    "q44: https://ar.wikipedia.org/wiki/%D8%AD%D8%A7%D9%85%D8%AF_%D8%AC%D9%88%D9%87%D8%B1",
+    "q45: https://ar.wikipedia.org/wiki/%D8%AD%D8%A7%D9%85%D8%AF_%D8%AC%D9%88%D9%87%D8%B1",
+    "q46: https://ar.wikipedia.org/wiki/%D9%81%D9%88%D8%A7%D8%B2%D9%8A%D8%B1_%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
+    "q47: https://ar.wikipedia.org/wiki/%D9%81%D9%88%D8%A7%D8%B2%D9%8A%D8%B1_%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
+    "q48: https://ar.wikipedia.org/wiki/%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88_%D8%A7%D9%84%D9%81%D9%86",
+    "q49: https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D9%85%D8%B2_%D9%82%D8%B1%D8%B4_%D8%A7%D9%84%D8%A8%D8%AD%D8%B1",
+    "q50: https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D9%85%D8%B2_%D8%AA%D8%AD%D8%AA_%D8%A7%D9%84%D8%B5%D9%81%D8%B1",
+    "q51: https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D9%85%D8%B2_%D8%AA%D8%AD%D8%AA_%D8%A7%D9%84%D8%A3%D8%B1%D8%B6",
+    "q52: https://ar.wikipedia.org/wiki/%D8%B1%D8%A7%D9%85%D8%B2_%D9%88%D8%A7%D9%83%D9%84_%D8%A7%D9%84%D8%AC%D9%88",
+    "q53: https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D8%A7_%D8%A7%D9%84%D8%AE%D9%81%D9%8A%D8%A9_(%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC)",
+    "q54: https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D8%A7_%D8%A7%D9%84%D8%AE%D9%81%D9%8A%D8%A9_(%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC)",
+    "q55: https://ar.wikipedia.org/wiki/%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85_%D9%86%D8%B5%D8%B1",
+    "q56: https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D8%A7_%D8%A7%D9%84%D8%AE%D9%81%D9%8A%D8%A9_(%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC)",
+    "q57: https://en.wikipedia.org/wiki/Candid_Camera",
+    "q58: https://ar.wikipedia.org/wiki/%D9%87%D8%A8%D9%88%D8%B7_%D8%A7%D8%B6%D8%B7%D8%B1%D8%A7%D8%B1%D9%8A_(%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC)",
+    "q59: https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B5%D8%AF%D9%85%D8%A9_(%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC)",
+    "q60: https://ar.wikipedia.org/wiki/%D9%88%D8%B2%D9%86%D9%83_%D8%B0%D9%87%D8%A8",
+    "q61: https://ar.wikipedia.org/wiki/%D9%88%D8%B2%D9%86%D9%83_%D8%B0%D9%87%D8%A8",
+    "q62: https://ar.wikipedia.org/wiki/%D8%A8%D9%86%D9%83_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA",
+    "q63: https://ar.wikipedia.org/wiki/%D8%A8%D9%86%D9%83_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA",
+    "q64: https://en.wikipedia.org/wiki/Fawazeer_Ramadan",
+    "q65: https://en.wikipedia.org/wiki/Deal_or_No_Deal_(American_game_show)",
+    "q66: https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B5%D9%81%D9%82%D8%A9_(%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC)",
+    "q67: https://en.wikipedia.org/wiki/Wheel_of_Fortune_(American_game_show)",
+    "q68: https://en.wikipedia.org/wiki/Jeopardy!",
+    "q69: https://en.wikipedia.org/wiki/Jeopardy!",
+    "q70: https://en.wikipedia.org/wiki/Family_Feud",
+    "q71: https://en.wikipedia.org/wiki/The_Price_Is_Right",
+    "q72: https://en.wikipedia.org/wiki/Taskmaster_(TV_series)",
+    "q73: https://en.wikipedia.org/wiki/Taskmaster_(TV_series)",
+    "q74: https://en.wikipedia.org/wiki/Survivor_(franchise)",
+    "q75: https://en.wikipedia.org/wiki/Survivor_(franchise)",
+    "q76: https://en.wikipedia.org/wiki/Masked_Singer",
+    "q77: https://en.wikipedia.org/wiki/Masked_Singer",
+    "q78: https://en.wikipedia.org/wiki/Shark_Tank",
+    "q79: https://en.wikipedia.org/wiki/Britain's_Got_Talent",
+    "q80: https://en.wikipedia.org/wiki/Britain's_Got_Talent",
+    "q81: https://en.wikipedia.org/wiki/Who_Wants_to_Be_a_Millionaire%3F",
+    "q82: https://en.wikipedia.org/wiki/Who_Wants_to_Be_a_Millionaire%3F",
+    "q83: https://en.wikipedia.org/wiki/Monty_Hall_problem",
+    "q84: https://en.wikipedia.org/wiki/Monty_Hall_problem",
+    "q85: https://en.wikipedia.org/wiki/Let's_Make_a_Deal",
+    "q86: https://en.wikipedia.org/wiki/Let's_Make_a_Deal",
+    "q87: https://en.wikipedia.org/wiki/The_Price_Is_Right",
+    "q88: https://en.wikipedia.org/wiki/The_Price_Is_Right",
+    "q89: https://en.wikipedia.org/wiki/Weakest_Link",
+    "q90: https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9_%D8%A7%D9%84%D8%A3%D8%B6%D8%B9%D9%81_(%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC)",
+    "q91: https://en.wikipedia.org/wiki/Golden_Balls",
+    "q92: https://en.wikipedia.org/wiki/Family_Feud",
+    "q93: https://en.wikipedia.org/wiki/Family_Feud",
+    "q94: https://en.wikipedia.org/wiki/Jeopardy!",
+    "q95: https://en.wikipedia.org/wiki/Pointless",
+    "q96: https://en.wikipedia.org/wiki/James_Holzhauer",
+    "q97: https://en.wikipedia.org/wiki/Fort_Boyard_(game_show)",
+    "q98: https://en.wikipedia.org/wiki/Charles_Ingram",
+    "q99: https://en.wikipedia.org/wiki/Press_Your_Luck_scandal",
+    "q100: https://en.wikipedia.org/wiki/1950s_quiz_show_scandals",
+    "q101: https://en.wikipedia.org/wiki/1950s_quiz_show_scandals",
+    "q102: https://en.wikipedia.org/wiki/Twenty-One_(game_show)",
+    "q103: https://en.wikipedia.org/wiki/Guy_Goma_BBC_interview",
+    "q104: https://en.wikipedia.org/wiki/Heidi_Game",
+    "q105: https://en.wikipedia.org/wiki/Spaghetti-tree_hoax",
+    "q106: https://en.wikipedia.org/wiki/Miss_Universe_2015",
+    "q107: https://en.wikipedia.org/wiki/Laugh_track",
+    "q108: https://en.wikipedia.org/wiki/Teleprompter",
+    "q109: https://en.wikipedia.org/wiki/Blue_Peter",
+    "q110: https://en.wikipedia.org/wiki/Blue_Peter",
+    "q111: https://en.wikipedia.org/wiki/Shark_Tank",
+    "q112: https://en.wikipedia.org/wiki/Perfect_Bid:_The_Contestant_Who_Knew_Too_Much",
+    "q113: https://en.wikipedia.org/wiki/Ken_Jennings",
+    "q114: https://en.wikipedia.org/wiki/Takeshi's_Castle",
+    "q115: https://en.wikipedia.org/wiki/Takeshi's_Castle",
+    "q116: https://en.wikipedia.org/wiki/Takeshi's_Castle",
+    "q117: https://en.wikipedia.org/wiki/Neil_Buchanan",
+    "q118: https://en.wikipedia.org/wiki/Art_Attack",
+    "q119: https://en.wikipedia.org/wiki/MythBusters",
+    "q120: https://en.wikipedia.org/wiki/MythBusters",
+    "q121: https://en.wikipedia.org/wiki/Brainiac:_Science_Abuse",
+    "q122: https://en.wikipedia.org/wiki/Wipeout_(2008_game_show)",
+    "q123: https://en.wikipedia.org/wiki/Sasuke_(TV_series)",
+    "q124: https://en.wikipedia.org/wiki/Brain_Wall",
+    "q125: https://en.wikipedia.org/wiki/The_Blue_Planet",
+    "q126: https://en.wikipedia.org/wiki/The_Blue_Planet",
+    "q127: https://en.wikipedia.org/wiki/Blue_Planet_II",
+    "q128: https://en.wikipedia.org/wiki/How_It's_Made",
+    "q129: https://en.wikipedia.org/wiki/Open_sesame",
+    "q130: https://en.wikipedia.org/wiki/Iron_Chef"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "مش عارف الإجابة وخايف اللي جمعته يضيع. «من سيربح المليون» بيسمح لك تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "تنزل لسؤال أسهل بنص المبلغ"
+            },
+            {
+              "id": "q1b",
+              "text": "تأجّل السؤال للحلقة الجاية"
+            },
+            {
+              "id": "q1c",
+              "text": "تسلّم الكرسي لحد من أهلك"
+            },
+            {
+              "id": "q1d",
+              "text": "تنسحب وتاخد فلوسك"
+            }
+          ],
+          "correctOptionId": "q1d"
+        },
+        "difficulty": "EASY",
+        "explanation": "وبعد ما تنسحب المذيع غالبًا يسألك كنت هتختار إيه، ويكشف لك الإجابة يحرق دمك."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "كلّمت صاحبك في «الاتصال بصديق» والعداد بيجري. معاكم كام ثانية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "120"
+            },
+            {
+              "id": "q2b",
+              "text": "90"
+            },
+            {
+              "id": "q2c",
+              "text": "10"
+            },
+            {
+              "id": "q2d",
+              "text": "30"
+            }
+          ],
+          "correctOptionId": "q2d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الصاحب كان بيتقال له قبلها: سيب خطك فاضي، واستنى 3 رنّات قبل ما ترد."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "في 2010 النسخة الأمريكاني من «من سيربح المليون» لغت «الاتصال بصديق». ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "المكالمات كانت بتقطع على الهوا"
+            },
+            {
+              "id": "q3b",
+              "text": "الصاحب بقى بيدوّر على النت"
+            },
+            {
+              "id": "q3c",
+              "text": "المتسابقين نسيوا أرقام صحابهم"
+            },
+            {
+              "id": "q3d",
+              "text": "الصحاب بقوا يطلبوا نصيب من الجايزة"
+            }
+          ],
+          "correctOptionId": "q3b"
+        },
+        "difficulty": "EASY",
+        "explanation": "البريطانيين حلّوها بطريقة تانية: حد من أمن البرنامج يقعد مع الصاحب في البيت."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "جون كاربنتر، أول واحد يكسب المليون في أمريكا، كلّم أبوه في آخر سؤال. قال له إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "إنه نسي اسم الرئيس نيكسون"
+            },
+            {
+              "id": "q4b",
+              "text": "إنه خلاص هيكسب المليون"
+            },
+            {
+              "id": "q4c",
+              "text": "إنه خايف وعايز ينسحب"
+            },
+            {
+              "id": "q4d",
+              "text": "إنه محتاج يعيد له السؤال"
+            }
+          ],
+          "correctOptionId": "q4b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ماكانش محتاج مساعدة أصلًا! دي كانت أول وسيلة يستخدمها، وفي السؤال الأخير."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "جون كاربنتر قال شغلته في «من سيربح المليون» الأمريكي، فالجمهور هزّر وزام عليه. كان شغال فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "في شركة تأمين"
+            },
+            {
+              "id": "q5b",
+              "text": "في البنك"
+            },
+            {
+              "id": "q5c",
+              "text": "في الضرايب"
+            },
+            {
+              "id": "q5d",
+              "text": "في المرور"
+            }
+          ],
+          "correctOptionId": "q5c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وفي 19 نوفمبر 1999 بقى أول واحد يكسب الجايزة الكبيرة في كل نسخ البرنامج."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "جوديث كيبل فضلت تطلب رقم البرنامج أكتر من 50 مرة عشان تشترك. مين كلّمها يحذّرها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "البنك بتاعها"
+            },
+            {
+              "id": "q6b",
+              "text": "البوليس"
+            },
+            {
+              "id": "q6c",
+              "text": "شركة التليفونات"
+            },
+            {
+              "id": "q6d",
+              "text": "إدارة البرنامج"
+            }
+          ],
+          "correctOptionId": "q6c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المكالمات كلفتها حوالي 100 إسترليني، وبعدها بقت أول مليونيرة للبرنامج في بريطانيا."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "سؤال المليون لجوديث كيبل كان عن ملك إنجليزي من القرن الـ12. الملك ده طلع يبقى لها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "موضوع رسالتها في الجامعة"
+            },
+            {
+              "id": "q7b",
+              "text": "واحد من أجدادها"
+            },
+            {
+              "id": "q7c",
+              "text": "اسم الشارع اللي ساكنة فيه"
+            },
+            {
+              "id": "q7d",
+              "text": "صاحب تمثال قدام بيتها"
+            }
+          ],
+          "correctOptionId": "q7b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الإجابة كانت هنري التاني، جوز إليانور الأكيتانية، وهي من نسلهم الاتنين."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "موسيقى «من سيربح المليون» اللي بتوتّر دي مستوحاة من مقطوعة كلاسيك على اسم كوكب. أنهي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "المريخ"
+            },
+            {
+              "id": "q8b",
+              "text": "عطارد"
+            },
+            {
+              "id": "q8c",
+              "text": "نبتون"
+            },
+            {
+              "id": "q8d",
+              "text": "زحل"
+            }
+          ],
+          "correctOptionId": "q8a"
+        },
+        "difficulty": "HARD",
+        "explanation": "من متتالية «الكواكب» لهولست. واللي لحّنوا موسيقى البرنامج أب وابنه."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "أصحاب «من سيربح المليون» كانوا بيجبروا مذيعي النسخ كلها، في أي بلد، على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "يقدّموا وهم واقفين"
+            },
+            {
+              "id": "q9b",
+              "text": "يحفظوا الأسئلة صم"
+            },
+            {
+              "id": "q9c",
+              "text": "يحلقوا دقنهم"
+            },
+            {
+              "id": "q9d",
+              "text": "يلبسوا بدل أرماني"
+            }
+          ],
+          "correctOptionId": "q9d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وكان ممنوع يستعينوا بملحن محلي كمان: نفس الموسيقى والإضاءة والديكور في كل بلد."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "«من سيربح المليون» البريطاني كان هيطلع باسم تاني خالص. اسمه المؤقت كان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "جبل الكاش"
+            },
+            {
+              "id": "q10b",
+              "text": "سلم الفلوس"
+            },
+            {
+              "id": "q10c",
+              "text": "السؤال الدهبي"
+            },
+            {
+              "id": "q10d",
+              "text": "كرسي الملايين"
+            }
+          ],
+          "correctOptionId": "q10a"
+        },
+        "difficulty": "HARD",
+        "explanation": "والاسم اللي استقروا عليه جاي من أغنية لكول بورتر في فيلم سنة 1956."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "استوديو «من سيربح المليون» متصمم عشان المتسابق مايرتاحش. إيه اللي تحت رجليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "سجادة سودا بتلمع"
+            },
+            {
+              "id": "q11b",
+              "text": "شاشة بتعد الفلوس"
+            },
+            {
+              "id": "q11c",
+              "text": "أرضية شفافة فوق مرايات"
+            },
+            {
+              "id": "q11d",
+              "text": "منصة بتتهز كل دقيقة"
+            }
+          ],
+          "correctOptionId": "q11c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "والنور كمان بيضلم كل ما المتسابق يقرّب من المليون."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "أميتاب باتشان ساب كرسيه في موسم 2007 من «من سيربح المليون» الهندي. مين قعد مكانه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "سلمان خان"
+            },
+            {
+              "id": "q12b",
+              "text": "شاه روخ خان"
+            },
+            {
+              "id": "q12c",
+              "text": "هريثيك روشان"
+            },
+            {
+              "id": "q12d",
+              "text": "عامر خان"
+            }
+          ],
+          "correctOptionId": "q12b"
+        },
+        "difficulty": "EASY",
+        "explanation": "شاه روخ قدّم موسم واحد، وباتشان رجع للكرسي في الموسم اللي بعده."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "جمال في «سلامدوج مليونير» ماكانش داخل المسابقة عشان الفلوس. كان عايز إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "يهرب من البوليس"
+            },
+            {
+              "id": "q13b",
+              "text": "يبقى ممثل مشهور"
+            },
+            {
+              "id": "q13c",
+              "text": "حبيبته تشوفه في التليفزيون"
+            },
+            {
+              "id": "q13d",
+              "text": "أبوه يسامحه"
+            }
+          ],
+          "correctOptionId": "q13c"
+        },
+        "difficulty": "EASY",
+        "explanation": "دي كانت أول مرة ديف باتيل يمثّل في السينما، وبنت المخرج هي اللي رشّحته."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "آخر سؤال في «سلامدوج مليونير» كان عن شخصية في رواية فرنسية مشهورة. أنهي رواية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "أحدب نوتردام"
+            },
+            {
+              "id": "q14b",
+              "text": "البؤساء"
+            },
+            {
+              "id": "q14c",
+              "text": "الفرسان الثلاثة"
+            },
+            {
+              "id": "q14d",
+              "text": "الكونت دي مونت كريستو"
+            }
+          ],
+          "correctOptionId": "q14c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جمال وأخوه كانوا مسمّيين نفسهم آتوس وبورتوس، والسؤال جه عن التالت اللي نسيوه!"
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "«سلامدوج مليونير» مأخوذ من رواية هندية. مؤلفها كان شغال إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "دكتور أسنان"
+            },
+            {
+              "id": "q15b",
+              "text": "طيار"
+            },
+            {
+              "id": "q15c",
+              "text": "دبلوماسي"
+            },
+            {
+              "id": "q15d",
+              "text": "مدرس تاريخ"
+            }
+          ],
+          "correctOptionId": "q15c"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمه فيكاس سواروب، والبطل في روايته جرسون، مش بتاع شاي زي الفيلم."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "في «ذا فويس» المدربين بيسمعوا المتسابق وضهرهم له. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "مايعرفوش اسم الأغنية"
+            },
+            {
+              "id": "q16b",
+              "text": "يحكموا على الصوت بس"
+            },
+            {
+              "id": "q16c",
+              "text": "يراقبوا وشوش الجمهور"
+            },
+            {
+              "id": "q16d",
+              "text": "يركزوا في الكلمات"
+            }
+          ],
+          "correctOptionId": "q16b"
+        },
+        "difficulty": "EASY",
+        "explanation": "فكرة الكرسي اللي بيلف جت من مغني هولندي اسمه رول فان فيلزن."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "غنيت في «ذا فويس» واتنين من المدربين لفّوا لك. مين يقرر هتروح أنهي فريق؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "إنت نفسك"
+            },
+            {
+              "id": "q17b",
+              "text": "اللي لف الأول"
+            },
+            {
+              "id": "q17c",
+              "text": "المدرب اللي ما لفش"
+            },
+            {
+              "id": "q17d",
+              "text": "جمهور الاستوديو"
+            }
+          ],
+          "correctOptionId": "q17a"
+        },
+        "difficulty": "EASY",
+        "explanation": "في النسخة العربي معاك 90 ثانية غنا بس عشان تلف كرسي."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "مرحلة المواجهة في «ذا فويس» بتوجع قلب المدرب. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "بيسيب مكانه لمدرب ضيف"
+            },
+            {
+              "id": "q18b",
+              "text": "بيغني قدام متسابق من عنده"
+            },
+            {
+              "id": "q18c",
+              "text": "بيدرّب فريق منافسه أسبوع"
+            },
+            {
+              "id": "q18d",
+              "text": "بيختار بين اتنين من فريقه"
+            }
+          ],
+          "correctOptionId": "q18d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الاتنين بيغنوا نفس الأغنية مع بعض. زي خناقة، بس بالطبقات العالية."
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "طلبة «ستار أكاديمي» العربي كانوا عايشين تحت الكاميرات في أكاديمية. في أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "لبنان"
+            },
+            {
+              "id": "q19b",
+              "text": "الإمارات"
+            },
+            {
+              "id": "q19c",
+              "text": "المغرب"
+            },
+            {
+              "id": "q19d",
+              "text": "مصر"
+            }
+          ],
+          "correctOptionId": "q19a"
+        },
+        "difficulty": "EASY",
+        "explanation": "مكانها في أدما، شمال بيروت، والموسم كان بيقعد 4 شهور."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "تلاتة «نومينيه» في «ستار أكاديمي» والجمهور أنقذ واحد. مين يختار بين الاتنين الباقيين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "أهلهم في القاعة"
+            },
+            {
+              "id": "q20b",
+              "text": "زمايلهم الطلبة"
+            },
+            {
+              "id": "q20c",
+              "text": "مديرة الأكاديمية"
+            },
+            {
+              "id": "q20d",
+              "text": "ضيف البرايم"
+            }
+          ],
+          "correctOptionId": "q20b"
+        },
+        "difficulty": "EASY",
+        "explanation": "التلاتة نفسهم بيختارهم الأساتذة بعد امتحان في آخر الأسبوع."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "«ستار أكاديمي» العربي كسبه ولاد في أول 3 مواسم. مين أول بنت تاخد اللقب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "أماني السويسي"
+            },
+            {
+              "id": "q21b",
+              "text": "شذى حسون"
+            },
+            {
+              "id": "q21c",
+              "text": "مروى بن صغير"
+            },
+            {
+              "id": "q21d",
+              "text": "نسمة محجوب"
+            }
+          ],
+          "correctOptionId": "q21b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شذى من العراق، والمركز التاني في نفس الموسم كان لبنت برضه."
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي مغني سوري كسب الموسم السابع من «ستار أكاديمي» قبل ما يبقى نجم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "ناصيف زيتون"
+            },
+            {
+              "id": "q22b",
+              "text": "وفيق حبيب"
+            },
+            {
+              "id": "q22c",
+              "text": "حسين الديك"
+            },
+            {
+              "id": "q22d",
+              "text": "سامو زين"
+            }
+          ],
+          "correctOptionId": "q22a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الموسم ده بدأ في فبراير 2010 من أدما في لبنان."
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "مين المصرية اللي خدت أول لقب «عرب آيدول» سنة 2012؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "ياسمين علي"
+            },
+            {
+              "id": "q23b",
+              "text": "نسمة محجوب"
+            },
+            {
+              "id": "q23c",
+              "text": "كارمن سليمان"
+            },
+            {
+              "id": "q23d",
+              "text": "مي فاروق"
+            }
+          ],
+          "correctOptionId": "q23c"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان عندها 17 سنة، وكسبت النهائي قدام المغربية دنيا باطما."
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "محمد عساف وصل اختبارات «عرب آيدول» في القاهرة متأخر ولقى الباب اتقفل. عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "غنّى للأمن في الشارع"
+            },
+            {
+              "id": "q24b",
+              "text": "دخل مع فرقة موسيقية"
+            },
+            {
+              "id": "q24c",
+              "text": "نط من على السور"
+            },
+            {
+              "id": "q24d",
+              "text": "اتصل براغب علامة"
+            }
+          ],
+          "correctOptionId": "q24c"
+        },
+        "difficulty": "EASY",
+        "explanation": "ومالقاش رقم يدخل بيه، فمتسابق فلسطيني سمعه بيغني في الصالة واداله رقمه!"
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "راغب علامة سمع محمد عساف في «عرب آيدول» وأطلق عليه لقب. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "البركان"
+            },
+            {
+              "id": "q25b",
+              "text": "الزلزال"
+            },
+            {
+              "id": "q25c",
+              "text": "الصاروخ"
+            },
+            {
+              "id": "q25d",
+              "text": "الإعصار"
+            }
+          ],
+          "correctOptionId": "q25c"
+        },
+        "difficulty": "EASY",
+        "explanation": "بعد البرنامج غنّى في احتفالات كاس العالم 2014، واتعمل عن حكايته فيلم."
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "في الموسم التالت من «عرب آيدول» اتقدّمت بنت تغني عربي وهي مش عربية. كانت من فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "تايلاند"
+            },
+            {
+              "id": "q26b",
+              "text": "المكسيك"
+            },
+            {
+              "id": "q26c",
+              "text": "كوريا"
+            },
+            {
+              "id": "q26d",
+              "text": "اليابان"
+            }
+          ],
+          "correctOptionId": "q26d"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمها ناو كوياسو. اتقدّمت في دبي ووصلت لمرحلة المجموعات."
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2013 لجنة «أرابز غوت تالنت» زادت كرسي رابع لنجم كوميديا مصري. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "محمد هنيدي"
+            },
+            {
+              "id": "q27b",
+              "text": "أحمد مكي"
+            },
+            {
+              "id": "q27c",
+              "text": "أحمد حلمي"
+            },
+            {
+              "id": "q27d",
+              "text": "محمد سعد"
+            }
+          ],
+          "correctOptionId": "q27c"
+        },
+        "difficulty": "EASY",
+        "explanation": "انضم لنجوى كرم وعلي جابر وناصر القصبي."
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "إيمان بيشة كسبت «أرابز غوت تالنت» سنة 2017 وعندها 8 سنين. كانت بتعمل إيه على المسرح؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "بتعزف كمنجة"
+            },
+            {
+              "id": "q28b",
+              "text": "بتلعب جمباز"
+            },
+            {
+              "id": "q28c",
+              "text": "بتغني أوبرا"
+            },
+            {
+              "id": "q28d",
+              "text": "بترسم بالرمل"
+            }
+          ],
+          "correctOptionId": "q28c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جايزة البرنامج كانت نص مليون ريال وعربية جديدة."
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "فرقة «مياس» اللبنانية كسبت لقب عربي، وبعده سنة 2022 كسبت لقب عالمي. أنهي برنامج؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "وورلد أوف دانس"
+            },
+            {
+              "id": "q29b",
+              "text": "سو يو ثينك يو كان دانس"
+            },
+            {
+              "id": "q29c",
+              "text": "بريتنز غوت تالنت"
+            },
+            {
+              "id": "q29d",
+              "text": "أمريكاز غوت تالنت"
+            }
+          ],
+          "correctOptionId": "q29d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وبعدها رقصوا مع بيونسيه في افتتاح فندق في دبي."
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "اسم فرقة «مياس» معناه مشية فيها تبختر، زي أنهي حيوان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "الفرس"
+            },
+            {
+              "id": "q30b",
+              "text": "الزرافة"
+            },
+            {
+              "id": "q30c",
+              "text": "اللبؤة"
+            },
+            {
+              "id": "q30d",
+              "text": "الغزالة"
+            }
+          ],
+          "correctOptionId": "q30c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الفرقة كلها بنات من لبنان، ومؤسسها ومصمم رقصاتها نديم شرفان."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "اللي يكسب «شاعر المليون» في أبوظبي بياخد الفلوس، ومعاها حاجة يحتفظ بيها سنة بس. إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "راية من قماش غالي"
+            },
+            {
+              "id": "q31b",
+              "text": "عباية مطرزة"
+            },
+            {
+              "id": "q31c",
+              "text": "حصان عربي أصيل"
+            },
+            {
+              "id": "q31d",
+              "text": "سيف مطعّم بالدهب"
+            }
+          ],
+          "correctOptionId": "q31a"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمها البيرق وعليها شعار البرنامج، والشاعر يقدر يرجع السنة اللي بعدها يدافع عنها."
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "المتسابق في «ديو المشاهير» مش مطرب، والجايزة 50 ألف دولار مش هتدخل جيبه. بتروح فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "للجمهور اللي صوّت له"
+            },
+            {
+              "id": "q32b",
+              "text": "للمطرب اللي غنى معاه"
+            },
+            {
+              "id": "q32c",
+              "text": "لمعهد موسيقى"
+            },
+            {
+              "id": "q32d",
+              "text": "لجمعية خيرية يختارها"
+            }
+          ],
+          "correctOptionId": "q32d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ممثلين ومذيعين ورياضيين بيغنوا مع محترفين، والجمهور هو اللي بيصوّت."
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل ما اسمه يبقى «ذا إكس فاكتور»، النسخة العربي نزلت سنة 2006 باسم فيه لعب بالكلام. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "نجم إكسترا"
+            },
+            {
+              "id": "q33b",
+              "text": "المعادلة إكس"
+            },
+            {
+              "id": "q33c",
+              "text": "إكسبريس الفن"
+            },
+            {
+              "id": "q33d",
+              "text": "إكسير النجاح"
+            }
+          ],
+          "correctOptionId": "q33d"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان من إنتاج روتانا، ووقف بعد موسمين، وبعدها رجع بالاسم العالمي."
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "حلقة «صنع في مصر» مع إسعاد يونس خلّت الناس تجري عالسوبر ماركت. أنهي شوكولاتة قالت مبيعاتها زادت 150%؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "جالاكسي"
+            },
+            {
+              "id": "q34b",
+              "text": "كورونا"
+            },
+            {
+              "id": "q34c",
+              "text": "كادبوري"
+            },
+            {
+              "id": "q34d",
+              "text": "كوفرتينا"
+            }
+          ],
+          "correctOptionId": "q34b"
+        },
+        "difficulty": "EASY",
+        "explanation": "وشركة قها كمان قالت إن الإنتاج عندها عمل طفرة بعد نفس الحلقة."
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "«صاحبة السعادة» مش بيستضيف مصريين بس. أنهي نجمة تركية قعدت مع إسعاد يونس؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "هاندا أرتشيل"
+            },
+            {
+              "id": "q35b",
+              "text": "بيرين سات"
+            },
+            {
+              "id": "q35c",
+              "text": "توبا بويوكستون"
+            },
+            {
+              "id": "q35d",
+              "text": "مريم أوزرلي"
+            }
+          ],
+          "correctOptionId": "q35d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "والشاب خالد كمان كان من ضيوف البرنامج اللي بدأ سنة 2014."
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "باسم يوسف قبل ما يبقى نجم «البرنامج» كان شغال إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "مهندس صوت"
+            },
+            {
+              "id": "q36b",
+              "text": "دكتور جراح"
+            },
+            {
+              "id": "q36c",
+              "text": "محامي"
+            },
+            {
+              "id": "q36d",
+              "text": "مدرس كيميا"
+            }
+          ],
+          "correctOptionId": "q36b"
+        },
+        "difficulty": "EASY",
+        "explanation": "البرنامج بدأ حلقات على يوتيوب في أبريل 2011، وبعدها راح التليفزيون."
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "أبلة فاهيتا عندها كارو بنتها، ومعاها رضيع. الواد اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "توتي"
+            },
+            {
+              "id": "q37b",
+              "text": "زيزو"
+            },
+            {
+              "id": "q37c",
+              "text": "ميدو"
+            },
+            {
+              "id": "q37d",
+              "text": "بودي"
+            }
+          ],
+          "correctOptionId": "q37d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كارو اسم الدلع بتاعها «كركورة»، وعندها 5 سنين، وأبوهم «المرحوم»."
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "أبلة فاهيتا راحت نتفليكس في مسلسل 6 حلقات وهي هربانة من تهمة. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "الدوبلكس"
+            },
+            {
+              "id": "q38b",
+              "text": "كركورة هانم"
+            },
+            {
+              "id": "q38c",
+              "text": "دراما كوين"
+            },
+            {
+              "id": "q38d",
+              "text": "أرملة على الهوا"
+            }
+          ],
+          "correctOptionId": "q38c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نزل في مارس 2021، وكارو كانت بتساعدها تدوّر على الجاني الحقيقي."
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "إرني وبيرت بتوع «شارع سمسم» جم مصر في «عالم سمسم» باسمين جداد. إيه هما؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "كريم وسليم"
+            },
+            {
+              "id": "q39b",
+              "text": "سامي ورامي"
+            },
+            {
+              "id": "q39c",
+              "text": "زيكا وزيكو"
+            },
+            {
+              "id": "q39d",
+              "text": "شادي وهادي"
+            }
+          ],
+          "correctOptionId": "q39d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جروفر بقى جعفر، وتيلي بقى مسعد. الوحوش كلها طلع لها بطاقة مصرية!"
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "إلمو الأحمر، نجم «شارع سمسم»، لما دخل «عالم سمسم» المصري سمّوه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "فستق"
+            },
+            {
+              "id": "q40b",
+              "text": "كرم"
+            },
+            {
+              "id": "q40c",
+              "text": "مسعد"
+            },
+            {
+              "id": "q40d",
+              "text": "تحفة"
+            }
+          ],
+          "correctOptionId": "q40d"
+        },
+        "difficulty": "HARD",
+        "explanation": "واسم كرم ده راح للضفدع كيرميت."
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "فلفل البنفسجي أبو دقن في «عالم سمسم»، مزاجه في أكلة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "عسلية بالسمسم"
+            },
+            {
+              "id": "q41b",
+              "text": "لب وسوداني"
+            },
+            {
+              "id": "q41c",
+              "text": "بسبوسة بالقشطة"
+            },
+            {
+              "id": "q41d",
+              "text": "بلح بالسمنة"
+            }
+          ],
+          "correctOptionId": "q41a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جيرانه في الحارة نمنم اللي بيحب الزراعة، وخوخة اللي عندها 4 سنين."
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "«افتح يا سمسم» لفّ الدول العربية من سنة 1979، ما عدا بلد واحدة ماعرضتوش. أنهي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "المغرب"
+            },
+            {
+              "id": "q42b",
+              "text": "مصر"
+            },
+            {
+              "id": "q42c",
+              "text": "لبنان"
+            },
+            {
+              "id": "q42d",
+              "text": "العراق"
+            }
+          ],
+          "correctOptionId": "q42b"
+        },
+        "difficulty": "HARD",
+        "explanation": "مصر عملت نسختها بعدين: «عالم سمسم» بالعامية المصرية سنة 2000."
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "«كلام نواعم» وراه فكرة برنامج أمريكي بتقدّمه ستات مختلفين في السن والرأي. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "توداي"
+            },
+            {
+              "id": "q43b",
+              "text": "ذا توك"
+            },
+            {
+              "id": "q43c",
+              "text": "ذا فيو"
+            },
+            {
+              "id": "q43d",
+              "text": "جود مورنينج أمريكا"
+            }
+          ],
+          "correctOptionId": "q43c"
+        },
+        "difficulty": "HARD",
+        "explanation": "النسخة العربي بأربع مذيعات من جنسيات عربية مختلفة."
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "كل جمعة، على مدى 18 سنة، الدكتور حامد جوهر كان بياخد المصريين في رحلة. فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "الغابات"
+            },
+            {
+              "id": "q44b",
+              "text": "البحار"
+            },
+            {
+              "id": "q44c",
+              "text": "الفضاء"
+            },
+            {
+              "id": "q44d",
+              "text": "الصحرا"
+            }
+          ],
+          "correctOptionId": "q44b"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان بيفتح كل حلقة بـ«مساء الخير» بطريقة محدش نسيها."
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "الدكتور حامد جوهر، صوت «عالم البحار»، رسالة الماجستير بتاعته كانت عن غدد أنهي حيوان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "السلحفة"
+            },
+            {
+              "id": "q45b",
+              "text": "الضفدعة"
+            },
+            {
+              "id": "q45c",
+              "text": "الأرنب"
+            },
+            {
+              "id": "q45d",
+              "text": "الدولفين"
+            }
+          ],
+          "correctOptionId": "q45c"
+        },
+        "difficulty": "HARD",
+        "explanation": "قدّمها سنة 1931، والبحر خده من الأرانب بعد كده."
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "فوازير زمان في الراديو، قبل الـSMS والتليفون. المستمع كان بيبعت إجاباته إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "بالبوستة"
+            },
+            {
+              "id": "q46b",
+              "text": "مع بواب الإذاعة"
+            },
+            {
+              "id": "q46c",
+              "text": "عن طريق المدرسة"
+            },
+            {
+              "id": "q46d",
+              "text": "في كوبون الجرنال"
+            }
+          ],
+          "correctOptionId": "q46a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الفوازير بدأت مع آمال فهمي وسامية صادق في الإذاعة المصرية."
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "أول فوازير استعراضية في التليفزيون سنة 1967 كانت مع فرقة كوميديا. أنهي فرقة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "ثلاثي أضواء المسرح"
+            },
+            {
+              "id": "q47b",
+              "text": "الفنانين المتحدين"
+            },
+            {
+              "id": "q47c",
+              "text": "ساعة لقلبك"
+            },
+            {
+              "id": "q47d",
+              "text": "فرقة الريحاني"
+            }
+          ],
+          "correctOptionId": "q47a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المخرج كان محمد سالم، ونيللي استلمت الفوازير بعدهم سنة 1975."
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "«ستوديو الفن» كان بيطلّع نجوم قبل كل برامج المواهب دي. مين من دول خريج البرنامج؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "راغب علامة"
+            },
+            {
+              "id": "q48b",
+              "text": "صابر الرباعي"
+            },
+            {
+              "id": "q48c",
+              "text": "عمرو دياب"
+            },
+            {
+              "id": "q48d",
+              "text": "حسين الجسمي"
+            }
+          ],
+          "correctOptionId": "q48a"
+        },
+        "difficulty": "EASY",
+        "explanation": "بدأ في لبنان سنة 1972، ومنه كمان ماجدة الرومي ووائل كفوري وعاصي الحلاني."
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "اليخت بيغرق في «رامز قرش البحر» والقرش بيهجم على الضيف. رامز كان فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "تحت اليخت"
+            },
+            {
+              "id": "q49b",
+              "text": "جوه القرش"
+            },
+            {
+              "id": "q49c",
+              "text": "في أوضة القبطان"
+            },
+            {
+              "id": "q49d",
+              "text": "في لانش الإنقاذ"
+            }
+          ],
+          "correctOptionId": "q49b"
+        },
+        "difficulty": "EASY",
+        "explanation": "القرش كان مركب صغيرة على شكل سمكة، والدم اللي في المية كله مزيف."
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "في «رامز تحت الصفر» في روسيا، رامز كان بيقعد مع الضيف متنكر في شخصية مشهورة. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "هيكتور كوبر"
+            },
+            {
+              "id": "q50b",
+              "text": "جوزيه مورينيو"
+            },
+            {
+              "id": "q50c",
+              "text": "حسام حسن"
+            },
+            {
+              "id": "q50d",
+              "text": "ليونيل ميسي"
+            }
+          ],
+          "correctOptionId": "q50a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ولو الضيف يعرف كوبر شخصيًا، رامز كان بيطلع «إيزابيلا»، أخته التوأم!"
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "الرمل بلع العربية في «رامز تحت الأرض»، وفجأة طلع على الضيف حيوان ضخم. رامز كان لابس إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "عقرب عملاق"
+            },
+            {
+              "id": "q51b",
+              "text": "ضبع"
+            },
+            {
+              "id": "q51c",
+              "text": "تمساح"
+            },
+            {
+              "id": "q51d",
+              "text": "تنين كومودو"
+            }
+          ],
+          "correctOptionId": "q51d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اتصور في صحرا أبوظبي، والضيف كان جاي على أساس مقابلة مع نيشان."
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "الأقنعة اللي رامز اتنكر بيها في طيارة «رامز واكل الجو» كانت بتاخد كام ساعة عشان تتركّب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "يوم كامل"
+            },
+            {
+              "id": "q52b",
+              "text": "نص ساعة"
+            },
+            {
+              "id": "q52c",
+              "text": "3 ساعات"
+            },
+            {
+              "id": "q52d",
+              "text": "8 ساعات"
+            }
+          ],
+          "correctOptionId": "q52c"
+        },
+        "difficulty": "HARD",
+        "explanation": "واحد منهم كان شبه مورجان فريمان، ومن ضيوف الطيارة باريس هيلتون."
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "أول واحد قدّم «الكاميرا الخفية» في مصر كان بيقعد في الاستوديو يشرح المقلب. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "فؤاد المهندس"
+            },
+            {
+              "id": "q53b",
+              "text": "محمد عوض"
+            },
+            {
+              "id": "q53c",
+              "text": "سمير غانم"
+            },
+            {
+              "id": "q53d",
+              "text": "عبد المنعم مدبولي"
+            }
+          ],
+          "correctOptionId": "q53a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البرنامج بدأ في أوائل التمانينات، وإبراهيم نصر جه بعده ونزل الشارع بنفسه."
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "زكية زكريا ما اكتفتش بالمقالب، ونزلت السينما سنة 2001. في الفيلم راحت فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "الجامعة"
+            },
+            {
+              "id": "q54b",
+              "text": "باريس"
+            },
+            {
+              "id": "q54c",
+              "text": "المترو"
+            },
+            {
+              "id": "q54d",
+              "text": "البرلمان"
+            }
+          ],
+          "correctOptionId": "q54d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الست زكية كانت راجل طبعًا: إبراهيم نصر."
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل «الكاميرا الخفية»، إبراهيم نصر بدأ مشواره الفني بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "مونولوجات وتقليد نجوم"
+            },
+            {
+              "id": "q55b",
+              "text": "غنا في الأفراح الشعبي"
+            },
+            {
+              "id": "q55c",
+              "text": "تمثيل في مسلسلات بدوية"
+            },
+            {
+              "id": "q55d",
+              "text": "دوبلاج أفلام كرتون"
+            }
+          ],
+          "correctOptionId": "q55a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "موهبة التقليد بدأت بدري: كان بيقلّد قرايبه وهو عنده حوالي 10 سنين."
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "زمان المقالب كانت في ناس الشارع. أنهي برنامج في أول الألفينات حوّلها على النجوم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "إلحقونا"
+            },
+            {
+              "id": "q56b",
+              "text": "حسين على الهوا"
+            },
+            {
+              "id": "q56c",
+              "text": "حيلهم بينهم"
+            },
+            {
+              "id": "q56d",
+              "text": "إدّيني عقلك"
+            }
+          ],
+          "correctOptionId": "q56b"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان بيقدّمه حسين الإمام، ومن بعده بقى النجم هو اللي بيقع في الفخ."
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "أبو برامج المقالب، «كانديد كاميرا» الأمريكي، بدأ سنة 1947 في مكان غريب على كاميرا خفية. فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "السينما"
+            },
+            {
+              "id": "q57b",
+              "text": "المسرح"
+            },
+            {
+              "id": "q57c",
+              "text": "الجرايد"
+            },
+            {
+              "id": "q57d",
+              "text": "الراديو"
+            }
+          ],
+          "correctOptionId": "q57d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان اسمه «كانديد مايكروفون»، وفضل بالاسم ده حتى لما راح التليفزيون سنة 1948."
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "«هبوط اضطراري» مع هاني رمزي: الضيف راكب طيارة من بيروت وفاكر إنه رايح يصوّر في أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "إيطاليا"
+            },
+            {
+              "id": "q58b",
+              "text": "اليونان"
+            },
+            {
+              "id": "q58c",
+              "text": "قبرص"
+            },
+            {
+              "id": "q58d",
+              "text": "تركيا"
+            }
+          ],
+          "correctOptionId": "q58c"
+        },
+        "difficulty": "HARD",
+        "explanation": "وهاني كان بيركب معاه عادي، على أساس إنه معزوم في نفس البرنامج."
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "في برنامج «الصدمة» كل اللي في المشهد ممثلين، إلا حد واحد. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "اللي ماشي في الشارع"
+            },
+            {
+              "id": "q59b",
+              "text": "صاحب المحل"
+            },
+            {
+              "id": "q59c",
+              "text": "المذيع"
+            },
+            {
+              "id": "q59d",
+              "text": "الطفل اللي بيعيط"
+            }
+          ],
+          "correctOptionId": "q59a"
+        },
+        "difficulty": "EASY",
+        "explanation": "نزل أول مرة في رمضان 2016، واتصور في كذا بلد عربي."
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "«وزنك ذهب» بيعلن وزن كل متسابق قبل الأسئلة. مين يلعب الأول؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "الأخف وزنًا"
+            },
+            {
+              "id": "q60b",
+              "text": "الأتقل وزنًا"
+            },
+            {
+              "id": "q60c",
+              "text": "الأكبر سنًا"
+            },
+            {
+              "id": "q60d",
+              "text": "الأصغر سنًا"
+            }
+          ],
+          "correctOptionId": "q60a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "واللي يوصل للآخر كان ممكن يكسب وزنه دهب. الدايت هنا خسارة!"
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "مين النجم المصري اللي قدّم مسابقة «وزنك ذهب» بعد السوري أيمن زيدان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "حسين فهمي"
+            },
+            {
+              "id": "q61b",
+              "text": "محمود ياسين"
+            },
+            {
+              "id": "q61c",
+              "text": "عزت العلايلي"
+            },
+            {
+              "id": "q61d",
+              "text": "نور الشريف"
+            }
+          ],
+          "correctOptionId": "q61d"
+        },
+        "difficulty": "HARD",
+        "explanation": "وقبلهم الاختيار كان وقع على داود حسين، بس اعتذر عشان التصوير."
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "الدكتور عمر الخطيب في «بنك المعلومات» كان بيزعّق بجملة لما متسابق يجاوب بسرعة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "عاش يا بطل"
+            },
+            {
+              "id": "q62b",
+              "text": "هو ده الكلام"
+            },
+            {
+              "id": "q62c",
+              "text": "الله ينوّر"
+            },
+            {
+              "id": "q62d",
+              "text": "يا سلام عليك"
+            }
+          ],
+          "correctOptionId": "q62d"
+        },
+        "difficulty": "HARD",
+        "explanation": "المتسابقين كانوا 6، والغلطة بتتخصم من رصيدك."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "آخر مرحلة في «بنك المعلومات» كانت شبه أنهي لعبة ورقة وقلم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "أوتوبيس كومبليه"
+            },
+            {
+              "id": "q63b",
+              "text": "السلم والتعبان"
+            },
+            {
+              "id": "q63c",
+              "text": "إكس أو"
+            },
+            {
+              "id": "q63d",
+              "text": "النقط والمربعات"
+            }
+          ],
+          "correctOptionId": "q63c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "9 مربعات بماسات زرقا وحمرا، واللي يرصّ تلاتة جنب بعض يكسب."
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "في فوازير رمضان كانت الحلقة بتخلص والإجابة لأ. حلول التلاتين فزورة بتتعرف إمتى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "في نص الشهر"
+            },
+            {
+              "id": "q64b",
+              "text": "كل يوم جمعة"
+            },
+            {
+              "id": "q64c",
+              "text": "مع السحور"
+            },
+            {
+              "id": "q64d",
+              "text": "بعد ما رمضان يخلص"
+            }
+          ],
+          "correctOptionId": "q64d"
+        },
+        "difficulty": "EASY",
+        "explanation": "واللي يحلّهم كان ممكن يكسب جايزة، يعني شهر كامل خناق على الكنبة."
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "التليفون بيرن في «ديل أور نو ديل» عشان يقطع على المتسابق ويعرض عليه فلوس. مين اللي بيتصل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "شركة التأمين"
+            },
+            {
+              "id": "q65b",
+              "text": "المحاسب"
+            },
+            {
+              "id": "q65c",
+              "text": "صاحب الشنطة"
+            },
+            {
+              "id": "q65d",
+              "text": "البنكير"
+            }
+          ],
+          "correctOptionId": "q65d"
+        },
+        "difficulty": "EASY",
+        "explanation": "في النسخة الأمريكاني محدش بيشوف منه غير خياله، قاعد فوق ومراقب الاستوديو."
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "أول نسخة عربي من «ديل أور نو ديل» كان اسمها «الصفقة» سنة 2004. مين قدّمها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "أحمد فهمي"
+            },
+            {
+              "id": "q66b",
+              "text": "أمير كرارة"
+            },
+            {
+              "id": "q66c",
+              "text": "كريم فهمي"
+            },
+            {
+              "id": "q66d",
+              "text": "شريف سلامة"
+            }
+          ],
+          "correctOptionId": "q66b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان جايزتها مليون دولار، بس اتعرض منها 6 حلقات وخلاص!"
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "«عجلة الحظ» الأمريكي طلع من لعبة ورقة وقلم كان صاحبه بيلعبها مع أخته في السفر. أنهي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "أوتوبيس كومبليه"
+            },
+            {
+              "id": "q67b",
+              "text": "إكس أو"
+            },
+            {
+              "id": "q67c",
+              "text": "حرب السفن"
+            },
+            {
+              "id": "q67d",
+              "text": "هانج مان"
+            }
+          ],
+          "correctOptionId": "q67d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ضاف عليها عجلة بتلف عشان اللعبة لوحدها كانت ناقصاها تشويق."
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "في «جيوباردي» المذيع بيقول لك الإجابة، وإنت بترد عليه بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "بالسؤال"
+            },
+            {
+              "id": "q68b",
+              "text": "بالحرف الأول"
+            },
+            {
+              "id": "q68c",
+              "text": "بصورة"
+            },
+            {
+              "id": "q68d",
+              "text": "بالعكس"
+            }
+          ],
+          "correctOptionId": "q68a"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولو قلت المعلومة صح بس مش على شكل سؤال في الجولة التانية، تتحسب غلط."
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "لحن الـ30 ثانية اللي بيوتّر في آخر «جيوباردي» كان في الأصل معمول عشان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "افتتاح محل لعب"
+            },
+            {
+              "id": "q69b",
+              "text": "ينيّم ابن الملحن"
+            },
+            {
+              "id": "q69c",
+              "text": "إعلان معجون سنان"
+            },
+            {
+              "id": "q69d",
+              "text": "فيلم رعاة بقر"
+            }
+          ],
+          "correctOptionId": "q69b"
+        },
+        "difficulty": "HARD",
+        "explanation": "ميرف جريفن، صاحب البرنامج، كتبه لابنه توني، وبعدها بقى أشهر لحن للتفكير."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "في Family Feud عيلتين بيتنافسوا على نفس السؤال. أنهي إجابة بتكسب أكتر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "اللي محدش فكّر فيها"
+            },
+            {
+              "id": "q70b",
+              "text": "الأشهر عند 100 شخص"
+            },
+            {
+              "id": "q70c",
+              "text": "الأسرع على الزرار"
+            },
+            {
+              "id": "q70d",
+              "text": "الأدق في الموسوعة"
+            }
+          ],
+          "correctOptionId": "q70b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "يعني ممكن تقول معلومة صح مليون في المية وتاخد عليها صفر."
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "في The Price Is Right بتخمّن سعر الحاجة، والأقرب يكسب، بشرط واحد. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "يكون رقم زوجي"
+            },
+            {
+              "id": "q71b",
+              "text": "يخلّص في 10 ثواني"
+            },
+            {
+              "id": "q71c",
+              "text": "مايعدّيش السعر الحقيقي"
+            },
+            {
+              "id": "q71d",
+              "text": "يتفق مع الجمهور"
+            }
+          ],
+          "correctOptionId": "q71c"
+        },
+        "difficulty": "EASY",
+        "explanation": "يعني لو السعر 500 وقلت 501، اللي قال 200 أحسن منك."
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "الكوميديانات في «تاسك ماستر» بيتخانقوا على جوايز الحلقة. الجوايز دي جاية منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "من محل خردة"
+            },
+            {
+              "id": "q72b",
+              "text": "من جمهور القاعة"
+            },
+            {
+              "id": "q72c",
+              "text": "من مزاد على النت"
+            },
+            {
+              "id": "q72d",
+              "text": "من بيوتهم هما"
+            }
+          ],
+          "correctOptionId": "q72d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل واحد بيجيب حاجة من عنده، واللي يكسب الحلقة ياخد الكل."
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "الموسم كله تعب ومهمات غريبة في «تاسك ماستر». الفايز في الآخر بياخد كاس شكله إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "ظرف عليه شمع أحمر"
+            },
+            {
+              "id": "q73b",
+              "text": "راس المذيع بالدهب"
+            },
+            {
+              "id": "q73c",
+              "text": "ساعة رمل كبيرة"
+            },
+            {
+              "id": "q73d",
+              "text": "بطة مطاط بالدهب"
+            }
+          ],
+          "correctOptionId": "q73b"
+        },
+        "difficulty": "HARD",
+        "explanation": "المذيع جريج ديفيز. والبرنامج كله بدأ بمهمات بتتبعت لـ20 كوميديان بالإيميل."
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "«سرفايفر» فكرة واحد بريطاني، بس أول بلد عرضتها على التليفزيون كانت بلد تانية. أنهي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "السويد"
+            },
+            {
+              "id": "q74b",
+              "text": "أستراليا"
+            },
+            {
+              "id": "q74c",
+              "text": "أمريكا"
+            },
+            {
+              "id": "q74d",
+              "text": "البرازيل"
+            }
+          ],
+          "correctOptionId": "q74a"
+        },
+        "difficulty": "HARD",
+        "explanation": "نزل هناك سنة 1997 باسم «بعثة روبنسون»، على اسم روبنسون كروزو."
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "في «سرفايفر» المذيع بيمسك شعلتك ويطفّيها. ده معناه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "الدور راح لفريق تاني"
+            },
+            {
+              "id": "q75b",
+              "text": "خسرت أكل اليوم"
+            },
+            {
+              "id": "q75c",
+              "text": "خرجت من اللعبة"
+            },
+            {
+              "id": "q75d",
+              "text": "وقت النوم"
+            }
+          ],
+          "correctOptionId": "q75c"
+        },
+        "difficulty": "EASY",
+        "explanation": "النار عندهم هي «الحياة في اللعبة»، وكل واحد بيولّع شعلته أول ما يوصل المجلس."
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "المطرب في «ذا ماسكد سينجر» بيغني وهو جوه بدلة غريبة. إمتى بيقلع القناع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "لما يخسر"
+            },
+            {
+              "id": "q76b",
+              "text": "لما المذيع يعدّ لعشرة"
+            },
+            {
+              "id": "q76c",
+              "text": "لما يكمّل 3 أغاني"
+            },
+            {
+              "id": "q76d",
+              "text": "لما الجمهور يصقف"
+            }
+          ],
+          "correctOptionId": "q76a"
+        },
+        "difficulty": "EASY",
+        "explanation": "أحسن حلقة فيه هي حلقة الخسارة! والفايز بيفضل سرّه مستخبي لحد النهاية."
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "«ذا ماسكد سينجر» اللي لفّ العالم بالأقنعة، فكرته طلعت من أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "تايلاند"
+            },
+            {
+              "id": "q77b",
+              "text": "كوريا الجنوبية"
+            },
+            {
+              "id": "q77c",
+              "text": "المكسيك"
+            },
+            {
+              "id": "q77d",
+              "text": "إيطاليا"
+            }
+          ],
+          "correctOptionId": "q77b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "النسخة الأصلية بدأت 2015، وكل بطولة فيها حلقتين بس، والفايز بيدافع عن لقبه."
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "أصل «شارك تانك» مش أمريكي ولا مصري. البرنامج الأول سنة 2001 كان في أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "كندا"
+            },
+            {
+              "id": "q78b",
+              "text": "البرازيل"
+            },
+            {
+              "id": "q78c",
+              "text": "اليابان"
+            },
+            {
+              "id": "q78d",
+              "text": "ألمانيا"
+            }
+          ],
+          "correctOptionId": "q78c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان اسمه «نمور الفلوس»، وبعدها البريطانيين خلّوهم تنانين، والأمريكان قروش."
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2012 فازت بـ«بريتنز غوت تالنت» بنت ومعاها شريك بيرقص على رجليه الورانية. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "حصانها"
+            },
+            {
+              "id": "q79b",
+              "text": "راكونها"
+            },
+            {
+              "id": "q79c",
+              "text": "قردها"
+            },
+            {
+              "id": "q79d",
+              "text": "كلبها"
+            }
+          ],
+          "correctOptionId": "q79d"
+        },
+        "difficulty": "EASY",
+        "explanation": "آشلي وبادسي. وفي 2015 كلب تاني كسب اللقب مع صاحبته!"
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "العالم كله بكى مع سوزان بويل في 2009، بس لقب «بريتنز غوت تالنت» راح لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "فرقة رقص"
+            },
+            {
+              "id": "q80b",
+              "text": "طفل بيقلّد"
+            },
+            {
+              "id": "q80c",
+              "text": "ساحر"
+            },
+            {
+              "id": "q80d",
+              "text": "عازف ساكسفون"
+            }
+          ],
+          "correctOptionId": "q80a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفرقة اسمها دايفرسيتي. وعازف الساكسفون جه التالت."
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "«من سيربح المليون» القديم: 15 سؤال، والأمان عند الخامس والعاشر. غلطت في التلتاشر. تمشي بفلوس أنهي سؤال؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "العاشر"
+            },
+            {
+              "id": "q81b",
+              "text": "التاني عشر"
+            },
+            {
+              "id": "q81c",
+              "text": "ولا حاجة خالص"
+            },
+            {
+              "id": "q81d",
+              "text": "الخامس"
+            }
+          ],
+          "correctOptionId": "q81a"
+        },
+        "difficulty": "EASY",
+        "explanation": "عشان كده السؤال الـ11 ببلاش: لو غلطت فيه مش هتخسر ولا قرش من اللي معاك."
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "نسخة تايوان من «من سيربح المليون» ماكانش فيها انسحاب ولا أمان. غلطت؟ يعملوا إيه في فلوسك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "ياخدوها كلها"
+            },
+            {
+              "id": "q82b",
+              "text": "يدّوها للي بعدك"
+            },
+            {
+              "id": "q82c",
+              "text": "يقسموها على اتنين"
+            },
+            {
+              "id": "q82d",
+              "text": "يجمّدوها أسبوع"
+            }
+          ],
+          "correctOptionId": "q82c"
+        },
+        "difficulty": "HARD",
+        "explanation": "كانت نسخة من غير ترخيص أصلًا، وفضلت شغالة لحد سنة 2006."
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1990 مارلين فوس سافانت كتبت حل لغز التلات أبواب والعربية صح. القرّاء عملوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "طلبوا منها تقدّم البرنامج"
+            },
+            {
+              "id": "q83b",
+              "text": "اشتروا المجلة عشان الجايزة"
+            },
+            {
+              "id": "q83c",
+              "text": "بعتوا آلاف الجوابات يغلّطوها"
+            },
+            {
+              "id": "q83d",
+              "text": "رشّحوها لجايزة نوبل"
+            }
+          ],
+          "correctOptionId": "q83c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "حوالي 10 آلاف جواب، منهم قرب الألف من ناس معاها دكتوراه! وهي اللي كانت صح."
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "علما جرّبوا لغز التلات أبواب على حيوان، فاتعلم الاختيار الصح أسرع من البني آدمين. أنهي حيوان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "الفيران"
+            },
+            {
+              "id": "q84b",
+              "text": "الحمام"
+            },
+            {
+              "id": "q84c",
+              "text": "الشمبانزي"
+            },
+            {
+              "id": "q84d",
+              "text": "الدلافين"
+            }
+          ],
+          "correctOptionId": "q84b"
+        },
+        "difficulty": "HARD",
+        "explanation": "عالم الرياضيات الكبير بول إردوش نفسه ماصدقش الحل غير لما شاف تجربة على كمبيوتر."
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "جمهور Let's Make a Deal بييجي كل حلقة بلبس تنكري مجنون. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "عشان ده شرط الدخول"
+            },
+            {
+              "id": "q85b",
+              "text": "عشان المذيع يختارهم"
+            },
+            {
+              "id": "q85c",
+              "text": "عشان محدش من أهلهم يعرفهم"
+            },
+            {
+              "id": "q85d",
+              "text": "عشان الجايزة لأحسن لبس"
+            }
+          ],
+          "correctOptionId": "q85b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في الأول كانوا جايين بهدوم عادية، وواحدة ورا التانية بقت علامة البرنامج."
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "في Let's Make a Deal اخترت الستارة وطلع لك «زونك». إيه ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "فرصة تختار تاني"
+            },
+            {
+              "id": "q86b",
+              "text": "جايزة مقلب ملهاش لازمة"
+            },
+            {
+              "id": "q86c",
+              "text": "الجايزة الكبيرة"
+            },
+            {
+              "id": "q86d",
+              "text": "سؤال بونص"
+            }
+          ],
+          "correctOptionId": "q86b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ممكن تبقى حيوان أو عربية خردة. وبعد التصوير بيعرضوا عليك 100 دولار بدالها."
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "عجلة The Price Is Right آخرها دولار. لفيت لفتين ومجموعهم دولار و5 سنت. حصل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "تلف مرة تالتة"
+            },
+            {
+              "id": "q87b",
+              "text": "بتبدأ من 5 سنت"
+            },
+            {
+              "id": "q87c",
+              "text": "كسبت مكافأة"
+            },
+            {
+              "id": "q87d",
+              "text": "خرجت من اللعبة"
+            }
+          ],
+          "correctOptionId": "q87d"
+        },
+        "difficulty": "EASY",
+        "explanation": "واللي يجيب دولار بالظبط ياخد فلوس زيادة ولفّة هدية."
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "إنت آخر واحد يخمّن في The Price Is Right، وكل اللي قبلك قالوا أقل من السعر. أذكى رقم تقوله؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "أعلى تخمين وزوّد دولار"
+            },
+            {
+              "id": "q88b",
+              "text": "أقل تخمين ونقّص دولار"
+            },
+            {
+              "id": "q88c",
+              "text": "ضعف أعلى تخمين"
+            },
+            {
+              "id": "q88d",
+              "text": "متوسط التخمينات كلها"
+            }
+          ],
+          "correctOptionId": "q88a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كده قفلت السكة على صاحب الرقم. قلة ذوق، بس الحسابات بتقول إنها أصح لعبة."
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "في «الحلقة الأضعف» السلسلة كبرت ودورك جه، وماقلتش «بنك» وغلطت. إيه اللي يضيع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "فلوس السلسلة كلها"
+            },
+            {
+              "id": "q89b",
+              "text": "فلوس الفريق في البنك"
+            },
+            {
+              "id": "q89c",
+              "text": "نص الجايزة الكبيرة"
+            },
+            {
+              "id": "q89d",
+              "text": "دورك في الجولة الجاية"
+            }
+          ],
+          "correctOptionId": "q89a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ولو قلت «بنك» الفلوس تتأمّن، بس السلسلة ترجع من الصفر."
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "في «الحلقة الأضعف» ساعات الشاطر هو اللي بيطير بالتصويت قرب النهاية. ليه زمايله بيعملوا فيه كده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "خايفين يقابلوه في النهائي"
+            },
+            {
+              "id": "q90b",
+              "text": "عشان المذيعة بتحبه"
+            },
+            {
+              "id": "q90c",
+              "text": "عشان بيضيّع وقتهم"
+            },
+            {
+              "id": "q90d",
+              "text": "عشان بياخد نصيبهم"
+            }
+          ],
+          "correctOptionId": "q90a"
+        },
+        "difficulty": "EASY",
+        "explanation": "صوت التعليق بيقول للمشاهدين بس مين الأقوى ومين الأضعف، واللاعيبة مش سامعين."
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "لعبة «نقسم ولا أسرق» في «جولدن بولز»: إنت اخترت «نقسم» وهو اختار «أسرق». هتروّح بكام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "نص المبلغ"
+            },
+            {
+              "id": "q91b",
+              "text": "المبلغ كله"
+            },
+            {
+              "id": "q91c",
+              "text": "ولا مليم"
+            },
+            {
+              "id": "q91d",
+              "text": "ربع المبلغ"
+            }
+          ],
+          "correctOptionId": "q91c"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولو الاتنين اختاروا «أسرق»، الاتنين يروّحوا إيد ورا وإيد قدام."
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "في Family Feud غلطت عيلتك 3 مرات والإجابات لسه ناقصة. حصل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "النقط تتقسم على العيلتين"
+            },
+            {
+              "id": "q92b",
+              "text": "المذيع يديكم حرف"
+            },
+            {
+              "id": "q92c",
+              "text": "تاخدوا سؤال أسهل"
+            },
+            {
+              "id": "q92d",
+              "text": "العيلة التانية تحاول تسرق النقط"
+            }
+          ],
+          "correctOptionId": "q92d"
+        },
+        "difficulty": "EASY",
+        "explanation": "يكفيهم إجابة واحدة صح من اللي فاضلين وياخدوا كل اللي تعبتوا فيه."
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "في جولة النهائي في Family Feud بيلعب اتنين نفس الأسئلة. التاني بيبقى فين والأول بيجاوب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "في كابينة إزاز قدامه"
+            },
+            {
+              "id": "q93b",
+              "text": "ورا الكواليس بسماعات"
+            },
+            {
+              "id": "q93c",
+              "text": "في وسط الجمهور"
+            },
+            {
+              "id": "q93d",
+              "text": "جنبه بس ساكت"
+            }
+          ],
+          "correctOptionId": "q93b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ولو قال نفس إجابة الأول يقولوا له «حاول تاني»، عشان كده معاه 5 ثواني زيادة."
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "في «جيوباردي» ضغطت الزرار قبل ما المذيع يخلّص السؤال، عشان تلحق. إيه عقابك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "السؤال يروح لغيرك"
+            },
+            {
+              "id": "q94b",
+              "text": "تخسر الدور كله"
+            },
+            {
+              "id": "q94c",
+              "text": "زرارك يقفل ربع ثانية"
+            },
+            {
+              "id": "q94d",
+              "text": "يتخصم منك 100 دولار"
+            }
+          ],
+          "correctOptionId": "q94c"
+        },
+        "difficulty": "HARD",
+        "explanation": "ربع ثانية تبان قليلة، بس كفاية إن غيرك يخطف السؤال."
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "في Pointless البريطاني سألوا 100 شخص قبلك. عشان تكسب، دوّر على إجابة صح… بس إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "كلهم قالوها"
+            },
+            {
+              "id": "q95b",
+              "text": "ولا واحد فيهم قالها"
+            },
+            {
+              "id": "q95c",
+              "text": "أول واحد قالها"
+            },
+            {
+              "id": "q95d",
+              "text": "نصهم قالها"
+            }
+          ],
+          "correctOptionId": "q95b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عكس Family Feud بالظبط: هنا الإجابة اللي الكل عارفها هي اللي بتغرّقك."
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "جيمس هولزهاور كسر الدنيا في «جيوباردي» سنة 2019، وكان بيذاكر من كتب محدش يتوقعها. كتب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "كتب الأرقام القياسية"
+            },
+            {
+              "id": "q96b",
+              "text": "كتب معلومات للأطفال"
+            },
+            {
+              "id": "q96c",
+              "text": "دليل التليفونات"
+            },
+            {
+              "id": "q96d",
+              "text": "كتب الطبخ القديمة"
+            }
+          ],
+          "correctOptionId": "q96b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قال إن الرسومات فيها بتدخّل كمية معلومات كبيرة في الدماغ من غير ملل."
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "في Fort Boyard دخلت أوضة تجيب مفتاح، والوقت خلص وإنت لسه جوه. إيه اللي يحصل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "الباب يتقفل عليك"
+            },
+            {
+              "id": "q97b",
+              "text": "المفتاح يتحسب بنص"
+            },
+            {
+              "id": "q97c",
+              "text": "صاحبك يدخل مكانك"
+            },
+            {
+              "id": "q97d",
+              "text": "تاخد دقيقة زيادة"
+            }
+          ],
+          "correctOptionId": "q97a"
+        },
+        "difficulty": "EASY",
+        "explanation": "بعدها ياخدوك على قفص، وفريقك يكمّل من غيرك. والقلعة حقيقية في وسط البحر."
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "محكمة إنجليزية حكمت سنة 2003 إن متسابق في «من سيربح المليون» كان بيتغشّش من القاعة. الإشارة كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "كحّة"
+            },
+            {
+              "id": "q98b",
+              "text": "عطسة"
+            },
+            {
+              "id": "q98c",
+              "text": "تصفيقة"
+            },
+            {
+              "id": "q98d",
+              "text": "صفّارة"
+            }
+          ],
+          "correctOptionId": "q98a"
+        },
+        "difficulty": "EASY",
+        "explanation": "في الليلة دي بس اتسجّلت 192 كحّة! والبرنامج راجع الشريط ووقّف الفلوس."
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "مايكل لارسون كسح لوحة Press Your Luck «العشوائية» سنة 1984 من غير ما يخسر دور تقريبًا. عرف سرها إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "صاحب مهندس اللوحة"
+            },
+            {
+              "id": "q99b",
+              "text": "واحد من الجمهور كان بيشاور له"
+            },
+            {
+              "id": "q99c",
+              "text": "حط مغناطيس في الزرار"
+            },
+            {
+              "id": "q99d",
+              "text": "سجّل الحلقات فيديو وحفظ اللمبات"
+            }
+          ],
+          "correctOptionId": "q99d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "القناة فتشت وراه، وطلع إنه ماغشش: كان مذاكر أكتر من اللازم بس. فخد فلوسه."
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "فضيحة هزّت مسابقات التليفزيون الأمريكي في الخمسينات. المنتجين كانوا بيعملوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "يبدّلوا الفلوس بورق مزيف"
+            },
+            {
+              "id": "q100b",
+              "text": "يدّوا الإجابات لمتسابقين قبلها"
+            },
+            {
+              "id": "q100c",
+              "text": "يصوّروا من غير جمهور"
+            },
+            {
+              "id": "q100d",
+              "text": "يغيّروا الأسئلة بعد الحلقة"
+            }
+          ],
+          "correctOptionId": "q100b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الموضوع وصل للكونجرس وطلع له قانون، واتعمل عنه فيلم «كويز شو» سنة 1994."
+      },
+      {
+        "id": "q101",
+        "prompt": {
+          "kind": "text",
+          "text": "هيرب ستمبل كان بطل مسابقة أمريكية سنة 1956 والمنتج عايز يغيّره. طلبوا منه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q101a",
+              "text": "يرجّع الجايزة للقناة"
+            },
+            {
+              "id": "q101b",
+              "text": "يقدّم البرنامج بداله"
+            },
+            {
+              "id": "q101c",
+              "text": "يعمل نفسه عيان"
+            },
+            {
+              "id": "q101d",
+              "text": "يغلط في سؤال عارف إجابته"
+            }
+          ],
+          "correctOptionId": "q101d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "السؤال كان عن فيلم «مارتي»، وده من أحب الأفلام لقلبه. فطلع حكى كل حاجة."
+      },
+      {
+        "id": "q102",
+        "prompt": {
+          "kind": "text",
+          "text": "في مسابقة Twenty-One القديمة كل متسابق في كابينة. اللي مش دوره كان بيسمع إيه في السماعة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q102a",
+              "text": "أسئلة تدريب"
+            },
+            {
+              "id": "q102b",
+              "text": "صوت بحر"
+            },
+            {
+              "id": "q102c",
+              "text": "نشرة الأخبار"
+            },
+            {
+              "id": "q102d",
+              "text": "مزيكا"
+            }
+          ],
+          "correctOptionId": "q102d"
+        },
+        "difficulty": "HARD",
+        "explanation": "عشان مايعرفش زميله جاوب إيه، والإضاءة كمان متظبطة عشان مايشوفهوش."
+      },
+      {
+        "id": "q103",
+        "prompt": {
+          "kind": "text",
+          "text": "جاي جوما راح مبنى BBC سنة 2006 عشان مقابلة شغل، وفجأة لقى نفسه فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q103a",
+              "text": "في مسلسل ككومبارس"
+            },
+            {
+              "id": "q103b",
+              "text": "على الهوا كخبير إنترنت"
+            },
+            {
+              "id": "q103c",
+              "text": "في مسابقة كضيف شرف"
+            },
+            {
+              "id": "q103d",
+              "text": "في نشرة الأحوال الجوية"
+            }
+          ],
+          "correctOptionId": "q103b"
+        },
+        "difficulty": "EASY",
+        "explanation": "كانوا مستنيين واحد اسمه جاي برضه! وبعدها عمل مقابلة الشغل، وماخدهاش."
+      },
+      {
+        "id": "q104",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1968 قناة أمريكية قطعت ماتش مولّع قبل آخر دقيقة عشان ميعاد فيلم أطفال. فيلم مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q104a",
+              "text": "هايدي"
+            },
+            {
+              "id": "q104b",
+              "text": "بياض التلج"
+            },
+            {
+              "id": "q104c",
+              "text": "سندريلا"
+            },
+            {
+              "id": "q104d",
+              "text": "بيتر بان"
+            }
+          ],
+          "correctOptionId": "q104a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في الدقيقة دي الماتش اتقلب وخلص 43–32! وبعدها القناة ركّبت خط تليفون للطوارئ."
+      },
+      {
+        "id": "q105",
+        "prompt": {
+          "kind": "text",
+          "text": "يوم 1 أبريل 1957 الـBBC عرضت تقرير جد جدًا عن عيلة بتجمع محصول غريب من على الشجر. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q105a",
+              "text": "بيض مسلوق"
+            },
+            {
+              "id": "q105b",
+              "text": "مكرونة سباجيتي"
+            },
+            {
+              "id": "q105c",
+              "text": "جبنة سويسري"
+            },
+            {
+              "id": "q105d",
+              "text": "شوكولاتة"
+            }
+          ],
+          "correctOptionId": "q105b"
+        },
+        "difficulty": "EASY",
+        "explanation": "مئات اتصلوا يسألوا يزرعوها إزاي. الرد: حط عود في علبة صلصة واتعشّم خير."
+      },
+      {
+        "id": "q106",
+        "prompt": {
+          "kind": "text",
+          "text": "ملكة جمال الكون 2015: التاج اتحط على راس واحدة، وبعد دقايق المذيع رجع يعتذر. كانت من أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q106a",
+              "text": "البرازيل"
+            },
+            {
+              "id": "q106b",
+              "text": "فنزويلا"
+            },
+            {
+              "id": "q106c",
+              "text": "المكسيك"
+            },
+            {
+              "id": "q106d",
+              "text": "كولومبيا"
+            }
+          ],
+          "correctOptionId": "q106d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الاسمين كانوا على نفس الكارت، والمذيع قرا اسم الوصيفة. واللقب راح للفلبين."
+      },
+      {
+        "id": "q107",
+        "prompt": {
+          "kind": "text",
+          "text": "ضحك الجمهور في مسلسلات أمريكا القديمة كان ساعات طالع من جهاز. الجهاز ده كان بيشتغل بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q107a",
+              "text": "دراع بيتلف باليد"
+            },
+            {
+              "id": "q107b",
+              "text": "مفاتيح زي الآلة الكاتبة"
+            },
+            {
+              "id": "q107c",
+              "text": "صوت الممثل نفسه"
+            },
+            {
+              "id": "q107d",
+              "text": "ريموت لاسلكي"
+            }
+          ],
+          "correctOptionId": "q107b"
+        },
+        "difficulty": "HARD",
+        "explanation": "صاحبه تشارلي دوجلاس كان قافله بأقفال، ومحدش غير عيلته يعرف جواه إيه."
+      },
+      {
+        "id": "q108",
+        "prompt": {
+          "kind": "text",
+          "text": "المذيع بيبص في عينك ومابيتلخبطش في ولا كلمة. الكلام اللي بيقراه بيبان له فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q108a",
+              "text": "على إزاز قدام العدسة"
+            },
+            {
+              "id": "q108b",
+              "text": "في سماعة ودنه"
+            },
+            {
+              "id": "q108c",
+              "text": "على ضهر المصوّر"
+            },
+            {
+              "id": "q108d",
+              "text": "في ساعة إيده"
+            }
+          ],
+          "correctOptionId": "q108a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الإزاز بيعكس الكلام للمذيع، والكاميرا اللي وراه مابتشوفوش خالص."
+      },
+      {
+        "id": "q109",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1969 ضيف بهدل استوديو برنامج الأطفال البريطاني «بلو بيتر». كان مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q109a",
+              "text": "فيل صغير"
+            },
+            {
+              "id": "q109b",
+              "text": "كلب بحر"
+            },
+            {
+              "id": "q109c",
+              "text": "ببغاء"
+            },
+            {
+              "id": "q109d",
+              "text": "قرد شمبانزي"
+            }
+          ],
+          "correctOptionId": "q109a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفيلة لولو وسّخت الأرض، وداست على رجل المذيع، وجرّت حارسها وراها وخرجت."
+      },
+      {
+        "id": "q110",
+        "prompt": {
+          "kind": "text",
+          "text": "«بلو بيتر» دفن صندوق ذكريات سنة 1998 على أساس يتفتح في 2050. طلع بدري على إيد مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q110a",
+              "text": "كلب بيحفر"
+            },
+            {
+              "id": "q110b",
+              "text": "تلامذة في رحلة"
+            },
+            {
+              "id": "q110c",
+              "text": "لصوص آثار"
+            },
+            {
+              "id": "q110d",
+              "text": "عمال بنا بالغلط"
+            }
+          ],
+          "correctOptionId": "q110d"
+        },
+        "difficulty": "HARD",
+        "explanation": "حصل سنة 2017، والصندوق لف البلد بعدها مع مذيعين البرنامج القدام."
+      },
+      {
+        "id": "q111",
+        "prompt": {
+          "kind": "text",
+          "text": "العرض اللي بتشوفه في «شارك تانك» الأمريكي في حوالي 10 دقايق، بياخد في الحقيقة قد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q111a",
+              "text": "يومين"
+            },
+            {
+              "id": "q111b",
+              "text": "5 ساعات"
+            },
+            {
+              "id": "q111c",
+              "text": "45 دقيقة"
+            },
+            {
+              "id": "q111d",
+              "text": "15 دقيقة"
+            }
+          ],
+          "correctOptionId": "q111c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "يعني أغلب الخناق والفصال على النسبة بيتقص في المونتاج."
+      },
+      {
+        "id": "q112",
+        "prompt": {
+          "kind": "text",
+          "text": "تيد سلوسون فضل سنين يزعق بأسعار الحاجات للمتسابقين من وسط جمهور The Price Is Right. شغلته الأصلية إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q112a",
+              "text": "كاشير سوبر ماركت"
+            },
+            {
+              "id": "q112b",
+              "text": "مدرس حساب"
+            },
+            {
+              "id": "q112c",
+              "text": "بياع عربيات"
+            },
+            {
+              "id": "q112d",
+              "text": "محاسب بنك"
+            }
+          ],
+          "correctOptionId": "q112b"
+        },
+        "difficulty": "HARD",
+        "explanation": "حفظ الأسعار من كتر الفرجة، والبرنامج بعدها بقى ينوّع الجوايز عشان محدش يحفظ."
+      },
+      {
+        "id": "q113",
+        "prompt": {
+          "kind": "text",
+          "text": "كين جينينجز كسب 74 حلقة «جيوباردي» وخسر في سؤال إجابته شركة ضرايب. الشركة كافئته بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q113a",
+              "text": "إعلان بصورته"
+            },
+            {
+              "id": "q113b",
+              "text": "تدفع له الجايزة تاني"
+            },
+            {
+              "id": "q113c",
+              "text": "وظيفة مدير عندها"
+            },
+            {
+              "id": "q113d",
+              "text": "تعمل له ضرايبه مدى الحياة"
+            }
+          ],
+          "correctOptionId": "q113d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وقتها كان عليه ضرايب حوالي مليون دولار. الهدية جت في وقتها."
+      },
+      {
+        "id": "q114",
+        "prompt": {
+          "kind": "text",
+          "text": "برنامج «الحصن»: خوذ وطين وناس بتتزحلق في المية، وإحنا على الأرض من الضحك. جاي من أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q114a",
+              "text": "البرازيل"
+            },
+            {
+              "id": "q114b",
+              "text": "الصين"
+            },
+            {
+              "id": "q114c",
+              "text": "كوريا"
+            },
+            {
+              "id": "q114d",
+              "text": "اليابان"
+            }
+          ],
+          "correctOptionId": "q114d"
+        },
+        "difficulty": "EASY",
+        "explanation": "اتعرض من 1986 لـ1990، وكل حلقة كان بيدخلها من 86 لـ142 متسابق."
+      },
+      {
+        "id": "q115",
+        "prompt": {
+          "kind": "text",
+          "text": "مين كان بيعلّق بالعربي على وقعات المتسابقين في «الحصن» أول ما اتعرض؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q115a",
+              "text": "ميشيل قزي"
+            },
+            {
+              "id": "q115b",
+              "text": "نيشان"
+            },
+            {
+              "id": "q115c",
+              "text": "جورج قرداحي"
+            },
+            {
+              "id": "q115d",
+              "text": "رياض شرارة"
+            }
+          ],
+          "correctOptionId": "q115d"
+        },
+        "difficulty": "HARD",
+        "explanation": "ومن بعده جمال ريان. والنسخة العربي اتعملت في عمّان."
+      },
+      {
+        "id": "q116",
+        "prompt": {
+          "kind": "text",
+          "text": "المتسابقين اللي عدّوا كل ألعاب «الحصن» كانوا بيهجموا على القلعة في الآخر بسلاح إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q116a",
+              "text": "مخدات ريش"
+            },
+            {
+              "id": "q116b",
+              "text": "مسدسات مية"
+            },
+            {
+              "id": "q116c",
+              "text": "كور دهان"
+            },
+            {
+              "id": "q116d",
+              "text": "بيض وطماطم"
+            }
+          ],
+          "correctOptionId": "q116b"
+        },
+        "difficulty": "EASY",
+        "explanation": "صاحب القلعة كان تاكيشي كيتانو، كوميديان معروف، وراكب عربية ومعاه مدفع مية أكبر."
+      },
+      {
+        "id": "q117",
+        "prompt": {
+          "kind": "text",
+          "text": "نيل بيوكانن، بتاع اللزق والمقص في «آرت أتاك»، كان في شبابه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q117a",
+              "text": "طباخ على سفينة"
+            },
+            {
+              "id": "q117b",
+              "text": "بهلوان في سيرك"
+            },
+            {
+              "id": "q117c",
+              "text": "لاعب كورة محترف"
+            },
+            {
+              "id": "q117d",
+              "text": "عضو فرقة هيفي ميتال"
+            }
+          ],
+          "correctOptionId": "q117d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "فرقته اسمها «مارسيليا»، ولفّت أمريكا قبل ما الدنيا تبقى غرا ومقصات."
+      },
+      {
+        "id": "q118",
+        "prompt": {
+          "kind": "text",
+          "text": "التمثال الرخم اللي بيقلّش بعد كل رسمة في «آرت أتاك» معمول على شكل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q118a",
+              "text": "فرعون مصري"
+            },
+            {
+              "id": "q118b",
+              "text": "ملك إنجليزي"
+            },
+            {
+              "id": "q118c",
+              "text": "إمبراطور روماني"
+            },
+            {
+              "id": "q118d",
+              "text": "موسيقار ألماني"
+            }
+          ],
+          "correctOptionId": "q118c"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمه «الراس»، وهو عروسة متحركة على شكل قسطنطين الكبير."
+      },
+      {
+        "id": "q119",
+        "prompt": {
+          "kind": "text",
+          "text": "آدم وجيمي في «ميث باسترز» فجّروا كل حاجة باسم العلم. شغلتهم الأصلية كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q119a",
+              "text": "تصليح طيارات"
+            },
+            {
+              "id": "q119b",
+              "text": "تدريس فيزيا"
+            },
+            {
+              "id": "q119c",
+              "text": "إطفاء حرايق"
+            },
+            {
+              "id": "q119d",
+              "text": "مؤثرات خاصة"
+            }
+          ],
+          "correctOptionId": "q119d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جيمي رشّح آدم معاه لأنه كان شايف نفسه ممل زيادة على إنه يقدّم لوحده!"
+      },
+      {
+        "id": "q120",
+        "prompt": {
+          "kind": "text",
+          "text": "«ميث باسترز» في آخر التجربة بيقول: مؤكدة، أو مضروبة. إيه الحكم التالت؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q120a",
+              "text": "خطيرة"
+            },
+            {
+              "id": "q120b",
+              "text": "متأجلة"
+            },
+            {
+              "id": "q120c",
+              "text": "سرّية"
+            },
+            {
+              "id": "q120d",
+              "text": "ممكنة"
+            }
+          ],
+          "correctOptionId": "q120d"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولو طلعت مضروبة كانوا يزوّدوا المتفجرات لحد ما تحصل بأي طريقة."
+      },
+      {
+        "id": "q121",
+        "prompt": {
+          "kind": "text",
+          "text": "برنامج التجارب المجنون «برينياك» كان عنده ضحية ثابتة بيفجرها في آخر الحلقة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q121a",
+              "text": "يخت"
+            },
+            {
+              "id": "q121b",
+              "text": "بيانو"
+            },
+            {
+              "id": "q121c",
+              "text": "تلاجة"
+            },
+            {
+              "id": "q121d",
+              "text": "كرفان"
+            }
+          ],
+          "correctOptionId": "q121d"
+        },
+        "difficulty": "HARD",
+        "explanation": "وجرّبوا كمان يمشوا على حوض مليان كاسترد. قدّمه ريتشارد هاموند بتاع «توب جير»."
+      },
+      {
+        "id": "q122",
+        "prompt": {
+          "kind": "text",
+          "text": "أشهر عقبة في «وايب أوت»، اللي بتجري عليها فترميك في المية وشك الأول. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q122a",
+              "text": "مدفع رغاوي"
+            },
+            {
+              "id": "q122b",
+              "text": "حيطة بتضرب بوكسات"
+            },
+            {
+              "id": "q122c",
+              "text": "سلم بيتقلب لزحليقة"
+            },
+            {
+              "id": "q122d",
+              "text": "كور حمرا كبيرة"
+            }
+          ],
+          "correctOptionId": "q122d"
+        },
+        "difficulty": "EASY",
+        "explanation": "دول 4 ورا بعض. الخطة تجري بسرعة ومتقفش، بس الكورة غالبًا ليها رأي تاني."
+      },
+      {
+        "id": "q123",
+        "prompt": {
+          "kind": "text",
+          "text": "ماكوتو ناجانو تاني واحد في التاريخ يخلّص كل مراحل «نينجا واريور» الياباني. كان شغال إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q123a",
+              "text": "مدرب جمباز"
+            },
+            {
+              "id": "q123b",
+              "text": "صياد سمك"
+            },
+            {
+              "id": "q123c",
+              "text": "نجار"
+            },
+            {
+              "id": "q123d",
+              "text": "رجل مطافي"
+            }
+          ],
+          "correctOptionId": "q123b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل بطولة بيدخلها 100 متسابق، وفي أغلب البطولات محدش بيخلّصها خالص."
+      },
+      {
+        "id": "q124",
+        "prompt": {
+          "kind": "text",
+          "text": "في «هول إن ذا وول» حيطة فوم جاية عليك بسرعة وفيها فتحة شكلها غريب. تنجو إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q124a",
+              "text": "توقفها بإيدك"
+            },
+            {
+              "id": "q124b",
+              "text": "تنط من فوقها"
+            },
+            {
+              "id": "q124c",
+              "text": "تجري قدامها"
+            },
+            {
+              "id": "q124d",
+              "text": "تاخد شكل الفتحة"
+            }
+          ],
+          "correctOptionId": "q124d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الفكرة يابانية، والناس على النت سمّتها «تتريس البني آدمين»، واتعملت في أكتر من 45 بلد."
+      },
+      {
+        "id": "q125",
+        "prompt": {
+          "kind": "text",
+          "text": "صوت مين اللي حكى لنا أسرار البحر في «ذا بلو بلانيت» بتاع BBC؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q125a",
+              "text": "ديفيد أتينبورو"
+            },
+            {
+              "id": "q125b",
+              "text": "جاك كوستو"
+            },
+            {
+              "id": "q125c",
+              "text": "مورجان فريمان"
+            },
+            {
+              "id": "q125d",
+              "text": "ستيف إروين"
+            }
+          ],
+          "correctOptionId": "q125a"
+        },
+        "difficulty": "EASY",
+        "explanation": "المسلسل خد حوالي 5 سنين تصوير في قرب الـ200 مكان."
+      },
+      {
+        "id": "q126",
+        "prompt": {
+          "kind": "text",
+          "text": "فريق «ذا بلو بلانيت» فضل مستعد ومستني حيوان واحد 3 سنين لحد ما صوّره. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q126a",
+              "text": "الحبار العملاق"
+            },
+            {
+              "id": "q126b",
+              "text": "القرش الأبيض"
+            },
+            {
+              "id": "q126c",
+              "text": "الحوت الأزرق"
+            },
+            {
+              "id": "q126d",
+              "text": "الدب القطبي"
+            }
+          ],
+          "correctOptionId": "q126c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لما لقوه نزلوا بطيارة خفيفة على المية جنبه، في خليج كاليفورنيا."
+      },
+      {
+        "id": "q127",
+        "prompt": {
+          "kind": "text",
+          "text": "بعد «بلو بلانيت 2» سنة 2017، الناس في بريطانيا بقت مهووسة تقلل استخدام حاجة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q127a",
+              "text": "السمك المعلب"
+            },
+            {
+              "id": "q127b",
+              "text": "الملح"
+            },
+            {
+              "id": "q127c",
+              "text": "الكهربا"
+            },
+            {
+              "id": "q127d",
+              "text": "البلاستيك"
+            }
+          ],
+          "correctOptionId": "q127d"
+        },
+        "difficulty": "EASY",
+        "explanation": "سمّوها «تأثير بلو بلانيت»، والـBBC نفسها وعدت تمنع البلاستيك اللي بيترمي."
+      },
+      {
+        "id": "q128",
+        "prompt": {
+          "kind": "text",
+          "text": "برنامج «How It's Made» بيورّيك المصنع من غير أي كلام مكتوب على الشاشة. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q128a",
+              "text": "عشان مايشغلش عن الصورة"
+            },
+            {
+              "id": "q128b",
+              "text": "عشان الأطفال مابتقراش"
+            },
+            {
+              "id": "q128c",
+              "text": "عشان أسرار المصانع"
+            },
+            {
+              "id": "q128d",
+              "text": "عشان يتدبلج بسهولة"
+            }
+          ],
+          "correctOptionId": "q128d"
+        },
+        "difficulty": "HARD",
+        "explanation": "ومفيش مذيع بيظهر كمان، غير في أول موسم في النسخة الكندية."
+      },
+      {
+        "id": "q129",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل ما تبقى اسم برنامج أطفال، «افتح يا سمسم» كانت كلمة سر. علي بابا سمعها من مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q129a",
+              "text": "مرجانة"
+            },
+            {
+              "id": "q129b",
+              "text": "الحرامية"
+            },
+            {
+              "id": "q129c",
+              "text": "تاجر أقمشة"
+            },
+            {
+              "id": "q129d",
+              "text": "أخوه قاسم"
+            }
+          ],
+          "correctOptionId": "q129b"
+        },
+        "difficulty": "EASY",
+        "explanation": "وأخوه دخل المغارة، ولما جه يخرج نسي الكلمة وفضل يقول أسماء حبوب تانية!"
+      },
+      {
+        "id": "q130",
+        "prompt": {
+          "kind": "text",
+          "text": "في «آيرون شيف» الياباني الستارة بتترفع عن مكون سري. الطباخ عنده قد إيه يعمل بيه كذا طبق؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q130a",
+              "text": "ربع ساعة"
+            },
+            {
+              "id": "q130b",
+              "text": "يوم كامل"
+            },
+            {
+              "id": "q130c",
+              "text": "3 ساعات"
+            },
+            {
+              "id": "q130d",
+              "text": "ساعة"
+            }
+          ],
+          "correctOptionId": "q130d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "والمكون لازم يدخل في كل طبق، حتى لو كان تعبان سمك!"
+      }
+    ]
+  }
+}

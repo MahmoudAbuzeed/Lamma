@@ -1,0 +1,3873 @@
+{
+  "title": "الموجة الكورية",
+  "description": "من «لعبة الحبار» لحد «بي تي إس»: دراما وأغاني وأكل. اللي بيعيّط مع المسلسل الكوري، ده يومه.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "television",
+  "subcategory": "international-series",
+  "tags": [
+    "party",
+    "كوريا",
+    "كيبوب",
+    "مسلسلات"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "drawCount": 10,
+  "sources": [
+    "q1: https://en.wikipedia.org/wiki/Squid_Game_season_1",
+    "q2: https://en.wikipedia.org/wiki/Squid_Game_season_1",
+    "q3: https://en.wikipedia.org/wiki/Squid_Game_season_1",
+    "q4: https://en.wikipedia.org/wiki/Squid_Game_season_1",
+    "q5: https://en.wikipedia.org/wiki/Squid_(game)",
+    "q6: https://en.wikipedia.org/wiki/Dalgona",
+    "q7: https://en.wikipedia.org/wiki/Squid_Game_season_2",
+    "q8: https://en.wikipedia.org/wiki/Squid_Game_season_2",
+    "q9: https://en.wikipedia.org/wiki/List_of_Squid_Game_characters",
+    "q10: https://en.wikipedia.org/wiki/Squid_Game_season_1",
+    "q11: https://en.wikipedia.org/wiki/List_of_Squid_Game_characters",
+    "q12: https://en.wikipedia.org/wiki/Squid_Game_season_3",
+    "q13: https://en.wikipedia.org/wiki/Crash_Landing_on_You",
+    "q14: https://en.wikipedia.org/wiki/Crash_Landing_on_You",
+    "q15: https://en.wikipedia.org/wiki/Crash_Landing_on_You",
+    "q16: https://en.wikipedia.org/wiki/Crash_Landing_on_You",
+    "q17: https://en.wikipedia.org/wiki/Guardian:_The_Lonely_and_Great_God",
+    "q18: https://en.wikipedia.org/wiki/My_Love_from_the_Star",
+    "q19: https://en.wikipedia.org/wiki/Descendants_of_the_Sun",
+    "q20: https://en.wikipedia.org/wiki/Descendants_of_the_Sun",
+    "q21: https://en.wikipedia.org/wiki/True_Beauty_(South_Korean_TV_series)",
+    "q22: https://en.wikipedia.org/wiki/Business_Proposal",
+    "q23: https://en.wikipedia.org/wiki/Boys_Over_Flowers_(South_Korean_TV_series)",
+    "q24: https://en.wikipedia.org/wiki/Secret_Garden_(South_Korean_TV_series)",
+    "q25: https://en.wikipedia.org/wiki/Strong_Girl_Bong-soon",
+    "q26: https://en.wikipedia.org/wiki/Dae_Jang_Geum",
+    "q27: https://en.wikipedia.org/wiki/Kingdom_(South_Korean_TV_series)",
+    "q28: https://en.wikipedia.org/wiki/Squid_Game_season_1",
+    "q29: https://en.wikipedia.org/wiki/All_of_Us_Are_Dead",
+    "q30: https://en.wikipedia.org/wiki/Vincenzo_(TV_series)",
+    "q31: https://en.wikipedia.org/wiki/Vincenzo_(TV_series)",
+    "q32: https://en.wikipedia.org/wiki/The_Glory_(TV_series)",
+    "q33: https://en.wikipedia.org/wiki/The_Glory_(TV_series)",
+    "q34: https://en.wikipedia.org/wiki/Extraordinary_Attorney_Woo",
+    "q35: https://en.wikipedia.org/wiki/Extraordinary_Attorney_Woo",
+    "q36: https://lifestyle.inquirer.net/515847/extraordinary-attorney-woo-gimbap-recipe/amp",
+    "q37: https://en.wikipedia.org/wiki/Sweet_Home_(TV_series)",
+    "q38: https://www.cheatsheet.com/entertainment/hospital-playlist-does-main-cast-really-play-their-instruments.html",
+    "q39: https://en.wikipedia.org/wiki/Signal_(South_Korean_TV_series)",
+    "q40: https://en.wikipedia.org/wiki/SKY_(universities)",
+    "q41: https://en.wikipedia.org/wiki/Good_Doctor_(South_Korean_TV_series)",
+    "q42: https://en.wikipedia.org/wiki/BTS",
+    "q43: https://en.wikipedia.org/wiki/RM_(musician)",
+    "q44: https://en.wikipedia.org/wiki/V_(singer)",
+    "q45: https://en.wikipedia.org/wiki/BT21",
+    "q46: https://en.wikipedia.org/wiki/Dynamite_(BTS_song)",
+    "q47: https://en.wikipedia.org/wiki/Permission_to_Dance",
+    "q48: https://en.wikipedia.org/wiki/Suga",
+    "q49: https://en.wikipedia.org/wiki/Life_Goes_On_(BTS_song)",
+    "q50: https://en.wikipedia.org/wiki/Jungkook",
+    "q51: https://en.wikipedia.org/wiki/Blackpink",
+    "q52: https://en.wikipedia.org/wiki/Lisa_(rapper)",
+    "q53: https://en.wikipedia.org/wiki/Lisa_(rapper)",
+    "q54: https://en.wikipedia.org/wiki/Ros%C3%A9_(singer)",
+    "q55: https://en.wikipedia.org/wiki/APT._(song)",
+    "q56: https://en.wikipedia.org/wiki/Blackpink",
+    "q57: https://en.wikipedia.org/wiki/Blackpink",
+    "q58: https://en.wikipedia.org/wiki/Exo_(group)",
+    "q59: https://en.wikipedia.org/wiki/Twice_(group)",
+    "q60: https://en.wikipedia.org/wiki/Stray_Kids",
+    "q61: https://en.wikipedia.org/wiki/Gangnam_Style",
+    "q62: https://en.wikipedia.org/wiki/Gangnam_Style",
+    "q63: https://en.wikipedia.org/wiki/Gangnam_Style",
+    "q64: https://www.koreaherald.com/article/10623195",
+    "q65: https://www.koreaherald.com/article/10623195",
+    "q66: https://en.wikipedia.org/wiki/Korean_idol",
+    "q67: https://en.wikipedia.org/wiki/K-pop",
+    "q68: https://refinery29.com/en-us/k-pop-music-fans-terms-meaning",
+    "q69: https://refinery29.com/en-us/k-pop-music-fans-terms-meaning",
+    "q70: https://en.wikipedia.org/wiki/Seventeen_(South_Korean_band)",
+    "q71: https://en.wikipedia.org/wiki/Seo_Taiji_and_Boys",
+    "q72: https://en.wikipedia.org/wiki/Wonder_Girls",
+    "q73: https://en.wikipedia.org/wiki/Blackpink",
+    "q74: https://en.wikipedia.org/wiki/Parasite_(2019_film)",
+    "q75: https://en.wikipedia.org/wiki/Parasite_(2019_film)",
+    "q76: https://en.wikipedia.org/wiki/Parasite_(2019_film)",
+    "q77: https://www.gsnsp.com/parasite-symbolism-meaning-smell-explained/",
+    "q78: https://en.wikipedia.org/wiki/Bong_Joon_Ho",
+    "q79: https://lwlies.com/reviews/train-to-busan/",
+    "q80: https://en.wikipedia.org/wiki/Minari_(film)",
+    "q81: https://en.wikipedia.org/wiki/Youn_Yuh-jung",
+    "q82: https://en.wikipedia.org/wiki/Okja",
+    "q83: https://en.wikipedia.org/wiki/Okja",
+    "q84: https://en.wikipedia.org/wiki/Snowpiercer",
+    "q85: https://en.wikipedia.org/wiki/Extreme_Job",
+    "q86: https://en.wikipedia.org/wiki/Miracle_in_Cell_No._7_(2019_Turkish_film)",
+    "q87: https://en.wikipedia.org/wiki/East_Asian_age_reckoning",
+    "q88: https://en.wikipedia.org/wiki/East_Asian_age_reckoning",
+    "q89: https://www.koreaherald.com/article/714862",
+    "q90: https://www.koreaherald.com/article/714862",
+    "q91: https://thesmartlocal.com/korea/jimjilbang-guide",
+    "q92: https://thesmartlocal.com/korea/jimjilbang-guide",
+    "q93: https://en.wikipedia.org/wiki/Etiquette_in_South_Korea",
+    "q94: https://en.wikipedia.org/wiki/Etiquette_in_South_Korea",
+    "q95: https://en.wikipedia.org/wiki/Etiquette_in_South_Korea",
+    "q96: https://en.wikipedia.org/wiki/Etiquette_in_South_Korea",
+    "q97: https://en.wikipedia.org/wiki/Superstition_in_Korea",
+    "q98: https://en.wikipedia.org/wiki/Tteokbokki",
+    "q99: https://en.wikipedia.org/wiki/Kimchi",
+    "q100: https://en.wikipedia.org/wiki/Bungeo-ppang",
+    "q101: https://en.wikipedia.org/wiki/Doljanchi",
+    "q102: https://en.wikipedia.org/wiki/Ondol",
+    "q103: https://en.wikipedia.org/wiki/Tteokguk",
+    "q104: https://www.koreaherald.com/article/2702876",
+    "q105: https://refinery29.com/en-us/k-pop-music-fans-terms-meaning",
+    "q106: https://en.wiktionary.org/wiki/%EC%95%84%EC%9D%B4%EA%B3%A0",
+    "q107: https://en.wikipedia.org/wiki/Paiting",
+    "q108: https://en.wikipedia.org/wiki/Konglish",
+    "q109: https://en.wikipedia.org/wiki/Konglish",
+    "q110: https://en.wikipedia.org/wiki/Hangul_Day",
+    "q111: https://en.wikipedia.org/wiki/Sejong_the_Great",
+    "q112: https://en.wikipedia.org/wiki/Sejong_the_Great",
+    "q113: https://en.wikipedia.org/wiki/Hanbok",
+    "q114: https://en.wikipedia.org/wiki/Songpyeon",
+    "q115: https://en.wikipedia.org/wiki/Webtoon",
+    "q116: https://en.wikipedia.org/wiki/Mukbang",
+    "q117: https://en.wikipedia.org/wiki/Finger_heart",
+    "q118: https://en.wikipedia.org/wiki/Haenyeo",
+    "q119: https://en.wikipedia.org/wiki/Moving_(South_Korean_TV_series)",
+    "q120: https://en.wikipedia.org/wiki/The_Host_(2006_film)"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "جي-هون وقع في أصعب شكل في تحدي السكر: الشمسية. خرّجها سليمة إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "كسرها بضوافره"
+            },
+            {
+              "id": "q1b",
+              "text": "بلّها في كوباية ميّه"
+            },
+            {
+              "id": "q1c",
+              "text": "سخّن الإبرة بولاعة"
+            },
+            {
+              "id": "q1d",
+              "text": "لحس ضهرها"
+            }
+          ],
+          "correctOptionId": "q1d"
+        },
+        "difficulty": "EASY",
+        "explanation": "المخرج كان بيعمل كده بجد وهو صغير، فحطها في المسلسل."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "حارس لابس بدلة بمبي وعلى قناعه مربع. ده رتبته إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "دكتور"
+            },
+            {
+              "id": "q2b",
+              "text": "عامل عادي"
+            },
+            {
+              "id": "q2c",
+              "text": "مدير"
+            },
+            {
+              "id": "q2d",
+              "text": "عسكري سلاح"
+            }
+          ],
+          "correctOptionId": "q2c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الدايرة للعمال والمثلث للعساكر والمربع للمديرين، وصنّاع المسلسل شبّهوهم بمستعمرة نمل."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "السلالم الملونة اللي بتلف وما بتخلصش في «لعبة الحبار» واخدة فكرتها من رسومات مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "فان جوخ"
+            },
+            {
+              "id": "q3b",
+              "text": "بيكاسو"
+            },
+            {
+              "id": "q3c",
+              "text": "إيشر"
+            },
+            {
+              "id": "q3d",
+              "text": "دافنشي"
+            }
+          ],
+          "correctOptionId": "q3c"
+        },
+        "difficulty": "HARD",
+        "explanation": "موريتس إيشر رسام هولندي مشهور بسلالم مستحيلة بتطلع وتنزل في نفس الوقت."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "رقم تليفون ظهر في «لعبة الحبار» وطلع بتاع راجل حقيقي. كان بيجيله كام مكالمة في اليوم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "حوالي 40"
+            },
+            {
+              "id": "q4b",
+              "text": "حوالي 400"
+            },
+            {
+              "id": "q4c",
+              "text": "حوالي 4,000"
+            },
+            {
+              "id": "q4d",
+              "text": "حوالي 40,000"
+            }
+          ],
+          "correctOptionId": "q4c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ناس كتير منهم كانت عايزة تلعب بجد! ونتفليكس قالت إنها هتشيل الرقم من الحلقات."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "في لعبة الحبار الأصلية بتاعة عيال الشارع، المهاجم بيتحرك إزاي لحد ما يعدّي رقبة الحبار؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "على رجل واحدة"
+            },
+            {
+              "id": "q5b",
+              "text": "على إيديه ورجليه"
+            },
+            {
+              "id": "q5c",
+              "text": "وهو مغمّي عينه"
+            },
+            {
+              "id": "q5d",
+              "text": "بضهره"
+            }
+          ],
+          "correctOptionId": "q5a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لما يعدّي الرقبة بيترقّى، وساعتها بس يقدر يمشي على رجليه الاتنين."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "زمان في كوريا، لو قطعت الشكل من قرص الدالجونا من غير ما يتكسر، البياع كان بيديك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "كارت لاعب كورة"
+            },
+            {
+              "id": "q6b",
+              "text": "قرص تاني ببلاش"
+            },
+            {
+              "id": "q6c",
+              "text": "بلونة على شكل حبار"
+            },
+            {
+              "id": "q6d",
+              "text": "فلوسك الضعف"
+            }
+          ],
+          "correctOptionId": "q6b"
+        },
+        "difficulty": "EASY",
+        "explanation": "يعني العيال كانت بتكسب حلاوة زيادة، مش 45 مليار وون."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "في «مينجل» المنصة بتلف زي المرجيحة والموسيقى وقفت. تلحق تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "تنط من على المنصة لبرّه"
+            },
+            {
+              "id": "q7b",
+              "text": "تكوّن مجموعة بالعدد المطلوب"
+            },
+            {
+              "id": "q7c",
+              "text": "تقعد على أقرب كرسي فاضي"
+            },
+            {
+              "id": "q7d",
+              "text": "تتجمّد مكانك زي التمثال"
+            }
+          ],
+          "correctOptionId": "q7b"
+        },
+        "difficulty": "EASY",
+        "explanation": "العدد بيتقال في آخر لحظة، وبعدها لازم تلاقوا أوضة وتقفلوا الباب عليكم."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "الفرونت مان ساب الكنبة ونزل يلعب وسط الناس في الجزء التاني. لبس رقم كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "218"
+            },
+            {
+              "id": "q8b",
+              "text": "001"
+            },
+            {
+              "id": "q8c",
+              "text": "456"
+            },
+            {
+              "id": "q8d",
+              "text": "100"
+            }
+          ],
+          "correctOptionId": "q8b"
+        },
+        "difficulty": "EASY",
+        "explanation": "دخل باسم مستعار: أوه يونج-إيل، وجي-هون صدّقه وضمّه لفريقه."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "الممثلة اللي لعبت دور 067، «لعبة الحبار» كان أول تمثيل ليها. كانت شغالة إيه قبله؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "مضيفة طيران"
+            },
+            {
+              "id": "q9b",
+              "text": "عارضة أزياء"
+            },
+            {
+              "id": "q9c",
+              "text": "مذيعة أخبار"
+            },
+            {
+              "id": "q9d",
+              "text": "بطلة تايكوندو"
+            }
+          ],
+          "correctOptionId": "q9b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جونج هو-يون اتدرّبت على لهجة كوريا الشمالية مع ناس جايين من هناك."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "على كوبري الإزاز طلع لاعب شغلته الإزاز وبيعرف السليم بعينه. الفرونت مان عمل فيه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "طفّى النور"
+            },
+            {
+              "id": "q10b",
+              "text": "غيّر الألواح كلها"
+            },
+            {
+              "id": "q10c",
+              "text": "خد نضارته"
+            },
+            {
+              "id": "q10d",
+              "text": "نزّل عليه ميّه"
+            }
+          ],
+          "correctOptionId": "q10a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللاعب كان بيميّز اللوح من انعكاس الضوء عليه، فميزته راحت في ثانية."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "احسبها: 456 لاعب والجايزة 45.6 مليار وون. كل لاعب يخرج بيزوّد الحصّالة كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "100 مليون"
+            },
+            {
+              "id": "q11b",
+              "text": "مليار"
+            },
+            {
+              "id": "q11c",
+              "text": "45 مليون"
+            },
+            {
+              "id": "q11d",
+              "text": "10 مليون"
+            }
+          ],
+          "correctOptionId": "q11a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عشان كده كانت الحصّالة الشفافة بتتملي فلوس بعد كل لعبة."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "آخر مشهد في «لعبة الحبار» كله فيه ست أمريكية بتجمع لاعيبة جداد بلعبة دجاكجي. مين النجمة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "كيت بلانشيت"
+            },
+            {
+              "id": "q12b",
+              "text": "نيكول كيدمان"
+            },
+            {
+              "id": "q12c",
+              "text": "أنجلينا جولي"
+            },
+            {
+              "id": "q12d",
+              "text": "ميريل ستريب"
+            }
+          ],
+          "correctOptionId": "q12a"
+        },
+        "difficulty": "HARD",
+        "explanation": "ظهورها كان مفاجأة: كام ثانية بس في آخر حلقة من الجزء التالت."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "سي-ري تاهت في سوق كوري شمالي بالليل. الكابتن ري رفع إيه فوق الزحمة عشان تلاقيه في «كراش لاندينج أون يو»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "جاكت أبيض"
+            },
+            {
+              "id": "q13b",
+              "text": "فانوس عسكري"
+            },
+            {
+              "id": "q13c",
+              "text": "شمسية حمرا"
+            },
+            {
+              "id": "q13d",
+              "text": "شمعة معطّرة"
+            }
+          ],
+          "correctOptionId": "q13d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كانت طلبت منه شمع بريحة قبلها، وهو جابلها شمع عادي. اتعلّم الدرس!"
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "سي-ري سابت للكابتن ري نبتة وطلبت منه يقول لها كل يوم كلام حلو. نبتة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "ريحان"
+            },
+            {
+              "id": "q14b",
+              "text": "صبّار"
+            },
+            {
+              "id": "q14c",
+              "text": "فراولة"
+            },
+            {
+              "id": "q14d",
+              "text": "طماطم"
+            }
+          ],
+          "correctOptionId": "q14d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وأول كلمة حلوة طلعت منه للنبتة، بعد تفكير، كانت: بيانو."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "مشاهد كوريا الشمالية في «كراش لاندينج أون يو» مستحيل تتصوّر هناك. راحوا أنهي بلد يصوّروا فيه جزء منها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "كازاخستان"
+            },
+            {
+              "id": "q15b",
+              "text": "فيتنام"
+            },
+            {
+              "id": "q15c",
+              "text": "منغوليا"
+            },
+            {
+              "id": "q15d",
+              "text": "روسيا"
+            }
+          ],
+          "correctOptionId": "q15c"
+        },
+        "difficulty": "HARD",
+        "explanation": "العاصمة أولان باتور لعبت دور بيونج يانج."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "قرية سويسرية صغيرة اتزحمت بمعجبين عايزين يتصوّروا على رصيف «كراش لاندينج». القرية عملت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "هدّت الرصيف"
+            },
+            {
+              "id": "q16b",
+              "text": "نقلته لبلد تاني"
+            },
+            {
+              "id": "q16c",
+              "text": "منعت الكاميرات"
+            },
+            {
+              "id": "q16d",
+              "text": "خلّت الدخول بفلوس"
+            }
+          ],
+          "correctOptionId": "q16d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمها إيزلتفالد، على بحيرة بريينز، والبطل كان بيعزف بيانو على الرصيف ده."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "بطل مسلسل «جوبلن» شكله في التلاتينات. عمره الحقيقي كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "99 سنة"
+            },
+            {
+              "id": "q17b",
+              "text": "300 سنة"
+            },
+            {
+              "id": "q17c",
+              "text": "939 سنة"
+            },
+            {
+              "id": "q17d",
+              "text": "5,000 سنة"
+            }
+          ],
+          "correctOptionId": "q17c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عايش من أيام مملكة قديمة، ومستني العروسة الوحيدة اللي تقدر تشيل السيف من صدره."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "في «ماي لاف فروم ذا ستار» جار النجمة دكتور جامعة وسيم وبارد، ومخبّي سر من 400 سنة. هو أصلًا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "مصاص دماء"
+            },
+            {
+              "id": "q18b",
+              "text": "روبوت"
+            },
+            {
+              "id": "q18c",
+              "text": "أمير متنكر"
+            },
+            {
+              "id": "q18d",
+              "text": "كائن فضائي"
+            }
+          ],
+          "correctOptionId": "q18d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الفكرة جت من بلاغات عن أجسام طايرة مكتوبة في سجلات كوريا سنة 1609!"
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "دولة «أوروك» اللي راح لها الجيش في «ديسندنتس أوف ذا صن» مش موجودة. المناظر دي بتاعة أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "اليونان"
+            },
+            {
+              "id": "q19b",
+              "text": "المغرب"
+            },
+            {
+              "id": "q19c",
+              "text": "إسبانيا"
+            },
+            {
+              "id": "q19d",
+              "text": "كرواتيا"
+            }
+          ],
+          "correctOptionId": "q19a"
+        },
+        "difficulty": "HARD",
+        "explanation": "المسلسل اتصوّر كله قبل ما يتعرض، وده كان غريب على الدراما الكورية وقتها."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "عساكر القوات الخاصة في «ديسندنتس أوف ذا صن» ليهم أسماء دلع. أنهي اسم منهم بجد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "توم وجيري"
+            },
+            {
+              "id": "q20b",
+              "text": "سنوبي"
+            },
+            {
+              "id": "q20c",
+              "text": "بيكاتشو"
+            },
+            {
+              "id": "q20d",
+              "text": "سبونج بوب"
+            }
+          ],
+          "correctOptionId": "q20b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ومعاه في نفس الفرقة واحد اسمه هاري بوتر، والكابتن اسمه في اللاسلكي بيج بوس."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "جو-كيونج في «ترو بيوتي» مابتطلعش من غير ميكب. سو-هو شاف وشها الحقيقي بالصدفة فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "عيادة أسنان"
+            },
+            {
+              "id": "q21b",
+              "text": "محطة مترو"
+            },
+            {
+              "id": "q21c",
+              "text": "محل كوميكس"
+            },
+            {
+              "id": "q21d",
+              "text": "حمام سباحة"
+            }
+          ],
+          "correctOptionId": "q21c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في الويبتون الأصلي هي بتموت في كوميكس الرعب ومزيكا الميتال."
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "في «بيزنس بروبوزال» ها-ري راحت ميعاد تعارف مكان صاحبتها عشان تطفّش العريس. اتصدمت إنه مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "مدرّس الثانوي"
+            },
+            {
+              "id": "q22b",
+              "text": "مدير شركتها"
+            },
+            {
+              "id": "q22c",
+              "text": "جارها القديم"
+            },
+            {
+              "id": "q22d",
+              "text": "أخو صاحبتها"
+            }
+          ],
+          "correctOptionId": "q22b"
+        },
+        "difficulty": "EASY",
+        "explanation": "والعريس قرر يتجوّزها، وهو مش عارف إنها موظفة عنده!"
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "جان-دي في «بويز أوفر فلاورز» دخلت مدرسة ولاد المليونيرات بمنحة. أهلها بيشتغلوا في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "خبيز العيش"
+            },
+            {
+              "id": "q23b",
+              "text": "بيع السمك"
+            },
+            {
+              "id": "q23c",
+              "text": "تصليح العربيات"
+            },
+            {
+              "id": "q23d",
+              "text": "تنضيف الهدوم"
+            }
+          ],
+          "correctOptionId": "q23d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "القصة أصلها مانجا يابانية، واتعمل منها نسخ في تايوان واليابان كمان."
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "دوبليرة أكشن وصاحب مول مغرور في «سيكريت جاردن». إيه المصيبة اللي بتحصل لهم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "بيبقوا غير مرئيين"
+            },
+            {
+              "id": "q24b",
+              "text": "بيبدّلوا الأجسام"
+            },
+            {
+              "id": "q24c",
+              "text": "بيقروا أفكار بعض"
+            },
+            {
+              "id": "q24d",
+              "text": "بيرجعوا أطفال"
+            }
+          ],
+          "correctOptionId": "q24b"
+        },
+        "difficulty": "EASY",
+        "explanation": "هيون بين لعب الدور ده قبل «كراش لاندينج أون يو» بتسع سنين."
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "بونج-سون في «سترونج جيرل» أقوى من فريق مصارعة كامل. القوة دي في عيلتها بتروح لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "أول ولد"
+            },
+            {
+              "id": "q25b",
+              "text": "آخر العنقود"
+            },
+            {
+              "id": "q25c",
+              "text": "البنات بس"
+            },
+            {
+              "id": "q25d",
+              "text": "التوأم"
+            }
+          ],
+          "correctOptionId": "q25c"
+        },
+        "difficulty": "EASY",
+        "explanation": "وبسبب القوة دي مدير شركة ألعاب شغّلها بودي جارد ليه."
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "«جوهرة القصر» بدأت مساعدة في مطبخ الملك. وصلت لإيه في آخر المسلسل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "مرضعة الأمير"
+            },
+            {
+              "id": "q26b",
+              "text": "الملكة الأم"
+            },
+            {
+              "id": "q26c",
+              "text": "قائدة الحرس"
+            },
+            {
+              "id": "q26d",
+              "text": "طبيبة الملك"
+            }
+          ],
+          "correctOptionId": "q26d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المسلسل اتباع لـ91 دولة، وكان من أول نجوم الموجة الكورية."
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "آخر الجزء الأول من «كينجدم» اكتشفوا مصيبة: الزومبي مش بيناموا من النور زي ما افتكروا. اللي بينيّمهم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "ريحة التوابل"
+            },
+            {
+              "id": "q27b",
+              "text": "الدفا"
+            },
+            {
+              "id": "q27c",
+              "text": "صوت الطبل"
+            },
+            {
+              "id": "q27d",
+              "text": "ميّة البحر"
+            }
+          ],
+          "correctOptionId": "q27b"
+        },
+        "difficulty": "HARD",
+        "explanation": "يعني في الشتا مايناموش خالص! والدكتورة سو-بي هي اللي فهمت."
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "بعد ما «كينجدم» نزل على نتفليكس، المتفرجين سابوا الزومبي وجريوا يشتروا إيه من لبس الأبطال؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "الحزام الدهب"
+            },
+            {
+              "id": "q28b",
+              "text": "القبعة السودا"
+            },
+            {
+              "id": "q28c",
+              "text": "السيف الخشب"
+            },
+            {
+              "id": "q28d",
+              "text": "الشبشب القش"
+            }
+          ],
+          "correctOptionId": "q28b"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسمها «جات»، معمولة من شعر حصان وخيزران، وشفافة شوية."
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي فريق رياضي طلع أحسن سلاح ضد الزومبي في مدرسة «أول أوف أس آر ديد»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "الهوكي"
+            },
+            {
+              "id": "q29b",
+              "text": "البيسبول"
+            },
+            {
+              "id": "q29c",
+              "text": "الجودو"
+            },
+            {
+              "id": "q29d",
+              "text": "القوس والسهم"
+            }
+          ],
+          "correctOptionId": "q29d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ها-ري كانت بتتمرن رماية للجامعة، ولقت نفسها بتنشّن على زومبي."
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "محامي المافيا «فينشنزو» ساب إيطاليا ورجع سول عشان حاجة مدفونة تحت عمارة قديمة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "جواز سفر"
+            },
+            {
+              "id": "q30b",
+              "text": "لوحة مسروقة"
+            },
+            {
+              "id": "q30c",
+              "text": "سبايك دهب"
+            },
+            {
+              "id": "q30d",
+              "text": "خريطة منجم"
+            }
+          ],
+          "correctOptionId": "q30c"
+        },
+        "difficulty": "EASY",
+        "explanation": "قيمتها 150 مليار وون، والمشكلة إن العمارة لازم تتهدّ عشان يوصلّها."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "«فينشنزو» ادّى بدلته الغالية لصاحب المغسلة في العمارة. الراجل عمل فيها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "بوّظها بالعمد"
+            },
+            {
+              "id": "q31b",
+              "text": "قصّرها غلط"
+            },
+            {
+              "id": "q31c",
+              "text": "لبسها في فرح"
+            },
+            {
+              "id": "q31d",
+              "text": "باعها على النت"
+            }
+          ],
+          "correctOptionId": "q31a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان فاكر إنه جاي يطرد السكان. وطلع بتاع المغسلة ده رجل عصابات متقاعد!"
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "في «ذا جلوري» دونج-أون خططت سنين عشان تبقى مدرّسة طفلة معيّنة. بنت مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "أختها الكبيرة"
+            },
+            {
+              "id": "q32b",
+              "text": "ضابط القضية"
+            },
+            {
+              "id": "q32c",
+              "text": "ناظر المدرسة"
+            },
+            {
+              "id": "q32d",
+              "text": "زعيمة المتنمّرين"
+            }
+          ],
+          "correctOptionId": "q32d"
+        },
+        "difficulty": "EASY",
+        "explanation": "والزعيمة دي كبرت وبقت مذيعة طقس مشهورة."
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "دونج-أون بطلة «ذا جلوري» اتعلمت لعبة هادية واستعملتها في الانتقام. أنهي لعبة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "سودوكو"
+            },
+            {
+              "id": "q33b",
+              "text": "شطرنج"
+            },
+            {
+              "id": "q33c",
+              "text": "جو"
+            },
+            {
+              "id": "q33d",
+              "text": "دومينو"
+            }
+          ],
+          "correctOptionId": "q33c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لعبة بأحجار سودا وبيضا بتحاصر فيها منافسك بالراحة. زي خطتها بالظبط."
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "المحامية «وو يونج-وو» بتشوف إيه بيعوم قدامها لما تلاقي حل القضية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "قناديل بحر"
+            },
+            {
+              "id": "q34b",
+              "text": "بطاريق"
+            },
+            {
+              "id": "q34c",
+              "text": "حيتان"
+            },
+            {
+              "id": "q34d",
+              "text": "سلاحف"
+            }
+          ],
+          "correctOptionId": "q34c"
+        },
+        "difficulty": "EASY",
+        "explanation": "بتحب الحيتان لدرجة إنها بتشرح بيها مشاكل الشغل والحب."
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "أول يوم شغل للمحامية «وو» وقفت محتارة قدام مدخل الشركة. إيه اللي غلبها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "السلم المتحرك"
+            },
+            {
+              "id": "q35b",
+              "text": "بوابة البصمة"
+            },
+            {
+              "id": "q35c",
+              "text": "موظف الأمن"
+            },
+            {
+              "id": "q35d",
+              "text": "الباب الدوّار"
+            }
+          ],
+          "correctOptionId": "q35d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "زميلها جون-هو ساعدها تعدّيه، ومن هنا بدأت الحكاية بينهم."
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "المحامية «وو» مش بتاعة عزومات ومطاعم. بتاكل إيه كل يوم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "جيمباب"
+            },
+            {
+              "id": "q36b",
+              "text": "بيتزا"
+            },
+            {
+              "id": "q36c",
+              "text": "راميون"
+            },
+            {
+              "id": "q36d",
+              "text": "فراخ مقلية"
+            }
+          ],
+          "correctOptionId": "q36a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بتحبه عشان شايفة كل المكونات بعينها، فمفيش مفاجآت. وباباها هو اللي بيعملهولها."
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "سكان عمارة «سويت هوم» بيتحوّلوا لوحوش، وكل وحش شكله مختلف. الشكل بيتحدد بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "برجه"
+            },
+            {
+              "id": "q37b",
+              "text": "رقم شقته"
+            },
+            {
+              "id": "q37c",
+              "text": "فصيلة دمه"
+            },
+            {
+              "id": "q37d",
+              "text": "رغبة صاحبه"
+            }
+          ],
+          "correctOptionId": "q37d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المسلسل عن ويبتون، والعمارة اسمها «جرين هوم»."
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "خمس دكاترة أصحاب من أيام الكلية في «هوسبيتال بلاي ليست». بيقابلوا بعض بعد الشغل عشان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "يصلّحوا عربيات"
+            },
+            {
+              "id": "q38b",
+              "text": "يعزفوا مع بعض"
+            },
+            {
+              "id": "q38c",
+              "text": "يصوّروا بودكاست"
+            },
+            {
+              "id": "q38d",
+              "text": "يلعبوا كورة"
+            }
+          ],
+          "correctOptionId": "q38b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسم الباند بتاعهم «ميدو وفالاسول»، والممثلين بيعزفوا بنفسهم بجد."
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "محقق في «سيجنال» بيحل قضايا قديمة مع زميل عايش في الماضي. بيكلّموا بعض بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "راديو عربية"
+            },
+            {
+              "id": "q39b",
+              "text": "لاسلكي"
+            },
+            {
+              "id": "q39c",
+              "text": "جوابات"
+            },
+            {
+              "id": "q39d",
+              "text": "بيجر"
+            }
+          ],
+          "correctOptionId": "q39b"
+        },
+        "difficulty": "EASY",
+        "explanation": "كل ما يغيّروا حاجة في الماضي، الحاضر كله بيتقلب."
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "«سكاي كاسل» عن أمهات مستعدين لأي حاجة عشان العيال. كلمة «سكاي» لعبة على أسماء إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "جامعات القمة"
+            },
+            {
+              "id": "q40b",
+              "text": "ماركات شنط"
+            },
+            {
+              "id": "q40c",
+              "text": "شركات طيران"
+            },
+            {
+              "id": "q40d",
+              "text": "أبراج سكنية"
+            }
+          ],
+          "correctOptionId": "q40a"
+        },
+        "difficulty": "HARD",
+        "explanation": "S لسول و K لكوريا و Y ليونسي: التلات جامعات اللي كل بيت كوري بيحلم بيهم."
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي مسلسل تركي حبّه المصريين معمول أصلًا عن مسلسل كوري؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "العشق الممنوع"
+            },
+            {
+              "id": "q41b",
+              "text": "الطبيب المعجزة"
+            },
+            {
+              "id": "q41c",
+              "text": "وادي الذئاب"
+            },
+            {
+              "id": "q41d",
+              "text": "حريم السلطان"
+            }
+          ],
+          "correctOptionId": "q41b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أصله «جود دكتور» الكوري سنة 2013، واتعملت منه نسخة أمريكية ويابانية كمان."
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "BTS اختصار اسم كوري غريب شوية. معناه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "سبع نجوم في سول"
+            },
+            {
+              "id": "q42b",
+              "text": "ولاد آخر الشارع"
+            },
+            {
+              "id": "q42c",
+              "text": "كشّافة ضد الرصاص"
+            },
+            {
+              "id": "q42d",
+              "text": "صوت القلب الكبير"
+            }
+          ],
+          "correctOptionId": "q42c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الفكرة إنهم بيصدّوا كلام الناس عن الشباب زي ما الدرع بيصدّ الرصاص."
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "آر إم قائد BTS اتعلم الإنجليزي وهو صغير من مسلسل كان بيتفرج عليه مع مامته. أنهي مسلسل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "فريندز"
+            },
+            {
+              "id": "q43b",
+              "text": "ذا أوفيس"
+            },
+            {
+              "id": "q43c",
+              "text": "لوست"
+            },
+            {
+              "id": "q43d",
+              "text": "بريزون بريك"
+            }
+          ],
+          "correctOptionId": "q43a"
+        },
+        "difficulty": "EASY",
+        "explanation": "وبقى هو اللي بيتكلم إنجليزي عن الفرقة في اللقاءات برّه كوريا."
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "جمهور BTS بيقول «بحبك بالبنفسجي». مين في الفرقة اللي اخترعها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "جين"
+            },
+            {
+              "id": "q44b",
+              "text": "جيمين"
+            },
+            {
+              "id": "q44c",
+              "text": "شوجا"
+            },
+            {
+              "id": "q44d",
+              "text": "في"
+            }
+          ],
+          "correctOptionId": "q44d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قالها في لقاء معجبين سنة 2016، ومن ساعتها البنفسجي بقى لون الفرقة."
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "كل عضو في BTS صمّم شخصية كرتون من «بي تي 21». شخصية شوجا على شكل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "قوس قزح"
+            },
+            {
+              "id": "q45b",
+              "text": "كوالا"
+            },
+            {
+              "id": "q45c",
+              "text": "شبشب"
+            },
+            {
+              "id": "q45d",
+              "text": "بسكوتة"
+            }
+          ],
+          "correctOptionId": "q45d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمها شوكي، شقية جدًا، ومرعوبة من حاجة واحدة: اللبن!"
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "أول أغنية لـBTS كلها بالإنجليزي كانت سنة 2020، وريحتها ديسكو سبعينات. اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "آيدول"
+            },
+            {
+              "id": "q46b",
+              "text": "داينمايت"
+            },
+            {
+              "id": "q46c",
+              "text": "فايك لاف"
+            },
+            {
+              "id": "q46d",
+              "text": "سبرينج داي"
+            }
+          ],
+          "correctOptionId": "q46b"
+        },
+        "difficulty": "EASY",
+        "explanation": "دخلت بيلبورد هوت 100 على رقم 1 على طول، وكانت أول مرة لفرقة كلها كوريين."
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "رقصة «بيرميشن تو دانس» فيها حركات إيد ليها معنى بجد. واخدينها من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "تنظيم الطيارات"
+            },
+            {
+              "id": "q47b",
+              "text": "التايكوندو"
+            },
+            {
+              "id": "q47c",
+              "text": "إشارات المرور"
+            },
+            {
+              "id": "q47d",
+              "text": "لغة الإشارة"
+            }
+          ],
+          "correctOptionId": "q47d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "والأغنية نفسها شارك في كتابتها إد شيران."
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "شوجا بينزّل شغله لوحده باسم «أجست دي». الاسم جه منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "شهر ميلاده"
+            },
+            {
+              "id": "q48b",
+              "text": "اسم أول كلب ربّاه"
+            },
+            {
+              "id": "q48c",
+              "text": "شوجا بالمقلوب"
+            },
+            {
+              "id": "q48d",
+              "text": "اسم شارع بيتهم"
+            }
+          ],
+          "correctOptionId": "q48c"
+        },
+        "difficulty": "HARD",
+        "explanation": "Agust D من الآخر للأول: SUGA وقبلها DT، يعني دايجو تاون، مدينته."
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي أغنية كانت أول واحدة أغلبها كوري تنزل على رقم 1 في بيلبورد هوت 100 من أول أسبوع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "جانجنام ستايل"
+            },
+            {
+              "id": "q49b",
+              "text": "باتر"
+            },
+            {
+              "id": "q49c",
+              "text": "داينمايت"
+            },
+            {
+              "id": "q49d",
+              "text": "لايف جوز أون"
+            }
+          ],
+          "correctOptionId": "q49d"
+        },
+        "difficulty": "HARD",
+        "explanation": "جانجنام ستايل وقفت عند رقم 2، وداينمايت وباتر بالإنجليزي."
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "جونجكوك مانجحش في برنامج مواهب سنة 2011. كام شركة جريت وراه بعدها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "ولا واحدة"
+            },
+            {
+              "id": "q50b",
+              "text": "25"
+            },
+            {
+              "id": "q50c",
+              "text": "1"
+            },
+            {
+              "id": "q50d",
+              "text": "7"
+            }
+          ],
+          "correctOptionId": "q50d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اختار شركته بعد ما شاف آر إم، اللي بقى بعدها قائد فرقته."
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "ليه الأسود اتحط جنب البينك في اسم «بلاك بينك»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "ألوان علم المدرسة"
+            },
+            {
+              "id": "q51b",
+              "text": "الليل والنهار"
+            },
+            {
+              "id": "q51c",
+              "text": "الجمال مش كل حاجة"
+            },
+            {
+              "id": "q51d",
+              "text": "لون عربية المدير"
+            }
+          ],
+          "correctOptionId": "q51c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "يعني البينك لوحده حلو، بس الفرقة عندها موهبة كمان مش شكل وبس."
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "مين في بلاك بينك جاية من تايلاند؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "ليسا"
+            },
+            {
+              "id": "q52b",
+              "text": "جيني"
+            },
+            {
+              "id": "q52c",
+              "text": "روزي"
+            },
+            {
+              "id": "q52d",
+              "text": "جيسو"
+            }
+          ],
+          "correctOptionId": "q52a"
+        },
+        "difficulty": "EASY",
+        "explanation": "قبل الشهرة كانت في فرقة رقص مع بام بام اللي بقى نجم في «جوت سيفن»."
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "آلاف قدّموا في اختبارات شركة بلاك بينك في تايلاند سنة 2010. كام واحد نجح غير ليسا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "3"
+            },
+            {
+              "id": "q53b",
+              "text": "40"
+            },
+            {
+              "id": "q53c",
+              "text": "ولا واحد"
+            },
+            {
+              "id": "q53d",
+              "text": "12"
+            }
+          ],
+          "correctOptionId": "q53c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان عندها 13 سنة بس، وبعدها سافرت سول تتدرّب."
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "روزي من بلاك بينك اتربّت في أستراليا، بس اتولدت في بلد تاني. أنهي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "كندا"
+            },
+            {
+              "id": "q54b",
+              "text": "إنجلترا"
+            },
+            {
+              "id": "q54c",
+              "text": "سنغافورة"
+            },
+            {
+              "id": "q54d",
+              "text": "نيوزيلندا"
+            }
+          ],
+          "correctOptionId": "q54d"
+        },
+        "difficulty": "HARD",
+        "explanation": "جيني كمان عاشت ودرست في نيوزيلندا وهي صغيرة!"
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "روزي وبرونو مارس فضلوا يكرروا «أباتو أباتو» لحد ما الكوكب حفظها. الكلمة يعني إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "مطار"
+            },
+            {
+              "id": "q55b",
+              "text": "قهوة"
+            },
+            {
+              "id": "q55c",
+              "text": "شقة"
+            },
+            {
+              "id": "q55d",
+              "text": "تعالى بسرعة"
+            }
+          ],
+          "correctOptionId": "q55c"
+        },
+        "difficulty": "EASY",
+        "explanation": "دي كلمة «أبارتمنت» الإنجليزي بنطق كوري، وشبه نطقنا إحنا كمان."
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "الملك تشارلز كرّم بنات بلاك بينك في لندن سنة 2023 على كلامهم عن إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "تغيّر المناخ"
+            },
+            {
+              "id": "q56b",
+              "text": "الرفق بالحيوان"
+            },
+            {
+              "id": "q56c",
+              "text": "سلامة الطرق"
+            },
+            {
+              "id": "q56d",
+              "text": "تعليم المزيكا"
+            }
+          ],
+          "correctOptionId": "q56a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كانوا سفيرات لقمة المناخ «كوب 26» اللي اتعملت في جلاسجو."
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل ما يستقروا على «بلاك بينك»، الشركة فكّرت تسمّي الفرقة اسم تاني. أنهي واحد منهم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "بينك بانك"
+            },
+            {
+              "id": "q57b",
+              "text": "سول سيسترز"
+            },
+            {
+              "id": "q57c",
+              "text": "جولدن جيرلز"
+            },
+            {
+              "id": "q57d",
+              "text": "كاندي كوينز"
+            }
+          ],
+          "correctOptionId": "q57a"
+        },
+        "difficulty": "HARD",
+        "explanation": "وكان فيه كمان «ماجنم» و«بيبي مونستر»، والأخير اتاخد لفرقة جديدة بعدها بسنين."
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "نافورة دبي رقصت لأول مرة على أغنية كيبوب في يناير 2018. لأنهي فرقة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "إكسو"
+            },
+            {
+              "id": "q58b",
+              "text": "توايس"
+            },
+            {
+              "id": "q58c",
+              "text": "سوبر جونيور"
+            },
+            {
+              "id": "q58d",
+              "text": "بيج بانج"
+            }
+          ],
+          "correctOptionId": "q58a"
+        },
+        "difficulty": "HARD",
+        "explanation": "الأغنية اسمها «باور»، وسبعة من الفرقة سافروا يشوفوا أول عرض بنفسهم."
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "مدير «توايس» قال إن الفرقة هتلمس قلبك مرتين: مرة من ودنك والتانية منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "من ذكرياتك"
+            },
+            {
+              "id": "q59b",
+              "text": "من موبايلك"
+            },
+            {
+              "id": "q59c",
+              "text": "من عينك"
+            },
+            {
+              "id": "q59d",
+              "text": "من معدتك"
+            }
+          ],
+          "correctOptionId": "q59c"
+        },
+        "difficulty": "EASY",
+        "explanation": "وعشان كده معجبينهم اسمهم «ونس» يعني مرة: هما يحبوا مرة والفرقة ترد مرتين."
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "«ستراي كيدز» اتكوّنت بطريقة مش معتادة في شركات الكيبوب. مين اللي اختار الأعضاء؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "القائد بانج تشان"
+            },
+            {
+              "id": "q60b",
+              "text": "قرعة على الهوا"
+            },
+            {
+              "id": "q60c",
+              "text": "أهالي المتدرّبين"
+            },
+            {
+              "id": "q60d",
+              "text": "تصويت المتفرجين"
+            }
+          ],
+          "correctOptionId": "q60a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "العادة إن المديرين هما اللي بيختاروا، بس هو نقّاهم واحد واحد من المتدرّبين."
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "في ديسمبر 2014 «جانجنام ستايل» عملت مشكلة في يوتيوب ماكانتش على البال. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "اتمسحت بالغلط"
+            },
+            {
+              "id": "q61b",
+              "text": "قفلت التعليقات في كوريا"
+            },
+            {
+              "id": "q61c",
+              "text": "عدّت آخر رقم في العدّاد"
+            },
+            {
+              "id": "q61d",
+              "text": "وقّعت الموقع يوم كامل"
+            }
+          ],
+          "correctOptionId": "q61c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "العدّاد كان آخره 2,147,483,647 مشاهدة، فيوتيوب اضطر يكبّره."
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل ما يستقر على رقصة الحصان، ساي جرّب يقلّد كذا حيوان. أنهي واحد منهم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "السلحفاة"
+            },
+            {
+              "id": "q62b",
+              "text": "الكنغر"
+            },
+            {
+              "id": "q62c",
+              "text": "النعامة"
+            },
+            {
+              "id": "q62d",
+              "text": "البطريق"
+            }
+          ],
+          "correctOptionId": "q62b"
+        },
+        "difficulty": "HARD",
+        "explanation": "وجرّب كمان الباندا! تخيّل فرح كامل بيرقص باندا."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "في أول كليب «جانجنام ستايل» ساي نايم على رمل تحت شمسية. الكاميرا بتبعد ونكتشف إنه فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "محل أثاث"
+            },
+            {
+              "id": "q63b",
+              "text": "موقع بنا"
+            },
+            {
+              "id": "q63c",
+              "text": "ملعب أطفال"
+            },
+            {
+              "id": "q63d",
+              "text": "سطح بيته"
+            }
+          ],
+          "correctOptionId": "q63c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الكليب كله تريقة على اللي عامل نفسه غني وعايش في جانجنام."
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل اللايت ستيك المنوّر، جمهور كيبوب في التسعينات كان بيلوّح بإيه في الحفلات؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "أعلام ورق"
+            },
+            {
+              "id": "q64b",
+              "text": "كشافات عربيات"
+            },
+            {
+              "id": "q64c",
+              "text": "شماسي"
+            },
+            {
+              "id": "q64d",
+              "text": "بالونات"
+            }
+          ],
+          "correctOptionId": "q64d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل فرقة وليها لون: أبيض لـ«إتش أو تي» وأصفر لـ«سكسكيز» وسماوي لـ«جي أو دي»."
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "لايت ستيك فرقة «ماماموو» على شكل خضار، عشان اسمه بالكوري شبه اسم المعجبين. أنهي خضار؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "فجلة"
+            },
+            {
+              "id": "q65b",
+              "text": "كوسة"
+            },
+            {
+              "id": "q65c",
+              "text": "جزرة"
+            },
+            {
+              "id": "q65d",
+              "text": "بصلة"
+            }
+          ],
+          "correctOptionId": "q65a"
+        },
+        "difficulty": "HARD",
+        "explanation": "الفجل بالكوري «مو»، والمعجبين اسمهم «مومو». المنطق سليم!"
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "المتدرّب في شركة كيبوب بياخد حصص غنا ورقص، وحصص كمان في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "محاسبة"
+            },
+            {
+              "id": "q66b",
+              "text": "لغات أجنبية"
+            },
+            {
+              "id": "q66c",
+              "text": "نجارة"
+            },
+            {
+              "id": "q66d",
+              "text": "سواقة"
+            }
+          ],
+          "correctOptionId": "q66b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ومتدرّبين كتير بيعيشوا مع بعض في نفس السكن سنين قبل أول أغنية."
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبتك المهووسة بالكيبوب بتصرّخ: «الفرقة عاملة كمباك!». إيه اللي حصل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "نزّلوا أغاني جديدة"
+            },
+            {
+              "id": "q67b",
+              "text": "اتصالحوا بعد خناقة"
+            },
+            {
+              "id": "q67c",
+              "text": "رجّعوا عضو قديم"
+            },
+            {
+              "id": "q67d",
+              "text": "رجعوا من السفر"
+            }
+          ],
+          "correctOptionId": "q67a"
+        },
+        "difficulty": "EASY",
+        "explanation": "حتى لو آخر أغنية كانت من شهرين! كل نزول جديد اسمه «كمباك»."
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "واحدة بتقولك «الباياس بتاعي في الفرقة هو ده». تقصد إن ده مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "المغني الأساسي"
+            },
+            {
+              "id": "q68b",
+              "text": "عضوها المفضل"
+            },
+            {
+              "id": "q68c",
+              "text": "أكتر واحد بيغلط"
+            },
+            {
+              "id": "q68d",
+              "text": "اللي شبه أخوها"
+            }
+          ],
+          "correctOptionId": "q68b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولو عضو تاني خطف قلبها فجأة، ده اسمه «باياس ريكر»: مخرّب المفضل."
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "في كل فرقة كيبوب فيه «مَكني» والكل بيدلّعه. ده بيبقى مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "أطول واحد"
+            },
+            {
+              "id": "q69b",
+              "text": "أصغر واحد"
+            },
+            {
+              "id": "q69c",
+              "text": "قائد الرقص"
+            },
+            {
+              "id": "q69d",
+              "text": "آخر واحد انضم"
+            }
+          ],
+          "correctOptionId": "q69b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولو كان شاطر في كل حاجة يسمّوه «المَكني الدهبي»، زي جونجكوك."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "اسم فرقة «سيفنتين» يعني 17، بس ده مش عددهم. هما كام واحد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "9"
+            },
+            {
+              "id": "q70b",
+              "text": "13"
+            },
+            {
+              "id": "q70c",
+              "text": "21"
+            },
+            {
+              "id": "q70d",
+              "text": "7"
+            }
+          ],
+          "correctOptionId": "q70b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المعادلة: 13 عضو + 3 مجموعات صغيرة + فرقة واحدة = 17."
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1992 «سيو تايجي أند بويز» غنّوا أول مرة في برنامج مواهب، وبعدها غيّروا المزيكا الكورية. اللجنة عملت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "إدّتهم أقل درجة"
+            },
+            {
+              "id": "q71b",
+              "text": "بكت على الهوا"
+            },
+            {
+              "id": "q71c",
+              "text": "وقفت تسقّف"
+            },
+            {
+              "id": "q71d",
+              "text": "وقّعت معاهم عقد"
+            }
+          ],
+          "correctOptionId": "q71a"
+        },
+        "difficulty": "HARD",
+        "explanation": "الجمهور كان ليه رأي تاني: الألبوم كسّر الدنيا وفتح الباب للكيبوب كله."
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "مين أول فرقة كورية تدخل قايمة بيلبورد هوت 100 الأمريكية، سنة 2009؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "شايني"
+            },
+            {
+              "id": "q72b",
+              "text": "بيج بانج"
+            },
+            {
+              "id": "q72c",
+              "text": "وندر جيرلز"
+            },
+            {
+              "id": "q72d",
+              "text": "سوبر جونيور"
+            }
+          ],
+          "correctOptionId": "q72c"
+        },
+        "difficulty": "HARD",
+        "explanation": "بأغنية «نوبادي»، وكانوا بيلفّوا أمريكا مع «جوناس براذرز»."
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "واحد من دول ملخبط الفرقة مع اسم معجبينها. مين الغلطان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "ستراي كيدز: ستاي"
+            },
+            {
+              "id": "q73b",
+              "text": "سيفنتين: كارات"
+            },
+            {
+              "id": "q73c",
+              "text": "بلاك بينك: ونس"
+            },
+            {
+              "id": "q73d",
+              "text": "BTS: آرمي"
+            }
+          ],
+          "correctOptionId": "q73c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "معجبين بلاك بينك اسمهم «بلينك»، و«ونس» دول بتوع «توايس»."
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "عيلة كيم في «باراسايت» خلصت من مدبرة البيت الشاطرة بخطة خبيثة. استغلوا حساسيتها من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "الفول السوداني"
+            },
+            {
+              "id": "q74b",
+              "text": "الخوخ"
+            },
+            {
+              "id": "q74c",
+              "text": "القطط"
+            },
+            {
+              "id": "q74d",
+              "text": "الجمبري"
+            }
+          ],
+          "correctOptionId": "q74b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المخرج جاب الفكرة من صاحب ليه في الجامعة عنده نفس الحساسية."
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "الفيلا الشيك في «باراسايت» شكلها بيت ملياردير بجد في سول. طلعت إيه في الحقيقة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "فندق في بوسان"
+            },
+            {
+              "id": "q75b",
+              "text": "ديكور للفيلم"
+            },
+            {
+              "id": "q75c",
+              "text": "متحف فن حديث"
+            },
+            {
+              "id": "q75d",
+              "text": "بيت المخرج"
+            }
+          ],
+          "correctOptionId": "q75b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "حتى شارع البيوت الفقيرة اتبنى كله، عشان يعرفوا يغرّقوه في مشهد المطر."
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "أكلة «رام-دون» في ترجمة «باراسايت» اسمها متألّف مخصوص. الأكلة الكورية الأصلية بتخلط إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "رز ومكرونة"
+            },
+            {
+              "id": "q76b",
+              "text": "بيض ومكسرات"
+            },
+            {
+              "id": "q76c",
+              "text": "شوربة وكيمتشي"
+            },
+            {
+              "id": "q76d",
+              "text": "كيسين نودلز مختلفين"
+            }
+          ],
+          "correctOptionId": "q76d"
+        },
+        "difficulty": "HARD",
+        "explanation": "المترجم دمج «راميون» و«أودون» في كلمة واحدة عشان الأجانب يفهموا."
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "في «باراسايت» العيلة مثّلت إنهم أغراب عن بعض، بس الولد الصغير قفشهم من حاجة واحدة فيهم كلهم. إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "ضحكتهم"
+            },
+            {
+              "id": "q77b",
+              "text": "جزمهم"
+            },
+            {
+              "id": "q77c",
+              "text": "لهجتهم"
+            },
+            {
+              "id": "q77d",
+              "text": "ريحتهم"
+            }
+          ],
+          "correctOptionId": "q77d"
+        },
+        "difficulty": "EASY",
+        "explanation": "والريحة دي بتفضل مطاردة العيلة لحد آخر الفيلم."
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "بونج جون-هو وهو بيستلم أوسكار الإخراج قال كلمة خلّت القاعة كلها تقف تسقّف لمنافسه. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "نولان"
+            },
+            {
+              "id": "q78b",
+              "text": "تارانتينو"
+            },
+            {
+              "id": "q78c",
+              "text": "سكورسيزي"
+            },
+            {
+              "id": "q78d",
+              "text": "سبيلبرج"
+            }
+          ],
+          "correctOptionId": "q78c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قال إنه اتعلّم من جملة ليه وهو بيدرس سينما. وسكورسيزي بعتله جواب بعدها."
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "أبطال «قطر بوسان» لقوا وقت مناسب يعدّوا فيه من جنب الزومبي. إمتى بالظبط؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "والقطر واقف في محطة"
+            },
+            {
+              "id": "q79b",
+              "text": "والسواق بيزمّر"
+            },
+            {
+              "id": "q79c",
+              "text": "والقطر جوه نفق"
+            },
+            {
+              "id": "q79d",
+              "text": "والزومبي بياكلوا"
+            }
+          ],
+          "correctOptionId": "q79c"
+        },
+        "difficulty": "EASY",
+        "explanation": "في الضلمة الزومبي مش بيشوفوا حد، فبيقفوا متلخبطين."
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلم «ميناري» اسمه على اسم حاجة الجدة زرعتها جنب الترعة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "شجرة لوز"
+            },
+            {
+              "id": "q80b",
+              "text": "خضار بيتاكل"
+            },
+            {
+              "id": "q80c",
+              "text": "شاي أخضر"
+            },
+            {
+              "id": "q80d",
+              "text": "ورد أحمر"
+            }
+          ],
+          "correctOptionId": "q80b"
+        },
+        "difficulty": "EASY",
+        "explanation": "نبات كوري شبه الكرفس، بيطلع في أي حتة من غير ما حد يراعيه. زي العيلة بالظبط."
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "أول ممثلة كورية تاخد أوسكار تمثيل كسبته عن «ميناري». كانت بتلعب دور مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "المدرّسة"
+            },
+            {
+              "id": "q81b",
+              "text": "الجدة"
+            },
+            {
+              "id": "q81c",
+              "text": "الأم"
+            },
+            {
+              "id": "q81d",
+              "text": "الجارة"
+            }
+          ],
+          "correctOptionId": "q81b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "يون يو-جونج بدأت تمثيل في الستينات، والأوسكار جالها سنة 2021."
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "في فيلم «أوكجا»، ميجا بتجري ورا شركة كبيرة عشان ترجّع حيوانها. أوكجا دي إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "خنزيرة عملاقة"
+            },
+            {
+              "id": "q82b",
+              "text": "كلبة عملاقة"
+            },
+            {
+              "id": "q82c",
+              "text": "فرسة نهر"
+            },
+            {
+              "id": "q82d",
+              "text": "دبة قطبية"
+            }
+          ],
+          "correctOptionId": "q82a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الشركة قالت إنها سلالة طبيعية، والحقيقة إنها متعدّلة في المعمل."
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "المترجم في «أوكجا» غيّر كلام البنت ميجا عشان الخطة تكمّل. عمل كده إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "قال إنها عيانة"
+            },
+            {
+              "id": "q83b",
+              "text": "قال إنها موافقة"
+            },
+            {
+              "id": "q83c",
+              "text": "قال إنها تايهة"
+            },
+            {
+              "id": "q83d",
+              "text": "قال إنها عايزة فلوس"
+            }
+          ],
+          "correctOptionId": "q83b"
+        },
+        "difficulty": "HARD",
+        "explanation": "وبعدها زمايله طردوه من الجماعة لما عرفوا الحقيقة."
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "ركاب آخر عربية في قطر «سنوبيرسر» عايشين على قوالب بروتين سودا. طلعت معمولة من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "طحالب"
+            },
+            {
+              "id": "q84b",
+              "text": "جلد جزم"
+            },
+            {
+              "id": "q84c",
+              "text": "صراصير"
+            },
+            {
+              "id": "q84d",
+              "text": "سمك مجفف"
+            }
+          ],
+          "correctOptionId": "q84c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفيلم عن قصة مصورة فرنساوية: قطر مابيقفش والكوكب كله تلج."
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "شرطة في «إكستريم جوب» فتحت محل فراخ كتمويه عشان تراقب عصابة. إيه اللي بوّظ المراقبة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "المحل كسّر الدنيا"
+            },
+            {
+              "id": "q85b",
+              "text": "الجيران بلّغوا عنهم"
+            },
+            {
+              "id": "q85c",
+              "text": "الشيف اتخطف"
+            },
+            {
+              "id": "q85d",
+              "text": "الفرن ولّع"
+            }
+          ],
+          "correctOptionId": "q85a"
+        },
+        "difficulty": "EASY",
+        "explanation": "بقوا بيقلوا فراخ طول اليوم ومش لاقيين وقت للعصابة!"
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "النسخة التركية من «معجزة في الزنزانة 7» خلّت مصر كلها تعيّط. الأصل الكوري سنة 2013 كان نوعه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "كوميدي"
+            },
+            {
+              "id": "q86b",
+              "text": "أكشن"
+            },
+            {
+              "id": "q86c",
+              "text": "رعب"
+            },
+            {
+              "id": "q86d",
+              "text": "خيال علمي"
+            }
+          ],
+          "correctOptionId": "q86a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كوميدي بيقلب دموع في الآخر، بس الأتراك غيّروا حاجات كتير وزوّدوا الدراما."
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "بيبي اتولد في سول يوم 31 ديسمبر الساعة 11 بالليل. بالحساب الكوري القديم، بعد ساعة بس بقى عنده كام سنة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "صفر"
+            },
+            {
+              "id": "q87b",
+              "text": "تلات سنين"
+            },
+            {
+              "id": "q87c",
+              "text": "سنة"
+            },
+            {
+              "id": "q87d",
+              "text": "سنتين"
+            }
+          ],
+          "correctOptionId": "q87d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بيتولد عنده سنة جاهزة، وكل راس سنة البلد كلها بتكبر سنة مع بعض."
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "في صيف 2023 ملايين الكوريين صحيوا لقوا الحكومة عملت لهم مفاجأة بالقانون. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "صورتهم بقت كرتون"
+            },
+            {
+              "id": "q88b",
+              "text": "اسمهم اتغيّر"
+            },
+            {
+              "id": "q88c",
+              "text": "بقوا أصغر"
+            },
+            {
+              "id": "q88d",
+              "text": "رقمهم القومي اتلغى"
+            }
+          ],
+          "correctOptionId": "q88c"
+        },
+        "difficulty": "EASY",
+        "explanation": "البلد لغت الحساب القديم رسميًا، فالناس رجعت سنة أو اتنين لورا. حلم كل عمّاتنا!"
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "يوم امتحان الجامعة في كوريا، الطيارات ممنوع تطلع أو تنزل حوالي نص ساعة. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "الطلبة بيوصلوا بطيارات"
+            },
+            {
+              "id": "q89b",
+              "text": "امتحان السمع شغال"
+            },
+            {
+              "id": "q89c",
+              "text": "ورق الامتحان بيتنقل"
+            },
+            {
+              "id": "q89d",
+              "text": "الطيارين بيمتحنوا"
+            }
+          ],
+          "correctOptionId": "q89b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ده جزء السمع في الإنجليزي. حتى القطارات والأتوبيسات بيتطلب منها تعدّي بهدوء."
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل امتحان الجامعة، الكوريين بيهادوا الطالب حلاوة «يوت» اللازقة. الفكرة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "«يلزق» يعني ينجح"
+            },
+            {
+              "id": "q90b",
+              "text": "بتصحّيه بالليل"
+            },
+            {
+              "id": "q90c",
+              "text": "بتقوّي السنان"
+            },
+            {
+              "id": "q90d",
+              "text": "بتسكّته عن الشكوى"
+            }
+          ],
+          "correctOptionId": "q90a"
+        },
+        "difficulty": "HARD",
+        "explanation": "في الكوري نفس الفعل: تلزق في الجامعة يعني اتقبلت فيها."
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "في مسلسلات كوريا الناس في الساونا لابسين الفوطة على راسهم بكورتين على الجناب. الشكل ده اسمه راس إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "أرنب"
+            },
+            {
+              "id": "q91b",
+              "text": "خروف"
+            },
+            {
+              "id": "q91c",
+              "text": "ضفدع"
+            },
+            {
+              "id": "q91d",
+              "text": "باندا"
+            }
+          ],
+          "correctOptionId": "q91b"
+        },
+        "difficulty": "EASY",
+        "explanation": "بالكوري «يانج موري»، ومن غيره الصورة في الساونا ماتتحسبش."
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "في الساونا الكورية معاك بيضة مشوية. حسب أصول المسلسلات تكسرها فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "على راس صاحبك"
+            },
+            {
+              "id": "q92b",
+              "text": "على باب الساونا"
+            },
+            {
+              "id": "q92c",
+              "text": "في كوباية ميّه"
+            },
+            {
+              "id": "q92d",
+              "text": "على ركبتك"
+            }
+          ],
+          "correctOptionId": "q92a"
+        },
+        "difficulty": "EASY",
+        "explanation": "وتشرب وراها «شيكيه»: مشروب رز ساقع ومسكّر."
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "دخلت مطعم كوري قعدته على الأرض فوق مصطبة. قبل ما تطلع عليها لازم تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "تغنّي للشيف"
+            },
+            {
+              "id": "q93b",
+              "text": "تقلع الجزمة"
+            },
+            {
+              "id": "q93c",
+              "text": "تلبس مريلة"
+            },
+            {
+              "id": "q93d",
+              "text": "تدفع الحساب"
+            }
+          ],
+          "correctOptionId": "q93b"
+        },
+        "difficulty": "EASY",
+        "explanation": "يعني اختار شراب مافيهوش خرم قبل ما تنزل من البيت!"
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك الكوري نقل شقة جديدة وعازمك. أنهي هدية دي التقليدية هناك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "سمكة زينة"
+            },
+            {
+              "id": "q94b",
+              "text": "ساعة حيطة"
+            },
+            {
+              "id": "q94c",
+              "text": "طقم سكاكين"
+            },
+            {
+              "id": "q94d",
+              "text": "صابون غسيل ومناديل"
+            }
+          ],
+          "correctOptionId": "q94d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "معناها إن كل حاجة هتمشي ناعم. أهي هدية بتتستعمل، مش طقم فناجين في النيش."
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "عيدان الأكل في كوريا ليها حاجة تفرّقها عن الصين واليابان. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "طول الدراع"
+            },
+            {
+              "id": "q95b",
+              "text": "معمولة من معدن"
+            },
+            {
+              "id": "q95c",
+              "text": "بتتاكل في الآخر"
+            },
+            {
+              "id": "q95d",
+              "text": "مربوطة ببعض"
+            }
+          ],
+          "correctOptionId": "q95b"
+        },
+        "difficulty": "EASY",
+        "explanation": "استانلس، وبتزحلق. وجنبها دايمًا معلقة للرز والشوربة."
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "على سفرة كورية تقليدية، إيه اللي هيخلّي الجدة تبصّلك بصّة وحشة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "ترفع طبق الرز لبقّك"
+            },
+            {
+              "id": "q96b",
+              "text": "تاكل الرز بمعلقة"
+            },
+            {
+              "id": "q96c",
+              "text": "تطلب كيمتشي زيادة"
+            },
+            {
+              "id": "q96d",
+              "text": "تاكل من طبق مشترك"
+            }
+          ],
+          "correctOptionId": "q96a"
+        },
+        "difficulty": "HARD",
+        "explanation": "في الصين واليابان عادي ترفعه. في كوريا الطبق يفضل قاعد على السفرة."
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "بتكتب كارت لصاحبك الكوري. أنهي لون قلم يخلّيه يتخض لو كتبت بيه اسمه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "أحمر"
+            },
+            {
+              "id": "q97b",
+              "text": "بنفسجي"
+            },
+            {
+              "id": "q97c",
+              "text": "أخضر"
+            },
+            {
+              "id": "q97d",
+              "text": "أزرق"
+            }
+          ],
+          "correctOptionId": "q97a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كتابة الأسامي بالأحمر عندهم فال وحش من زمان."
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "التوكبوكي الحرّاق اللي في كل مسلسل كان زمان أكلة القصر، ومش حرّاقة خالص. كانت بصوص إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "صويا"
+            },
+            {
+              "id": "q98b",
+              "text": "زبادي"
+            },
+            {
+              "id": "q98c",
+              "text": "طماطم"
+            },
+            {
+              "id": "q98d",
+              "text": "فول سوداني"
+            }
+          ],
+          "correctOptionId": "q98a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "النسخة الحمرا الحرّاقة ظهرت بعد الحرب الكورية، في الخمسينات."
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2008 علماء كوريا عملوا كيمتشي مخصوص من غير ولا بكتيريا واحدة. كان مبعوت لفين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "القطب الجنوبي"
+            },
+            {
+              "id": "q99b",
+              "text": "الفضا"
+            },
+            {
+              "id": "q99c",
+              "text": "غواصة"
+            },
+            {
+              "id": "q99d",
+              "text": "الأولمبياد"
+            }
+          ],
+          "correctOptionId": "q99b"
+        },
+        "difficulty": "EASY",
+        "explanation": "خافوا الأشعة الكونية تغيّر البكتيريا فوق، وأول رائدة فضاء كورية خدته معاها."
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "«بونجو-بانج» مخبوزات سخنة على شكل سمكة بتتباع في شوارع كوريا. جواها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "جمبري ورز"
+            },
+            {
+              "id": "q100b",
+              "text": "تونة بالليمون"
+            },
+            {
+              "id": "q100c",
+              "text": "جبنة وزيتون"
+            },
+            {
+              "id": "q100d",
+              "text": "فاصوليا حمرا مسكّرة"
+            }
+          ],
+          "correctOptionId": "q100d"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولا فيها ريحة السمك! اسمها يعني «عيش الشبوط»."
+      },
+      {
+        "id": "q101",
+        "prompt": {
+          "kind": "text",
+          "text": "في عيد ميلاد البيبي الأول بيحطوا قدامه حاجات وهو يختار مستقبله. لو مسك الخيط، يبقى إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q101a",
+              "text": "هيتجوّز بدري"
+            },
+            {
+              "id": "q101b",
+              "text": "هيسافر بعيد"
+            },
+            {
+              "id": "q101c",
+              "text": "هيبقى ترزي"
+            },
+            {
+              "id": "q101d",
+              "text": "هيعيش كتير"
+            }
+          ],
+          "correctOptionId": "q101d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفلوس يعني غنى، والكتاب أو الفرشة يعني شاطر في الدراسة. خمّن الأهل بيزقّوا أنهي ناحيته!"
+      },
+      {
+        "id": "q102",
+        "prompt": {
+          "kind": "text",
+          "text": "البيت الكوري القديم كان بيتدفى بطريقة عبقرية اسمها «أوندول». الدفا كان جاي منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q102a",
+              "text": "تحت الأرض"
+            },
+            {
+              "id": "q102b",
+              "text": "من السقف"
+            },
+            {
+              "id": "q102c",
+              "text": "من الشبابيك"
+            },
+            {
+              "id": "q102d",
+              "text": "جوه الحيطان"
+            }
+          ],
+          "correctOptionId": "q102a"
+        },
+        "difficulty": "EASY",
+        "explanation": "دخان نار المطبخ بيعدّي تحت البلاط. عشان كده بيحبوا يقعدوا ويناموا على الأرض."
+      },
+      {
+        "id": "q103",
+        "prompt": {
+          "kind": "text",
+          "text": "شوربة «توكوك» بتتاكل أول يوم في السنة. الكوريين بيقولوا من غيرها ماينفعش إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q103a",
+              "text": "تتجوّز"
+            },
+            {
+              "id": "q103b",
+              "text": "تسافر"
+            },
+            {
+              "id": "q103c",
+              "text": "تنجح"
+            },
+            {
+              "id": "q103d",
+              "text": "تكبر سنة"
+            }
+          ],
+          "correctOptionId": "q103d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عشان كده فيه سؤال بالهزار: «أكلت كام طبق توكوك؟» يعني عندك كام سنة."
+      },
+      {
+        "id": "q104",
+        "prompt": {
+          "kind": "text",
+          "text": "كل مسلسل كوري فيه بنت بتقول «أوبا!» بدلع. الكلمة أصلًا بتناديها لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q104a",
+              "text": "مدرّسها"
+            },
+            {
+              "id": "q104b",
+              "text": "خالها"
+            },
+            {
+              "id": "q104c",
+              "text": "ابنها"
+            },
+            {
+              "id": "q104d",
+              "text": "أخوها الكبير"
+            }
+          ],
+          "correctOptionId": "q104d"
+        },
+        "difficulty": "EASY",
+        "explanation": "وبتتقال كمان لصاحب أكبر منها أو نجمها المفضل. ودخلت قاموس أكسفورد سنة 2021."
+      },
+      {
+        "id": "q105",
+        "prompt": {
+          "kind": "text",
+          "text": "أخ صغير في مسلسل كوري عايز فلوس من أخته الكبيرة. هيناديها بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q105a",
+              "text": "أوبا"
+            },
+            {
+              "id": "q105b",
+              "text": "نونا"
+            },
+            {
+              "id": "q105c",
+              "text": "أوني"
+            },
+            {
+              "id": "q105d",
+              "text": "هيونج"
+            }
+          ],
+          "correctOptionId": "q105b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "«أوني» بتقولها البنت لأختها الكبيرة. و«هيونج» بيقولها الولد لأخوه الكبير."
+      },
+      {
+        "id": "q106",
+        "prompt": {
+          "kind": "text",
+          "text": "الست الكبيرة في المسلسل وقع منها طبق البيض وصرخت «أيجو!». دي بالمصري إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q106a",
+              "text": "مع السلامة!"
+            },
+            {
+              "id": "q106b",
+              "text": "أنا جعانة!"
+            },
+            {
+              "id": "q106c",
+              "text": "يا خبر!"
+            },
+            {
+              "id": "q106d",
+              "text": "بالهنا والشفا!"
+            }
+          ],
+          "correctOptionId": "q106c"
+        },
+        "difficulty": "EASY",
+        "explanation": "بتطلع في المفاجأة والوجع والتعب، وساعات لمجرد إن حد قعد على الكنبة."
+      },
+      {
+        "id": "q107",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك الكوري رفع قبضته في وشك قبل الامتحان وقال «فايتينج!». يقصد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q107a",
+              "text": "شد حيلك"
+            },
+            {
+              "id": "q107b",
+              "text": "ابعد عن طريقي"
+            },
+            {
+              "id": "q107c",
+              "text": "تعالى نتخانق"
+            },
+            {
+              "id": "q107d",
+              "text": "إنت غشاش"
+            }
+          ],
+          "correctOptionId": "q107a"
+        },
+        "difficulty": "EASY",
+        "explanation": "من كلمة fighting الإنجليزي، بس في كوريا بقت تشجيع مش خناقة."
+      },
+      {
+        "id": "q108",
+        "prompt": {
+          "kind": "text",
+          "text": "كورية بتقولك بإنجليزي كوري إنها رايحة تعمل «آي شوبينج». رايحة تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q108a",
+              "text": "تطلب حاجات من النت"
+            },
+            {
+              "id": "q108b",
+              "text": "تشتري نضارة شمس جديدة"
+            },
+            {
+              "id": "q108c",
+              "text": "تتفرج من غير ما تشتري"
+            },
+            {
+              "id": "q108d",
+              "text": "تكشف نظر عند الدكتور"
+            }
+          ],
+          "correctOptionId": "q108c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عينيها بس اللي بتشتري! المحفظة في أمان."
+      },
+      {
+        "id": "q109",
+        "prompt": {
+          "kind": "text",
+          "text": "المدرّس الكوري ظبطك بتعمل «كانينج» في الامتحان. إنت كنت بتعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q109a",
+              "text": "بتاكل"
+            },
+            {
+              "id": "q109b",
+              "text": "بتغش"
+            },
+            {
+              "id": "q109c",
+              "text": "بترسم على الدكة"
+            },
+            {
+              "id": "q109d",
+              "text": "نايم"
+            }
+          ],
+          "correctOptionId": "q109b"
+        },
+        "difficulty": "HARD",
+        "explanation": "من الكلمة الإنجليزي cunning يعني مكّار، وعدّت على اليابان قبل ما توصل كوريا."
+      },
+      {
+        "id": "q110",
+        "prompt": {
+          "kind": "text",
+          "text": "يوم 9 أكتوبر أجازة رسمية في كوريا الجنوبية. الأجازة دي عيد ميلاد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q110a",
+              "text": "الكيمتشي"
+            },
+            {
+              "id": "q110b",
+              "text": "الحروف الكورية"
+            },
+            {
+              "id": "q110c",
+              "text": "التليفزيون"
+            },
+            {
+              "id": "q110d",
+              "text": "قطر المترو"
+            }
+          ],
+          "correctOptionId": "q110b"
+        },
+        "difficulty": "EASY",
+        "explanation": "البلد كلها بتاخد أجازة عشان الألف باء! وكوريا الشمالية بتحتفل بيها في يناير."
+      },
+      {
+        "id": "q111",
+        "prompt": {
+          "kind": "text",
+          "text": "الملك سيجونج وهو صغير، أبوه خاف على صحته فمنعه من حاجة كان مدمنها. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q111a",
+              "text": "ركوب الخيل"
+            },
+            {
+              "id": "q111b",
+              "text": "السهر مع صحابه"
+            },
+            {
+              "id": "q111c",
+              "text": "الحلويات"
+            },
+            {
+              "id": "q111d",
+              "text": "القراية"
+            }
+          ],
+          "correctOptionId": "q111d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "خد منه الكتب كلها ونسي كتاب واحد، فالولد فضل يقراه مرة ورا مرة."
+      },
+      {
+        "id": "q112",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1426 الملك سيجونج إدّى الستات اللي بيخدموا عند الدولة أجازة بعد الولادة. كام يوم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q112a",
+              "text": "100"
+            },
+            {
+              "id": "q112b",
+              "text": "10"
+            },
+            {
+              "id": "q112c",
+              "text": "365"
+            },
+            {
+              "id": "q112d",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "q112a"
+        },
+        "difficulty": "HARD",
+        "explanation": "بعدها بأربع سنين زوّدهم شهر كمان قبل الولادة. ده من 600 سنة!"
+      },
+      {
+        "id": "q113",
+        "prompt": {
+          "kind": "text",
+          "text": "بطلة المسلسل التاريخي لابسة هانبوك: جيبة واسعة وفوقها جاكت قصير. الجاكت ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q113a",
+              "text": "تشيما"
+            },
+            {
+              "id": "q113b",
+              "text": "باجي"
+            },
+            {
+              "id": "q113c",
+              "text": "جات"
+            },
+            {
+              "id": "q113d",
+              "text": "جوجوري"
+            }
+          ],
+          "correctOptionId": "q113d"
+        },
+        "difficulty": "HARD",
+        "explanation": "«تشيما» هي الجيبة، و«باجي» البنطلون، و«جات» القبعة السودا بتاعة الرجالة."
+      },
+      {
+        "id": "q114",
+        "prompt": {
+          "kind": "text",
+          "text": "في تشوسوك، موسم الحصاد، العيلة بتشكّل كحك رز اسمه «سونجبيون». اللي كحكته تطلع حلوة بيقولوله إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q114a",
+              "text": "هتلاقي فلوس ضايعة"
+            },
+            {
+              "id": "q114b",
+              "text": "هتبقى شيف مشهور"
+            },
+            {
+              "id": "q114c",
+              "text": "هتتجوّز حد كويس"
+            },
+            {
+              "id": "q114d",
+              "text": "عليك غسيل المواعين"
+            }
+          ],
+          "correctOptionId": "q114c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شكله نص قمر، وبيستوي على ورق صنوبر عشان ياخد ريحته."
+      },
+      {
+        "id": "q115",
+        "prompt": {
+          "kind": "text",
+          "text": "الويبتون الكوري معمول مخصوص للموبايل. بتقراه إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q115a",
+              "text": "سكرول لتحت"
+            },
+            {
+              "id": "q115b",
+              "text": "بتلف الموبايل بالعرض"
+            },
+            {
+              "id": "q115c",
+              "text": "بتسمعه بصوت الممثل"
+            },
+            {
+              "id": "q115d",
+              "text": "بتقلب صفحات يمين"
+            }
+          ],
+          "correctOptionId": "q115a"
+        },
+        "difficulty": "EASY",
+        "explanation": "«أول أوف أس آر ديد» و«ترو بيوتي» و«سويت هوم» كلهم بدأوا كده."
+      },
+      {
+        "id": "q116",
+        "prompt": {
+          "kind": "text",
+          "text": "كلمة «موكبانج» لصقوا فيها كلمتين كوري في بعض. الأولى «أكل»، والتانية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q116a",
+              "text": "بث"
+            },
+            {
+              "id": "q116b",
+              "text": "كتير"
+            },
+            {
+              "id": "q116c",
+              "text": "لوحدي"
+            },
+            {
+              "id": "q116d",
+              "text": "تحدّي"
+            }
+          ],
+          "correctOptionId": "q116a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بدأت على مواقع بث كورية: واحد بياكل قدام الكاميرا وناس بتونّسه بالشات."
+      },
+      {
+        "id": "q117",
+        "prompt": {
+          "kind": "text",
+          "text": "نجوم كوريا بيعملوا للكاميرا قلب صغنّن بإيد واحدة. بأنهي صوابع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q117a",
+              "text": "الخنصر والبنصر"
+            },
+            {
+              "id": "q117b",
+              "text": "الخمس صوابع"
+            },
+            {
+              "id": "q117c",
+              "text": "السبابة والوسطى"
+            },
+            {
+              "id": "q117d",
+              "text": "الإبهام والسبابة"
+            }
+          ],
+          "correctOptionId": "q117d"
+        },
+        "difficulty": "EASY",
+        "explanation": "بقى ليه إيموجي رسمي كمان، ونجوم الكيبوب بيبعتوه لجمهورهم."
+      },
+      {
+        "id": "q118",
+        "prompt": {
+          "kind": "text",
+          "text": "ستات «هاينيو» في جزيرة جيجو بيغطسوا في البحر من غير أنبوبة أكسجين. بينزلوا يجيبوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q118a",
+              "text": "أكل من البحر"
+            },
+            {
+              "id": "q118b",
+              "text": "لولي للبيع"
+            },
+            {
+              "id": "q118c",
+              "text": "مرجان للزينة"
+            },
+            {
+              "id": "q118d",
+              "text": "كنوز سفن غرقانة"
+            }
+          ],
+          "correctOptionId": "q118a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بيكتموا نفسهم لحد 3 دقايق، وأغلبهم عدّوا الخمسين!"
+      },
+      {
+        "id": "q119",
+        "prompt": {
+          "kind": "text",
+          "text": "أم البطل في مسلسل «موفينج» بتسمع وتشم وتشوف أحسن من أي مخلوق. سابت المخابرات وفتحت بيهم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q119a",
+              "text": "ستوديو صوت"
+            },
+            {
+              "id": "q119b",
+              "text": "مكتب محقق خاص"
+            },
+            {
+              "id": "q119c",
+              "text": "مطعم"
+            },
+            {
+              "id": "q119d",
+              "text": "محل عطور"
+            }
+          ],
+          "correctOptionId": "q119c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وابنها ورث الطيران من باباه. تخيّل أم بتنزّل ابنها من السقف قبل المدرسة!"
+      },
+      {
+        "id": "q120",
+        "prompt": {
+          "kind": "text",
+          "text": "الناس بتتفسّح في سول في فيلم «ذا هوست»، وفجأة وحش ضخم طلع يجري وراهم. طلع منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q120a",
+              "text": "برج سول"
+            },
+            {
+              "id": "q120b",
+              "text": "نهر الهان"
+            },
+            {
+              "id": "q120c",
+              "text": "محطة مترو"
+            },
+            {
+              "id": "q120d",
+              "text": "حديقة الحيوان"
+            }
+          ],
+          "correctOptionId": "q120b"
+        },
+        "difficulty": "EASY",
+        "explanation": "المخرج بونج جون-هو عمل الوحش ده قبل «باراسايت» بـ13 سنة."
+      }
+    ]
+  }
+}

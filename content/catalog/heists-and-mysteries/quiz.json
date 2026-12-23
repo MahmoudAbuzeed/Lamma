@@ -1,0 +1,3873 @@
+{
+  "title": "سرقات وألغاز حقيقية",
+  "description": "حرامية دخلوا المتحف وخرجوا باللوحة، وألغاز لسه محدش حلّها. كله حصل بجد، والمحقق المرة دي إنت.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "history",
+  "subcategory": "world-history",
+  "tags": [
+    "party",
+    "سرقات",
+    "ألغاز",
+    "جرايم"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "drawCount": 10,
+  "sources": [
+    "q1: https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+    "q2: https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+    "q3: https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+    "q4: https://en.wikipedia.org/wiki/Isabella_Stewart_Gardner_Museum_theft",
+    "q5: https://en.wikipedia.org/wiki/Isabella_Stewart_Gardner_Museum_theft",
+    "q6: https://en.wikipedia.org/wiki/The_Scream",
+    "q7: https://en.wikipedia.org/wiki/Poppy_Flowers",
+    "q8: https://www.irishtimes.com/news/prosecutor-blames-van-gogh-theft-on-lax-security-1.641372",
+    "q9: https://en.wikipedia.org/wiki/Kempton_Bunton",
+    "q10: https://en.wikipedia.org/wiki/Stéphane_Breitwieser",
+    "q11: https://en.wikipedia.org/wiki/Stéphane_Breitwieser",
+    "q12: https://en.wikipedia.org/wiki/Whitworth_Art_Gallery",
+    "q13: https://en.wikipedia.org/wiki/Portrait_of_a_Lady_(Klimt)",
+    "q14: https://en.wikipedia.org/wiki/America_(Cattelan)",
+    "q15: https://www.deseret.com/2023/9/14/23873398/stolen-van-gogh-painting-returned/",
+    "q16: https://en.wikipedia.org/wiki/Woman-Ochre",
+    "q17: https://en.wikipedia.org/wiki/Great_Train_Robbery_(1963)",
+    "q18: https://en.wikipedia.org/wiki/Great_Train_Robbery_(1963)",
+    "q19: https://en.wikipedia.org/wiki/Antwerp_diamond_heist",
+    "q20: https://en.wikipedia.org/wiki/Antwerp_diamond_heist",
+    "q21: https://pt.wikipedia.org/wiki/Assalto_ao_Banco_Central_do_Brasil_em_Fortaleza",
+    "q22: https://en.wikipedia.org/wiki/Hatton_Garden_safe_deposit_burglary",
+    "q23: https://en.wikipedia.org/wiki/Baker_Street_robbery",
+    "q24: https://en.wikipedia.org/wiki/Baker_Street_robbery",
+    "q25: https://en.wikipedia.org/wiki/Albert_Spaggiari",
+    "q26: https://en.wikipedia.org/wiki/Västberga_helicopter_robbery",
+    "q27: https://en.wikipedia.org/wiki/Great_Gold_Robbery",
+    "q28: https://en.wikipedia.org/wiki/Thomas_Blood",
+    "q29: https://en.wikipedia.org/wiki/1995_Greater_Pittsburgh_bank_robberies",
+    "q30: https://en.wikipedia.org/wiki/Irish_Crown_Jewels",
+    "q31: https://buenosairesherald.com/society/toy-guns-a-tunnel-and-a-poetic-message-why-argentinas-heist-of-the-century-still-fascinates-20-years-on",
+    "q32: https://en.wikipedia.org/wiki/Anthony_Curcio",
+    "q33: https://en.wikipedia.org/wiki/Victor_Lustig",
+    "q34: https://en.wikipedia.org/wiki/Victor_Lustig",
+    "q35: https://en.wikipedia.org/wiki/George_C._Parker",
+    "q36: https://en.wikipedia.org/wiki/Ferdinand_Waldo_Demara",
+    "q37: https://en.wikipedia.org/wiki/Han_van_Meegeren",
+    "q38: https://en.wikipedia.org/wiki/Han_van_Meegeren",
+    "q39: https://en.wikipedia.org/wiki/Wilhelm_Voigt",
+    "q40: https://en.wikipedia.org/wiki/Gregor_MacGregor",
+    "q41: https://en.wikipedia.org/wiki/George_Psalmanazar",
+    "q42: https://en.wikipedia.org/wiki/Anna_Anderson",
+    "q43: https://en.wikipedia.org/wiki/Amarna_Princess",
+    "q44: https://en.wikipedia.org/wiki/Wolfgang_Beltracchi",
+    "q45: https://en.wikipedia.org/wiki/Mechanical_Turk",
+    "q46: https://en.wikipedia.org/wiki/Portuguese_Bank_Note_Crisis",
+    "q47: https://en.wikipedia.org/wiki/Etruscan_terracotta_warriors",
+    "q48: https://en.wikipedia.org/wiki/D._B._Cooper",
+    "q49: https://en.wikipedia.org/wiki/Mary_Celeste",
+    "q50: https://en.wikipedia.org/wiki/Malaysia_Airlines_Flight_370",
+    "q51: https://en.wikipedia.org/wiki/Flight_19",
+    "q52: https://en.wikipedia.org/wiki/Agatha_Christie",
+    "q53: https://en.wikipedia.org/wiki/Antoine_de_Saint-Exupéry",
+    "q54: https://en.wikipedia.org/wiki/1947_BSAA_Avro_Lancastrian_Star_Dust_accident",
+    "q55: https://en.wikipedia.org/wiki/Harold_Holt",
+    "q56: https://en.wikipedia.org/wiki/Baychimo",
+    "q57: https://en.wikipedia.org/wiki/2003_Angola_Boeing_727_disappearance",
+    "q58: https://en.wikipedia.org/wiki/Lost_Army_of_Cambyses",
+    "q59: https://en.wikipedia.org/wiki/Percy_Fawcett",
+    "q60: https://en.wikipedia.org/wiki/June_1962_Alcatraz_escape_attempt",
+    "q61: https://en.wikipedia.org/wiki/June_1962_Alcatraz_escape_attempt",
+    "q62: https://en.wikipedia.org/wiki/June_1962_Alcatraz_escape_attempt",
+    "q63: https://en.wikipedia.org/wiki/Stalag_Luft_III",
+    "q64: https://en.wikipedia.org/wiki/The_Wooden_Horse",
+    "q65: https://en.wikipedia.org/wiki/Colditz_Cock",
+    "q66: https://en.wikipedia.org/wiki/Hugo_Grotius",
+    "q67: https://en.wikipedia.org/wiki/Yoshie_Shiratori",
+    "q68: https://en.wikipedia.org/wiki/Henry_Box_Brown",
+    "q69: https://en.wikipedia.org/wiki/Ellen_and_William_Craft",
+    "q70: https://en.wikipedia.org/wiki/East_German_balloon_escape",
+    "q71: https://en.wikipedia.org/wiki/Tunnel_57",
+    "q72: https://en.wikipedia.org/wiki/Alfred_George_Hinds",
+    "q73: https://en.wikipedia.org/wiki/Jean_Henri_Latude",
+    "q74: https://en.wikipedia.org/wiki/William_Maxwell,_5th_Earl_of_Nithsdale",
+    "q75: https://en.wikipedia.org/wiki/Voynich_manuscript",
+    "q76: https://en.wikipedia.org/wiki/Kryptos",
+    "q77: https://en.wikipedia.org/wiki/Zodiac_Killer",
+    "q78: https://en.wikipedia.org/wiki/Wow!_signal",
+    "q79: https://en.wikipedia.org/wiki/Cicada_3301",
+    "q80: https://en.wikipedia.org/wiki/Beale_ciphers",
+    "q81: https://en.wikipedia.org/wiki/Phaistos_Disc",
+    "q82: https://en.wikipedia.org/wiki/Dorabella_Cipher",
+    "q83: https://en.wikipedia.org/wiki/Copiale_cipher",
+    "q84: https://en.wikipedia.org/wiki/Bloop",
+    "q85: https://en.wikipedia.org/wiki/Oak_Island_mystery",
+    "q86: https://en.wikipedia.org/wiki/Crop_circle",
+    "q87: https://en.wikipedia.org/wiki/Loch_Ness_Monster",
+    "q88: https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+    "q89: https://en.wikipedia.org/wiki/Somerton_Man",
+    "q90: https://en.wikipedia.org/wiki/Phantom_of_Heilbronn",
+    "q91: https://en.wikipedia.org/wiki/Harry_Jackson_(criminal)",
+    "q92: https://en.wikipedia.org/wiki/Fingerprint",
+    "q93: https://en.wikipedia.org/wiki/Alec_Jeffreys",
+    "q94: https://en.wikipedia.org/wiki/William_Moulton_Marston",
+    "q95: https://en.wikipedia.org/wiki/Frances_Glessner_Lee",
+    "q96: https://en.wikipedia.org/wiki/Eugène_François_Vidocq",
+    "q97: https://en.wikipedia.org/wiki/Al_Capone",
+    "q98: https://en.wikipedia.org/wiki/Collected_Cases_of_Injustice_Rectified",
+    "q99: https://en.wikipedia.org/wiki/Kate_Warne",
+    "q100: https://en.wikipedia.org/wiki/Electrical_network_frequency_analysis",
+    "q101: https://www.nbcnews.com/news/amp/wbna28427847",
+    "q102: https://en.wikipedia.org/wiki/Alphonse_Bertillon",
+    "q103: https://abcnews.com/International/story?id=7159726",
+    "q104: https://en.wikipedia.org/wiki/Adam_Worth",
+    "q105: https://en.wikipedia.org/wiki/Pickles_(dog)",
+    "q106: https://en.wikipedia.org/wiki/Jules_Rimet_Trophy",
+    "q107: https://en.wikipedia.org/wiki/Great_Canadian_Maple_Syrup_Heist",
+    "q108: https://en.wikipedia.org/wiki/1950_removal_of_the_Stone_of_Scone",
+    "q109: https://en.wikipedia.org/wiki/72nd_Academy_Awards",
+    "q110: https://www.fox9.com/news/terry-jon-martin-ruby-slipper-sentencing",
+    "q111: https://en.wikipedia.org/wiki/Third_Imperial_(Fabergé_egg)",
+    "q112: https://www.dawn.com/news/1684279",
+    "q113: https://en.wikipedia.org/wiki/Sand_theft",
+    "q114: https://abcnews.com/cheese-popular-item-supermarket-thieves/story?id=14803743",
+    "q115: https://en.wikipedia.org/wiki/General_Kyd_Stradivarius",
+    "q116: https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun",
+    "q117: https://en.wikipedia.org/wiki/Royal_Cache",
+    "q118: https://en.wikipedia.org/wiki/Hoxne_Hoard",
+    "q119: https://en.wikipedia.org/wiki/On_the_Trail_of_the_Golden_Owl",
+    "q120: https://en.wikipedia.org/wiki/Travelling_gnome"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "حرامي الموناليزا دخل اللوفر الصبح ومحدش شك فيه خالص. كان لابس إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "لبس رسام وفي إيده فرشة"
+            },
+            {
+              "id": "q1b",
+              "text": "بدلة سودا زي المرشدين"
+            },
+            {
+              "id": "q1c",
+              "text": "يونيفورم شرطة وعلى كتفه رتبة"
+            },
+            {
+              "id": "q1d",
+              "text": "بالطو أبيض زي عمال المتحف"
+            }
+          ],
+          "correctOptionId": "q1d"
+        },
+        "difficulty": "EASY",
+        "explanation": "اختار يوم الإجازة الأسبوعية، واللوفر كان شبه فاضي. ولمّا الباب عصلج معاه، سبّاك افتكره موظف وفتحهوله!"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "محقق راح يفتش شقة حرامي الموناليزا، وكتب محضره هناك وصدّقه ومشي. اللوحة كانت فين ساعتها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "ورا المراية اللي قدامه"
+            },
+            {
+              "id": "q2b",
+              "text": "جوه مرتبة السرير اللي قعد عليه"
+            },
+            {
+              "id": "q2c",
+              "text": "ورا الدولاب اللي في الأوضة"
+            },
+            {
+              "id": "q2d",
+              "text": "تحت الترابيزة اللي كتب عليها"
+            }
+          ],
+          "correctOptionId": "q2d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللوحة فضلت مستخبية في الشقة سنتين، لحد ما الحرامي خدها بالقطر على إيطاليا."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "بعد سرقة الموناليزا، زوار اللوفر بقوا يقفوا يتفرجوا على حاجة غريبة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "نسخة رسمها طلبة الفنون"
+            },
+            {
+              "id": "q3b",
+              "text": "مكانها الفاضي على الحيطة"
+            },
+            {
+              "id": "q3c",
+              "text": "صورة الحرامي متعلقة"
+            },
+            {
+              "id": "q3d",
+              "text": "الشباك اللي الحرامي نط منه"
+            }
+          ],
+          "correctOptionId": "q3b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الشرطة وقتها شكت في ناس كتير، منهم بيكاسو نفسه!"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "نص الليل في متحف جاردنر في بوسطن، والحراس دخّلوا الحرامية بإيديهم. الحرامية كانوا لابسين إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "لبس عمال نضافة"
+            },
+            {
+              "id": "q4b",
+              "text": "لبس إسعاف"
+            },
+            {
+              "id": "q4c",
+              "text": "لبس مطافي"
+            },
+            {
+              "id": "q4d",
+              "text": "لبس شرطة"
+            }
+          ],
+          "correctOptionId": "q4d"
+        },
+        "difficulty": "EASY",
+        "explanation": "قعدوا 81 دقيقة وخرجوا بـ13 عمل فني، وسابوا حاجات أغلى بكتير ما لمسوهاش!"
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "متحف جاردنر في بوسطن اتسرقت منه لوحات سنة 1990. المتحف حط إيه مكانها على الحيطة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "ساب براويزها فاضية"
+            },
+            {
+              "id": "q5b",
+              "text": "جاب لوحات تانية بنفس الحجم"
+            },
+            {
+              "id": "q5c",
+              "text": "كتب مكانها أسامي الرسامين"
+            },
+            {
+              "id": "q5d",
+              "text": "علّق صور فوتوغرافية ليها"
+            }
+          ],
+          "correctOptionId": "q5a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صاحبة المتحف كتبت في وصيتها إن مفيش حاجة تتغير من مكانها، فالبراويز مستنية لوحاتها."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "حرامية سرقوا لوحة «الصرخة» من أوسلو سنة 1994 وسابوا ورقة للمتحف. مكتوب فيها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "شكرًا على الأمن الضعيف"
+            },
+            {
+              "id": "q6b",
+              "text": "آسفين، كنا محتاجين الفلوس"
+            },
+            {
+              "id": "q6c",
+              "text": "هنرجّعها بعد الأولمبياد"
+            },
+            {
+              "id": "q6d",
+              "text": "اللوحة دي أصلًا مزورة"
+            }
+          ],
+          "correctOptionId": "q6a"
+        },
+        "difficulty": "EASY",
+        "explanation": "السرقة حصلت يوم افتتاح الأولمبياد الشتوي في النرويج، والشرطة رجّعت اللوحة بعدها بكمين."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "لوحة «زهور الخشخاش» لفان جوخ اتسرقت من القاهرة مرتين. بعد المرة الأولى رجعت من أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "إيطاليا"
+            },
+            {
+              "id": "q7b",
+              "text": "الكويت"
+            },
+            {
+              "id": "q7c",
+              "text": "لبنان"
+            },
+            {
+              "id": "q7d",
+              "text": "اليونان"
+            }
+          ],
+          "correctOptionId": "q7b"
+        },
+        "difficulty": "HARD",
+        "explanation": "اللوحة صغيرة، 65 في 54 سم بس، يعني أصغر من شاشة تليفزيون عادية."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "يوم ما اتسرقت لوحة فان جوخ من القاهرة سنة 2010، كام كاميرا كانت شغالة من 43 كاميرا في المتحف؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "7"
+            },
+            {
+              "id": "q8b",
+              "text": "38"
+            },
+            {
+              "id": "q8c",
+              "text": "16"
+            },
+            {
+              "id": "q8d",
+              "text": "24"
+            }
+          ],
+          "correctOptionId": "q8a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وأجهزة الإنذار؟ ولا واحد منها كان شغال!"
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "لوحة لجويا اتسرقت من لندن ورجعت، والمتهم خد براءة من سرقتها واتحبس بسبب حاجة ما رجعتش معاها. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "فلوس الفدية"
+            },
+            {
+              "id": "q9b",
+              "text": "شهادة الأصل"
+            },
+            {
+              "id": "q9c",
+              "text": "مفتاح القاعة"
+            },
+            {
+              "id": "q9d",
+              "text": "البرواز"
+            }
+          ],
+          "correctOptionId": "q9d"
+        },
+        "difficulty": "HARD",
+        "explanation": "جواب الفدية ما كانش طالب فلوس للحرامي، كان طالب رخص تليفزيون للغلابة!"
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "حرامي فن سرق أكتر من 200 تحفة من متاحف أوروبا، وما كانش غرضه يبيعها. كان بيعمل بيها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "يدفنها في جنينة بيته بخريطة"
+            },
+            {
+              "id": "q10b",
+              "text": "يبعتها هدايا لمتاحف تانية"
+            },
+            {
+              "id": "q10c",
+              "text": "يصوّرها وبعدين يرجّعها مكانها"
+            },
+            {
+              "id": "q10d",
+              "text": "يزيّن بيها أوضته في بيت أمه"
+            }
+          ],
+          "correctOptionId": "q10d"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان بيسيب الأوضة شبه ضلمة عشان الشمس ما تبهّتش الألوان!"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "صحفي بيمشّي كلبه جنب متحف في سويسرا شك في راجل، فاتقبض على حرامي تحف كبير. الشرطة كافأت الكلب بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "رتبة شرفية"
+            },
+            {
+              "id": "q11b",
+              "text": "ميدالية شجاعة"
+            },
+            {
+              "id": "q11c",
+              "text": "أكل مدى الحياة"
+            },
+            {
+              "id": "q11d",
+              "text": "طوق فضة عليه اسمه"
+            }
+          ],
+          "correctOptionId": "q11c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللي لفت نظر الصحفي إن الراجل كان لابس بالطو شيك زيادة عن اللزوم وبيعاين المكان."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "لوحات لفان جوخ وبيكاسو وجوجان اتسرقت من جاليري في مانشستر، واتلاقت ملفوفة في مكان قريب. فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "حمام عمومي"
+            },
+            {
+              "id": "q12b",
+              "text": "شنطة تاكسي"
+            },
+            {
+              "id": "q12c",
+              "text": "صندوق بوستة"
+            },
+            {
+              "id": "q12d",
+              "text": "كابينة تليفون"
+            }
+          ],
+          "correctOptionId": "q12a"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان معاها ورقة بتقول إن السرقة كلها كانت عشان يبيّنوا إن الأمن ضعيف."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "لوحة لكليمت اختفت من جاليري في إيطاليا سنة 1997، ولقاها جناينية بعد 22 سنة. كانت مستخبية فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "في بير جنينة قريبة"
+            },
+            {
+              "id": "q13b",
+              "text": "تحت كوبري في نفس المدينة"
+            },
+            {
+              "id": "q13c",
+              "text": "في حيطة الجاليري نفسه"
+            },
+            {
+              "id": "q13d",
+              "text": "في مخزن محطة القطر"
+            }
+          ],
+          "correctOptionId": "q13c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كانت في كيس جوه فتحة في الحيطة من برّه، واللبلاب كبر عليها وغطّاها."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "تواليت دهب شغال اتسرق من قصر في إنجلترا في حوالي 5 دقايق. القصر حصل له إيه بعدها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "ولّع فيه حريق"
+            },
+            {
+              "id": "q14b",
+              "text": "الكهربا قطعت عنه"
+            },
+            {
+              "id": "q14c",
+              "text": "سقف القاعة وقع"
+            },
+            {
+              "id": "q14d",
+              "text": "الميّه غرّقته"
+            }
+          ],
+          "correctOptionId": "q14d"
+        },
+        "difficulty": "EASY",
+        "explanation": "التواليت كان متوصل بمواسير الميّه بجد، ومعمول من 103 كيلو دهب عيار 18."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "لوحة لفان جوخ اتسرقت من متحف هولندي سنة 2020، ورجعت بعد 3 سنين لمحقق فن. كانت جوه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "كيس أيكيا"
+            },
+            {
+              "id": "q15b",
+              "text": "علبة بيتزا"
+            },
+            {
+              "id": "q15c",
+              "text": "كرتونة موز"
+            },
+            {
+              "id": "q15d",
+              "text": "شنطة جيتار"
+            }
+          ],
+          "correctOptionId": "q15a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الحرامي كان دخل المتحف بمرزبّة وخرج باللوحة ماشي عادي."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "لوحة غالية اتسرقت من متحف في أريزونا، واتلاقت بعد 32 سنة في بيت زوجين عاديين. كانت متعلقة فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "على حيطة الحمام"
+            },
+            {
+              "id": "q16b",
+              "text": "فوق بوتاجاز المطبخ"
+            },
+            {
+              "id": "q16c",
+              "text": "ورا باب أوضة النوم"
+            },
+            {
+              "id": "q16d",
+              "text": "في جراج العربية"
+            }
+          ],
+          "correctOptionId": "q16c"
+        },
+        "difficulty": "HARD",
+        "explanation": "ما كانتش بتبان غير لما الباب يتقفل، وتاجر أنتيكات لقاها بالصدفة وهو بيعاين العفش."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "عصابة «سرقة القطر الكبرى» في إنجلترا سنة 1963 خلّت السواق يوقف القطر بنفسه. عملت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "لعبت في نور الإشارة"
+            },
+            {
+              "id": "q17b",
+              "text": "رمت شجرة على القضبان"
+            },
+            {
+              "id": "q17c",
+              "text": "اتصلت بالسواق ببلاغ كاذب"
+            },
+            {
+              "id": "q17d",
+              "text": "لبست واحد منها ناظر محطة"
+            }
+          ],
+          "correctOptionId": "q17a"
+        },
+        "difficulty": "EASY",
+        "explanation": "غطّوا النور الأخضر بجوانتي، وشغّلوا النور الأحمر ببطارية."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "بعد سرقة القطر الكبرى، العصابة قعدت في مزرعة تلعب بالفلوس المسروقة، واللعبة نفسها شالت بصماتهم. أنهي لعبة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "مونوبولي"
+            },
+            {
+              "id": "q18b",
+              "text": "سكرابل"
+            },
+            {
+              "id": "q18c",
+              "text": "شطرنج"
+            },
+            {
+              "id": "q18d",
+              "text": "دومينو"
+            }
+          ],
+          "correctOptionId": "q18a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الشرطة لقت بصمات كمان على إزازة كاتشب!"
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "خزنة الألماظ في أنتويرب كان فيها حساس بيلقط حرارة الجسم. زعيم العصابة عطّله بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "سبراي شعر"
+            },
+            {
+              "id": "q19b",
+              "text": "تلج ناشف"
+            },
+            {
+              "id": "q19c",
+              "text": "ورق ألومنيوم"
+            },
+            {
+              "id": "q19d",
+              "text": "مروحة صغيرة"
+            }
+          ],
+          "correctOptionId": "q19a"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان مأجر مكتب في نفس العمارة، وفضل يجهّز للعملية أكتر من سنتين."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "عصابة ألماظ أنتويرب خططت لكل حاجة، وبعدين وقعت بسبب زبالتها. الشرطة لقت الـDNA على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "فرشة سنان مكسورة"
+            },
+            {
+              "id": "q20b",
+              "text": "لبانة ملزوقة في ورقة"
+            },
+            {
+              "id": "q20c",
+              "text": "ساندوتش سلامي مقضوم"
+            },
+            {
+              "id": "q20d",
+              "text": "كوباية قهوة بلاستيك"
+            }
+          ],
+          "correctOptionId": "q20c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "زعيمهم اتقبض عليه بعد 5 أيام، لما رجع بنفسه لعمارة الألماظ!"
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "عصابة في البرازيل حفرت نفق 80 متر لحد البنك المركزي، من ورا شركة وهمية. الشركة كانت بتبيع إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "لعب أطفال"
+            },
+            {
+              "id": "q21b",
+              "text": "بلاط سيراميك"
+            },
+            {
+              "id": "q21c",
+              "text": "نجيلة صناعي"
+            },
+            {
+              "id": "q21d",
+              "text": "عفش مكاتب"
+            }
+          ],
+          "correctOptionId": "q21c"
+        },
+        "difficulty": "HARD",
+        "explanation": "خرجوا من النفق بفلوس وزنها حوالي 3 طن ونص، ومحدش خد باله غير يوم الاتنين الصبح."
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2015 عصابة خرمت حيطة خزنة «هاتون جاردن» في لندن بمثقاب عملاق. لمّا اتمسكوا، طلعوا مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "رجالة عواجيز"
+            },
+            {
+              "id": "q22b",
+              "text": "طلبة هندسة"
+            },
+            {
+              "id": "q22c",
+              "text": "عمال مترو"
+            },
+            {
+              "id": "q22d",
+              "text": "حراس الخزنة"
+            }
+          ],
+          "correctOptionId": "q22a"
+        },
+        "difficulty": "EASY",
+        "explanation": "واحد منهم كان عنده 76 سنة!"
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "هاوي لاسلكي في لندن سمع بالصدفة حرامية بيتكلموا وهم بيسرقوا بنك، وبلّغ الشرطة. ردّها كان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "قبضت عليه هو"
+            },
+            {
+              "id": "q23b",
+              "text": "افتكرته بيهزر"
+            },
+            {
+              "id": "q23c",
+              "text": "قالت له استنى للصبح"
+            },
+            {
+              "id": "q23d",
+              "text": "طلبت منه يكلمهم"
+            }
+          ],
+          "correctOptionId": "q23b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "فضل يسجل كلامهم على شرايط كاسيت، والبنك بعت له بعدين 2,500 جنيه شكر."
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "عصابة أجّرت محل شنط في لندن سنة 1971، وحفرت منه نفق لخزنة بنك. زعيمهم خد الفكرة منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "رواية لأجاثا كريستي"
+            },
+            {
+              "id": "q24b",
+              "text": "مسلسل عن الحرب العالمية"
+            },
+            {
+              "id": "q24c",
+              "text": "قصة لشيرلوك هولمز"
+            },
+            {
+              "id": "q24d",
+              "text": "فيلم لألفريد هيتشكوك"
+            }
+          ],
+          "correctOptionId": "q24c"
+        },
+        "difficulty": "EASY",
+        "explanation": "والبنك نفسه كان في شارع بيكر، نفس الشارع اللي هولمز ساكن فيه في القصص!"
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "سباجياري، زعيم سرقة بنك نيس، ادّى القاضي ورقة غريبة ينشغل بيها. وبعدين عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "قفل الباب على القاضي"
+            },
+            {
+              "id": "q25b",
+              "text": "خطف سلاح الحارس"
+            },
+            {
+              "id": "q25c",
+              "text": "نط من الشباك"
+            },
+            {
+              "id": "q25d",
+              "text": "لبس روب المحامي"
+            }
+          ],
+          "correctOptionId": "q25c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وقع على سقف عربية وهرب بموتوسيكل مستنيه. وبيقولوا إن صاحب العربية جاله شيك بتمن السقف!"
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "عصابة في السويد دخلت مخزن فلوس من السطح سنة 2009 وخرجت منه برضه. جت وراحت بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "طيارة شراعية"
+            },
+            {
+              "id": "q26b",
+              "text": "ونش مباني"
+            },
+            {
+              "id": "q26c",
+              "text": "هليكوبتر"
+            },
+            {
+              "id": "q26d",
+              "text": "منطاد"
+            }
+          ],
+          "correctOptionId": "q26c"
+        },
+        "difficulty": "EASY",
+        "explanation": "هليكوبترات الشرطة ما قدرتش تطير وراهم، لأن العصابة حطّت جنبها قنابل وهمية!"
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1855 دهب اتسرق من صناديق مقفولة في قطر إنجليزي، وعشان الوزن ما يفرقش الحرامية حطّوا مكانه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "رمل"
+            },
+            {
+              "id": "q27b",
+              "text": "ملح"
+            },
+            {
+              "id": "q27c",
+              "text": "رصاص"
+            },
+            {
+              "id": "q27d",
+              "text": "زلط"
+            }
+          ],
+          "correctOptionId": "q27c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كانوا طابعين مفاتيح الخزن على شمع من قبلها، وعاملين لنفسهم نسخ."
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "توماس بلاد اتمسك وهو بيسرق جواهر تاج إنجلترا سنة 1671. الملك عمل معاه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "خلّاه يشتغل حارس على التاج"
+            },
+            {
+              "id": "q28b",
+              "text": "حبسه في البرج 30 سنة"
+            },
+            {
+              "id": "q28c",
+              "text": "نفاه لمستعمرة في أمريكا"
+            },
+            {
+              "id": "q28d",
+              "text": "عفا عنه وإداله أرض"
+            }
+          ],
+          "correctOptionId": "q28d"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان طبّق التاج بشاكوش خشب عشان يعرف يخبّيه تحت هدومه."
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1995 اتنين سرقوا بنوك في أمريكا بوشهم عادي، وداهنينه عصير لمون. كانوا فاكرين اللمون هيعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "هيغيّر لون بشرتهم"
+            },
+            {
+              "id": "q29b",
+              "text": "هيمسح بصماتهم"
+            },
+            {
+              "id": "q29c",
+              "text": "هيخفيهم من الكاميرات"
+            },
+            {
+              "id": "q29d",
+              "text": "هيبوّظ ريحة الكلاب البوليسية"
+            }
+          ],
+          "correctOptionId": "q29c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الحكاية دي ألهمت عالم نفس يدرس ليه اللي معلوماته قليلة بيبقى واثق في نفسه أوي!"
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "جواهر التاج الأيرلندي اتسرقت من قلعة دبلن سنة 1907 ومحدش لقاها. ليه ما كانتش في الأوضة الحصينة أصلًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "الملك طلب يشوفها كل يوم"
+            },
+            {
+              "id": "q30b",
+              "text": "الخزنة أكبر من باب الأوضة"
+            },
+            {
+              "id": "q30c",
+              "text": "الأوضة كانت بتتدهن من جديد"
+            },
+            {
+              "id": "q30d",
+              "text": "مفتاح الأوضة كان ضايع من سنة"
+            }
+          ],
+          "correctOptionId": "q30b"
+        },
+        "difficulty": "HARD",
+        "explanation": "فحطّوا الخزنة في المكتبة، وكان فيه 7 مفاتيح لباب المكتب مع الموظفين."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "الشرطة حاصرت بنك في الأرجنتين سنة 2006 ساعات، ولمّا دخلت ما لقتش ولا حرامي. هربوا إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "لابسين زي رجال الشرطة"
+            },
+            {
+              "id": "q31b",
+              "text": "مستخبيين وسط الرهاين"
+            },
+            {
+              "id": "q31c",
+              "text": "في عربية نقل الفلوس"
+            },
+            {
+              "id": "q31d",
+              "text": "بقوارب مطاط تحت الأرض"
+            }
+          ],
+          "correctOptionId": "q31d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سابوا وراهم مسدسات لعبة، وورقة مكتوب عليها كلام بقافية!"
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "حرامي أمريكي نزّل إعلان شغل على النت، وطلب من العمال يستنوا قدام بنك بلبس معين. كان عايزهم في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "يزحموا طريق الشرطة بعربياتهم"
+            },
+            {
+              "id": "q32b",
+              "text": "يبقوا كلهم شبهه"
+            },
+            {
+              "id": "q32c",
+              "text": "يشغلوا الحارس بالأسئلة"
+            },
+            {
+              "id": "q32d",
+              "text": "يشيلوا الفلوس من غير ما يعرفوا"
+            }
+          ],
+          "correctOptionId": "q32b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الشرطة وصلت لقت المكان مليان ناس بنفس مواصفاته، وهو كان هرب في الميّه بعوّامة!"
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "الراجل اللي فيكتور لوستيج ضحك عليه وباع له برج إيفل ما بلّغش الشرطة. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "كان فاكر البرج بقى بتاعه بجد"
+            },
+            {
+              "id": "q33b",
+              "text": "لوستيج رجّع له نص الفلوس"
+            },
+            {
+              "id": "q33c",
+              "text": "كان هو نفسه مطلوب القبض عليه"
+            },
+            {
+              "id": "q33d",
+              "text": "كان مكسوف من اللي حصل له"
+            }
+          ],
+          "correctOptionId": "q33d"
+        },
+        "difficulty": "EASY",
+        "explanation": "لوستيج فضل يتابع الجرايد، ولمّا ما لقاش خبر عن نفسه رجع باريس يبيع البرج تاني!"
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "لوستيج كان بيبيع صندوق «بينسخ الفلوس»، بس بيقول للزبون استنى 6 ساعات على كل ورقة. الوقت ده كان مفيد في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "الزبون ينام ويسرقه"
+            },
+            {
+              "id": "q34b",
+              "text": "البنوك تكون قفلت"
+            },
+            {
+              "id": "q34c",
+              "text": "يلحق يهرب"
+            },
+            {
+              "id": "q34d",
+              "text": "الحبر المزوّر ينشف"
+            }
+          ],
+          "correctOptionId": "q34c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "باع واحد منهم لشريف في تكساس. ولمّا لحقه، اداله تعويض طلع هو كمان فلوس مزورة!"
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "نصاب في نيويورك باع كوبري بروكلين لمهاجرين جداد كذا مرة. الشرطة كانت بتلاقي المشترين بيعملوا إيه على الكوبري؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "بيفكوا الحديد بتاعه"
+            },
+            {
+              "id": "q35b",
+              "text": "بيركّبوا بوابات رسوم"
+            },
+            {
+              "id": "q35c",
+              "text": "بيعلقوا يافطة للإيجار"
+            },
+            {
+              "id": "q35d",
+              "text": "بيدهنوه بلون جديد"
+            }
+          ],
+          "correctOptionId": "q35b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نفس النصاب، جورج باركر، باع كمان تمثال الحرية!"
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "نصاب اسمه ديمارا انتحل شخصية جرّاح على سفينة حربية كندية في حرب كوريا. كان بيعرف يعالج الناس إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "ممرض بيغششه في السر"
+            },
+            {
+              "id": "q36b",
+              "text": "ابن دكتور وشاف أبوه"
+            },
+            {
+              "id": "q36c",
+              "text": "حافظ من كتب الطب"
+            },
+            {
+              "id": "q36d",
+              "text": "كان دكتور بيطري قبلها"
+            }
+          ],
+          "correctOptionId": "q36c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لمّا قالوا للطاقم إنه مش دكتور، ما صدّقوش في الأول من كتر ما كانوا معجبين بيه!"
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "المزوّر فان ميجرن كان عايز لوحته الجديدة تبان عمرها 300 سنة. كان بيعمل فيها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "يحطها في الفرن"
+            },
+            {
+              "id": "q37b",
+              "text": "يعلقها في الشمس"
+            },
+            {
+              "id": "q37c",
+              "text": "يدفنها في رمل"
+            },
+            {
+              "id": "q37d",
+              "text": "ينقعها في شاي"
+            }
+          ],
+          "correctOptionId": "q37a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الفرن على 100 لـ120 درجة، وبعدها يلفّ عليها أسطوانة عشان تشقّق زي اللوحات القديمة."
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "زوار مرسم المزوّر فان ميجرن كانوا دايمًا يلاقوا فازة ورد ليلك طازة. الورد ده كان هناك ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "بيعصره ويعمل منه اللون"
+            },
+            {
+              "id": "q38b",
+              "text": "يداري ريحة ألوانه الغريبة"
+            },
+            {
+              "id": "q38c",
+              "text": "إشارة سرية للي بيشتروا منه"
+            },
+            {
+              "id": "q38d",
+              "text": "عشان بيرسمه في كل لوحة"
+            }
+          ],
+          "correctOptionId": "q38b"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان بيخلط الألوان بزيت الليلك عشان تستحمل الفرن، فالمكان كله ريحته ليلك."
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "جزمجي في ألمانيا سنة 1906 لبس بدلة ظابط، وأمر عساكر حقيقيين يمشوا وراه. خدهم وعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "حاصر محطة القطر"
+            },
+            {
+              "id": "q39b",
+              "text": "قبض على العمدة"
+            },
+            {
+              "id": "q39c",
+              "text": "هرّب المساجين"
+            },
+            {
+              "id": "q39d",
+              "text": "عمل عرض عسكري"
+            }
+          ],
+          "correctOptionId": "q39b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "خد فلوس البلدية وساب لهم إيصال! والألمان ضحكوا على الحكاية أكتر ما زعلوا منها."
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "نصاب باع لناس أراضي في بلد جميلة اسمها «بويايس»، وسافر لها حوالي 250 واحد. وصلوا لقوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "بلد حقيقية بس باسم تاني"
+            },
+            {
+              "id": "q40b",
+              "text": "صحرا فيها منجم مهجور"
+            },
+            {
+              "id": "q40c",
+              "text": "جزيرة غرقت في البحر"
+            },
+            {
+              "id": "q40d",
+              "text": "غابة ومفيش بلد"
+            }
+          ],
+          "correctOptionId": "q40d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان عامل للبلد كتاب إرشادي من 355 صفحة، وفلوس مطبوعة باسمها!"
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "أوروبي فهّم الإنجليز سنة 1700 وشوية إنه من تايوان. سألوه: طب إنت أبيض ليه؟ قال لهم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "الأغنيا عندنا ساكنين تحت الأرض"
+            },
+            {
+              "id": "q41b",
+              "text": "إحنا بنستحمى بلبن كل يوم"
+            },
+            {
+              "id": "q41c",
+              "text": "الشمس عندنا بتطلع ساعتين"
+            },
+            {
+              "id": "q41d",
+              "text": "أنا كنت عيان وأنا صغير"
+            }
+          ],
+          "correctOptionId": "q41a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ألّف كمان لغة وحروف كاملة، وكان بياكل لحمة نيّة وينام قاعد عشان يصدّقوه!"
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "«آنا أندرسون» فضلت عمرها كله تقول إنها أنستازيا بنت قيصر روسيا. إيه اللي أثبت بعد موتها إنها مش هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "اعتراف بخط إيدها"
+            },
+            {
+              "id": "q42b",
+              "text": "بصمة على جواب"
+            },
+            {
+              "id": "q42c",
+              "text": "تحليل DNA"
+            },
+            {
+              "id": "q42d",
+              "text": "صورة وهي طفلة"
+            }
+          ],
+          "correctOptionId": "q42c"
+        },
+        "difficulty": "EASY",
+        "explanation": "التحليل اتعمل من خصلة شعرها، وطلع إنها على الأرجح عاملة مصنع بولندية."
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "متحف إنجليزي اشترى تمثال «فرعوني» بـ440 ألف جنيه، وفضل يعرضه 3 سنين. التمثال كان معمول فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "ورشة آثار في الأقصر"
+            },
+            {
+              "id": "q43b",
+              "text": "عشّة في جنينة بيت"
+            },
+            {
+              "id": "q43c",
+              "text": "كلية فنون في لندن"
+            },
+            {
+              "id": "q43d",
+              "text": "مصنع سيراميك صيني"
+            }
+          ],
+          "correctOptionId": "q43b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اتعمل في 3 أسابيع واتعتّق بشاي وطين. وأبو المزوّر قال لهم كنت هحطه زينة في الجنينة!"
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "مزوّر لوحات ألماني كان محتاج صورة قديمة تثبت إن اللوحات ملك جدة مراته. جابها منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "رسمها بالقلم الرصاص"
+            },
+            {
+              "id": "q44b",
+              "text": "قصّها من مجلة قديمة"
+            },
+            {
+              "id": "q44c",
+              "text": "اشتراها من سوق أنتيكات"
+            },
+            {
+              "id": "q44d",
+              "text": "صوّر مراته بلبس جدتها"
+            }
+          ],
+          "correctOptionId": "q44d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صوّرها بكاميرا وفيلم قدام. واللي وقّعه في الآخر لون أبيض ما كانش بيتباع سنة 1914."
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "في القرن الـ18 ظهرت آلة بتلعب شطرنج، وغلبت ناس زي نابليون. السر كان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "لاعب شاطر مستخبي جواها"
+            },
+            {
+              "id": "q45b",
+              "text": "ساعة كبيرة حافظة 100 دور"
+            },
+            {
+              "id": "q45c",
+              "text": "مغناطيس بيحرك القطع عشوائي"
+            },
+            {
+              "id": "q45d",
+              "text": "مساعد بيشاور لها من بعيد"
+            }
+          ],
+          "correctOptionId": "q45a"
+        },
+        "difficulty": "EASY",
+        "explanation": "لفّت العالم 84 سنة، والسر ما اتنشرش كامل غير بعد ما اتحرقت."
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "نصاب برتغالي نزّل السوق سنة 1925 فلوس مزورة، ورقها ورسمها زي الأصلية بالظبط. عملها إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "كانت أصلية ومسروقة من قطر"
+            },
+            {
+              "id": "q46b",
+              "text": "سرق الورق والحبر من البنك"
+            },
+            {
+              "id": "q46c",
+              "text": "رسمها فنان بنك متقاعد"
+            },
+            {
+              "id": "q46d",
+              "text": "خلّى مطبعة الفلوس الأصلية تطبعها"
+            }
+          ],
+          "correctOptionId": "q46d"
+        },
+        "difficulty": "HARD",
+        "explanation": "ضحك على المطبعة بعقد مزوّر، وما اتكشفش غير لما لقوا ورقتين بنفس الرقم!"
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "متحف في نيويورك كان عارض محارب «أثري» ضخم، لحد ما مزوّر إيطالي أثبت إنه شغله. ورّاهم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "إمضته تحت القاعدة"
+            },
+            {
+              "id": "q47b",
+              "text": "صورته وهو بينحته"
+            },
+            {
+              "id": "q47c",
+              "text": "صباع التمثال الناقص"
+            },
+            {
+              "id": "q47d",
+              "text": "الفرن اللي اتحرق فيه"
+            }
+          ],
+          "correctOptionId": "q47c"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان محتفظ بيه تذكار حوالي 45 سنة!"
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "خاطف الطيارة اللي نط بالفلوس سنة 1971 مشهور باسم «دي بي كوبر»، مع إنه عمره ما استخدم الاسم ده. جه منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "رقم الكرسي بتاعه"
+            },
+            {
+              "id": "q48b",
+              "text": "وشم على دراعه"
+            },
+            {
+              "id": "q48c",
+              "text": "اسمه الحركي في الجيش"
+            },
+            {
+              "id": "q48d",
+              "text": "غلطة صحفي"
+            }
+          ],
+          "correctOptionId": "q48d"
+        },
+        "difficulty": "HARD",
+        "explanation": "الاسم اللي قاله وهو بيشتري التذكرة كان «دان كوبر». ومحدش عرف هو مين."
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "السفينة «ماري سيليست» اتلاقت سنة 1872 ماشية في البحر لوحدها. الأكل والحمولة موجودين والناس لأ. إيه اللي ناقص كمان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "قارب النجاة"
+            },
+            {
+              "id": "q49b",
+              "text": "الصواري"
+            },
+            {
+              "id": "q49c",
+              "text": "الدفّة"
+            },
+            {
+              "id": "q49d",
+              "text": "المطبخ"
+            }
+          ],
+          "correctOptionId": "q49a"
+        },
+        "difficulty": "EASY",
+        "explanation": "كاتب شيرلوك هولمز ألّف عنها قصة، ومن ساعتها الناس بتخلط بين القصة والحقيقة."
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "الطيارة الماليزية MH370 اختفت من الرادار، وبعدين العلماء عرفوا إنها كملت طيران ناحية الجنوب. عرفوا منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "صورة من سفينة شحن"
+            },
+            {
+              "id": "q50b",
+              "text": "مكالمة من الطيار"
+            },
+            {
+              "id": "q50c",
+              "text": "صوت اتسجّل تحت الميّه"
+            },
+            {
+              "id": "q50d",
+              "text": "إشاراتها لقمر صناعي"
+            }
+          ],
+          "correctOptionId": "q50d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "محدش كان استخدم الإشارات دي بالشكل ده قبل كده. والبحث عنها بقى الأغلى في تاريخ الطيران."
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1945 خمس طيارات حربية خرجت تدريب من فلوريدا وما رجعتش. الحكاية دي بقت من أشهر حكايات أنهي مكان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "مثلث التنين"
+            },
+            {
+              "id": "q51b",
+              "text": "رأس الرجاء الصالح"
+            },
+            {
+              "id": "q51c",
+              "text": "بحر سارجاسو"
+            },
+            {
+              "id": "q51d",
+              "text": "مثلث برمودا"
+            }
+          ],
+          "correctOptionId": "q51d"
+        },
+        "difficulty": "EASY",
+        "explanation": "وطيارة الإنقاذ اللي طلعت تدوّر عليهم اختفت هي كمان في نفس اليوم!"
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "أجاثا كريستي نفسها اختفت 11 يوم وإنجلترا كلها بتدوّر عليها. كانت فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "في فندق باسم مستعار"
+            },
+            {
+              "id": "q52b",
+              "text": "على مركب في النيل"
+            },
+            {
+              "id": "q52c",
+              "text": "في بيت ناشر رواياتها"
+            },
+            {
+              "id": "q52d",
+              "text": "في قطر الشرق السريع"
+            }
+          ],
+          "correctOptionId": "q52a"
+        },
+        "difficulty": "EASY",
+        "explanation": "سجّلت نفسها في الفندق باسم عيلة الست اللي جوزها عايز يسيبها عشانها!"
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "كاتب «الأمير الصغير» اختفى بطيارته سنة 1944. صياد سنة 1998 طلّع من البحر حاجة عليها اسمه. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "ساعة جيب"
+            },
+            {
+              "id": "q53b",
+              "text": "قلم حبر"
+            },
+            {
+              "id": "q53c",
+              "text": "خوذة طيار"
+            },
+            {
+              "id": "q53d",
+              "text": "انسيال فضة"
+            }
+          ],
+          "correctOptionId": "q53d"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان عليها اسم مراته كمان واسم دار النشر! وبعدها غواص لقى حتت الطيارة قريب من المكان."
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "طيارة ركاب اختفت فوق جبال الأنديز سنة 1947، وبعد 50 سنة حتت منها ظهرت لوحدها. كانت مستخبية جوه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "بحيرة مالحة"
+            },
+            {
+              "id": "q54b",
+              "text": "فوهة بركان"
+            },
+            {
+              "id": "q54c",
+              "text": "نهر جليدي"
+            },
+            {
+              "id": "q54d",
+              "text": "كهف مقفول"
+            }
+          ],
+          "correctOptionId": "q54c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "آخر كلمة بعتتها بإشارات مورس كانت STENDEC، ومحدش عرف معناها."
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "رئيس وزرا أستراليا هارولد هولت نزل يعوم سنة 1967 واختفى. ملبورن خلّدت ذكراه وسمّت على اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "محطة إنقاذ"
+            },
+            {
+              "id": "q55b",
+              "text": "مركز غوص"
+            },
+            {
+              "id": "q55c",
+              "text": "حمام سباحة"
+            },
+            {
+              "id": "q55d",
+              "text": "شاطئ عام"
+            }
+          ],
+          "correctOptionId": "q55c"
+        },
+        "difficulty": "EASY",
+        "explanation": "يومها البحر كان هايج، وهو قال إنه حافظ الشط ده زي ضهر إيده."
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "طاقم السفينة «بايتشيمو» سابها في تلج القطب سنة 1931. عملت إيه بعدها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "رجعت لوحدها للمينا"
+            },
+            {
+              "id": "q56b",
+              "text": "غرقت وطفت تاني بعد قرن"
+            },
+            {
+              "id": "q56c",
+              "text": "فضلت عايمة لوحدها سنين"
+            },
+            {
+              "id": "q56d",
+              "text": "اتحولت لفندق على التلج"
+            }
+          ],
+          "correctOptionId": "q56c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ناس كتير شافوها على مدار 38 سنة، وآخر مرة كانت سنة 1969."
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2003 حاجة ضخمة اتسحبت من مطار في أنجولا قدام الموظفين، ومحدش لقى لها أثر. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "قطر الشنط"
+            },
+            {
+              "id": "q57b",
+              "text": "طيارة بوينج كاملة"
+            },
+            {
+              "id": "q57c",
+              "text": "رادار المطار"
+            },
+            {
+              "id": "q57d",
+              "text": "هليكوبتر الرئيس"
+            }
+          ],
+          "correctOptionId": "q57b"
+        },
+        "difficulty": "EASY",
+        "explanation": "مشيت على الممر وطارت ونورها مطفي، والبرج بينادي عليها ومحدش بيرد."
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "الحكاية القديمة بتقول إن جيش قمبيز، 50 ألف جندي، الرمل بلعه في صحرا مصر. كانوا رايحين فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "أسوان"
+            },
+            {
+              "id": "q58b",
+              "text": "الخارجة"
+            },
+            {
+              "id": "q58c",
+              "text": "سيوة"
+            },
+            {
+              "id": "q58d",
+              "text": "الفيوم"
+            }
+          ],
+          "correctOptionId": "q58c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللي حكاها المؤرخ اليوناني هيرودوت، والناس دوّرت عليهم كتير من غير دليل مؤكد."
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "المستكشف بيرسي فوسيت دخل غابات البرازيل سنة 1925 يدوّر على مدينة ضايعة واختفى. كان مسمّي المدينة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "أطلانتس"
+            },
+            {
+              "id": "q59b",
+              "text": "كاميلوت"
+            },
+            {
+              "id": "q59c",
+              "text": "إلدورادو"
+            },
+            {
+              "id": "q59d",
+              "text": "زد"
+            }
+          ],
+          "correctOptionId": "q59d"
+        },
+        "difficulty": "HARD",
+        "explanation": "سمّاها بحرف واحد بس. وكان مقتنع إن حضارة كبيرة عاشت جوه الغابة."
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "مساجين ألكاتراز كانوا بيحفروا في حيطة الزنزانة سنة 1962. إيه اللي غطّى على صوت الحفر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "دق المطبخ"
+            },
+            {
+              "id": "q60b",
+              "text": "صفارات المراكب"
+            },
+            {
+              "id": "q60c",
+              "text": "شخير جيرانهم"
+            },
+            {
+              "id": "q60d",
+              "text": "أكورديون واحد منهم"
+            }
+          ],
+          "correctOptionId": "q60d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "حفروا بمعالق من المطعم، ومثقاب عملوه من موتور مكنسة كهربا!"
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "الهاربين التلاتة من سجن ألكاتراز نزلوا البحر على قارب عملوه بنفسهم. عملوه من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "براميل زيت"
+            },
+            {
+              "id": "q61b",
+              "text": "بلاطي مطر"
+            },
+            {
+              "id": "q61c",
+              "text": "ترابيزات خشب"
+            },
+            {
+              "id": "q61d",
+              "text": "مراتب قش"
+            }
+          ],
+          "correctOptionId": "q61b"
+        },
+        "difficulty": "EASY",
+        "explanation": "جمعوا أكتر من 50 بالطو، وخدوا أفكار الشغل من مجلات عادية!"
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "مسجون هرب من ألكاتراز سنة 1962 ووصل البر عايم، بعوّامات عملها على دراعاته. نفخ إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "كور قدم"
+            },
+            {
+              "id": "q62b",
+              "text": "إزايز لبن"
+            },
+            {
+              "id": "q62c",
+              "text": "جوانتيات مطاط"
+            },
+            {
+              "id": "q62d",
+              "text": "أكياس زبالة"
+            }
+          ],
+          "correctOptionId": "q62c"
+        },
+        "difficulty": "HARD",
+        "explanation": "وصل متلّج ومش قادر يتحرك، وشباب لقوه جنب كوبري جولدن جيت، فرجع السجن."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "أسرى في معسكر ألماني كانوا بيحفروا نفق، والرمل لونه بيفضحهم. كانوا بيتخلصوا منه إزاي وهم بيتمشوا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "بيبيعوه للجنايني"
+            },
+            {
+              "id": "q63b",
+              "text": "من أكياس جوه البناطيل"
+            },
+            {
+              "id": "q63c",
+              "text": "بيحطّوه في أكل الحراس"
+            },
+            {
+              "id": "q63d",
+              "text": "بيرموه من ورا السور"
+            }
+          ],
+          "correctOptionId": "q63b"
+        },
+        "difficulty": "EASY",
+        "explanation": "من كتر الرمل بقوا يمشوا يتمايلوا، فسمّوهم «البطاريق»!"
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "أسرى حفروا نفق في نص حوش المعسكر قدام عيون الحراس. اللي بيحفر كان مستخبي جوه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "حصان جمباز"
+            },
+            {
+              "id": "q64b",
+              "text": "عربية زبالة"
+            },
+            {
+              "id": "q64c",
+              "text": "كشك حراسة"
+            },
+            {
+              "id": "q64d",
+              "text": "برميل ميّه"
+            }
+          ],
+          "correctOptionId": "q64a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "واحد من اللي كانوا بينطّوا فوقه بجد بقى ممثل، ولمّا قدّم في الفيلم قالوا له شكلك مش مقنع!"
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "أسرى قلعة كولديتز بنوا سر كبير في السطوح، والحراس الألمان كانوا بيدوروا تحت الأرض. بنوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "محطة راديو"
+            },
+            {
+              "id": "q65b",
+              "text": "طيارة شراعية"
+            },
+            {
+              "id": "q65c",
+              "text": "منطاد هوا سخن"
+            },
+            {
+              "id": "q65d",
+              "text": "سلم 40 متر"
+            }
+          ],
+          "correctOptionId": "q65b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عملوها من ألواح السراير وقماش أكياس النوم، والحرب خلصت قبل ما يجرّبوها."
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "المفكر الهولندي جروتيوس هرب من سجنه في قلعة سنة 1621 وهو مستخبي جوه حاجة بتجيله كل شوية. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "صندوق كتب"
+            },
+            {
+              "id": "q66b",
+              "text": "برميل جبنة"
+            },
+            {
+              "id": "q66c",
+              "text": "سجادة ملفوفة"
+            },
+            {
+              "id": "q66d",
+              "text": "سلة غسيل"
+            }
+          ],
+          "correctOptionId": "q66a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "متحفين في هولندا كل واحد فيهم بيقول إن الصندوق الأصلي عنده هو!"
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "ياباني هرب من السجن 4 مرات. مرة منهم خلّى الكلبشات تصدي بحاجة من أكله. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "شوربة ميسو"
+            },
+            {
+              "id": "q67b",
+              "text": "صلصة وسابي"
+            },
+            {
+              "id": "q67c",
+              "text": "شاي أخضر"
+            },
+            {
+              "id": "q67d",
+              "text": "خل الأرز"
+            }
+          ],
+          "correctOptionId": "q67a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في هروب تاني حفر نفق مترين بأطباق الشوربة نفسها!"
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "هنري براون هرب من العبودية في أمريكا سنة 1849 بفكرة مجنونة. عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "اتنكر في لبس قبطان"
+            },
+            {
+              "id": "q68b",
+              "text": "مشي ورا جنازة وهمية"
+            },
+            {
+              "id": "q68c",
+              "text": "اتبعت في صندوق بريد"
+            },
+            {
+              "id": "q68d",
+              "text": "ركب منطاد سيرك"
+            }
+          ],
+          "correctOptionId": "q68c"
+        },
+        "difficulty": "EASY",
+        "explanation": "فضل 27 ساعة جوه الصندوق. وكان مكتوب عليه «الوش ده لفوق»، وبرضه قلبوه على راسه!"
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "إلين كرافت وجوزها هربوا من العبودية سنة 1848 في وسط الناس، بالقطر والمركب. هي عملت نفسها مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "راجل أبيض غني"
+            },
+            {
+              "id": "q69b",
+              "text": "ممرضة في الجيش"
+            },
+            {
+              "id": "q69c",
+              "text": "مغنية أوبرا مشهورة"
+            },
+            {
+              "id": "q69d",
+              "text": "مرات سواق القطر"
+            }
+          ],
+          "correctOptionId": "q69a"
+        },
+        "difficulty": "HARD",
+        "explanation": "وعلّقت دراعها اليمين كأنه مكسور، عشان محدش يطلب منها تمضي وهي ما بتعرفش تكتب."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "عيلتين هربوا من ألمانيا الشرقية بالليل سنة 1979 بحاجة خيّطوها في البيت على مكنة خياطة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "منطاد هوا سخن"
+            },
+            {
+              "id": "q70b",
+              "text": "شراع مركب"
+            },
+            {
+              "id": "q70c",
+              "text": "بدل غطس"
+            },
+            {
+              "id": "q70d",
+              "text": "مظلات قفز"
+            }
+          ],
+          "correctOptionId": "q70a"
+        },
+        "difficulty": "EASY",
+        "explanation": "قالوا لبياع القماش إنهم نادي مراكب ومحتاجين قلوع. وعدّوا الـ8 سالمين!"
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "57 واحد هربوا من تحت سور برلين في نفق سنة 1964. واحد من الشباب اللي حفروه بقى إيه بعدين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "مدرب منتخب ألمانيا"
+            },
+            {
+              "id": "q71b",
+              "text": "مستشار ألمانيا"
+            },
+            {
+              "id": "q71c",
+              "text": "رائد فضاء"
+            },
+            {
+              "id": "q71d",
+              "text": "مخرج أفلام"
+            }
+          ],
+          "correctOptionId": "q71c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "النفق بدأ من بدروم فرن عيش مقفول، وكان طوله 145 متر."
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "ألفريد هايندز طلب يدخل الحمام وهو في المحكمة، ومعاه حارسين. بعد دقيقة كان في الشارع. عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "نزل من ماسورة"
+            },
+            {
+              "id": "q72b",
+              "text": "بدّل هدومه مع عامل"
+            },
+            {
+              "id": "q72c",
+              "text": "قفل عليهم الحمام"
+            },
+            {
+              "id": "q72d",
+              "text": "طلع من فتحة الهوا"
+            }
+          ],
+          "correctOptionId": "q72c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أصحابه كانوا مركّبين حلقات القفل على الباب من قبلها، والقفل اتهرّب له جوه المحكمة."
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "الفرنساوي لاتود هرب من السجن وبعت جواب للملك يطلب العفو، فقبضوا عليه تاني. غلطته كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "مضى باسم ظابط السجن"
+            },
+            {
+              "id": "q73b",
+              "text": "كتب عنوانه في الجواب"
+            },
+            {
+              "id": "q73c",
+              "text": "بعت الجواب من غير طابع"
+            },
+            {
+              "id": "q73d",
+              "text": "سلّم الجواب بنفسه للحرس"
+            }
+          ],
+          "correctOptionId": "q73b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ما زهقش! هرب بعدها من سجن الباستيل بسلم عمله بإيده."
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "لورد اسكتلندي خرج من برج لندن قبل يوم إعدامه سنة 1716، والحراس ما خدوش بالهم. كان لابس إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "بدلة طباخ"
+            },
+            {
+              "id": "q74b",
+              "text": "لبس شغالة"
+            },
+            {
+              "id": "q74c",
+              "text": "روب قاضي"
+            },
+            {
+              "id": "q74d",
+              "text": "درع حديد"
+            }
+          ],
+          "correctOptionId": "q74b"
+        },
+        "difficulty": "EASY",
+        "explanation": "مراته هي اللي رتبت كل حاجة، وبدّل هدومه مع الشغالة بتاعتها. وعاشوا بعدها في روما."
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "«مخطوطة فوينيتش» كتاب عمره 600 سنة، جنّن حتى فكّاكين شفرات الحرب العالمية. إيه المشكلة فيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "مكتوب بحروف محدش يعرفها"
+            },
+            {
+              "id": "q75b",
+              "text": "كلامه مكتوب بالمراية"
+            },
+            {
+              "id": "q75c",
+              "text": "بيتمسح لما النور ييجي عليه"
+            },
+            {
+              "id": "q75d",
+              "text": "صفحاته كلها فاضية"
+            }
+          ],
+          "correctOptionId": "q75a"
+        },
+        "difficulty": "EASY",
+        "explanation": "ومليان رسومات لنباتات محدش عارف يقول دي إيه ولا بتطلع فين."
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "فيه منحوتة نحاس عليها شفرة من 4 أجزاء، ومعمولة قدام ناس شغلهم أصلًا فك الشفرات. موجودة فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "مقر الأمم المتحدة"
+            },
+            {
+              "id": "q76b",
+              "text": "مقر المخابرات الأمريكية"
+            },
+            {
+              "id": "q76c",
+              "text": "متحف العلوم في لندن"
+            },
+            {
+              "id": "q76d",
+              "text": "مبنى مايكروسوفت الرئيسي"
+            }
+          ],
+          "correctOptionId": "q76b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللي عمل الشفرة كان متوقع تتحل في 5 لـ10 سنين. طلع متفائل زيادة!"
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "مجرم مجهول في كاليفورنيا بعت للجرايد رسالة مشفّرة سنة 1969. مين اللي سبق المخابرات وفكّها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "محرر الكلمات المتقاطعة"
+            },
+            {
+              "id": "q77b",
+              "text": "راجل ومراته هواة"
+            },
+            {
+              "id": "q77c",
+              "text": "عالم في ناسا"
+            },
+            {
+              "id": "q77d",
+              "text": "طالب في إعدادي"
+            }
+          ],
+          "correctOptionId": "q77b"
+        },
+        "difficulty": "HARD",
+        "explanation": "ورسالة تانية ليه فضلت 51 سنة، لحد ما 3 هواة من 3 بلاد فكّوها سنة 2020."
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1977 تلسكوب لقط إشارة غريبة من الفضا، والفلكي من الدهشة كتب جنبها كلمة بقت اسمها. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "هالو!"
+            },
+            {
+              "id": "q78b",
+              "text": "مستحيل!"
+            },
+            {
+              "id": "q78c",
+              "text": "واو!"
+            },
+            {
+              "id": "q78d",
+              "text": "أخيرًا!"
+            }
+          ],
+          "correctOptionId": "q78c"
+        },
+        "difficulty": "EASY",
+        "explanation": "دوّروا عليها كتير بعدها، وما اتكررتش ولا مرة."
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "لغز «سيكادا 3301» ظهر على النت سنة 2012 ولفّ العالم بشفرات وورق متعلق في الشوارع. قال إنه بيدوّر على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "ناس أذكياء"
+            },
+            {
+              "id": "q79b",
+              "text": "بق في الإنترنت"
+            },
+            {
+              "id": "q79c",
+              "text": "كنز غرقان"
+            },
+            {
+              "id": "q79d",
+              "text": "ولد مفقود"
+            }
+          ],
+          "correctOptionId": "q79a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "محدش عرف مين وراه، واللغز التالت بتاعه نزل 2014 ومحدش حلّه."
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "«شفرات بيل» 3 ورقات بتوصف كنز مدفون في أمريكا، واتحلت منهم واحدة. مفتاحها كان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "نوتة النشيد الوطني"
+            },
+            {
+              "id": "q80b",
+              "text": "مسرحية لشكسبير"
+            },
+            {
+              "id": "q80c",
+              "text": "إعلان الاستقلال الأمريكي"
+            },
+            {
+              "id": "q80d",
+              "text": "خريطة نهر المسيسيبي"
+            }
+          ],
+          "correctOptionId": "q80c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الورقة اللي اتحلت بتقول الكنز فيه إيه. أما الورقة اللي بتقول هو فين، فلأ!"
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "«قرص فايستوس» الأثري من جزيرة كريت، والرموز اللي عليه ما اتحفرتش بالإيد. اتعملت إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "نار من عدسة مكبرة"
+            },
+            {
+              "id": "q81b",
+              "text": "قالب واحد للقرص كله"
+            },
+            {
+              "id": "q81c",
+              "text": "رمل اتلزق بالعسل"
+            },
+            {
+              "id": "q81d",
+              "text": "أختام اتضغطت في الطين"
+            }
+          ],
+          "correctOptionId": "q81d"
+        },
+        "difficulty": "HARD",
+        "explanation": "45 رمز مختلف ملفوفين زي الحلزونة، وكأنها طباعة قبل المطبعة بآلاف السنين!"
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "الموسيقار الإنجليزي إلجار بعت لصاحبته دورا جواب كله رموز سنة 1897. هي فهمت منه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "نوتة أغنية ليها"
+            },
+            {
+              "id": "q82b",
+              "text": "ولا حاجة"
+            },
+            {
+              "id": "q82c",
+              "text": "عنوان بيته الجديد"
+            },
+            {
+              "id": "q82d",
+              "text": "إنه عايز يتجوزها"
+            }
+          ],
+          "correctOptionId": "q82b"
+        },
+        "difficulty": "HARD",
+        "explanation": "نشرت الجواب في كتابها بعد 40 سنة، ومحدش عرف معناه لا هي ولا غيرها."
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "مخطوطة ألمانية مشفّرة من 105 صفحة اتفكّت سنة 2011، وطلعت أسرار جمعية سرية. أعضاءها كانوا مهتمين بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "العيون"
+            },
+            {
+              "id": "q83b",
+              "text": "النحل"
+            },
+            {
+              "id": "q83c",
+              "text": "الساعات"
+            },
+            {
+              "id": "q83d",
+              "text": "الشطرنج"
+            }
+          ],
+          "correctOptionId": "q83a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كانوا بيدّوا العضو الجديد ورقة فاضية يقراها. ما عرفش؟ يلبّسوه نضارة ويقولوا له جرّب تاني!"
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1997 أجهزة في قاع المحيط سجّلت صوت ضخم سمّوه «بلوب»، وناس قالت ده وحش بحري. طلع إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "تلج بيتكسّر"
+            },
+            {
+              "id": "q84b",
+              "text": "غواصة نووية"
+            },
+            {
+              "id": "q84c",
+              "text": "حوت أزرق عيان"
+            },
+            {
+              "id": "q84d",
+              "text": "بركان تحت الميّه"
+            }
+          ],
+          "correctOptionId": "q84a"
+        },
+        "difficulty": "EASY",
+        "explanation": "ده نوع من الزلازل اسمه «زلزال جليدي»، بيحصل لما كتل التلج الكبيرة تتشقق."
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "ناس بتحفر على كنز في جزيرة أوك في كندا من أكتر من 200 سنة. كل ما يوصلوا لعمق معين بيحصل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "الميّه تملا الحفرة"
+            },
+            {
+              "id": "q85b",
+              "text": "يخبطوا في صخر أسود"
+            },
+            {
+              "id": "q85c",
+              "text": "يطلع غاز يخنقهم"
+            },
+            {
+              "id": "q85d",
+              "text": "الحفرة تتقفل بالرمل"
+            }
+          ],
+          "correctOptionId": "q85a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "واحد من اللي جريوا ورا الكنز كان روزفلت، قبل ما يبقى رئيس أمريكا!"
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "«دواير المحاصيل» في غيطان إنجلترا، اللي ناس قالت دي كائنات فضائية، طلع بادئها راجلين. كانوا بيعملوها بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "مكنة حش"
+            },
+            {
+              "id": "q86b",
+              "text": "لوح خشب وحبل"
+            },
+            {
+              "id": "q86c",
+              "text": "مية ملح"
+            },
+            {
+              "id": "q86d",
+              "text": "دراجة نارية"
+            }
+          ],
+          "correctOptionId": "q86b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ومعاهم كاب عليه سلك عشان يمشوا في خط مستقيم! وعملوا واحدة قدام الصحفيين."
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "أشهر صورة لوحش بحيرة لوخ نس اتصوّرت سنة 1934. الوحش اللي فيها كان إيه فعلًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "غواصة لعبة"
+            },
+            {
+              "id": "q87b",
+              "text": "كلب بحر"
+            },
+            {
+              "id": "q87c",
+              "text": "رقبة وزّة"
+            },
+            {
+              "id": "q87d",
+              "text": "جذع شجرة"
+            }
+          ],
+          "correctOptionId": "q87a"
+        },
+        "difficulty": "EASY",
+        "explanation": "ركّبوا لها راس ورقبة من معجون خشب، ولمّا سمعوا حد جاي غرّقوها برجلهم!"
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1518 ناس في ستراسبورج فضلت ترقص في الشارع أيام ومش عارفة توقف. الدكاترة وصفوا لهم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "يقعدوا في ميّه ساقعة"
+            },
+            {
+              "id": "q88b",
+              "text": "يرقصوا أكتر"
+            },
+            {
+              "id": "q88c",
+              "text": "يناموا في الضلمة"
+            },
+            {
+              "id": "q88d",
+              "text": "يشربوا خل"
+            }
+          ],
+          "correctOptionId": "q88b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بدأت بست واحدة بترقص من غير مزيكا، وبعد أيام بقوا أكتر من 30."
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "راجل مجهول اتلاقى على شط في أستراليا سنة 1948 وفي جيبه ورقة فيها «تمام شد». مقطوعة من كتاب مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "عمر الخيام"
+            },
+            {
+              "id": "q89b",
+              "text": "حافظ الشيرازي"
+            },
+            {
+              "id": "q89c",
+              "text": "جلال الدين الرومي"
+            },
+            {
+              "id": "q89d",
+              "text": "جبران خليل جبران"
+            }
+          ],
+          "correctOptionId": "q89a"
+        },
+        "difficulty": "HARD",
+        "explanation": "معناها بالفارسي «خلصت». ونفس الكتاب اتلاقى فيه كلام زي الشفرة ومحدش فكّه."
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "الشرطة في ألمانيا دوّرت سنين على ست غامضة، الـDNA بتاعها طلع في 40 جريمة. طلعت مين في الآخر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "بنت رئيس عصابة قديمة"
+            },
+            {
+              "id": "q90b",
+              "text": "صحفية بتلحق كل حادثة"
+            },
+            {
+              "id": "q90c",
+              "text": "عاملة في مصنع عيدان القطن"
+            },
+            {
+              "id": "q90d",
+              "text": "محققة في نفس الشرطة"
+            }
+          ],
+          "correctOptionId": "q90c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الـDNA كان على العيدان نفسها قبل ما الشرطة تفتح الكيس! يعني المجرمة دي عمرها ما كانت موجودة."
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "أول واحد اتحكم عليه في بريطانيا ببصمة صباعه سنة 1902 سابها فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "على إزاز كوباية لبن"
+            },
+            {
+              "id": "q91b",
+              "text": "على جزمة صاحب البيت"
+            },
+            {
+              "id": "q91c",
+              "text": "على مفتاح الخزنة"
+            },
+            {
+              "id": "q91d",
+              "text": "على دهان شباك لسه طري"
+            }
+          ],
+          "correctOptionId": "q91d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل ده عشان كان بيسرق كور بلياردو!"
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "التوأم المتطابق بيلخبط أي حد، بس فيه حاجة بتفرّق بينهم عند الشرطة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "لون العين"
+            },
+            {
+              "id": "q92b",
+              "text": "لون الشعر"
+            },
+            {
+              "id": "q92c",
+              "text": "فصيلة الدم"
+            },
+            {
+              "id": "q92d",
+              "text": "بصمات الصوابع"
+            }
+          ],
+          "correctOptionId": "q92d"
+        },
+        "difficulty": "EASY",
+        "explanation": "حتى لو الـDNA بتاعهم واحد، خطوط صوابعهم مختلفة، وما بتتغيّرش طول العمر."
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "أول مرة «البصمة الوراثية» تُستخدم بجد كانت سنة 1985، وما كانش فيها أي حرامي. استخدموها عشان يثبتوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "إن لوحة أصلية مش مزورة"
+            },
+            {
+              "id": "q93b",
+              "text": "إن ولد ابن العيلة دي"
+            },
+            {
+              "id": "q93c",
+              "text": "إن مومياء تبقى ملكة"
+            },
+            {
+              "id": "q93d",
+              "text": "إن حصان السبق ما اتبدّلش"
+            }
+          ],
+          "correctOptionId": "q93b"
+        },
+        "difficulty": "HARD",
+        "explanation": "كانت قضية هجرة. والعالم شاف الراحة على وش الأم لما سمعت النتيجة."
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "الراجل اللي ألّف «ووندر وومان» وحبلها اللي بيخلّي الناس تقول الحقيقة، كان من رواد اختراع إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "كاميرا المراقبة"
+            },
+            {
+              "id": "q94b",
+              "text": "كلبشات الشرطة"
+            },
+            {
+              "id": "q94c",
+              "text": "جهاز إنذار البيوت"
+            },
+            {
+              "id": "q94d",
+              "text": "جهاز كشف الكذب"
+            }
+          ],
+          "correctOptionId": "q94d"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان دكتور نفساني، ودرس علاقة ضغط الدم بالكذب."
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "فرانسيس جلسنر لي، ست أمريكية غنية، علّمت المحققين يفتحوا عينيهم بحاجة شبه لعب البنات. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "علب مكياج"
+            },
+            {
+              "id": "q95b",
+              "text": "بيوت عرايس"
+            },
+            {
+              "id": "q95c",
+              "text": "دباديب"
+            },
+            {
+              "id": "q95d",
+              "text": "طقم مطبخ"
+            }
+          ],
+          "correctOptionId": "q95b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل بيت كان نسخة مصغّرة من مكان حادثة، بشبابيك بتفتح ونتيجة على الحيطة عليها التاريخ!"
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "فيدوك أسّس مباحث «السوريتيه» الفرنسية في القرن الـ19. كان إيه قبل ما يبقى رئيس المباحث؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "طباخ في قصر نابليون"
+            },
+            {
+              "id": "q96b",
+              "text": "صيدلي بيحلل السموم"
+            },
+            {
+              "id": "q96c",
+              "text": "مجرم بيهرب من السجون"
+            },
+            {
+              "id": "q96d",
+              "text": "قاضي في محكمة باريس"
+            }
+          ],
+          "correctOptionId": "q96c"
+        },
+        "difficulty": "EASY",
+        "explanation": "حكايته ألهمت كتّاب زي فيكتور هوجو وبلزاك."
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "رئيس العصابات آل كابوني دوّخ الشرطة سنين، وفي الآخر اتسجن سنة 1931 بتهمة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "سرق بنك في شيكاغو"
+            },
+            {
+              "id": "q97b",
+              "text": "زوّر جواز سفر"
+            },
+            {
+              "id": "q97c",
+              "text": "ما بيدفعش ضرايب"
+            },
+            {
+              "id": "q97d",
+              "text": "سايق من غير رخصة"
+            }
+          ],
+          "correctOptionId": "q97c"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان بيتفاوض يدفع اللي عليه، فكلامه في التفاوض عن دخله بقى دليل ضده!"
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "الصين سنة 1235: محقق جمع كل مناجل الفلاحين النضيفة في الشمس، وفيه حاجة وقفت على منجل واحد كشفت صاحبه. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "القطط"
+            },
+            {
+              "id": "q98b",
+              "text": "الحمام"
+            },
+            {
+              "id": "q98c",
+              "text": "الدبان"
+            },
+            {
+              "id": "q98d",
+              "text": "النمل"
+            }
+          ],
+          "correctOptionId": "q98c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الدبان شمّ آثار ما بتتشافش بالعين. وصاحب المنجل انهار واعترف."
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "كيت وارن راحت مكتب تحريات في شيكاغو سنة 1856 على إعلان شغل، وصاحبه اتردد يشغّلها. أقنعته إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "عرفت سنه واسم مراته من شكله"
+            },
+            {
+              "id": "q99b",
+              "text": "حلّت له قضية مقفولة في ساعة"
+            },
+            {
+              "id": "q99c",
+              "text": "اشتغلت أول شهر من غير مرتب"
+            },
+            {
+              "id": "q99d",
+              "text": "الستات بتاخد بالها من التفاصيل"
+            }
+          ],
+          "correctOptionId": "q99d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بقت أول محققة خاصة في أمريكا، وبعدها مسكت قسم كامل للمحققات."
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "خبراء الصوت يقدروا يعرفوا تسجيل اتعمل إمتى، من صوت واطي محدش بياخد باله منه. صوت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "نَفَس الشخص اللي ساكت"
+            },
+            {
+              "id": "q100b",
+              "text": "زنّة الكهربا"
+            },
+            {
+              "id": "q100c",
+              "text": "دقات قلب اللي بيتكلم"
+            },
+            {
+              "id": "q100d",
+              "text": "العصافير اللي برّه"
+            }
+          ],
+          "correctOptionId": "q100b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الزنّة بتتغيّر سنّة صغيرة طول الوقت، وشرطة لندن محتفظة بسجل ليها من 2005."
+      },
+      {
+        "id": "q101",
+        "prompt": {
+          "kind": "text",
+          "text": "حرامي بنك في شيكاغو كتب ورقة التهديد على ضهر أول ورقة قابلته، فالشرطة راحت له البيت. كتبها على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q101a",
+              "text": "شهادة ميلاده"
+            },
+            {
+              "id": "q101b",
+              "text": "كشف الدكتور"
+            },
+            {
+              "id": "q101c",
+              "text": "قسيمة مرتبه"
+            },
+            {
+              "id": "q101d",
+              "text": "دعوة فرحه"
+            }
+          ],
+          "correctOptionId": "q101c"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسمه وعنوانه كانوا عليها! وكل اللي سرقه حوالي 400 دولار."
+      },
+      {
+        "id": "q102",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل ما الشرطة تعتمد على البصمات، ألفونس برتيون في باريس كان بيعرف المجرم القديم من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q102a",
+              "text": "ريحة هدومه"
+            },
+            {
+              "id": "q102b",
+              "text": "نبرة صوته"
+            },
+            {
+              "id": "q102c",
+              "text": "طريقة مشيته"
+            },
+            {
+              "id": "q102d",
+              "text": "مقاسات جسمه"
+            }
+          ],
+          "correctOptionId": "q102d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "هو كمان اللي حط نظام ثابت لصورة المجرم في القسم سنة 1888، وصوّر نفسه بيها!"
+      },
+      {
+        "id": "q103",
+        "prompt": {
+          "kind": "text",
+          "text": "الشرطة في برلين لقت DNA على جوانتي بعد سرقة مجوهرات كبيرة سنة 2009، وبرضه سابت المشتبه فيهم الاتنين. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q103a",
+              "text": "العينة اتبدّلت في المعمل"
+            },
+            {
+              "id": "q103b",
+              "text": "كانوا في السجن يوم السرقة"
+            },
+            {
+              "id": "q103c",
+              "text": "كانوا توأم متطابق"
+            },
+            {
+              "id": "q103d",
+              "text": "الجوانتي كان مستلف"
+            }
+          ],
+          "correctOptionId": "q103c"
+        },
+        "difficulty": "EASY",
+        "explanation": "المحكمة قالت: واحد منهم على الأقل كان هناك، بس منقدرش نعرف مين فيهم!"
+      },
+      {
+        "id": "q104",
+        "prompt": {
+          "kind": "text",
+          "text": "اللي سمّوه «نابليون الجريمة» سرق لوحة لدوقة جميلة من لندن سنة 1876، وفضلت معاه 25 سنة. ما باعهاش ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q104a",
+              "text": "اللوحة عجبته"
+            },
+            {
+              "id": "q104b",
+              "text": "كان ناسي مخبّيها فين"
+            },
+            {
+              "id": "q104c",
+              "text": "اللوحة كانت مزورة"
+            },
+            {
+              "id": "q104d",
+              "text": "شريكه خد نصها"
+            }
+          ],
+          "correctOptionId": "q104a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه آدم وورث، وبيقولوا إنه اللي ألهم كاتب شيرلوك هولمز بعدوه موريارتي."
+      },
+      {
+        "id": "q105",
+        "prompt": {
+          "kind": "text",
+          "text": "بعد ما الكلب بيكلز لقى كاس العالم بقى نجم. اشتغل إيه في نفس السنة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q105a",
+              "text": "ممثل في فيلم"
+            },
+            {
+              "id": "q105b",
+              "text": "تميمة منتخب إنجلترا"
+            },
+            {
+              "id": "q105c",
+              "text": "حارس متحف الكورة"
+            },
+            {
+              "id": "q105d",
+              "text": "كلب بوليسي في لندن"
+            }
+          ],
+          "correctOptionId": "q105a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفيلم كان كوميدي عن الجواسيس. وكمان كسب أكل سنة كاملة ببلاش!"
+      },
+      {
+        "id": "q106",
+        "prompt": {
+          "kind": "text",
+          "text": "كاس العالم القديم اتسرق في البرازيل سنة 1983 وهو ورا إزاز ضد الرصاص. الحرامية عدّوا من الإزاز إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q106a",
+              "text": "فتحوا ضهر الدولاب الخشب"
+            },
+            {
+              "id": "q106b",
+              "text": "قطعوا الإزاز بألماظة"
+            },
+            {
+              "id": "q106c",
+              "text": "خدوا الدولاب كله على بعضه"
+            },
+            {
+              "id": "q106d",
+              "text": "سيّحوا الإزاز بلهب لحام"
+            }
+          ],
+          "correctOptionId": "q106a"
+        },
+        "difficulty": "HARD",
+        "explanation": "الكاس ده ما رجعش أبدًا، وناس كتير فاكرين إنه اتسيّح."
+      },
+      {
+        "id": "q107",
+        "prompt": {
+          "kind": "text",
+          "text": "مفتش طلع يعدّ براميل شراب القيقب في مخزن في كندا وكان هيقع من عليها. كده عرف إن فيه سرقة. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q107a",
+              "text": "البراميل كانت فاضية وخفيفة"
+            },
+            {
+              "id": "q107b",
+              "text": "البراميل كانت كرتون مدهون"
+            },
+            {
+              "id": "q107c",
+              "text": "الأرض كانت غرقانة شراب"
+            },
+            {
+              "id": "q107d",
+              "text": "السلم كان متسرق معاهم"
+            }
+          ],
+          "correctOptionId": "q107a"
+        },
+        "difficulty": "EASY",
+        "explanation": "كندا عندها مخزون استراتيجي من الشراب ده، زي مخزون البترول كده!"
+      },
+      {
+        "id": "q108",
+        "prompt": {
+          "kind": "text",
+          "text": "4 طلبة خدوا «حجر سكون» الملكي من لندن سنة 1950 ورجّعوه اسكتلندا. وهم بيشيلوه حصل له إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q108a",
+              "text": "اتغرّق دهان أحمر"
+            },
+            {
+              "id": "q108b",
+              "text": "اتكسر حتتين"
+            },
+            {
+              "id": "q108c",
+              "text": "اتسرق منهم هم كمان"
+            },
+            {
+              "id": "q108d",
+              "text": "وقع في نهر التايمز"
+            }
+          ],
+          "correctOptionId": "q108b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الحكومة قفلت الحدود بين إنجلترا واسكتلندا لأول مرة من 400 سنة!"
+      },
+      {
+        "id": "q109",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2000 اتسرق 55 تمثال أوسكار قبل الحفلة بأيام. راجل لقى معظمهم فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q109a",
+              "text": "في حمام سباحة فاضي"
+            },
+            {
+              "id": "q109b",
+              "text": "في محل أنتيكات"
+            },
+            {
+              "id": "q109c",
+              "text": "في زبالة سوبر ماركت"
+            },
+            {
+              "id": "q109d",
+              "text": "في شنطة تاكسي"
+            }
+          ],
+          "correctOptionId": "q109c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "خد مكافأة 50 ألف دولار، والأكاديمية عزمته هو وابنه على الحفلة!"
+      },
+      {
+        "id": "q110",
+        "prompt": {
+          "kind": "text",
+          "text": "حرامي سرق جزمة «دوروثي» الحمرا بتاعة فيلم «ساحر أوز» من متحف سنة 2005، وبعدها اتخلص منها. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q110a",
+              "text": "خاف من لعنة الفيلم"
+            },
+            {
+              "id": "q110b",
+              "text": "طلعت نسخة مش الأصلية"
+            },
+            {
+              "id": "q110c",
+              "text": "طلعت من غير ياقوت حقيقي"
+            },
+            {
+              "id": "q110d",
+              "text": "الجرايد نشرت صورته وهو شايلها"
+            }
+          ],
+          "correctOptionId": "q110c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان فاكر إنها متغطية ياقوت وعايز يبيعه، وطلع ترتر وخرز إزاز! والجزمة رجعت سنة 2018."
+      },
+      {
+        "id": "q111",
+        "prompt": {
+          "kind": "text",
+          "text": "تاجر خردة أمريكي اشترى بيضة دهب عشان يسيّحها، وطلعت تحفة لفابرجيه بـ33 مليون دولار. عرف إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q111a",
+              "text": "دوّر عليها على جوجل"
+            },
+            {
+              "id": "q111b",
+              "text": "جاره كان خبير في متحف"
+            },
+            {
+              "id": "q111c",
+              "text": "ابنه شافها في كتاب المدرسة"
+            },
+            {
+              "id": "q111d",
+              "text": "لقى جواها جواب من القيصر"
+            }
+          ],
+          "correctOptionId": "q111a"
+        },
+        "difficulty": "EASY",
+        "explanation": "فضلت مركونة عنده في المطبخ سنين، لأن محدش كان راضي يشتريها بالسعر اللي طالبه!"
+      },
+      {
+        "id": "q112",
+        "prompt": {
+          "kind": "text",
+          "text": "حرامية في الهند سنة 2022 فكّوا كوبري حديد 60 قدم وخدوه في عز النهار. ليه محدش وقفهم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q112a",
+              "text": "قالوا إنهم بيصوّروا فيلم"
+            },
+            {
+              "id": "q112b",
+              "text": "قالوا إنهم موظفين حكومة"
+            },
+            {
+              "id": "q112c",
+              "text": "الكوبري كان جوه مصنعهم"
+            },
+            {
+              "id": "q112d",
+              "text": "كان يوم حظر تجول"
+            }
+          ],
+          "correctOptionId": "q112b"
+        },
+        "difficulty": "EASY",
+        "explanation": "اشتغلوا يومين بالبلدوزر وقطّاعات الغاز، وحمّلوا الحديد على عربية نقل ومشيوا."
+      },
+      {
+        "id": "q113",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2008 اتسرقت في جامايكا حاجة عمرها ما تيجي على بال حد إنها تتسرق. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q113a",
+              "text": "رمل شاطئ"
+            },
+            {
+              "id": "q113b",
+              "text": "نخل شارع كامل"
+            },
+            {
+              "id": "q113c",
+              "text": "شلال ميّه"
+            },
+            {
+              "id": "q113d",
+              "text": "سور سجن"
+            }
+          ],
+          "correctOptionId": "q113a"
+        },
+        "difficulty": "EASY",
+        "explanation": "حوالي 400 متر من الشط رملها اتشال، وكان المفروض يتبني هناك منتجع!"
+      },
+      {
+        "id": "q114",
+        "prompt": {
+          "kind": "text",
+          "text": "دراسة سنة 2011 على محلات في 43 دولة سألت: أكتر أكل بيتسرق من على الرفوف إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q114a",
+              "text": "الشوكولاتة"
+            },
+            {
+              "id": "q114b",
+              "text": "الجبنة"
+            },
+            {
+              "id": "q114c",
+              "text": "اللحمة"
+            },
+            {
+              "id": "q114d",
+              "text": "البن"
+            }
+          ],
+          "correctOptionId": "q114b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللحمة طلعت التانية. والدراسة شملت أكتر من 250 ألف محل!"
+      },
+      {
+        "id": "q115",
+        "prompt": {
+          "kind": "text",
+          "text": "تشيلو نادر من صنع ستراديفاري اتسرق في لوس أنجلوس سنة 2004، ورجع قبل ما يتحوّل لحاجة تجنن. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q115a",
+              "text": "أباجورة"
+            },
+            {
+              "id": "q115b",
+              "text": "بيت كلب"
+            },
+            {
+              "id": "q115c",
+              "text": "رف سيديهات"
+            },
+            {
+              "id": "q115d",
+              "text": "ترابيزة قهوة"
+            }
+          ],
+          "correctOptionId": "q115c"
+        },
+        "difficulty": "HARD",
+        "explanation": "اتسرق من قدام باب بيت العازف نفسه، واللي صلّحه كان بيعتني بيه من 20 سنة."
+      },
+      {
+        "id": "q116",
+        "prompt": {
+          "kind": "text",
+          "text": "مقبرة توت عنخ آمون دخلها حرامية مرتين بعد دفنه بشوية. خدوا منها إيه غير المعادن الغالية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q116a",
+              "text": "مراكب خشب"
+            },
+            {
+              "id": "q116b",
+              "text": "عربية حربية"
+            },
+            {
+              "id": "q116c",
+              "text": "كريمات للبشرة"
+            },
+            {
+              "id": "q116d",
+              "text": "تابوت كامل"
+            }
+          ],
+          "correctOptionId": "q116c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وسابوا خواتم دهب ملفوفة في منديل، فكارتر قال غالبًا اتقفشوا وهم بيسرقوا!"
+      },
+      {
+        "id": "q117",
+        "prompt": {
+          "kind": "text",
+          "text": "أحمد عبد الرسول في الأقصر قال إنه لقى مخبأ الموميات الملكية بالصدفة، وهو نازل بير يجيب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q117a",
+              "text": "طاقيته اللي طارت"
+            },
+            {
+              "id": "q117b",
+              "text": "معزة وقعت"
+            },
+            {
+              "id": "q117c",
+              "text": "ابنه الصغير"
+            },
+            {
+              "id": "q117d",
+              "text": "دلو انقطع حبله"
+            }
+          ],
+          "correctOptionId": "q117b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "العيلة خبّت السر سنين وباعت حتت أثرية، لحد ما اتخانقوا وواحد منهم قال على المكان."
+      },
+      {
+        "id": "q118",
+        "prompt": {
+          "kind": "text",
+          "text": "فلاح إنجليزي طلب من صاحبه يدوّر بجهاز معادن على حاجة ضاعت منه في الغيط، فلقى كنز روماني. كان ضايع منه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q118a",
+              "text": "ساعته"
+            },
+            {
+              "id": "q118b",
+              "text": "خاتم جوازه"
+            },
+            {
+              "id": "q118c",
+              "text": "شاكوش"
+            },
+            {
+              "id": "q118d",
+              "text": "مفتاح الجرار"
+            }
+          ],
+          "correctOptionId": "q118c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الشاكوش اتلاقى برضه، وراح هو كمان للمتحف البريطاني!"
+      },
+      {
+        "id": "q119",
+        "prompt": {
+          "kind": "text",
+          "text": "كتاب ألغاز فرنسي نزل سنة 1993 وفيه الطريق لتمثال بومة مدفون. حد لقى المكان بعد قد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q119a",
+              "text": "31 سنة"
+            },
+            {
+              "id": "q119b",
+              "text": "7 سنين"
+            },
+            {
+              "id": "q119c",
+              "text": "3 شهور"
+            },
+            {
+              "id": "q119d",
+              "text": "15 سنة"
+            }
+          ],
+          "correctOptionId": "q119a"
+        },
+        "difficulty": "HARD",
+        "explanation": "المؤلف قعد 450 ساعة يعمل 11 لغز، ومات قبل ما حد يحلّهم."
+      },
+      {
+        "id": "q120",
+        "prompt": {
+          "kind": "text",
+          "text": "«جبهة تحرير» طلعت في فرنسا سنة 1997، وكانت بتسرق حاجة من جناين البيوت وتسيبها في الغابة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q120a",
+              "text": "بط بلاستيك"
+            },
+            {
+              "id": "q120b",
+              "text": "قطط فخار"
+            },
+            {
+              "id": "q120c",
+              "text": "مراجيح أطفال"
+            },
+            {
+              "id": "q120d",
+              "text": "تماثيل الأقزام"
+            }
+          ],
+          "correctOptionId": "q120d"
+        },
+        "difficulty": "EASY",
+        "explanation": "كانوا بيقولوا إنهم بيرجّعوها لبيئتها الطبيعية!"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3872 @@
+{
+  "title": "موضة وعطور",
+  "description": "حكاية الجينز والكعب والعطر اللي على التسريحة. مين فيكم عينه بتلقط الماركة من بعيد؟",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "entertainment",
+  "tags": [
+    "party",
+    "موضة",
+    "عطور",
+    "ماركات"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "drawCount": 10,
+  "sources": [
+    "q1: https://en.wikipedia.org/wiki/H%26M",
+    "q2: https://en.wikipedia.org/wiki/Zara_(retailer)",
+    "q3: https://en.wikipedia.org/wiki/Louis_Vuitton",
+    "q4: https://en.wikipedia.org/wiki/Louis_Vuitton",
+    "q5: https://en.wikipedia.org/wiki/Gucci",
+    "q6: https://en.wikipedia.org/wiki/Gucci",
+    "q7: https://en.wikipedia.org/wiki/Chanel",
+    "q8: https://en.wikipedia.org/wiki/Dior",
+    "q9: https://en.wikipedia.org/wiki/Jacob_W._Davis",
+    "q10: https://en.wikipedia.org/wiki/Levi_Strauss_%26_Co.",
+    "q11: https://en.wikipedia.org/wiki/Dassler_brothers_feud",
+    "q12: https://en.wikipedia.org/wiki/Vans",
+    "q13: https://en.wikipedia.org/wiki/Tiffany_%26_Co.",
+    "q14: https://en.wikipedia.org/wiki/LC_Waikiki",
+    "q15: https://en.wikipedia.org/wiki/Bata_Corporation",
+    "q16: https://en.wikipedia.org/wiki/Ralph_Lauren_Corporation",
+    "q17: https://en.wikipedia.org/wiki/Christian_Louboutin",
+    "q18: https://en.wikipedia.org/wiki/Lacoste",
+    "q19: https://en.wikipedia.org/wiki/Burberry",
+    "q20: https://en.wikipedia.org/wiki/Burberry",
+    "q21: https://en.wikipedia.org/wiki/Swoosh",
+    "q22: https://en.wikipedia.org/wiki/Chuck_Taylor_All-Stars",
+    "q23: https://en.wikipedia.org/wiki/Herm%C3%A8s",
+    "q24: https://en.wikipedia.org/wiki/Kelly_bag",
+    "q25: https://en.wikipedia.org/wiki/Chanel_2.55",
+    "q26: https://en.wikipedia.org/wiki/Swatch",
+    "q27: https://en.wikipedia.org/wiki/Rolex",
+    "q28: https://en.wikipedia.org/wiki/Asics",
+    "q29: https://en.wikipedia.org/wiki/The_North_Face",
+    "q30: https://en.wikipedia.org/wiki/Uniqlo",
+    "q31: https://en.wikipedia.org/wiki/Inditex",
+    "q32: https://en.wikipedia.org/wiki/Ray-Ban",
+    "q33: https://en.wikipedia.org/wiki/Sneakers",
+    "q34: https://en.wikipedia.org/wiki/Air_Jordan",
+    "q35: https://en.wikipedia.org/wiki/Jumpman_(logo)",
+    "q36: https://en.wikipedia.org/wiki/Adidas_Stan_Smith",
+    "q37: https://en.wikipedia.org/wiki/Reebok_Pump",
+    "q38: https://en.wikipedia.org/wiki/Nike_Mag",
+    "q39: https://en.wikipedia.org/wiki/Adidas_Superstar",
+    "q40: https://en.wikipedia.org/wiki/Onitsuka_Tiger",
+    "q41: https://en.wikipedia.org/wiki/Football_boot",
+    "q42: https://en.wikipedia.org/wiki/Dassler_brothers_feud",
+    "q43: https://en.wikipedia.org/wiki/Aglet",
+    "q44: https://en.wikipedia.org/wiki/Stiletto_heel",
+    "q45: https://en.wikipedia.org/wiki/Vans",
+    "q46: https://en.wikipedia.org/wiki/Shoelaces",
+    "q47: https://en.wikipedia.org/wiki/Note_(perfumery)",
+    "q48: https://en.wikipedia.org/wiki/Note_(perfumery)",
+    "q49: https://en.wikipedia.org/wiki/Perfume",
+    "q50: https://en.wikipedia.org/wiki/Perfume",
+    "q51: https://en.wikipedia.org/wiki/Agarwood",
+    "q52: https://en.wikipedia.org/wiki/Ambergris",
+    "q53: https://en.wikipedia.org/wiki/Musk",
+    "q54: https://english.ahram.org.eg/News/378508.aspx",
+    "q55: https://en.wikipedia.org/wiki/Grasse",
+    "q56: https://en.wikipedia.org/wiki/Petitgrain",
+    "q57: https://en.wikipedia.org/wiki/Orris_root",
+    "q58: https://en.wikipedia.org/wiki/Olfactory_fatigue",
+    "q59: https://en.wikipedia.org/wiki/Tapputi",
+    "q60: https://en.wikipedia.org/wiki/Rosa_%C3%97_damascena",
+    "q61: https://en.wikipedia.org/wiki/Calone",
+    "q62: https://theconversation.com/perfect-perfume-or-eau-de-cats-bum-why-scents-smell-different-and-4-fragrance-tips-203905",
+    "q63: https://en.wikipedia.org/wiki/Chanel_No._5",
+    "q64: https://en.wikipedia.org/wiki/Eau_de_Cologne",
+    "q65: https://en.wikipedia.org/wiki/4711",
+    "q66: https://en.wikipedia.org/wiki/Shalimar_(perfume)",
+    "q67: https://en.wikipedia.org/wiki/Miss_Dior",
+    "q68: https://en.wikipedia.org/wiki/Sauvage_(fragrance)",
+    "q69: https://en.wikipedia.org/wiki/Angel_(perfume)",
+    "q70: https://en.wikipedia.org/wiki/CK_One",
+    "q71: https://en.wikipedia.org/wiki/Old_Spice",
+    "q72: https://en.wikipedia.org/wiki/Baccarat_Rouge_540",
+    "q73: https://en.wikipedia.org/wiki/Joy_(perfume)",
+    "q74: https://en.wikipedia.org/wiki/Amouage",
+    "q75: https://en.wikipedia.org/wiki/Good_Girl_(fragrance)",
+    "q76: https://en.wikipedia.org/wiki/Perfume",
+    "q77: https://en.wikipedia.org/wiki/High-heeled_shoe",
+    "q78: https://en.wikipedia.org/wiki/Jeans",
+    "q79: https://en.wikipedia.org/wiki/Little_black_dress",
+    "q80: https://en.wikipedia.org/wiki/Trench_coat",
+    "q81: https://en.wikipedia.org/wiki/Fez_(hat)",
+    "q82: https://en.wikipedia.org/wiki/Young_Egypt_Party_(1933)",
+    "q83: https://en.wikipedia.org/wiki/Djellaba",
+    "q84: https://en.wikipedia.org/wiki/Kaftan",
+    "q85: https://en.wikipedia.org/wiki/Tatreez",
+    "q86: https://en.wikipedia.org/wiki/Palestinian_keffiyeh",
+    "q87: https://en.wikipedia.org/wiki/Bowler_hat",
+    "q88: https://en.wikipedia.org/wiki/T-shirt",
+    "q89: https://en.wikipedia.org/wiki/Pocket",
+    "q90: https://en.wikipedia.org/wiki/Laundry_symbol",
+    "q91: https://en.wikipedia.org/wiki/Stain_removal",
+    "q92: https://en.wikipedia.org/wiki/Stain_removal",
+    "q93: https://en.wikipedia.org/wiki/Detergent_enzymes",
+    "q94: https://en.wikipedia.org/wiki/Tineola_bisselliella",
+    "q95: https://en.wikipedia.org/wiki/Indigo_dye",
+    "q96: https://en.wikipedia.org/wiki/Cashmere_wool",
+    "q97: https://en.wikipedia.org/wiki/Shoe_size",
+    "q98: https://en.wikipedia.org/wiki/Vanity_sizing",
+    "q99: https://en.wikipedia.org/wiki/Nylon",
+    "q100: https://en.wikipedia.org/wiki/Satin",
+    "q101: https://en.wikipedia.org/wiki/Muslin",
+    "q102: https://en.wikipedia.org/wiki/Complementary_colors",
+    "q103: https://en.wikipedia.org/wiki/Thomas_Burberry",
+    "q104: https://fr.wikipedia.org/wiki/Vernis_%C3%A0_ongles",
+    "q105: https://en.wikipedia.org/wiki/Kohl_(cosmetics)",
+    "q106: https://en.wikipedia.org/wiki/Henna",
+    "q107: https://en.wikipedia.org/wiki/Lipstick",
+    "q108: https://en.wikipedia.org/wiki/Cochineal",
+    "q109: https://en.wikipedia.org/wiki/Mascara",
+    "q110: https://en.wikipedia.org/wiki/Maybelline_New_York",
+    "q111: https://en.wikipedia.org/wiki/Fineness",
+    "q112: https://en.wikipedia.org/wiki/Kokichi_Mikimoto",
+    "q113: https://en.wikipedia.org/wiki/Turquoise",
+    "q114: https://en.wikipedia.org/wiki/Met_Gala",
+    "q115: https://ar.wikipedia.org/wiki/%D8%A5%D9%8A%D9%84%D9%8A_%D8%B5%D8%B9%D8%A8",
+    "q116: https://ar.wikipedia.org/wiki/%D8%B9%D8%B2%D8%A9_%D9%81%D9%87%D9%85%D9%8A",
+    "q117: https://en.wikipedia.org/wiki/Naomi_Campbell",
+    "q118: https://en.wikipedia.org/wiki/Charles_Frederick_Worth",
+    "q119: https://en.wikipedia.org/wiki/Cartier_Tank",
+    "q120: https://en.wikipedia.org/wiki/New_York_Fashion_Week"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1947 اتفتح في السويد محل لبس ستات اسمه «هينيس»، يعني «بتاعتها». بقى أنهي ماركة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "مانجو"
+            },
+            {
+              "id": "q1b",
+              "text": "إتش آند إم"
+            },
+            {
+              "id": "q1c",
+              "text": "زارا"
+            },
+            {
+              "id": "q1d",
+              "text": "بيرشكا"
+            }
+          ],
+          "correctOptionId": "q1b"
+        },
+        "difficulty": "EASY",
+        "explanation": "حرف الـM جه سنة 1968، لما اشتروا محل لبس صيد اسمه «موريتس» ودخل معاه قسم الرجالة."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "أول محل لزارا كان على اسم فيلم مشهور، بس طلع بار جنبهم واخد نفس الاسم، فلخبطوا الحروف. الفيلم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "زوربا"
+            },
+            {
+              "id": "q2b",
+              "text": "زورو"
+            },
+            {
+              "id": "q2c",
+              "text": "سابرينا"
+            },
+            {
+              "id": "q2d",
+              "text": "سبارتاكوس"
+            }
+          ],
+          "correctOptionId": "q2a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البار كان على بُعد شارعين بس. ولولاه كنا هنقول «نازلين زوربا نشتري قميص»."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "شنط السفر زمان كان غطاها مقبّب عشان المطر ينزل من عليها. لويس فويتون خلّاه مسطّح، كسب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "الشنطة بقت تستحمل النار"
+            },
+            {
+              "id": "q3b",
+              "text": "الشنطة بقت تتشال على الضهر"
+            },
+            {
+              "id": "q3c",
+              "text": "الشنطة بقت تتقفل بمفتاح"
+            },
+            {
+              "id": "q3d",
+              "text": "الشنط بقت تترص فوق بعض"
+            }
+          ],
+          "correctOptionId": "q3d"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان ده سنة 1858، وبقماش كانفاس رمادي خلّى الشنطة خفيفة وما يدخلهاش هوا."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "نقشة لويس فويتون بالورد والحروف اتعملت في الأصل لهدف، والزمن هزّر معاها. الهدف كان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "تمييز شنط الستات"
+            },
+            {
+              "id": "q4b",
+              "text": "توفير الجلد"
+            },
+            {
+              "id": "q4c",
+              "text": "تخبية الخدوش"
+            },
+            {
+              "id": "q4d",
+              "text": "منع التقليد"
+            }
+          ],
+          "correctOptionId": "q4d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المفارقة إنها بقت من أكتر الماركات اللي بتتقلّد في عالم الموضة كله."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "جوتشيو جوتشي عرف ذوق الأغنيا وهو لسه شاب شغال في لندن. كان بيشتغل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "جرسون في مطعم سمك"
+            },
+            {
+              "id": "q5b",
+              "text": "بيّاع في محل ساعات"
+            },
+            {
+              "id": "q5c",
+              "text": "شيّال شنط في فندق"
+            },
+            {
+              "id": "q5d",
+              "text": "سوّاق عربية خيل"
+            }
+          ],
+          "correctOptionId": "q5c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفندق كان «سافوي» الفخم، وهناك شاف الزباين بتحب أنهي خامات وبتسافر إزاي."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "بعد الحرب العالمية التانية الخامات كانت شحيحة، فجوتشي عمل إيد الشنطة من حاجة ما تخطرش على البال. إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "خشب زيتون"
+            },
+            {
+              "id": "q6b",
+              "text": "نحاس أحمر"
+            },
+            {
+              "id": "q6c",
+              "text": "بامبو"
+            },
+            {
+              "id": "q6d",
+              "text": "حبل مراكب"
+            }
+          ],
+          "correctOptionId": "q6c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الشنطة نزلت سنة 1947، والبامبو طلع خفيف كمان. ورجعت للموضة تاني بعد عشرات السنين."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "شانيل فتحت محلها في شارع كامبون سنة 1910، وعقد الإيجار مانعها تبيع فساتين. باعت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "شنط"
+            },
+            {
+              "id": "q7b",
+              "text": "برانيط"
+            },
+            {
+              "id": "q7c",
+              "text": "عطور"
+            },
+            {
+              "id": "q7d",
+              "text": "جزم"
+            }
+          ],
+          "correctOptionId": "q7b"
+        },
+        "difficulty": "EASY",
+        "explanation": "السبب إن المكان كان فيه محل فساتين أصلًا. وبعدها بسنين بقى ليها هي محل فساتين كبير هناك."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "ديور قلب الموضة في الأربعينات، فرجالة اتلموا في «رابطة الأزواج المفلسين». كانوا معترضين على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "الفساتين اللي بقت قصيرة"
+            },
+            {
+              "id": "q8b",
+              "text": "القماش الكتير في الفستان"
+            },
+            {
+              "id": "q8c",
+              "text": "البرانيط الضخمة"
+            },
+            {
+              "id": "q8d",
+              "text": "الكعب العالي أوي"
+            }
+          ],
+          "correctOptionId": "q8b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الرابطة كان فيها 30 ألف راجل، وحجتهم إن كل متر زيادة بيتدفع من جيبهم."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "بداية الجينز كانت ست طلبت من خياط اسمه جاكوب ديفيس بنطلون ما يتقطعش لجوزها. جوزها كان شغال إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "بيسوق قطر"
+            },
+            {
+              "id": "q9b",
+              "text": "بيربّي خيل"
+            },
+            {
+              "id": "q9c",
+              "text": "بيقطّع خشب"
+            },
+            {
+              "id": "q9d",
+              "text": "بيدوّر على دهب"
+            }
+          ],
+          "correctOptionId": "q9c"
+        },
+        "difficulty": "HARD",
+        "explanation": "ديفيس كان بيعمل خيم وأغطية خيل، فقوّى جيوب البنطلون بنفس مسامير النحاس بتاعته."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1937 ليفايز غطّت بالقماش المسامير النحاس بتاعة الجيوب اللي ورا. المسامير كانت عاملة مشكلة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "بتخربش الكراسي"
+            },
+            {
+              "id": "q10b",
+              "text": "بتصدّي في الغسيل"
+            },
+            {
+              "id": "q10c",
+              "text": "بتلمع بالليل"
+            },
+            {
+              "id": "q10d",
+              "text": "بتسخن في الشمس"
+            }
+          ],
+          "correctOptionId": "q10a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المسامير خرمت القماش ورجعت تخربش تاني، فشالوها خالص في الخمسينات وحطوا خياطة تقيلة."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "بلد أديداس وبوما اتسمّت «بلد الرقاب المحنية». الناس كانت بتوطّي تبص على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "جزمة اللي قدامهم"
+            },
+            {
+              "id": "q11b",
+              "text": "الأرض المبلولة"
+            },
+            {
+              "id": "q11c",
+              "text": "الساعة اللي في إيديهم"
+            },
+            {
+              "id": "q11d",
+              "text": "حزام اللي قدامهم"
+            }
+          ],
+          "correctOptionId": "q11a"
+        },
+        "difficulty": "EASY",
+        "explanation": "كانوا عايزين يعرفوا الواحد من ناس أديداس ولا ناس بوما. البلد اسمها هيرتسوجن أوراخ في ألمانيا."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "أول يوم لمحل فانز سنة 1966، الزباين خدوا الجزم وروّحوا من غير ما يدفعوا، وصاحب المحل موافق. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "كان عيد ميلاده"
+            },
+            {
+              "id": "q12b",
+              "text": "كان عامل يوم ببلاش"
+            },
+            {
+              "id": "q12c",
+              "text": "مفتاح الخزنة ضاع منه"
+            },
+            {
+              "id": "q12d",
+              "text": "ما كانش معاه فكة"
+            }
+          ],
+          "correctOptionId": "q12d"
+        },
+        "difficulty": "EASY",
+        "explanation": "رجعوا تاني يوم ودفعوا. والمحل كمان كان فيه جزم للعرض بس، من غير بضاعة جاهزة."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "تيفاني بتاعة الألماظ والعلبة الزرقا ما بدأتش بالمجوهرات. أول محل سنة 1837 كان بيبيع إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "جزم رجالي"
+            },
+            {
+              "id": "q13b",
+              "text": "شاي وبن"
+            },
+            {
+              "id": "q13c",
+              "text": "ورق وأدوات مكتبية"
+            },
+            {
+              "id": "q13d",
+              "text": "أدوية وأعشاب"
+            }
+          ],
+          "correctOptionId": "q13c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أبو تشارلز تيفاني سلّفهم ألف دولار يبدأوا بيهم، من أرباح مصنع قطن."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "«إل سي وايكيكي» التركية ما اتولدتش في تركيا أصلًا. بدأت سنة 1988 في أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "فرنسا"
+            },
+            {
+              "id": "q14b",
+              "text": "أمريكا"
+            },
+            {
+              "id": "q14c",
+              "text": "إسبانيا"
+            },
+            {
+              "id": "q14d",
+              "text": "إيطاليا"
+            }
+          ],
+          "correctOptionId": "q14a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "حرفين LC من كلمتين بالفرنساوي معناهم «الصحاب»، ووايكيكي شاطئ في هاواي."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "ناس كتير فاكرة «باتا» مصرية من كتر ما اشترينا منها جزم المدرسة. أصلها من أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "إيطاليا"
+            },
+            {
+              "id": "q15b",
+              "text": "تركيا"
+            },
+            {
+              "id": "q15c",
+              "text": "التشيك"
+            },
+            {
+              "id": "q15d",
+              "text": "الهند"
+            }
+          ],
+          "correctOptionId": "q15c"
+        },
+        "difficulty": "EASY",
+        "explanation": "توماس باتا لما فلوسه قلّت خيّط الجزم من قماش بدل الجلد، فعدّى الأزمة."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "رالف لورين، صاحب لاعب البولو على القميص، بدأ شركته سنة 1967 بقطعة واحدة بس. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "كرافتات"
+            },
+            {
+              "id": "q16b",
+              "text": "جينز"
+            },
+            {
+              "id": "q16c",
+              "text": "شرابات"
+            },
+            {
+              "id": "q16d",
+              "text": "بدل"
+            }
+          ],
+          "correctOptionId": "q16a"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان عنده 28 سنة وشغال عند شركة كرافتات تانية قبل ما يستقل بنفسه."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "لوبوتان كان باصص لجزمة ناقصها حاجة، فخطف حاجة من مساعدته ودهن النعل أحمر. خطف إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "مانيكير"
+            },
+            {
+              "id": "q17b",
+              "text": "روج"
+            },
+            {
+              "id": "q17c",
+              "text": "لون أكل"
+            },
+            {
+              "id": "q17d",
+              "text": "حبر أحمر"
+            }
+          ],
+          "correctOptionId": "q17a"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان ده حوالي سنة 1993، والنعل الأحمر بقى علامة مسجّلة في كذا بلد واتعملت عشانه قضايا."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "لقب «التمساح» لزق في لاعب التنس رينيه لاكوست بسبب وعد من كابتن الفريق لو كسب الماتش. الوعد كان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "شنطة جلد تمساح"
+            },
+            {
+              "id": "q18b",
+              "text": "مضرب عليه تمساح"
+            },
+            {
+              "id": "q18c",
+              "text": "رحلة صيد تماسيح"
+            },
+            {
+              "id": "q18d",
+              "text": "تمساح صغير في بيته"
+            }
+          ],
+          "correctOptionId": "q18a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "خسر الماتش وما أخدش الشنطة، بس اللقب فضل، وصاحبه رسم له تمساح خيّطه على الجاكت."
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "كاروهات بربري المشهورة كانت في العشرينات مستخبية ومحدش بيشوفها غير صاحبها. كانت فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "بطانة البالطو"
+            },
+            {
+              "id": "q19b",
+              "text": "جوه علبة الهدية"
+            },
+            {
+              "id": "q19c",
+              "text": "تحت شريط البرنيطة"
+            },
+            {
+              "id": "q19d",
+              "text": "نعل الجزمة"
+            }
+          ],
+          "correctOptionId": "q19a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ولما طلعت لبره واتقلّدت في كل حتة، الماركة نفسها شالتها من 90% من منتجاتها."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1924 المتسلق جورج مالوري حاول يطلع إيفرست بجاكت من ماركة لسه موجودة. أنهي ماركة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "أديداس"
+            },
+            {
+              "id": "q20b",
+              "text": "بربري"
+            },
+            {
+              "id": "q20c",
+              "text": "نورث فيس"
+            },
+            {
+              "id": "q20d",
+              "text": "كولومبيا"
+            }
+          ],
+          "correctOptionId": "q20b"
+        },
+        "difficulty": "HARD",
+        "explanation": "نفس الماركة لبّست أموندسن، أول واحد وصل القطب الجنوبي، وجهّزت رحلة شاكلتون."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "كارولين ديفيدسون كانت طالبة لما رسمت علامة نايكي سنة 1971. قبضت كام دولار؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "3500"
+            },
+            {
+              "id": "q21b",
+              "text": "350"
+            },
+            {
+              "id": "q21c",
+              "text": "35000"
+            },
+            {
+              "id": "q21d",
+              "text": "35"
+            }
+          ],
+          "correctOptionId": "q21d"
+        },
+        "difficulty": "EASY",
+        "explanation": "سنة 1983 نايكي رجعت كرّمتها بخاتم دهب على شكل العلامة فيه ألماظة، ومعاه 500 سهم."
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "الدايرة اللي فيها نجمة على جنب كونفرس العالي ما كانتش زينة في الأول. كانت بتعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "تخبّي اسم اللاعب"
+            },
+            {
+              "id": "q22b",
+              "text": "تعكس نور الملعب"
+            },
+            {
+              "id": "q22c",
+              "text": "تمسك طرف الشراب"
+            },
+            {
+              "id": "q22d",
+              "text": "تحمي عضمة الكاحل"
+            }
+          ],
+          "correctOptionId": "q22d"
+        },
+        "difficulty": "HARD",
+        "explanation": "تشاك تايلور كان بيلعب باسكت وبيبيع الجزم، وإمضته اتكتبت جوه الدايرة دي بالظبط."
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "برتقاني هيرميس ما كانش اختيار فنان. إيه اللي فرضه على الدار؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "نقص الخامات في الحرب"
+            },
+            {
+              "id": "q23b",
+              "text": "رهان بين أصحاب الدار"
+            },
+            {
+              "id": "q23c",
+              "text": "طلب من ملكة إنجلترا"
+            },
+            {
+              "id": "q23d",
+              "text": "غلطة من مطبعة العلب"
+            }
+          ],
+          "correctOptionId": "q23a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان ده أيام الحرب العالمية التانية، واللون اللي جه بالعافية بقى هو لونهم الرسمي."
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1956 جريس كيلي غطّت حاجة بشنطة هيرميس من المصورين، فاتسمّت الشنطة «كيلي». غطّت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "بقعة على الفستان"
+            },
+            {
+              "id": "q24b",
+              "text": "خاتم الخطوبة"
+            },
+            {
+              "id": "q24c",
+              "text": "إيد متجبّسة"
+            },
+            {
+              "id": "q24d",
+              "text": "حملها"
+            }
+          ],
+          "correctOptionId": "q24d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الصورة نزلت في مجلة «لايف»، والموديل كان موجود من التلاتينات باسم تاني خالص."
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "شنطة شانيل المبطّنة أم سلسلة اسمها «2.55». الرقم ده إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "طول السلسلة بالمتر"
+            },
+            {
+              "id": "q25b",
+              "text": "رقم المحل في الشارع"
+            },
+            {
+              "id": "q25c",
+              "text": "سعرها بالألف فرنك"
+            },
+            {
+              "id": "q25d",
+              "text": "تاريخ تصميمها"
+            }
+          ],
+          "correctOptionId": "q25d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "يعني فبراير 1955. والدراع نفسه فكرته من شنط العساكر، عشان إيدك تفضل فاضية."
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "الناس فاكرة «سواتش» يعني «ساعة سويسرية». الاسم في الحقيقة مضغوط من كلمتين معناهم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "ساعة بسيطة"
+            },
+            {
+              "id": "q26b",
+              "text": "ساعة تانية"
+            },
+            {
+              "id": "q26c",
+              "text": "ساعة سباحة"
+            },
+            {
+              "id": "q26d",
+              "text": "ساعة سريعة"
+            }
+          ],
+          "correctOptionId": "q26b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الفكرة إنها ساعة رخيصة وملوّنة تغيّرها زي الكرافتة، جنب الساعة الغالية اللي عندك."
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "رولكس السويسرية ما اتأسستش في سويسرا. بدأت سنة 1905 في أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "فيينا"
+            },
+            {
+              "id": "q27b",
+              "text": "لندن"
+            },
+            {
+              "id": "q27c",
+              "text": "باريس"
+            },
+            {
+              "id": "q27d",
+              "text": "نيويورك"
+            }
+          ],
+          "correctOptionId": "q27b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الضرايب بعد الحرب العالمية الأولى طفّشتها على جنيف. والاسم اتاختار عشان يتنطق سهل بأي لغة."
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "حروف «أسيكس» اختصار لحكمة لاتيني قديمة إحنا حافظينها بالعربي من أيام المدرسة. أنهي واحدة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "الوقاية خير من العلاج"
+            },
+            {
+              "id": "q28b",
+              "text": "العقل السليم في الجسم السليم"
+            },
+            {
+              "id": "q28c",
+              "text": "من جدّ وجد ومن زرع حصد"
+            },
+            {
+              "id": "q28d",
+              "text": "في التأني السلامة وفي العجلة الندامة"
+            }
+          ],
+          "correctOptionId": "q28b"
+        },
+        "difficulty": "EASY",
+        "explanation": "باللاتيني: «أنيما سانا إن كوربوري سانو»، وأول حرف من كل كلمة عمل الاسم."
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "تلات خطوط مقوّسة جنب اسم «ذا نورث فيس». الشعار ده مرسوم من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "موجة بحر"
+            },
+            {
+              "id": "q29b",
+              "text": "جبل بجد"
+            },
+            {
+              "id": "q29c",
+              "text": "بصمة صباع"
+            },
+            {
+              "id": "q29d",
+              "text": "خيمة مفتوحة"
+            }
+          ],
+          "correctOptionId": "q29b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صخرة «هاف دوم» في حديقة يوسمتي الأمريكية، والماركة بدأت سنة 1966 عشان متسلقين الجبال."
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "اسم «يونيكلو» كان المفروض يتكتب بحرف C من «كلوذينج»، يعني لبس. حرف الـQ جه منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "رهان بين الموظفين"
+            },
+            {
+              "id": "q30b",
+              "text": "نصيحة خبير أسامي"
+            },
+            {
+              "id": "q30c",
+              "text": "حرف من اسم المالك"
+            },
+            {
+              "id": "q30d",
+              "text": "غلطة وقت التسجيل"
+            }
+          ],
+          "correctOptionId": "q30d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "حصلت سنة 1988 وهما بيسجّلوا الماركة في هونج كونج، والاسم أصله «لبس فريد من نوعه»."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "محلات «ليفتيز» اتفتحت سنة 1993 واسمها متاخد من البضاعة نفسها. كانت بتبيع إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "هدوم زارا القديمة"
+            },
+            {
+              "id": "q31b",
+              "text": "لبس للي بيكتبوا بالشمال"
+            },
+            {
+              "id": "q31c",
+              "text": "جزم فردة واحدة"
+            },
+            {
+              "id": "q31d",
+              "text": "لبس شغل للمصانع"
+            }
+          ],
+          "correctOptionId": "q31a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الاسم من كلمة إنجليزي معناها «البواقي»، نفس الكلمة اللي بتتقال على أكل امبارح."
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "نضارات «ري بان» بدأت بطلب من ناس نور الشغل كان مزغلل عينيهم. مين هما؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "نجوم السينما"
+            },
+            {
+              "id": "q32b",
+              "text": "الطيارين"
+            },
+            {
+              "id": "q32c",
+              "text": "سواقين التاكسي"
+            },
+            {
+              "id": "q32d",
+              "text": "لاعيبة التنس"
+            }
+          ],
+          "correctOptionId": "q32b"
+        },
+        "difficulty": "EASY",
+        "explanation": "أول نموذج سنة 1936 كان اسمه «أنتي جلير»، يعني ضد الزغللة، وعدساته كانت خضرا."
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "الكوتشي بالإنجليزي اسمه «سنيكرز»، من كلمة معناها «يتسحّب». إيه علاقة التسحّب بالجزمة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "أول واحد لبسها كان حرامي"
+            },
+            {
+              "id": "q33b",
+              "text": "نعلها ما بيعملش صوت"
+            },
+            {
+              "id": "q33c",
+              "text": "رباطها بيتلف زي التعبان"
+            },
+            {
+              "id": "q33d",
+              "text": "كانت بتتباع في السر"
+            }
+          ],
+          "correctOptionId": "q33b"
+        },
+        "difficulty": "EASY",
+        "explanation": "وقبلها المساجين كانوا بيسمّوا الحراس اسم شبهه، لأن جزمهم الكاوتش بتوصل من غير إنذار."
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "دوري السلة الأمريكي اعترض على ألوان جزمة مايكل جوردان. نايكي اتصرفت إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "دهنت الجزم كلها أبيض"
+            },
+            {
+              "id": "q34b",
+              "text": "رفعت قضية على الدوري"
+            },
+            {
+              "id": "q34c",
+              "text": "عملت من المنع إعلان"
+            },
+            {
+              "id": "q34d",
+              "text": "وقّفت بيع الجزمة سنتين"
+            }
+          ],
+          "correctOptionId": "q34c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الإعلان كان بيقول: الدوري منعها من الملعب، بس ما يقدرش يمنعك إنت تلبسها!"
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "خيال جوردان وهو طاير في الشعار شكله سلام دانك في ماتش. هو كان بيعمل إيه في الصورة الأصلية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "نطة باليه"
+            },
+            {
+              "id": "q35b",
+              "text": "بينزل من سلّم طيارة"
+            },
+            {
+              "id": "q35c",
+              "text": "بيعدّي حاجز جري"
+            },
+            {
+              "id": "q35d",
+              "text": "بيحتفل بنقطة الفوز"
+            }
+          ],
+          "correctOptionId": "q35a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الصورة كانت لمجلة «لايف» سنة 1984، والمفاجأة إنه كان لابس فيها جزمة نيو بالانس."
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "من 1973 لـ1978، لسان جزمة «ستان سميث» كان عليه وش ستان سميث وفوقه كلمة غريبة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "اسم لاعب تاني"
+            },
+            {
+              "id": "q36b",
+              "text": "اسم مراته"
+            },
+            {
+              "id": "q36c",
+              "text": "كلمة «مقلّد»"
+            },
+            {
+              "id": "q36d",
+              "text": "عنوان المصنع"
+            }
+          ],
+          "correctOptionId": "q36a"
+        },
+        "difficulty": "HARD",
+        "explanation": "الجزمة كانت باسم الفرنساوي روبير هاييه الأول، وأديداس فضلت محتارة سنين تشيل اسمه ولا لأ."
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1991 دي براون وطّى على جزمته الريبوك قدام الجمهور قبل السلام دانك اللي كسّبته. عمل فيها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "قلعها"
+            },
+            {
+              "id": "q37b",
+              "text": "نفخها"
+            },
+            {
+              "id": "q37c",
+              "text": "مضى عليها"
+            },
+            {
+              "id": "q37d",
+              "text": "باسها"
+            }
+          ],
+          "correctOptionId": "q37b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ريبوك «بامب» نزلت سنة 1989 وفيها مخدة هوا جوه اللسان، تتنفخ فتمسك الكاحل."
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "جزمة «العودة للمستقبل» نزل منها 1500 جوز في مزاد سنة 2011. فلوس المزاد راحت لإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "مدارس باسكت في أفريقيا"
+            },
+            {
+              "id": "q38b",
+              "text": "ترميم عربية الفيلم"
+            },
+            {
+              "id": "q38c",
+              "text": "متحف للخيال العلمي"
+            },
+            {
+              "id": "q38d",
+              "text": "أبحاث الشلل الرعاش"
+            }
+          ],
+          "correctOptionId": "q38d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بطل الفيلم مايكل جي فوكس عنده المرض ده. والنسخة دي ما كانتش بتربط نفسها زي الفيلم."
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "حتة الكاوتش اللي في بوز أديداس «سوبرستار» عملت لها لقب عند الناس. البوز شبه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "صدفة بحر"
+            },
+            {
+              "id": "q39b",
+              "text": "سن قرش"
+            },
+            {
+              "id": "q39c",
+              "text": "ضهر سلحفاة"
+            },
+            {
+              "id": "q39d",
+              "text": "بوز بطة"
+            }
+          ],
+          "correctOptionId": "q39a"
+        },
+        "difficulty": "EASY",
+        "explanation": "فرقة الراب «ران دي إم سي» لبستها على المسرح زي لبس الشارع، وطلعت منها بعقد إعلانات."
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1951 مصمم ياباني عايز جزمة باسكت ما تتزحلقش، فقلّد حاجة في حيوان بحري. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "جلد القرش"
+            },
+            {
+              "id": "q40b",
+              "text": "مصّاصات الأخطبوط"
+            },
+            {
+              "id": "q40c",
+              "text": "كمّاشة الكابوريا"
+            },
+            {
+              "id": "q40d",
+              "text": "قشر السلمون"
+            }
+          ],
+          "correctOptionId": "q40b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شركته كان اسمها «أونيتسوكا تايجر»، وهي اللي كبرت بعد كده وبقت «أسيكس»."
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "أقدم جزمة كورة مكتوبة في الورق كانت طلبية سنة 1526. مين اللي طلبها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "السلطان سليمان القانوني"
+            },
+            {
+              "id": "q41b",
+              "text": "الفنان مايكل أنجلو"
+            },
+            {
+              "id": "q41c",
+              "text": "ملك فرنسا فرانسوا الأول"
+            },
+            {
+              "id": "q41d",
+              "text": "ملك إنجلترا هنري التامن"
+            }
+          ],
+          "correctOptionId": "q41d"
+        },
+        "difficulty": "HARD",
+        "explanation": "وأول جزمة اتصممت للكورة بجد في القرن الـ19 كان وزنها نص كيلو وواصلة للكاحل."
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "في كاس العالم 1970 بيليه طلب من الحكم يأخّر ضربة البداية. كان عايز يعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "يشرب ميّه"
+            },
+            {
+              "id": "q42b",
+              "text": "يربط الجزمة"
+            },
+            {
+              "id": "q42c",
+              "text": "يسلّم على أمه"
+            },
+            {
+              "id": "q42d",
+              "text": "يبدّل القميص"
+            }
+          ],
+          "correctOptionId": "q42b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الكاميرات كلها قرّبت على جزمته الـ«بوما»، وده كان متفق عليه في عقد الرعاية."
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "الحتة البلاستيك اللي في آخر رباط الجزمة ليها اسم: «أجلت». أصل الكلمة معناه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "مفتاح"
+            },
+            {
+              "id": "q43b",
+              "text": "إبرة"
+            },
+            {
+              "id": "q43c",
+              "text": "نقطة"
+            },
+            {
+              "id": "q43d",
+              "text": "ديل"
+            }
+          ],
+          "correctOptionId": "q43b"
+        },
+        "difficulty": "HARD",
+        "explanation": "من غيرها الرباط يتنسل وتقعد تلضمه في الخرم زي الخيط بالظبط."
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "كعب رفيع ممكن يعلّم في الباركيه أكتر من رجل فيل. إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "الكعب بيلفّ زي المسمار"
+            },
+            {
+              "id": "q44b",
+              "text": "الخشب بيتأثر بالجلد"
+            },
+            {
+              "id": "q44c",
+              "text": "الكعب بيسخن من المشي"
+            },
+            {
+              "id": "q44d",
+              "text": "الوزن كله على نقطة"
+            }
+          ],
+          "correctOptionId": "q44d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفيل تقيل أوي، بس وزنه متوزّع على أربع رجلين عريضة."
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "كاروهات فانز الأبيض في إسود، الشركة خدت فكرتها من مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "بطل شطرنج زار المصنع"
+            },
+            {
+              "id": "q45b",
+              "text": "مطبخ بيت صاحب الشركة"
+            },
+            {
+              "id": "q45c",
+              "text": "سواقين التاكسي في نيويورك"
+            },
+            {
+              "id": "q45d",
+              "text": "عيال السكيت رسموها على جزمهم"
+            }
+          ],
+          "correctOptionId": "q45d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وابن أحد أصحاب الشركة رسم لوجو السكيت بتاعهم وهو عنده 13 سنة، عشان يرشّه على لوحه."
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "جزمة فيها 6 أجواز خروم، وانت عايز تجرّب كل طرق لضم الرباط. هتجرّب كام طريقة تقريبًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "5 آلاف"
+            },
+            {
+              "id": "q46b",
+              "text": "720"
+            },
+            {
+              "id": "q46c",
+              "text": "2 تريليون"
+            },
+            {
+              "id": "q46d",
+              "text": "3 مليون"
+            }
+          ],
+          "correctOptionId": "q46c"
+        },
+        "difficulty": "HARD",
+        "explanation": "ومع ده كله معظمنا بيستعمل طريقة واحدة. ولو الفيونكة واقفة بالطول، العقدة غالبًا معكوسة."
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "رشّيت عطر في المحل وعجبك، وبعد نص ساعة بقى ريحة تانية خالص. إيه اللي حصل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "الروايح الخفيفة طارت"
+            },
+            {
+              "id": "q47b",
+              "text": "الكحول اتحوّل لسكر"
+            },
+            {
+              "id": "q47c",
+              "text": "العطر اتجمّد على جلدك"
+            },
+            {
+              "id": "q47d",
+              "text": "الإزازة كانت مفتوحة من قبلك"
+            }
+          ],
+          "correctOptionId": "q47a"
+        },
+        "difficulty": "EASY",
+        "explanation": "دي «قمة» العطر: ليمون وأخواته، جزيئات صغيرة بتتبخر بسرعة، وبعدها يبان القلب والقاعدة."
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "بصّيت على مكونات عطر. أنهي واحد فيهم أقرب إنك تلاقيه على الكوفية تاني يوم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "المسك"
+            },
+            {
+              "id": "q48b",
+              "text": "الجنزبيل"
+            },
+            {
+              "id": "q48c",
+              "text": "البرجموت"
+            },
+            {
+              "id": "q48d",
+              "text": "الليمون"
+            }
+          ],
+          "correctOptionId": "q48a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ده من «قاعدة» العطر: جزيئات تقيلة بتتبخر على مهلها، وساعات تقعد أكتر من 24 ساعة."
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "نفس العطر بنفس الحجم مكتوب على كل إزازة اسم مختلف. أنهي واحدة فيها زيت عطر أكتر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "أو دو كولون"
+            },
+            {
+              "id": "q49b",
+              "text": "أفتر شيف"
+            },
+            {
+              "id": "q49c",
+              "text": "أو دو بارفان"
+            },
+            {
+              "id": "q49d",
+              "text": "أو دو تواليت"
+            }
+          ],
+          "correctOptionId": "q49c"
+        },
+        "difficulty": "EASY",
+        "explanation": "من 15 لـ20% زيت عطر تقريبًا، والكولونيا 2 أو 3% بس. فرق السعر ليه سبب."
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "كلمة «برفان» أصلها لاتيني. معناها الأصلي إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "من خلال الدخان"
+            },
+            {
+              "id": "q50b",
+              "text": "نَفَس الملوك"
+            },
+            {
+              "id": "q50c",
+              "text": "نقطة من السما"
+            },
+            {
+              "id": "q50d",
+              "text": "ميّة الزهر"
+            }
+          ],
+          "correctOptionId": "q50a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "يعني البخّور اللي في بيت جدتك أقرب لأصل الكلمة من أي إزازة في الدرج."
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "شجر العود السليم خشبه فاتح ومالوش ريحة تقريبًا. إمتى بيطلّع العود الغالي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "لما البرق يضربه"
+            },
+            {
+              "id": "q51b",
+              "text": "لما يتسقى ميّه مالحة"
+            },
+            {
+              "id": "q51c",
+              "text": "لما يزهّر أول مرة"
+            },
+            {
+              "id": "q51d",
+              "text": "لما يصيبه عفن"
+            }
+          ],
+          "correctOptionId": "q51d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الشجرة بتدافع عن نفسها بمادة ريحتها هي العود. وفي الغابة حوالي 7 من كل 100 شجرة بس بتتصاب."
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "عنبر الحوت بيترمي على الشط ومحدش بياخد باله منه. الباحثين عنه بيستعينوا بمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "قطط"
+            },
+            {
+              "id": "q52b",
+              "text": "قرود"
+            },
+            {
+              "id": "q52c",
+              "text": "نوارس"
+            },
+            {
+              "id": "q52d",
+              "text": "كلاب"
+            }
+          ],
+          "correctOptionId": "q52d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أول ما يطلع من الحوت ريحته وحشة جدًا، وبعد سنين عايم في البحر بتبقى حلوة وغالية."
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "المسك الأصلي قبل ما يبقى صناعي كان بييجي من حيوان. أنهي حيوان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "حوت"
+            },
+            {
+              "id": "q53b",
+              "text": "خروف"
+            },
+            {
+              "id": "q53c",
+              "text": "جمل"
+            },
+            {
+              "id": "q53d",
+              "text": "غزال"
+            }
+          ],
+          "correctOptionId": "q53d"
+        },
+        "difficulty": "EASY",
+        "explanation": "من أواخر القرن الـ19 العطّارين حوّلوا للصناعي، أوفر وأرحم بالحيوان، وبيسمّوه «مسك أبيض»."
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "في غيطان الياسمين في الغربية، الفلاحين بينزلوا يجمعوا الزهر الساعة كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "العصر"
+            },
+            {
+              "id": "q54b",
+              "text": "نص الليل"
+            },
+            {
+              "id": "q54c",
+              "text": "المغرب"
+            },
+            {
+              "id": "q54d",
+              "text": "الضهر"
+            }
+          ],
+          "correctOptionId": "q54b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الزهرة بتفتح على آخرها بالليل. وأكتر من 90% من غيطان الياسمين في مصر في الغربية."
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "«جراس» الفرنسية عاصمة العطور كانت زمان ريحتها تقفل النفس. كانت مشهورة بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "دباغة الجلود"
+            },
+            {
+              "id": "q55b",
+              "text": "تجفيف التبغ"
+            },
+            {
+              "id": "q55c",
+              "text": "تمليح السمك"
+            },
+            {
+              "id": "q55d",
+              "text": "مناجم الكبريت"
+            }
+          ],
+          "correctOptionId": "q55a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "دبّاغ اسمه جاليمار عطّر جوانتي جلد وأهداه للملكة كاترين دي ميديشي، فالموضة مسكت."
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "شجرة واحدة بتدّي العطّارين «نيرولي» من زهرها و«بيتي جران» من ورقها. شجرة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "الرمان"
+            },
+            {
+              "id": "q56b",
+              "text": "الزيتون"
+            },
+            {
+              "id": "q56c",
+              "text": "النارنج"
+            },
+            {
+              "id": "q56d",
+              "text": "الجوافة"
+            }
+          ],
+          "correctOptionId": "q56c"
+        },
+        "difficulty": "HARD",
+        "explanation": "«بيتي جران» يعني حبة صغيرة، لأنه زمان كان بيتعمل من الثمرة الخضرا وهي لسه صغيرة."
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "جذر السوسن من أغلى خامات العطور، وسر الغلا في الصبر. ممكن يتساب ينشف قد إيه قبل ما يتطحن؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "5 أسابيع"
+            },
+            {
+              "id": "q57b",
+              "text": "5 سنين"
+            },
+            {
+              "id": "q57c",
+              "text": "5 شهور"
+            },
+            {
+              "id": "q57d",
+              "text": "5 أيام"
+            }
+          ],
+          "correctOptionId": "q57b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الطن منه بيدّي 2 كيلو زيت بس، وريحته في الآخر شبه البنفسج مش السوسن."
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "بيّاع العطور ناولك بُن تشمّه عشان «يصفّي مناخيرك». لما الباحثين جرّبوا ده، البُن طلع عامل زي إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "الهوا العادي"
+            },
+            {
+              "id": "q58b",
+              "text": "نص ساعة راحة"
+            },
+            {
+              "id": "q58c",
+              "text": "غسيل المناخير بميّه"
+            },
+            {
+              "id": "q58d",
+              "text": "النشادر القوي"
+            }
+          ],
+          "correctOptionId": "q58a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قارنوه كمان بشرايح لمون، والتلاتة طلعوا زي بعض. البُن ينفع أكتر في الكنكة."
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "من أوائل الكيميائيين المسجّلين في التاريخ ست اسمها «تابوتي»، كانت بتعمل عطور للقصر. كانت فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "الصين"
+            },
+            {
+              "id": "q59b",
+              "text": "مصر القديمة"
+            },
+            {
+              "id": "q59c",
+              "text": "بلاد الرافدين"
+            },
+            {
+              "id": "q59d",
+              "text": "اليونان"
+            }
+          ],
+          "correctOptionId": "q59c"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمها على لوح مسماري عمره حوالي 3200 سنة، وفيه وصفة بالزهور والمُرّ والتقطير."
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "الورد الطايفي والورد البلغاري طلعوا نفس الوردة، واسمها على مدينة عربية. أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "دمشق"
+            },
+            {
+              "id": "q60b",
+              "text": "بغداد"
+            },
+            {
+              "id": "q60c",
+              "text": "تونس"
+            },
+            {
+              "id": "q60d",
+              "text": "القاهرة"
+            }
+          ],
+          "correctOptionId": "q60a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اليونسكو سجّلتها سنة 2019 ضمن تراث سوريا، وهي نوع مزروع ما بيطلعش لوحده في البرّية."
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "ريحة «نسمة البحر» في برفانات كتير جاية من مادة اسمها كالون. العطّارين مدلّعينها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "دخان الموج"
+            },
+            {
+              "id": "q61b",
+              "text": "عصير الصدف"
+            },
+            {
+              "id": "q61c",
+              "text": "كيتون البطيخ"
+            },
+            {
+              "id": "q61d",
+              "text": "ملح المرجان"
+            }
+          ],
+          "correctOptionId": "q61c"
+        },
+        "difficulty": "HARD",
+        "explanation": "اكتشفتها شركة أدوية سنة 1966، وريحتها بحر على شمّام على هوا نضيف."
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "نفس الإزازة، وريحتها على صاحبك أحلى منك. إيه اللي بيفرق من جسم للتاني؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "طول الشخص"
+            },
+            {
+              "id": "q62b",
+              "text": "لون العينين"
+            },
+            {
+              "id": "q62c",
+              "text": "فصيلة الدم"
+            },
+            {
+              "id": "q62d",
+              "text": "نوع الجلد"
+            }
+          ],
+          "correctOptionId": "q62d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الجلد الناشف بيمتص جزء من العطر، فحط كريم مرطّب الأول وهيقعد أكتر."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1920 حطّوا قدام شانيل عينات عطور مرقّمة تختار منها. ليه عطرها اسمه «رقم 5»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "سعره كان 5 فرنك"
+            },
+            {
+              "id": "q63b",
+              "text": "كان خامس عطر تبيعه"
+            },
+            {
+              "id": "q63c",
+              "text": "كان رقم العينة"
+            },
+            {
+              "id": "q63d",
+              "text": "اتخلط في 5 سنين"
+            }
+          ],
+          "correctOptionId": "q63c"
+        },
+        "difficulty": "EASY",
+        "explanation": "العينات كانت من 1 لـ5 ومن 20 لـ24. وهي أصلًا كانت بتعرض فساتينها يوم 5 من شهر 5."
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "العطّار الإيطالي فارينا عمل الكولونيا الأصلية من أكتر من 300 سنة، وكتب لأخوه إنها بتفكّره بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "شط البحر بالليل"
+            },
+            {
+              "id": "q64b",
+              "text": "صبح ربيع في بلده"
+            },
+            {
+              "id": "q64c",
+              "text": "قهوة أمه"
+            },
+            {
+              "id": "q64d",
+              "text": "مكتبة قديمة"
+            }
+          ],
+          "correctOptionId": "q64b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قال كمان زهر برتقان بعد المطر. وكان بيبعت الإزايز لمعظم قصور الملوك في أوروبا."
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "كولونيا «4711» الألمانية، الرقم ده بتاع إيه أصلًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "عربية جيش"
+            },
+            {
+              "id": "q65b",
+              "text": "غرفة في فندق"
+            },
+            {
+              "id": "q65c",
+              "text": "صفحة في كتاب وصفات"
+            },
+            {
+              "id": "q65d",
+              "text": "بيت في الشارع"
+            }
+          ],
+          "correctOptionId": "q65d"
+        },
+        "difficulty": "HARD",
+        "explanation": "سنة 1794 مدينة كولونيا رقّمت كل بيوتها ورا بعض، من غير ما كل شارع يبدأ من واحد."
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "عطر «شاليمار» طلع من قصة حب إمبراطور ومراته، نفس القصة اللي ورا مبنى مشهور. أنهي مبنى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "تاج محل"
+            },
+            {
+              "id": "q66b",
+              "text": "قصر باكنجهام"
+            },
+            {
+              "id": "q66c",
+              "text": "قصر الحمرا"
+            },
+            {
+              "id": "q66d",
+              "text": "قصر فرساي"
+            }
+          ],
+          "correctOptionId": "q66a"
+        },
+        "difficulty": "EASY",
+        "explanation": "شاليمار اسم جناين في لاهور. والإزازة بغطاها الأزرق المروحة خدت جايزة سنة 1925."
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "كريستيان ديور سمّى عطر «ميس ديور» على واحدة بجد كانوا بينادوها كده. مين هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "أول زبونة عنده"
+            },
+            {
+              "id": "q67b",
+              "text": "أخته"
+            },
+            {
+              "id": "q67c",
+              "text": "المدرّسة بتاعته"
+            },
+            {
+              "id": "q67d",
+              "text": "خطيبته"
+            }
+          ],
+          "correctOptionId": "q67b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كاترين ديور كانت في المقاومة الفرنسية أيام الحرب، والعطر كان تحية ليها."
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "أول إعلان لعطر «سوفاج» من ديور سنة 2015 كان بطله ممثل مشهور. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "براد بيت"
+            },
+            {
+              "id": "q68b",
+              "text": "ليوناردو دي كابريو"
+            },
+            {
+              "id": "q68c",
+              "text": "جوني ديب"
+            },
+            {
+              "id": "q68d",
+              "text": "توم كروز"
+            }
+          ],
+          "correctOptionId": "q68c"
+        },
+        "difficulty": "EASY",
+        "explanation": "ما تلخبطوش بينه وبين «أو سوفاج»: ده عطر تاني خالص من ديور نازل من سنة 1966."
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1992 موجلر نزّل عطر «إنجل» في إزازة نجمة، وفتح بيه عيلة عطور جديدة. ريحتها زي إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "الورق القديم"
+            },
+            {
+              "id": "q69b",
+              "text": "الجلد الجديد"
+            },
+            {
+              "id": "q69c",
+              "text": "الحلويات"
+            },
+            {
+              "id": "q69d",
+              "text": "الأرض بعد المطر"
+            }
+          ],
+          "correctOptionId": "q69c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "فيه برالين وفانيليا وتوت أحمر. العيلة دي بيسمّوها «جورماند»، يعني لذيذ."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "عطر «سي كيه ون» خبط الدنيا في التسعينات لأنه كسر قاعدة في رفوف المحلات. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "من غير إزازة خالص"
+            },
+            {
+              "id": "q70b",
+              "text": "بيتباع بالكيلو"
+            },
+            {
+              "id": "q70c",
+              "text": "مالوش ريحة لأول ساعة"
+            },
+            {
+              "id": "q70d",
+              "text": "للراجل والست سوا"
+            }
+          ],
+          "correctOptionId": "q70d"
+        },
+        "difficulty": "EASY",
+        "explanation": "نزل سنة 1994، وفي نص التسعينات كان بيدخّل حوالي 90 مليون دولار في السنة."
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "«أولد سبايس» بتاع أبوك وجدك، أول نسخة منه سنة 1937 كانت معمولة لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "الأطفال"
+            },
+            {
+              "id": "q71b",
+              "text": "البحّارة"
+            },
+            {
+              "id": "q71c",
+              "text": "الستات"
+            },
+            {
+              "id": "q71d",
+              "text": "الجنود"
+            }
+          ],
+          "correctOptionId": "q71c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نسخة الرجالة جت بعدها. ومعظم المراكب المرسومة عليه مراكب حقيقية كان ليها أسامي."
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "في اسم عطر «باكارا روج 540» الرقم ده إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "درجة حرارة"
+            },
+            {
+              "id": "q72b",
+              "text": "وزن الإزازة بالجرام"
+            },
+            {
+              "id": "q72c",
+              "text": "رقم أوضة في فندق"
+            },
+            {
+              "id": "q72d",
+              "text": "عدد مكوّنات العطر"
+            }
+          ],
+          "correctOptionId": "q72a"
+        },
+        "difficulty": "HARD",
+        "explanation": "دي الدرجة اللي بيتعمل عندها كريستال باكارا، والعطر اتعمل أصلًا لشركة الكريستال نفسها."
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "عطر «جوي» مشهور بالبذخ. عشان يطلع 30 ملّي بس، محتاج كام زهرة ياسمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "ألف"
+            },
+            {
+              "id": "q73b",
+              "text": "مليون"
+            },
+            {
+              "id": "q73c",
+              "text": "200"
+            },
+            {
+              "id": "q73d",
+              "text": "10 آلاف"
+            }
+          ],
+          "correctOptionId": "q73d"
+        },
+        "difficulty": "HARD",
+        "explanation": "وفوقهم 336 وردة. والأغرب إنه نزل بعد ما بورصة نيويورك وقعت سنة 1929."
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "غطا إزازة عطور «أمواج» الرجالي شكل مقبض الخنجر. الدار دي من أنهي بلد عربي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "الكويت"
+            },
+            {
+              "id": "q74b",
+              "text": "البحرين"
+            },
+            {
+              "id": "q74c",
+              "text": "سلطنة عمان"
+            },
+            {
+              "id": "q74d",
+              "text": "المغرب"
+            }
+          ],
+          "correctOptionId": "q74c"
+        },
+        "difficulty": "EASY",
+        "explanation": "اتأسست سنة 1983 بطلب من السلطان قابوس، والغطا الحريمي شكل قبة جامعه الكبير."
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "إزازة عطر «جود جيرل» من كارولينا هيريرا بتتساب على التسريحة زي التحفة. شكلها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "قلم روج"
+            },
+            {
+              "id": "q75b",
+              "text": "مروحة"
+            },
+            {
+              "id": "q75c",
+              "text": "جزمة كعب"
+            },
+            {
+              "id": "q75d",
+              "text": "شنطة إيد"
+            }
+          ],
+          "correctOptionId": "q75c"
+        },
+        "difficulty": "EASY",
+        "explanation": "نزل سنة 2016، والشرق الأوسط كان من أول الأماكن اللي اتباع فيها، قبل أمريكا."
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "عالم عربي من القرن التاسع كتب كتاب في كيمياء العطر، فيه أكتر من 100 وصفة. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "ابن خلدون"
+            },
+            {
+              "id": "q76b",
+              "text": "الكندي"
+            },
+            {
+              "id": "q76c",
+              "text": "ابن بطوطة"
+            },
+            {
+              "id": "q76d",
+              "text": "المتنبي"
+            }
+          ],
+          "correctOptionId": "q76b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الكتاب فيه كمان إزاي تقلّد الخامات الغالية بحاجات أرخص. يعني «هاي كوبي» من أكتر من ألف سنة."
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "الكعب العالي لبسوه الرجالة من حوالي ألف سنة، وقبل الستات بكتير. كانوا محتاجينه في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "عصر الزيتون"
+            },
+            {
+              "id": "q77b",
+              "text": "طلوع الجبال"
+            },
+            {
+              "id": "q77c",
+              "text": "ركوب الخيل"
+            },
+            {
+              "id": "q77d",
+              "text": "صيد السمك"
+            }
+          ],
+          "correctOptionId": "q77c"
+        },
+        "difficulty": "EASY",
+        "explanation": "فرسان بلاد فارس كانوا بيثبّتوا بيه رجلهم في الركاب. وبوت الكاوبوي لسه فيه كعب لنفس السبب."
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "كلمة «جينز» جاية من نطق الفرنساويين لاسم مينا إيطالية. أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "باليرمو"
+            },
+            {
+              "id": "q78b",
+              "text": "نابولي"
+            },
+            {
+              "id": "q78c",
+              "text": "جنوة"
+            },
+            {
+              "id": "q78d",
+              "text": "البندقية"
+            }
+          ],
+          "correctOptionId": "q78c"
+        },
+        "difficulty": "HARD",
+        "explanation": "أسطولها كان بيلبّس البحّارة القماش ده لأنه يستحمل مبلول وناشف."
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1926 مجلة «فوج» شافت فستان شانيل الإسود البسيط وشبّهته بعربية. أنهي عربية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "بوجاتي"
+            },
+            {
+              "id": "q79b",
+              "text": "فورد"
+            },
+            {
+              "id": "q79c",
+              "text": "رولز رويس"
+            },
+            {
+              "id": "q79d",
+              "text": "مرسيدس"
+            }
+          ],
+          "correctOptionId": "q79b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قصدهم إنه عملي وهيلبسه الكل. وقبلها الإسود كان لبس حداد أو يونيفورم الخدّامات."
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "«ترنش كوت» بتاع المفتشين في الأفلام. كلمة «ترنش» دي معناها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "مطر"
+            },
+            {
+              "id": "q80b",
+              "text": "محطة"
+            },
+            {
+              "id": "q80c",
+              "text": "ضباب"
+            },
+            {
+              "id": "q80d",
+              "text": "خندق"
+            }
+          ],
+          "correctOptionId": "q80d"
+        },
+        "difficulty": "EASY",
+        "explanation": "ظباط الإنجليز لبسوه في خنادق الحرب العالمية الأولى، وبعدها همفري بوجارت لبّسه للسينما."
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "الخواجات بيسمّوا الطربوش على اسم مدينة عربية، كان بييجي منها التوت الأحمر اللي بيتصبغ بيه. أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "حلب"
+            },
+            {
+              "id": "q81b",
+              "text": "الموصل"
+            },
+            {
+              "id": "q81c",
+              "text": "فاس"
+            },
+            {
+              "id": "q81d",
+              "text": "القيروان"
+            }
+          ],
+          "correctOptionId": "q81c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "السلطان محمود التاني لبّسه لجيشه سنة 1827، وبعد أقل من مية سنة تركيا نفسها منعته."
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1931 طلبة مصريين لمّوا من الناس قرش على قرش عشان يبنوا مصنع. كان هيصنع إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "طرابيش"
+            },
+            {
+              "id": "q82b",
+              "text": "عجل"
+            },
+            {
+              "id": "q82c",
+              "text": "راديوهات"
+            },
+            {
+              "id": "q82d",
+              "text": "كبريت"
+            }
+          ],
+          "correctOptionId": "q82a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اتسمّى «مشروع القرش». واتحمّسوا لما اكتشفوا إن الطربوش اللي على راسهم بيتصنع بره مصر."
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "الجلابة المغربي ليها زعبوط واسع ورا الضهر. لما الجو يبقى حر، الناس بتستعمله في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "يهوّوا بيه على الفحم"
+            },
+            {
+              "id": "q83b",
+              "text": "يشيلوا فيه العيش"
+            },
+            {
+              "id": "q83c",
+              "text": "ينشّفوا فيه الشاي"
+            },
+            {
+              "id": "q83d",
+              "text": "ينوّموا فيه العيال"
+            }
+          ],
+          "correctOptionId": "q83b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه «القُب»، وبيساع أكياس بقالة كاملة. وزمان كان بيحمي الوش من رملة الصحرا."
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "قفاطين القصر العثماني المشغولة كانت بتتقدّم هدية رسمية في قصر توب كابي. لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "سفراء الدول"
+            },
+            {
+              "id": "q84b",
+              "text": "طباخين القصر"
+            },
+            {
+              "id": "q84c",
+              "text": "طلبة المدارس"
+            },
+            {
+              "id": "q84d",
+              "text": "عرسان العاصمة"
+            }
+          ],
+          "correctOptionId": "q84a"
+        },
+        "difficulty": "HARD",
+        "explanation": "اللون والزراير والشرايط كانوا بيقولوا رتبة اللي لابسه. والقصر لسه شايل حوالي 2500 قطعة."
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "زمان في فلسطين، نقشة التطريز على ثوب الست كانت بتقول للي يفهم فيها حاجة عنها. إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "عندها كام ولد"
+            },
+            {
+              "id": "q85b",
+              "text": "عندها كام سنة"
+            },
+            {
+              "id": "q85c",
+              "text": "بيتها فيه كام أوضة"
+            },
+            {
+              "id": "q85d",
+              "text": "هي من أنهي قرية"
+            }
+          ],
+          "correctOptionId": "q85d"
+        },
+        "difficulty": "EASY",
+        "explanation": "كل قرية كان ليها نقشاتها. واليونسكو سجّلت التطريز الفلسطيني على قايمة التراث سنة 2021."
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "الكوفية الفلسطينية على طرفها نقشة ورق شجر، رمز للصمود. ورق إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "زيتون"
+            },
+            {
+              "id": "q86b",
+              "text": "نخل"
+            },
+            {
+              "id": "q86c",
+              "text": "عنب"
+            },
+            {
+              "id": "q86d",
+              "text": "تين"
+            }
+          ],
+          "correctOptionId": "q86a"
+        },
+        "difficulty": "EASY",
+        "explanation": "والشبكة اللي في النص بتفكّر بشبك الصيادين والبحر، والخطوط التخينة بطرق التجارة."
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1849 زبون استلم أول برنيطة «بولر» في لندن، واختبر جودتها قدام البيّاع. عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "رماها من الشباك"
+            },
+            {
+              "id": "q87b",
+              "text": "داس عليها برجله"
+            },
+            {
+              "id": "q87c",
+              "text": "لبّسها لحصانه"
+            },
+            {
+              "id": "q87d",
+              "text": "شرب فيها ميّه"
+            }
+          ],
+          "correctOptionId": "q87b"
+        },
+        "difficulty": "EASY",
+        "explanation": "داس مرتين واستحملت فدفع. كانت معمولة تحمي راس حرّاس الصيد من فروع الشجر."
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "حرف الـT في كلمة «تي شيرت» جاي منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "اسم اللي اخترعه"
+            },
+            {
+              "id": "q88b",
+              "text": "أول حرف من تكساس"
+            },
+            {
+              "id": "q88c",
+              "text": "لاعيبة التنس"
+            },
+            {
+              "id": "q88d",
+              "text": "شكله وهو مفرود"
+            }
+          ],
+          "correctOptionId": "q88d"
+        },
+        "difficulty": "EASY",
+        "explanation": "مارلون براندو لبسه في فيلم في الخمسينات، فالناس اقتنعت إنه ينفع لبس خروج."
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "دراسة سنة 2018 قاست الجيوب اللي قدام في جينز الستات. أكتر من نصها ما ساعش إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "منديل ورق"
+            },
+            {
+              "id": "q89b",
+              "text": "دبلة"
+            },
+            {
+              "id": "q89c",
+              "text": "عملة معدن"
+            },
+            {
+              "id": "q89d",
+              "text": "محفظة رفيعة"
+            }
+          ],
+          "correctOptionId": "q89d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عشان كده بيسمّوها ساعات «جيوب بوتمكين»، على حكاية القرية اللي كانت واجهات وبس."
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "على تيكت القميص رسمة مثلث فاضي. العلامة دي بتتكلم عن إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "العصر في الغسالة"
+            },
+            {
+              "id": "q90b",
+              "text": "المكواة بالبخار"
+            },
+            {
+              "id": "q90c",
+              "text": "الكلور والمبيّضات"
+            },
+            {
+              "id": "q90d",
+              "text": "النشر في الشمس"
+            }
+          ],
+          "correctOptionId": "q90c"
+        },
+        "difficulty": "EASY",
+        "explanation": "مثلث عليه غلط يعني ممنوع أي مبيّض. والدايرة معناها تنضيف في محل متخصص."
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "القميص اتبقّع وانت مستعجل. أنهي حركة من دول ممكن تثبّت البقعة وتخليها تعيش معاك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "تنقعها في صابون"
+            },
+            {
+              "id": "q91b",
+              "text": "تغسلها على طول"
+            },
+            {
+              "id": "q91c",
+              "text": "تمسحها بإسفنجة"
+            },
+            {
+              "id": "q91d",
+              "text": "تكويها"
+            }
+          ],
+          "correctOptionId": "q91d"
+        },
+        "difficulty": "EASY",
+        "explanation": "السخونة بتمسّك البقعة في القماش، والدعك الجامد كمان عدو. السرعة والمسح بالراحة هما الحل."
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "حطّيت كلور على بقعة عنيدة في الفانلة البيضا واختفت. الكلور عمل فيها إيه غالبًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "دوّبها ونزلت مع الميّه"
+            },
+            {
+              "id": "q92b",
+              "text": "شال لونها وسابها"
+            },
+            {
+              "id": "q92c",
+              "text": "زقّها لضهر القماش"
+            },
+            {
+              "id": "q92d",
+              "text": "حوّلها لغاز وطارت"
+            }
+          ],
+          "correctOptionId": "q92b"
+        },
+        "difficulty": "HARD",
+        "explanation": "يعني البقعة نفسها ممكن تكون لسه مكانها، بس لابسة طاقية الإخفا."
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "مساحيق الغسيل الحديثة بتاكل بقع البيض والدم. إيه اللي جواها بيهضم البقعة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "إنزيمات"
+            },
+            {
+              "id": "q93b",
+              "text": "هرمونات"
+            },
+            {
+              "id": "q93c",
+              "text": "فيتامينات"
+            },
+            {
+              "id": "q93d",
+              "text": "مضاد حيوي"
+            }
+          ],
+          "correctOptionId": "q93a"
+        },
+        "difficulty": "EASY",
+        "explanation": "كل نوع ليه تخصص: واحد للبروتين وواحد للنشا وواحد للدهون، وفيه منهم بيشتغل في ميّه باردة."
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "لقيت البلوفر الصوف مخرّم وفراشة عتّة صغيرة واقفة جنبه. الفراشة دي أكلت منه قد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "الأكمام بس"
+            },
+            {
+              "id": "q94b",
+              "text": "خيط كل يوم"
+            },
+            {
+              "id": "q94c",
+              "text": "ولا فتفوتة"
+            },
+            {
+              "id": "q94d",
+              "text": "نص كيلو في الشتا"
+            }
+          ],
+          "correctOptionId": "q94c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفراشة الكبيرة بقّها ما بيعرفش ياكل أصلًا. اللي عملها عيالها وهما لسه ديدان."
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "في صباغة الجينز بالنيلة، السايل اللي في الحوض قبل ما الهوا يلمسه لونه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "بنفسجي"
+            },
+            {
+              "id": "q95b",
+              "text": "أحمر"
+            },
+            {
+              "id": "q95c",
+              "text": "أصفر"
+            },
+            {
+              "id": "q95d",
+              "text": "إسود"
+            }
+          ],
+          "correctOptionId": "q95c"
+        },
+        "difficulty": "HARD",
+        "explanation": "القماش بيطلع من الحوض ويزرق قدام عينيك لما الأكسجين يلمسه."
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "الكشمير غالي عشان العنزة بخيلة. بتدّي في السنة تقريبًا قد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "5 كيلو"
+            },
+            {
+              "id": "q96b",
+              "text": "كيلو ونص"
+            },
+            {
+              "id": "q96c",
+              "text": "10 كيلو"
+            },
+            {
+              "id": "q96d",
+              "text": "150 جرام"
+            }
+          ],
+          "correctOptionId": "q96d"
+        },
+        "difficulty": "HARD",
+        "explanation": "ده الشعر الناعم اللي تحت الفرو، بيطلع لها في الشتا ويتمشّط منها في الربيع."
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "مقاسات الجزم الإنجليزي محسوبة لحد النهارده بطول حاجة من الغيط. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "حبة شعير"
+            },
+            {
+              "id": "q97b",
+              "text": "سنبلة قمح"
+            },
+            {
+              "id": "q97c",
+              "text": "حبة فول"
+            },
+            {
+              "id": "q97d",
+              "text": "ورقة نعناع"
+            }
+          ],
+          "correctOptionId": "q97a"
+        },
+        "difficulty": "HARD",
+        "explanation": "يعني تلت بوصة لكل مقاس. أما المقاس الأوروبي فوحدته اسمها «نقطة باريس»، وهي تلتين سنتي."
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2010 صحفي قاس بناطيل رجالي مكتوب عليها وسط 36 بوصة. طلعوا في الحقيقة كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "من 37 لـ41"
+            },
+            {
+              "id": "q98b",
+              "text": "من 32 لـ35"
+            },
+            {
+              "id": "q98c",
+              "text": "من 28 لـ31"
+            },
+            {
+              "id": "q98d",
+              "text": "كلهم 36 بالظبط"
+            }
+          ],
+          "correctOptionId": "q98a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمها «مقاسات المجاملة»: التيكت بيقول رقم أصغر عشان الزبون يطلع مبسوط ويشتري."
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "النايلون قبل ما يدخل دولاب الهدوم، أول حاجة اتباعت منه سنة 1938 كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "شبكة تنس"
+            },
+            {
+              "id": "q99b",
+              "text": "كيس بقالة"
+            },
+            {
+              "id": "q99c",
+              "text": "فرشة سنان"
+            },
+            {
+              "id": "q99d",
+              "text": "خيمة"
+            }
+          ],
+          "correctOptionId": "q99c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أيام الحرب راح معظمه للباراشوتات، وبعدها ستات قصّوا الباراشوتات وعملوا منها فساتين فرح."
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "الساتان جاي من كلمة «زيتوني»، نسبة لمينا كان تجار العرب بيشتروا منه الحرير. المينا ده في أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "الهند"
+            },
+            {
+              "id": "q100b",
+              "text": "الصين"
+            },
+            {
+              "id": "q100c",
+              "text": "تونس"
+            },
+            {
+              "id": "q100d",
+              "text": "لبنان"
+            }
+          ],
+          "correctOptionId": "q100b"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمها النهارده «تشوانتشو»، وكانت محطة كبيرة على طريق الحرير البحري."
+      },
+      {
+        "id": "q101",
+        "prompt": {
+          "kind": "text",
+          "text": "الموسلين قماش خفيف زي الهوا. اسمه على أنهي مدينة عربية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q101a",
+              "text": "مسقط"
+            },
+            {
+              "id": "q101b",
+              "text": "الموصل"
+            },
+            {
+              "id": "q101c",
+              "text": "المنصورة"
+            },
+            {
+              "id": "q101d",
+              "text": "مكناس"
+            }
+          ],
+          "correctOptionId": "q101b"
+        },
+        "difficulty": "EASY",
+        "explanation": "وأنعم أنواعه كان بيتنسج حوالين دكا في البنغال، من نوع قطن ما بيطلعش غير هناك."
+      },
+      {
+        "id": "q102",
+        "prompt": {
+          "kind": "text",
+          "text": "عندك جاكت أزرق وعايز كوفية من اللون اللي قصاده بالظبط في دايرة ألوان الرسامين. تختار إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q102a",
+              "text": "أخضر"
+            },
+            {
+              "id": "q102b",
+              "text": "سماوي"
+            },
+            {
+              "id": "q102c",
+              "text": "بنفسجي"
+            },
+            {
+              "id": "q102d",
+              "text": "برتقاني"
+            }
+          ],
+          "correctOptionId": "q102d"
+        },
+        "difficulty": "EASY",
+        "explanation": "لو بحلقت في لون 45 ثانية وبصّيت على ورقة بيضا، عينك هترسم لك اللون العكسي."
+      },
+      {
+        "id": "q103",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1879 توماس بربري عمل قماش «الجبردين» اللي بيصد المطر. جاب القطن منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q103a",
+              "text": "مصر"
+            },
+            {
+              "id": "q103b",
+              "text": "البرازيل"
+            },
+            {
+              "id": "q103c",
+              "text": "أمريكا"
+            },
+            {
+              "id": "q103d",
+              "text": "الهند"
+            }
+          ],
+          "correctOptionId": "q103a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مستكشفين القطبين نانسن وشاكلتون لبسوه، ومنه اتفصّل بعد كده البالطو الترنش."
+      },
+      {
+        "id": "q104",
+        "prompt": {
+          "kind": "text",
+          "text": "المانيكير الملوّن اللي بنعرفه اتولد في العشرينات، وفكرته جت من منتج بعيد خالص عن التجميل. إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q104a",
+              "text": "شمع الشبابيك"
+            },
+            {
+              "id": "q104b",
+              "text": "دهان العربيات"
+            },
+            {
+              "id": "q104c",
+              "text": "حبر الجرايد"
+            },
+            {
+              "id": "q104d",
+              "text": "لون الحلويات"
+            }
+          ],
+          "correctOptionId": "q104b"
+        },
+        "difficulty": "EASY",
+        "explanation": "وزمان في الصين كانوا بيلوّنوا الضوافر بخلطة فيها شمع عسل وبياض بيض."
+      },
+      {
+        "id": "q105",
+        "prompt": {
+          "kind": "text",
+          "text": "المصريين القدام كانوا بيكحّلوا الجفن اللي فوق إسود. واللي تحت كان لونه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q105a",
+              "text": "أزرق"
+            },
+            {
+              "id": "q105b",
+              "text": "أخضر"
+            },
+            {
+              "id": "q105c",
+              "text": "أحمر"
+            },
+            {
+              "id": "q105d",
+              "text": "دهبي"
+            }
+          ],
+          "correctOptionId": "q105b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الإسود من حجر الجالينا والأخضر من الملاكيت. وجزء من الحجرين كانوا بيستوردوه من بره."
+      },
+      {
+        "id": "q106",
+        "prompt": {
+          "kind": "text",
+          "text": "شِلت الحنة ولقيت لونها برتقاني فاتح مش الغامق اللي كنت عايزه. تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q106a",
+              "text": "تحط فوقها كحل"
+            },
+            {
+              "id": "q106b",
+              "text": "تستنى كام يوم"
+            },
+            {
+              "id": "q106c",
+              "text": "تغسلها بميّه كتير"
+            },
+            {
+              "id": "q106d",
+              "text": "تدعكها بملح"
+            }
+          ],
+          "correctOptionId": "q106b"
+        },
+        "difficulty": "EASY",
+        "explanation": "لونها بيغمق لوحده في 3 أيام من الهوا. والميّه في الأول بتعطّله، فأجّل المواعين."
+      },
+      {
+        "id": "q107",
+        "prompt": {
+          "kind": "text",
+          "text": "أول روج على شكل صباع عملته جيرلان سنة 1870. الفكرة جت لموظف عدّى قدام محل بيبيع إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q107a",
+              "text": "جزر"
+            },
+            {
+              "id": "q107b",
+              "text": "أقلام رصاص"
+            },
+            {
+              "id": "q107c",
+              "text": "طباشير"
+            },
+            {
+              "id": "q107d",
+              "text": "شمع"
+            }
+          ],
+          "correctOptionId": "q107d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان ملفوف في ورق حرير، ومعمول من شمع عسل وزيت خروع ودهن غزال."
+      },
+      {
+        "id": "q108",
+        "prompt": {
+          "kind": "text",
+          "text": "على علبة روج مكتوب «E120»، وده لون أحمر طبيعي مشهور. بيتجاب منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q108a",
+              "text": "قشر بنجر"
+            },
+            {
+              "id": "q108b",
+              "text": "مرجان مطحون"
+            },
+            {
+              "id": "q108c",
+              "text": "توت برّي"
+            },
+            {
+              "id": "q108d",
+              "text": "حشرة على الصبار"
+            }
+          ],
+          "correctOptionId": "q108d"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمه «كارمن»، وممكن تلاقيه في حلويات ومشروبات كمان. وبيرو من أكبر اللي بينتجوه."
+      },
+      {
+        "id": "q109",
+        "prompt": {
+          "kind": "text",
+          "text": "بنقول «ريمل» على الماسكرا من أيام ستّاتنا. الكلمة أصلها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q109a",
+              "text": "فرشة رسم"
+            },
+            {
+              "id": "q109b",
+              "text": "اسم راجل"
+            },
+            {
+              "id": "q109c",
+              "text": "اسم مدينة"
+            },
+            {
+              "id": "q109d",
+              "text": "نوع فحم"
+            }
+          ],
+          "correctOptionId": "q109b"
+        },
+        "difficulty": "EASY",
+        "explanation": "أوجين ريميل، كيميائي لعب في الفازلين والفحم. والأتراك والإسبان واليونانيين كمان بيقولوا نفس كلمتنا."
+      },
+      {
+        "id": "q110",
+        "prompt": {
+          "kind": "text",
+          "text": "توماس ويليامز شاف واحدة بتحط فازلين وتراب فحم على رموشها، فعمل شركة «ميبيلين» على اسمها. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q110a",
+              "text": "مدرّسته"
+            },
+            {
+              "id": "q110b",
+              "text": "أخته"
+            },
+            {
+              "id": "q110c",
+              "text": "جدّته"
+            },
+            {
+              "id": "q110d",
+              "text": "ممثلة مشهورة"
+            }
+          ],
+          "correctOptionId": "q110b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمها «مابل». وده كان سنة 1915، والبيع بدأ بالبوستة قبل ما يوصل المحلات."
+      },
+      {
+        "id": "q111",
+        "prompt": {
+          "kind": "text",
+          "text": "ورثت خاتم دهب ومدموغ عليه من جوه «750». عياره كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q111a",
+              "text": "14"
+            },
+            {
+              "id": "q111b",
+              "text": "21"
+            },
+            {
+              "id": "q111c",
+              "text": "22"
+            },
+            {
+              "id": "q111d",
+              "text": "18"
+            }
+          ],
+          "correctOptionId": "q111d"
+        },
+        "difficulty": "EASY",
+        "explanation": "يعني 750 جزء دهب من كل ألف. وعيار 14 بيتدمغ 585، وعيار 22 بيتدمغ 916."
+      },
+      {
+        "id": "q112",
+        "prompt": {
+          "kind": "text",
+          "text": "الياباني ميكيموتو، ملك لؤلؤ المزارع، ولّع في أطنان لؤلؤ قدام الناس. كان عايز يثبت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q112a",
+              "text": "إنه أغنى من الإمبراطور"
+            },
+            {
+              "id": "q112b",
+              "text": "إن الصدف أحلى منه"
+            },
+            {
+              "id": "q112c",
+              "text": "إنه ما بيبيعش الوحش"
+            },
+            {
+              "id": "q112d",
+              "text": "إن اللؤلؤ ما بيتحرقش"
+            }
+          ],
+          "correctOptionId": "q112c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أديسون قابله سنة 1927 وانبهر، لأن زراعة اللؤلؤ كان المفروض إنها مستحيلة."
+      },
+      {
+        "id": "q113",
+        "prompt": {
+          "kind": "text",
+          "text": "«تركواز» معناها «تركي»، بس الحجر ما بيطلعش في تركيا أصلًا. كان بييجي أوروبا من مناجم فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q113a",
+              "text": "المغرب"
+            },
+            {
+              "id": "q113b",
+              "text": "اليونان"
+            },
+            {
+              "id": "q113c",
+              "text": "إيران"
+            },
+            {
+              "id": "q113d",
+              "text": "روسيا"
+            }
+          ],
+          "correctOptionId": "q113c"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان بيعدّي على الدولة العثمانية في السكة، فالأوروبيين لبّسوه اسم البيّاع مش صاحب المنجم."
+      },
+      {
+        "id": "q114",
+        "prompt": {
+          "kind": "text",
+          "text": "حفلة «ميت جالا» بتقلب السوشيال ميديا كل مايو. فلوس التذاكر بتروح لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q114a",
+              "text": "نقابة الممثلين"
+            },
+            {
+              "id": "q114b",
+              "text": "مدرسة رقص باليه"
+            },
+            {
+              "id": "q114c",
+              "text": "قسم أزياء في متحف"
+            },
+            {
+              "id": "q114d",
+              "text": "مستشفى أطفال"
+            }
+          ],
+          "correctOptionId": "q114c"
+        },
+        "difficulty": "EASY",
+        "explanation": "متحف المتروبوليتان في نيويورك. وهي بتتعمل أول اتنين في مايو وبتفتتح معرض السنة."
+      },
+      {
+        "id": "q115",
+        "prompt": {
+          "kind": "text",
+          "text": "في أوسكار 2002 هالي بيري كسبت بفستان خمري من تصميم مصمم عربي. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q115a",
+              "text": "إيلي صعب"
+            },
+            {
+              "id": "q115b",
+              "text": "زهير مراد"
+            },
+            {
+              "id": "q115c",
+              "text": "ريم عكرا"
+            },
+            {
+              "id": "q115d",
+              "text": "عز الدين علايا"
+            }
+          ],
+          "correctOptionId": "q115a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بدأ وهو عنده 8 سنين: باترون من ورق الجرايد، وقماش من دولاب أمه، وأخواته هما الموديلز."
+      },
+      {
+        "id": "q116",
+        "prompt": {
+          "kind": "text",
+          "text": "عزة فهمي بنت سوهاج وخريجة فنون جميلة، كانت أول ست تعمل حاجة في خان الخليلي. إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q116a",
+              "text": "تفتح قهوة باسمها"
+            },
+            {
+              "id": "q116b",
+              "text": "تدير بازار تماثيل"
+            },
+            {
+              "id": "q116c",
+              "text": "تبيع سجاد يدوي"
+            },
+            {
+              "id": "q116d",
+              "text": "تتدرب على عمل المجوهرات"
+            }
+          ],
+          "correctOptionId": "q116d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كتبت أشعار وأمثال بالخط العربي على الدهب والفضة. وصممت مجوهرات فنانات موكب المومياوات."
+      },
+      {
+        "id": "q117",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1993 ناعومي كامبل وقعت على الرانواي من جزمة علوّها حوالي 30 سنتي. الجزمة راحت فين بعدها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q117a",
+              "text": "اتسرقت من الكواليس"
+            },
+            {
+              "id": "q117b",
+              "text": "اترمت في الزبالة"
+            },
+            {
+              "id": "q117c",
+              "text": "اتعرضت في متحف"
+            },
+            {
+              "id": "q117d",
+              "text": "كمّلت العرض في رجل تانية"
+            }
+          ],
+          "correctOptionId": "q117c"
+        },
+        "difficulty": "EASY",
+        "explanation": "متحف فيكتوريا وألبرت في لندن. والجزمة من تصميم فيفيان ويستوود."
+      },
+      {
+        "id": "q118",
+        "prompt": {
+          "kind": "text",
+          "text": "تشارلز وورث لقبه «أبو الهوت كوتور» وداره كانت في باريس، بس ما كانش فرنساوي. كان منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q118a",
+              "text": "إيطاليا"
+            },
+            {
+              "id": "q118b",
+              "text": "إنجلترا"
+            },
+            {
+              "id": "q118c",
+              "text": "النمسا"
+            },
+            {
+              "id": "q118d",
+              "text": "روسيا"
+            }
+          ],
+          "correctOptionId": "q118b"
+        },
+        "difficulty": "HARD",
+        "explanation": "من أوائل اللي خيّطوا اسمهم على الهدوم، وأول من عرض على موديل عايشة بدل العرايس: مراته."
+      },
+      {
+        "id": "q119",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1917 لويس كارتييه رسم ساعة شيك مستطيلة، وشكلها جاي من حاجة شافها في الحرب. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q119a",
+              "text": "صندوق ذخيرة"
+            },
+            {
+              "id": "q119b",
+              "text": "دبابة"
+            },
+            {
+              "id": "q119c",
+              "text": "طيارة"
+            },
+            {
+              "id": "q119d",
+              "text": "غواصة"
+            }
+          ],
+          "correctOptionId": "q119b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عشان كده اسمها «تانك». والموديل اللي شافه على الجبهة كان من صنع رينو، بتاعة العربيات."
+      },
+      {
+        "id": "q120",
+        "prompt": {
+          "kind": "text",
+          "text": "أول أسبوع موضة في نيويورك اتعمل سنة 1943 لأن أهل الموضة كانوا محرومين من حاجة. إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q120a",
+              "text": "السفر لباريس"
+            },
+            {
+              "id": "q120b",
+              "text": "الكهربا بالليل"
+            },
+            {
+              "id": "q120c",
+              "text": "المجلات"
+            },
+            {
+              "id": "q120d",
+              "text": "المكن والخيوط"
+            }
+          ],
+          "correctOptionId": "q120a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان اسمه «أسبوع الصحافة»، ومجلات زي «فوج» اضطرت لأول مرة تملا صفحاتها بمصممين أمريكان."
+      }
+    ]
+  }
+}

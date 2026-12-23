@@ -1,0 +1,3873 @@
+{
+  "title": "ليلة رعب",
+  "description": "أفلام وحكايات وبيوت مسكونة. اقفلوا النور، واللي يخاف الأول يجيب العشا.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "movies",
+  "subcategory": "hollywood",
+  "tags": [
+    "party",
+    "رعب",
+    "أفلام",
+    "حكايات"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "drawCount": 10,
+  "sources": [
+    "q1: https://en.wikipedia.org/wiki/Psycho_(1960_film)",
+    "q2: https://en.wikipedia.org/wiki/The_Shining_(film)",
+    "q3: https://en.wikipedia.org/wiki/The_Shining_(film)",
+    "q4: https://en.wikipedia.org/wiki/The_Birds_(film)",
+    "q5: https://en.wikipedia.org/wiki/The_Birds_(film)",
+    "q6: https://en.wikipedia.org/wiki/Dracula_(1931_Spanish-language_film)",
+    "q7: https://en.wikipedia.org/wiki/Night_of_the_Living_Dead",
+    "q8: https://en.wikipedia.org/wiki/Night_of_the_Living_Dead",
+    "q9: https://en.wikipedia.org/wiki/Jaws_(film)",
+    "q10: https://en.wikipedia.org/wiki/A_Nightmare_on_Elm_Street",
+    "q11: https://en.wikipedia.org/wiki/A_Nightmare_on_Elm_Street",
+    "q12: https://en.wikipedia.org/wiki/Jason_Voorhees",
+    "q13: https://en.wikipedia.org/wiki/The_Thing_(1982_film)",
+    "q14: https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_(film)",
+    "q15: https://en.wikipedia.org/wiki/Misery_(film)",
+    "q16: https://en.wikipedia.org/wiki/Jaws_(film)",
+    "q17: https://en.wikipedia.org/wiki/Alien_(film)",
+    "q18: https://en.wikipedia.org/wiki/King_Kong_(1933_film)",
+    "q19: https://en.wikipedia.org/wiki/The_Tingler",
+    "q20: https://en.wikipedia.org/wiki/Macabre_(1958_film)",
+    "q21: https://en.wikipedia.org/wiki/William_Castle",
+    "q22: https://en.wikipedia.org/wiki/William_Castle",
+    "q23: https://en.wikipedia.org/wiki/The_Invisible_Man_(1933_film)",
+    "q24: https://en.wikipedia.org/wiki/Godzilla_(1954_film)",
+    "q25: https://en.wikipedia.org/wiki/The_Blair_Witch_Project",
+    "q26: https://en.wikipedia.org/wiki/Billy_the_Puppet",
+    "q27: https://en.wikipedia.org/wiki/Child's_Play_(1988_film)",
+    "q28: https://en.wikipedia.org/wiki/Scream_(1996_film)",
+    "q29: https://en.wikipedia.org/wiki/Scream_(1996_film)",
+    "q30: https://en.wikipedia.org/wiki/Scream_(1996_film)",
+    "q31: https://en.wikipedia.org/wiki/Final_Destination_2",
+    "q32: https://en.wikipedia.org/wiki/Scream_(1996_film)",
+    "q33: https://en.wikipedia.org/wiki/It_(2017_film)",
+    "q34: https://en.wikipedia.org/wiki/It_(2017_film)",
+    "q35: https://en.wikipedia.org/wiki/The_Ring_(2002_film)",
+    "q36: https://en.wikipedia.org/wiki/Final_Destination_(film)",
+    "q37: https://en.wikipedia.org/wiki/Paranormal_Activity_(film)",
+    "q38: https://en.wikipedia.org/wiki/Get_Out",
+    "q39: https://en.wikipedia.org/wiki/Get_Out",
+    "q40: https://en.wikipedia.org/wiki/Us_(2019_film)",
+    "q41: https://en.wikipedia.org/wiki/Nope_(film)",
+    "q42: https://en.wikipedia.org/wiki/M3GAN",
+    "q43: https://en.wikipedia.org/wiki/Smile_(2022_film)",
+    "q44: https://en.wikipedia.org/wiki/28_Days_Later",
+    "q45: https://en.wikipedia.org/wiki/Train_to_Busan",
+    "q46: https://ar.wikipedia.org/wiki/نجمة_إبراهيم",
+    "q47: https://ar.wikipedia.org/wiki/ريا_وسكينة_(فيلم)",
+    "q48: https://ar.wikipedia.org/wiki/أنياب_(فيلم)",
+    "q49: https://ar.wikipedia.org/wiki/حرام_عليك_(فيلم)",
+    "q50: https://ar.wikipedia.org/wiki/الإنس_والجن_(فيلم)",
+    "q51: https://ar.wikipedia.org/wiki/أحمد_خالد_توفيق",
+    "q52: https://ar.wikipedia.org/wiki/أحمد_خالد_توفيق",
+    "q53: https://ar.wikipedia.org/wiki/الغرفة_207_(مسلسل)",
+    "q54: https://ar.wikipedia.org/wiki/الفيل_الأزرق_(رواية)",
+    "q55: https://ar.wikipedia.org/wiki/كفر_دلهاب",
+    "q56: https://ar.wikipedia.org/wiki/122_(فيلم)",
+    "q57: https://ar.wikipedia.org/wiki/البيت_الملعون_(فيلم)",
+    "q58: https://en.wikipedia.org/wiki/Gremlins",
+    "q59: https://en.wikipedia.org/wiki/The_Ring_(2002_film)",
+    "q60: https://en.wikipedia.org/wiki/The_Ring_(2002_film)",
+    "q61: https://en.wikipedia.org/wiki/A_Quiet_Place_(film)",
+    "q62: https://en.wikipedia.org/wiki/A_Quiet_Place_(film)",
+    "q63: https://en.wikipedia.org/wiki/A_Quiet_Place_Part_II",
+    "q64: https://en.wikipedia.org/wiki/Bird_Box_(film)",
+    "q65: https://en.wikipedia.org/wiki/A_Nightmare_on_Elm_Street",
+    "q66: https://en.wikipedia.org/wiki/Lights_Out_(2016_film)",
+    "q67: https://en.wikipedia.org/wiki/Signs_(film)",
+    "q68: https://en.wikipedia.org/wiki/Tremors_(1990_film)",
+    "q69: https://en.wikipedia.org/wiki/It_Chapter_Two",
+    "q70: https://en.wikipedia.org/wiki/Don't_Breathe",
+    "q71: https://en.wikipedia.org/wiki/Final_Destination_(film)",
+    "q72: https://en.wikipedia.org/wiki/The_Others_(2001_film)",
+    "q73: https://en.wikipedia.org/wiki/R._L._Stine",
+    "q74: https://en.wikipedia.org/wiki/Slappy_the_Dummy",
+    "q75: https://en.wikipedia.org/wiki/Goosebumps",
+    "q76: https://en.wikipedia.org/wiki/Goosebumps",
+    "q77: https://en.wikipedia.org/wiki/Wednesday_Addams",
+    "q78: https://en.wikipedia.org/wiki/Wednesday_(TV_series)",
+    "q79: https://en.wikipedia.org/wiki/Thing_(The_Addams_Family)",
+    "q80: https://en.wikipedia.org/wiki/Thing_(The_Addams_Family)",
+    "q81: https://en.wikipedia.org/wiki/Black_Mirror",
+    "q82: https://en.wikipedia.org/wiki/Nosedive_(Black_Mirror)",
+    "q83: https://en.wikipedia.org/wiki/Black_Mirror:_Bandersnatch",
+    "q84: https://en.wikipedia.org/wiki/Stranger_Things",
+    "q85: https://en.wikipedia.org/wiki/Stranger_Things",
+    "q86: https://en.wikipedia.org/wiki/Nightmare_at_20,000_Feet",
+    "q87: https://en.wikipedia.org/wiki/Are_You_Afraid_of_the_Dark%3F",
+    "q88: https://en.wikipedia.org/wiki/The_Last_of_Us_(TV_series)",
+    "q89: https://en.wikipedia.org/wiki/Outlast",
+    "q90: https://en.wikipedia.org/wiki/Five_Nights_at_Freddy's_(video_game)",
+    "q91: https://en.wikipedia.org/wiki/Five_Nights_at_Freddy's_(video_game)",
+    "q92: https://en.wikipedia.org/wiki/Phasmophobia_(video_game)",
+    "q93: https://en.wikipedia.org/wiki/Resident_Evil_(1996_video_game)",
+    "q94: https://en.wikipedia.org/wiki/Resident_Evil",
+    "q95: https://en.wikipedia.org/wiki/Resident_Evil_4_(2005_video_game)",
+    "q96: https://en.wikipedia.org/wiki/Silent_Hill_(video_game)",
+    "q97: https://en.wikipedia.org/wiki/P.T._(video_game)",
+    "q98: https://en.wikipedia.org/wiki/Slender:_The_Eight_Pages",
+    "q99: https://en.wikipedia.org/wiki/Luigi's_Mansion",
+    "q100: https://en.wikipedia.org/wiki/Dead_by_Daylight",
+    "q101: https://en.wikipedia.org/wiki/3D_Monster_Maze",
+    "q102: https://en.wikipedia.org/wiki/Hello_Neighbor",
+    "q103: https://en.wikipedia.org/wiki/Stephen_King",
+    "q104: https://en.wikipedia.org/wiki/Richard_Bachman",
+    "q105: https://en.wikipedia.org/wiki/Pet_Sematary",
+    "q106: https://en.wikipedia.org/wiki/Frankenstein",
+    "q107: https://en.wikipedia.org/wiki/Year_Without_a_Summer",
+    "q108: https://en.wikipedia.org/wiki/Dracula",
+    "q109: https://en.wikipedia.org/wiki/Strange_Case_of_Dr_Jekyll_and_Mr_Hyde",
+    "q110: https://en.wikipedia.org/wiki/The_War_of_the_Worlds_(1938_radio_drama)",
+    "q111: https://en.wikipedia.org/wiki/Junji_Ito",
+    "q112: https://en.wikipedia.org/wiki/Startle_response",
+    "q113: https://en.wikipedia.org/wiki/Jump_scare",
+    "q114: https://en.wikipedia.org/wiki/Infrasound",
+    "q115: https://en.wikipedia.org/wiki/Uncanny_valley",
+    "q116: https://en.wikipedia.org/wiki/Coulrophobia",
+    "q117: https://en.wikipedia.org/wiki/The_Haunted_Mansion",
+    "q118: https://en.wikipedia.org/wiki/Jump_scare",
+    "q119: https://en.wikipedia.org/wiki/Fake_blood",
+    "q120: https://en.wikipedia.org/wiki/Wilhelm_scream"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "سينمات «سايكو» سنة 1960 كان عليها قاعدة ما حدش متعود عليها. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "ممنوع الدخول بعد ما الفيلم يبدأ"
+            },
+            {
+              "id": "q1b",
+              "text": "ممنوع حد يدخل لوحده"
+            },
+            {
+              "id": "q1c",
+              "text": "ممنوع الكلام طول العرض"
+            },
+            {
+              "id": "q1d",
+              "text": "ممنوع الخروج قبل كلمة النهاية"
+            }
+          ],
+          "correctOptionId": "q1a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "هيتشكوك خاف اللي يتأخر يفضل مستني البطلة المشهورة وهي أصلًا خرجت من القصة بدري!"
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "الولد في «ذا شاينينج» كتب REDRUM على الباب بالروج. أمه فهمت الكلمة لما شافتها فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "في كتاب قديم"
+            },
+            {
+              "id": "q2b",
+              "text": "في الشباك المتلج"
+            },
+            {
+              "id": "q2c",
+              "text": "في كاميرا فيديو"
+            },
+            {
+              "id": "q2d",
+              "text": "في المراية"
+            }
+          ],
+          "correctOptionId": "q2d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الكلمة معكوسة، ولما تتعدل بتبقى MURDER، يعني «جريمة قتل»."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "فندق حقيقي طلب من فيلم «ذا شاينينج» يغيّر رقم الأوضة المرعبة من 217 لـ237. كان خايف من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "الناس تسرق نمرة الباب من مكانها"
+            },
+            {
+              "id": "q3b",
+              "text": "النزلاء يرفضوا يباتوا فيها"
+            },
+            {
+              "id": "q3c",
+              "text": "صاحب الرواية يرفع قضية"
+            },
+            {
+              "id": "q3d",
+              "text": "الرقم يبقى فال وحش على الفيلم"
+            }
+          ],
+          "correctOptionId": "q3b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أوضة 237 مش موجودة عندهم أصلًا. واللي حصل إن الناس بقت تطلب 217 بالاسم!"
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلم «الطيور» لهيتشكوك ناقصه حاجة موجودة في كل أفلام الرعب تقريبًا. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "الحوار بين الأبطال"
+            },
+            {
+              "id": "q4b",
+              "text": "الموسيقى التصويرية"
+            },
+            {
+              "id": "q4c",
+              "text": "المشاهد الليلية"
+            },
+            {
+              "id": "q4d",
+              "text": "الممثلين الأطفال"
+            }
+          ],
+          "correctOptionId": "q4b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بدلها استخدم أصوات طيور معمولة على آلة إلكترونية ألمانية اسمها تراوتونيوم."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "كل الطيور قلبت على البشر في فيلم «الطيور»، ماعدا زوج واحد فضل مؤدب. طيور إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "طيور الحب"
+            },
+            {
+              "id": "q5b",
+              "text": "غربان"
+            },
+            {
+              "id": "q5c",
+              "text": "نوارس"
+            },
+            {
+              "id": "q5d",
+              "text": "عصافير دوري"
+            }
+          ],
+          "correctOptionId": "q5a"
+        },
+        "difficulty": "EASY",
+        "explanation": "كانوا هدية عيد ميلاد لبنت عندها 11 سنة، وخدتهم معاها وهي هربانة في آخر الفيلم."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلم «دراكولا» بتاع 1931 له توأم إسباني اتصوّر على نفس الديكور. الفريقين قسموا المكان إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "حيطة خشب في نص البلاتوه"
+            },
+            {
+              "id": "q6b",
+              "text": "واحد بالنهار وواحد بالليل"
+            },
+            {
+              "id": "q6c",
+              "text": "كل فريق ليه أسبوع"
+            },
+            {
+              "id": "q6d",
+              "text": "واحد في الصيف وواحد في الشتا"
+            }
+          ],
+          "correctOptionId": "q6b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مخرج النسخة الإسباني ما كانش بيتكلم إسباني، وكان ماشي بمترجم!"
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "«ليلة الموتى الأحياء» أشهر فيلم زومبي قديم، بس الفيلم نفسه بيسمي وحوشه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "أشباح (phantoms)"
+            },
+            {
+              "id": "q7b",
+              "text": "غيلان (ghouls)"
+            },
+            {
+              "id": "q7c",
+              "text": "مستذئبين (werewolves)"
+            },
+            {
+              "id": "q7d",
+              "text": "موميات (mummies)"
+            }
+          ],
+          "correctOptionId": "q7b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الكلمة أصلها عربي! «غول» دخلت الإنجليزي بعد ترجمة ألف ليلة وليلة."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "«ليلة الموتى الأحياء» سنة 1968 بقى ملك لأي حد في الدنيا من يوم عرضه، بسبب غلطة. نسيوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "ختم الرقابة"
+            },
+            {
+              "id": "q8b",
+              "text": "اسم المخرج"
+            },
+            {
+              "id": "q8c",
+              "text": "علامة حقوق النشر"
+            },
+            {
+              "id": "q8d",
+              "text": "تاريخ الإنتاج"
+            }
+          ],
+          "correctOptionId": "q8c"
+        },
+        "difficulty": "HARD",
+        "explanation": "عشان كده أي حد يقدر يعرضه أو يعيد إنتاجه من غير ما يدفع حاجة."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "لما جون ويليامز لعب لسبيلبرج نغمتين «الفك المفترس» على البيانو أول مرة، سبيلبرج عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "نام على الكنبة"
+            },
+            {
+              "id": "q9b",
+              "text": "قام من الخضة"
+            },
+            {
+              "id": "q9c",
+              "text": "طلب يزود نغمة تالتة"
+            },
+            {
+              "id": "q9d",
+              "text": "ضحك وافتكره بيهزر"
+            }
+          ],
+          "correctOptionId": "q9d"
+        },
+        "difficulty": "EASY",
+        "explanation": "النغمتين دول بيقولوا لك إن القرش جاي من غير ما تشوفه."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "جوني ديب كان مرفوض في فيلم «كابوس شارع إلم» سنة 1984. مين اللي اختاره من الصور وفتح له باب السينما؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "بنت المخرج وصاحبتها"
+            },
+            {
+              "id": "q10b",
+              "text": "مدير التصوير"
+            },
+            {
+              "id": "q10c",
+              "text": "جيران المنتج"
+            },
+            {
+              "id": "q10d",
+              "text": "بطلة الفيلم"
+            }
+          ],
+          "correctOptionId": "q10a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان أول فيلم في حياته، والدور مكتوب أصلًا لشاب أشقر رياضي!"
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "بلوفر فريدي كروجر أحمر في أخضر مش صدفة. المخرج قرا إن اللونين دول بالذات مالهم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "أكتر لونين بيتعبوا العين سوا"
+            },
+            {
+              "id": "q11b",
+              "text": "أكتر لونين الأطفال بتحبهم"
+            },
+            {
+              "id": "q11c",
+              "text": "أرخص لونين في الصباغة"
+            },
+            {
+              "id": "q11d",
+              "text": "أكتر لونين بيبانوا في الضلمة"
+            }
+          ],
+          "correctOptionId": "q11a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ويس كريفن قرا المعلومة في مجلة علمية سنة 1982 وطبقها على الشرير."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "أول جزء من «فرايداي ذا 13» القاتل فيه ما كانش جيسون! طلع مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "سواق النقل"
+            },
+            {
+              "id": "q12b",
+              "text": "أخو جيسون"
+            },
+            {
+              "id": "q12c",
+              "text": "صاحب المعسكر"
+            },
+            {
+              "id": "q12d",
+              "text": "أم جيسون"
+            }
+          ],
+          "correctOptionId": "q12d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وقناع الهوكي المشهور ما ظهرش غير في الجزء التالت، سنة 1982."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "في «ذا ثينج» بتاع 1982 مفيش ولا ممثلة في طاقم الفيلم. الصوت الستاتي الوحيد وسط الأبطال طالع من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "شريط كاسيت"
+            },
+            {
+              "id": "q13b",
+              "text": "جهاز إنذار"
+            },
+            {
+              "id": "q13c",
+              "text": "راديو المحطة"
+            },
+            {
+              "id": "q13d",
+              "text": "كمبيوتر بيلعب شطرنج"
+            }
+          ],
+          "correctOptionId": "q13d"
+        },
+        "difficulty": "HARD",
+        "explanation": "الصوت كان لممثلة هي مرات المخرج جون كاربنتر وقتها."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "أنتوني هوبكنز خد هدوء صوت هانيبال ليكتر من شخصية مش بني آدم أصلًا. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "عروسة ماريونيت"
+            },
+            {
+              "id": "q14b",
+              "text": "تعبان في كرتون"
+            },
+            {
+              "id": "q14c",
+              "text": "كمبيوتر في فيلم فضا"
+            },
+            {
+              "id": "q14d",
+              "text": "غوريلا في وثائقي"
+            }
+          ],
+          "correctOptionId": "q14c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الكمبيوتر اسمه هال 9000، من فيلم «2001: أوديسا الفضاء»."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "الكاتب المحبوس في فيلم «ميزري» وقع تمثال صغير وهو بيتسحب، ورجّعه ووشه الناحية الغلط. تمثال إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "بطريق"
+            },
+            {
+              "id": "q15b",
+              "text": "بومة"
+            },
+            {
+              "id": "q15c",
+              "text": "فيل"
+            },
+            {
+              "id": "q15d",
+              "text": "قطة"
+            }
+          ],
+          "correctOptionId": "q15a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كاثي بيتس كسبت أوسكار عن دور المعجبة اللي حابساه."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "مشهد تحت المية في «الفك المفترس» اتصوّر في حمام سباحة. رشّوا فيه إيه عشان يبان عكر زي البحر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "دقيق"
+            },
+            {
+              "id": "q16b",
+              "text": "لبن بودرة"
+            },
+            {
+              "id": "q16c",
+              "text": "تراب أبيض"
+            },
+            {
+              "id": "q16d",
+              "text": "رغوة صابون"
+            }
+          ],
+          "correctOptionId": "q16b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الحمام كان في بيت المونتيرة، والمخرج دفع 3000 دولار من جيبه عشان يعيد المشهد."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "سفينة «إيليان» ما كانتش باينة ضخمة كفاية. ريدلي سكوت لبّس بدل الفضا لمين عشان تكبر في العين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "أطفال، منهم ولاده"
+            },
+            {
+              "id": "q17b",
+              "text": "قرود متدربة"
+            },
+            {
+              "id": "q17c",
+              "text": "عرايس شمع"
+            },
+            {
+              "id": "q17d",
+              "text": "لاعيبة سيرك"
+            }
+          ],
+          "correctOptionId": "q17a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البدل كانت حر لدرجة إن الأطفال كانوا هيغمى عليهم، فركّبوا لهم أكسجين."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "زئير «كينج كونج» سنة 1933 أصوات حيوانين متشغلة بالعكس وببطء. مين هما؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "أسد ونمر"
+            },
+            {
+              "id": "q18b",
+              "text": "دب وديب"
+            },
+            {
+              "id": "q18c",
+              "text": "غوريلا وشمبانزي"
+            },
+            {
+              "id": "q18d",
+              "text": "فيل وحصان"
+            }
+          ],
+          "correctOptionId": "q18a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وخطوته كانت صوت مهندس الصوت وهو بيمشي على صندوق زلط."
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1959 فيلم «ذا تينجلر» كان بيخض الناس بموتور متركب تحت كراسي السينما. الموتور بيعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "يهز الكرسي"
+            },
+            {
+              "id": "q19b",
+              "text": "ينفخ هوا ساقع"
+            },
+            {
+              "id": "q19c",
+              "text": "يطلع ريحة"
+            },
+            {
+              "id": "q19d",
+              "text": "يرش مية"
+            }
+          ],
+          "correctOptionId": "q19a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المواتير كانت فايضة من طيارات الحرب العالمية، وشغلتها تمنع التلج عن الجناح."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1958 كل واحد داخل فيلم «ماكابر» كان بياخد ورقة بألف دولار لو مات من الخوف. ورقة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "تذكرة سفر"
+            },
+            {
+              "id": "q20b",
+              "text": "شيك على بياض"
+            },
+            {
+              "id": "q20c",
+              "text": "وصية جاهزة"
+            },
+            {
+              "id": "q20d",
+              "text": "بوليصة تأمين على الحياة"
+            }
+          ],
+          "correctOptionId": "q20d"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولزوم الجو، وقّفوا ممرضات مزيفات في المدخل وعربيات نقل موتى بره."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلم رعب قديم كان بيرجّع لك فلوسك لو خفت وخرجت قبل النهاية، بس بشرط محرج. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "تقف على المسرح وتغني"
+            },
+            {
+              "id": "q21b",
+              "text": "تمضي إنك جبان"
+            },
+            {
+              "id": "q21c",
+              "text": "تحكي النهاية لصحابك"
+            },
+            {
+              "id": "q21d",
+              "text": "تكنس القاعة"
+            }
+          ],
+          "correctOptionId": "q21b"
+        },
+        "difficulty": "EASY",
+        "explanation": "كنت بتمشي على خط أصفر لـ«ركن الجبناء» قدام السينما كلها!"
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "هيكل عظمي بعيون منورة كان بيطير فوق الجمهور في عروض فيلم سنة 1959. العيال كانت بتعمل فيه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "تمسكه وتتصور معاه"
+            },
+            {
+              "id": "q22b",
+              "text": "ترميه بعلب الحلويات"
+            },
+            {
+              "id": "q22c",
+              "text": "تستخبى منه تحت الكراسي"
+            },
+            {
+              "id": "q22d",
+              "text": "تقلّد صوته"
+            }
+          ],
+          "correctOptionId": "q22b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الحيلة كان اسمها «إيمرجو»، والمخرج ويليام كاسل كان ملك الحركات دي."
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "في «الرجل الخفي» سنة 1933، إزاي الهدوم كانت بتمشي لوحدها من غير راس ولا إيدين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "مروحة بتنفخ جوه البدلة"
+            },
+            {
+              "id": "q23b",
+              "text": "خيوط شفافة بتشد الهدوم"
+            },
+            {
+              "id": "q23c",
+              "text": "قطيفة سودا على خلفية سودا"
+            },
+            {
+              "id": "q23d",
+              "text": "رسم باليد على كل صورة"
+            }
+          ],
+          "correctOptionId": "q23c"
+        },
+        "difficulty": "HARD",
+        "explanation": "حيطان الاستوديو وأرضيته كمان كانت متغطية قطيفة عشان ما تعكسش نور."
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "جودزيلا سنة 1954 كان ممكن يبقى حيوان تاني خالص. مسؤول المؤثرات اقترح في الأول يبقى إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "أخطبوط عملاق"
+            },
+            {
+              "id": "q24b",
+              "text": "عقرب عملاق"
+            },
+            {
+              "id": "q24c",
+              "text": "خفاش عملاق"
+            },
+            {
+              "id": "q24d",
+              "text": "سلحفة عملاقة"
+            }
+          ],
+          "correctOptionId": "q24a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أول بدلة كان وزنها 100 كيلو، والممثل كان بيستحمل جواها 3 دقايق بالكتير."
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل عرض «مشروع بلير ويتش» سنة 1999، الدعاية قالت إيه عن الممثلين التلاتة عشان الناس تصدق؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "رافضين ياخدوا أجر"
+            },
+            {
+              "id": "q25b",
+              "text": "مفقودين أو ميتين"
+            },
+            {
+              "id": "q25c",
+              "text": "مساجين هربانين"
+            },
+            {
+              "id": "q25d",
+              "text": "إخوات"
+            }
+          ],
+          "correctOptionId": "q25b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الممثلين صوّروا الفيلم بنفسهم، والتصوير الأساسي خلص في 8 أيام."
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "العروسة اللي راكبة عجلة في فيلم «سو» عينيها كانت معمولة من حاجة في كل نادي. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "كور بلياردو"
+            },
+            {
+              "id": "q26b",
+              "text": "زراير فانلة"
+            },
+            {
+              "id": "q26c",
+              "text": "كور بينج بونج"
+            },
+            {
+              "id": "q26d",
+              "text": "قواشيط طاولة"
+            }
+          ],
+          "correctOptionId": "q26c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صانعها هو المخرج جيمس وان، وجوه العروسة كان فيه رول مناديل مطبخ."
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "العروسة «تشاكي» كان اسمها في السيناريو «بادي». غيّروا الاسم ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "رئيس الاستوديو كان اسمه بادي"
+            },
+            {
+              "id": "q27b",
+              "text": "طلع فيلم بنفس الاسم"
+            },
+            {
+              "id": "q27c",
+              "text": "خوف من قضية من شركة لعب"
+            },
+            {
+              "id": "q27d",
+              "text": "ابن المخرج كان اسمه بادي"
+            }
+          ],
+          "correctOptionId": "q27c"
+        },
+        "difficulty": "HARD",
+        "explanation": "شركة هاسبرو كانت بتبيع عروسة مشهورة وقتها اسمها «ماي بادي»."
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "صوت القاتل في تليفون «سكريم» لممثل حقيقي. المخرج خبّاه فين والبطلة بتمثل المكالمة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "بره البيت وهو شايفها"
+            },
+            {
+              "id": "q28b",
+              "text": "في استوديو في مدينة تانية"
+            },
+            {
+              "id": "q28c",
+              "text": "جوه القناع قدامها"
+            },
+            {
+              "id": "q28d",
+              "text": "تحت الترابيزة جنبها"
+            }
+          ],
+          "correctOptionId": "q28a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "روجر جاكسون عمره ما قابل الأبطال وقت التصوير، عشان خوفهم يفضل حقيقي."
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "قناع القاتل في «سكريم» ما اتصممش للفيلم. جابوه منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "متحف فنون شعبية"
+            },
+            {
+              "id": "q29b",
+              "text": "فيلم صامت قديم"
+            },
+            {
+              "id": "q29c",
+              "text": "شركة أدوات تنكر"
+            },
+            {
+              "id": "q29d",
+              "text": "مسرح مدرسة ثانوي"
+            }
+          ],
+          "correctOptionId": "q29c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المنتجة لقته بالصدفة وهم بيعاينوا أماكن التصوير، واسمه الأصلي «الشبح أبو عيون فول سوداني»."
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "تتر «سكريم» فيه سطر ناشف: «لا شكر على الإطلاق» لجهة معينة. مين اللي زعّلوهم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "شركة تليفونات قطعت الخط"
+            },
+            {
+              "id": "q30b",
+              "text": "بوليس خالف عربيات الطاقم"
+            },
+            {
+              "id": "q30c",
+              "text": "إدارة مدارس رفضت التصوير"
+            },
+            {
+              "id": "q30d",
+              "text": "فندق طرد الممثلين"
+            }
+          ],
+          "correctOptionId": "q30c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الرفض جه قبل التصوير بوقت قليل، والتغيير كلفهم حوالي 350 ألف دولار."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "الخشب الطاير من عربية النقل في «فاينال دستنيشن 2» جرافيك. ليه ما رموش خشب حقيقي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "الخشب الحقيقي كان بالكاد بينط"
+            },
+            {
+              "id": "q31b",
+              "text": "الخشب كان غالي جدًا"
+            },
+            {
+              "id": "q31c",
+              "text": "صوته كان بيغطي على الممثلين"
+            },
+            {
+              "id": "q31d",
+              "text": "الطريق كان هيتقفل شهر"
+            }
+          ],
+          "correctOptionId": "q31a"
+        },
+        "difficulty": "HARD",
+        "explanation": "جربوا فعلًا، وجذع الشجرة نط حوالي 2 سنتي بس!"
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلم «سكريم» كان ليه اسم تاني طول التصوير، واتغيّر لأنه يضحك. الاسم كان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "Phone Call (مكالمة)"
+            },
+            {
+              "id": "q32b",
+              "text": "Scary Movie (فيلم مرعب)"
+            },
+            {
+              "id": "q32c",
+              "text": "Last Party (آخر حفلة)"
+            },
+            {
+              "id": "q32d",
+              "text": "Ghost Mask (قناع الشبح)"
+            }
+          ],
+          "correctOptionId": "q32b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الاسم القديم ما ضاعش: بعدها بكام سنة طلع بيه فيلم كوميدي بيتريق على أفلام الرعب."
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "أطفال فيلم «إت» كان ممنوع عليهم يشوفوا ممثل المهرج لحد مشهدهم معاه. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "عشان خضتهم تطلع حقيقية"
+            },
+            {
+              "id": "q33b",
+              "text": "عشان كان عيان بالبرد"
+            },
+            {
+              "id": "q33c",
+              "text": "عشان المكياج كان سري"
+            },
+            {
+              "id": "q33d",
+              "text": "عشان ما ياخدوش صور معاه"
+            }
+          ],
+          "correctOptionId": "q33a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "والرواية أصلًا أحداثها في الخمسينات، الفيلم هو اللي نقلها للتمانينات."
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "المهرج بيني وايز بينام سنين طويلة ويصحى جعان. كل كام سنة تقريبًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "50"
+            },
+            {
+              "id": "q34b",
+              "text": "13"
+            },
+            {
+              "id": "q34c",
+              "text": "27"
+            },
+            {
+              "id": "q34d",
+              "text": "7"
+            }
+          ],
+          "correctOptionId": "q34c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ومن الصدف: الفيلم نزل سنة 2017، بعد 27 سنة من مسلسل التليفزيون بتاع 1990."
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "دعاية فيلم «ذا رينج» الأمريكي سابت حاجة على إزاز العربيات قدام السينمات. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "مفاتيح أوض فندق"
+            },
+            {
+              "id": "q35b",
+              "text": "صور متقطعة"
+            },
+            {
+              "id": "q35c",
+              "text": "شرايط فيديو"
+            },
+            {
+              "id": "q35d",
+              "text": "تليفونات بترن"
+            }
+          ],
+          "correctOptionId": "q35c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الشريط كان عليه المشاهد الغريبة نفسها اللي بتلعن اللي يتفرج عليها في الفيلم."
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلم «فاينال دستنيشن» اتكتب في الأول عشان يبقى حلقة في مسلسل مشهور. أنهي مسلسل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "بريزون بريك"
+            },
+            {
+              "id": "q36b",
+              "text": "لوست"
+            },
+            {
+              "id": "q36c",
+              "text": "ذا إكس فايلز"
+            },
+            {
+              "id": "q36d",
+              "text": "فريندز"
+            }
+          ],
+          "correctOptionId": "q36c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الكاتب كان بيدوّر على وكيل أعمال، وزميله نصحه يعملها فيلم بدل حلقة."
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلم رعب سنة 2007 اتصوّر كله تقريبًا بكاميرا في أوضة نوم، بـ15 ألف دولار بس. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "بارانورمال أكتيفيتي"
+            },
+            {
+              "id": "q37b",
+              "text": "سينيستر"
+            },
+            {
+              "id": "q37c",
+              "text": "ذا جرادج"
+            },
+            {
+              "id": "q37d",
+              "text": "إنسيديوس"
+            }
+          ],
+          "correctOptionId": "q37a"
+        },
+        "difficulty": "EASY",
+        "explanation": "ما كانش فيه حوار مكتوب: المخرج يحكي لهم الموقف وهم يرتجلوا."
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "جوردان بيل كسب أوسكار أحسن سيناريو عن «جيت آوت». قبلها الناس كانت تعرفه في شغلانة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "مصور حروب"
+            },
+            {
+              "id": "q38b",
+              "text": "مذيع أخبار"
+            },
+            {
+              "id": "q38c",
+              "text": "كوميديان"
+            },
+            {
+              "id": "q38d",
+              "text": "مطرب راب"
+            }
+          ],
+          "correctOptionId": "q38c"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان نص الثنائي الكوميدي «كي آند بيل»، و«جيت آوت» أول فيلم يخرجه."
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "في فيلم «جيت آوت» الأم بتنوّم البطل مغناطيسيًا بصوت حاجة من المطبخ. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "معلقة في فنجان"
+            },
+            {
+              "id": "q39b",
+              "text": "سكينة بتتسن"
+            },
+            {
+              "id": "q39c",
+              "text": "حنفية بتنقط"
+            },
+            {
+              "id": "q39d",
+              "text": "غطا حلة بيلف"
+            }
+          ],
+          "correctOptionId": "q39a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البطل بينقذ نفسه لما بيسد ودانه بالقطن اللي طالع من الكرسي!"
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "في فيلم «أس» (Us) لجوردان بيل، الأنفاق تحت الأرض مليانة حيوان أليف جدًا بقى مرعب. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "قطط سيامي"
+            },
+            {
+              "id": "q40b",
+              "text": "كناري أصفر"
+            },
+            {
+              "id": "q40c",
+              "text": "أرانب بيضا"
+            },
+            {
+              "id": "q40d",
+              "text": "هامستر"
+            }
+          ],
+          "correctOptionId": "q40c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللي عايشين تحت كانوا بياكلوا الأرانب دي عشان يفضلوا عايشين."
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "في فيلم «نوب» سحابة مش طبيعية خالص فضلت فوق المزرعة. إيه اللي فضحها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "لونها أخضر"
+            },
+            {
+              "id": "q41b",
+              "text": "بتمطر حديد بس"
+            },
+            {
+              "id": "q41c",
+              "text": "عمرها ما بتتحرك"
+            },
+            {
+              "id": "q41d",
+              "text": "بتنور بالليل"
+            }
+          ],
+          "correctOptionId": "q41c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الوحش كان مستخبي جواها، والبطل لفت نظره لما بص له عمدًا."
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "رقصة العروسة الآلي «ميجان» قلبت الإنترنت قبل ما فيلمها ينزل. مين اللي كان جوه الدور؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "روبوت حقيقي بالكامل"
+            },
+            {
+              "id": "q42b",
+              "text": "عروسة خشب بخيوط"
+            },
+            {
+              "id": "q42c",
+              "text": "راجل لاعب جمباز"
+            },
+            {
+              "id": "q42d",
+              "text": "بنت راقصة بقناع"
+            }
+          ],
+          "correctOptionId": "q42d"
+        },
+        "difficulty": "EASY",
+        "explanation": "آمي دونالد عملت الحركة، وصوت العروسة لممثلة تانية اسمها جينا ديفيس."
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "دعاية فيلم «سمايل» زرعت ممثلين وسط الجمهور في ماتشات بيسبول على الهوا. كانوا بيعملوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "يلبسوا أقنعة بيضا من غير ملامح"
+            },
+            {
+              "id": "q43b",
+              "text": "يبتسموا للكاميرا ابتسامة مرعبة"
+            },
+            {
+              "id": "q43c",
+              "text": "يناموا طول الماتش"
+            },
+            {
+              "id": "q43d",
+              "text": "يصرخوا كلهم مرة واحدة في نفس الثانية"
+            }
+          ],
+          "correctOptionId": "q43b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الناس لمحتهم في التليفزيون ورا اللاعيبة، والصور لفّت الإنترنت."
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "كاتب فيلم الزومبي «28 يوم بعدين» قال إن حاجة رجّعته يحب الزومبي تاني. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "حلم وهو صغير"
+            },
+            {
+              "id": "q44b",
+              "text": "لعبة ريزيدنت إيفل"
+            },
+            {
+              "id": "q44c",
+              "text": "كتاب عن الأوبئة"
+            },
+            {
+              "id": "q44d",
+              "text": "كليب مايكل جاكسون"
+            }
+          ],
+          "correctOptionId": "q44b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شوارع لندن الفاضية اتصورت الصبح بدري جدًا، والمرور كان بيقف دقايق."
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "جنود «قطار بوسان» كانوا هيضربوا نار على ناجيتين داخلين من نفق ضلمة. إيه اللي وقفهم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "نور موبايل"
+            },
+            {
+              "id": "q45b",
+              "text": "كلب بينبح"
+            },
+            {
+              "id": "q45c",
+              "text": "بنت صغيرة بتغني"
+            },
+            {
+              "id": "q45d",
+              "text": "جرس القطر"
+            }
+          ],
+          "correctOptionId": "q45c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الأغنية كانت محضّراها لحفلة مدرستها اللي أبوها ما حضرهاش."
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "بعد فيلم «ريا وسكينة» سنة 1953، نجمة إبراهيم رجعت تلعب «ريا» في فيلم كوميدي. خوّفت مين المرة دي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "علي الكسار"
+            },
+            {
+              "id": "q46b",
+              "text": "إسماعيل يس"
+            },
+            {
+              "id": "q46c",
+              "text": "عبد السلام النابلسي"
+            },
+            {
+              "id": "q46d",
+              "text": "نجيب الريحاني"
+            }
+          ],
+          "correctOptionId": "q46b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الناس من شهرة الدور بقوا ينادوها في الشارع باسم «ريا»."
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "مين الأديب الكبير اللي شارك في كتابة فيلم «ريا وسكينة» سنة 1953 مع المخرج صلاح أبو سيف؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "إحسان عبد القدوس"
+            },
+            {
+              "id": "q47b",
+              "text": "توفيق الحكيم"
+            },
+            {
+              "id": "q47c",
+              "text": "نجيب محفوظ"
+            },
+            {
+              "id": "q47d",
+              "text": "يوسف إدريس"
+            }
+          ],
+          "correctOptionId": "q47c"
+        },
+        "difficulty": "HARD",
+        "explanation": "محفوظ كتب سيناريوهات كتير لصلاح أبو سيف قبل ما رواياته نفسها تتحول لأفلام."
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "المطرب الشعبي أحمد عدوية لعب في فيلم «أنياب» سنة 1981 آخر دور تتوقعه. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "دراكولا"
+            },
+            {
+              "id": "q48b",
+              "text": "المستذئب"
+            },
+            {
+              "id": "q48c",
+              "text": "المومياء"
+            },
+            {
+              "id": "q48d",
+              "text": "فرانكنشتاين"
+            }
+          ],
+          "correctOptionId": "q48a"
+        },
+        "difficulty": "EASY",
+        "explanation": "البطل كان علي الحجار، اللي دخل البيت المهجور بس عشان يعمل تليفون!"
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "في فيلم «حرام عليك» الشرير عايز حاجة من إسماعيل ياسين عشان يصحّي مومياء. عايز إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "ضحكته"
+            },
+            {
+              "id": "q49b",
+              "text": "قلبه"
+            },
+            {
+              "id": "q49c",
+              "text": "مخه"
+            },
+            {
+              "id": "q49d",
+              "text": "دمه"
+            }
+          ],
+          "correctOptionId": "q49c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الفيلم مقتبس من فيلم أمريكي بيقابل فيه كوميديانين فرانكنشتاين."
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "في فيلم «الإنس والجن» يسرا خارجة من المطار ومعاها عادل إمام. أهلها قالولها إيه جمّد دمها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "إن الطيارة ما وصلتش"
+            },
+            {
+              "id": "q50b",
+              "text": "إن شنطتها ضاعت"
+            },
+            {
+              "id": "q50c",
+              "text": "إنها كانت لوحدها"
+            },
+            {
+              "id": "q50d",
+              "text": "إنهم ما يعرفوهاش"
+            }
+          ],
+          "correctOptionId": "q50c"
+        },
+        "difficulty": "EASY",
+        "explanation": "وفي البيت لقت شنطته وسط شنطها، واسمه طلع على اسم خطيبها اللي مات."
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "أول رواية رعب كتبها أحمد خالد توفيق اترفضت في الأول. كانت عن إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "المومياء"
+            },
+            {
+              "id": "q51b",
+              "text": "العروسة المسكونة"
+            },
+            {
+              "id": "q51c",
+              "text": "الزومبي"
+            },
+            {
+              "id": "q51d",
+              "text": "مصاص الدماء"
+            }
+          ],
+          "correctOptionId": "q51d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لجنة تانية وصفت أسلوبها بالممتاز، والتقرير كان بتوقيع د. نبيل فاروق."
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "أحمد خالد توفيق كان دكتور بجد، ومعاه دكتوراه. في أنهي فرع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "جراحة القلب"
+            },
+            {
+              "id": "q52b",
+              "text": "الطب الشرعي"
+            },
+            {
+              "id": "q52c",
+              "text": "الطب النفسي"
+            },
+            {
+              "id": "q52d",
+              "text": "طب المناطق الحارة"
+            }
+          ],
+          "correctOptionId": "q52d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "فضل يدرّس في كلية طب طنطا وهو بيكتب عشرات الروايات."
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "في «الغرفة 207» الرعب كله مستخبي ورا باب واحد. الباب ده فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "في مدرسة داخلي"
+            },
+            {
+              "id": "q53b",
+              "text": "على مركب"
+            },
+            {
+              "id": "q53c",
+              "text": "في مستشفى"
+            },
+            {
+              "id": "q53d",
+              "text": "في فندق"
+            }
+          ],
+          "correctOptionId": "q53d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الأحداث سنة 1968، والبطل موظف استقبال ما سمعش كلام اللي حذروه."
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "الدكتور يحيى في «الفيل الأزرق» ليه هواية بحث بتخليه يكشف الكداب من غير ما يتكلم. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "قراءة الكف"
+            },
+            {
+              "id": "q54b",
+              "text": "لغة الجسد"
+            },
+            {
+              "id": "q54c",
+              "text": "تحليل الخط"
+            },
+            {
+              "id": "q54d",
+              "text": "نبرة الصوت"
+            }
+          ],
+          "correctOptionId": "q54b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أحمد مراد كتب الرواية والسيناريو، وكان أول سيناريو فيلم يكتبه."
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "مين اللي طلع ورا كل الرعب في «كفر دلهاب» آخر المسلسل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "شيخ الكفر اللي بيحكمهم"
+            },
+            {
+              "id": "q55b",
+              "text": "حارس المقابر"
+            },
+            {
+              "id": "q55c",
+              "text": "الطبيب اللي جه ينقذهم"
+            },
+            {
+              "id": "q55d",
+              "text": "بياعة الأعشاب"
+            }
+          ],
+          "correctOptionId": "q55c"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان بيخطط لكل ده انتقام لأمه. الدور لعبه يوسف الشريف سنة 2017."
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "بطلة فيلم الرعب «122» عندها حاجة خلّت الهروب من المستشفى أصعب. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "فاقدة الذاكرة"
+            },
+            {
+              "id": "q56b",
+              "text": "ما بتشوفش بالليل"
+            },
+            {
+              "id": "q56c",
+              "text": "بتمشي وهي نايمة"
+            },
+            {
+              "id": "q56d",
+              "text": "سمعها ضعيف"
+            }
+          ],
+          "correctOptionId": "q56d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أمينة خليل لعبت الدور في الفيلم اللي نزل سنة 2019."
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "في «البيت الملعون» سنة 1987 الأسرة كلها شاكة في البيت. مين اللي طلع سبب المصيبة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "الدكتور النفسي جارهم"
+            },
+            {
+              "id": "q57b",
+              "text": "السمسار اللي باع البيت"
+            },
+            {
+              "id": "q57c",
+              "text": "عمة الأولاد"
+            },
+            {
+              "id": "q57d",
+              "text": "البواب"
+            }
+          ],
+          "correctOptionId": "q57a"
+        },
+        "difficulty": "HARD",
+        "explanation": "الدور لعبه كمال الشناوي، والبيت كان منعزل في القناطر الخيرية."
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "جت لك هدية: حيوان فروي صغير اسمه «جيزمو». أهم قاعدة: ما تأكلوش إمتى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "بعد نص الليل"
+            },
+            {
+              "id": "q58b",
+              "text": "وقت المطر"
+            },
+            {
+              "id": "q58c",
+              "text": "وقت العصر"
+            },
+            {
+              "id": "q58d",
+              "text": "وهو نايم"
+            }
+          ],
+          "correctOptionId": "q58a"
+        },
+        "difficulty": "EASY",
+        "explanation": "القاعدتين التانيين: ابعده عن النور القوي، وأوعى تبله."
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "شفت شريط الفيديو الملعون في «ذا رينج» والتليفون رن. قدامك كام يوم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "13 يوم"
+            },
+            {
+              "id": "q59b",
+              "text": "7 أيام"
+            },
+            {
+              "id": "q59c",
+              "text": "30 يوم"
+            },
+            {
+              "id": "q59d",
+              "text": "3 أيام"
+            }
+          ],
+          "correctOptionId": "q59b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الفيلم نسخة أمريكية من فيلم ياباني اسمه «رينجو» سنة 1998."
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "فاضل لك يوم واحد بعد ما شفت شريط «ذا رينج». إيه الحركة اللي بتنقذك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "تتفرج عليه بالعكس لحد الآخر"
+            },
+            {
+              "id": "q60b",
+              "text": "تحرقه وتدفنه في الجنينة"
+            },
+            {
+              "id": "q60c",
+              "text": "تنسخه وتوريه لحد تاني"
+            },
+            {
+              "id": "q60d",
+              "text": "تسيبه في مية بحر"
+            }
+          ],
+          "correctOptionId": "q60c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البطلة اكتشفت إنها عاشت لأنها عملت نسخة وورّتها لصاحبها من غير قصد."
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "إنت من العيلة اللي في «مكان هادئ». بتمشي بره البيت على إيه عشان الوحوش ما تسمعكش؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "قش"
+            },
+            {
+              "id": "q61b",
+              "text": "سجاد"
+            },
+            {
+              "id": "q61c",
+              "text": "رمل"
+            },
+            {
+              "id": "q61d",
+              "text": "ورق شجر"
+            }
+          ],
+          "correctOptionId": "q61c"
+        },
+        "difficulty": "EASY",
+        "explanation": "العيلة كلها بتتكلم إشارة، والممثلة اللي لعبت البنت ما بتسمعش في الحقيقة."
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "وحوش «مكان هادئ» مالهاش عينين وودانها خارقة. إيه السلاح اللي طلع بيوجعها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "ريحة بنزين تقيلة"
+            },
+            {
+              "id": "q62b",
+              "text": "مية بحر مالحة"
+            },
+            {
+              "id": "q62c",
+              "text": "صفارة سماعة ودن"
+            },
+            {
+              "id": "q62d",
+              "text": "نور كشاف قوي"
+            }
+          ],
+          "correctOptionId": "q62c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الموجة العالية بتخلي درع الوحش يتفتح وتبان نقطة ضعفه."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "وحوش «مكان هادئ 2» وراك ومفيش وقت. تهرب على فين عشان يبقى صعب توصل لك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "جزيرة"
+            },
+            {
+              "id": "q63b",
+              "text": "غابة كثيفة"
+            },
+            {
+              "id": "q63c",
+              "text": "برج زجاج"
+            },
+            {
+              "id": "q63d",
+              "text": "جبل عالي"
+            }
+          ],
+          "correctOptionId": "q63a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الوحوش ما بتعرفش تعوم. المشكلة إن واحد منهم وصل على مركب شاردة!"
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "إنت في «بيرد بوكس» ولازم تخرج من البيت. إيه أول حاجة تلبسها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "سماعات عازلة للصوت"
+            },
+            {
+              "id": "q64b",
+              "text": "كمامة غاز"
+            },
+            {
+              "id": "q64c",
+              "text": "عصابة على عينيك"
+            },
+            {
+              "id": "q64d",
+              "text": "جوانتي"
+            }
+          ],
+          "correctOptionId": "q64c"
+        },
+        "difficulty": "EASY",
+        "explanation": "البطلة نزلت النهر بمركب ومعاها طفلين، والتلاتة مغميين عينيهم."
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "فريدي كروجر وراك في «كابوس شارع إلم». إيه أغلط حاجة تعملها دلوقتي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "تصرخ"
+            },
+            {
+              "id": "q65b",
+              "text": "ترد على التليفون"
+            },
+            {
+              "id": "q65c",
+              "text": "تنام"
+            },
+            {
+              "id": "q65d",
+              "text": "تنور النور"
+            }
+          ],
+          "correctOptionId": "q65c"
+        },
+        "difficulty": "EASY",
+        "explanation": "البطلة كشفت السر لما شدّت برنيطته من الحلم وصحيت لقتها في إيدها."
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "الكائن في فيلم «لايتس آوت» واقف في آخر الطرقة. تخفيه إزاي في ثانية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "تقفل عينيك"
+            },
+            {
+              "id": "q66b",
+              "text": "تنور النور"
+            },
+            {
+              "id": "q66c",
+              "text": "تكتم نفسك"
+            },
+            {
+              "id": "q66d",
+              "text": "تنادي اسمه"
+            }
+          ],
+          "correctOptionId": "q66b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الفيلم أصله فيلم قصير سنة 2013، وبطلته مرات المخرج."
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "الفضائيين في فيلم «ساينز» حاصروا البيت. تهزمهم بحاجة في كل مطبخ. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "ولاعة"
+            },
+            {
+              "id": "q67b",
+              "text": "علبة ملح"
+            },
+            {
+              "id": "q67c",
+              "text": "كوباية مية"
+            },
+            {
+              "id": "q67d",
+              "text": "بصلة"
+            }
+          ],
+          "correctOptionId": "q67c"
+        },
+        "difficulty": "EASY",
+        "explanation": "البنت الصغيرة كانت سايبة كوبايات نص مليانة في كل حتة، وده اللي أنقذهم."
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "ديدان «تريمورز» العملاقة تحت رجلك وبتحس بأي هزة. تقف فين عشان تبقى في أمان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "في بدروم البيت"
+            },
+            {
+              "id": "q68b",
+              "text": "جوه عربية"
+            },
+            {
+              "id": "q68c",
+              "text": "في نص الرمل"
+            },
+            {
+              "id": "q68d",
+              "text": "فوق صخرة كبيرة"
+            }
+          ],
+          "correctOptionId": "q68d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الناس في الفيلم اتنقلت من صخرة لصخرة بالزانة عشان ما تلمسش الأرض."
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "بيني وايز بيكبر كل ما تخاف منه. أبطال الجزء التاني من «إت» صغّروه إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "بأغنية أطفال"
+            },
+            {
+              "id": "q69b",
+              "text": "بمراية كبيرة"
+            },
+            {
+              "id": "q69c",
+              "text": "بالتريقة عليه"
+            },
+            {
+              "id": "q69d",
+              "text": "بقفل البالوعة عليه"
+            }
+          ],
+          "correctOptionId": "q69c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قللوا منه لحد ما انكمش وبقى ضعيف، والخوف كان هو أكله."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "دخلت تسرق راجل كفيف في «دونت بريث» وفجأة قلب اللعبة عليك. عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "قطع النور"
+            },
+            {
+              "id": "q70b",
+              "text": "قلّد صوت صاحبك"
+            },
+            {
+              "id": "q70c",
+              "text": "شغّل مزيكا عالية"
+            },
+            {
+              "id": "q70d",
+              "text": "رش الأرض زيت"
+            }
+          ],
+          "correctOptionId": "q70a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الفيلم كان اسمه في الأول «راجل في الضلمة»."
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "ركبت طيارة في «فاينال دستنيشن» وواحد صرخ إنها هتنفجر ونزلت معاه. الموت هيعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "ياخد الأصغر الأول"
+            },
+            {
+              "id": "q71b",
+              "text": "ينساكم خلاص"
+            },
+            {
+              "id": "q71c",
+              "text": "ييجي لكم بالترتيب"
+            },
+            {
+              "id": "q71d",
+              "text": "يستنى سنة كاملة"
+            }
+          ],
+          "correctOptionId": "q71c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الترتيب هو نفسه اللي كانوا هيموتوا بيه لو فضلوا على الطيارة."
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "عيلة في فيلم «ذا أذرز» سامعة أصوات أشباح في البيت. في الآخر طلع مين الأشباح؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "صور الألبوم"
+            },
+            {
+              "id": "q72b",
+              "text": "الجيران"
+            },
+            {
+              "id": "q72c",
+              "text": "العيلة نفسها"
+            },
+            {
+              "id": "q72d",
+              "text": "الخدم الجداد بس"
+            }
+          ],
+          "correctOptionId": "q72c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الستاير كانت مقفولة طول الفيلم لأن الأولاد عندهم حساسية من النور."
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "ر. ل. ستاين كتب عشرات كتب «صرخة الرعب» على الكيبورد. بيستعمل كام صباع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "4 صوابع"
+            },
+            {
+              "id": "q73b",
+              "text": "العشرة كلهم"
+            },
+            {
+              "id": "q73c",
+              "text": "صباعين"
+            },
+            {
+              "id": "q73d",
+              "text": "صباع واحد"
+            }
+          ],
+          "correctOptionId": "q73d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الصباع ده بقى معوج مع السنين، ورافض يتعلم الكتابة الصح عشان ما تبطّأوش!"
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "«سلابي»، العروسة الشريرة في «صرخة الرعب»، فكرتها جت من حدوتة أطفال. أنهي حدوتة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "علاء الدين"
+            },
+            {
+              "id": "q74b",
+              "text": "سندريلا"
+            },
+            {
+              "id": "q74c",
+              "text": "بيتر بان"
+            },
+            {
+              "id": "q74d",
+              "text": "بينوكيو"
+            }
+          ],
+          "correctOptionId": "q74d"
+        },
+        "difficulty": "EASY",
+        "explanation": "سلابي بيصحى لما حد يقرا بصوت عالي الكلام الغريب المكتوب في ورقة في جيبه."
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "اسم Goosebumps («صرخة الرعب») جه للمؤلف وهو بيقلّب في دليل التليفزيون. لقى إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "صورة وزة ريشها منفوش"
+            },
+            {
+              "id": "q75b",
+              "text": "نصيحة من دكتور عن البرد"
+            },
+            {
+              "id": "q75c",
+              "text": "رسالة من قارئ خايف"
+            },
+            {
+              "id": "q75d",
+              "text": "إعلان أسبوع رعب على قناة"
+            }
+          ],
+          "correctOptionId": "q75d"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان متفق مع الناشر على 6 كتب بس، فكتب 62 في السلسلة الأصلية."
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "مهما كانت القصة بتخوّف، إيه اللي ستاين بيقول إنه ما بيحصلش أبدًا في كتب «صرخة الرعب»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "حد يتوه"
+            },
+            {
+              "id": "q76b",
+              "text": "حد يصرخ"
+            },
+            {
+              "id": "q76c",
+              "text": "حد يكدب على أهله"
+            },
+            {
+              "id": "q76d",
+              "text": "حد يموت"
+            }
+          ],
+          "correctOptionId": "q76d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "السلسلة باعت أكتر من 400 مليون نسخة بـ35 لغة لحد أكتوبر 2022."
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "وينزداي آدامز اسمها معناه «الأربع»، واسمها الأوسط يوم تاني في الأسبوع. أنهي يوم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "الخميس"
+            },
+            {
+              "id": "q77b",
+              "text": "الاتنين"
+            },
+            {
+              "id": "q77c",
+              "text": "السبت"
+            },
+            {
+              "id": "q77d",
+              "text": "الجمعة"
+            }
+          ],
+          "correctOptionId": "q77d"
+        },
+        "difficulty": "EASY",
+        "explanation": "مسلسل نتفليكس فسّرها: مولودة يوم جمعة 13!"
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "رقصة «وينزداي» الغريبة في الحفلة قلبت الدنيا. مين اللي صمم حركاتها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "ليدي جاجا"
+            },
+            {
+              "id": "q78b",
+              "text": "تيم برتون"
+            },
+            {
+              "id": "q78c",
+              "text": "جينا أورتيجا نفسها"
+            },
+            {
+              "id": "q78d",
+              "text": "مدربة باليه روسية"
+            }
+          ],
+          "correctOptionId": "q78c"
+        },
+        "difficulty": "EASY",
+        "explanation": "ذاكرت فيديوهات قديمة لرقص شباب «الجوث» في نوادي التمانينات."
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "الإيد «ثينج» في «وينزداي» لممثل حقيقي. بيختفي من الصورة إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "بدلة زرقا ويتمسح بالكمبيوتر"
+            },
+            {
+              "id": "q79b",
+              "text": "ستارة سودا ورا كل ديكور"
+            },
+            {
+              "id": "q79c",
+              "text": "بيحركها بريموت من بعيد"
+            },
+            {
+              "id": "q79d",
+              "text": "بينام تحت أرضية خشب مخرومة"
+            }
+          ],
+          "correctOptionId": "q79a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لغة الإشارة بتاعتها كانت بتتألف يوم التصوير نفسه."
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "ممثل الإيد «ثينج» في مسلسل «عيلة آدامز» القديم كان بيختبر الجمهور. كان بيعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "يكتب اسمه على كفه"
+            },
+            {
+              "id": "q80b",
+              "text": "يبدّل اليمين بالشمال"
+            },
+            {
+              "id": "q80c",
+              "text": "يزوّد صباع سادس"
+            },
+            {
+              "id": "q80d",
+              "text": "يلبس خاتم جديد كل حلقة"
+            }
+          ],
+          "correctOptionId": "q80b"
+        },
+        "difficulty": "HARD",
+        "explanation": "هو نفسه كان لاعب دور «ليرش» الخدام الطويل، والتتر كاتب إن الإيد لعبت دورها بنفسها."
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "«المراية السودا» في اسم مسلسل «بلاك ميرور» موجودة في كل بيت. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "مراية العربية"
+            },
+            {
+              "id": "q81b",
+              "text": "شاشة مطفية"
+            },
+            {
+              "id": "q81c",
+              "text": "شباك بالليل"
+            },
+            {
+              "id": "q81d",
+              "text": "صينية قهوة"
+            }
+          ],
+          "correctOptionId": "q81b"
+        },
+        "difficulty": "EASY",
+        "explanation": "صاحب المسلسل متأثر بمسلسل قديم اسمه «ذا توايلايت زون»."
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "في حلقة «نوزدايف» من «بلاك ميرور»، إيه اللي يحدد تسكن في شقة حلوة ولا لأ؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "درجاتك في الثانوية"
+            },
+            {
+              "id": "q82b",
+              "text": "تقييم الناس ليك"
+            },
+            {
+              "id": "q82c",
+              "text": "عدد ساعات نومك"
+            },
+            {
+              "id": "q82d",
+              "text": "عدد خطواتك في اليوم"
+            }
+          ],
+          "correctOptionId": "q82b"
+        },
+        "difficulty": "EASY",
+        "explanation": "التقييم من نجمة لخمسة، وبيتاخد على كل موقف صغير بينك وبين الناس."
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلم «باندرسناتش» بيسيبك تختار البطل يعمل إيه. لو سرحت، قدامك كام ثانية قبل ما يختار هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "3"
+            },
+            {
+              "id": "q83b",
+              "text": "30"
+            },
+            {
+              "id": "q83c",
+              "text": "60"
+            },
+            {
+              "id": "q83d",
+              "text": "10"
+            }
+          ],
+          "correctOptionId": "q83d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أقصر طريق في الفيلم بيخلص في 40 دقيقة، والمتوسط ساعة ونص."
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "حوالي 15 قناة رفضت «سترينجر ثينجز» قبل نتفليكس. إيه اللي ما عجبهمش؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "الوحش مالوش وش"
+            },
+            {
+              "id": "q84b",
+              "text": "الموسيقى إلكترونية"
+            },
+            {
+              "id": "q84c",
+              "text": "الأبطال أطفال"
+            },
+            {
+              "id": "q84d",
+              "text": "الأحداث في التمانينات"
+            }
+          ],
+          "correctOptionId": "q84c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قالوا للكاتبين: يا تعملوه مسلسل أطفال، يا تشيلوا العيال وتسيبوا الشريف هوبر."
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "«سترينجر ثينجز» كان ليه اسم تاني في الأول، على اسم بلدة حقيقية على البحر. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "مونتوك"
+            },
+            {
+              "id": "q85b",
+              "text": "روزويل"
+            },
+            {
+              "id": "q85c",
+              "text": "نانتوكت"
+            },
+            {
+              "id": "q85d",
+              "text": "سالم"
+            }
+          ],
+          "correctOptionId": "q85a"
+        },
+        "difficulty": "HARD",
+        "explanation": "التصوير في شتا البلدة دي طلع صعب، فنقلوا الحكاية كلها لمكان تاني."
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "راكب طيارة في حلقة قديمة من «ذا توايلايت زون» بص من الشباك وشاف كائن مرعب. كان بيعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "بيكتب على الإزاز"
+            },
+            {
+              "id": "q86b",
+              "text": "بيخرّب جناح الطيارة"
+            },
+            {
+              "id": "q86c",
+              "text": "بيلوّح له بمنديل"
+            },
+            {
+              "id": "q86d",
+              "text": "بيقلّد حركاته"
+            }
+          ],
+          "correctOptionId": "q86b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل ما الراكب ينادي حد يشوف، الكائن يستخبى. والدور كان لويليام شاتنر."
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "في «هل تخاف من الظلام؟» الأولاد بيرموا «تراب نص الليل» في النار. كان إيه في الحقيقة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "مبيّض قهوة"
+            },
+            {
+              "id": "q87b",
+              "text": "رمل ملوّن"
+            },
+            {
+              "id": "q87c",
+              "text": "سكر بودرة"
+            },
+            {
+              "id": "q87d",
+              "text": "ملح خشن"
+            }
+          ],
+          "correctOptionId": "q87a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان بيعلّي النار ويطلع دخان أبيض مرعب، وبعدها تبدأ الحكاية."
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "العدوى في لعبة «ذا لاست أوف أس» بتطير في الهوا. أول موسم من المسلسل غيّرها لإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "ريش الطيور"
+            },
+            {
+              "id": "q88b",
+              "text": "خيوط فطر متوصلة ببعض"
+            },
+            {
+              "id": "q88c",
+              "text": "ميّه ملوثة"
+            },
+            {
+              "id": "q88d",
+              "text": "لدغ الناموس"
+            }
+          ],
+          "correctOptionId": "q88b"
+        },
+        "difficulty": "HARD",
+        "explanation": "فريق المؤثرات اتفرج على فيديوهات مسرّعة لفطر حقيقي وهو بيكبر."
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "في لعبة «أوتلاست» إنت محبوس في مستشفى ضلمة من غير أي سلاح. بتشوف طريقك بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "ولاعة"
+            },
+            {
+              "id": "q89b",
+              "text": "شمعة"
+            },
+            {
+              "id": "q89c",
+              "text": "كاميرا فيديو"
+            },
+            {
+              "id": "q89d",
+              "text": "عصاية فوسفور"
+            }
+          ],
+          "correctOptionId": "q89c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الرؤية الليلية بتاكل البطارية، فبتدور على حجارة وفيه اللي بيدور عليك."
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "حارس ليلي في «فايف نايتس آت فريديز» قفل الأبواب كلها ونام مطمن. إيه اللي هيخونه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "المدير هيرجع"
+            },
+            {
+              "id": "q90b",
+              "text": "الكهربا هتخلص"
+            },
+            {
+              "id": "q90c",
+              "text": "الشباك هيتكسر"
+            },
+            {
+              "id": "q90d",
+              "text": "القفل هيصدي"
+            }
+          ],
+          "correctOptionId": "q90b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الوردية من نص الليل لـ6 الصبح، وأول ما النور يقطع فريدي ييجي ومعاه لحن!"
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحب «فايف نايتس آت فريديز» خد الفكرة من نقد وجعه على لعبته اللي قبلها. قالوا له إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "مراحلها كلها شبه بعض"
+            },
+            {
+              "id": "q91b",
+              "text": "موسيقتها بتنيّم اللاعب"
+            },
+            {
+              "id": "q91c",
+              "text": "ألوانها بتوجع العين"
+            },
+            {
+              "id": "q91d",
+              "text": "شخصياتها بتخوّف من غير قصد"
+            }
+          ],
+          "correctOptionId": "q91d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللعبة القديمة كانت عن شركة خشب لطيفة، فقرر الجاية تبقى رعب بجد."
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "بتصطاد أشباح مع صحابك في «فازموفوبيا» والشبح هجم. ليه لازم تسكت؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "بيسمعك من المايك"
+            },
+            {
+              "id": "q92b",
+              "text": "الكلام بيطفي النور"
+            },
+            {
+              "id": "q92c",
+              "text": "كل كلمة بتخصم فلوس"
+            },
+            {
+              "id": "q92d",
+              "text": "الصوت بيقفل الباب"
+            }
+          ],
+          "correctOptionId": "q92a"
+        },
+        "difficulty": "EASY",
+        "explanation": "اللعبة بتفهم كلمات معينة كمان، فالشبح ممكن يتفاعل مع اللي بتقوله."
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "مخرج أول «ريزيدنت إيفل» اتردد يعمل لعبة رعب لسبب يضحك. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "بيكره يتخض"
+            },
+            {
+              "id": "q93b",
+              "text": "بيخاف من الكمبيوتر"
+            },
+            {
+              "id": "q93c",
+              "text": "ما بيعرفش يلعب"
+            },
+            {
+              "id": "q93d",
+              "text": "بينام بدري"
+            }
+          ],
+          "correctOptionId": "q93a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مديره اختاره للسبب ده: اللي بيخاف هو اللي فاهم إيه اللي يخوّف."
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "«ريزيدنت إيفل» اسمها في اليابان «بيوهازارد». اسمها الغربي جه منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "مجلة ألعاب أمريكية"
+            },
+            {
+              "id": "q94b",
+              "text": "سطر في رواية رعب"
+            },
+            {
+              "id": "q94c",
+              "text": "مسابقة بين موظفين الشركة"
+            },
+            {
+              "id": "q94d",
+              "text": "تصويت بين اللاعيبة"
+            }
+          ],
+          "correctOptionId": "q94c"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسم «بيوهازارد» كان محجوز في أمريكا: لعبة كمبيوتر وفرقة موسيقى واخدينه."
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "أول نسخة من «ريزيدنت إيفل 4» طلعت أكشن زيادة عن اللزوم، فبقت لعبة لوحدها. أنهي لعبة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "جود أوف وور"
+            },
+            {
+              "id": "q95b",
+              "text": "أونيموشا"
+            },
+            {
+              "id": "q95c",
+              "text": "ديفل ماي كراي"
+            },
+            {
+              "id": "q95d",
+              "text": "دينو كرايسس"
+            }
+          ],
+          "correctOptionId": "q95c"
+        },
+        "difficulty": "HARD",
+        "explanation": "اتعملت 4 نسخ واترمت قبل ما يستقروا على «ريزيدنت إيفل 4» اللي نعرفها."
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "ضباب «سايلنت هيل» الأولى بقى أشهر حاجة فيها، بس هو اتحط عشان يداري إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "حوار مش مترجم"
+            },
+            {
+              "id": "q96b",
+              "text": "ضعف البلايستيشن"
+            },
+            {
+              "id": "q96c",
+              "text": "نهاية ناقصة"
+            },
+            {
+              "id": "q96d",
+              "text": "وحوش ممنوعة رقابيًا"
+            }
+          ],
+          "correctOptionId": "q96b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "والراديو كمان بيخوّف: بيوشوش كل ما وحش يقرب منك."
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2014 نزلت لعبة رعب مجانية اسمها P.T. من استوديو محدش سمع عنه. طلعت إعلان عن إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "جزء من ريزيدنت إيفل"
+            },
+            {
+              "id": "q97b",
+              "text": "نضارة واقع افتراضي"
+            },
+            {
+              "id": "q97c",
+              "text": "جزء من سايلنت هيل"
+            },
+            {
+              "id": "q97d",
+              "text": "فيلم رعب ياباني"
+            }
+          ],
+          "correctOptionId": "q97c"
+        },
+        "difficulty": "HARD",
+        "explanation": "كوجيما كان فاكر اللاعيبة هياخدوا أسبوع يفكوها، ناس خلصتها في ساعات."
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "إنت لوحدك في غابة ضلمة وسلندر مان وراك. لازم تلم 8 إيه عشان تكسب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "عرايس"
+            },
+            {
+              "id": "q98b",
+              "text": "ورقات"
+            },
+            {
+              "id": "q98c",
+              "text": "مفاتيح"
+            },
+            {
+              "id": "q98d",
+              "text": "شمعات"
+            }
+          ],
+          "correctOptionId": "q98b"
+        },
+        "difficulty": "EASY",
+        "explanation": "سلندر مان أصله صورة دخلت مسابقة فوتوشوب على منتدى سنة 2009."
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "لويجي دخل قصر مليان أشباح عشان ينقذ ماريو. بيصطادهم بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "مضرب ناموس"
+            },
+            {
+              "id": "q99b",
+              "text": "مكنسة كهربا"
+            },
+            {
+              "id": "q99c",
+              "text": "شبكة صيد"
+            },
+            {
+              "id": "q99d",
+              "text": "برطمان"
+            }
+          ],
+          "correctOptionId": "q99b"
+        },
+        "difficulty": "EASY",
+        "explanation": "اللعبة نزلت مع جهاز «جيم كيوب» في أول يوم ليه في اليابان، سنة 2001."
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "أربعة بيهربوا من قاتل واحد في «ديد باي دايلايت». بيصلّحوا إيه عشان البوابة تفتح؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "مولدات كهربا"
+            },
+            {
+              "id": "q100b",
+              "text": "أقفال قديمة"
+            },
+            {
+              "id": "q100c",
+              "text": "أبراج راديو"
+            },
+            {
+              "id": "q100d",
+              "text": "مواتير عربيات"
+            }
+          ],
+          "correctOptionId": "q100a"
+        },
+        "difficulty": "EASY",
+        "explanation": "لازم يصلّحوا 5 من 7 موجودين في المكان، والغلطة ممكن تكشف مكانك للقاتل."
+      },
+      {
+        "id": "q101",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1981 لعبة متاهة 3D كانت بتجري وراك فيها حاجة مرسومة بمربعات بدائية. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q101a",
+              "text": "دب"
+            },
+            {
+              "id": "q101b",
+              "text": "تي ركس"
+            },
+            {
+              "id": "q101c",
+              "text": "روبوت"
+            },
+            {
+              "id": "q101d",
+              "text": "عنكبوت"
+            }
+          ],
+          "correctOptionId": "q101b"
+        },
+        "difficulty": "HARD",
+        "explanation": "كانت على كمبيوتر ZX81، ومن أوايل ألعاب الـ3D على أجهزة البيت."
+      },
+      {
+        "id": "q102",
+        "prompt": {
+          "kind": "text",
+          "text": "جارك في «هالو نيبر» بيفتكر حيلك. دخلت من نفس الشباك مرتين، هيعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q102a",
+              "text": "يحط لك فخ هناك"
+            },
+            {
+              "id": "q102b",
+              "text": "ينقل البدروم"
+            },
+            {
+              "id": "q102c",
+              "text": "يعزمك على الغدا"
+            },
+            {
+              "id": "q102d",
+              "text": "يعزل من البيت"
+            }
+          ],
+          "correctOptionId": "q102a"
+        },
+        "difficulty": "EASY",
+        "explanation": "هدفك كله تدخل البدروم بتاعه وتعرف مخبي إيه."
+      },
+      {
+        "id": "q103",
+        "prompt": {
+          "kind": "text",
+          "text": "ستيفن كينج رمى أول صفحات من رواية «كاري» في الزبالة. مين اللي طلّعها وقال له كمّل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q103a",
+              "text": "ناشر جاره"
+            },
+            {
+              "id": "q103b",
+              "text": "عامل النضافة"
+            },
+            {
+              "id": "q103c",
+              "text": "مراته"
+            },
+            {
+              "id": "q103d",
+              "text": "مدرس الإنجليزي"
+            }
+          ],
+          "correctOptionId": "q103c"
+        },
+        "difficulty": "EASY",
+        "explanation": "كانت عايزة تعرف إيه اللي هيحصل بعد كده، وبقت أول رواية تتنشر له."
+      },
+      {
+        "id": "q104",
+        "prompt": {
+          "kind": "text",
+          "text": "كينج نشر روايات باسم مستعار «ريتشارد باكمان». الصورة اللي على الغلاف كانت لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q104a",
+              "text": "ممثل إعلانات مغمور"
+            },
+            {
+              "id": "q104b",
+              "text": "أخوه الكبير"
+            },
+            {
+              "id": "q104c",
+              "text": "بنّا صاحب وكيله الأدبي"
+            },
+            {
+              "id": "q104d",
+              "text": "كينج نفسه لابس باروكة"
+            }
+          ],
+          "correctOptionId": "q104c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الناشرين أيامها كانوا شايفين إن الكاتب كفاية عليه كتاب واحد في السنة."
+      },
+      {
+        "id": "q105",
+        "prompt": {
+          "kind": "text",
+          "text": "رواية واحدة من رواياته كينج قال إنها أكتر واحدة خوّفته هو شخصيًا. أنهي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q105a",
+              "text": "ذا شاينينج"
+            },
+            {
+              "id": "q105b",
+              "text": "مقبرة الحيوانات"
+            },
+            {
+              "id": "q105c",
+              "text": "كوجو"
+            },
+            {
+              "id": "q105d",
+              "text": "ميزري"
+            }
+          ],
+          "correctOptionId": "q105b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفكرة جت له لما دفن قطة بنته، وسأل نفسه: طب لو رجعت؟"
+      },
+      {
+        "id": "q106",
+        "prompt": {
+          "kind": "text",
+          "text": "ماري شيلي بدأت تكتب «فرانكنشتاين» وهي صغيرة بشكل يغيظ. كان عندها كام سنة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q106a",
+              "text": "18"
+            },
+            {
+              "id": "q106b",
+              "text": "44"
+            },
+            {
+              "id": "q106c",
+              "text": "26"
+            },
+            {
+              "id": "q106d",
+              "text": "35"
+            }
+          ],
+          "correctOptionId": "q106a"
+        },
+        "difficulty": "EASY",
+        "explanation": "أول طبعة نزلت من غير اسمها خالص، وظهر لأول مرة في ترجمة فرنساوي."
+      },
+      {
+        "id": "q107",
+        "prompt": {
+          "kind": "text",
+          "text": "صيف 1816 المطر حبس ماري شيلي وصحابها في البيت، ومن هنا طلعت «فرانكنشتاين». كانوا بيتنافسوا في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q107a",
+              "text": "مين يفضل صاحي أكتر"
+            },
+            {
+              "id": "q107b",
+              "text": "مين يكتب أرعب حكاية"
+            },
+            {
+              "id": "q107c",
+              "text": "مين يرسم أبشع وحش"
+            },
+            {
+              "id": "q107d",
+              "text": "مين يقعد في الضلمة"
+            }
+          ],
+          "correctOptionId": "q107b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الجو ده كان سببه بركان في إندونيسيا انفجر قبلها بسنة!"
+      },
+      {
+        "id": "q108",
+        "prompt": {
+          "kind": "text",
+          "text": "الشمس ما كانتش بتموّت دراكولا في الرواية الأصلية. مين اللي اخترع الحكاية دي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q108a",
+              "text": "رواية تانية لنفس الكاتب"
+            },
+            {
+              "id": "q108b",
+              "text": "فيلم ألماني صامت"
+            },
+            {
+              "id": "q108c",
+              "text": "مسرحية في لندن"
+            },
+            {
+              "id": "q108d",
+              "text": "مسلسل كرتون أمريكي"
+            }
+          ],
+          "correctOptionId": "q108b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الفيلم «نوسفيراتو» سنة 1922. أما حكاية المراية اللي ما بتعكسوش فمن ستوكر."
+      },
+      {
+        "id": "q109",
+        "prompt": {
+          "kind": "text",
+          "text": "مؤلف «دكتور جيكل ومستر هايد» كان بيصرخ وهو نايم، ومراته صحّته فزعق لها. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q109a",
+              "text": "كان بيحلم بالقصة"
+            },
+            {
+              "id": "q109b",
+              "text": "ما كانش عايز يفطر"
+            },
+            {
+              "id": "q109c",
+              "text": "افتكرها حرامي"
+            },
+            {
+              "id": "q109d",
+              "text": "كان نايم من ساعة بس"
+            }
+          ],
+          "correctOptionId": "q109a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المسودة الأولى خلصت في حوالي 3 أيام بس."
+      },
+      {
+        "id": "q110",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1938 ناس في أمريكا صدقت إن المريخ بيغزو الأرض. سمعوا الخبر فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q110a",
+              "text": "تمثيلية في الراديو"
+            },
+            {
+              "id": "q110b",
+              "text": "مكالمة من المطافي"
+            },
+            {
+              "id": "q110c",
+              "text": "خطبة في ميدان"
+            },
+            {
+              "id": "q110d",
+              "text": "جرنال الصبح"
+            }
+          ],
+          "correctOptionId": "q110a"
+        },
+        "difficulty": "EASY",
+        "explanation": "أورسون ويلز عملها على شكل نشرات عاجلة، وتاني يوم وقف يشرح للصحافة إنه ما كانش قاصد يخوّف حد."
+      },
+      {
+        "id": "q111",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل ما يبقى ملك المانجا المرعبة، جونجي إيتو كان شغال إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q111a",
+              "text": "طباخ سوشي"
+            },
+            {
+              "id": "q111b",
+              "text": "مصور أفراح"
+            },
+            {
+              "id": "q111c",
+              "text": "ساعي بريد"
+            },
+            {
+              "id": "q111d",
+              "text": "فني أسنان"
+            }
+          ],
+          "correctOptionId": "q111d"
+        },
+        "difficulty": "HARD",
+        "explanation": "عنده كمان مانجا بتضحك عن حياته هو ومراته مع قطتين."
+      },
+      {
+        "id": "q112",
+        "prompt": {
+          "kind": "text",
+          "text": "حد خضّك من ورا. إيه أول حاجة فيك بتتحرك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q112a",
+              "text": "صوابع إيدك"
+            },
+            {
+              "id": "q112b",
+              "text": "كتافك"
+            },
+            {
+              "id": "q112c",
+              "text": "ركبك"
+            },
+            {
+              "id": "q112d",
+              "text": "جفون عينيك"
+            }
+          ],
+          "correctOptionId": "q112d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الرمشة بتيجي في 20 لـ40 جزء من ألف من الثانية، والرجلين آخر ناس بتعرف."
+      },
+      {
+        "id": "q113",
+        "prompt": {
+          "kind": "text",
+          "text": "أول «جمب سكير» معروف في السينما كان سنة 1942: شارع هادي، وفجأة دخل إيه وخض الناس؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q113a",
+              "text": "غراب"
+            },
+            {
+              "id": "q113b",
+              "text": "قطة سودا"
+            },
+            {
+              "id": "q113c",
+              "text": "قطر"
+            },
+            {
+              "id": "q113d",
+              "text": "أوتوبيس"
+            }
+          ],
+          "correctOptionId": "q113d"
+        },
+        "difficulty": "HARD",
+        "explanation": "من يومها الحركة دي ليها اسم في السينما: «أوتوبيس لوتن»."
+      },
+      {
+        "id": "q114",
+        "prompt": {
+          "kind": "text",
+          "text": "مهندس شاف خيال شبح في معمله بالليل، وبعدين اكتشف السبب. كان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q114a",
+              "text": "كشاف الحارس بره"
+            },
+            {
+              "id": "q114b",
+              "text": "صوت مروحة ما بيتسمعش"
+            },
+            {
+              "id": "q114c",
+              "text": "تسريب غاز خفيف"
+            },
+            {
+              "id": "q114d",
+              "text": "مراية قديمة في الركن"
+            }
+          ],
+          "correctOptionId": "q114b"
+        },
+        "difficulty": "HARD",
+        "explanation": "تردد المروحة كان حوالي 19 هرتز، وهو رأيه إنه هز عينيه نفسها."
+      },
+      {
+        "id": "q115",
+        "prompt": {
+          "kind": "text",
+          "text": "روبوت شبه البني آدم أوي بس فيه حاجة غلط، فتقشعر منه. اسم الإحساس ده إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q115a",
+              "text": "المراية المكسورة"
+            },
+            {
+              "id": "q115b",
+              "text": "الوادي الغريب"
+            },
+            {
+              "id": "q115c",
+              "text": "القناع البارد"
+            },
+            {
+              "id": "q115d",
+              "text": "الظل التاني"
+            }
+          ],
+          "correctOptionId": "q115b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أول واحد اتكلم عنه كان عالم روبوتات ياباني سنة 1970، واسمه بالإنجليزي Uncanny Valley."
+      },
+      {
+        "id": "q116",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك عنده «كولروفوبيا». في حفلته الجاية أوعى تجيب له إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q116a",
+              "text": "مهرج"
+            },
+            {
+              "id": "q116b",
+              "text": "كلب"
+            },
+            {
+              "id": "q116c",
+              "text": "ساحر"
+            },
+            {
+              "id": "q116d",
+              "text": "بلالين"
+            }
+          ],
+          "correctOptionId": "q116a"
+        },
+        "difficulty": "EASY",
+        "explanation": "في استطلاع على ناس من 64 دولة سنة 2022، أكتر من النص قالوا عندهم درجة منه."
+      },
+      {
+        "id": "q117",
+        "prompt": {
+          "kind": "text",
+          "text": "داخل «القصر المسكون» في ديزني لاند، والأوضة والصور اللي على الحيطة بتطوّل فوقك! الأوضة دي أصلًا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q117a",
+              "text": "صورة متحركة"
+            },
+            {
+              "id": "q117b",
+              "text": "أسانسير"
+            },
+            {
+              "id": "q117c",
+              "text": "خيمة مطاط"
+            },
+            {
+              "id": "q117d",
+              "text": "بالونة هوا"
+            }
+          ],
+          "correctOptionId": "q117b"
+        },
+        "difficulty": "EASY",
+        "explanation": "صاحب المكان بيقول عندهم 999 شبح، وفيه مكان لواحد كمان. تيجي؟"
+      },
+      {
+        "id": "q118",
+        "prompt": {
+          "kind": "text",
+          "text": "إعلان ألماني قديم: عربية ماشية في وادي أخضر هادي، وفجأة زومبي يصرخ في وشك. كان بيبيع إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q118a",
+              "text": "تأمين على العربيات"
+            },
+            {
+              "id": "q118b",
+              "text": "نضارة نظر"
+            },
+            {
+              "id": "q118c",
+              "text": "سماعات"
+            },
+            {
+              "id": "q118d",
+              "text": "مشروب يصحّيك"
+            }
+          ],
+          "correctOptionId": "q118d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الشعار في آخر الإعلان معناه: «عمرك ما كنت صاحي كده»."
+      },
+      {
+        "id": "q119",
+        "prompt": {
+          "kind": "text",
+          "text": "«سايكو» أبيض في أسود، فهيتشكوك استعمل حاجة من المطبخ مكان الدم. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q119a",
+              "text": "عسل أسود"
+            },
+            {
+              "id": "q119b",
+              "text": "عصير رمان"
+            },
+            {
+              "id": "q119c",
+              "text": "شربات شوكولاتة"
+            },
+            {
+              "id": "q119d",
+              "text": "صلصة طماطم"
+            }
+          ],
+          "correctOptionId": "q119c"
+        },
+        "difficulty": "EASY",
+        "explanation": "مع الأبيض والأسود اللون ما كانش مهم، المهم يبقى تقيل زي الدم."
+      },
+      {
+        "id": "q120",
+        "prompt": {
+          "kind": "text",
+          "text": "صرخة «ويلهلم» الشهيرة متسجلة من سنة 1951 ومن يومها طلعت في أفلام ياما. تسجيلها الأصلي كان لراجل بيعضّه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q120a",
+              "text": "قرش"
+            },
+            {
+              "id": "q120b",
+              "text": "تعبان"
+            },
+            {
+              "id": "q120c",
+              "text": "دب"
+            },
+            {
+              "id": "q120d",
+              "text": "تمساح"
+            }
+          ],
+          "correctOptionId": "q120d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الصرخة دي ظهرت في أفلام «ستار وورز» و«إنديانا جونز» كمان."
+      }
+    ]
+  }
+}

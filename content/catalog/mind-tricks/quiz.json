@@ -1,0 +1,3873 @@
+{
+  "title": "ألاعيب العقل",
+  "description": "عينك بتشوف اللي مش موجود، وذاكرتك بتألّف. شوف مين فيكم مخه بيضحك عليه أكتر.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "science",
+  "subcategory": "medicine",
+  "tags": [
+    "party",
+    "علم نفس",
+    "خدع",
+    "مخ"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "drawCount": 10,
+  "sources": [
+    "q1: https://en.wikipedia.org/wiki/M%C3%BCller-Lyer_illusion",
+    "q2: https://en.wikipedia.org/wiki/Checker_shadow_illusion",
+    "q3: https://en.wikipedia.org/wiki/Ames_room",
+    "q4: https://en.wikipedia.org/wiki/Illusory_contours",
+    "q5: https://en.wikipedia.org/wiki/Motion_aftereffect",
+    "q6: https://en.wikipedia.org/wiki/Thatcher_effect",
+    "q7: https://en.wikipedia.org/wiki/Hollow-Face_illusion",
+    "q8: https://en.wikipedia.org/wiki/Saccadic_masking",
+    "q9: https://en.wikipedia.org/wiki/Chronostasis",
+    "q10: https://en.wikipedia.org/wiki/Pareidolia",
+    "q11: https://michaelbach.de/ot/col-strawbsNotRed/",
+    "q12: https://en.wikipedia.org/wiki/Spinning_dancer",
+    "q13: https://en.wikipedia.org/wiki/Blind_spot_(vision)",
+    "q14: https://en.wikipedia.org/wiki/My_Wife_and_My_Mother-in-Law",
+    "q15: https://en.wikipedia.org/wiki/Body_transfer_illusion",
+    "q16: https://en.wikipedia.org/wiki/Multisensory_integration",
+    "q17: https://en.wikipedia.org/wiki/Shepard_tone",
+    "q18: https://en.wikipedia.org/wiki/Yanny_or_Laurel",
+    "q19: https://en.wikipedia.org/wiki/Speech-to-song_illusion",
+    "q20: https://en.wikipedia.org/wiki/Phonemic_restoration_effect",
+    "q21: https://en.wikipedia.org/wiki/Size%E2%80%93weight_illusion",
+    "q22: https://en.wikipedia.org/wiki/Thermal_grill_illusion",
+    "q23: https://en.wikipedia.org/wiki/Tactile_illusion",
+    "q24: https://en.wikipedia.org/wiki/Cutaneous_rabbit_illusion",
+    "q25: https://en.wikipedia.org/wiki/Phantom_vibration_syndrome",
+    "q26: https://en.wikipedia.org/wiki/Cocktail_party_effect",
+    "q27: https://en.wikipedia.org/wiki/Bouba/kiki_effect",
+    "q28: https://en.wikipedia.org/wiki/Charles_Spence",
+    "q29: https://en.wikipedia.org/wiki/Synsepalum_dulcificum",
+    "q30: https://en.wikipedia.org/wiki/False_memory",
+    "q31: https://www.washington.edu/news/2001/06/11/i-tawt-i-taw-a-bunny-wabbit-at-disneyland-new-evidence-shows-false-memories-can-be-created/",
+    "q32: https://en.wikipedia.org/wiki/False_memory#Mandela_effect",
+    "q33: https://en.wikipedia.org/wiki/Mr._Monopoly",
+    "q34: https://en.wikipedia.org/wiki/Jamais_vu",
+    "q35: https://en.wikipedia.org/wiki/D%C3%A9j%C3%A0_vu",
+    "q36: https://en.wikipedia.org/wiki/Von_Restorff_effect",
+    "q37: https://en.wikipedia.org/wiki/Method_of_loci",
+    "q38: https://en.wikipedia.org/wiki/Joshua_Foer",
+    "q39: https://en.wikipedia.org/wiki/Solomon_Shereshevsky",
+    "q40: https://en.wikipedia.org/wiki/Spacing_effect",
+    "q41: https://pmc.ncbi.nlm.nih.gov/articles/PMC8568063",
+    "q42: https://www.uclahealth.org/news/release/85-college-students-tried-to-draw-the-apple-logo-from-memory-84-failed",
+    "q43: https://en.wikipedia.org/wiki/Zeigarnik_effect",
+    "q44: https://en.wikipedia.org/wiki/Anchoring_effect",
+    "q45: https://en.wikipedia.org/wiki/Sunk_cost",
+    "q46: https://en.wikipedia.org/wiki/Survivorship_bias",
+    "q47: https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect",
+    "q48: https://en.wikipedia.org/wiki/Frequency_illusion",
+    "q49: https://en.wikipedia.org/wiki/Curse_of_knowledge",
+    "q50: https://en.wikipedia.org/wiki/Thomas_Gilovich",
+    "q51: https://en.wikipedia.org/wiki/Illusory_superiority",
+    "q52: https://en.wikipedia.org/wiki/Placebo_button",
+    "q53: https://www.popsci.com/technology/shuffle-play-history/",
+    "q54: https://en.wikipedia.org/wiki/Gambler%27s_fallacy",
+    "q55: https://en.wikipedia.org/wiki/Confirmation_bias",
+    "q56: https://en.wikipedia.org/wiki/Cognitive_reflection_test",
+    "q57: https://en.wikipedia.org/wiki/Planning_fallacy",
+    "q58: https://en.wikipedia.org/wiki/Texas_sharpshooter_fallacy",
+    "q59: https://en.wikipedia.org/wiki/Buridan%27s_ass",
+    "q60: https://en.wikipedia.org/wiki/Bias_blind_spot",
+    "q61: https://en.wikipedia.org/wiki/Streetlight_effect",
+    "q62: https://en.wikipedia.org/wiki/Psychological_pricing",
+    "q63: https://en.wikipedia.org/wiki/Psychological_pricing",
+    "q64: https://en.wikipedia.org/wiki/Decoy_effect",
+    "q65: https://en.wikipedia.org/wiki/Loss_aversion",
+    "q66: https://en.wikipedia.org/wiki/Loss_aversion",
+    "q67: https://en.wikipedia.org/wiki/IKEA_effect",
+    "q68: https://en.wikipedia.org/wiki/Endowment_effect",
+    "q69: https://en.wikipedia.org/wiki/Scarcity_(social_psychology)",
+    "q70: https://en.wikipedia.org/wiki/Gruen_transfer",
+    "q71: https://en.wikipedia.org/wiki/Ron_Johnson_(businessman)",
+    "q72: https://en.wikipedia.org/wiki/Diderot_effect",
+    "q73: https://en.wikipedia.org/wiki/Shrinkflation",
+    "q74: https://knowledge.wharton.upenn.edu/podcast/knowledge-at-wharton-podcast/the-lowdown-on-customer-loyalty-programs-which-are-the-most-effective-and-why/",
+    "q75: https://www.nature.com/articles/news030630-8",
+    "q76: https://en.wikipedia.org/wiki/Bystander_effect",
+    "q77: https://en.wikipedia.org/wiki/Bystander_effect",
+    "q78: https://en.wikipedia.org/wiki/Asch_conformity_experiments",
+    "q79: https://en.wikipedia.org/wiki/Foot-in-the-door_technique",
+    "q80: https://en.wikipedia.org/wiki/Door-in-the-face_technique",
+    "q81: https://en.wikipedia.org/wiki/Social_loafing",
+    "q82: https://en.wikipedia.org/wiki/Yawn",
+    "q83: https://www.discovermagazine.com/the-roach-replication-crisis-41331",
+    "q84: https://en.wikipedia.org/wiki/Abilene_paradox",
+    "q85: https://en.wikipedia.org/wiki/Small-world_experiment",
+    "q86: https://en.wikipedia.org/wiki/Friendship_paradox",
+    "q87: https://en.wikipedia.org/wiki/Laugh_track",
+    "q88: https://en.wikipedia.org/wiki/Benjamin_Franklin_effect",
+    "q89: https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment",
+    "q90: https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612",
+    "q91: https://en.wikipedia.org/wiki/Inattentional_blindness",
+    "q92: https://en.wikipedia.org/wiki/Phineas_Gage",
+    "q93: https://en.wikipedia.org/wiki/Split-brain",
+    "q94: https://en.wikipedia.org/wiki/Clever_Hans",
+    "q95: https://en.wikipedia.org/wiki/Harry_Harlow",
+    "q96: https://en.wikipedia.org/wiki/Stanford_prison_experiment",
+    "q97: https://en.wikipedia.org/wiki/Project_Pigeon",
+    "q98: https://en.wikipedia.org/wiki/Wolfgang_K%C3%B6hler",
+    "q99: https://en.wikipedia.org/wiki/Joshua_Bell",
+    "q100: https://en.wikipedia.org/wiki/Mozart_effect",
+    "q101: https://en.wikipedia.org/wiki/Paul_Broca",
+    "q102: https://en.wikipedia.org/wiki/Milgram_experiment",
+    "q103: https://en.wikipedia.org/wiki/The_Man_Who_Mistook_His_Wife_for_a_Hat",
+    "q104: https://www.livescience.com/61324-what-you-say-sleep-talking.html",
+    "q105: https://www.brown.edu/news/2016-04-21/sleep",
+    "q106: https://bps.org.uk/research-digest/older-people-have-more-black-and-white-dreams",
+    "q107: https://doaj.org/article/b7f26027f3c84b05a3382681a51f8caa",
+    "q108: https://en.wikipedia.org/wiki/Highway_hypnosis",
+    "q109: https://en.wikipedia.org/wiki/Exploding_head_syndrome",
+    "q110: https://en.wikipedia.org/wiki/Nomophobia",
+    "q111: https://en.wikipedia.org/wiki/Trypophobia",
+    "q112: https://en.wikipedia.org/wiki/Ailurophobia",
+    "q113: https://en.wikipedia.org/wiki/List_of_phobias",
+    "q114: https://en.wikipedia.org/wiki/List_of_phobias",
+    "q115: https://en.wikipedia.org/wiki/Habit",
+    "q116: https://en.wikipedia.org/wiki/Bedtime_procrastination",
+    "q117: https://en.wikipedia.org/wiki/Doodle",
+    "q118: https://en.wikipedia.org/wiki/Parkinson%27s_law",
+    "q119: https://en.wikipedia.org/wiki/Blue_Monday_(date)",
+    "q120: https://en.wikipedia.org/wiki/Uncanny_valley"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "خطين قد بعض بالظبط: واحد في طرفيه راس سهم، والتاني طرفيه مفتوحين لبرّه زي الشوكة. عينك هتقول إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "واحد فيهم معووج"
+            },
+            {
+              "id": "q1b",
+              "text": "أبو سهم أطول"
+            },
+            {
+              "id": "q1c",
+              "text": "واحد فيهم أتخن"
+            },
+            {
+              "id": "q1d",
+              "text": "أبو شوكة أطول"
+            }
+          ],
+          "correctOptionId": "q1d"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسمه خداع مولر-لاير، على اسم عالم اجتماع ألماني رسمه سنة 1889."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "رقعة شطرنج عليها ضل: مربع غامق في النور ومربع فاتح في الضل. قصّيتهم وحطيتهم جنب بعض، هتلاقي إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "واحد فيهم طلع أخضر"
+            },
+            {
+              "id": "q2b",
+              "text": "الفاتح أفتح بشوية"
+            },
+            {
+              "id": "q2c",
+              "text": "الغامق أغمق بكتير"
+            },
+            {
+              "id": "q2d",
+              "text": "الاتنين نفس الدرجة"
+            }
+          ],
+          "correctOptionId": "q2d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "رسمها أستاذ في جامعة MIT سنة 1995. لو طبعتها، المربعين بياخدوا نفس خلطة الحبر بالظبط."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "بصّيت من خرم على أوضة: واحد في الركن عملاق، والتاني قزم، ولما بدّلوا الأماكن اتبدّل الحجم! السر فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "شاشة عرض مستخبية"
+            },
+            {
+              "id": "q3b",
+              "text": "عدسة في الخرم"
+            },
+            {
+              "id": "q3c",
+              "text": "ركن أبعد من التاني"
+            },
+            {
+              "id": "q3d",
+              "text": "مراية في الحيطة"
+            }
+          ],
+          "correctOptionId": "q3c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أوضة إيمز: الحيطان والأرضية معووجين بالحساب، والخرم بيخليك تبص بعين واحدة فماتكشفش البعد."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "تلات دواير سودا، كل واحدة ناقصها حتة زي باك مان، وفجأة شفت مثلث أبيض في النص. المثلث مرسوم بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "مش مرسوم أصلًا"
+            },
+            {
+              "id": "q4b",
+              "text": "حبر أبيض خفيف"
+            },
+            {
+              "id": "q4c",
+              "text": "خط رفيع رمادي"
+            },
+            {
+              "id": "q4d",
+              "text": "ورقة ملزوقة"
+            }
+          ],
+          "correctOptionId": "q4a"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسمه مثلث كانيزسا. الدواير المقطوعة بتلمّح لحدود، والمخ بيكمّل الشكل من عنده."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "بحلقت دقيقة في شلال نازل، وبعدين بصّيت على الصخور اللي جنبه. هتحس إن الصخور بتعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "بتقرّب عليك"
+            },
+            {
+              "id": "q5b",
+              "text": "بتطلع لفوق"
+            },
+            {
+              "id": "q5c",
+              "text": "بتنزل مع الميّه"
+            },
+            {
+              "id": "q5d",
+              "text": "بتلف زي المروحة"
+            }
+          ],
+          "correctOptionId": "q5b"
+        },
+        "difficulty": "EASY",
+        "explanation": "راجل اسمه أدامز كتب عن الخداع ده سنة 1834 بعد ما وقف قدام شلال في اسكتلندا."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "صورة وش مقلوبة تحت فوق شكلها عادي جدا، عدلتها اتخضّيت. إيه اللي متلعّب فيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "نص الوش لشخص تاني"
+            },
+            {
+              "id": "q6b",
+              "text": "العينين والبق مقلوبين"
+            },
+            {
+              "id": "q6c",
+              "text": "المناخير متشالة"
+            },
+            {
+              "id": "q6d",
+              "text": "الودان متبدّلة مع بعض"
+            }
+          ],
+          "correctOptionId": "q6b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "تأثير تاتشر: اتعمل سنة 1980 على صورة رئيسة وزرا بريطانيا. الشمبانزي كمان بيقع فيه."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "ماسك وش، بصّيت عليه من جوّه، من الناحية المجوّفة. عينك غالبًا هتشوف إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "وش مقلوب تحت فوق"
+            },
+            {
+              "id": "q7b",
+              "text": "حفرة ملهاش ملامح"
+            },
+            {
+              "id": "q7c",
+              "text": "وش بارز عادي"
+            },
+            {
+              "id": "q7d",
+              "text": "وش من غير عينين"
+            }
+          ],
+          "correctOptionId": "q7c"
+        },
+        "difficulty": "EASY",
+        "explanation": "مخك متعود إن الوشوش بارزة، فبيقلبه. ولو اتمشّيت، هتحس إن الوش بيلف وراك."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "قرّب من المراية وانقل نظرك من عينك اليمين لعينك الشمال. إيه اللي مستحيل تشوفه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "النني وهو بيوسع"
+            },
+            {
+              "id": "q8b",
+              "text": "عروق بياض عينك"
+            },
+            {
+              "id": "q8c",
+              "text": "عينك وهي بتتحرك"
+            },
+            {
+              "id": "q8d",
+              "text": "لون عينك الحقيقي"
+            }
+          ],
+          "correctOptionId": "q8c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المخ بيطفي الصورة لحظة ما العين تنط، عشان ماتشوفش هزّة. اللي واقف جنبك هيشوف الحركة عادي."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "بصّيت فجأة على ساعة الحيطة، وأول ثانية حسّيتها أطول من اللي بعدها. مين اللي مدّها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "عقرب التواني لما بيسخن"
+            },
+            {
+              "id": "q9b",
+              "text": "مخك بعد حركة العين"
+            },
+            {
+              "id": "q9c",
+              "text": "ضربات قلبك العالية"
+            },
+            {
+              "id": "q9d",
+              "text": "بطارية الساعة الضعيفة"
+            }
+          ],
+          "correctOptionId": "q9b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه خداع الساعة الواقفة، وممكن يزوّد اللحظة في إحساسك لحد نص ثانية."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "شايف وش مبسوط في فيشة الكهربا، وأرنب في السحاب. الحكاية دي اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "نوستالجيا"
+            },
+            {
+              "id": "q10b",
+              "text": "ميلانكوليا"
+            },
+            {
+              "id": "q10c",
+              "text": "باريدوليا"
+            },
+            {
+              "id": "q10d",
+              "text": "ديجافو"
+            }
+          ],
+          "correctOptionId": "q10c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أشهر واحدة على المريخ: تلة شبه الوش صوّرتها مركبة فايكنج 1 سنة 1976، وطلعت لعب نور وضل."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "صورة تورتة فراولة لأستاذ ياباني، الكل شايف الفراولة حمرا. لما فحصوا نقط الصورة، الأحمر كان فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "في الضل اللي تحتها"
+            },
+            {
+              "id": "q11b",
+              "text": "مفيش أحمر خالص"
+            },
+            {
+              "id": "q11c",
+              "text": "في الورق الأخضر"
+            },
+            {
+              "id": "q11d",
+              "text": "في حرف الطبق"
+            }
+          ],
+          "correctOptionId": "q11b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الصورة كلها مايلة لأزرق مخضر، فالمخ بيعدّل حساباته ويرجّع للفراولة حمارها."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "خيال راقصة بتلف على رجل واحدة: إنت شايفها بتلف يمين، وصاحبك حالف إنها شمال. مين فيكم صح؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "اللي نظره أقوى"
+            },
+            {
+              "id": "q12b",
+              "text": "الاتنين"
+            },
+            {
+              "id": "q12c",
+              "text": "اللي قال شمال بس"
+            },
+            {
+              "id": "q12d",
+              "text": "اللي قال يمين بس"
+            }
+          ],
+          "correctOptionId": "q12b"
+        },
+        "difficulty": "EASY",
+        "explanation": "خيال أسود من غير عمق، فالمخ بيختار. حوالي تلتين الناس شافوها في الأول ماشية مع عقارب الساعة."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "كل حيوان له عمود فقري عنده بقعة عميا في عينه. أنهي واحد عينه شبه عيننا ومفيهاش البقعة دي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "الصقر"
+            },
+            {
+              "id": "q13b",
+              "text": "القطة"
+            },
+            {
+              "id": "q13c",
+              "text": "التمساح"
+            },
+            {
+              "id": "q13d",
+              "text": "الأخطبوط"
+            }
+          ],
+          "correctOptionId": "q13d"
+        },
+        "difficulty": "HARD",
+        "explanation": "العصب عنده داخل من ورا الشبكية فمابيخرمهاش. عينه اتطورت لوحدها بعيد عن عيننا."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "رسمة من 1915 فيها بنت لافّة وشها، وفي نفس الخطوط ست عجوزة. ودن البنت بتبقى إيه في العجوزة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "دقنها"
+            },
+            {
+              "id": "q14b",
+              "text": "عينها"
+            },
+            {
+              "id": "q14c",
+              "text": "بقها"
+            },
+            {
+              "id": "q14d",
+              "text": "مناخيرها"
+            }
+          ],
+          "correctOptionId": "q14b"
+        },
+        "difficulty": "HARD",
+        "explanation": "دقن البنت هي مناخير العجوزة. والرسام كتب تحتها: الاتنين في الصورة، دوّر عليهم."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "إيدك مستخبية وقدامك إيد كاوتش، وفرشة بتمشي على الاتنين في نفس اللحظة. بعد شوية هتحس بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "الكاوتش بقى إيدك"
+            },
+            {
+              "id": "q15b",
+              "text": "إيدك بتسخن أوي"
+            },
+            {
+              "id": "q15c",
+              "text": "الفرشة بتكهرب"
+            },
+            {
+              "id": "q15d",
+              "text": "صوابعك بتكبر"
+            }
+          ],
+          "correctOptionId": "q15a"
+        },
+        "difficulty": "EASY",
+        "explanation": "لما قرّبوا إبرة من الكاوتش من غير ما تلمسه، الناس شدّت إيدها الحقيقية وهي في أمان."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "عرض عرايس: صاحب العروسة شفايفه مقفولة، وإنت سامع الصوت طالع منها هي. مين اللي ضحك على ودنك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "بطن اللاعب"
+            },
+            {
+              "id": "q16b",
+              "text": "سماعة في العروسة"
+            },
+            {
+              "id": "q16c",
+              "text": "عينك"
+            },
+            {
+              "id": "q16d",
+              "text": "صدى المسرح"
+            }
+          ],
+          "correctOptionId": "q16c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لما العين والودن يختلفوا على مكان الصوت، المخ غالبًا بيصدّق العين. اسمه تأثير المتكلم من بطنه."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "فيه صوت خادع بتحسه بيعلى ويعلى ومابيوصلش أبدًا. نولان استخدمه في «فارس الظلام» لصوت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "طيارة الهليكوبتر"
+            },
+            {
+              "id": "q17b",
+              "text": "جرس البنك"
+            },
+            {
+              "id": "q17c",
+              "text": "موتوسيكل باتمان"
+            },
+            {
+              "id": "q17d",
+              "text": "ضحكة الجوكر"
+            }
+          ],
+          "correctOptionId": "q17c"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمه نغمة شيبرد، ورجع استخدمه في «دنكيرك» عشان يفضل التوتر طالع طول الفيلم."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "مايو 2018: نص النت سمع «ياني»، والنص التاني سمع اسم تاني خالص من نفس التسجيل. المغني الأصلي قال إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "ياني"
+            },
+            {
+              "id": "q18b",
+              "text": "لوريل"
+            },
+            {
+              "id": "q18c",
+              "text": "نانسي"
+            },
+            {
+              "id": "q18d",
+              "text": "داني"
+            }
+          ],
+          "correctOptionId": "q18b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مغني أوبرا سجّلها سنة 2007 لقاموس على النت. الكبار في السن غالبًا بيسمعوا «لوريل»."
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "باحثة سابت جملة كلام عادي بصوتها تتكرر وهي بتجهّز سي دي. بعد شوية الجملة بقت إيه في ودنها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "لغة أجنبية"
+            },
+            {
+              "id": "q19b",
+              "text": "ضحك"
+            },
+            {
+              "id": "q19c",
+              "text": "صوت راجل"
+            },
+            {
+              "id": "q19d",
+              "text": "غنوة"
+            }
+          ],
+          "correctOptionId": "q19d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ديانا دويتش سنة 1995. الجملة ماتغيّرش فيها حرف، التكرار لوحده لحّنها."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "شالوا حرف من جملة متسجّلة وحطوا مكانه كحّة. من 20 سمعوها، كام واحد حس إن فيه حرف ناقص؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "19"
+            },
+            {
+              "id": "q20b",
+              "text": "13"
+            },
+            {
+              "id": "q20c",
+              "text": "7"
+            },
+            {
+              "id": "q20d",
+              "text": "1"
+            }
+          ],
+          "correctOptionId": "q20d"
+        },
+        "difficulty": "HARD",
+        "explanation": "وحتى الواحد ده حدد حرف غلط! المخ بيرقّع الكلام المقطوع من غير ما يقول لك."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "علبة كبيرة وعلبة صغيرة، والميزان قال نفس الوزن بالجرام. لما تشيلهم، أنهي هتحسها أتقل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "زي بعض بالظبط"
+            },
+            {
+              "id": "q21b",
+              "text": "الكبيرة"
+            },
+            {
+              "id": "q21c",
+              "text": "الصغيرة"
+            },
+            {
+              "id": "q21d",
+              "text": "اللي تشيلها الأول"
+            }
+          ],
+          "correctOptionId": "q21c"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسمه خداع شاربنتييه، على اسم طبيب فرنساوي كان أول واحد يثبته بتجربة."
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "شواية مواسيرها واحدة دافية وواحدة ساقعة، ومفيش فيهم ولا واحدة بتلسع. حط إيدك عليها كلها تحس بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "ولا حاجة خالص"
+            },
+            {
+              "id": "q22b",
+              "text": "هوا بارد"
+            },
+            {
+              "id": "q22c",
+              "text": "نار بتحرق"
+            },
+            {
+              "id": "q22d",
+              "text": "دفا لطيف"
+            }
+          ],
+          "correctOptionId": "q22c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "دكتور سويدي عملها سنة 1896. لو لمست ماسورة لوحدها، هتحسها دافية أو ساقعة وبس."
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "اقلب صباعين على بعض، غمّض، ودحرج بلية واحدة بين طرفهم. هتحس بكام بلية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "تلاتة"
+            },
+            {
+              "id": "q23b",
+              "text": "واحدة"
+            },
+            {
+              "id": "q23c",
+              "text": "ولا واحدة"
+            },
+            {
+              "id": "q23d",
+              "text": "اتنين"
+            }
+          ],
+          "correctOptionId": "q23d"
+        },
+        "difficulty": "EASY",
+        "explanation": "المخ بيحسب الصوابع في مكانها العادي، فالبلية بتلمس ناحيتين عمرهم ما بيلمسوا حاجة واحدة."
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "خبطات سريعة عند الرسغ وبعدها عند الكوع، فحسّيتها بتنط على دراعك كله. الخداع ده على اسم أنهي حيوان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "الضفدعة"
+            },
+            {
+              "id": "q24b",
+              "text": "الكنجارو"
+            },
+            {
+              "id": "q24c",
+              "text": "الجرادة"
+            },
+            {
+              "id": "q24d",
+              "text": "الأرنب"
+            }
+          ],
+          "correctOptionId": "q24d"
+        },
+        "difficulty": "HARD",
+        "explanation": "المسافة اللي في النص محدش لمسها أصلًا، والمخ هو اللي مشّى الأرنب عليها."
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "قاموس أسترالي اختار كلمة سنة 2012 لإحساس كداب بيجي من جيبك. إحساس بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "الفلوس نقصت"
+            },
+            {
+              "id": "q25b",
+              "text": "الموبايل بيتهز"
+            },
+            {
+              "id": "q25c",
+              "text": "الموبايل بيسخن"
+            },
+            {
+              "id": "q25d",
+              "text": "المفاتيح وقعت"
+            }
+          ],
+          "correctOptionId": "q25b"
+        },
+        "difficulty": "EASY",
+        "explanation": "في أغلب الدراسات، معظم أصحاب الموبايلات قالوا إنهم حسّوا بهزّة أو رنّة ماحصلتش."
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "فرح ودوشة ومش مركز مع حد، وفجأة لقطت كلمة من ترابيزة بعيدة. غالبًا كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "اسمك"
+            },
+            {
+              "id": "q26b",
+              "text": "اسم الأغنية"
+            },
+            {
+              "id": "q26c",
+              "text": "اسم القاعة"
+            },
+            {
+              "id": "q26d",
+              "text": "اسم العريس"
+            }
+          ],
+          "correctOptionId": "q26a"
+        },
+        "difficulty": "EASY",
+        "explanation": "تجربة سنة 1959: ناس مركزة مع صوت في ودن، ولقطت اسمها من الصوت التاني اللي متجاهلاه."
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "شكل اسمه «بوبا» وشكل اسمه «كيكي»، ومحدش قالك مين مين. تتوقع «كيكي» شكله إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "مدوّر ومنفوخ"
+            },
+            {
+              "id": "q27b",
+              "text": "بيضاوي ومفلطح"
+            },
+            {
+              "id": "q27c",
+              "text": "طويل وناعم"
+            },
+            {
+              "id": "q27d",
+              "text": "كله سنون وزوايا"
+            }
+          ],
+          "correctOptionId": "q27d"
+        },
+        "difficulty": "EASY",
+        "explanation": "95% اختاروا كده في تجربة أمريكية، والحكاية اشتغلت مع ناس بتتكلم 25 لغة مختلفة."
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "نفس موس الفراولة اتقدّم مرة على أبيض ومرة على أسود. اللي على الأبيض طلع في رأي الناس إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "مملّح أكتر"
+            },
+            {
+              "id": "q28b",
+              "text": "بايت من امبارح"
+            },
+            {
+              "id": "q28c",
+              "text": "مسكّر أكتر"
+            },
+            {
+              "id": "q28d",
+              "text": "أبرد بكتير"
+            }
+          ],
+          "correctOptionId": "q28c"
+        },
+        "difficulty": "EASY",
+        "explanation": "حوالي 10% أحلى، من غير ذرة سكر زيادة. اللون بس هو اللي اتغيّر."
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "توتة أفريقية طعمها عادي. كلها وبعدها عض في ليمونة، الليمونة هتبقى إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "حراقة"
+            },
+            {
+              "id": "q29b",
+              "text": "مالحة"
+            },
+            {
+              "id": "q29c",
+              "text": "حلوة"
+            },
+            {
+              "id": "q29d",
+              "text": "مُرّة أكتر"
+            }
+          ],
+          "correctOptionId": "q29c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "فيها بروتين بيمسك في مستقبلات الحلو على لسانك، وأول ما ييجي الحامض يشغّلها."
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "اتفرجوا على نفس الحادثة، واللي اتسألوا بكلمة «اتدشدشوا» افتكروا حاجة ماكانتش في الفيديو. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "إزاز مكسور"
+            },
+            {
+              "id": "q30b",
+              "text": "كلب بيجري"
+            },
+            {
+              "id": "q30c",
+              "text": "عسكري مرور"
+            },
+            {
+              "id": "q30d",
+              "text": "دخان أسود"
+            }
+          ],
+          "correctOptionId": "q30a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "تجربة لوفتس وبالمر سنة 1974: كلمة واحدة في السؤال غيّرت الذكرى نفسها."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "ناس شافت إعلان متفبرك، وبعدها 16% افتكروا إنهم سلّموا على باجز باني في ديزني لاند. ليه ده مستحيل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "ديزني لاند مافيهاش عرايس"
+            },
+            {
+              "id": "q31b",
+              "text": "باجز باني مش بتاع ديزني"
+            },
+            {
+              "id": "q31c",
+              "text": "السلام بالإيد ممنوع هناك"
+            },
+            {
+              "id": "q31d",
+              "text": "باجز باني كان لسه ماتخترعش"
+            }
+          ],
+          "correctOptionId": "q31b"
+        },
+        "difficulty": "EASY",
+        "explanation": "باجز باني بتاع وارنر، منافسة ديزني. يعني الذكرى دي مالهاش أي طريقة تكون حصلت."
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "ليه الذكرى الغلط اللي ناس كتير متفقة عليها اسمها «تأثير مانديلا»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "كان بينسى أسامي وزرائه"
+            },
+            {
+              "id": "q32b",
+              "text": "ناس فاكراه مات في السجن"
+            },
+            {
+              "id": "q32c",
+              "text": "هو أول واحد وصفها"
+            },
+            {
+              "id": "q32d",
+              "text": "اسمه بيتكتب غلط دايمًا"
+            }
+          ],
+          "correctOptionId": "q32b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ناس حلفت إنها شافت خبر موته في التمانينات، وهو خرج وبقى رئيس ومات سنة 2013."
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "ناس كتير تحلف إن راجل المونوبولي العجوز لابس حاجة، وهي عمرها ما كانت في رسمته الأصلية. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "نضارة بعين واحدة"
+            },
+            {
+              "id": "q33b",
+              "text": "برنيطة عالية"
+            },
+            {
+              "id": "q33c",
+              "text": "ببيونة"
+            },
+            {
+              "id": "q33d",
+              "text": "بدلة سودا"
+            }
+          ],
+          "correctOptionId": "q33a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "حتى فيلم «آيس فنتورا» سنة 1995 قال على واحد بنضارة كده إنه راجل المونوبولي!"
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "اكتب كلمة «باب» 30 مرة ورا بعض في دقيقة. أغلب اللي جربوها حصل لهم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "شكّوا إنها كلمة أصلًا"
+            },
+            {
+              "id": "q34b",
+              "text": "كتبوها أحسن كل مرة"
+            },
+            {
+              "id": "q34c",
+              "text": "نسيوا يكتبوا اسمهم"
+            },
+            {
+              "id": "q34d",
+              "text": "شافوها بالألوان"
+            }
+          ],
+          "correctOptionId": "q34a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "حصلت مع 68% من 92 متطوع. ده عكس ديجافو: حاجة عارفها كويس وفجأة بقت غريبة عليك."
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "«ديجافو» كلمة فرنساوي بنقولها لما نحس إننا عشنا اللحظة قبل كده. معناها بالحرف إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "نفس المكان تاني"
+            },
+            {
+              "id": "q35b",
+              "text": "اتشافت قبل كده"
+            },
+            {
+              "id": "q35c",
+              "text": "لحظة واقفة"
+            },
+            {
+              "id": "q35d",
+              "text": "رجعت من الحلم"
+            }
+          ],
+          "correctOptionId": "q35b"
+        },
+        "difficulty": "EASY",
+        "explanation": "فيلسوف فرنساوي كتبها سنة 1876، وحوالي تلتين الناس قالوا إنهم حسّوا بيها مرة على الأقل."
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "حفظت قايمة طويلة كلها أسامي عفش، وفي وسطها حد دسّ كلمة «سنجاب». ذاكرتك غالبًا هتعمل فيها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "تمسحها قبل الباقي"
+            },
+            {
+              "id": "q36b",
+              "text": "تفتكرها أكتر من غيرها"
+            },
+            {
+              "id": "q36c",
+              "text": "تنساها هي واللي بعدها"
+            },
+            {
+              "id": "q36d",
+              "text": "تخلطها بأقرب كنبة"
+            }
+          ],
+          "correctOptionId": "q36b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الحاجة المختلفة بتلزق في الذاكرة. دكتورة ألمانية اسمها فون ريستورف أثبتتها سنة 1933."
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "حكاية قديمة: قاعة عزومة سقفها وقع، وشاعر إغريقي عرف يقول مين كان جوّه. افتكرهم من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "مكان قعدة كل واحد"
+            },
+            {
+              "id": "q37b",
+              "text": "هدية كل واحد"
+            },
+            {
+              "id": "q37c",
+              "text": "لبس كل واحد"
+            },
+            {
+              "id": "q37d",
+              "text": "صوت كل واحد"
+            }
+          ],
+          "correctOptionId": "q37a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "من هنا طلعت حيلة قصر الذاكرة: تمشي في بيتك بخيالك وتسيب معلومة في كل ركن."
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "صحفي راح يغطي بطولة أمريكا للذاكرة سنة 2005 كمتفرج. حصل إيه السنة اللي بعدها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "اتهمها بالغش"
+            },
+            {
+              "id": "q38b",
+              "text": "رجع لعب وكسبها"
+            },
+            {
+              "id": "q38c",
+              "text": "نسي ميعادها"
+            },
+            {
+              "id": "q38d",
+              "text": "بقى المذيع بتاعها"
+            }
+          ],
+          "correctOptionId": "q38b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه جوشوا فوير، اتمرن سنة على قصر الذاكرة وكتب الرحلة كلها في كتاب."
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "صحفي روسي اتزعق له في اجتماع عشان مابيكتبش ولا كلمة من اللي بيتقال. عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "سمّع الكلام كله بالحرف"
+            },
+            {
+              "id": "q39b",
+              "text": "استقال من الجرنال"
+            },
+            {
+              "id": "q39c",
+              "text": "طلّع جهاز تسجيل"
+            },
+            {
+              "id": "q39d",
+              "text": "ادّعى إنه مابيعرفش يكتب"
+            }
+          ],
+          "correctOptionId": "q39a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه شريشيفسكي، وعالم نفس فضل يدرسه حوالي 30 سنة. كل نغمة كان بيشوف لها لون."
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "عندك 7 ساعات مذاكرة قبل امتحان بعد أسبوع. أنهي توزيع بيخلّي المعلومة تعيش أطول؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "كلهم أول يوم"
+            },
+            {
+              "id": "q40b",
+              "text": "كلهم ليلة الامتحان"
+            },
+            {
+              "id": "q40c",
+              "text": "ساعة كل يوم"
+            },
+            {
+              "id": "q40d",
+              "text": "3 أول يوم و4 آخر يوم"
+            }
+          ],
+          "correctOptionId": "q40c"
+        },
+        "difficulty": "EASY",
+        "explanation": "مراجعة كبيرة سنة 2006 لقت التوزيع كسب الدشّ في 259 مقارنة من 271."
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "غواصين حفظوا كلمات تحت الميّه في تجربة سنة 1975. النتيجة قالت افتكروها أحسن فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "على المركب"
+            },
+            {
+              "id": "q41b",
+              "text": "في المعمل"
+            },
+            {
+              "id": "q41c",
+              "text": "تحت الميّه تاني"
+            },
+            {
+              "id": "q41d",
+              "text": "على الشط"
+            }
+          ],
+          "correctOptionId": "q41c"
+        },
+        "difficulty": "HARD",
+        "explanation": "قالوا المكان مفتاح للذكرى، بس لما التجربة اتعادت سنة 2021 الميزة دي ماظهرتش."
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "85 طالب في كاليفورنيا حاولوا يرسموا لوجو أبل من الذاكرة. كام واحد رسمه صح بالظبط؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "21"
+            },
+            {
+              "id": "q42b",
+              "text": "1"
+            },
+            {
+              "id": "q42c",
+              "text": "43"
+            },
+            {
+              "id": "q42d",
+              "text": "80"
+            }
+          ],
+          "correctOptionId": "q42b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ولما حطوا قدامهم كذا لوجو، أقل من نصهم اختار الصح. العين بتعدّي على الحاجة من غير ما تحفظها."
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "ويتر في الحكاية المشهورة فاكر كل طلبات الترابيزات اللي لسه مادفعتش. بعد ما يدفعوا بيحصل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "يفتكرها لآخر الشهر"
+            },
+            {
+              "id": "q43b",
+              "text": "ينسى طلباتهم خالص"
+            },
+            {
+              "id": "q43c",
+              "text": "يلخبطها مع بعض"
+            },
+            {
+              "id": "q43d",
+              "text": "يفتكر الغالي بس"
+            }
+          ],
+          "correctOptionId": "q43b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الملاحظة ألهمت تجارب زيجارنيك، بس مراجعة سنة 2025 مالقتش إن الناقص بيتفتكر أكتر."
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "عجلة أرقام متظبطة تقف على 10 أو 65، وبعدها سؤال: أفريقيا كام في المية من الأمم المتحدة؟ اللي طلع له 65 عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "خمّن نسبة أقل"
+            },
+            {
+              "id": "q44b",
+              "text": "اتهمهم بالغش"
+            },
+            {
+              "id": "q44c",
+              "text": "خمّن نسبة أعلى"
+            },
+            {
+              "id": "q44d",
+              "text": "قال 65 بالظبط"
+            }
+          ],
+          "correctOptionId": "q44c"
+        },
+        "difficulty": "HARD",
+        "explanation": "اللي طلع له 10 قال في المتوسط 25%، وبتاع الـ65 قال 45%. رقم مالوش أي علاقة جرّهم وراه."
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "صارف كتير على مشروع خسران، فبتكمّل عشان «مايروحش على الفاضي». الغلطة دي اتسمّت على اسم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "نفق المانش"
+            },
+            {
+              "id": "q45b",
+              "text": "برج بيزا"
+            },
+            {
+              "id": "q45c",
+              "text": "سفينة تايتانيك"
+            },
+            {
+              "id": "q45d",
+              "text": "طيارة الكونكورد"
+            }
+          ],
+          "correctOptionId": "q45d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بريطانيا وفرنسا فضلوا يصرفوا عليها حتى بعد ما بان إن مفيش منها مكسب."
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "طيارات راجعة من الحرب والخروم في حتت معينة منها. العالم أبراهام والد كان تفكيره يقوّي أنهي حتة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "اللي جنب الطيار بس"
+            },
+            {
+              "id": "q46b",
+              "text": "اللي كلها خروم"
+            },
+            {
+              "id": "q46c",
+              "text": "كل حتة بالتساوي"
+            },
+            {
+              "id": "q46d",
+              "text": "اللي مفيهاش خروم"
+            }
+          ],
+          "correctOptionId": "q46d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الطيارة اللي اتضربت في الحتت دي مارجعتش أصلًا عشان نعدّ خرومها. اسمه تحيّز الناجين."
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "تأثير دانينج-كروجر بيقول إن الضعيف في حاجة ممكن يفتكر نفسه شاطر فيها. الضعف هنا مقصود بيه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "الذكا عمومًا"
+            },
+            {
+              "id": "q47b",
+              "text": "الثقة في النفس"
+            },
+            {
+              "id": "q47c",
+              "text": "مهارة بعينها"
+            },
+            {
+              "id": "q47d",
+              "text": "الذاكرة القريبة"
+            }
+          ],
+          "correctOptionId": "q47c"
+        },
+        "difficulty": "HARD",
+        "explanation": "يعني ممكن يحصل لأي حد فينا. وفيه باحثين شايفين إن جزء من النتيجة سببه طريقة الحساب."
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "اشتريت عربية حمرا، وفجأة الشارع كله بقى عربيات حمرا! إيه اللي اتغيّر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "انتباهك إنت"
+            },
+            {
+              "id": "q48b",
+              "text": "ذوق الناس كلها"
+            },
+            {
+              "id": "q48c",
+              "text": "إضاءة الشوارع"
+            },
+            {
+              "id": "q48d",
+              "text": "عدد العربيات الحمرا"
+            }
+          ],
+          "correctOptionId": "q48a"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسمه وهم التكرار. واحد كتب عنه لجرنال سنة 1994 بعد ما اسم سمعه مرة بقى يطلع له في كل حتة."
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "واحد بيخبّط لحن مشهور بصباعه على الترابيزة، والتاني بيخمّن الغنوة. اللي بيخبّط غلط في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "اختار غنوة محدش سمعها"
+            },
+            {
+              "id": "q49b",
+              "text": "توقّع إن التاني هيعرفها"
+            },
+            {
+              "id": "q49c",
+              "text": "خبّط أبطأ من المطلوب"
+            },
+            {
+              "id": "q49d",
+              "text": "نسي اللحن في النص"
+            }
+          ],
+          "correctOptionId": "q49b"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمها لعنة المعرفة: اللحن شغال في دماغك إنت، والتاني سامع خبط على خشب وبس."
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "طلبة لبسوا تيشيرت محرج ودخلوا على أوضة ناس، وقالوا أكيد نصهم خد باله. اللي خد باله فعلًا كان كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "حوالي 75%"
+            },
+            {
+              "id": "q50b",
+              "text": "كلهم تقريبًا"
+            },
+            {
+              "id": "q50c",
+              "text": "حوالي 20%"
+            },
+            {
+              "id": "q50d",
+              "text": "حوالي 50%"
+            }
+          ],
+          "correctOptionId": "q50c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه تأثير الكشاف: فاكر النور عليك إنت، وكل واحد في الأوضة مشغول بتيشيرته هو."
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "سألوا سواقين أمريكان: سواقتك من النص الشاطر ولا النص التاني؟ كام في المية حطّوا نفسهم مع الشاطرين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "93%"
+            },
+            {
+              "id": "q51b",
+              "text": "12%"
+            },
+            {
+              "id": "q51c",
+              "text": "51%"
+            },
+            {
+              "id": "q51d",
+              "text": "38%"
+            }
+          ],
+          "correctOptionId": "q51a"
+        },
+        "difficulty": "EASY",
+        "explanation": "وفي جامعة أمريكية 94% من الأساتذة شافوا نفسهم فوق المتوسط. الحساب نفسه مايسمحش!"
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "المكتب متخانق على زرار التكييف، واحد سقعان وواحد حرّان. في مكاتب أمريكية كتير الزرار ده طلع إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "مش شغال أصلًا"
+            },
+            {
+              "id": "q52b",
+              "text": "بيغيّر الهوا بس"
+            },
+            {
+              "id": "q52c",
+              "text": "شغال بالعكس"
+            },
+            {
+              "id": "q52d",
+              "text": "بيعلّي النور"
+            }
+          ],
+          "correctOptionId": "q52a"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسمه زرار وهمي: بيدّيك إحساس إنك متحكم. وكتير من زراير عبور المشاة في نيويورك زيه."
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "ناس اشتكت إن الخلط العشوائي في الآيبود بيجيب نفس المغني ورا بعض. ستيف جوبز قال هيعملوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "يشيلوا الزرار خالص"
+            },
+            {
+              "id": "q53b",
+              "text": "يزوّدوا العشوائية"
+            },
+            {
+              "id": "q53c",
+              "text": "يرتبوا الأغاني بالحروف"
+            },
+            {
+              "id": "q53d",
+              "text": "يقللوا العشوائية"
+            }
+          ],
+          "correctOptionId": "q53d"
+        },
+        "difficulty": "HARD",
+        "explanation": "العشوائي الحقيقي بيكرر ساعات، بس مخنا فاكره لازم يتوزّع بالعدل. فخلّوه أقل عشان يبان أكتر!"
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "رميت عملة سليمة 5 مرات وطلعوا كلهم ملك. الرمية السادسة، فرصة الكتابة فيها كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "أقل من النص"
+            },
+            {
+              "id": "q54b",
+              "text": "مضمونة خلاص"
+            },
+            {
+              "id": "q54c",
+              "text": "النص بالظبط"
+            },
+            {
+              "id": "q54d",
+              "text": "أكتر من النص"
+            }
+          ],
+          "correctOptionId": "q54c"
+        },
+        "difficulty": "EASY",
+        "explanation": "العملة مالهاش ذاكرة. اللي فاكر إن الكتابة «جه دورها» واقع في مغالطة مشهورة."
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "قالوا لهم «2، 4، 6» ماشيين على قاعدة، جرّبوا أرقام لحد ما تعرفوها. القاعدة طلعت أبسط من تخمينهم. كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "التالت مجموع الاتنين"
+            },
+            {
+              "id": "q55b",
+              "text": "أرقام زوجي بس"
+            },
+            {
+              "id": "q55c",
+              "text": "كل رقم يزيد 2"
+            },
+            {
+              "id": "q55d",
+              "text": "أي أرقام بتكبر"
+            }
+          ],
+          "correctOptionId": "q55d"
+        },
+        "difficulty": "HARD",
+        "explanation": "كانوا بيجرّبوا أرقام تأكد كلامهم، ونادر لما حد جرّب يغلّط نفسه. تجربة واسون سنة 1960."
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "مضرب وكورة سعرهم سوا 110 جنيه، والمضرب أغلى من الكورة بـ100 جنيه. الكورة بكام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "15 جنيه"
+            },
+            {
+              "id": "q56b",
+              "text": "20 جنيه"
+            },
+            {
+              "id": "q56c",
+              "text": "5 جنيه"
+            },
+            {
+              "id": "q56d",
+              "text": "10 جنيه"
+            }
+          ],
+          "correctOptionId": "q56c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مخك نطّ على 10؟ كده المضرب يبقى بـ110 لوحده. السؤال ده من اختبار مشهور للتفكير المتأني."
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "طلبة حسبوا إن رسالة التخرج هتاخد منهم حوالي 34 يوم. المتوسط الحقيقي طلع قد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "حوالي 25 يوم"
+            },
+            {
+              "id": "q57b",
+              "text": "حوالي 55 يوم"
+            },
+            {
+              "id": "q57c",
+              "text": "حوالي 35 يوم"
+            },
+            {
+              "id": "q57d",
+              "text": "حوالي 15 يوم"
+            }
+          ],
+          "correctOptionId": "q57b"
+        },
+        "difficulty": "EASY",
+        "explanation": "حتى لما حسبوا «أسوأ حالة ممكنة» قالوا 49 يوم! ودار أوبرا سيدني فتحت بعد ميعادها بعشر سنين."
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "ضرب نار على حيطة مخزن في تكساس، وبعدها عمل حاجة خلّت الناس تقول عليه نشنجي. عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "قرّب كام خطوة"
+            },
+            {
+              "id": "q58b",
+              "text": "جاب شهود من صحابه"
+            },
+            {
+              "id": "q58c",
+              "text": "سدّ الخروم البعيدة"
+            },
+            {
+              "id": "q58d",
+              "text": "رسم الهدف بعد الضرب"
+            }
+          ],
+          "correctOptionId": "q58d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمها مغالطة قناص تكساس: تلاقي صدفة، وبعدين تقول إنك كنت قاصدها من الأول."
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل حكاية الحمار اللي احتار بين كومتين تبن وجاع، الإمام الغزالي حكى عن راجل محتار بين إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "بيرين ميّه"
+            },
+            {
+              "id": "q59b",
+              "text": "تمرتين زي بعض"
+            },
+            {
+              "id": "q59c",
+              "text": "رغيفين سخنين"
+            },
+            {
+              "id": "q59d",
+              "text": "طريقين زي بعض"
+            }
+          ],
+          "correctOptionId": "q59b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الحمار اسمه حمار بوريدان على اسم فيلسوف فرنساوي، بس الفكرة أقدم منه. أرسطو كمان حكى حاجة شبهها."
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "سألوا أكتر من 600 أمريكي: إنت متحيّز أكتر من غيرك ولا أقل؟ كام واحد فيهم اعترف وقال «أكتر»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "1"
+            },
+            {
+              "id": "q60b",
+              "text": "60"
+            },
+            {
+              "id": "q60c",
+              "text": "310"
+            },
+            {
+              "id": "q60d",
+              "text": "150"
+            }
+          ],
+          "correctOptionId": "q60a"
+        },
+        "difficulty": "HARD",
+        "explanation": "وأكتر من 85% قالوا إنهم أقل تحيّز من غيرهم. ودي في حد ذاتها غلطة اسمها البقعة العميا للتحيّز."
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "جحا وقّع خاتمه في أوضة ضلمة، فخرج يدوّر عليه في الحوش! حجته كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "الأوضة زحمة"
+            },
+            {
+              "id": "q61b",
+              "text": "الحوش أوسع"
+            },
+            {
+              "id": "q61c",
+              "text": "الأوضة بتخوّف"
+            },
+            {
+              "id": "q61d",
+              "text": "الحوش منوّر"
+            }
+          ],
+          "correctOptionId": "q61d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الباحثين سمّوا الغلطة دي تأثير عمود النور: ندوّر في المكان السهل، مش المكان الصح."
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "التيشيرت بـ199 مش بـ200. الفرق جنيه واحد، بس ليه مخك حاسس إنه أرخص بكتير؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "بيحب الأرقام الفردي"
+            },
+            {
+              "id": "q62b",
+              "text": "افتكره نص السعر"
+            },
+            {
+              "id": "q62c",
+              "text": "حسب الجنيه توفير"
+            },
+            {
+              "id": "q62d",
+              "text": "مسك في أول رقم"
+            }
+          ],
+          "correctOptionId": "q62d"
+        },
+        "difficulty": "EASY",
+        "explanation": "بنقرا من الشمال، فـ«مية وحاجة» غير «ميتين». دراسة سنة 1997 لقت 60% من أسعار الإعلانات آخرها 9."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "فيه رأي بيقول إن الأسعار اللي آخرها .99 بدأت عشان صاحب المحل مايتسرقش من الكاشير. إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "لازم يفتح الدرج للفكة"
+            },
+            {
+              "id": "q63b",
+              "text": "لازم يكتب السعر بإيده"
+            },
+            {
+              "id": "q63c",
+              "text": "لازم يعدّ الزباين"
+            },
+            {
+              "id": "q63d",
+              "text": "لازم ينادي المدير"
+            }
+          ],
+          "correctOptionId": "q63a"
+        },
+        "difficulty": "HARD",
+        "explanation": "لو السعر رقم مقفول، الكاشير ممكن ياخد الورقة ومايسجلش البيعة. ده تفسير من كذا تفسير."
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "عصير صغير بـ20 وكبير بـ40. المحل زوّد وسط بـ38 ومحدش بيطلبه. الوسط ده لازمته إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "يخلّص الفاكهة القديمة"
+            },
+            {
+              "id": "q64b",
+              "text": "يحلّي الصغير في عينك"
+            },
+            {
+              "id": "q64c",
+              "text": "يقلل زحمة الطابور"
+            },
+            {
+              "id": "q64d",
+              "text": "يحلّي الكبير في عينك"
+            }
+          ],
+          "correctOptionId": "q64d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه تأثير الطُعم: اختيار تالت محطوط عشان تقارن بيه، مش عشان تشتريه."
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "لقيت 200 جنيه الصبح، ووقعت منك 200 بالليل. الحسبة صفر، بس غالبًا هتنام حاسس بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "زعلان على اللي ضاع"
+            },
+            {
+              "id": "q65b",
+              "text": "ولا فارق معاك"
+            },
+            {
+              "id": "q65c",
+              "text": "فرحان باللي لقيته"
+            },
+            {
+              "id": "q65d",
+              "text": "مستغرب من الصدفة"
+            }
+          ],
+          "correctOptionId": "q65a"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسمه كره الخسارة: الباحثين قدّروا إن الخسارة بتوجع حوالي ضعف فرحة نفس المكسب."
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "قرود اتعلمت تشتري تفاح بعملات. بياع بيورّيهم حتة ويدّيها، وبياع بيورّيهم اتنين ويدّي واحدة. اختاروا مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "اللي ورّاهم واحدة"
+            },
+            {
+              "id": "q66b",
+              "text": "الأقرب لهم"
+            },
+            {
+              "id": "q66c",
+              "text": "اللي ورّاهم اتنين"
+            },
+            {
+              "id": "q66d",
+              "text": "محدش فيهم"
+            }
+          ],
+          "correctOptionId": "q66a"
+        },
+        "difficulty": "HARD",
+        "explanation": "الاتنين بيدّوا نفس الحتة بالظبط، بس التاني بيحسّسك إن حاجة اتاخدت منك. حتى القرد زعل!"
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "ناس ركّبت علبة إيكيا بإيدها، وناس خدتها متركّبة. مين كان مستعد يدفع فيها أكتر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "اللي خدها جاهزة"
+            },
+            {
+              "id": "q67b",
+              "text": "اللي ركّبها بإيده"
+            },
+            {
+              "id": "q67c",
+              "text": "اللي كسر منها حتة"
+            },
+            {
+              "id": "q67d",
+              "text": "الاتنين زي بعض"
+            }
+          ],
+          "correctOptionId": "q67b"
+        },
+        "difficulty": "EASY",
+        "explanation": "63% زيادة! والباحثين جرّبوها كمان على ورق متطبق أشكال ومكعبات ليجو. تعبك بيغلّي الحاجة."
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "طلبة خدوا مج هدية، ولما سألوهم «تبيعوه بكام؟» طلبوا 7 دولار. اللي معندوش المج كان عايز يدفع كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "حوالي 7"
+            },
+            {
+              "id": "q68b",
+              "text": "حوالي 14"
+            },
+            {
+              "id": "q68c",
+              "text": "حوالي 3"
+            },
+            {
+              "id": "q68d",
+              "text": "حوالي 10"
+            }
+          ],
+          "correctOptionId": "q68c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نفس المج بالظبط! أول ما الحاجة بقت بتاعتك، سعرها بيعلى في دماغك. اسمه تأثير الملكية."
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "برطمان فيه 10 كوكيز وبرطمان فيه 2 بس، ونفس النوع. الناس شافت أنهي كوكيز أحسن؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "من برطمان الـ10"
+            },
+            {
+              "id": "q69b",
+              "text": "اللي على الوش"
+            },
+            {
+              "id": "q69c",
+              "text": "من برطمان الـ2"
+            },
+            {
+              "id": "q69d",
+              "text": "اللي في القاع"
+            }
+          ],
+          "correctOptionId": "q69c"
+        },
+        "difficulty": "EASY",
+        "explanation": "وأعلى تقييم كان لبرطمان بدأ بعشرة وشالوا منه 8 قدامهم. الحاجة اللي بتخلص بتحلو."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "دخلت المول تجيب شاحن، وبعد ساعتين خرجت بكيسين ومن غير الشاحن. لحظة التوهان دي على اسم مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "معماري صمّم مولات"
+            },
+            {
+              "id": "q70b",
+              "text": "صاحب محلات لبس"
+            },
+            {
+              "id": "q70c",
+              "text": "زبون تاه في مول"
+            },
+            {
+              "id": "q70d",
+              "text": "حرامي اتقفش في مول"
+            }
+          ],
+          "correctOptionId": "q70a"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمها انتقال جروين. وفيكتور جروين نفسه كان ضد الحيلة دي، وسنة 1978 اتبرّا من المولات اللي طلعت من فكرته."
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "محلات أمريكية كبيرة لغت الكوبونات والتخفيضات سنة 2012، وحطّت سعر ثابت وعادل. حصل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "المنافسين قلّدوها"
+            },
+            {
+              "id": "q71b",
+              "text": "البياعين أضربوا"
+            },
+            {
+              "id": "q71c",
+              "text": "الزباين هربت"
+            },
+            {
+              "id": "q71d",
+              "text": "الزباين اتضاعفت"
+            }
+          ],
+          "correctOptionId": "q71c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المبيعات نزلت 32% في ربع سنة، والمدير مشي بعدها. الزبون كان بيحب يحس إنه اصطاد لقطة."
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "الفيلسوف الفرنساوي ديدرو جاله روب أحمر شيك هدية، ومن ساعتها وهو بيصرف. إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "غيّر العفش عشانه"
+            },
+            {
+              "id": "q72b",
+              "text": "دفع فيه ضرايب"
+            },
+            {
+              "id": "q72c",
+              "text": "ضاع واشترى زيه"
+            },
+            {
+              "id": "q72d",
+              "text": "راح بيه حفلات كتير"
+            }
+          ],
+          "correctOptionId": "q72a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل حاجة في البيت بقت باينة قديمة جنبه. كتب سنة 1769 إنه كان سيد روبه القديم وبقى عبد للجديد."
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "شركة شوكولاتة عايزة تغلّي من غير ما تاخد بالك. الحيلة المشهورة إنها تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "تبيعها في محلات أقل"
+            },
+            {
+              "id": "q73b",
+              "text": "تصغّر الحتة بنفس السعر"
+            },
+            {
+              "id": "q73c",
+              "text": "تكبّر الحتة بنفس السعر"
+            },
+            {
+              "id": "q73d",
+              "text": "تكتب السعر بخط صغير"
+            }
+          ],
+          "correctOptionId": "q73b"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسمها شرينكفليشن. توبليرون في بريطانيا نزلت من 200 جرام لـ170، وبعدها لـ150."
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "مغسلة عربيات: كارت عايز 8 أختام، وكارت عايز 10 بس فيه 2 مختومين هدية. مين كمّل الكارت أكتر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "بتوع الـ10"
+            },
+            {
+              "id": "q74b",
+              "text": "محدش كمّل"
+            },
+            {
+              "id": "q74c",
+              "text": "بتوع الـ8"
+            },
+            {
+              "id": "q74d",
+              "text": "الاتنين زي بعض"
+            }
+          ],
+          "correctOptionId": "q74a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "34% قصاد 19%، مع إن الاتنين ناقصهم 8 غسلات. لما تحس إنك بدأت، بتكمّل."
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "مطعم في هولندا جرّب حيلة بسيطة على الجرسونة، فالبقشيش زاد. كانت بتعمل إيه مع الزبون؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "تجيب الفاتورة الأول"
+            },
+            {
+              "id": "q75b",
+              "text": "تكتب طلبه بسرعة"
+            },
+            {
+              "id": "q75c",
+              "text": "تقترح عليه الحلو"
+            },
+            {
+              "id": "q75d",
+              "text": "تعيد طلبه بالحرف"
+            }
+          ],
+          "correctOptionId": "q75d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "التقليد البسيط بيقرّب الناس من بعض، من غير ما حد ياخد باله. الدراسة طلعت سنة 2003."
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "قاعد في أوضة مع ناس، والدخان بدأ يدخل من الحيطة، وكلهم ساكتين. حسب التجربة، غالبًا هتعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "تزعّق فيهم"
+            },
+            {
+              "id": "q76b",
+              "text": "تجري على الباب"
+            },
+            {
+              "id": "q76c",
+              "text": "تسكت زيهم"
+            },
+            {
+              "id": "q76d",
+              "text": "تتصل بالمطافي"
+            }
+          ],
+          "correctOptionId": "q76c"
+        },
+        "difficulty": "EASY",
+        "explanation": "5 مجموعات من 8 مابلّغوش لحد الآخر. ولما سألوهم، منهم اللي قال يمكن التكييف بيسرّب!"
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "كاميرات شوارع في 3 بلاد صوّرت أكتر من 200 خناقة. في كام في المية منهم حد من الواقفين اتدخّل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "أقل من 10%"
+            },
+            {
+              "id": "q77b",
+              "text": "حوالي 25%"
+            },
+            {
+              "id": "q77c",
+              "text": "حوالي 50%"
+            },
+            {
+              "id": "q77d",
+              "text": "أكتر من 90%"
+            }
+          ],
+          "correctOptionId": "q77d"
+        },
+        "difficulty": "HARD",
+        "explanation": "يعني «محدش بيتحرك» مش قاعدة. وكل ما الواقفين زادوا، زادت فرصة إن واحد فيهم يساعد."
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "سؤال سهل أوي عن طول خط، بس كل اللي حواليك ممثلين وبيقولوا نفس الغلط. كام في المية غلط معاهم ولو مرة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "حوالي 40%"
+            },
+            {
+              "id": "q78b",
+              "text": "حوالي 15%"
+            },
+            {
+              "id": "q78c",
+              "text": "أقل من 1%"
+            },
+            {
+              "id": "q78d",
+              "text": "حوالي 75%"
+            }
+          ],
+          "correctOptionId": "q78d"
+        },
+        "difficulty": "HARD",
+        "explanation": "لما جاوبوا لوحدهم كانوا بيغلطوا أقل من 1%. دي تجربة سولومون آش عن مسايرة الناس."
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "طلبوا من ناس يحطوا يافطة ضخمة بشعة في الجنينة: «سوق بحرص». أغلب اللي وافقوا كانوا عملوا إيه قبلها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "خدوا فلوس مقدم"
+            },
+            {
+              "id": "q79b",
+              "text": "حطّوا يافطة صغيرة"
+            },
+            {
+              "id": "q79c",
+              "text": "شافوا حادثة قدامهم"
+            },
+            {
+              "id": "q79d",
+              "text": "دفعوا مخالفة سرعة"
+            }
+          ],
+          "correctOptionId": "q79b"
+        },
+        "difficulty": "HARD",
+        "explanation": "76% منهم وافقوا، قصاد 17% من اللي اتطلب منهم على طول. الحيلة اسمها «رجل في الباب»."
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "باحثين عايزين طلبة تفسّح عيال في جنينة الحيوان. طلبوا حاجة قبلها خلّت الموافقة تزيد 3 مرات. طلبوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "تبرّع بسيط"
+            },
+            {
+              "id": "q80b",
+              "text": "رأيهم في الحيوانات"
+            },
+            {
+              "id": "q80c",
+              "text": "توقيع على ورقة"
+            },
+            {
+              "id": "q80d",
+              "text": "تطوّع سنتين"
+            }
+          ],
+          "correctOptionId": "q80d"
+        },
+        "difficulty": "HARD",
+        "explanation": "كلهم قالوا لأ على السنتين، فالفسحة بانت حاجة هايفة: 50% وافقوا بدل 17%. اسمها «الباب في الوش»."
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "غمّوا عينين شباب وقالوا لهم زعّقوا بأعلى صوت. صوت الواحد كان بيوطى إمتى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "لما يسمع اسمه"
+            },
+            {
+              "id": "q81b",
+              "text": "لما يشيلوا الغُما"
+            },
+            {
+              "id": "q81c",
+              "text": "لما يفتكر نفسه لوحده"
+            },
+            {
+              "id": "q81d",
+              "text": "لما يفتكر معاه ناس"
+            }
+          ],
+          "correctOptionId": "q81d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه التكاسل الاجتماعي. اتلاحظ الأول في شدّ الحبل: كل ما الفريق يكبر، الواحد يشد أقل."
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "التتاوب بيعدي لو شفت حد بيتاوب. ومن غير ما تشوف حد خالص، إيه اللي ممكن يخليك تتاوب برضه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "تقرا عنه"
+            },
+            {
+              "id": "q82b",
+              "text": "تقف على رجل واحدة"
+            },
+            {
+              "id": "q82c",
+              "text": "تعطس مرتين"
+            },
+            {
+              "id": "q82d",
+              "text": "تاكل لمونة"
+            }
+          ],
+          "correctOptionId": "q82a"
+        },
+        "difficulty": "EASY",
+        "explanation": "يعني فيه احتمال كبير إنك بتتاوب دلوقتي. وبيعدي كمان بين الشمبانزي والقطط."
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "عالم نفس سنة 1969 عمل سباق جري وحط للمتسابقين جمهور من نفس نوعهم. كانوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "سلاحف"
+            },
+            {
+              "id": "q83b",
+              "text": "نعام"
+            },
+            {
+              "id": "q83c",
+              "text": "سحالي"
+            },
+            {
+              "id": "q83d",
+              "text": "صراصير"
+            }
+          ],
+          "correctOptionId": "q83d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قال إن الجمهور بيسرّعهم في السكة السهلة. بس لما التجربة اتعادت سنة 2020، الجمهور بطّأهم!"
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "عيلة سافرت 80 كيلو في الحر عشان تتعشى أكل وحش. لما رجعوا البيت اكتشفوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "المطعم الحلو كان جنبهم"
+            },
+            {
+              "id": "q84b",
+              "text": "حد نسي يدفع الحساب"
+            },
+            {
+              "id": "q84c",
+              "text": "محدش كان عايز يروح"
+            },
+            {
+              "id": "q84d",
+              "text": "الميعاد كان بكرة"
+            }
+          ],
+          "correctOptionId": "q84c"
+        },
+        "difficulty": "EASY",
+        "explanation": "كل واحد وافق عشان فاكر الباقيين متحمسين. اسمها مفارقة أبيلين، على اسم البلد اللي راحوها."
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "باحث أمريكي بعت جوابات لراجل في بوسطن، تعدّي من معرفة لمعرفة لحد ما توصل. اتشهرت من بعدها فكرة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "صاحب صاحبك مايعرفكش"
+            },
+            {
+              "id": "q85b",
+              "text": "الجار أسرع من البوسطة"
+            },
+            {
+              "id": "q85c",
+              "text": "كل واحد له 150 صاحب"
+            },
+            {
+              "id": "q85d",
+              "text": "6 خطوات بينك وبين أي حد"
+            }
+          ],
+          "correctOptionId": "q85d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مليجرام نفسه عمره ما قال «6 درجات»، وفي مرة 232 جواب من 296 ماوصلوش أصلًا."
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "حاسس إن أصحابك عندهم أصحاب أكتر منك. الرياضيات بتقول إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "غالبًا عندك حق"
+            },
+            {
+              "id": "q86b",
+              "text": "ده بيحصل للخجولين بس"
+            },
+            {
+              "id": "q86c",
+              "text": "لازم تكونوا متساويين"
+            },
+            {
+              "id": "q86d",
+              "text": "مستحيل يبقى صح"
+            }
+          ],
+          "correctOptionId": "q86a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللي أصحابه كتير فرصته أكبر يبقى صاحبك إنت كمان، فبيظهر في قايمة ناس كتير. حسبها عالم اجتماع سنة 1991."
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "مهندس صوت أمريكي عمل مكنة بزراير زي الآلة الكاتبة، وقفل عليها بأقفال. كانت بتطلّع إيه للمسلسلات؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "ضحك جمهور"
+            },
+            {
+              "id": "q87b",
+              "text": "صفافير ماتش"
+            },
+            {
+              "id": "q87c",
+              "text": "صوت خناقات"
+            },
+            {
+              "id": "q87d",
+              "text": "رعد ومطر"
+            }
+          ],
+          "correctOptionId": "q87a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان يختار الضحكة: راجل ولا ست، وسنهم كام. الناس بتتضايق من الضحك المتسجّل، وبتضحك معاه أكتر!"
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "بنجامين فرانكلين كان عنده خصم مابيطيقوش. طلب منه طلب صغير، وبقوا أصحاب العمر. طلب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "يلعب معاه شطرنج"
+            },
+            {
+              "id": "q88b",
+              "text": "يعزمه على العشا"
+            },
+            {
+              "id": "q88c",
+              "text": "يصلّح له ساعته"
+            },
+            {
+              "id": "q88d",
+              "text": "يستلف منه كتاب"
+            }
+          ],
+          "correctOptionId": "q88d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه تأثير فرانكلين. التفسير المشهور: لما تخدم حد، مخك بيقول «أكيد أنا بستلطفه»."
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "طفل قدامه مارشميلو: كلها دلوقتي، أو استنى وخد اتنين. مطلوب منه يستنى لوحده قد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "دقيقة"
+            },
+            {
+              "id": "q89b",
+              "text": "ربع ساعة"
+            },
+            {
+              "id": "q89c",
+              "text": "يوم كامل"
+            },
+            {
+              "id": "q89d",
+              "text": "ساعتين"
+            }
+          ],
+          "correctOptionId": "q89b"
+        },
+        "difficulty": "EASY",
+        "explanation": "فيه عيال غطّوا عينيهم وغنّوا وحاولوا يناموا! وأبحاث بعدها قالت إن الاختبار مابيتنبأش كويس بمستقبلهم."
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "حطّوا صورة غوريلا صغيرة جوه أشعة صدر، وسألوا دكاترة أشعة شافوا إيه. كام في المية ماخدش باله منها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "49%"
+            },
+            {
+              "id": "q90b",
+              "text": "83%"
+            },
+            {
+              "id": "q90c",
+              "text": "4%"
+            },
+            {
+              "id": "q90d",
+              "text": "21%"
+            }
+          ],
+          "correctOptionId": "q90b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الغوريلا كانت أكبر 48 مرة من اللي بيدوّروا عليه. كانوا مركزين في مهمة تانية، فالمخ عدّاها."
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "مهرّج ألوانه زاعقة ماشي على عجلة بكاوتش واحد وسط الناس. مين أكتر ناس عدّوا جنبه وماشافوهوش؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "اللي ماشيين اتنين اتنين"
+            },
+            {
+              "id": "q91b",
+              "text": "اللي بيتكلموا في الموبايل"
+            },
+            {
+              "id": "q91c",
+              "text": "اللي بيسمعوا مزيكا"
+            },
+            {
+              "id": "q91d",
+              "text": "اللي ماشيين لوحدهم"
+            }
+          ],
+          "correctOptionId": "q91b"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسمه العمى بسبب الانتباه: عينك جابت المهرّج، ومخك كان مشغول في المكالمة."
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "فينياس جيج نجا سنة 1848 من قضيب حديد عدّى في دماغه. اشتغل إيه بعدها كام سنة في تشيلي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "غفير في منجم"
+            },
+            {
+              "id": "q92b",
+              "text": "سواق عربية خيل"
+            },
+            {
+              "id": "q92c",
+              "text": "طباخ على مركب"
+            },
+            {
+              "id": "q92d",
+              "text": "مدرس في مدرسة"
+            }
+          ],
+          "correctOptionId": "q92b"
+        },
+        "difficulty": "HARD",
+        "explanation": "فضل محتفظ بالقضيب وسمّاه رفيقه الدايم. والقضيب محفوظ في متحف تبع جامعة هارفارد."
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "مريض نصّين مخه مفصولين. نص شاف رجل فرخة، والتاني شاف تلج فاختار جاروف. لما سألوه ليه الجاروف، قال إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "مش عارف ليه"
+            },
+            {
+              "id": "q93b",
+              "text": "أنضّف عشة الفراخ"
+            },
+            {
+              "id": "q93c",
+              "text": "أشيل بيه التلج"
+            },
+            {
+              "id": "q93d",
+              "text": "أزرع بيه الجنينة"
+            }
+          ],
+          "correctOptionId": "q93b"
+        },
+        "difficulty": "HARD",
+        "explanation": "النص اللي بيتكلم ماشافش التلج أصلًا، فألّف سبب مقنع في ثانية. المخ مابيحبش يقول معرفش."
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "هانز حصان ألماني كان بيجمع ويطرح قدام الجمهور ويخبّط الإجابة بحافره. بيعرف يقف عند الرقم الصح منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "ريحة السكر في الجيب"
+            },
+            {
+              "id": "q94b",
+              "text": "صفارة مخفية في الجمهور"
+            },
+            {
+              "id": "q94c",
+              "text": "رقم مكتوب على الأرض"
+            },
+            {
+              "id": "q94d",
+              "text": "حركة جسم اللي بيسأله"
+            }
+          ],
+          "correctOptionId": "q94d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لما ماكانش شايف اللي بيسأله، الصح نزل من 89% لـ6%. وصاحبه نفسه ماكانش عارف إنه بيغشّشه."
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "قرد صغير قدامه «أم» من سلك معاها الرضّاعة، و«أم» من قماش ناعم من غير أكل. اتعلّق بمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "ولا واحدة فيهم"
+            },
+            {
+              "id": "q95b",
+              "text": "السلك أبو رضّاعة"
+            },
+            {
+              "id": "q95c",
+              "text": "القماش الناعم"
+            },
+            {
+              "id": "q95d",
+              "text": "الاتنين بالتساوي"
+            }
+          ],
+          "correctOptionId": "q95c"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان بيروح للسلك لما يجوع بس ويرجع يحضن القماش. هارلو قال إن الحنية مش مجرد أكل."
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "تجربة سجن ستانفورد كانت متخططة لأسبوعين: طلبة بيلعبوا سجّانين ومساجين. وقفت في اليوم الكام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "التالت عشر"
+            },
+            {
+              "id": "q96b",
+              "text": "السادس"
+            },
+            {
+              "id": "q96c",
+              "text": "التاني"
+            },
+            {
+              "id": "q96d",
+              "text": "العاشر"
+            }
+          ],
+          "correctOptionId": "q96b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الطالب كان بياخد 15 دولار في اليوم. واتنقدت بعدين عشان تسجيلات بيّنت حد من الفريق بيطلب من سجّان يبقى أشد."
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "في الحرب العالمية التانية، سكينر درّب حيوان يوجّه القنبلة بإنه ينقر على صورة الهدف. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "الغربان"
+            },
+            {
+              "id": "q97b",
+              "text": "الحمام"
+            },
+            {
+              "id": "q97c",
+              "text": "الببغاوات"
+            },
+            {
+              "id": "q97d",
+              "text": "الفراخ"
+            }
+          ],
+          "correctOptionId": "q97b"
+        },
+        "difficulty": "EASY",
+        "explanation": "المشروع اتلغى سنة 1944. سكينر اشتكى بعدها إن المشكلة الحقيقية إن محدش خدهم جد."
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "موزة متعلّقة فوق، وشمبانزي حواليه صناديق خشب. قدام العالم كولر، الشمبانزي حلّها إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "هزّ السقف لحد ما وقعت"
+            },
+            {
+              "id": "q98b",
+              "text": "رصّ الصناديق وطلع"
+            },
+            {
+              "id": "q98c",
+              "text": "رمى الصناديق عليها"
+            },
+            {
+              "id": "q98d",
+              "text": "شال زميله على كتافه"
+            }
+          ],
+          "correctOptionId": "q98b"
+        },
+        "difficulty": "EASY",
+        "explanation": "كولر كان بيدرسهم في جزيرة تينيريفي، وشاف إنهم فهموا الحل فجأة، مش بالتجربة والغلط."
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "عازف كمان عالمي لبس كاب وعزف حوالي 45 دقيقة في مترو واشنطن. من حوالي 1100 واحد، كام وقفوا يسمعوا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "270"
+            },
+            {
+              "id": "q99b",
+              "text": "70"
+            },
+            {
+              "id": "q99c",
+              "text": "700"
+            },
+            {
+              "id": "q99d",
+              "text": "7"
+            }
+          ],
+          "correctOptionId": "q99d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جوشوا بيل لمّ حوالي 32 دولار بس، على كمان تمنه ملايين. وواحد بس اللي عرفه."
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "حاكم ولاية جورجيا سنة 1998 عايز يدّي كل مولود هدية عشان يطلع شاطر في الحساب. الهدية كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "كتاب صور"
+            },
+            {
+              "id": "q100b",
+              "text": "مكعبات خشب"
+            },
+            {
+              "id": "q100c",
+              "text": "مزيكا كلاسيك"
+            },
+            {
+              "id": "q100d",
+              "text": "رقعة شطرنج"
+            }
+          ],
+          "correctOptionId": "q100c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "التجربة الأصلية كانت على 36 طالب جامعة، والتحسّن قعد ربع ساعة. والمراجعات بعدها مالقتش تأثير يذكر."
+      },
+      {
+        "id": "q101",
+        "prompt": {
+          "kind": "text",
+          "text": "مريض في باريس سنة 1861 فاهم كل اللي بيتقال، بس بيرد بمقطع واحد بقى لقبه. كان بيقول إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q101a",
+              "text": "بون"
+            },
+            {
+              "id": "q101b",
+              "text": "مون"
+            },
+            {
+              "id": "q101c",
+              "text": "لا"
+            },
+            {
+              "id": "q101d",
+              "text": "تان"
+            }
+          ],
+          "correctOptionId": "q101d"
+        },
+        "difficulty": "HARD",
+        "explanation": "الدكتور بروكا عرف من حالته إن فيه حتة في شمال المخ مسؤولة عن النطق."
+      },
+      {
+        "id": "q102",
+        "prompt": {
+          "kind": "text",
+          "text": "في تجربة ستانلي مليجرام، ناس زوّدت الكهربا على راجل بيصوّت في الأوضة التانية. الراجل ده كان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q102a",
+              "text": "متطوع زيهم بالظبط"
+            },
+            {
+              "id": "q102b",
+              "text": "مريض بيتعالج"
+            },
+            {
+              "id": "q102c",
+              "text": "ممثل ومفيش كهربا"
+            },
+            {
+              "id": "q102d",
+              "text": "طالب بيتعاقب"
+            }
+          ],
+          "correctOptionId": "q102c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "40 دكتور نفسي توقّعوا إن واحد من كل ألف هيوصل لآخر زرار. اللي وصلوا في أول نسخة كانوا 65%!"
+      },
+      {
+        "id": "q103",
+        "prompt": {
+          "kind": "text",
+          "text": "دكتور الأعصاب أوليفر ساكس كتب سنة 1985 كتاب اسمه «الراجل اللي حسب مراته…». حسبها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q103a",
+              "text": "شمسية"
+            },
+            {
+              "id": "q103b",
+              "text": "مخدة"
+            },
+            {
+              "id": "q103c",
+              "text": "كنبة"
+            },
+            {
+              "id": "q103d",
+              "text": "برنيطة"
+            }
+          ],
+          "correctOptionId": "q103d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الاسم من حالة مريض عينه سليمة بس مخه مابيتعرفش على الأشيا. وساكس اعترف في مذكراته إنه زوّق شوية."
+      },
+      {
+        "id": "q104",
+        "prompt": {
+          "kind": "text",
+          "text": "باحثين سجّلوا ناس بتتكلم وهي نايمة وعدّوا الكلام. أكتر كلمة اتكررت كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q104a",
+              "text": "لأ"
+            },
+            {
+              "id": "q104b",
+              "text": "الحقوني"
+            },
+            {
+              "id": "q104c",
+              "text": "ميّه"
+            },
+            {
+              "id": "q104d",
+              "text": "ماما"
+            }
+          ],
+          "correctOptionId": "q104a"
+        },
+        "difficulty": "HARD",
+        "explanation": "الدراسة طلعت في فرنسا سنة 2017. يعني حتى وإنت نايم بتعترض!"
+      },
+      {
+        "id": "q105",
+        "prompt": {
+          "kind": "text",
+          "text": "أول ليلة في أوتيل بتنام نوم خفيف. الباحثين لقوا إن فيه حاجة بتفضل سهرانة تحرسك. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q105a",
+              "text": "عضلات رجلك"
+            },
+            {
+              "id": "q105b",
+              "text": "عينك اليمين"
+            },
+            {
+              "id": "q105c",
+              "text": "نص مخك اليمين"
+            },
+            {
+              "id": "q105d",
+              "text": "نص مخك الشمال"
+            }
+          ],
+          "correctOptionId": "q105d"
+        },
+        "difficulty": "HARD",
+        "explanation": "لما شغّلوا صوت غريب للنايمين، النص ده كان أنشط في رد الفعل. وفي الليالي اللي بعدها الفرق راح."
+      },
+      {
+        "id": "q106",
+        "prompt": {
+          "kind": "text",
+          "text": "ناس كبيرة في السن قالت إن ربع أحلامها أبيض وأسود. الباحثة ربطت ده بإيه في طفولتهم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q106a",
+              "text": "قلة النوم"
+            },
+            {
+              "id": "q106b",
+              "text": "النضارات"
+            },
+            {
+              "id": "q106c",
+              "text": "الجرايد"
+            },
+            {
+              "id": "q106d",
+              "text": "التليفزيون"
+            }
+          ],
+          "correctOptionId": "q106d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللي عندهم أقل من 25 سنة كانت النسبة عندهم حوالي 4% بس."
+      },
+      {
+        "id": "q107",
+        "prompt": {
+          "kind": "text",
+          "text": "ناس وقعت من 31 متر على شبكة، وحسّت إن الوقعة أطول من الحقيقة. طب الزمن بطّأ في عينيهم فعلًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q107a",
+              "text": "أيوه، زي الأفلام"
+            },
+            {
+              "id": "q107b",
+              "text": "لأ، الذاكرة مدّته"
+            },
+            {
+              "id": "q107c",
+              "text": "لأ، غمّضوا عينيهم"
+            },
+            {
+              "id": "q107d",
+              "text": "أيوه، للرجالة بس"
+            }
+          ],
+          "correctOptionId": "q107b"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان معاهم شاشة أرقامها بتجري بسرعة، ومقدروش يقروها. الإحساس بالبطء بييجي بعد ما الموقف يعدّي."
+      },
+      {
+        "id": "q108",
+        "prompt": {
+          "kind": "text",
+          "text": "وصلت البيت بالعربية، ومش فاكر عدّيت على أنهي إشارات. إيه اسم الحالة دي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q108a",
+              "text": "دوخة السكة"
+            },
+            {
+              "id": "q108b",
+              "text": "عمى الإشارات"
+            },
+            {
+              "id": "q108c",
+              "text": "نوم الدريكسيون"
+            },
+            {
+              "id": "q108d",
+              "text": "تنويم الطريق"
+            }
+          ],
+          "correctOptionId": "q108d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مش نوم: مخك بيسوق زي الطيار الآلي وإنت سرحان. أول مقال وصفها كان سنة 1921."
+      },
+      {
+        "id": "q109",
+        "prompt": {
+          "kind": "text",
+          "text": "فيه ظاهرة اسمها «انفجار الراس»، بتحصل وإنت داخل في النوم. اللي بتحصل له بيحس بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q109a",
+              "text": "نور أبيض ثابت"
+            },
+            {
+              "id": "q109b",
+              "text": "إنه بيقع"
+            },
+            {
+              "id": "q109c",
+              "text": "صداع نصّي"
+            },
+            {
+              "id": "q109d",
+              "text": "صوت فرقعة وهمي"
+            }
+          ],
+          "correctOptionId": "q109d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الاسم مرعب، بس في العادة مافيهاش وجع. ممكن تبقى زي رعد أو ألعاب نارية ومحدش غيرك سامعها."
+      },
+      {
+        "id": "q110",
+        "prompt": {
+          "kind": "text",
+          "text": "«نوموفوبيا» كلمة اتشهرت سنة 2008. بتوصف القلق من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q110a",
+              "text": "تقعد من غير شغل"
+            },
+            {
+              "id": "q110b",
+              "text": "تنام في الضلمة"
+            },
+            {
+              "id": "q110c",
+              "text": "تقعد من غير موبايل"
+            },
+            {
+              "id": "q110d",
+              "text": "تنسى أسامي الناس"
+            }
+          ],
+          "correctOptionId": "q110c"
+        },
+        "difficulty": "EASY",
+        "explanation": "جاية من «نو موبايل فوبيا». في استطلاع بريطاني حوالي 53% قالوا إنهم بيقلقوا لو الموبايل ضاع أو فصل."
+      },
+      {
+        "id": "q111",
+        "prompt": {
+          "kind": "text",
+          "text": "واحدة على منتدى سنة 2005 اخترعت كلمة «تريبوفوبيا» للنفور من منظر معيّن. منظر إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q111a",
+              "text": "عرايس من غير عينين"
+            },
+            {
+              "id": "q111b",
+              "text": "مرايتين قصاد بعض"
+            },
+            {
+              "id": "q111c",
+              "text": "مهرّج بيضحك"
+            },
+            {
+              "id": "q111d",
+              "text": "خروم صغيرة جنب بعض"
+            }
+          ],
+          "correctOptionId": "q111d"
+        },
+        "difficulty": "EASY",
+        "explanation": "ممكن تيجي من حاجات بريئة خالص: فقاقيع صابون، أو كوز اللوتس بعد ما ينشف."
+      },
+      {
+        "id": "q112",
+        "prompt": {
+          "kind": "text",
+          "text": "قطة عدّت، فواحد اتسمّر مكانه. الخوف من القطط اسمه العلمي إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q112a",
+              "text": "سينوفوبيا"
+            },
+            {
+              "id": "q112b",
+              "text": "أراكنوفوبيا"
+            },
+            {
+              "id": "q112c",
+              "text": "أيلوروفوبيا"
+            },
+            {
+              "id": "q112d",
+              "text": "هيدروفوبيا"
+            }
+          ],
+          "correctOptionId": "q112c"
+        },
+        "difficulty": "HARD",
+        "explanation": "من كلمة إغريقي معناها قطة. التلاتة التانيين: الكلاب والعناكب والميّه."
+      },
+      {
+        "id": "q113",
+        "prompt": {
+          "kind": "text",
+          "text": "«أراكيبوتيروفوبيا» اسم اتعمل لخوف غريب جدًا: إن زبدة الفول السوداني تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q113a",
+              "text": "تلزق في سقف بقك"
+            },
+            {
+              "id": "q113b",
+              "text": "تسيح على إيدك"
+            },
+            {
+              "id": "q113c",
+              "text": "تقع على السجادة"
+            },
+            {
+              "id": "q113d",
+              "text": "تخلص وإنت جعان"
+            }
+          ],
+          "correctOptionId": "q113a"
+        },
+        "difficulty": "EASY",
+        "explanation": "وفي نفس القايمة اسم أغرب: خوف خيالي من إن فيه بطة بتراقبك في أي مكان!"
+      },
+      {
+        "id": "q114",
+        "prompt": {
+          "kind": "text",
+          "text": "«هيبوبوتومونستروسيسكويبيداليوفوبيا»! خد نفسك الأول. الاسم ده لخوف من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q114a",
+              "text": "أفراس النهر"
+            },
+            {
+              "id": "q114b",
+              "text": "الكلمات الطويلة"
+            },
+            {
+              "id": "q114c",
+              "text": "الوحوش الخيالية"
+            },
+            {
+              "id": "q114d",
+              "text": "الحبس في الأسانسير"
+            }
+          ],
+          "correctOptionId": "q114b"
+        },
+        "difficulty": "EASY",
+        "explanation": "اتعمل للهزار: خدوا كلمة معناها طويل، وزوّدوا عليها «فرس نهر» و«وحش» عشان تبقى أصعب."
+      },
+      {
+        "id": "q115",
+        "prompt": {
+          "kind": "text",
+          "text": "بيقولوا العادة الجديدة بتثبت في 21 يوم. دراسة قاستها على ناس حقيقية، المتوسط طلع كام يوم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q115a",
+              "text": "365"
+            },
+            {
+              "id": "q115b",
+              "text": "10"
+            },
+            {
+              "id": "q115c",
+              "text": "21"
+            },
+            {
+              "id": "q115d",
+              "text": "66"
+            }
+          ],
+          "correctOptionId": "q115d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ده المتوسط بس: فيه اللي ثبتت معاه في 18 يوم، وفيه اللي احتاج 254."
+      },
+      {
+        "id": "q116",
+        "prompt": {
+          "kind": "text",
+          "text": "يومك كله شغل ومشاوير، فبتسهر على الموبايل بالعند في اليوم. التعبير الصيني سمّى السهر ده إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q116a",
+              "text": "سهر الانتقام"
+            },
+            {
+              "id": "q116b",
+              "text": "سهر البومة"
+            },
+            {
+              "id": "q116c",
+              "text": "سهر العشاق"
+            },
+            {
+              "id": "q116d",
+              "text": "سهر الحراس"
+            }
+          ],
+          "correctOptionId": "q116a"
+        },
+        "difficulty": "EASY",
+        "explanation": "بتنتقم من يوم ماكانش ملكك بإنك تاخد كام ساعة لنفسك، وبكرة إنت اللي بتدفع الحساب."
+      },
+      {
+        "id": "q117",
+        "prompt": {
+          "kind": "text",
+          "text": "ناس سمعت مكالمة مملة، نصهم بيشخبط على ورقة ونصهم قاعد مؤدب. مين افتكر معلومات أكتر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q117a",
+              "text": "الاتنين زي بعض"
+            },
+            {
+              "id": "q117b",
+              "text": "محدش افتكر حاجة"
+            },
+            {
+              "id": "q117c",
+              "text": "اللي بيشخبطوا"
+            },
+            {
+              "id": "q117d",
+              "text": "اللي قاعدين مؤدبين"
+            }
+          ],
+          "correctOptionId": "q117c"
+        },
+        "difficulty": "EASY",
+        "explanation": "29% زيادة في تجربة بريطانية. قول الكلام ده للمدرس اللي زعّق لك على رسم الكشكول."
+      },
+      {
+        "id": "q118",
+        "prompt": {
+          "kind": "text",
+          "text": "معاك أسبوع لتقرير بياخد ساعتين. حسب قانون باركنسون، هيخلص إمتى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q118a",
+              "text": "بعد ساعتين"
+            },
+            {
+              "id": "q118b",
+              "text": "عمره ما هيخلص"
+            },
+            {
+              "id": "q118c",
+              "text": "أول يوم"
+            },
+            {
+              "id": "q118d",
+              "text": "آخر الأسبوع"
+            }
+          ],
+          "correctOptionId": "q118d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الشغل بيتمدد لحد ما يملا الوقت اللي قدامه. باركنسون كتبها ساخر في مجلة إنجليزي سنة 1955."
+      },
+      {
+        "id": "q119",
+        "prompt": {
+          "kind": "text",
+          "text": "«الاتنين الأزرق» في يناير، بيقولوا عليه أكتر يوم كئيب في السنة. الحكاية دي طلعت منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q119a",
+              "text": "أغنية جاز قديمة"
+            },
+            {
+              "id": "q119b",
+              "text": "تقويم فلاحين إنجليز"
+            },
+            {
+              "id": "q119c",
+              "text": "دراسة في هارفارد"
+            },
+            {
+              "id": "q119d",
+              "text": "إعلان شركة سياحة"
+            }
+          ],
+          "correctOptionId": "q119d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سنة 2005 ومعاها «معادلة» كمان! باحث أعصاب قال إن قياساتها كلام مالوش معنى."
+      },
+      {
+        "id": "q120",
+        "prompt": {
+          "kind": "text",
+          "text": "عالم روبوتات ياباني قال سنة 1970: كل ما الروبوت يشبهنا نحبه، لحد ما فجأة نقشعر منه. إمتى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q120a",
+              "text": "لما يتكلم أسرع مننا"
+            },
+            {
+              "id": "q120b",
+              "text": "لما يبقى شكله معدن"
+            },
+            {
+              "id": "q120c",
+              "text": "لما يبقى أطول مننا"
+            },
+            {
+              "id": "q120d",
+              "text": "لما يقرب أوي من شكلنا"
+            }
+          ],
+          "correctOptionId": "q120d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سمّاها الوادي الغريب. وعشان كده فيه عرايس وأفلام كارتون واقعية زيادة بتخوّف من غير قصد."
+      }
+    ]
+  }
+}

@@ -1,0 +1,3872 @@
+{
+  "title": "كوتشينة وطاولة وشطرنج",
+  "description": "كل لعب القهوة على ترابيزة واحدة: قوانين وحكايات وأسماء. اللي بيغلب في الطاولة يثبت كلامه.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "just-for-fun",
+  "tags": [
+    "party",
+    "كوتشينة",
+    "طاولة",
+    "شطرنج"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "drawCount": 10,
+  "sources": [
+    "q1: https://www.pagat.com/fishing/basra.html",
+    "q2: https://www.pagat.com/fishing/basra.html",
+    "q3: https://www.pagat.com/fishing/basra.html",
+    "q4: https://blog.jawaker.com/en/el-shayeb-rules-en/",
+    "q5: https://en.wikipedia.org/wiki/Old_maid_(card_game)",
+    "q6: https://en.wikipedia.org/wiki/Old_maid_(card_game)",
+    "q7: https://ar.wikipedia.org/wiki/%D8%A5%D8%B3%D8%AA%D9%8A%D9%85%D9%8A%D8%B4%D9%8A%D9%86",
+    "q8: https://ar.wikipedia.org/wiki/%D8%A5%D8%B3%D8%AA%D9%8A%D9%85%D9%8A%D8%B4%D9%8A%D9%86",
+    "q9: https://ar.wikipedia.org/wiki/%D8%A5%D8%B3%D8%AA%D9%8A%D9%85%D9%8A%D8%B4%D9%8A%D9%86",
+    "q10: https://www.pagat.com/boston/tarneeb.html",
+    "q11: https://en.wikipedia.org/wiki/Queen_of_spades",
+    "q12: https://ar.wikipedia.org/wiki/%D9%87%D8%A7%D9%86%D8%AF_%D8%B1%D9%8A%D9%85%D9%8A",
+    "q13: https://ar.wikipedia.org/wiki/%D9%88%D8%B1%D9%82_%D9%84%D8%B9%D8%A8",
+    "q14: https://en.wikipedia.org/wiki/King_of_hearts",
+    "q15: https://en.wikipedia.org/wiki/Standard_52-card_deck",
+    "q16: https://en.wikipedia.org/wiki/Playing_card",
+    "q17: https://en.wikipedia.org/wiki/Playing_card",
+    "q18: https://en.wikipedia.org/wiki/Playing_card",
+    "q19: https://en.wikipedia.org/wiki/Joker_(playing_card)",
+    "q20: https://en.wikipedia.org/wiki/Playing_card",
+    "q21: https://en.wikipedia.org/wiki/Ace_of_spades",
+    "q22: https://en.wikipedia.org/wiki/Jack_(playing_card)",
+    "q23: https://en.wikipedia.org/wiki/Shuffling",
+    "q24: https://en.wikipedia.org/wiki/Shuffling",
+    "q25: https://en.wikipedia.org/wiki/House_of_cards",
+    "q26: https://ar.wikipedia.org/wiki/%D8%B1%D9%85%D9%88%D8%B2_%D8%A3%D9%88%D8%B1%D8%A7%D9%82_%D8%A7%D9%84%D9%84%D8%B9%D8%A8",
+    "q27: https://ar.wikipedia.org/wiki/%D8%A5%D8%B3%D8%AA%D9%8A%D9%85%D9%8A%D8%B4%D9%8A%D9%86",
+    "q28: https://ar.wikipedia.org/wiki/%D9%84%D8%B9%D8%A8%D8%A9_%D8%A7%D9%84%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+    "q29: https://ar.wikipedia.org/wiki/%D9%84%D8%B9%D8%A8%D8%A9_%D8%A7%D9%84%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+    "q30: https://ar.wikipedia.org/wiki/%D9%84%D8%B9%D8%A8%D8%A9_%D8%A7%D9%84%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+    "q31: https://ar.wikipedia.org/wiki/%D9%84%D8%B9%D8%A8%D8%A9_%D8%A7%D9%84%D8%B7%D8%A7%D9%88%D9%84%D8%A9",
+    "q32: https://egyptianstreets.com/2022/09/10/sheesh-beesh-egypts-5-most-common-tawla-games-and-how-theyre-played/",
+    "q33: https://egyptianstreets.com/2022/09/10/sheesh-beesh-egypts-5-most-common-tawla-games-and-how-theyre-played/",
+    "q34: https://egyptianstreets.com/2022/09/10/sheesh-beesh-egypts-5-most-common-tawla-games-and-how-theyre-played/",
+    "q35: https://egyptianstreets.com/2022/09/10/sheesh-beesh-egypts-5-most-common-tawla-games-and-how-theyre-played/",
+    "q36: https://egyptianstreets.com/2022/09/10/sheesh-beesh-egypts-5-most-common-tawla-games-and-how-theyre-played/",
+    "q37: https://egyptianstreets.com/2022/09/10/sheesh-beesh-egypts-5-most-common-tawla-games-and-how-theyre-played/",
+    "q38: https://en.wikipedia.org/wiki/Backgammon",
+    "q39: https://en.wikipedia.org/wiki/Dice",
+    "q40: https://bkgm.com/books/JacobyCrawford/BasicProbability/",
+    "q41: https://en.wikipedia.org/wiki/Backgammon",
+    "q42: https://en.wikipedia.org/wiki/Backgammon",
+    "q43: https://en.wikipedia.org/wiki/Nard_(game)",
+    "q44: https://en.wikipedia.org/wiki/Castling",
+    "q45: https://en.wikipedia.org/wiki/Castling",
+    "q46: https://en.wikipedia.org/wiki/Castling",
+    "q47: https://en.wikipedia.org/wiki/En_passant",
+    "q48: https://en.wikipedia.org/wiki/Promotion_(chess)",
+    "q49: https://en.wikipedia.org/wiki/Promotion_(chess)",
+    "q50: https://en.wikipedia.org/wiki/Stalemate",
+    "q51: https://en.wikipedia.org/wiki/Fool's_mate",
+    "q52: https://en.wikipedia.org/wiki/Scholar's_mate",
+    "q53: https://en.wikipedia.org/wiki/Fork_(chess)",
+    "q54: https://en.wikipedia.org/wiki/Pin_(chess)",
+    "q55: https://en.wikipedia.org/wiki/Knight_(chess)",
+    "q56: https://en.wikipedia.org/wiki/Queen_(chess)",
+    "q57: https://en.wikipedia.org/wiki/Pawn_(chess)",
+    "q58: https://en.wikipedia.org/wiki/Bishop_(chess)",
+    "q59: https://en.wikipedia.org/wiki/Touch-move_rule",
+    "q60: https://en.wikipedia.org/wiki/Eight_queens_puzzle",
+    "q61: https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov",
+    "q62: https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem",
+    "q63: https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem",
+    "q64: https://en.wikipedia.org/wiki/Mechanical_Turk",
+    "q65: https://en.wikipedia.org/wiki/Mechanical_Turk",
+    "q66: https://en.wikipedia.org/wiki/Rook_(chess)",
+    "q67: https://en.wikipedia.org/wiki/Bishop_(chess)",
+    "q68: https://en.wikipedia.org/wiki/L%C3%A1szl%C3%B3_Polg%C3%A1r",
+    "q69: https://en.wikipedia.org/wiki/Jos%C3%A9_Ra%C3%BAl_Capablanca",
+    "q70: https://en.wikipedia.org/wiki/Game_of_the_Century_(chess)",
+    "q71: https://en.wikipedia.org/wiki/World_Chess_Championship_1978",
+    "q72: https://en.wikipedia.org/wiki/Magnus_Carlsen",
+    "q73: https://en.wikipedia.org/wiki/Chess_boxing",
+    "q74: https://en.wikipedia.org/wiki/Lewis_chessmen",
+    "q75: https://en.wikipedia.org/wiki/Marcel_Duchamp",
+    "q76: https://en.wikipedia.org/wiki/World_Chess_Championship_1984%E2%80%931985",
+    "q77: https://en.wikipedia.org/wiki/Abu_Bakr_bin_Yahya_al-Suli",
+    "q78: https://en.wikipedia.org/wiki/Ludo",
+    "q79: https://en.wikipedia.org/wiki/Ludo",
+    "q80: https://en.wikipedia.org/wiki/Pachisi",
+    "q81: https://en.wikipedia.org/wiki/Mensch_%C3%A4rgere_Dich_nicht",
+    "q82: https://en.wikipedia.org/wiki/Snakes_and_ladders",
+    "q83: https://en.wikipedia.org/wiki/Snakes_and_ladders",
+    "q84: https://ar.wikipedia.org/wiki/%D8%B6%D9%88%D9%85%D9%86%D8%A9",
+    "q85: https://en.wikipedia.org/wiki/Dominoes",
+    "q86: https://en.wikipedia.org/wiki/Domino_sparrow",
+    "q87: https://en.wikipedia.org/wiki/Seega_(game)",
+    "q88: https://ar.wikipedia.org/wiki/%D8%B3%D9%8A%D8%AC%D8%A9_(%D9%84%D8%B9%D8%A8%D8%A9)",
+    "q89: https://en.wikipedia.org/wiki/Seega_(game)",
+    "q90: https://en.wikipedia.org/wiki/Senet",
+    "q91: https://en.wikipedia.org/wiki/Hounds_and_jackals",
+    "q92: https://en.wikipedia.org/wiki/Mancala",
+    "q93: https://en.wikipedia.org/wiki/Checkers",
+    "q94: https://en.wikipedia.org/wiki/Monopoly_(game)",
+    "q95: https://en.wikipedia.org/wiki/Monopoly_(game)",
+    "q96: https://en.wikipedia.org/wiki/Monopoly_(game)",
+    "q97: https://en.wikipedia.org/wiki/Uno_(card_game)",
+    "q98: https://en.wikipedia.org/wiki/Uno_(card_game)",
+    "q99: https://en.wikipedia.org/wiki/Uno_(card_game)",
+    "q100: https://en.wikipedia.org/wiki/Merle_Robbins",
+    "q101: https://en.wikipedia.org/wiki/Alfred_Mosher_Butts",
+    "q102: https://en.wikipedia.org/wiki/Leslie_Scott_(game_designer)",
+    "q103: https://en.wikipedia.org/wiki/Jenga",
+    "q104: https://en.wikipedia.org/wiki/Albert_Lamorisse",
+    "q105: https://en.wikipedia.org/wiki/Risk_(game)",
+    "q106: https://en.wikipedia.org/wiki/Cluedo",
+    "q107: https://en.wikipedia.org/wiki/Rubik's_Cube",
+    "q108: https://en.wikipedia.org/wiki/God's_algorithm",
+    "q109: https://en.wikipedia.org/wiki/Shuffling",
+    "q110: https://en.wikipedia.org/wiki/Maki_Kaji",
+    "q111: https://en.wikipedia.org/wiki/Sudoku",
+    "q112: https://en.wikipedia.org/wiki/Tangram",
+    "q113: https://en.wikipedia.org/wiki/Rock_paper_scissors",
+    "q114: https://en.wikipedia.org/wiki/Rock_paper_scissors",
+    "q115: https://en.wikipedia.org/wiki/Rock_paper_scissors",
+    "q116: https://en.wikipedia.org/wiki/Tic-tac-toe",
+    "q117: https://en.wikipedia.org/wiki/Tic-tac-toe",
+    "q118: https://en.wikipedia.org/wiki/Connect_Four",
+    "q119: https://en.wikipedia.org/wiki/15_puzzle",
+    "q120: https://en.wikipedia.org/wiki/Intransitive_dice"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "الأرض في البصرة عليها 3 و8 وبنت، وقشّيتهم كلهم بالولد. كسبت كام نقطة بصرة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "20"
+            },
+            {
+              "id": "q1b",
+              "text": "10"
+            },
+            {
+              "id": "q1c",
+              "text": "ولا نقطة"
+            },
+            {
+              "id": "q1d",
+              "text": "5"
+            }
+          ],
+          "correctOptionId": "q1c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الولد بيلم الورق بس. البصرة بعشرة، ولازم تقفّل الأرض بورقة عادية."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "الأرض في البصرة عليها 4 و5 بس. أنهي ورقة تاخدهم الاتنين وتعمل بيهم بصرة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "5"
+            },
+            {
+              "id": "q2b",
+              "text": "4"
+            },
+            {
+              "id": "q2c",
+              "text": "9"
+            },
+            {
+              "id": "q2d",
+              "text": "10"
+            }
+          ],
+          "correctOptionId": "q2c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الورقة بتاخد أي أوراق مجموعها يساويها. والإكة في الحسبة دي بواحد."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "شايب نايم على الأرض في البصرة. أنهي ورقة من دول تاخده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "شايب زيه"
+            },
+            {
+              "id": "q3b",
+              "text": "10"
+            },
+            {
+              "id": "q3c",
+              "text": "بنت"
+            },
+            {
+              "id": "q3d",
+              "text": "إكة"
+            }
+          ],
+          "correctOptionId": "q3a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البنت والشايب مالهمش رقم في البصرة، فالجمع ما ينفعش معاهم. بس الولد و7 الديناري بياخدوا أي حاجة."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "في لعبة «الشايب»، مين اللي بيخسر في الآخر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "أول واحد يسحب بنت"
+            },
+            {
+              "id": "q4b",
+              "text": "اللي يجمع أربع إكك"
+            },
+            {
+              "id": "q4c",
+              "text": "اللي ورقه يخلص الأول"
+            },
+            {
+              "id": "q4d",
+              "text": "اللي يفضل الشايب في إيده"
+            }
+          ],
+          "correctOptionId": "q4d"
+        },
+        "difficulty": "EASY",
+        "explanation": "بيتشال من الكوتشينة 3 شياب، فالرابع عمره ما يلاقي جوز يترمي معاه."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "في بلاد أوروبية كتير «الشايب» اسمها «بيتر الأسود». واللي يخسر غالبًا بيتعمل فيه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "يغسل المواعين"
+            },
+            {
+              "id": "q5b",
+              "text": "يفنّط الورق أسبوع"
+            },
+            {
+              "id": "q5c",
+              "text": "وشه يتلغمط بالهباب"
+            },
+            {
+              "id": "q5d",
+              "text": "يلف حوالين الترابيزة"
+            }
+          ],
+          "correctOptionId": "q5c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الورقة النحس عندهم في الكوتشينة المخصوصة غالبًا منضّف مداخن أو قطة سودا."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "الأمريكان عندهم لعبة زي «الشايب» بالظبط، بس الورقة النحس عندهم مش شايب. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "إكة"
+            },
+            {
+              "id": "q6b",
+              "text": "ولد"
+            },
+            {
+              "id": "q6c",
+              "text": "بنت"
+            },
+            {
+              "id": "q6d",
+              "text": "7"
+            }
+          ],
+          "correctOptionId": "q6c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قواعدها اتكتبت في أمريكا سنة 1831 في كتاب ألعاب للبنات. ولما الولاد يلعبوها كان ليها اسم تاني."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "في الإستيميشن طلبت 4 لمات، واللعب مشي حلو وخدت 6. موقفك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "كسبت بس من غير زيادة"
+            },
+            {
+              "id": "q7b",
+              "text": "خسرت، لازم 4 بالظبط"
+            },
+            {
+              "id": "q7c",
+              "text": "تعادل وتعيد الدور"
+            },
+            {
+              "id": "q7d",
+              "text": "كسبت بنقطتين زيادة"
+            }
+          ],
+          "correctOptionId": "q7b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الشطارة هنا مش إنك تلم كتير، الشطارة إنك توقّع صح. عشان كده اسمها «تقدير»."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "واحد في الإستيميشن قال «داش». بيوعد بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "هياخد نص اللمات"
+            },
+            {
+              "id": "q8b",
+              "text": "هياخد كل اللمات"
+            },
+            {
+              "id": "q8c",
+              "text": "مش هياخد ولا لمة"
+            },
+            {
+              "id": "q8d",
+              "text": "هياخد أول لمة بس"
+            }
+          ],
+          "correctOptionId": "q8c"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولو قالها قبل ما يعرف القطوع، بقت «داش كول» والحساب بيكبر عليه وله."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "ليه آخر واحد يطلب في الإستيميشن ممنوع يخلّي مجموع الطلبات 13؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "عشان لازم حد يخسر"
+            },
+            {
+              "id": "q9b",
+              "text": "عشان صاحب الكول يكسب"
+            },
+            {
+              "id": "q9c",
+              "text": "عشان الدور ما يطوّلش"
+            },
+            {
+              "id": "q9d",
+              "text": "عشان القطوع ما يتغيرش"
+            }
+          ],
+          "correctOptionId": "q9a"
+        },
+        "difficulty": "HARD",
+        "explanation": "الدور فيه 13 لمة. لو الطلبات طلعت 13 بالظبط كان ممكن الأربعة يكسبوا سوا."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "فريقك عمل «كبّوت» في الطرنيب. يعني إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "ما خدش ولا لمة"
+            },
+            {
+              "id": "q10b",
+              "text": "طلب ورجع في طلبه"
+            },
+            {
+              "id": "q10c",
+              "text": "خلّص الطرنيب من إيده"
+            },
+            {
+              "id": "q10d",
+              "text": "خد الـ13 لمة كلهم"
+            }
+          ],
+          "correctOptionId": "q10d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الـ13 لمة بيتحسبوا 16 نقطة. ولو كنتم طالبينهم من الأول، 26."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "في لعبة «الكبة» بتاعة الويندوز القديم، كل كبة عليك بنقطة. مين الورقة اللي لوحدها بـ13؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "شايب الكبة"
+            },
+            {
+              "id": "q11b",
+              "text": "بنت السبيت"
+            },
+            {
+              "id": "q11c",
+              "text": "الولد الديناري"
+            },
+            {
+              "id": "q11d",
+              "text": "إكة السبيت"
+            }
+          ],
+          "correctOptionId": "q11b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولو لمّيتها هي والـ13 كبة كلهم، العقاب بيتقلب: 26 نقطة على كل واحد من التانيين."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "بتجمّع ورق في الكونكان وعايز تنزّل مجموعة. أقل حاجة كام ورقة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "4"
+            },
+            {
+              "id": "q12b",
+              "text": "5"
+            },
+            {
+              "id": "q12c",
+              "text": "2"
+            },
+            {
+              "id": "q12d",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "q12d"
+        },
+        "difficulty": "EASY",
+        "explanation": "وأول مرة تنزل فيها، مجموع اللي نزّلته لازم ما يقلّش عن 51."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "كلمة «كوتشينة» جاية من أنهي لغة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "الإيطالي"
+            },
+            {
+              "id": "q13b",
+              "text": "اليوناني"
+            },
+            {
+              "id": "q13c",
+              "text": "الفارسي"
+            },
+            {
+              "id": "q13d",
+              "text": "التركي"
+            }
+          ],
+          "correctOptionId": "q13a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "من كلمة إيطالي معناها «كروت». نفس الورق في الشام اسمه «شدّة»، وفي شمال أفريقيا «كارطة»."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "أربع شياب في الكوتشينة، تلاتة بشنب وواحد من غير. مين الحليق؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "شايب السبيت"
+            },
+            {
+              "id": "q14b",
+              "text": "شايب الديناري"
+            },
+            {
+              "id": "q14c",
+              "text": "شايب السنك"
+            },
+            {
+              "id": "q14d",
+              "text": "شايب الكبة"
+            }
+          ],
+          "correctOptionId": "q14d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الشنب ضاع منه مع الوقت، من كتر ما الرسمة اتنقلت من قوالب خشب مهرية."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "تلات شياب في الكوتشينة ماسكين سيوف. شايب الديناري ماسك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "شمعدان"
+            },
+            {
+              "id": "q15b",
+              "text": "بلطة"
+            },
+            {
+              "id": "q15c",
+              "text": "رمح"
+            },
+            {
+              "id": "q15d",
+              "text": "قوس"
+            }
+          ],
+          "correctOptionId": "q15b"
+        },
+        "difficulty": "HARD",
+        "explanation": "وهو كمان الشايب الوحيد المرسوم من الجنب، فباينة له عين واحدة."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "شيلت الجوكر من الكوتشينة وعدّيت الأوراق اللي عليها وش بني آدم. طلعوا كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "4"
+            },
+            {
+              "id": "q16b",
+              "text": "12"
+            },
+            {
+              "id": "q16c",
+              "text": "8"
+            },
+            {
+              "id": "q16d",
+              "text": "16"
+            }
+          ],
+          "correctOptionId": "q16b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولد وبنت وشايب في الأربع أنواع. كوتشينة المماليك كان فيها 12 زيهم، بس بالخط والزخرفة من غير ناس."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "كوتشينة المماليك كان فيها نوع مرسوم عليه عصاية لعبة، والأوروبيين ما عرفوهاش فبقت عندهم نبّوت. لعبة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "التحطيب"
+            },
+            {
+              "id": "q17b",
+              "text": "البلياردو"
+            },
+            {
+              "id": "q17c",
+              "text": "الهوكي"
+            },
+            {
+              "id": "q17d",
+              "text": "البولو"
+            }
+          ],
+          "correctOptionId": "q17d"
+        },
+        "difficulty": "HARD",
+        "explanation": "الأنواع التلاتة التانية كانت سيوف ودنانير وكاسات، ولسه موجودة في الكوتشينة الإسباني والإيطالي."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "كوتشينة المماليك ماكانش فيها بنت. تحت الملك على طول كان مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "نايب الملك"
+            },
+            {
+              "id": "q18b",
+              "text": "شهبندر التجار"
+            },
+            {
+              "id": "q18c",
+              "text": "قائد الحرس"
+            },
+            {
+              "id": "q18d",
+              "text": "قاضي القضاة"
+            }
+          ],
+          "correctOptionId": "q18a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كلمة «نايب» دي سافرت مع الورق، ولسه الإسبان بيسمّوا الكوتشينة «نايبس»."
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي ورقة في علبة الكوتشينة هي آخر واحدة انضمت للعيلة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "الجوكر"
+            },
+            {
+              "id": "q19b",
+              "text": "الإكة"
+            },
+            {
+              "id": "q19c",
+              "text": "البنت"
+            },
+            {
+              "id": "q19d",
+              "text": "الشايب"
+            }
+          ],
+          "correctOptionId": "q19a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ظهر في أمريكا في القرن الـ19 كورقة زيادة للعبة اسمها «يوكر»، وبعدها دخل على ألعاب تانية."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "في إنجلترا وفرنسا زمان ضهر الكوتشينة كان أبيض سادة. ليه بقوا ينقشوه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "عشان يبان أغلى"
+            },
+            {
+              "id": "q20b",
+              "text": "عشان يعرفوا مين صنعه"
+            },
+            {
+              "id": "q20c",
+              "text": "عشان الورق ما يلزقش"
+            },
+            {
+              "id": "q20d",
+              "text": "عشان يخبّي أي علامة"
+            }
+          ],
+          "correctOptionId": "q20d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ونفس الحكاية مع الأركان: الركن الحاد بيتهري ويفضح الورقة، فدوّروه."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "ليه إكة السبيت مرسومة أكبر وأفخم من باقي الإكك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "كان عليها ختم الضريبة"
+            },
+            {
+              "id": "q21b",
+              "text": "كانت غلاف العلبة"
+            },
+            {
+              "id": "q21c",
+              "text": "كانت بديل الجوكر الضايع"
+            },
+            {
+              "id": "q21d",
+              "text": "كانت أغلى ورقة في السوق"
+            }
+          ],
+          "correctOptionId": "q21a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "إنجلترا فضلت تاخد ضريبة على الكوتشينة لحد سنة 1960."
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "الولد في الكوتشينة الإنجليزي كان رمزه Kn. ليه غيّروه لـJ؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "عشان J كانت أول حرف من اسم المصمم"
+            },
+            {
+              "id": "q22b",
+              "text": "عشان الملك اعترض على الحرف"
+            },
+            {
+              "id": "q22c",
+              "text": "عشان Kn ما كانتش بتساع الورقة"
+            },
+            {
+              "id": "q22d",
+              "text": "كان بيتلخبط مع الشايب K"
+            }
+          ],
+          "correctOptionId": "q22d"
+        },
+        "difficulty": "HARD",
+        "explanation": "Kn اختصار Knave يعني خدّام، وJ جات على إيد صانع كوتشينة أمريكي سنة 1864."
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "ساحر فنّط 52 ورقة 8 مرات، واحدة من هنا وواحدة من هنا، واللي فوق بتفضل فوق. الورق بقى إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "كل نوع اتجمّع لوحده"
+            },
+            {
+              "id": "q23b",
+              "text": "رجع لترتيبه الأول"
+            },
+            {
+              "id": "q23c",
+              "text": "الأحمر انفصل عن الأسود"
+            },
+            {
+              "id": "q23d",
+              "text": "اتقلب من الآخر للأول"
+            }
+          ],
+          "correctOptionId": "q23b"
+        },
+        "difficulty": "HARD",
+        "explanation": "لازم التفنيط يبقى مظبوط بالورقة كل مرة. من أصعب حركات خفة الإيد."
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "علماء رياضة حسبوها: كام تفنيطة عادية (نص يدخل في نص) تكفي عشان الـ52 ورقة يتلخبطوا بجد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "2"
+            },
+            {
+              "id": "q24b",
+              "text": "7"
+            },
+            {
+              "id": "q24c",
+              "text": "52"
+            },
+            {
+              "id": "q24d",
+              "text": "20"
+            }
+          ],
+          "correctOptionId": "q24b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "واحد من الاتنين اللي حسبوها سنة 1992 كان أستاذ رياضة وساحر في نفس الوقت."
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "معماري أمريكي بنى سنة 2007 برج كوتشينة أعلى من 7 متر. ثبّت الورق ببعضه بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "دبابيس رفيعة"
+            },
+            {
+              "id": "q25b",
+              "text": "صمغ شفاف"
+            },
+            {
+              "id": "q25c",
+              "text": "شريط لزق من ورا"
+            },
+            {
+              "id": "q25d",
+              "text": "ولا حاجة، توازن بس"
+            }
+          ],
+          "correctOptionId": "q25d"
+        },
+        "difficulty": "EASY",
+        "explanation": "وبيقول إن البرج كل ما يزيد ورقه بيثبت أكتر، لأن الوزن بيزوّد الاحتكاك تحت."
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "«الكارو» اسم فرنساوي للديناري. الكلمة أصلها معناها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "فلوس"
+            },
+            {
+              "id": "q26b",
+              "text": "وردة"
+            },
+            {
+              "id": "q26c",
+              "text": "بلاطة"
+            },
+            {
+              "id": "q26d",
+              "text": "ألماظة"
+            }
+          ],
+          "correctOptionId": "q26c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "والسنك عندهم «تريفل» يعني برسيم، والسبيت «بيك» يعني رمح."
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي اتنين من دول اسمين لنفس النوع في الكوتشينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "الكبة والديناري"
+            },
+            {
+              "id": "q27b",
+              "text": "السنك والكارو"
+            },
+            {
+              "id": "q27c",
+              "text": "البستوني والتريفل"
+            },
+            {
+              "id": "q27d",
+              "text": "السبيت والبستوني"
+            }
+          ],
+          "correctOptionId": "q27d"
+        },
+        "difficulty": "EASY",
+        "explanation": "كل نوع عندنا بكذا اسم: الديناري هو الكارو، والسنك هو السباتي وهو التريفل."
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "الزهرين نزلوا 6 و5، وإنت عايز تهبدهم بصوت عالي زي لعيبة القهوة. تقول إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "بنج سيه"
+            },
+            {
+              "id": "q28b",
+              "text": "شيش بيش"
+            },
+            {
+              "id": "q28c",
+              "text": "دو يك"
+            },
+            {
+              "id": "q28d",
+              "text": "شيش جهار"
+            }
+          ],
+          "correctOptionId": "q28b"
+        },
+        "difficulty": "EASY",
+        "explanation": "دي لغتين في رمية واحدة: «شيش» ستة بالفارسي، و«بيش» خمسة بالتركي."
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "خصمك رمى الزهر وزعق «دبش!». نزل له إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "5 و5"
+            },
+            {
+              "id": "q29b",
+              "text": "3 و3"
+            },
+            {
+              "id": "q29c",
+              "text": "4 و4"
+            },
+            {
+              "id": "q29d",
+              "text": "6 و6"
+            }
+          ],
+          "correctOptionId": "q29a"
+        },
+        "difficulty": "EASY",
+        "explanation": "أصلها «دو بيش»، يعني الاتنين خمسة. نصها فارسي ونصها تركي."
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "«هب يك» في الطاولة يعني الزهرين نزلوا كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "1 و2"
+            },
+            {
+              "id": "q30b",
+              "text": "6 و1"
+            },
+            {
+              "id": "q30c",
+              "text": "2 و2"
+            },
+            {
+              "id": "q30d",
+              "text": "1 و1"
+            }
+          ],
+          "correctOptionId": "q30d"
+        },
+        "difficulty": "EASY",
+        "explanation": "«هب» جاية من كلمة تركي معناها «كله»، يعني كله واحد. أصغر رمية في اللعبة."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "رميت 2 و4. على أصول الطاولة تقولها إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "جهار يك"
+            },
+            {
+              "id": "q31b",
+              "text": "جهار دو"
+            },
+            {
+              "id": "q31c",
+              "text": "بنج دو"
+            },
+            {
+              "id": "q31d",
+              "text": "سيه دو"
+            }
+          ],
+          "correctOptionId": "q31b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الرقم الكبير بيتقال الأول دايمًا، عشان كده بنقول شيش بيش ومش بيش شيش."
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "رميت «دش» (6 و6) والسكة قدامك كلها فاضية. هتمشي كام خانة في المجموع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "12"
+            },
+            {
+              "id": "q32b",
+              "text": "18"
+            },
+            {
+              "id": "q32c",
+              "text": "24"
+            },
+            {
+              "id": "q32d",
+              "text": "36"
+            }
+          ],
+          "correctOptionId": "q32c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أي دبل بيتلعب أربع مرات مش مرتين. يعني دش واحد يمشّيك قد طول اللوحة كلها."
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "بتلعب «محبوسة» ولقيت قطعة لخصمك قاعدة لوحدها. تعمل فيها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "تشيلها وتاخدها لحسابك"
+            },
+            {
+              "id": "q33b",
+              "text": "تبدّلها بقطعة من عندك"
+            },
+            {
+              "id": "q33c",
+              "text": "تقعد فوقها بقطعة من عندك"
+            },
+            {
+              "id": "q33d",
+              "text": "تضربها وترجّعها للأول"
+            }
+          ],
+          "correctOptionId": "q33c"
+        },
+        "difficulty": "EASY",
+        "explanation": "ومن هنا جه اسمها. وكل ما تكوّم فوقها قطع، كل ما خروجها يصعب."
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "بتلعب «31» وخصمك ساب قطعة واحدة على خانة. تقدر تنزل عليها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "أيوه، وتضربها"
+            },
+            {
+              "id": "q34b",
+              "text": "أيوه، وتحبسها"
+            },
+            {
+              "id": "q34c",
+              "text": "لأ، الخانة بقت بتاعته"
+            },
+            {
+              "id": "q34d",
+              "text": "أيوه، بس بالدبل"
+            }
+          ],
+          "correctOptionId": "q34c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في 31 مفيش ضرب ولا حبس، قطعة واحدة تكفي تقفل الخانة. الشطارة كلها في السد والجري."
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "طاولة «31» اسمها كده ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "الدور آخره 31 رمية"
+            },
+            {
+              "id": "q35b",
+              "text": "اللي يوصل 31 نقطة يكسب"
+            },
+            {
+              "id": "q35c",
+              "text": "فيها 31 قطعة على اللوحة"
+            },
+            {
+              "id": "q35d",
+              "text": "اللوحة عليها 31 خانة"
+            }
+          ],
+          "correctOptionId": "q35b"
+        },
+        "difficulty": "EASY",
+        "explanation": "والنقط بتيجي من قطع خصمك: بتاخد نقطة على كل قطعة لسه ما خرجتش لما إنت تخلّص."
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "بتلعب «عادة»، طلّعت كل قطعك وخصمك لسه ما طلّعش ولا قطعة. تاخد كام نقطة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "1"
+            },
+            {
+              "id": "q36b",
+              "text": "15"
+            },
+            {
+              "id": "q36c",
+              "text": "2"
+            },
+            {
+              "id": "q36d",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "q36c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لو كان لحق يطلّع قطعة واحدة بس، كنت هتاخد نقطة واحدة. قطعة تفرق!"
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "في «الجلبهار» رميت دوسة (3 و3). بعد ما تلعب التلاتات، تلعب إيه كمان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "الأربعات والخمسات والستات"
+            },
+            {
+              "id": "q37b",
+              "text": "ولا حاجة، دورك خلص"
+            },
+            {
+              "id": "q37c",
+              "text": "الاتنينات والواحدات"
+            },
+            {
+              "id": "q37d",
+              "text": "التلاتات مرة تانية"
+            }
+          ],
+          "correctOptionId": "q37a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كل رقم فيهم بيتلعب 4 مرات. ولو اتزنقت في النص، خصمك بيكمّل مكانك."
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "بتلعب طاولة على قواعدها العالمية. ليه مستحيل أول لعبة في الدور تكون دبل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "أول نقلة بتتلعب من غير زهر"
+            },
+            {
+              "id": "q38b",
+              "text": "الدبل ممنوع أول تلات رميات"
+            },
+            {
+              "id": "q38c",
+              "text": "كل واحد بيرمي زهر واحد"
+            },
+            {
+              "id": "q38d",
+              "text": "اللي يرمي دبل بيخسر الدور"
+            }
+          ],
+          "correctOptionId": "q38c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الزهر الأكبر يبدأ ويلعب بالرقمين. ولو الاتنين جابوا نفس الرقم بيعيدوا."
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "زهر واقف على الترابيزة ووشه اللي فوق 6. الوش اللي لازق في الترابيزة كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "1"
+            },
+            {
+              "id": "q39b",
+              "text": "5"
+            },
+            {
+              "id": "q39c",
+              "text": "4"
+            },
+            {
+              "id": "q39d",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "q39a"
+        },
+        "difficulty": "EASY",
+        "explanation": "أي وشين قصاد بعض في الزهر مجموعهم 7. جرّبها على أي زهر في البيت."
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "مين أسهل ييجي في رمية واحدة: شيش بيش ولا دش؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "شيش بيش، ضعف الدش"
+            },
+            {
+              "id": "q40b",
+              "text": "الاتنين زي بعض"
+            },
+            {
+              "id": "q40c",
+              "text": "الدش، ضعف شيش بيش"
+            },
+            {
+              "id": "q40d",
+              "text": "شيش بيش، 6 أضعاف الدش"
+            }
+          ],
+          "correctOptionId": "q40a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شيش بيش بييجي بطريقتين: 6 هنا و5 هنا أو العكس. الدش له طريقة واحدة من 36."
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "قفلت 6 خانات ورا بعض، وقطعة خصمك لازقة وراهم. يعدّي بأنهي رمية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "شيش بيش"
+            },
+            {
+              "id": "q41b",
+              "text": "دبش"
+            },
+            {
+              "id": "q41c",
+              "text": "دش"
+            },
+            {
+              "id": "q41d",
+              "text": "ولا رمية تعدّيه"
+            }
+          ],
+          "correctOptionId": "q41d"
+        },
+        "difficulty": "HARD",
+        "explanation": "أكبر نطة للزهر 6، والخانة السادسة مقفولة برضه. لازم يستنى لحد ما إنت تفتح."
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "«تابولا» لعبة من أيام الرومان شبه الطاولة جدًا: 24 خانة و15 قطعة. الفرق كان في الزهر، كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "6"
+            },
+            {
+              "id": "q42b",
+              "text": "1"
+            },
+            {
+              "id": "q42c",
+              "text": "4"
+            },
+            {
+              "id": "q42d",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "q42d"
+        },
+        "difficulty": "HARD",
+        "explanation": "وصفها وصلنا في أبيات شعر عن الإمبراطور زينون، من القرن الخامس."
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "الشاهنامة بتقول إن الوزير الفارسي بزرجمهر هو اللي اخترع لعبة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "الدومينو"
+            },
+            {
+              "id": "q43b",
+              "text": "الشطرنج"
+            },
+            {
+              "id": "q43c",
+              "text": "الداما"
+            },
+            {
+              "id": "q43d",
+              "text": "النرد، جد الطاولة"
+            }
+          ],
+          "correctOptionId": "q43d"
+        },
+        "difficulty": "HARD",
+        "explanation": "حكاية تانية بتنسبها للملك أردشير، والفرس كانوا بيسمّوها «نردشير»."
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي نقلة في الشطرنج بتحرّك فيها قطعتين من بتوعك في لعبة واحدة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "الترقية"
+            },
+            {
+              "id": "q44b",
+              "text": "كش ملك"
+            },
+            {
+              "id": "q44c",
+              "text": "التبييت"
+            },
+            {
+              "id": "q44d",
+              "text": "الشوكة"
+            }
+          ],
+          "correctOptionId": "q44c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الملك يمشي خانتين ناحية الطابية، والطابية تنط وتقعد في الخانة اللي هو عدّى عليها."
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "ملكك مكشوش دلوقتي، وعايز تهرب بالتبييت. ينفع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "أيوه، بس مرة واحدة"
+            },
+            {
+              "id": "q45b",
+              "text": "أيوه، لو السكة فاضية"
+            },
+            {
+              "id": "q45c",
+              "text": "لأ، الكش بيمنع التبييت"
+            },
+            {
+              "id": "q45d",
+              "text": "أيوه، بس ناحية الوزير"
+            }
+          ],
+          "correctOptionId": "q45c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الملك اتكش من بدري وصدّيت الكش من غير ما يتحرك؟ لسه من حقك تبيّت بعدين."
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "بتبيّت وفيه خانة في السكة خصمك ضاربها. مين المسموح له يعدّي عليها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "الطابية بس"
+            },
+            {
+              "id": "q46b",
+              "text": "ولا واحد فيهم"
+            },
+            {
+              "id": "q46c",
+              "text": "الملك بس"
+            },
+            {
+              "id": "q46d",
+              "text": "الاتنين عادي"
+            }
+          ],
+          "correctOptionId": "q46a"
+        },
+        "difficulty": "HARD",
+        "explanation": "حتى كبار اللعيبة بيتلخبطوا فيها: كورتشنوي قام يسأل الحكم في نص بطولة."
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "عسكري خصمك نط خانتين وعدّى من جنب عسكريك. من حقك تاكله «في المرور» لحد إمتى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "طول الدور"
+            },
+            {
+              "id": "q47b",
+              "text": "لعبتك اللي جاية بس"
+            },
+            {
+              "id": "q47c",
+              "text": "تلات لعبات"
+            },
+            {
+              "id": "q47d",
+              "text": "لحد ما يتحرك تاني"
+            }
+          ],
+          "correctOptionId": "q47b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عشان كده ناس كتير بتفتكرها غش: العسكري بياكل خانة فاضية، والقطعة بتختفي من جنبه."
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "عسكريك وصل آخر اللوحة وهتبدّله بقطعة. أنهي قطعة ممنوع تختارها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "الفيل"
+            },
+            {
+              "id": "q48b",
+              "text": "الحصان"
+            },
+            {
+              "id": "q48c",
+              "text": "الطابية"
+            },
+            {
+              "id": "q48d",
+              "text": "الملك"
+            }
+          ],
+          "correctOptionId": "q48d"
+        },
+        "difficulty": "EASY",
+        "explanation": "نظريًا ممكن يبقى معاك 9 وزراء على اللوحة في نفس الوقت."
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "ليه لاعب عاقل ياخد حصان بدل وزير لما العسكري يوصل للآخر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "الحصان بيتحرك مرتين في الدور"
+            },
+            {
+              "id": "q49b",
+              "text": "بيضرب خانات الوزير ما يطولهاش"
+            },
+            {
+              "id": "q49c",
+              "text": "الوزير ما بيتكررش على اللوحة"
+            },
+            {
+              "id": "q49d",
+              "text": "الحصان بنقط أكتر"
+            }
+          ],
+          "correctOptionId": "q49b"
+        },
+        "difficulty": "HARD",
+        "explanation": "أما اختيار الطابية أو الفيل فغالبًا هروب من تعادل محرج، لأن الوزير يقفل على الملك كل السكك."
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "دور خصمك، ملكه مش مكشوش، بس ما عندوش ولا نقلة قانونية. النتيجة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "يفوّت دوره"
+            },
+            {
+              "id": "q50b",
+              "text": "إنت كسبت"
+            },
+            {
+              "id": "q50c",
+              "text": "تعادل"
+            },
+            {
+              "id": "q50d",
+              "text": "خصمك كسب"
+            }
+          ],
+          "correctOptionId": "q50c"
+        },
+        "difficulty": "EASY",
+        "explanation": "القاعدة ثبتت على كده في القرن الـ19 بس. قبلها كانت في أماكن مكسب، وفي أماكن خسارة!"
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "أسرع كش مات ممكن في الشطرنج، الكسبان بيعمله في كام نقلة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "5"
+            },
+            {
+              "id": "q51b",
+              "text": "3"
+            },
+            {
+              "id": "q51c",
+              "text": "2"
+            },
+            {
+              "id": "q51d",
+              "text": "1"
+            }
+          ],
+          "correctOptionId": "q51c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الأسود بس اللي يقدر عليها، والأبيض لازم يساعده بغلطتين فظاع. اسمها «مات الأهبل»."
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "الكش مات المشهور في 4 نقلات، اللي كل مبتدئ وقع فيه، بيتعمل بأنهي اتنين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "الحصان والطابية"
+            },
+            {
+              "id": "q52b",
+              "text": "الوزير والفيل"
+            },
+            {
+              "id": "q52c",
+              "text": "الوزير والطابية"
+            },
+            {
+              "id": "q52d",
+              "text": "الحصان والفيل"
+            }
+          ],
+          "correctOptionId": "q52b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه بالإنجليزي «مات التلميذ»، ومكتوب عنه في كتاب من سنة 1656."
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "حصانك هدّد ملك خصمك ووزيره في نفس اللحظة. الحركة الحلوة دي اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "تبييت"
+            },
+            {
+              "id": "q53b",
+              "text": "شوكة"
+            },
+            {
+              "id": "q53c",
+              "text": "كمّاشة"
+            },
+            {
+              "id": "q53d",
+              "text": "دبوس"
+            }
+          ],
+          "correctOptionId": "q53b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الحصان ملك الشوك: القطع اللي بيهددها ما تعرفش تاكله، إلا لو كانت حصان زيه."
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "حصانك واقف بين طابية خصمك وملكك على نفس الصف. ينفع تلعب بالحصان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "أيوه، على مسؤوليتك"
+            },
+            {
+              "id": "q54b",
+              "text": "أيوه، لو هيكش خصمك"
+            },
+            {
+              "id": "q54c",
+              "text": "أيوه، لو هياكل قطعة"
+            },
+            {
+              "id": "q54d",
+              "text": "لأ، ممنوع أصلًا"
+            }
+          ],
+          "correctOptionId": "q54d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه «تسمير». والغريب إن القطعة المتسمّرة لسه تقدر تكش ملك خصمك وهي مكانها."
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "حصان واقف على خانة بيضا، اتحرك 3 نقلات. وقف في الآخر على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "خانة بيضا"
+            },
+            {
+              "id": "q55b",
+              "text": "خانة سودا"
+            },
+            {
+              "id": "q55c",
+              "text": "نفس الخانة اللي بدأ منها"
+            },
+            {
+              "id": "q55d",
+              "text": "على حسب هو راح فين"
+            }
+          ],
+          "correctOptionId": "q55b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الحصان بيغيّر اللون في كل نقلة. الفيل بالعكس، عمره ما يسيب اللون اللي اتولد عليه."
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "زمان، قبل القرن الـ15، الوزير كان أضعف قطعة تقريبًا. كان بيتحرك إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "خانة واحدة بالورب"
+            },
+            {
+              "id": "q56b",
+              "text": "زي الحصان بالظبط"
+            },
+            {
+              "id": "q56c",
+              "text": "خانة واحدة لقدام بس"
+            },
+            {
+              "id": "q56d",
+              "text": "خانتين لقدام بس"
+            }
+          ],
+          "correctOptionId": "q56a"
+        },
+        "difficulty": "HARD",
+        "explanation": "قوته الجامدة دي جات له من إسبانيا في القرن الـ15. قبلها كان بيمشي على قد حاله."
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي قطعة في الشطرنج عمرها ما ترجع لورا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "العسكري"
+            },
+            {
+              "id": "q57b",
+              "text": "الفيل"
+            },
+            {
+              "id": "q57c",
+              "text": "الطابية"
+            },
+            {
+              "id": "q57d",
+              "text": "الحصان"
+            }
+          ],
+          "correctOptionId": "q57a"
+        },
+        "difficulty": "EASY",
+        "explanation": "وهو كمان الوحيد اللي بيمشي بطريقة وبياكل بطريقة: يمشي عدل وياكل بالورب."
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "خصمك فاضل له الملك لوحده. أنهي اتنين مع ملكك ما يقدروش يجبروه على كش مات؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "فيل وحصان"
+            },
+            {
+              "id": "q58b",
+              "text": "طابيتين"
+            },
+            {
+              "id": "q58c",
+              "text": "حصانين"
+            },
+            {
+              "id": "q58d",
+              "text": "فيلين"
+            }
+          ],
+          "correctOptionId": "q58c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الفيلين لازم يكونوا على لونين مختلفين. والفيل مع الحصان ينفعوا، بس بتطلع عينك."
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "في ماتش رسمي مسكت الحصان، وبعدين غيّرت رأيك. الحكم يقول لك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "سيبه والعب غيره"
+            },
+            {
+              "id": "q59b",
+              "text": "خسرت الماتش"
+            },
+            {
+              "id": "q59c",
+              "text": "لازم تلعب بالحصان"
+            },
+            {
+              "id": "q59d",
+              "text": "دورك راح عليك"
+            }
+          ],
+          "correctOptionId": "q59c"
+        },
+        "difficulty": "EASY",
+        "explanation": "لو عايز بس تعدل قطعة مايلة، تقول قبلها كلمة فرنساوي معناها «بعدل»: «جادوب»."
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "أقصى عدد وزراء تحطهم على لوحة شطرنج من غير ما ولا واحد يهدد التاني؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "6"
+            },
+            {
+              "id": "q60b",
+              "text": "4"
+            },
+            {
+              "id": "q60c",
+              "text": "8"
+            },
+            {
+              "id": "q60d",
+              "text": "16"
+            }
+          ],
+          "correctOptionId": "q60c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لغز من سنة 1848، وله 92 حل. حتى عالم الرياضة جاوس قعد يحل فيه."
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "كاسباروف خسر من كمبيوتر «ديب بلو» سنة 1997 واتهم الشركة بالغش. قال إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "القطع فيها مغناطيس"
+            },
+            {
+              "id": "q61b",
+              "text": "ساعته كانت بتجري أسرع"
+            },
+            {
+              "id": "q61c",
+              "text": "الكمبيوتر بيقرا كاميرات القاعة"
+            },
+            {
+              "id": "q61d",
+              "text": "فيه أستاذ بشري بيساعده"
+            }
+          ],
+          "correctOptionId": "q61d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قبلها بسنة كاسباروف كان غالبه 4–2. ونقلة غريبة لعبها الكمبيوتر اتقال إن سببها عطل."
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "حكاية مخترع الشطرنج: قمحة على أول خانة وبعدها الضعف. نص القمح كله هيبقى فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "على أول صف"
+            },
+            {
+              "id": "q62b",
+              "text": "بالتساوي على الصفوف"
+            },
+            {
+              "id": "q62c",
+              "text": "على آخر خانة لوحدها"
+            },
+            {
+              "id": "q62d",
+              "text": "على أول 32 خانة"
+            }
+          ],
+          "correctOptionId": "q62c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المجموع قد محصول القمح في العالم كله لأكتر من ألف سنة. الملك وافق من غير ما يحسبها."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "مين المؤرخ اللي عنده أقدم تسجيل معروف لحكاية القمح ولوحة الشطرنج، سنة 1256؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "الجبرتي"
+            },
+            {
+              "id": "q63b",
+              "text": "ابن خلكان"
+            },
+            {
+              "id": "q63c",
+              "text": "المقريزي"
+            },
+            {
+              "id": "q63d",
+              "text": "ابن بطوطة"
+            }
+          ],
+          "correctOptionId": "q63b"
+        },
+        "difficulty": "HARD",
+        "explanation": "في روايات للحكاية الملك كافأ المخترع بمنصب كبير، وفي روايات تانية الملك أمر بإعدامه!"
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "في القرن الـ18 آلة على شكل راجل تركي لفّت أوروبا وبتغلب الناس في الشطرنج. السر إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "قرد متدرب"
+            },
+            {
+              "id": "q64b",
+              "text": "لاعب مستخبي جواها"
+            },
+            {
+              "id": "q64c",
+              "text": "عقارب ساعة مبرمجة"
+            },
+            {
+              "id": "q64d",
+              "text": "خيوط من السقف"
+            }
+          ],
+          "correctOptionId": "q64b"
+        },
+        "difficulty": "EASY",
+        "explanation": "جواها شمعة تنور له، والدخان كان بيطلع من عمّة التمثال عشان محدش ياخد باله."
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "الحكاية المشهورة بتقول إن نابليون غلّط آلة الشطرنج «التركي» 3 مرات بالقصد. في التالتة عملت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "قفلت الصندوق"
+            },
+            {
+              "id": "q65b",
+              "text": "وقّعت القطع كلها بإيدها"
+            },
+            {
+              "id": "q65c",
+              "text": "أكلت وزيره"
+            },
+            {
+              "id": "q65d",
+              "text": "صفّرت لحد ما اعتذر"
+            }
+          ],
+          "correctOptionId": "q65b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الحكاية بتقول إنه ضحك، ولعب بعدها دور بجد، وخسره في 19 نقلة."
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "الطابية بالإنجليزي اسمها Rook، من «رخ» الفارسية. الكلمة كان معناها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "عربية حربية"
+            },
+            {
+              "id": "q66b",
+              "text": "جبل"
+            },
+            {
+              "id": "q66c",
+              "text": "قلعة"
+            },
+            {
+              "id": "q66d",
+              "text": "سفينة"
+            }
+          ],
+          "correctOptionId": "q66a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عربيات الفرس الحربية كانت متصفّحة وشبه مبنى ماشي على عجل. أما شكل البرج فظهر في أوروبا بعدها بكتير."
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "اللي إحنا بنقول عليه «فيل» في الشطرنج، الفرنساويين بيسمّوه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "الصياد"
+            },
+            {
+              "id": "q67b",
+              "text": "الجاسوس"
+            },
+            {
+              "id": "q67c",
+              "text": "المهرّج"
+            },
+            {
+              "id": "q67d",
+              "text": "الوزير"
+            }
+          ],
+          "correctOptionId": "q67c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه Fou، والكلمة معناها كمان «مجنون». الشرخ اللي في راس القطعة شافوه طرطور مهرّج!"
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "الأب المجري لازلو بولجار علّم بناته التلاتة الشطرنج من صغرهم. كان عايز يثبت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "الشطرنج أهم من المدرسة"
+            },
+            {
+              "id": "q68b",
+              "text": "البنات أذكى من الولاد"
+            },
+            {
+              "id": "q68c",
+              "text": "العبقرية بتتعلم مش بتتولد"
+            },
+            {
+              "id": "q68d",
+              "text": "الوراثة هي كل حاجة"
+            }
+          ],
+          "correctOptionId": "q68c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جوديت بقت أستاذة كبيرة وعندها 15 سنة، وغلبت كاسباروف سنة 2002."
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "كابابلانكا، بطل العالم الكوبي، اتعلم الشطرنج وعنده 4 سنين. إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "من أخوه الكبير"
+            },
+            {
+              "id": "q69b",
+              "text": "بالفرجة على أبوه"
+            },
+            {
+              "id": "q69c",
+              "text": "من كتاب لقاه في المكتبة"
+            },
+            {
+              "id": "q69d",
+              "text": "من مدرس في المدرسة"
+            }
+          ],
+          "correctOptionId": "q69b"
+        },
+        "difficulty": "HARD",
+        "explanation": "هو نفسه حكى إنه قفش أبوه بيعمل نقلة غلط، وبعدها قعد لعب ضده وكسبه."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1956 بوبي فيشر كسب ماتش سمّوه «دور القرن» بعد ما ضحّى بوزيره. كان عنده كام سنة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "21"
+            },
+            {
+              "id": "q70b",
+              "text": "9"
+            },
+            {
+              "id": "q70c",
+              "text": "17"
+            },
+            {
+              "id": "q70d",
+              "text": "13"
+            }
+          ],
+          "correctOptionId": "q70d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "خصمه أكل الوزير، بس دفع تمنه غالي: طابية وفيلين وعسكري، وبعدهم كش مات."
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "بطولة العالم 1978: علبة زبادي اتبعتت لكاربوف وهو بيلعب، وفريق خصمه اعترض. خافوا من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "يضيّع بيها الوقت"
+            },
+            {
+              "id": "q71b",
+              "text": "يكون فيها منوّم"
+            },
+            {
+              "id": "q71c",
+              "text": "يوسّخ بيها القطع"
+            },
+            {
+              "id": "q71d",
+              "text": "تكون رسالة بالشفرة"
+            }
+          ],
+          "correctOptionId": "q71d"
+        },
+        "difficulty": "HARD",
+        "explanation": "نفس الماتش كان فيه خبير تنويم قاعد يبحلق في الخصم، وكراسي اتعمل لها أشعة."
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "ماجنوس كارلسن ساب بطولة العالم للشطرنج السريع في ديسمبر 2024 بسبب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "بنطلون جينز"
+            },
+            {
+              "id": "q72b",
+              "text": "ساعة ذكية"
+            },
+            {
+              "id": "q72c",
+              "text": "كوباية قهوة"
+            },
+            {
+              "id": "q72d",
+              "text": "موبايل رن"
+            }
+          ],
+          "correctOptionId": "q72a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اتغرّم 200 دولار ورفض يروح يغيّره في نفس اليوم، فشالوه من الجولة اللي بعدها."
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "في «تشيس بوكسنج» اللاعبين بيبدّلوا بين جولة شطرنج وجولة ملاكمة. تكسب بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "بعدد القطع اللي أكلتها"
+            },
+            {
+              "id": "q73b",
+              "text": "كش مات أو ضربة قاضية"
+            },
+            {
+              "id": "q73c",
+              "text": "بنقط الملاكمة بس"
+            },
+            {
+              "id": "q73d",
+              "text": "لازم الاتنين مع بعض"
+            }
+          ],
+          "correctOptionId": "q73b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الفكرة طلعت أصلًا من قصة كوميكس فرنسية سنة 1992، وواحد هولندي حوّلها لرياضة بجد."
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "قطع شطرنج عمرها أكتر من 800 سنة اتلقت في جزيرة اسكتلندية. طوابي منها عساكر متنرفزة بتعض إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "الدرع"
+            },
+            {
+              "id": "q74b",
+              "text": "السيف"
+            },
+            {
+              "id": "q74c",
+              "text": "الخوذة"
+            },
+            {
+              "id": "q74d",
+              "text": "الصوابع"
+            }
+          ],
+          "correctOptionId": "q74a"
+        },
+        "difficulty": "HARD",
+        "explanation": "معظمها منحوت من أنياب حيوان الفظ. وفيها علامات إن اللون التاني كان أحمر مش أسود."
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "الفنان مارسيل دوشامب ساب الفن وغرق في الشطرنج، فمراته اتغاظت وعملت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "باعت اللوحة في مزاد"
+            },
+            {
+              "id": "q75b",
+              "text": "رسمت على اللوحة"
+            },
+            {
+              "id": "q75c",
+              "text": "لزقت القطع في اللوحة"
+            },
+            {
+              "id": "q75d",
+              "text": "رمت القطع في النهر"
+            }
+          ],
+          "correctOptionId": "q75c"
+        },
+        "difficulty": "HARD",
+        "explanation": "مشي في الشطرنج لدرجة إنه أخد لقب «أستاذ» من بطولة فرنسا سنة 1925."
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "بطولة العالم بين كاربوف وكاسباروف بدأت سنة 1984 واتلغت من غير كسبان. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "اللوحة اتسرقت"
+            },
+            {
+              "id": "q76b",
+              "text": "كاسباروف سافر في النص"
+            },
+            {
+              "id": "q76c",
+              "text": "طوّلت 5 شهور"
+            },
+            {
+              "id": "q76d",
+              "text": "الاتنين رفضوا يتصافحوا"
+            }
+          ],
+          "correctOptionId": "q76c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الشرط كان 6 مكاسب. بعد 48 دور و40 تعادل، كاربوف كان واقف على 5 مكاسب."
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "في بغداد أيام العباسيين، لو حد لعيب شطرنج جامد كانوا يقولوا «بيلعب زي…» مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "الصولي"
+            },
+            {
+              "id": "q77b",
+              "text": "إسحاق الموصلي"
+            },
+            {
+              "id": "q77c",
+              "text": "الأصمعي"
+            },
+            {
+              "id": "q77d",
+              "text": "الجاحظ"
+            }
+          ],
+          "correctOptionId": "q77a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان نديم 3 خلفاء، وكسب بطل زمانه قدام الخليفة المكتفي، وكان بيلعب وهو مغمّض."
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "قاعد تلعب لودو وقطعك الأربعة محبوسين في البيت. الزهر لازم يجيب كام عشان أول واحدة تطلع؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "4"
+            },
+            {
+              "id": "q78b",
+              "text": "5"
+            },
+            {
+              "id": "q78c",
+              "text": "6"
+            },
+            {
+              "id": "q78d",
+              "text": "2"
+            }
+          ],
+          "correctOptionId": "q78c"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسم «لودو» كلمة لاتيني معناها «أنا بلعب»، واللعبة اتباعت بالاسم ده في إنجلترا سنة 1896."
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "جالك 6 في اللودو تلات مرات ورا بعض، وفرحت قوي. القواعد المعروفة بتقول إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "تطلّع كل قطعك"
+            },
+            {
+              "id": "q79b",
+              "text": "تلعب رمية رابعة"
+            },
+            {
+              "id": "q79c",
+              "text": "تكسب على طول"
+            },
+            {
+              "id": "q79d",
+              "text": "دورك يضيع"
+            }
+          ],
+          "correctOptionId": "q79d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الـ6 بتدّيك رمية زيادة، بس التالتة بتحرق الدور كله. الطمع قلّ ما جمع."
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "بيحكوا إن جلال الدين أكبر، إمبراطور الهند، كان بيلعب جدّة اللودو على ساحة القصر. القطع كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "ناس لابسة ألوان اللاعبين"
+            },
+            {
+              "id": "q80b",
+              "text": "كراسي مدهونة بالدهب"
+            },
+            {
+              "id": "q80c",
+              "text": "تماثيل رخام على عجل"
+            },
+            {
+              "id": "q80d",
+              "text": "أفيال صغيرة عليها سروج"
+            }
+          ],
+          "correctOptionId": "q80a"
+        },
+        "difficulty": "HARD",
+        "explanation": "اللعبة اسمها «باتشيسي» يعني خمسة وعشرين، على اسم أعلى رمية بصدف الكاوري."
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "لعبة ألمانية معنى اسمها «يا راجل ما تتعصّبش»، وقطعتك فيها بترجع البيت لو حد وقف عليها. شبه أنهي لعبة عندنا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "بنك الحظ"
+            },
+            {
+              "id": "q81b",
+              "text": "اللودو"
+            },
+            {
+              "id": "q81c",
+              "text": "السيجة"
+            },
+            {
+              "id": "q81d",
+              "text": "الدومينو"
+            }
+          ],
+          "correctOptionId": "q81b"
+        },
+        "difficulty": "EASY",
+        "explanation": "طلعت بكميات كبيرة سنة 1914، واتباع منها حوالي 70 مليون نسخة."
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "السلم والتعبان أصلها لعبة هندية بتعلّم الولاد الأخلاق. التعابين فيها كانت رمز لإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "الفقر والديون"
+            },
+            {
+              "id": "q82b",
+              "text": "الصفات الوحشة"
+            },
+            {
+              "id": "q82c",
+              "text": "الأعداء في الحرب"
+            },
+            {
+              "id": "q82d",
+              "text": "الأمراض"
+            }
+          ],
+          "correctOptionId": "q82b"
+        },
+        "difficulty": "EASY",
+        "explanation": "النسخة الهندي كان فيها تعابين أكتر من السلالم. الإنجليز هم اللي ساووا العدد."
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "نسخة أمريكية مشهورة من السلم والتعبان شالت التعابين عشان العيال ما بتحبهاش. حطّت مكانها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "زحاليق"
+            },
+            {
+              "id": "q83b",
+              "text": "مراجيح"
+            },
+            {
+              "id": "q83c",
+              "text": "أنهار"
+            },
+            {
+              "id": "q83d",
+              "text": "حفر"
+            }
+          ],
+          "correctOptionId": "q83a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللوحة كلها بقت ملاهي أطفال، وبدل الزهر فيه سهم بتلفّه يقف على رقم."
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "اتنين قاعدين على دومينو في القهوة. كل واحد بيبدأ بكام حجر في إيده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "5"
+            },
+            {
+              "id": "q84b",
+              "text": "7"
+            },
+            {
+              "id": "q84c",
+              "text": "10"
+            },
+            {
+              "id": "q84d",
+              "text": "14"
+            }
+          ],
+          "correctOptionId": "q84b"
+        },
+        "difficulty": "EASY",
+        "explanation": "باقي الـ14 حجر اسمهم «السحب»، وبتفضل تسحب منهم لحد ما يطلع حجر يركب."
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "طقم الدومينو الصيني التقليدي فيه 32 حجر، ومع كده ناقصه وش موجود في الطقم بتاعنا. أنهي وش؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "الستة"
+            },
+            {
+              "id": "q85b",
+              "text": "التلاتة"
+            },
+            {
+              "id": "q85c",
+              "text": "الواحد"
+            },
+            {
+              "id": "q85d",
+              "text": "الأبيض الفاضي"
+            }
+          ],
+          "correctOptionId": "q85d"
+        },
+        "difficulty": "HARD",
+        "explanation": "عشان كل حجر صيني بيمثّل رمية زهرين، والزهر مفيهوش وش فاضي."
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2005، قبل عرض هولندي بـ4 ملايين حجر دومينو بأيام، ضيف وقّع 23 ألف حجر لوحده. مين الضيف ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "طفل عنده 3 سنين"
+            },
+            {
+              "id": "q86b",
+              "text": "كلب بوليسي"
+            },
+            {
+              "id": "q86c",
+              "text": "قطة الحارس"
+            },
+            {
+              "id": "q86d",
+              "text": "عصفور"
+            }
+          ],
+          "correctOptionId": "q86d"
+        },
+        "difficulty": "EASY",
+        "explanation": "بقى مشهور هناك باسم «عصفور الدومينو»، واتحنّط واتعرض في متحف في روتردام."
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "بتلعب سيجة وعايز تاكل حجر من خصمك. تعملها إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "تنط من فوقه"
+            },
+            {
+              "id": "q87b",
+              "text": "تحصره بين اتنين من حجارتك"
+            },
+            {
+              "id": "q87c",
+              "text": "تلف حواليه من الأربع جهات"
+            },
+            {
+              "id": "q87d",
+              "text": "تقف في نفس عينه"
+            }
+          ],
+          "correctOptionId": "q87b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولو دخلت إنت برجلك بين حجرين من بتوعه، ما بتتاكلش."
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "في السيجة، الحجارة اللي بتلعب بيها ليها اسم. بنقول عليها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "كلاب"
+            },
+            {
+              "id": "q88b",
+              "text": "غنم"
+            },
+            {
+              "id": "q88c",
+              "text": "خيول"
+            },
+            {
+              "id": "q88d",
+              "text": "ديابة"
+            }
+          ],
+          "correctOptionId": "q88a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عشان كده السيجة الكبيرة اسمها في الصعيد «الكلابة»."
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "رقعة السيجة 25 عين، والاتنين رصّوا كل حجارتهم. فاضل كام عين فاضية يبدأوا منها اللعب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "أربعة في الأركان"
+            },
+            {
+              "id": "q89b",
+              "text": "خمسة في صف كامل"
+            },
+            {
+              "id": "q89c",
+              "text": "اتنين في الجناب"
+            },
+            {
+              "id": "q89d",
+              "text": "واحدة في النص"
+            }
+          ],
+          "correctOptionId": "q89d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل لاعب معاه 12 حجر، وبيرصّهم اتنين اتنين بالدور."
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "الفراعنة لعبوا «سنت» من غير زهر. كانوا بيرموا إيه عشان يعرفوا يمشوا كام خانة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "عصيان"
+            },
+            {
+              "id": "q90b",
+              "text": "حبوب فول"
+            },
+            {
+              "id": "q90c",
+              "text": "عملات"
+            },
+            {
+              "id": "q90d",
+              "text": "خواتم"
+            }
+          ],
+          "correctOptionId": "q90a"
+        },
+        "difficulty": "EASY",
+        "explanation": "رقعتها 30 خانة، وقواعدها الأصلية ضاعت. اللي بنلعبه النهارده اجتهاد باحثين."
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "لعبة مصرية قديمة عصيانها راسها كلاب وبنات آوى. مين اللي لقى طقم كامل منها وسمّاها بالاسم ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "جان فرانسوا شامبليون"
+            },
+            {
+              "id": "q91b",
+              "text": "أوجست مارييت"
+            },
+            {
+              "id": "q91c",
+              "text": "سليم حسن"
+            },
+            {
+              "id": "q91d",
+              "text": "هوارد كارتر"
+            }
+          ],
+          "correctOptionId": "q91d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لقاها سنة 1910، قبل مقبرة توت عنخ آمون بـ12 سنة، وهي في متحف المتروبوليتان."
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "«مانكالا»، لعبة نقل البذور من حفرة لحفرة اللي مشهورة في أفريقيا، اسمها جاي من أنهي لغة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "العربي"
+            },
+            {
+              "id": "q92b",
+              "text": "السواحيلي"
+            },
+            {
+              "id": "q92c",
+              "text": "الهندي"
+            },
+            {
+              "id": "q92d",
+              "text": "البرتغالي"
+            }
+          ],
+          "correctOptionId": "q92a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "من كلمة «منقلة»، من الفعل «نقل»، وده بالظبط اللي بتعمله طول اللعبة."
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "في أغلب قواعد الضامة الرسمية، قدامك حجر يتاكل وإنت مش عايز تاكله. ينفع تطنّش؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "أيوه، مرة واحدة بس"
+            },
+            {
+              "id": "q93b",
+              "text": "أيوه، لو قلت «باص»"
+            },
+            {
+              "id": "q93c",
+              "text": "لأ، الأكل إجباري"
+            },
+            {
+              "id": "q93d",
+              "text": "أيوه، إنت حر"
+            }
+          ],
+          "correctOptionId": "q93c"
+        },
+        "difficulty": "EASY",
+        "explanation": "سنة 2007 الكمبيوتر حسب الضامة الإنجليزي للآخر: لو الاتنين ما غلطوش، تعادل."
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "وقفت على «الباركينج المجاني» في المونوبولي. القواعد الرسمية بتدّيك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "مرتب زيادة من البنك"
+            },
+            {
+              "id": "q94b",
+              "text": "ولا حاجة خالص"
+            },
+            {
+              "id": "q94c",
+              "text": "أرض ببلاش"
+            },
+            {
+              "id": "q94d",
+              "text": "الغرامات اللي في النص"
+            }
+          ],
+          "correctOptionId": "q94b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لمّ الغرامات في النص قاعدة بيوت. وسنة 2014 الشركة نزّلت نسخة فيها 5 قواعد بيوت اختارها الجمهور."
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "وقفت على أرض فاضية في المونوبولي وقلت «مش عايزها». القواعد الرسمية بتقول يحصل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "تفضل مع البنك وخلاص"
+            },
+            {
+              "id": "q95b",
+              "text": "تدفع إيجارها للبنك"
+            },
+            {
+              "id": "q95c",
+              "text": "تتباع في مزاد للكل"
+            },
+            {
+              "id": "q95d",
+              "text": "تروح للي بعدك في الدور"
+            }
+          ],
+          "correctOptionId": "q95c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "والغريب إن اللي رفض يشتريها بسعرها من حقه يدخل المزاد وممكن ياخدها أرخص."
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "في الحرب العالمية التانية، نسخ مونوبولي مخصوصة وصلت لأسرى بريطانيين. كان مستخبي جواها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "علب أكل ناشف"
+            },
+            {
+              "id": "q96b",
+              "text": "جوابات من أهاليهم"
+            },
+            {
+              "id": "q96c",
+              "text": "راديو صغير"
+            },
+            {
+              "id": "q96d",
+              "text": "خرايط وبوصلة للهروب"
+            }
+          ],
+          "correctOptionId": "q96d"
+        },
+        "difficulty": "EASY",
+        "explanation": "المخابرات البريطانية بعتتها باسم جمعيات خيرية وهمية، ودسّت معاها فلوس حقيقية كمان."
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "فاضل معاك ورقة واحدة في أونو ونسيت تقول «أونو»، وحد قفشك. تسحب كام ورقة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "1"
+            },
+            {
+              "id": "q97b",
+              "text": "7"
+            },
+            {
+              "id": "q97c",
+              "text": "4"
+            },
+            {
+              "id": "q97d",
+              "text": "2"
+            }
+          ],
+          "correctOptionId": "q97d"
+        },
+        "difficulty": "EASY",
+        "explanation": "لو اللي بعدك بدأ دوره قبل ما حد ياخد باله، نفدت من غير ولا ورقة."
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "نزل عليك +2 في أونو، ومعاك +2 زيها. حسب الشركة اللي بتعملها، تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "ترجّعها للي رماها"
+            },
+            {
+              "id": "q98b",
+              "text": "تركّبها واللي بعدك يسحب 4"
+            },
+            {
+              "id": "q98c",
+              "text": "تسحب ودورك يروح"
+            },
+            {
+              "id": "q98d",
+              "text": "تختار لون جديد"
+            }
+          ],
+          "correctOptionId": "q98c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الشركة قالتها على تويتر سنة 2019 والناس اتصدمت. التركيب قاعدة بيوت مش أكتر."
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "قواعد أونو بتقول إمتى من حقك تنزّل الـ+4؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "لو معاك ورقتين بس"
+            },
+            {
+              "id": "q99b",
+              "text": "لو نزل عليك +2 قبلها"
+            },
+            {
+              "id": "q99c",
+              "text": "في أي وقت تحبه"
+            },
+            {
+              "id": "q99d",
+              "text": "لو مفيش معاك لون الدور"
+            }
+          ],
+          "correctOptionId": "q99d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللي بعدك يقدر يشك فيك: لو غشيت تسحب إنت الـ4، ولو ظلمك يسحب هو 6."
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "مخترع أونو عمل اللعبة بعد خناقة مع ابنه على قواعد الكوتشينة، وباعها في محله. كان شغّال إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "ساعاتي"
+            },
+            {
+              "id": "q100b",
+              "text": "خباز"
+            },
+            {
+              "id": "q100c",
+              "text": "جزار"
+            },
+            {
+              "id": "q100d",
+              "text": "حلاق"
+            }
+          ],
+          "correctOptionId": "q100d"
+        },
+        "difficulty": "EASY",
+        "explanation": "العيلة رهنت البيت عشان تطبع أول 5000 علبة. وبحلول 2006 كان اتباع 150 مليون."
+      },
+      {
+        "id": "q101",
+        "prompt": {
+          "kind": "text",
+          "text": "في سكرابل الإنجليزي حرف Q بـ10 نقط وحرف E بنقطة واحدة. ليه الفرق ده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q101a",
+              "text": "عشان E أصغر في الرسم"
+            },
+            {
+              "id": "q101b",
+              "text": "عشان E أقدم حرف"
+            },
+            {
+              "id": "q101c",
+              "text": "عشان Q أصعب في النطق"
+            },
+            {
+              "id": "q101d",
+              "text": "عشان Q نادر في الكلام"
+            }
+          ],
+          "correctOptionId": "q101d"
+        },
+        "difficulty": "EASY",
+        "explanation": "المخترع كان مهندس معماري، وعدّ الحروف في جرنال نيويورك تايمز عشان يحط النقط."
+      },
+      {
+        "id": "q102",
+        "prompt": {
+          "kind": "text",
+          "text": "اسم لعبة «جينجا» جاي من فعل سواحيلي. معناه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q102a",
+              "text": "يبني"
+            },
+            {
+              "id": "q102b",
+              "text": "يوازن"
+            },
+            {
+              "id": "q102c",
+              "text": "يوقّع"
+            },
+            {
+              "id": "q102d",
+              "text": "يسحب"
+            }
+          ],
+          "correctOptionId": "q102a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المصممة ليزلي سكوت اتربت في شرق أفريقيا، وأول مكعبات لعيلتها كانت من منشرة في غانا."
+      },
+      {
+        "id": "q103",
+        "prompt": {
+          "kind": "text",
+          "text": "بتسحب خشبة من برج جينجا. القواعد الأصلية بتسمحلك تستعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q103a",
+              "text": "صوباعين بس"
+            },
+            {
+              "id": "q103b",
+              "text": "إيدك الشمال بس"
+            },
+            {
+              "id": "q103c",
+              "text": "إيد واحدة بس"
+            },
+            {
+              "id": "q103d",
+              "text": "إيديك الاتنين"
+            }
+          ],
+          "correctOptionId": "q103c"
+        },
+        "difficulty": "EASY",
+        "explanation": "البرج 54 خشبة، ومقاساتهم مختلفة شعرة عن بعض عن قصد عشان اللعبة تصعب."
+      },
+      {
+        "id": "q104",
+        "prompt": {
+          "kind": "text",
+          "text": "اللي اخترع لعبة الحرب «ريسك» كسب أوسكار كمان. كان شغّال إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q104a",
+              "text": "مهندس ديكور"
+            },
+            {
+              "id": "q104b",
+              "text": "مخرج سينما"
+            },
+            {
+              "id": "q104c",
+              "text": "جنرال متقاعد"
+            },
+            {
+              "id": "q104d",
+              "text": "مؤلف موسيقى"
+            }
+          ],
+          "correctOptionId": "q104b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الفرنساوي ألبير لاموريس، صاحب فيلم «البالونة الحمرا»، سمّاها الأول «غزو العالم»."
+      },
+      {
+        "id": "q105",
+        "prompt": {
+          "kind": "text",
+          "text": "في لعبة «ريسك»، المهاجم والمدافع رموا الزهر وطلع لهم نفس الرقم. مين يكسب الرمية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q105a",
+              "text": "الاتنين يخسروا جيش"
+            },
+            {
+              "id": "q105b",
+              "text": "المهاجم"
+            },
+            {
+              "id": "q105c",
+              "text": "المدافع"
+            },
+            {
+              "id": "q105d",
+              "text": "محدش، يعيدوا"
+            }
+          ],
+          "correctOptionId": "q105c"
+        },
+        "difficulty": "EASY",
+        "explanation": "وفي المقابل، المهاجم مسموح له يرمي زهر أكتر من المدافع."
+      },
+      {
+        "id": "q106",
+        "prompt": {
+          "kind": "text",
+          "text": "مصمم «كلودو» فكّر فيها أيام الحرب العالمية التانية وهو محبوس في بيته في برمنجهام. إيه اللي حابسه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q106a",
+              "text": "الغارات الجوية"
+            },
+            {
+              "id": "q106b",
+              "text": "إضراب المواصلات"
+            },
+            {
+              "id": "q106c",
+              "text": "عاصفة تلج"
+            },
+            {
+              "id": "q106d",
+              "text": "رجله المكسورة"
+            }
+          ],
+          "correctOptionId": "q106a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان عازف موسيقى، وافتكر ألعاب الجريمة اللي زباين حفلاته كانوا بيلعبوها."
+      },
+      {
+        "id": "q107",
+        "prompt": {
+          "kind": "text",
+          "text": "بتحل مكعب روبيك ومحتار الوش ده المفروض يبقى لونه إيه. تبص على أنهي حتة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q107a",
+              "text": "أكتر لون متكرر"
+            },
+            {
+              "id": "q107b",
+              "text": "اللي في النص"
+            },
+            {
+              "id": "q107c",
+              "text": "اللي على الحرف"
+            },
+            {
+              "id": "q107d",
+              "text": "اللي في الركن"
+            }
+          ],
+          "correctOptionId": "q107b"
+        },
+        "difficulty": "EASY",
+        "explanation": "حتة النص متثبتة في قلب المكعب ومابتتنقلش. والأبيض دايمًا قصاده الأصفر."
+      },
+      {
+        "id": "q108",
+        "prompt": {
+          "kind": "text",
+          "text": "مهما كانت لخبطة مكعب روبيك العادي، فيه حل في عدد معين من اللفات أو أقل. كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q108a",
+              "text": "100"
+            },
+            {
+              "id": "q108b",
+              "text": "43"
+            },
+            {
+              "id": "q108c",
+              "text": "64"
+            },
+            {
+              "id": "q108d",
+              "text": "20"
+            }
+          ],
+          "correctOptionId": "q108d"
+        },
+        "difficulty": "HARD",
+        "explanation": "اتثبتت سنة 2010، مع إن المكعب له أكتر من 43 مليار مليار شكل."
+      },
+      {
+        "id": "q109",
+        "prompt": {
+          "kind": "text",
+          "text": "فنّطت كوتشينة 52 ورقة كويس قوي. الترتيب اللي طلع في إيدك، حصل قبل كده في التاريخ؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q109a",
+              "text": "غالبًا ولا مرة"
+            },
+            {
+              "id": "q109b",
+              "text": "حوالي مرة كل سنة"
+            },
+            {
+              "id": "q109c",
+              "text": "حوالي 52 مرة"
+            },
+            {
+              "id": "q109d",
+              "text": "كل يوم تقريبًا"
+            }
+          ],
+          "correctOptionId": "q109a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عدد الترتيبات الممكنة رقم من 68 خانة. كل تفنيطة حلوة غالبًا أول مرة في الدنيا."
+      },
+      {
+        "id": "q110",
+        "prompt": {
+          "kind": "text",
+          "text": "اسم «سودوكو» اختصار لجملة يابانية بتقول إن الأرقام لازم تبقى إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q110a",
+              "text": "عُزّاب"
+            },
+            {
+              "id": "q110b",
+              "text": "إخوات"
+            },
+            {
+              "id": "q110c",
+              "text": "توائم"
+            },
+            {
+              "id": "q110d",
+              "text": "جيران"
+            }
+          ],
+          "correctOptionId": "q110a"
+        },
+        "difficulty": "EASY",
+        "explanation": "يعني كل رقم لوحده في صفه وعموده. واللي سمّاها كان مستعجل يلحق سباق خيل."
+      },
+      {
+        "id": "q111",
+        "prompt": {
+          "kind": "text",
+          "text": "عشان السودوكو يبقى له حل واحد بس، أقل عدد أرقام ممكن يكون مكتوب فيه من الأول كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q111a",
+              "text": "17"
+            },
+            {
+              "id": "q111b",
+              "text": "9"
+            },
+            {
+              "id": "q111c",
+              "text": "33"
+            },
+            {
+              "id": "q111d",
+              "text": "27"
+            }
+          ],
+          "correctOptionId": "q111a"
+        },
+        "difficulty": "HARD",
+        "explanation": "شكله الحديث غالبًا صممه معماري أمريكي على المعاش، ومات قبل ما اللعبة تشهر في العالم."
+      },
+      {
+        "id": "q112",
+        "prompt": {
+          "kind": "text",
+          "text": "7 قطع: مثلثات ومربع ومتوازي أضلاع، بتركّب منهم قطة أو مركب أو راجل بيجري. اللغز ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q112a",
+              "text": "سودوكو"
+            },
+            {
+              "id": "q112b",
+              "text": "أوريجامي"
+            },
+            {
+              "id": "q112c",
+              "text": "ماجونج"
+            },
+            {
+              "id": "q112d",
+              "text": "تانجرام"
+            }
+          ],
+          "correctOptionId": "q112d"
+        },
+        "difficulty": "EASY",
+        "explanation": "لغز صيني، ولازم تستعمل السبع قطع كلهم من غير ما قطعة تركب على التانية."
+      },
+      {
+        "id": "q113",
+        "prompt": {
+          "kind": "text",
+          "text": "في اليابان روبوت بيكسب أي بني آدم في «حجر ورقة مقص» كل مرة. بيعملها إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q113a",
+              "text": "بيقرا ملامح وشك"
+            },
+            {
+              "id": "q113b",
+              "text": "بيحفظ لعبك القديم"
+            },
+            {
+              "id": "q113c",
+              "text": "بيشوف إيدك ويلحقها"
+            },
+            {
+              "id": "q113d",
+              "text": "بيسمع نبضك"
+            }
+          ],
+          "correctOptionId": "q113c"
+        },
+        "difficulty": "EASY",
+        "explanation": "كاميرته بتعرف شكل إيدك في واحد على ألف من الثانية. يعني بيغش، بس بسرعة."
+      },
+      {
+        "id": "q114",
+        "prompt": {
+          "kind": "text",
+          "text": "رجل أعمال ياباني احتار أنهي شركة مزادات تبيع لوحاته بـ20 مليون دولار، فخلّاهم يلعبوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q114a",
+              "text": "شطرنج"
+            },
+            {
+              "id": "q114b",
+              "text": "حجر ورقة مقص"
+            },
+            {
+              "id": "q114c",
+              "text": "بنج بونج"
+            },
+            {
+              "id": "q114d",
+              "text": "شد الحبل"
+            }
+          ],
+          "correctOptionId": "q114b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الشركة الكسبانة سألت بنتين توأم عندهم 11 سنة، وقالوا: «مقص، عشان الكل مستني حجر»."
+      },
+      {
+        "id": "q115",
+        "prompt": {
+          "kind": "text",
+          "text": "لعبة صوابع يابانية أقدم من «حجر ورقة مقص» فيها ضفدعة وتعبان وكائن تالت، والتعبان بيخسر منه. مين التالت؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q115a",
+              "text": "النسر"
+            },
+            {
+              "id": "q115b",
+              "text": "البزّاقة"
+            },
+            {
+              "id": "q115c",
+              "text": "القطة"
+            },
+            {
+              "id": "q115d",
+              "text": "القنفد"
+            }
+          ],
+          "correctOptionId": "q115b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الضفدعة بتغلب البزّاقة والتعبان بيغلب الضفدعة، فالدايرة بتقفل. نفس فكرة لعبتنا."
+      },
+      {
+        "id": "q116",
+        "prompt": {
+          "kind": "text",
+          "text": "اتنين بيلعبوا إكس أو، ومحدش فيهم بيغلط ولا غلطة. الدور هيخلص إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q116a",
+              "text": "تعادل"
+            },
+            {
+              "id": "q116b",
+              "text": "اللي لعب تاني يكسب"
+            },
+            {
+              "id": "q116c",
+              "text": "اللي خد النص يكسب"
+            },
+            {
+              "id": "q116d",
+              "text": "اللي بدأ يكسب"
+            }
+          ],
+          "correctOptionId": "q116a"
+        },
+        "difficulty": "EASY",
+        "explanation": "رقع 3 في 3 شبهها اتلقت على بلاط سقف في مصر القديمة، من حوالي 1300 قبل الميلاد."
+      },
+      {
+        "id": "q117",
+        "prompt": {
+          "kind": "text",
+          "text": "خصمك الشاطر بدأ إكس أو من الركن. تلعب فين عشان ما تخسرش؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q117a",
+              "text": "لازق فيه على طول"
+            },
+            {
+              "id": "q117b",
+              "text": "في النص"
+            },
+            {
+              "id": "q117c",
+              "text": "الركن اللي جنبه"
+            },
+            {
+              "id": "q117d",
+              "text": "الركن اللي قصاده"
+            }
+          ],
+          "correctOptionId": "q117b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولو بدأ هو من النص، يبقى تلعب إنت في ركن. أي رد تاني يخليه يكسب لو صاحي."
+      },
+      {
+        "id": "q118",
+        "prompt": {
+          "kind": "text",
+          "text": "«أربعة في صف»، لعبة الأقراص اللي بتنزل في عمدان. اللي يبدأ يقدر يكسب أكيد لو نزّل أول قرص فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q118a",
+              "text": "أي عمود، مش فارقة"
+            },
+            {
+              "id": "q118b",
+              "text": "تاني عمود من الطرف"
+            },
+            {
+              "id": "q118c",
+              "text": "أول عمود في الطرف"
+            },
+            {
+              "id": "q118d",
+              "text": "العمود اللي في النص"
+            }
+          ],
+          "correctOptionId": "q118d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ولو بدأ من عمود في الطرف، الشاطر اللي قدامه هو اللي يقدر يكسب أكيد."
+      },
+      {
+        "id": "q119",
+        "prompt": {
+          "kind": "text",
+          "text": "لغز الـ15 قطعة اللي بتتزحلق: راجل عرض 1000 دولار للي يعدل قطعتين بس مقلوبين، 14 و15. مين كسبها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q119a",
+              "text": "محدش، حلها مستحيل"
+            },
+            {
+              "id": "q119b",
+              "text": "مدرس رياضة إنجليزي"
+            },
+            {
+              "id": "q119c",
+              "text": "طالب عنده 12 سنة"
+            },
+            {
+              "id": "q119d",
+              "text": "بطل شطرنج روسي"
+            }
+          ],
+          "correctOptionId": "q119a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نص الترتيبات في اللغز ده مالهاش حل، وده كان متثبت قبل العرض بأكتر من 10 سنين."
+      },
+      {
+        "id": "q120",
+        "prompt": {
+          "kind": "text",
+          "text": "تلات زهرات طاولة مخصوصين: الأول غالبًا يغلب التاني، والتاني يغلب التالت، والتالت يغلب الأول. زي أنهي لعبة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q120a",
+              "text": "حجر ورقة مقص"
+            },
+            {
+              "id": "q120b",
+              "text": "شد الحبل"
+            },
+            {
+              "id": "q120c",
+              "text": "السلم والتعبان"
+            },
+            {
+              "id": "q120d",
+              "text": "الكراسي الموسيقية"
+            }
+          ],
+          "correctOptionId": "q120a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لو خصمك اختار زهره الأول، إنت دايمًا هتلاقي زهر يغلبه. سيبه يختار براحته."
+      }
+    ]
+  }
+}

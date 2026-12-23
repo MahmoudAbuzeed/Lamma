@@ -1,0 +1,3873 @@
+{
+  "title": "جيمرز الموبايل",
+  "description": "«ببجي» و«كلاش» و«ماينكرافت» وكل لعبة خلّصت البطارية. اللي بيقول «آخر دور» يدخل هنا.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "gaming",
+  "subcategory": "mobile-games",
+  "tags": [
+    "party",
+    "ألعاب",
+    "موبايل",
+    "ببجي"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "drawCount": 10,
+  "sources": [
+    "q1: https://kotaku.com/pubgs-bulletproof-frying-pan-was-a-happy-accident-1819856933",
+    "q2: https://en.wikipedia.org/wiki/PUBG:_Battlegrounds",
+    "q3: https://en.wikipedia.org/wiki/PlayerUnknown",
+    "q4: https://en.wikipedia.org/wiki/PUBG:_Battlegrounds",
+    "q5: https://en.wikipedia.org/wiki/PUBG_Mobile",
+    "q6: https://en.wikipedia.org/wiki/PUBG_Mobile",
+    "q7: https://en.wikipedia.org/wiki/Battle_royale_game",
+    "q8: https://en.wikipedia.org/wiki/Battle_royale_game",
+    "q9: https://en.wikipedia.org/wiki/Battle_royale_game",
+    "q10: https://en.wikipedia.org/wiki/Takeshi's_Castle",
+    "q11: https://en.wikipedia.org/wiki/Fortnite_Battle_Royale",
+    "q12: https://en.wikipedia.org/wiki/Fortnite_Battle_Royale",
+    "q13: https://en.wikipedia.org/wiki/Fortnite_seasonal_events",
+    "q14: https://en.wikipedia.org/wiki/Bugha_(gamer)",
+    "q15: https://en.wikipedia.org/wiki/Free_Fire_(video_game)",
+    "q16: https://en.wikipedia.org/wiki/Free_Fire_(video_game)",
+    "q17: https://en.wikipedia.org/wiki/Free_Fire_(video_game)",
+    "q18: https://en.wikipedia.org/wiki/Free_Fire_(video_game)",
+    "q19: https://en.wikipedia.org/wiki/Call_of_Duty:_Mobile",
+    "q20: https://en.wikipedia.org/wiki/Call_of_Duty:_Mobile",
+    "q21: https://en.wikipedia.org/wiki/Call_of_Duty:_Mobile",
+    "q22: https://en.wikipedia.org/wiki/Clash_of_Clans",
+    "q23: https://en.wikipedia.org/wiki/Clash_of_Clans",
+    "q24: https://en.wikipedia.org/wiki/Clash_of_Clans",
+    "q25: https://en.wikipedia.org/wiki/Clash_of_Clans",
+    "q26: https://www.imore.com/clash-royale-card-guide",
+    "q27: https://www.pocketgamer.com/clash-royale/clash-royale-cheats-and-tips-a-guide-to-every-troop-card-update/",
+    "q28: https://www.pocketgamer.com/clash-royale/clash-royale-cheats-and-tips-a-guide-to-every-troop-card-update/",
+    "q29: https://en.wikipedia.org/wiki/Brawl_Stars",
+    "q30: https://en.wikipedia.org/wiki/Brawl_Stars",
+    "q31: https://en.wikipedia.org/wiki/Brawl_Stars",
+    "q32: https://en.wikipedia.org/wiki/Brawl_Stars",
+    "q33: https://en.wikipedia.org/wiki/Supercell_(company)",
+    "q34: https://en.wikipedia.org/wiki/Hay_Day",
+    "q35: https://en.wikipedia.org/wiki/Angry_Birds_(video_game)",
+    "q36: https://en.wikipedia.org/wiki/Candy_Crush_Saga",
+    "q37: https://en.wikipedia.org/wiki/Candy_Crush_Saga",
+    "q38: https://en.wikipedia.org/wiki/Subway_Surfers",
+    "q39: https://en.wikipedia.org/wiki/Subway_Surfers",
+    "q40: https://en.wikipedia.org/wiki/Temple_Run",
+    "q41: https://en.wikipedia.org/wiki/Temple_Run",
+    "q42: https://en.wikipedia.org/wiki/Angry_Birds_(video_game)",
+    "q43: https://en.wikipedia.org/wiki/Angry_Birds_(video_game)",
+    "q44: https://en.wikipedia.org/wiki/Angry_Birds_(video_game)",
+    "q45: https://en.wikipedia.org/wiki/Flappy_Bird",
+    "q46: https://en.wikipedia.org/wiki/Flappy_Bird",
+    "q47: https://en.wikipedia.org/wiki/Flappy_Bird",
+    "q48: https://en.wikipedia.org/wiki/Fruit_Ninja",
+    "q49: https://en.wikipedia.org/wiki/Fruit_Ninja",
+    "q50: https://en.wikipedia.org/wiki/Among_Us",
+    "q51: https://en.wikipedia.org/wiki/Among_Us",
+    "q52: https://en.wikipedia.org/wiki/Among_Us",
+    "q53: https://en.wikipedia.org/wiki/Plants_vs._Zombies_(video_game)",
+    "q54: https://en.wikipedia.org/wiki/Plants_vs._Zombies_(video_game)",
+    "q55: https://en.wikipedia.org/wiki/Cut_the_Rope",
+    "q56: https://en.wikipedia.org/wiki/Pou_(video_game)",
+    "q57: https://en.wikipedia.org/wiki/Talking_Tom_%26_Friends",
+    "q58: https://en.wikipedia.org/wiki/Talking_Tom_%26_Friends",
+    "q59: https://en.wikipedia.org/wiki/Agar.io",
+    "q60: https://en.wikipedia.org/wiki/Slither.io",
+    "q61: https://en.wikipedia.org/wiki/Crossy_Road",
+    "q62: https://en.wikipedia.org/wiki/Where's_My_Water%3F",
+    "q63: https://www.minecraft.net/en-us/article/taking-inventory--shears",
+    "q64: https://www.minecraft.net/en-us/article/block-week-sand",
+    "q65: https://www.minecraft.net/en-us/article/taking-inventory--compass",
+    "q66: https://www.minecraft.net/en-us/article/block-week-jukebox",
+    "q67: https://en.wikipedia.org/wiki/A_Minecraft_Movie",
+    "q68: https://en.wikipedia.org/wiki/2b2t",
+    "q69: https://en.wikipedia.org/wiki/David_Baszucki",
+    "q70: https://en.wikipedia.org/wiki/Roblox",
+    "q71: https://en.wikipedia.org/wiki/David_Baszucki",
+    "q72: https://en.wikipedia.org/wiki/Grow_a_Garden",
+    "q73: https://en.wikipedia.org/wiki/Grow_a_Garden",
+    "q74: https://en.wikipedia.org/wiki/EA_Sports_FC_Mobile",
+    "q75: https://en.wikipedia.org/wiki/EA_Sports_FC_Mobile",
+    "q76: https://en.wikipedia.org/wiki/EFootball",
+    "q77: https://en.wikipedia.org/wiki/Pro_Evolution_Soccer",
+    "q78: https://en.wikipedia.org/wiki/Asphalt_(series)",
+    "q79: https://en.wikipedia.org/wiki/Asphalt_8:_Airborne",
+    "q80: https://en.wikipedia.org/wiki/CSR_Racing",
+    "q81: https://en.wikipedia.org/wiki/Real_Racing_3",
+    "q82: https://en.wikipedia.org/wiki/Hill_Climb_Racing",
+    "q83: https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go",
+    "q84: https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1118-incubators-hatching-pokemon-eggs/",
+    "q85: https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go",
+    "q86: https://en.wikipedia.org/wiki/Niantic,_Inc.",
+    "q87: https://en.wikipedia.org/wiki/2024_Esports_World_Cup",
+    "q88: https://en.wikipedia.org/wiki/2024_Esports_World_Cup",
+    "q89: https://en.wikipedia.org/wiki/Esports_World_Cup",
+    "q90: https://en.wikipedia.org/wiki/FIFAe_World_Cup",
+    "q91: https://en.wikipedia.org/wiki/Faker_(gamer)",
+    "q92: https://en.wikipedia.org/wiki/Faker_(gamer)",
+    "q93: https://en.wikipedia.org/wiki/The_International_(esports)",
+    "q94: https://en.wikipedia.org/wiki/League_of_Legends_World_Championship",
+    "q95: https://en.wikipedia.org/wiki/Miracle-",
+    "q96: https://en.wikipedia.org/wiki/Evo_Moment_37",
+    "q97: https://en.wikipedia.org/wiki/Lim_Yo-hwan",
+    "q98: https://en.wikipedia.org/wiki/PC_bang",
+    "q99: https://en.wikipedia.org/wiki/Esports_at_the_2022_Asian_Games",
+    "q100: https://en.wikipedia.org/wiki/Esports",
+    "q101: https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+    "q102: https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+    "q103: https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+    "q104: https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+    "q105: https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+    "q106: https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+    "q107: https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+    "q108: https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+    "q109: https://en.wikipedia.org/wiki/Lag_(computing)",
+    "q110: https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+    "q111: https://en.wikipedia.org/wiki/Game_balance",
+    "q112: https://en.wikipedia.org/wiki/Konami_Code",
+    "q113: https://en.wikipedia.org/wiki/Snake_(1998_video_game)",
+    "q114: https://en.wikipedia.org/wiki/Wordle",
+    "q115: https://en.wikipedia.org/wiki/2048_(video_game)",
+    "q116: https://en.wikipedia.org/wiki/Leeroy_Jenkins",
+    "q117: https://en.wikipedia.org/wiki/Twitch_Plays_Pok%C3%A9mon",
+    "q118: https://en.wikipedia.org/wiki/Speedrunning",
+    "q119: https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+    "q120: https://en.wikipedia.org/wiki/Garry's_Mod"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "طاسة «ببجي» بتصد الرصاص، والحكاية دي طلعت بالصدفة. المطوّرين كانوا عايزينها تصد إيه أصلًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "القنابل اليدوية"
+            },
+            {
+              "id": "q1b",
+              "text": "خبطات العربيات"
+            },
+            {
+              "id": "q1c",
+              "text": "السهام"
+            },
+            {
+              "id": "q1d",
+              "text": "ضرب السكاكين"
+            }
+          ],
+          "correctOptionId": "q1a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نسخة التجربة نزلت للناس من غير قصد، وصحيوا تاني يوم لقوا اللاعبين بيصدّوا بيها الرصاص."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "الزون في «ببجي» دايرة، والمصمم كان عايزها مربعات زي الفيلم الياباني اللي ألهمه. إيه اللي غيّر رأيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "أصحاب الفيلم رفضوا"
+            },
+            {
+              "id": "q2b",
+              "text": "المربع كان بيهنّج السيرفر"
+            },
+            {
+              "id": "q2c",
+              "text": "اللاعبين صوّتوا للدايرة"
+            },
+            {
+              "id": "q2d",
+              "text": "ماعرفش يبرمج المربع"
+            }
+          ],
+          "correctOptionId": "q2d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بريندان جرين كان لسه جديد في البرمجة، فالدايرة طلعت أسهل، وفضلت معاه لحد «ببجي»."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحب فكرة «ببجي» كان مصوّر مناسبات في البرازيل، وبدأ يعدّل في الألعاب وهو بيحوّش. كان بيحوّش عشان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "كورس برمجة"
+            },
+            {
+              "id": "q3b",
+              "text": "كاميرا أحدث"
+            },
+            {
+              "id": "q3c",
+              "text": "تذكرة طيارة لبلده"
+            },
+            {
+              "id": "q3d",
+              "text": "كمبيوتر ألعاب"
+            }
+          ],
+          "correctOptionId": "q3c"
+        },
+        "difficulty": "HARD",
+        "explanation": "بلده أيرلندا. وبعد كام سنة سافر كوريا الجنوبية يعمل هناك اللعبة اللي شهرته."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "ضربت مسدس الإشارة (الفلير) في السما في «ببجي». مستني إيه ييجي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "قصف على المكان"
+            },
+            {
+              "id": "q4b",
+              "text": "دخان يخبّيك"
+            },
+            {
+              "id": "q4c",
+              "text": "هليكوبتر تنقذك"
+            },
+            {
+              "id": "q4d",
+              "text": "طيارة ترمي صندوق"
+            }
+          ],
+          "correctOptionId": "q4d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الصندوق فيه حاجات صعب تلاقيها على الأرض، بس دخانه الأحمر بيعزم عليك نص الخريطة."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "«ببجي موبايل» ليها نسخة «لايت» للموبايلات الغلبانة، خريطتها أصغر. الجيم فيها كام لاعب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "90"
+            },
+            {
+              "id": "q5b",
+              "text": "30"
+            },
+            {
+              "id": "q5c",
+              "text": "60"
+            },
+            {
+              "id": "q5d",
+              "text": "45"
+            }
+          ],
+          "correctOptionId": "q5c"
+        },
+        "difficulty": "HARD",
+        "explanation": "النسخة الخفيفة نزلت الأول في تايلاند في يناير 2019، وبعدها لفّت بلاد كتير."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "نسخة الصين من «ببجي موبايل» اتشال منها الدم خالص، ونزلت باسم جديد. الاسم معناه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "آخر واحد واقف"
+            },
+            {
+              "id": "q6b",
+              "text": "مطر الرصاص"
+            },
+            {
+              "id": "q6c",
+              "text": "جزيرة الشجعان"
+            },
+            {
+              "id": "q6d",
+              "text": "لعبة من أجل السلام"
+            }
+          ],
+          "correctOptionId": "q6d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "النسخة دي اتغيّرت كده عشان توافق قواعد المحتوى في الصين."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "كل ألعاب الباتل رويال بتصغّر المنطقة الآمنة واحدة واحدة. المصممين عاملين كده ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "يوفّروا بطارية الموبايل"
+            },
+            {
+              "id": "q7b",
+              "text": "يقرّبوا اللاعبين من بعض"
+            },
+            {
+              "id": "q7c",
+              "text": "يخبّوا أخطاء الخريطة"
+            },
+            {
+              "id": "q7d",
+              "text": "يدّوا وقت للإعلانات"
+            }
+          ],
+          "correctOptionId": "q7b"
+        },
+        "difficulty": "EASY",
+        "explanation": "اللي يفضل برّه المنطقة بيخرج من الجيم، فمفيش حد يعرف يستخبى في أوضة للآخر."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "اسم ألعاب «باتل رويال» نفسه جاي منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "فيلم ياباني"
+            },
+            {
+              "id": "q8b",
+              "text": "معركة فرنسية قديمة"
+            },
+            {
+              "id": "q8c",
+              "text": "أغنية روك إنجليزي"
+            },
+            {
+              "id": "q8d",
+              "text": "مسلسل أمريكي"
+            }
+          ],
+          "correctOptionId": "q8a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفيلم نزل سنة 2000 عن رواية بنفس الاسم، وفيه برضه المساحة بتضيق على الكل."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل «ببجي» بسنين، لاعبين «ماينكرافت» عملوا طور آخر واحد عايش، وسمّوه على اسم فيلم. أنهي فيلم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "ماد ماكس"
+            },
+            {
+              "id": "q9b",
+              "text": "ذا هانجر جيمز"
+            },
+            {
+              "id": "q9c",
+              "text": "ذا ميز رانر"
+            },
+            {
+              "id": "q9d",
+              "text": "دايفرجنت"
+            }
+          ],
+          "correctOptionId": "q9b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بعد كده الاسم اتغيّر لـ«سرفايفل جيمز»، وكان بيبدأ بصناديق سلاح في نص الخريطة."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "«فول جايز» فكرتها جت من برامج مسابقات، منها برنامج ياباني كنا بنتفرّج عليه بالعربي. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "تيلي ماتش"
+            },
+            {
+              "id": "q10b",
+              "text": "وايب أوت"
+            },
+            {
+              "id": "q10c",
+              "text": "أقوى رجل في العالم"
+            },
+            {
+              "id": "q10d",
+              "text": "الحصن"
+            }
+          ],
+          "correctOptionId": "q10d"
+        },
+        "difficulty": "EASY",
+        "explanation": "البرنامج اسمه الأصلي «قلعة تاكيشي»، والناس فيه بتقع في الميّه زي حبّات «فول جايز» بالظبط."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "أوتوبيس «فورتنايت» الطاير جت فكرته لواحد من الشركة وهو راكب أوبر. شاف إيه من الشباك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "أوتوبيس سياحي بدورين"
+            },
+            {
+              "id": "q11b",
+              "text": "عربية آيس كريم"
+            },
+            {
+              "id": "q11c",
+              "text": "أوتوبيس فريق كورة"
+            },
+            {
+              "id": "q11d",
+              "text": "أوتوبيس مدرسة"
+            }
+          ],
+          "correctOptionId": "q11d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المشوار كان 3 ساعات رايحين يقابلوا ديزني، وفي السكة اتولدت فكرة الباتل رويال كلها."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "نهائي كاس العالم 2018، جريزمان حط البلنتي وفضل يرقص رقصة واخدها من لعبة. أنهي لعبة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "جاست دانس"
+            },
+            {
+              "id": "q12b",
+              "text": "فري فاير"
+            },
+            {
+              "id": "q12c",
+              "text": "ذا سيمز"
+            },
+            {
+              "id": "q12d",
+              "text": "فورتنايت"
+            }
+          ],
+          "correctOptionId": "q12d"
+        },
+        "difficulty": "EASY",
+        "explanation": "رقصات اللعبة دخلت الملاعب بجد، ولاعيبة كتير احتفلوا بيها في نفس البطولة."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "أكتوبر 2019، جزيرة «فورتنايت» كلها اتبلعت ومحدش عارف يلعب. الشاشة كان عليها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "كوكب الأرض"
+            },
+            {
+              "id": "q13b",
+              "text": "موجة تسونامي"
+            },
+            {
+              "id": "q13c",
+              "text": "باب مقفول"
+            },
+            {
+              "id": "q13d",
+              "text": "ثقب أسود"
+            }
+          ],
+          "correctOptionId": "q13d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "فضلت كده حوالي 36 ساعة، وبعدها ظهرت جزيرة جديدة فيها سباحة ومراكب وصيد سمك."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "بطل كاس العالم لـ«فورتنايت» 2019 كان عنده 16 سنة وكسب 3 مليون دولار. اسمه في اللعبة جابه منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "اسم كلبه"
+            },
+            {
+              "id": "q14b",
+              "text": "لاعب كورة بيحبه"
+            },
+            {
+              "id": "q14c",
+              "text": "دلع جده ليه"
+            },
+            {
+              "id": "q14d",
+              "text": "اسم شارعهم"
+            }
+          ],
+          "correctOptionId": "q14c"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمه «بوجا»، وجده كان بيناديه بيه وهو صغير، فلعب بيه قدام العالم كله."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "«كرونو» في «فري فاير» شكله مألوف، عشان معمول مع نجم كورة. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "نيمار"
+            },
+            {
+              "id": "q15b",
+              "text": "محمد صلاح"
+            },
+            {
+              "id": "q15c",
+              "text": "كريستيانو رونالدو"
+            },
+            {
+              "id": "q15d",
+              "text": "ليونيل ميسي"
+            }
+          ],
+          "correctOptionId": "q15c"
+        },
+        "difficulty": "EASY",
+        "explanation": "اللعبة عملت كده مع ناس مشهورة كتير، منهم جاستن بيبر اللي شخصيته اسمها «جي بيبس»."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "الضرب جاي عليك من كل ناحية في «فري فاير» ورميت «جلو وول». هيطلع لك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "سلم تطلع عليه"
+            },
+            {
+              "id": "q16b",
+              "text": "دخان يعميهم"
+            },
+            {
+              "id": "q16c",
+              "text": "شنطة دم"
+            },
+            {
+              "id": "q16d",
+              "text": "ساتر تستخبى وراه"
+            }
+          ],
+          "correctOptionId": "q16d"
+        },
+        "difficulty": "EASY",
+        "explanation": "هي قنبلة في الأصل، بس بدل ما تفرقع بتبني لك حماية في ثانية."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "«ألوك» في «فري فاير» مش شخصية متألفة، ده فنان حقيقي. بيشتغل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "دي جي"
+            },
+            {
+              "id": "q17b",
+              "text": "ملاكم"
+            },
+            {
+              "id": "q17c",
+              "text": "رسام"
+            },
+            {
+              "id": "q17d",
+              "text": "ساحر"
+            }
+          ],
+          "correctOptionId": "q17a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "التعاون ده كان سنة 2019، وفتح باب شخصيات مشاهير تانية في اللعبة."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "أنهي خريطة من دول لو حد قال لك إنها في «فري فاير» يبقى بيلعب لعبة تانية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "ميرامار"
+            },
+            {
+              "id": "q18b",
+              "text": "كالاهاري"
+            },
+            {
+              "id": "q18c",
+              "text": "برمودا"
+            },
+            {
+              "id": "q18d",
+              "text": "بورجاتوري"
+            }
+          ],
+          "correctOptionId": "q18a"
+        },
+        "difficulty": "HARD",
+        "explanation": "«ميرامار» صحرا «ببجي». «فري فاير» عندها كمان «ألباين» و«نيكستيرا»."
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك خرج في الباتل رويال بتاع «كول أوف ديوتي موبايل». تجري تلمّ منه إيه عشان ترجّعه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "آخر سلاح كان معاه"
+            },
+            {
+              "id": "q19b",
+              "text": "اللاسلكي اللي في إيده"
+            },
+            {
+              "id": "q19c",
+              "text": "الخوذة اللي على راسه"
+            },
+            {
+              "id": "q19d",
+              "text": "السلسلة اللي عليها اسمه"
+            }
+          ],
+          "correctOptionId": "q19d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "دي «الدوج تاج» زي بتاعة العساكر، ولازم تلحق تاخدها قبل ما الوقت يخلص."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "في طيارة «كول أوف ديوتي موبايل»، اللعبة بتختار واحد من السكواد «جامب ليدر». شغلته إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "يوزّع الدم"
+            },
+            {
+              "id": "q20b",
+              "text": "يحدد ننط فين"
+            },
+            {
+              "id": "q20c",
+              "text": "يختار الأسلحة"
+            },
+            {
+              "id": "q20d",
+              "text": "يسوق الطيارة"
+            }
+          ],
+          "correctOptionId": "q20b"
+        },
+        "difficulty": "EASY",
+        "explanation": "تقدر تسيب الفريق وتنط لوحدك لو مش واثق في ذوقه."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "«كول أوف ديوتي» سلسلة أمريكاني، بس نسخة الموبايل عملها استوديو من أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "اليابان"
+            },
+            {
+              "id": "q21b",
+              "text": "كوريا الجنوبية"
+            },
+            {
+              "id": "q21c",
+              "text": "فنلندا"
+            },
+            {
+              "id": "q21d",
+              "text": "الصين"
+            }
+          ],
+          "correctOptionId": "q21d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "استوديو «تيمي» التابع لتنسنت، نفس اللي عمل «أونر أوف كينجز»."
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "هيكل عظمي صغير شايل قنبلة وبيجري في «كلاش أوف كلانس». رايح يفجّر إيه بالذات؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "بيت العمال"
+            },
+            {
+              "id": "q22b",
+              "text": "مخازن الدهب"
+            },
+            {
+              "id": "q22c",
+              "text": "المدافع"
+            },
+            {
+              "id": "q22d",
+              "text": "الأسوار"
+            }
+          ],
+          "correctOptionId": "q22d"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسمه «وول بريكر». وقرايبه الهياكل العظمية هم اللي سايقين البالون كمان."
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "في حرب الكلانات وقّعت قاعة المدينة ودمّرت 70% من القرية، والوقت خلص. تاخد كام نجمة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "1"
+            },
+            {
+              "id": "q23b",
+              "text": "3"
+            },
+            {
+              "id": "q23c",
+              "text": "2"
+            },
+            {
+              "id": "q23d",
+              "text": "0"
+            }
+          ],
+          "correctOptionId": "q23c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نجمة للنص، ونجمة لقاعة المدينة، والتالتة لما ما يفضلش حاجة واقفة."
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "إعلان «كلاش أوف كلانس» في السوبر بول 2015 كان فيه ممثل بيقلّد دوره في فيلم «Taken» بهزار. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "كيانو ريفز"
+            },
+            {
+              "id": "q24b",
+              "text": "ليام نيسون"
+            },
+            {
+              "id": "q24c",
+              "text": "جيسون ستاثام"
+            },
+            {
+              "id": "q24d",
+              "text": "بروس ويليس"
+            }
+          ],
+          "correctOptionId": "q24b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مستخدمين يوتيوب اختاروه تاني أحسن إعلان في السوبر بول السنة دي."
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "مايو 2024، «كلاش أوف كلانس» دخّلت لاعب كورة حقيقي جوه اللعبة. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "هاري كين"
+            },
+            {
+              "id": "q25b",
+              "text": "مبابي"
+            },
+            {
+              "id": "q25c",
+              "text": "هالاند"
+            },
+            {
+              "id": "q25d",
+              "text": "ليفاندوفسكي"
+            }
+          ],
+          "correctOptionId": "q25c"
+        },
+        "difficulty": "EASY",
+        "explanation": "نزل معاه جنود بلبس كورة وتعويذة لفترة محدودة، والشركة قالت إنه أصلًا بيلعبها."
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "خصمك في «كلاش رويال» رمى جيش هياكل عظمية حوالين العملاق بتاعك. مين يمسحهم بلفّة واحدة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "الفالكيري"
+            },
+            {
+              "id": "q26b",
+              "text": "ميني بيكا"
+            },
+            {
+              "id": "q26c",
+              "text": "الفارس"
+            },
+            {
+              "id": "q26d",
+              "text": "المسكتيرة"
+            }
+          ],
+          "correctOptionId": "q26a"
+        },
+        "difficulty": "EASY",
+        "explanation": "بتلف بالبلطة 360 درجة، فكل ما الزحمة تزيد حواليها تنبسط أكتر."
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "بالون جاي على برجك في «كلاش رويال». أنهي كارت من دول هيقف يتفرّج عليه ومش هيعمل حاجة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "بيكا"
+            },
+            {
+              "id": "q27b",
+              "text": "الساحر"
+            },
+            {
+              "id": "q27c",
+              "text": "الرماة"
+            },
+            {
+              "id": "q27d",
+              "text": "المسكتيرة"
+            }
+          ],
+          "correctOptionId": "q27a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بيكا بتضرب اللي على الأرض بس، عشان كده البالون من فوقها عايش حياته."
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "كوبريهات «كلاش رويال» زحمة. مين من دول مش محتاجها وبينط النهر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "الفالكيري"
+            },
+            {
+              "id": "q28b",
+              "text": "الساحر"
+            },
+            {
+              "id": "q28c",
+              "text": "الهوج رايدر"
+            },
+            {
+              "id": "q28d",
+              "text": "العملاق"
+            }
+          ],
+          "correctOptionId": "q28c"
+        },
+        "difficulty": "EASY",
+        "explanation": "وكمان بيطنّش أي جندي في سكته، لأنه بيضرب المباني بس."
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "في طور «جيم جراب» في «براول ستارز» فريقك لمّ 10 جواهر. تعمل إيه عشان تكسب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "توصّلها لخزنة الفريق التاني"
+            },
+            {
+              "id": "q29b",
+              "text": "ترميها في الجون قبل الخصم"
+            },
+            {
+              "id": "q29c",
+              "text": "تحافظ عليها لحد ما العد يخلص"
+            },
+            {
+              "id": "q29d",
+              "text": "تفضل تلمّ لحد ما توصل 50"
+            }
+          ],
+          "correctOptionId": "q29c"
+        },
+        "difficulty": "EASY",
+        "explanation": "العد 15 ثانية بس، ودي أطول 15 ثانية في حياة أي حد شايل الجواهر."
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "طور «هيست» في «براول ستارز»: بتكسب لما تدمّر إيه عند الفريق التاني؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "الخزنة"
+            },
+            {
+              "id": "q30b",
+              "text": "العربية"
+            },
+            {
+              "id": "q30c",
+              "text": "البوابة"
+            },
+            {
+              "id": "q30d",
+              "text": "البرج"
+            }
+          ],
+          "correctOptionId": "q30a"
+        },
+        "difficulty": "EASY",
+        "explanation": "كل فريق 3 لاعيبة، ولازم تهاجم من غير ما تسيب خزنتك لوحدها."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "«براول ستارز» قعدت في التجربة حوالي سنة ونص واتغيّرت كلها. في الأول كنت بتمشّي البطل إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "تميّل الموبايل يمين وشمال"
+            },
+            {
+              "id": "q31b",
+              "text": "تدوس على المكان في الشاشة"
+            },
+            {
+              "id": "q31c",
+              "text": "تهز الموبايل"
+            },
+            {
+              "id": "q31d",
+              "text": "تتكلم في المايك"
+            }
+          ],
+          "correctOptionId": "q31b"
+        },
+        "difficulty": "HARD",
+        "explanation": "وكانت بتتلعب والموبايل بالطول، وبعدها اتقلبت بالعرض وجه لها عصاية التحكم."
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "في «شوداون» بتاع «براول ستارز» بتكسّر الصناديق عشان تلمّ مكعبات. المكعب بيزوّد لك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "السرعة والقفز"
+            },
+            {
+              "id": "q32b",
+              "text": "المدى والرؤية"
+            },
+            {
+              "id": "q32c",
+              "text": "الدم وقوة الضرب"
+            },
+            {
+              "id": "q32d",
+              "text": "الوقت والجواهر"
+            }
+          ],
+          "correctOptionId": "q32c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الطور ده باتل رويال على الضيق: خريطة صغيرة، وآخر واحد واقف يكسب."
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "«سوبرسيل» بتاعة «كلاش أوف كلانس» معروفة إنها بتحتفل مع الموظفين في موقف غريب. إمتى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "لما موظف يستقيل"
+            },
+            {
+              "id": "q33b",
+              "text": "لما السيرفر يقع"
+            },
+            {
+              "id": "q33c",
+              "text": "لما منافس ينزّل لعبة"
+            },
+            {
+              "id": "q33d",
+              "text": "لما لعبة تفشل وتتلغي"
+            }
+          ],
+          "correctOptionId": "q33d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفكرة إنهم يحتفلوا باللي اتعلموه، وفي ألعاب اتقفلت بعد شهور شغل."
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "من نفس شركة «كلاش أوف كلانس»، بس من غير ولا حرب، بتزرع وتأكّل المواشي. اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "هاي داي"
+            },
+            {
+              "id": "q34b",
+              "text": "جاردن سكيبس"
+            },
+            {
+              "id": "q34c",
+              "text": "فارم فيل"
+            },
+            {
+              "id": "q34d",
+              "text": "بوم بيتش"
+            }
+          ],
+          "correctOptionId": "q34a"
+        },
+        "difficulty": "EASY",
+        "explanation": "نزلت في يونيو 2012، قبل «كلاش أوف كلانس» نفسها بحوالي ست أسابيع."
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "كلهم ألعاب فنلندية، بس واحدة منهم مش من «سوبرسيل». أنهي واحدة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "بوم بيتش"
+            },
+            {
+              "id": "q35b",
+              "text": "هاي داي"
+            },
+            {
+              "id": "q35c",
+              "text": "أنجري بيردز"
+            },
+            {
+              "id": "q35d",
+              "text": "كلاش رويال"
+            }
+          ],
+          "correctOptionId": "q35c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "دي من «روفيو». والبلد الصغيرة دي طالع منها كمان لعبة «سنيك» بتاعة نوكيا."
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل ما «كاندي كراش ساجا» تاكل وقتنا على الموبايل، الناس لعبتها الأول فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "ماسنجر ياهو"
+            },
+            {
+              "id": "q36b",
+              "text": "يوتيوب"
+            },
+            {
+              "id": "q36c",
+              "text": "بلاي ستيشن"
+            },
+            {
+              "id": "q36d",
+              "text": "فيسبوك"
+            }
+          ],
+          "correctOptionId": "q36d"
+        },
+        "difficulty": "EASY",
+        "explanation": "نزلت هناك في أبريل 2012 بـ65 مرحلة بس، ونسخة الموبايل جت بعدها."
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "خلّصت الأرواح في «كاندي كراش» ومش عايز تشحت من حد. الروح الواحدة بترجع لوحدها بعد قد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "5 دقايق"
+            },
+            {
+              "id": "q37b",
+              "text": "نص ساعة"
+            },
+            {
+              "id": "q37c",
+              "text": "يوم كامل"
+            },
+            {
+              "id": "q37d",
+              "text": "3 ساعات"
+            }
+          ],
+          "correctOptionId": "q37b"
+        },
+        "difficulty": "EASY",
+        "explanation": "بتبدأ بـ5 أرواح، يعني لو خلّصتهم كلهم قدامك ساعتين ونص عشان يرجعوا."
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "خبطت في قطر «صب واي سيرفرز» وإنت راكب الهوفر بورد. إيه اللي بيحصل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "المفتش يمسكك"
+            },
+            {
+              "id": "q38b",
+              "text": "تكمّل جري عادي"
+            },
+            {
+              "id": "q38c",
+              "text": "تخسر نص العملات"
+            },
+            {
+              "id": "q38d",
+              "text": "ترجع لأول المحطة"
+            }
+          ],
+          "correctOptionId": "q38b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الهوفر بورد بيحميك حوالي 30 ثانية، وبيطلع لك بدوستين ورا بعض."
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "مارس 2018، لعبة بقت أول لعبة تعدّي مليار تحميل على جوجل بلاي. أنهي واحدة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "كلاش أوف كلانس"
+            },
+            {
+              "id": "q39b",
+              "text": "كاندي كراش"
+            },
+            {
+              "id": "q39c",
+              "text": "تمبل رن 2"
+            },
+            {
+              "id": "q39d",
+              "text": "صب واي سيرفرز"
+            }
+          ],
+          "correctOptionId": "q39d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وبعدها بشهرين أعلنوا إنها عدّت 2 مليار على كل الأجهزة."
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "«تمبل رن» اللي جرينا بيها كلنا، مين اللي صمّمها وبرمجها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "أب وابنه"
+            },
+            {
+              "id": "q40b",
+              "text": "تلات طلبة جامعة"
+            },
+            {
+              "id": "q40c",
+              "text": "أخين توأم"
+            },
+            {
+              "id": "q40d",
+              "text": "راجل ومراته"
+            }
+          ],
+          "correctOptionId": "q40d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "خلّصوها في 4 شهور، بعد لعبة قبلها ما جابتش فلوس."
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "أول تجربة لـ«تمبل رن» كانت الدنيا كلها بتلف حوالين اللاعب. اتلغت ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "كانت سهلة زيادة"
+            },
+            {
+              "id": "q41b",
+              "text": "الصوت كان بيسبق الصورة"
+            },
+            {
+              "id": "q41c",
+              "text": "كانت شبه لعبة تانية"
+            },
+            {
+              "id": "q41d",
+              "text": "كانت بتدوّخ الناس"
+            }
+          ],
+          "correctOptionId": "q41d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الحل كان إن اللفّات تبقى 90 درجة بس، والكاميرا تثبت ورا ضهر البطل."
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "العصافير في «أنجري بيردز» مش عصبية من فراغ. الخنازير عملت لها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "حبست الفراخ"
+            },
+            {
+              "id": "q42b",
+              "text": "سرقت البيض"
+            },
+            {
+              "id": "q42c",
+              "text": "أكلت الأكل"
+            },
+            {
+              "id": "q42d",
+              "text": "هدّت العش"
+            }
+          ],
+          "correctOptionId": "q42b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ولو بصيت كويس هتلاقي العصافير ما بتعرفش تطير، عشان كده محتاجة النبلة."
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "«أنجري بيردز» كسّرت الدنيا، بس الشركة ما نجحتش من أول مرة. كانت عاملة كام لعبة قبلها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "51"
+            },
+            {
+              "id": "q43b",
+              "text": "9"
+            },
+            {
+              "id": "q43c",
+              "text": "3"
+            },
+            {
+              "id": "q43d",
+              "text": "120"
+            }
+          ],
+          "correctOptionId": "q43a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كل دول كانوا شغل لحساب شركات تانية، لحد ما قرروا يعملوا حاجة باسمهم."
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "نبلة «أنجري بيردز» كانت أول فكرة، ورموها وجرّبوا مرجيحة وبعدين رجعوا لها. رموها ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "خافوا الأطفال يقلدوها"
+            },
+            {
+              "id": "q44b",
+              "text": "لعبة تانية سجّلتها"
+            },
+            {
+              "id": "q44c",
+              "text": "كانت بتكسر الشاشة"
+            },
+            {
+              "id": "q44d",
+              "text": "قالوا فكرة واضحة زيادة"
+            }
+          ],
+          "correctOptionId": "q44d"
+        },
+        "difficulty": "HARD",
+        "explanation": "رجعوا لها لنفس السبب: أي حد بيشوفها بيفهم يعمل إيه من غير شرح."
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "«فلابي بيرد» كانت بتكسّب صاحبها 50 ألف دولار في اليوم، وشالها بإيده. قال ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "ضميره وجعه من إدمان الناس"
+            },
+            {
+              "id": "q45b",
+              "text": "حد هكّر حسابه"
+            },
+            {
+              "id": "q45c",
+              "text": "زهق من تصليح الأعطال"
+            },
+            {
+              "id": "q45d",
+              "text": "جاله عرض من شركة أكبر"
+            }
+          ],
+          "correctOptionId": "q45a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "واللعبة كلها أصلًا خدت منه يومين تلاتة، وعصفورتها كانت معمولة للعبة قبلها اتلغت."
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "«فلابي بيرد» اتشالت من المتاجر فبراير 2014. ناس فتحت مزاد على إيباي تبيع إيه بآلاف الدولارات؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "موبايلات عليها اللعبة"
+            },
+            {
+              "id": "q46b",
+              "text": "توقيع المصمم"
+            },
+            {
+              "id": "q46c",
+              "text": "دمى العصفورة"
+            },
+            {
+              "id": "q46d",
+              "text": "كود اللعبة"
+            }
+          ],
+          "correctOptionId": "q46a"
+        },
+        "difficulty": "EASY",
+        "explanation": "إيباي شال الإعلانات، لأن الموبايل لازم يترجّع لحالة المصنع قبل ما يتباع."
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "نطّة العصفورة في «فلابي بيرد» مش جاية من الطيور خالص. المصمم خدها من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "تنطيط كورة بينج بونج"
+            },
+            {
+              "id": "q47b",
+              "text": "نطّة ضفدعة"
+            },
+            {
+              "id": "q47c",
+              "text": "بالونة بتفسّي"
+            },
+            {
+              "id": "q47d",
+              "text": "مشية بطريق"
+            }
+          ],
+          "correctOptionId": "q47a"
+        },
+        "difficulty": "HARD",
+        "explanation": "تمسك المضرب وتحاول الكورة ما تقعش أطول وقت. نفس الغيظ بالظبط."
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "سرحت في «فروت نينجا» كلاسيك ووقعت منك 3 فاكهات من غير تقطيع. يحصل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "تنزل قنبلة كبيرة"
+            },
+            {
+              "id": "q48b",
+              "text": "السيف يتغيّر"
+            },
+            {
+              "id": "q48c",
+              "text": "تخسر 50 نقطة"
+            },
+            {
+              "id": "q48d",
+              "text": "اللعبة تخلص"
+            }
+          ],
+          "correctOptionId": "q48d"
+        },
+        "difficulty": "EASY",
+        "explanation": "بس كل ما توصل لـ100 نقطة ومضاعفاتها، بترجع لك فرصة من اللي ضاعوا."
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "فاكهة واحدة في «فروت نينجا» بتقف قدامك وتقعد تقطّع فيها مرة ورا مرة. أنهي فاكهة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "الرمان"
+            },
+            {
+              "id": "q49b",
+              "text": "الأناناس"
+            },
+            {
+              "id": "q49c",
+              "text": "البطيخ"
+            },
+            {
+              "id": "q49d",
+              "text": "جوز الهند"
+            }
+          ],
+          "correctOptionId": "q49a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في طور الأركيد بتطلع لك مضمونة في آخر الجيم، فسيب صوابعك جاهزة."
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "متهم في «أمونج أس» وعايز تبرّأ نفسك قدام واحد. أنهي مهمة تعملها وهو بيتفرّج؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "تمرير الكارت"
+            },
+            {
+              "id": "q50b",
+              "text": "الفحص في العيادة"
+            },
+            {
+              "id": "q50c",
+              "text": "توصيل الأسلاك"
+            },
+            {
+              "id": "q50d",
+              "text": "تنزيل الملفات"
+            }
+          ],
+          "correctOptionId": "q50b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الجهاز بيعمل حركة الناس كلها تشوفها، والإمبوستر ما يقدرش يعملها."
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "«أمونج أس» في الأول كانت من غير ولا صوت، وده كان مقصود. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "عشان تتلعب في الفصل"
+            },
+            {
+              "id": "q51b",
+              "text": "عشان الموسيقى كانت غالية"
+            },
+            {
+              "id": "q51c",
+              "text": "عشان حجمها يبقى أصغر"
+            },
+            {
+              "id": "q51d",
+              "text": "عشان الصوت ما يفضحش القاتل"
+            }
+          ],
+          "correctOptionId": "q51d"
+        },
+        "difficulty": "HARD",
+        "explanation": "كانت معمولة لناس قاعدة في أوضة واحدة، فأي صوت من موبايلك هيكشفك."
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "«أمونج أس» بعد ما نزلت سنة 2018 كانت شبه مهجورة. كام واحد تقريبًا كان بيلعبها في نفس الوقت؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "400 ألف"
+            },
+            {
+              "id": "q52b",
+              "text": "40 ألف"
+            },
+            {
+              "id": "q52c",
+              "text": "4 آلاف"
+            },
+            {
+              "id": "q52d",
+              "text": "40"
+            }
+          ],
+          "correctOptionId": "q52d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الشركة قالت إنها وحشة جدًا في التسويق. وفي 2020 اليوتيوبرز عملوا اللازم."
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "زومبي وصل لآخر الجنينة في «بلانتس ضد زومبيز» ومفيش نبات في الصف. مين ينقذك مرة واحدة بس؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "ماكينة قص النجيلة"
+            },
+            {
+              "id": "q53b",
+              "text": "الجار"
+            },
+            {
+              "id": "q53c",
+              "text": "الكلب"
+            },
+            {
+              "id": "q53d",
+              "text": "الرشاش بتاع الميّه"
+            }
+          ],
+          "correctOptionId": "q53a"
+        },
+        "difficulty": "EASY",
+        "explanation": "بتمسح الصف كله وتمشي وما ترجعش. وعند حمام السباحة بدالها منضّف حمامات."
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "«بلانتس ضد زومبيز» ما كانتش زومبي في الأول. النباتات كانت هتحارب مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "لصوص"
+            },
+            {
+              "id": "q54b",
+              "text": "كائنات فضائية"
+            },
+            {
+              "id": "q54c",
+              "text": "روبوتات"
+            },
+            {
+              "id": "q54d",
+              "text": "حشرات"
+            }
+          ],
+          "correctOptionId": "q54b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المصمم رسم زومبي بالصدفة وعجبه جدًا، فغيّر اللعبة كلها عشانه."
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "الوحش الأخضر الصغير «أوم نوم» مستنيك تقطع الحبل صح. عايز ياكل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "سمك"
+            },
+            {
+              "id": "q55b",
+              "text": "تفاح"
+            },
+            {
+              "id": "q55c",
+              "text": "حلوى"
+            },
+            {
+              "id": "q55d",
+              "text": "جبنة"
+            }
+          ],
+          "correctOptionId": "q55c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الحكاية بدأت بلعبة واحدة سنة 2010، وبقى له بعدها مسلسل كرتون."
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "«بو» الكائن البني اللي كنا بنأكّله ونحمّيه على الموبايل، مصمّمه من أنهي بلد عربي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "تونس"
+            },
+            {
+              "id": "q56b",
+              "text": "لبنان"
+            },
+            {
+              "id": "q56c",
+              "text": "الإمارات"
+            },
+            {
+              "id": "q56d",
+              "text": "الأردن"
+            }
+          ],
+          "correctOptionId": "q56b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه بول سلامة. والفكرة قريبة من «تماجوتشي» الياباني بتاع التسعينات."
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "شكل «توم القط المتكلم» ما اترسمش مخصوص للعبة، ده مجسّم جاهز اتشرى من موقع. بكام تقريبًا؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "20 ألف دولار"
+            },
+            {
+              "id": "q57b",
+              "text": "أقل من 100 دولار"
+            },
+            {
+              "id": "q57c",
+              "text": "100 ألف دولار"
+            },
+            {
+              "id": "q57d",
+              "text": "5 آلاف دولار"
+            }
+          ],
+          "correctOptionId": "q57b"
+        },
+        "difficulty": "HARD",
+        "explanation": "التطبيق نزل سنة 2010، والسلسلة عدّت بعد كده 18 مليار تحميل."
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "الكلب «بن» صاحب توم المتكلم نكدي وبيزهق منك بسرعة. شغلته إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "مذيع أخبار"
+            },
+            {
+              "id": "q58b",
+              "text": "ظابط شرطة"
+            },
+            {
+              "id": "q58c",
+              "text": "طباخ"
+            },
+            {
+              "id": "q58d",
+              "text": "أستاذ كيميا"
+            }
+          ],
+          "correctOptionId": "q58d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ولما بيفوق من النكد بيقعد يخترع حاجات ويلعب في أي حاجة فيها علوم."
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "«أجار دوت آي أو» كلها دواير بتاكل بعض. كلمة «أجار» نفسها جاية منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "كلمة «جعان» بالبرتغالي"
+            },
+            {
+              "id": "q59b",
+              "text": "عملة أثرية في الهند"
+            },
+            {
+              "id": "q59c",
+              "text": "نوع سمك مفترس"
+            },
+            {
+              "id": "q59d",
+              "text": "مادة بيربّوا عليها البكتيريا"
+            }
+          ],
+          "correctOptionId": "q59d"
+        },
+        "difficulty": "HARD",
+        "explanation": "عشان كده الخريطة طبق معمل. واللي عملها برازيلي كان عنده 19 سنة."
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "راس دودتك خبطت في جسم دودة أصغر منك بكتير في «سليذر». مين يطلع من اللعبة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "إنتوا الاتنين"
+            },
+            {
+              "id": "q60b",
+              "text": "هي"
+            },
+            {
+              "id": "q60c",
+              "text": "ولا واحد"
+            },
+            {
+              "id": "q60d",
+              "text": "إنت"
+            }
+          ],
+          "correctOptionId": "q60d"
+        },
+        "difficulty": "EASY",
+        "explanation": "وتتحوّل لحبوب منوّرة على الأرض، والدودة الصغيرة تتعشّى بيك."
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "فرخة «كروسي رود» بتعدّي الشارع من غير ما تقول ليه. الفكرة كلها جاية من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "نكتة إنجليزي مشهورة"
+            },
+            {
+              "id": "q61b",
+              "text": "فيلم كرتون قديم"
+            },
+            {
+              "id": "q61c",
+              "text": "حادثة في أستراليا"
+            },
+            {
+              "id": "q61d",
+              "text": "إعلان مطعم فراخ"
+            }
+          ],
+          "correctOptionId": "q61a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "النكتة بتسأل: الفرخة عدّت الشارع ليه؟ والرد: عشان تروح الناحية التانية!"
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "«سوامبي» التمساح قاعد في مواسير المجاري وإنت بتحفر له عشان الميّه توصل. عايزها ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "ياخد دش"
+            },
+            {
+              "id": "q62b",
+              "text": "يسقي زرع"
+            },
+            {
+              "id": "q62c",
+              "text": "يغسل هدومه"
+            },
+            {
+              "id": "q62d",
+              "text": "يربّي سمك"
+            }
+          ],
+          "correctOptionId": "q62a"
+        },
+        "difficulty": "EASY",
+        "explanation": "عكس كل التماسيح: بيكره الوساخة. وتمساح تاني غلس بيقطع عنه الميّه."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "المقص في «ماينكرافت» بنقص بيه صوف الخرفان. بس الفكرة الأولى كانت نستعمله في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "نقطع لجام الحصان"
+            },
+            {
+              "id": "q63b",
+              "text": "نحلق للقرويين"
+            },
+            {
+              "id": "q63c",
+              "text": "نبطّل مفعول التي إن تي"
+            },
+            {
+              "id": "q63d",
+              "text": "نفتح الصناديق المقفولة"
+            }
+          ],
+          "correctOptionId": "q63c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الفكرة اتلغت قبل ما تنزل، وواحد من المطورين لمّح للمقص الأول بكلام متشفّر بالسويدي."
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "في «ماينكرافت» شلت البلوك اللي تحت، واللي فوقه وقع على دماغك. اللي فوق كان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "إزاز"
+            },
+            {
+              "id": "q64b",
+              "text": "خشب"
+            },
+            {
+              "id": "q64c",
+              "text": "رمل"
+            },
+            {
+              "id": "q64d",
+              "text": "حجر"
+            }
+          ],
+          "correctOptionId": "q64c"
+        },
+        "difficulty": "EASY",
+        "explanation": "أغلب البلوكات بتفضل واقفة في الهوا عادي، بس الرمل بيمشي عليه قانون الجاذبية."
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "تُهت في «ماينكرافت» وطلّعت البوصلة. الإبرة بتشاور على فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "أقرب قرية"
+            },
+            {
+              "id": "q65b",
+              "text": "آخر سرير نمت فيه"
+            },
+            {
+              "id": "q65c",
+              "text": "المكان اللي بدأ منه العالم"
+            },
+            {
+              "id": "q65d",
+              "text": "الشمال زي الحقيقة"
+            }
+          ],
+          "correctOptionId": "q65c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ولو دخلت بيها النيذر هتفضل تلف حوالين نفسها، ومش هتنفعك بحاجة."
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "عشان تعمل مشغّل أسطوانات في «ماينكرافت» محتاج خشب وحاجة غالية في النص. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "سبيكة دهب"
+            },
+            {
+              "id": "q66b",
+              "text": "ألماظة"
+            },
+            {
+              "id": "q66c",
+              "text": "لؤلؤة إندر"
+            },
+            {
+              "id": "q66d",
+              "text": "زمردة"
+            }
+          ],
+          "correctOptionId": "q66b"
+        },
+        "difficulty": "HARD",
+        "explanation": "تحية لفونوغراف إديسون، اللي إبرته كانت بطرف ألماظ."
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "جاك بلاك في فيلم «ماينكرافت» عمل دور مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "الكريبر"
+            },
+            {
+              "id": "q67b",
+              "text": "ستيف"
+            },
+            {
+              "id": "q67c",
+              "text": "نوتش"
+            },
+            {
+              "id": "q67d",
+              "text": "القروي"
+            }
+          ],
+          "correctOptionId": "q67b"
+        },
+        "difficulty": "EASY",
+        "explanation": "أغنيته في الفيلم عن الفراخ بالحمم بقت أقصر أغنية تدخل التوب 40 في بريطانيا."
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "«2b2t» أقدم سيرفر «ماينكرافت» من نوع «الفوضى». إيه اللي مخلّيه مختلف عن أي سيرفر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "مفيش وحوش خالص"
+            },
+            {
+              "id": "q68b",
+              "text": "كله ضلمة"
+            },
+            {
+              "id": "q68c",
+              "text": "ممنوع البناء"
+            },
+            {
+              "id": "q68d",
+              "text": "تقريبًا مفيش قوانين"
+            }
+          ],
+          "correctOptionId": "q68d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شغّال من 2010، واللاعبين القدام خرّبوا مكان البداية عشان أي حد جديد ما يعرفش يخرج منه."
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "كلمة «روبلوكس» كلمتين مدموجين في بعض. «بلوكس» يعني مكعبات، و«رو» جاية من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "رود"
+            },
+            {
+              "id": "q69b",
+              "text": "رويال"
+            },
+            {
+              "id": "q69c",
+              "text": "روبوت"
+            },
+            {
+              "id": "q69d",
+              "text": "روكيت"
+            }
+          ],
+          "correctOptionId": "q69c"
+        },
+        "difficulty": "EASY",
+        "explanation": "والاسم ده جه بعد كذا تجربة: «إي بلوكس» و«جو بلوكس» و«داينا بلوكس»."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "صوت «أووف» بتاع «روبلوكس» اتشال سنة 2022 بسبب خناقة حقوق، ورجع في 2025. أصله جاي منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "واحد من الموظفين"
+            },
+            {
+              "id": "q70b",
+              "text": "فيلم كوميدي"
+            },
+            {
+              "id": "q70c",
+              "text": "برنامج أطفال"
+            },
+            {
+              "id": "q70d",
+              "text": "لعبة تانية قديمة"
+            }
+          ],
+          "correctOptionId": "q70d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الصوت اتعمل للعبة «ميسايا» سنة 2000، قبل «روبلوكس» نفسها بسنين."
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل «روبلوكس»، صاحبها كان عامل برنامج للمدارس، والعيال سابت الدرس وقعدت تلعب بيه. كان بيعلّم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "إملا"
+            },
+            {
+              "id": "q71b",
+              "text": "موسيقى"
+            },
+            {
+              "id": "q71c",
+              "text": "فيزيا"
+            },
+            {
+              "id": "q71d",
+              "text": "جغرافيا"
+            }
+          ],
+          "correctOptionId": "q71c"
+        },
+        "difficulty": "HARD",
+        "explanation": "اسمه «إنتراكتيف فيزيكس»، ومنه جت فكرة إن الناس تبني عالمها بنفسها."
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "«جرو أ جاردن» اللي قلبت «روبلوكس» في 2025: قفلت اللعبة ونمت. الزرع هيحصل له إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "يتسرق كله"
+            },
+            {
+              "id": "q72b",
+              "text": "يدبل"
+            },
+            {
+              "id": "q72c",
+              "text": "يقف مكانه"
+            },
+            {
+              "id": "q72d",
+              "text": "يفضل يكبر"
+            }
+          ],
+          "correctOptionId": "q72d"
+        },
+        "difficulty": "EASY",
+        "explanation": "عشان كده الناس بتصحى من النوم تبص على الجنينة قبل ما تغسل وشها."
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "النسخة الأولى من «جرو أ جاردن» على «روبلوكس» عملها ولد عنده 16 سنة. خدت منه قد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "سنة"
+            },
+            {
+              "id": "q73b",
+              "text": "3 أيام"
+            },
+            {
+              "id": "q73c",
+              "text": "3 شهور"
+            },
+            {
+              "id": "q73d",
+              "text": "3 سنين"
+            }
+          ],
+          "correctOptionId": "q73b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في أغسطس 2025 وصل اللي بيلعبوها في نفس اللحظة لأكتر من 22 مليون."
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "جمهور منطقتنا فضل يطلب ناديه في «فيفا موبايل» لحد ما ضافوه في نسخة 2020. أنهي نادي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "الترجي التونسي"
+            },
+            {
+              "id": "q74b",
+              "text": "الوداد المغربي"
+            },
+            {
+              "id": "q74c",
+              "text": "الأهلي المصري"
+            },
+            {
+              "id": "q74d",
+              "text": "العين الإماراتي"
+            }
+          ],
+          "correctOptionId": "q74d"
+        },
+        "difficulty": "HARD",
+        "explanation": "في نفس النسخة دخل كمان الدوري الهندي كله لأول مرة."
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "«بوكا جونيورز» ظهر في «فيفا موبايل 19» باسم «بوينس آيرس إف سي». ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "غلطة في الترجمة"
+            },
+            {
+              "id": "q75b",
+              "text": "كان ماضي مع كونامي"
+            },
+            {
+              "id": "q75c",
+              "text": "كان نازل درجة تانية"
+            },
+            {
+              "id": "q75d",
+              "text": "غيّر اسمه فعلًا"
+            }
+          ],
+          "correctOptionId": "q75b"
+        },
+        "difficulty": "HARD",
+        "explanation": "نفس الحكاية حصلت مع «كولو كولو» بتاع تشيلي، ظهر باسم تاني خالص."
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "«إي فوتبول» أول ما نزلت على ستيم في 2021 خدت لقب محرج بعد يوم واحد. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "أقصر لعبة عمرًا"
+            },
+            {
+              "id": "q76b",
+              "text": "أسوأ لعبة تقييمًا"
+            },
+            {
+              "id": "q76c",
+              "text": "أكبر لعبة حجمًا"
+            },
+            {
+              "id": "q76d",
+              "text": "أغلى لعبة كورة"
+            }
+          ],
+          "correctOptionId": "q76b"
+        },
+        "difficulty": "EASY",
+        "explanation": "92% من الآراء كانت سلبية، ووشوش اللاعيبة كانت مسخرة، وكونامي اعتذرت."
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "سلسلة «بيس» اللي كبرنا عليها، اليابانيين كانوا بيقولوا لها اسم تاني. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "وينينج إيليفن"
+            },
+            {
+              "id": "q77b",
+              "text": "كابتن تسوباسا"
+            },
+            {
+              "id": "q77c",
+              "text": "فيرتشوا سترايكر"
+            },
+            {
+              "id": "q77d",
+              "text": "سينسيبل سوكر"
+            }
+          ],
+          "correctOptionId": "q77a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الاسم معناه «الحداشر الكسبانين»، والسلسلة كلها من كونامي."
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "في سلسلة «أسفلت» فيه طريقة لعب اسمها «تاتش درايف». العربية بتعمل إيه لوحدها فيها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "تسوق وتدوس بنزين"
+            },
+            {
+              "id": "q78b",
+              "text": "تفرمل وتركن"
+            },
+            {
+              "id": "q78c",
+              "text": "تختار الأغاني"
+            },
+            {
+              "id": "q78d",
+              "text": "تصلّح نفسها"
+            }
+          ],
+          "correctOptionId": "q78a"
+        },
+        "difficulty": "EASY",
+        "explanation": "إنت عليك الطريق اللي تدخله والنيترو والفرملة. يعني نص سواق."
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "«أسفلت 8» عايزك تطلع المطبّ المعووج بأقصى سرعة. الهدف إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "تزوّغ من الشرطة"
+            },
+            {
+              "id": "q79b",
+              "text": "تغيّر الكاوتش"
+            },
+            {
+              "id": "q79c",
+              "text": "تفرمل بسرعة"
+            },
+            {
+              "id": "q79d",
+              "text": "تتشقلب في الهوا"
+            }
+          ],
+          "correctOptionId": "q79d"
+        },
+        "difficulty": "EASY",
+        "explanation": "كل ما تفضل في الهوا أكتر تاخد نيترو أكتر، عكس أي نصيحة سواقة في الدنيا."
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "سباق «سي إس آر ريسنج» مفيهوش دركسيون ولا فرامل. أمال بتعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "تنفخ في المايك"
+            },
+            {
+              "id": "q80b",
+              "text": "تغيّر الفتيس في وقته"
+            },
+            {
+              "id": "q80c",
+              "text": "تهز الموبايل بسرعة"
+            },
+            {
+              "id": "q80d",
+              "text": "تختار الطريق"
+            }
+          ],
+          "correctOptionId": "q80b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "السباق على خط مستقيم، وكله ثواني، فلو غيّرت بدري شوية راحت عليك."
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "«ريل ريسنج 3» زعّلت لاعيبة كتير أول ما نزلت. العربية بعد السباق كان لازم يحصل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "تتغسل بإيدك"
+            },
+            {
+              "id": "q81b",
+              "text": "تتباع وتشتري غيرها"
+            },
+            {
+              "id": "q81c",
+              "text": "تستنى الصيانة بالوقت الحقيقي"
+            },
+            {
+              "id": "q81d",
+              "text": "ترجع لأول الموسم"
+            }
+          ],
+          "correctOptionId": "q81c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الشركة خففت الموضوع بعد الهجوم، وخلّت تصليح الخبطات في ساعتها."
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "«هيل كلايمب ريسنج»: الجيم بيخلص لو البنزين خلص، أو لو حصل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "العجلة نامت"
+            },
+            {
+              "id": "q82b",
+              "text": "عربية تانية عدّتك"
+            },
+            {
+              "id": "q82c",
+              "text": "راس السواق خبطت"
+            },
+            {
+              "id": "q82d",
+              "text": "السرعة قلّت"
+            }
+          ],
+          "correctOptionId": "q82c"
+        },
+        "difficulty": "EASY",
+        "explanation": "السواق اسمه «بيل نيوتن»، واسم نيوتن لايق على لعبة كلها جاذبية."
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "قابلت بوكيمون بري في «بوكيمون جو». الفرق عن ألعاب بوكيمون القديمة إنك بتمسكه إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "تصوّره 3 صور"
+            },
+            {
+              "id": "q83b",
+              "text": "تحاربه لحد ما يتعب"
+            },
+            {
+              "id": "q83c",
+              "text": "تناديه باسمه"
+            },
+            {
+              "id": "q83d",
+              "text": "ترمي الكورة على طول"
+            }
+          ],
+          "correctOptionId": "q83d"
+        },
+        "difficulty": "EASY",
+        "explanation": "في الألعاب الأصلية لازم تضعّفه الأول، هنا كله على صباعك وحظك."
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "معاك بيضة في «بوكيمون جو» وعايزها تفقس. تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "تمشي بيها"
+            },
+            {
+              "id": "q84b",
+              "text": "تكسبلها ماتش"
+            },
+            {
+              "id": "q84c",
+              "text": "تنام جنبها"
+            },
+            {
+              "id": "q84d",
+              "text": "تدفّيها بالشاحن"
+            }
+          ],
+          "correctOptionId": "q84a"
+        },
+        "difficulty": "EASY",
+        "explanation": "كل بيضة مكتوب عليها كام كيلو، وفيه ناس لفّت بلدهم كلها عشان بيضة."
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "أول ما «بوكيمون جو» نزلت، بوكيمون «كانجاسكان» كنت لازم تسافر عشان تمسكه. تسافر فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "جنوب أفريقيا"
+            },
+            {
+              "id": "q85b",
+              "text": "أمريكا"
+            },
+            {
+              "id": "q85c",
+              "text": "أستراليا"
+            },
+            {
+              "id": "q85d",
+              "text": "اليابان"
+            }
+          ],
+          "correctOptionId": "q85c"
+        },
+        "difficulty": "HARD",
+        "explanation": "منطقي، شكله كنغر وابنه في الجراب. وأوروبا كان ليها «مستر مايم»."
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "شركة «نيانتيك» اللي عملت «بوكيمون جو» متسمّية على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "جزيرة"
+            },
+            {
+              "id": "q86b",
+              "text": "نجم سينما"
+            },
+            {
+              "id": "q86c",
+              "text": "سفينة"
+            },
+            {
+              "id": "q86d",
+              "text": "كوكب"
+            }
+          ],
+          "correctOptionId": "q86c"
+        },
+        "difficulty": "HARD",
+        "explanation": "سفينة صيد حيتان وصلت سان فرانسيسكو أيام حمى الدهب في القرن الـ19."
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "صيف 2024 كانت أول نسخة من «إيسبورتس وورلد كاب»، 8 أسابيع ألعاب ورا بعض. في أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "الرياض"
+            },
+            {
+              "id": "q87b",
+              "text": "دبي"
+            },
+            {
+              "id": "q87c",
+              "text": "لوس أنجلوس"
+            },
+            {
+              "id": "q87d",
+              "text": "سيول"
+            }
+          ],
+          "correctOptionId": "q87a"
+        },
+        "difficulty": "EASY",
+        "explanation": "كله كان في بوليفارد سيتي، وفيها 4 ساحات لعب غير صالة للتصفيات."
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "كاس العالم للرياضات الإلكترونية 2024 كان فيه لقب لأحسن نادي في كل الألعاب مع بعض. مين خده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "فالكونز السعودي"
+            },
+            {
+              "id": "q88b",
+              "text": "ليكويد الهولندي"
+            },
+            {
+              "id": "q88c",
+              "text": "نافي الأوكراني"
+            },
+            {
+              "id": "q88d",
+              "text": "تي وان الكوري"
+            }
+          ],
+          "correctOptionId": "q88a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ليكويد جه تاني، وفالكونز رجع خد نفس اللقب في 2025."
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "في 2025 دخلت كاس العالم للرياضات الإلكترونية لعبة أجدادنا كانوا بيلعبوها من غير كهربا. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "الدومينو"
+            },
+            {
+              "id": "q89b",
+              "text": "الطاولة"
+            },
+            {
+              "id": "q89c",
+              "text": "الشطرنج"
+            },
+            {
+              "id": "q89d",
+              "text": "الكوتشينة"
+            }
+          ],
+          "correctOptionId": "q89c"
+        },
+        "difficulty": "EASY",
+        "explanation": "والسفير الرسمي بتاعها كان ماجنوس كارلسن بنفسه."
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "مساعد الدوسري، من مؤسسين فريق «فالكونز»، كان بطل عالم سنة 2018. في أنهي لعبة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "ببجي موبايل"
+            },
+            {
+              "id": "q90b",
+              "text": "فورتنايت"
+            },
+            {
+              "id": "q90c",
+              "text": "تيكن"
+            },
+            {
+              "id": "q90d",
+              "text": "فيفا"
+            }
+          ],
+          "correctOptionId": "q90d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كسب النهائي 4-0 في المجموع قدام لاعب بلجيكي، وخد 250 ألف دولار."
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "«فيكر» الكوري، أشهر لاعب إلكتروني في الدنيا، عمل اسمه في أنهي لعبة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "ليج أوف ليجندز"
+            },
+            {
+              "id": "q91b",
+              "text": "كاونتر سترايك"
+            },
+            {
+              "id": "q91c",
+              "text": "ستاركرافت"
+            },
+            {
+              "id": "q91d",
+              "text": "دوتا 2"
+            }
+          ],
+          "correctOptionId": "q91a"
+        },
+        "difficulty": "EASY",
+        "explanation": "طلب من أبوه يسيب المدرسة عشان يلعب، وأبوه خد شهر يفكر ووافق."
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "«فيكر» كسب دهبية الألعاب الآسيوية مع كوريا الجنوبية، وخد معاها حاجة أي شاب كوري يتمناها. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "شقة في سيول"
+            },
+            {
+              "id": "q92b",
+              "text": "إعفاء من التجنيد"
+            },
+            {
+              "id": "q92c",
+              "text": "مكان في الجامعة"
+            },
+            {
+              "id": "q92d",
+              "text": "معاش مدى الحياة"
+            }
+          ],
+          "correctOptionId": "q92b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الدهبية هناك بتعفي الرياضيين من الخدمة العسكرية، واللعب الإلكتروني اتحسب رياضة."
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "بطولة «دوتا 2» الكبيرة «ذي إنترناشونال» جوايزها وصلت لملايين كتير. أغلب الفلوس جت منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "مشتريات اللاعيبة جوه اللعبة"
+            },
+            {
+              "id": "q93b",
+              "text": "شركات الموبايلات"
+            },
+            {
+              "id": "q93c",
+              "text": "قنوات التليفزيون"
+            },
+            {
+              "id": "q93d",
+              "text": "تذاكر الاستاد"
+            }
+          ],
+          "correctOptionId": "q93a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "من 2013، ربع اللي الناس بتدفعه في كتيّب البطولة بيروح على الجايزة."
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "كاس العالم في «ليج أوف ليجندز»: الشركة طلبت الكاس يبقى وزنه 32 كيلو، وبعدين خففوه. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "عشان يعدّي في الطيارة"
+            },
+            {
+              "id": "q94b",
+              "text": "عشان الفريق يعرف يشيله"
+            },
+            {
+              "id": "q94c",
+              "text": "عشان يدخل الفاترينة"
+            },
+            {
+              "id": "q94d",
+              "text": "عشان التكلفة عليت"
+            }
+          ],
+          "correctOptionId": "q94b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ومع كده فضل تقيل، وفي 2025 عملوا نسخة حوالي 10 كيلو بس."
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "«ميراكل» أول لاعب في «دوتا 2» يوصل 9000 نقطة في الرانك، واسمه الحقيقي عامر. أصله من أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "المغرب"
+            },
+            {
+              "id": "q95b",
+              "text": "العراق"
+            },
+            {
+              "id": "q95c",
+              "text": "الكويت"
+            },
+            {
+              "id": "q95d",
+              "text": "الأردن"
+            }
+          ],
+          "correctOptionId": "q95d"
+        },
+        "difficulty": "HARD",
+        "explanation": "أردني بولندي، وكسب «ذي إنترناشونال» سنة 2017 مع فريق ليكويد."
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "أشهر لقطة في ألعاب القتال كانت سنة 2004: لاعب فاضل له نقطة دم واحدة وخصمه بيضربه 15 ضربة. عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "نط من فوقهم"
+            },
+            {
+              "id": "q96b",
+              "text": "سبقه بضربة أسرع"
+            },
+            {
+              "id": "q96c",
+              "text": "صدّهم كلهم"
+            },
+            {
+              "id": "q96d",
+              "text": "هرب لآخر الشاشة"
+            }
+          ],
+          "correctOptionId": "q96c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ده دايجو الياباني في «ستريت فايتر 3»، وبعدها قلب الجيم وكسبه."
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "«بوكسر» نجم «ستاركرافت» الكوري جه عليه الدور في الجيش سنة 2006. قضّى خدمته فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "فريق ألعاب القوات الجوية"
+            },
+            {
+              "id": "q97b",
+              "text": "فرقة الموسيقى العسكرية"
+            },
+            {
+              "id": "q97c",
+              "text": "مطبخ المعسكر"
+            },
+            {
+              "id": "q97d",
+              "text": "ورشة دبابات"
+            }
+          ],
+          "correctOptionId": "q97a"
+        },
+        "difficulty": "HARD",
+        "explanation": "وهو نفسه اللي عمل الفريق اللي بقى بعد كده «تي وان» بتاع «فيكر»."
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "لو صاحبك الكوري قال لك تعالى نتقابل في «بي سي بانج»، يبقى رايحين فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "محل موبايلات"
+            },
+            {
+              "id": "q98b",
+              "text": "مطعم مشاوي"
+            },
+            {
+              "id": "q98c",
+              "text": "ملعب بولينج"
+            },
+            {
+              "id": "q98d",
+              "text": "سايبر ألعاب"
+            }
+          ],
+          "correctOptionId": "q98d"
+        },
+        "difficulty": "EASY",
+        "explanation": "معناها «أوضة كمبيوتر»، وبتدفع بالساعة. نفس سايبر زمان بالظبط."
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2023 في الصين، لاعبين ألعاب إلكترونية وقفوا على المنصة وخدوا ميداليات رسمية. دي كانت أنهي دورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "الأولمبياد الصيفي"
+            },
+            {
+              "id": "q99b",
+              "text": "الألعاب الآسيوية"
+            },
+            {
+              "id": "q99c",
+              "text": "ألعاب البحر المتوسط"
+            },
+            {
+              "id": "q99d",
+              "text": "دورة ألعاب الجيوش"
+            }
+          ],
+          "correctOptionId": "q99b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أول مرة تتحسب بميداليات في الدورة دي، وفي 2018 كانت مجرد عرض."
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1972 طلبة أمريكان عملوا بطولة لعبة «سبيس وور»، من أقدم بطولات الألعاب. الجايزة كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "جهاز كمبيوتر"
+            },
+            {
+              "id": "q100b",
+              "text": "اشتراك سنة في مجلة"
+            },
+            {
+              "id": "q100c",
+              "text": "100 دولار"
+            },
+            {
+              "id": "q100d",
+              "text": "ساعة حيطة"
+            }
+          ],
+          "correctOptionId": "q100b"
+        },
+        "difficulty": "HARD",
+        "explanation": "المجلة هي «رولينج ستون» بتاعة الموسيقى. دلوقتي الجوايز بالملايين."
+      },
+      {
+        "id": "q101",
+        "prompt": {
+          "kind": "text",
+          "text": "في فريق ألعاب الضرب فيه واحد اسمه «IGL»، وغالبًا بيجيب كيلات أقل من صحابه. شغلته إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q101a",
+              "text": "يقنص من بعيد"
+            },
+            {
+              "id": "q101b",
+              "text": "يعالج المصابين"
+            },
+            {
+              "id": "q101c",
+              "text": "يقود ويقرر الخطة"
+            },
+            {
+              "id": "q101d",
+              "text": "يراقب الغشاشين"
+            }
+          ],
+          "correctOptionId": "q101c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "معناها «القائد جوه اللعبة»، فهو مشغول بدماغ الفريق كله."
+      },
+      {
+        "id": "q102",
+        "prompt": {
+          "kind": "text",
+          "text": "كل فريق محتاج «تانك»، ومحدش عايز يلعبه. دوره إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q102a",
+              "text": "ياخد الضرب عن صحابه"
+            },
+            {
+              "id": "q102b",
+              "text": "يضرب من بعيد"
+            },
+            {
+              "id": "q102c",
+              "text": "يعالج المصابين"
+            },
+            {
+              "id": "q102d",
+              "text": "يجري يكتشف المكان"
+            }
+          ],
+          "correctOptionId": "q102a"
+        },
+        "difficulty": "EASY",
+        "explanation": "دمه كتير ودرعه تقيل، واسمه التاني بالإنجليزي «درع اللحمة»."
+      },
+      {
+        "id": "q103",
+        "prompt": {
+          "kind": "text",
+          "text": "دخلت رانك مبتدئين لقيت واحد بيلعب زي بطل العالم. طلع محترف فاتح أكونت جديد. اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q103a",
+              "text": "سميرف"
+            },
+            {
+              "id": "q103b",
+              "text": "جوست"
+            },
+            {
+              "id": "q103c",
+              "text": "بوت"
+            },
+            {
+              "id": "q103d",
+              "text": "كامبر"
+            }
+          ],
+          "correctOptionId": "q103a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الكلمة هي نفسها اسم السنافر بالإنجليزي."
+      },
+      {
+        "id": "q104",
+        "prompt": {
+          "kind": "text",
+          "text": "شخصية بتسمّيها «جلاس كانون»، يعني مدفع إزاز. إيه عيبها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q104a",
+              "text": "بتموت بسرعة"
+            },
+            {
+              "id": "q104b",
+              "text": "ضربها ضعيف"
+            },
+            {
+              "id": "q104c",
+              "text": "بطيئة جدًا"
+            },
+            {
+              "id": "q104d",
+              "text": "مابتتحركش"
+            }
+          ],
+          "correctOptionId": "q104a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ضربتها بتوجع جدًا، بس نفخة فيها تكسرها. عايزة حد قدامها دايمًا."
+      },
+      {
+        "id": "q105",
+        "prompt": {
+          "kind": "text",
+          "text": "إنت سابق الكل في سباق، وفجأة العربيات اللي ورا بقت صاروخ ولحقتك. الحركة دي اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q105a",
+              "text": "تيربو فايبر"
+            },
+            {
+              "id": "q105b",
+              "text": "بوميرانج"
+            },
+            {
+              "id": "q105c",
+              "text": "ستوب ووتش"
+            },
+            {
+              "id": "q105d",
+              "text": "رابر باند"
+            }
+          ],
+          "correctOptionId": "q105d"
+        },
+        "difficulty": "HARD",
+        "explanation": "يعني أستك: اللعبة بتشدّ اللي ورا ليك عشان السباق يفضل حامي."
+      },
+      {
+        "id": "q106",
+        "prompt": {
+          "kind": "text",
+          "text": "الجيم خلص وخصمك كتب لك «GG». يقصد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q106a",
+              "text": "حظك حلو"
+            },
+            {
+              "id": "q106b",
+              "text": "لعبة حلوة"
+            },
+            {
+              "id": "q106c",
+              "text": "عايز أعيد"
+            },
+            {
+              "id": "q106d",
+              "text": "إنت غشاش"
+            }
+          ],
+          "correctOptionId": "q106b"
+        },
+        "difficulty": "EASY",
+        "explanation": "وفيه «GLHF» بتتكتب في الأول، يعني حظ سعيد واستمتع."
+      },
+      {
+        "id": "q107",
+        "prompt": {
+          "kind": "text",
+          "text": "زميلك واقف في نص الخريطة ما بيتحركش وكتب قبلها «AFK». حصل له إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q107a",
+              "text": "النت قطع عنده"
+            },
+            {
+              "id": "q107b",
+              "text": "زعل من الفريق"
+            },
+            {
+              "id": "q107c",
+              "text": "قام من قدام الجهاز"
+            },
+            {
+              "id": "q107d",
+              "text": "بيستعد لهجمة"
+            }
+          ],
+          "correctOptionId": "q107c"
+        },
+        "difficulty": "EASY",
+        "explanation": "اختصار «بعيد عن الكيبورد»، وغالبًا أمه نادت عليه يجيب عيش."
+      },
+      {
+        "id": "q108",
+        "prompt": {
+          "kind": "text",
+          "text": "اشتريت سكن للسلاح في لعبة زي «فورتنايت». إيه اللي بيتغيّر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q108a",
+              "text": "الشكل بس"
+            },
+            {
+              "id": "q108b",
+              "text": "عدد الطلقات"
+            },
+            {
+              "id": "q108c",
+              "text": "قوة الضرب"
+            },
+            {
+              "id": "q108d",
+              "text": "سرعة الجري"
+            }
+          ],
+          "correctOptionId": "q108a"
+        },
+        "difficulty": "EASY",
+        "explanation": "ومع كده فيه ناس حالفة إنها بتلعب أحسن بيه."
+      },
+      {
+        "id": "q109",
+        "prompt": {
+          "kind": "text",
+          "text": "البينج عندك 20 وعند صاحبك 200. مين فيكم اللي هيصرخ «لاااج»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q109a",
+              "text": "ولا واحد"
+            },
+            {
+              "id": "q109b",
+              "text": "إحنا الاتنين"
+            },
+            {
+              "id": "q109c",
+              "text": "صاحبي"
+            },
+            {
+              "id": "q109d",
+              "text": "أنا"
+            }
+          ],
+          "correctOptionId": "q109c"
+        },
+        "difficulty": "EASY",
+        "explanation": "البينج وقت الرسالة رايحة وجاية بالمللي ثانية، فكل ما يقل أحسن."
+      },
+      {
+        "id": "q110",
+        "prompt": {
+          "kind": "text",
+          "text": "الوحوش الصغيرة اللي بتلف في الألعاب اسمها «موب». الكلمة اختصار لإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q110a",
+              "text": "مونستر"
+            },
+            {
+              "id": "q110b",
+              "text": "ميني بوس"
+            },
+            {
+              "id": "q110c",
+              "text": "موب، يعني عصابة"
+            },
+            {
+              "id": "q110d",
+              "text": "موبايل، يعني متحرّك"
+            }
+          ],
+          "correctOptionId": "q110d"
+        },
+        "difficulty": "HARD",
+        "explanation": "بدأت من ألعاب أونلاين كانت كلها كتابة، عشان يفرقوا اللي بيمشي عن اللي واقف."
+      },
+      {
+        "id": "q111",
+        "prompt": {
+          "kind": "text",
+          "text": "سلاحك المفضل ضعف في التحديث؟ يبقى اتعمل له «نيرف». الكلمة جاية منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q111a",
+              "text": "اختصار من 4 كلمات"
+            },
+            {
+              "id": "q111b",
+              "text": "اسم مبرمج شهير"
+            },
+            {
+              "id": "q111c",
+              "text": "كلمة ألماني معناها كسر"
+            },
+            {
+              "id": "q111d",
+              "text": "مسدسات لعب بطلق إسفنج"
+            }
+          ],
+          "correctOptionId": "q111d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لاعيبة «ألتيما أونلاين» قالوا إن سلاحهم بقى يضرب زي لعب العيال."
+      },
+      {
+        "id": "q112",
+        "prompt": {
+          "kind": "text",
+          "text": "«كود كونامي» الشهير، فوق فوق تحت تحت، اللي عمله كان عنده مشكلة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q112a",
+              "text": "كان عايز يغيظ زميله"
+            },
+            {
+              "id": "q112b",
+              "text": "ما كانش عارف يخلّص لعبته"
+            },
+            {
+              "id": "q112c",
+              "text": "كان عنده دراع مكسور"
+            },
+            {
+              "id": "q112d",
+              "text": "كان بينسى الباسورد"
+            }
+          ],
+          "correctOptionId": "q112b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان بيجرّب «جراديوس» وطلعت صعبة عليه، ونسيوا يشيلوا الكود قبل البيع."
+      },
+      {
+        "id": "q113",
+        "prompt": {
+          "kind": "text",
+          "text": "التعبان بتاع نوكيا ما كانش أول فكرة. المبرمج كان عايز يعمل لعبة شبه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q113a",
+              "text": "ماريو"
+            },
+            {
+              "id": "q113b",
+              "text": "سوليتير"
+            },
+            {
+              "id": "q113c",
+              "text": "تتريس"
+            },
+            {
+              "id": "q113d",
+              "text": "باك مان"
+            }
+          ],
+          "correctOptionId": "q113c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الحقوق وقفت له، فعمل «سنيك». ودلوقتي هي في مجموعة متحف الفن الحديث بنيويورك."
+      },
+      {
+        "id": "q114",
+        "prompt": {
+          "kind": "text",
+          "text": "«ووردل» اللي الكل شيّر مربعاتها، صاحبها ما كانش ناوي ينشرها. كان عاملها لمين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q114a",
+              "text": "لزباين كافيه"
+            },
+            {
+              "id": "q114b",
+              "text": "لتلاميذ فصله"
+            },
+            {
+              "id": "q114c",
+              "text": "له ولشريكة حياته"
+            },
+            {
+              "id": "q114d",
+              "text": "لجدته في المستشفى"
+            }
+          ],
+          "correctOptionId": "q114c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "والاسم لعب على اسم عيلته «واردل». أول اسم للتجربة كان «مستر باجز ووردي ناجز»."
+      },
+      {
+        "id": "q115",
+        "prompt": {
+          "kind": "text",
+          "text": "لعبة «2048» اللي ضيّعت محاضرات كتير، عملها شاب إيطالي عنده 19 سنة. خدت منه قد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q115a",
+              "text": "ويك إند واحد"
+            },
+            {
+              "id": "q115b",
+              "text": "سنة كاملة"
+            },
+            {
+              "id": "q115c",
+              "text": "6 شهور"
+            },
+            {
+              "id": "q115d",
+              "text": "3 سنين"
+            }
+          ],
+          "correctOptionId": "q115a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قال إنها كانت طريقة يضيّع بيها وقته. فضيّع وقت الكوكب كله."
+      },
+      {
+        "id": "q116",
+        "prompt": {
+          "kind": "text",
+          "text": "«ليروي جينكينز» دخل على الوحوش لوحده وموّت فريقه كله وهم بيخططوا. كان فين وقت الخطة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q116a",
+              "text": "بيكلم مامته"
+            },
+            {
+              "id": "q116b",
+              "text": "بيجهّز طبق فراخ"
+            },
+            {
+              "id": "q116c",
+              "text": "بيغيّر السماعة"
+            },
+            {
+              "id": "q116d",
+              "text": "نايم على الكيبورد"
+            }
+          ],
+          "correctOptionId": "q116b"
+        },
+        "difficulty": "HARD",
+        "explanation": "ولما زعقوا له، رد إن على الأقل معاه فراخ. الفيديو من سنة 2005."
+      },
+      {
+        "id": "q117",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2014 أكتر من مليون واحد اشتركوا في نفس جيم «بوكيمون» وبيحرّكوا نفس البطل. إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q117a",
+              "text": "بالتصويت على التليفون"
+            },
+            {
+              "id": "q117b",
+              "text": "بيكتبوا الأوامر في الشات"
+            },
+            {
+              "id": "q117c",
+              "text": "بالدور، دقيقة لكل واحد"
+            },
+            {
+              "id": "q117d",
+              "text": "كل واحد بدراع"
+            }
+          ],
+          "correctOptionId": "q117b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البطل كان بيلف حوالين نفسه، ومع كده خلّصوها في 16 يوم."
+      },
+      {
+        "id": "q118",
+        "prompt": {
+          "kind": "text",
+          "text": "واحد بيقول لك «أنا سبيد رانر». بيعمل إيه في الألعاب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q118a",
+              "text": "يلعب سباقات بس"
+            },
+            {
+              "id": "q118b",
+              "text": "يلعب لعبتين مع بعض"
+            },
+            {
+              "id": "q118c",
+              "text": "يخلّصها في أقل وقت"
+            },
+            {
+              "id": "q118d",
+              "text": "يلعب من غير صوت"
+            }
+          ],
+          "correctOptionId": "q118c"
+        },
+        "difficulty": "EASY",
+        "explanation": "وفي أنواع كتير منه مسموح تستغل أخطاء اللعبة وتعدّي من الحيطة."
+      },
+      {
+        "id": "q119",
+        "prompt": {
+          "kind": "text",
+          "text": "واحد فضل يضرب في العدو 10 دقايق، وإنت جيت بطلقة واحدة وخدت الكيل. اللي عملته اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q119a",
+              "text": "هيد شوت"
+            },
+            {
+              "id": "q119b",
+              "text": "كيل ستيل"
+            },
+            {
+              "id": "q119c",
+              "text": "فريندلي فاير"
+            },
+            {
+              "id": "q119d",
+              "text": "باك ستاب"
+            }
+          ],
+          "correctOptionId": "q119b"
+        },
+        "difficulty": "EASY",
+        "explanation": "يعني سرقة كيل. مش غش، بس ممكن تخسر فيها صحاب."
+      },
+      {
+        "id": "q120",
+        "prompt": {
+          "kind": "text",
+          "text": "في «جاريز مود» فيه طور اسمه «بروب هانت»: فريق بيدوّر وفريق مستخبي. بيستخبوا إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q120a",
+              "text": "يلبسوا لبس العدو"
+            },
+            {
+              "id": "q120b",
+              "text": "يبقوا شفافين"
+            },
+            {
+              "id": "q120c",
+              "text": "يتحوّلوا لعفش وحاجات"
+            },
+            {
+              "id": "q120d",
+              "text": "يدخلوا تحت الأرض"
+            }
+          ],
+          "correctOptionId": "q120c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ممكن تفضل تدوّر نص ساعة، وصاحبك هو الكرسي اللي جنبك."
+      }
+    ]
+  }
+}

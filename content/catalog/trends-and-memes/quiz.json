@@ -1,0 +1,3873 @@
+{
+  "title": "ترندات وميمز",
+  "description": "كل اللي ضحّكنا وشيّرناه، والحكاية اللي وراه. مين فيكم عايش جوه الموبايل؟",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "entertainment",
+  "subcategory": "memes",
+  "tags": [
+    "party",
+    "ميمز",
+    "سوشيال ميديا",
+    "ترند"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "drawCount": 10,
+  "sources": [
+    "q1: https://en.wikipedia.org/wiki/Kabosu_(dog)",
+    "q2: https://en.wikipedia.org/wiki/Doge_(meme)",
+    "q3: https://en.wikipedia.org/wiki/Distracted_boyfriend",
+    "q4: https://en.wikipedia.org/wiki/Distracted_boyfriend",
+    "q5: https://en.wikipedia.org/wiki/Success_Kid",
+    "q6: https://en.wikipedia.org/wiki/Grumpy_Cat",
+    "q7: https://en.wikipedia.org/wiki/Grumpy_Cat",
+    "q8: https://en.wikipedia.org/wiki/Hide_the_Pain_Harold",
+    "q9: https://en.wikipedia.org/wiki/Hide_the_Pain_Harold",
+    "q10: https://en.wikipedia.org/wiki/Disaster_Girl",
+    "q11: https://en.wikipedia.org/wiki/Bad_Luck_Brian",
+    "q12: https://en.wikipedia.org/wiki/Nyan_Cat",
+    "q13: https://en.wikipedia.org/wiki/Keyboard_Cat",
+    "q14: https://en.wikipedia.org/wiki/Woman_yelling_at_a_cat",
+    "q15: https://en.wikipedia.org/wiki/Gunshow_(webcomic)",
+    "q16: https://en.wikipedia.org/wiki/Crying_Jordan",
+    "q17: https://en.wikipedia.org/wiki/Trollface",
+    "q18: https://en.wikipedia.org/wiki/Charlie_Bit_My_Finger",
+    "q19: https://en.wikipedia.org/wiki/Baby_Shark",
+    "q20: https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot",
+    "q21: https://en.wikipedia.org/wiki/Les_Horribles_Cernettes",
+    "q22: https://en.wikipedia.org/wiki/Rickrolling",
+    "q23: https://en.wikipedia.org/wiki/Rickrolling",
+    "q24: https://en.wikipedia.org/wiki/Robert_Kelly_(political_analyst)",
+    "q25: https://en.wikipedia.org/wiki/Zoom_Cat_Lawyer",
+    "q26: https://en.wikipedia.org/wiki/The_Million_Dollar_Homepage",
+    "q27: https://en.wikipedia.org/wiki/One_red_paperclip",
+    "q28: https://en.wikipedia.org/wiki/Boaty_McBoatface",
+    "q29: https://en.wikipedia.org/wiki/The_Fox_(What_Does_the_Fox_Say%3F)",
+    "q30: https://en.wikipedia.org/wiki/Crazy_Frog",
+    "q31: https://en.wikipedia.org/wiki/Eduard_Khil",
+    "q32: https://en.wikipedia.org/wiki/PPAP_(Pen-Pineapple-Apple-Pen)",
+    "q33: https://en.wikipedia.org/wiki/YouTube_Rewind_2018:_Everyone_Controls_Rewind",
+    "q34: https://en.wikipedia.org/wiki/Ice_Bucket_Challenge",
+    "q35: https://en.wikipedia.org/wiki/Mannequin_Challenge",
+    "q36: https://en.wikipedia.org/wiki/Bottle_flipping",
+    "q37: https://en.wikipedia.org/wiki/Bottle_flipping",
+    "q38: https://en.wikipedia.org/wiki/Harlem_Shake_(meme)",
+    "q39: https://en.wikipedia.org/wiki/Harlem_Shake_(meme)",
+    "q40: https://en.wikipedia.org/wiki/Dalgona_coffee",
+    "q41: https://en.wikipedia.org/wiki/Dalgona_coffee",
+    "q42: https://en.wikipedia.org/wiki/Floss_(dance)",
+    "q43: https://en.wikipedia.org/wiki/Dab_(dance)",
+    "q44: https://en.wikipedia.org/wiki/Dab_(dance)",
+    "q45: https://en.wikipedia.org/wiki/Flash_mob",
+    "q46: https://en.wikipedia.org/wiki/Lottery_(K_Camp_song)",
+    "q47: https://en.wikipedia.org/wiki/Old_Town_Road",
+    "q48: https://en.wikipedia.org/wiki/The_dress",
+    "q49: https://en.wikipedia.org/wiki/The_dress",
+    "q50: https://en.wikipedia.org/wiki/Hawaiian_pizza",
+    "q51: https://en.wikipedia.org/wiki/Hawaiian_pizza",
+    "q52: https://en.wikipedia.org/wiki/Instagram_egg",
+    "q53: https://en.wikipedia.org/wiki/Instagram_egg",
+    "q54: https://en.wikipedia.org/wiki/Instagram_egg",
+    "q55: https://en.wikipedia.org/wiki/Pronunciation_of_GIF",
+    "q56: https://en.wikipedia.org/wiki/Pronunciation_of_GIF",
+    "q57: https://en.wikipedia.org/wiki/Toilet_paper_orientation",
+    "q58: https://en.wikipedia.org/wiki/Jaffa_Cakes",
+    "q59: https://en.wikipedia.org/wiki/Hot_dog",
+    "q60: https://en.wikipedia.org/wiki/Monkey_selfie_copyright_dispute",
+    "q61: https://en.wikipedia.org/wiki/Barbenheimer",
+    "q62: https://en.wikipedia.org/wiki/Fidget_spinner",
+    "q63: https://en.wikipedia.org/wiki/Labubu",
+    "q64: https://en.wikipedia.org/wiki/Labubu",
+    "q65: https://en.wikipedia.org/wiki/Labubu",
+    "q66: https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go",
+    "q67: https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go",
+    "q68: https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go",
+    "q69: https://en.wikipedia.org/wiki/Slime_(toy)",
+    "q70: https://en.wikipedia.org/wiki/Selfie_stick",
+    "q71: https://en.wikipedia.org/wiki/Self-balancing_scooter",
+    "q72: https://en.wikipedia.org/wiki/Tamagotchi",
+    "q73: https://en.wikipedia.org/wiki/Rainbow_Loom",
+    "q74: https://en.wikipedia.org/wiki/PopSockets",
+    "q75: https://en.wikipedia.org/wiki/Beanie_Babies",
+    "q76: https://en.wikipedia.org/wiki/Stanley_(drinkware_company)",
+    "q77: https://en.wikipedia.org/wiki/Emoji",
+    "q78: https://en.wikipedia.org/wiki/World_Emoji_Day",
+    "q79: https://en.wikipedia.org/wiki/Shigetaka_Kurita",
+    "q80: https://en.wikipedia.org/wiki/At_sign",
+    "q81: https://en.wikipedia.org/wiki/At_sign",
+    "q82: https://en.wikipedia.org/wiki/Face_with_Tears_of_Joy_emoji",
+    "q83: https://en.wikipedia.org/wiki/Musical.ly",
+    "q84: https://en.wikipedia.org/wiki/WhatsApp",
+    "q85: https://en.wikipedia.org/wiki/Snapchat",
+    "q86: https://en.wikipedia.org/wiki/Vine_(service)",
+    "q87: https://en.wikipedia.org/wiki/X_(social_network)",
+    "q88: https://en.wikipedia.org/wiki/X_(social_network)",
+    "q89: https://en.wikipedia.org/wiki/CAPTCHA",
+    "q90: https://en.wikipedia.org/wiki/Google_Doodle",
+    "q91: https://en.wikipedia.org/wiki/Dinosaur_Game",
+    "q92: https://en.wikipedia.org/wiki/Arabizi",
+    "q93: https://en.wikipedia.org/wiki/Arabizi",
+    "q94: https://ar.wikipedia.org/wiki/%D8%B9%D8%B1%D8%A8%D9%8A%D8%B2%D9%8A",
+    "q95: https://en.wikipedia.org/wiki/Arabizi",
+    "q96: https://ar.wikipedia.org/wiki/%D8%A3%D8%B3%D8%A7%D8%AD%D8%A8%D9%8A",
+    "q97: https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D9%84%D8%A9_%D9%81%D8%A7%D9%87%D9%8A%D8%AA%D8%A7",
+    "q98: https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D9%84%D8%A9_%D9%81%D8%A7%D9%87%D9%8A%D8%AA%D8%A7",
+    "q99: https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%85%D8%AF_%D8%B4%D9%8A%D8%A8%D8%A9",
+    "q100: https://en.wikipedia.org/wiki/Mahraganat",
+    "q101: https://en.wikipedia.org/wiki/Ever_Given",
+    "q102: https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction",
+    "q103: https://en.wikipedia.org/wiki/Dubai_chocolate",
+    "q104: https://en.wikipedia.org/wiki/Egyptian_Arabic_Wikipedia",
+    "q105: https://en.wikipedia.org/wiki/Selfie",
+    "q106: https://en.wikipedia.org/wiki/Fear_of_missing_out",
+    "q107: https://en.wikipedia.org/wiki/Fear_of_missing_out",
+    "q108: https://en.wikipedia.org/wiki/Spoiler_(media)",
+    "q109: https://en.wikipedia.org/wiki/Trolling",
+    "q110: https://en.wikipedia.org/wiki/Spam_(Monty_Python_sketch)",
+    "q111: https://en.wikipedia.org/wiki/Podcast",
+    "q112: https://en.wikipedia.org/wiki/Streisand_effect",
+    "q113: https://en.wikipedia.org/wiki/Wiki",
+    "q114: https://en.wikipedia.org/wiki/Catfishing",
+    "q115: https://en.wikipedia.org/wiki/Brain_rot",
+    "q116: https://en.wikipedia.org/wiki/Doomscrolling",
+    "q117: https://en.wikipedia.org/wiki/Ghosting_(behavior)",
+    "q118: https://en.wikipedia.org/wiki/Kaomoji",
+    "q119: https://en.wikipedia.org/wiki/Delulu",
+    "q120: https://en.wikipedia.org/wiki/Milkshake_Duck"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبة كلبة «دوج» الشهيرة سمّتها «كابوسو» عشان وشها المدوّر فكّرها بحاجة بتتاكل. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "ثمرة حمضيات"
+            },
+            {
+              "id": "q1b",
+              "text": "فطيرة محشية"
+            },
+            {
+              "id": "q1c",
+              "text": "كعكة شاي"
+            },
+            {
+              "id": "q1d",
+              "text": "كورة رز"
+            }
+          ],
+          "correctOptionId": "q1a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كانت كلبة من ملجأ، وصاحبتها مدرّسة حضانة نزّلت الصورة على مدونتها في 2010."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "أبريل 2023 دخلت تويتر لقيت كلبة «دوج» بتبص لك من فوق. كانت قاعدة مكان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "خانة البحث"
+            },
+            {
+              "id": "q2b",
+              "text": "اللوجو"
+            },
+            {
+              "id": "q2c",
+              "text": "زرار الإعجاب"
+            },
+            {
+              "id": "q2d",
+              "text": "علامة التوثيق"
+            }
+          ],
+          "correctOptionId": "q2b"
+        },
+        "difficulty": "EASY",
+        "explanation": "العصفورة الزرقا اختفت كام يوم بس ورجعت، وبعدها بشهور راحت خالص لما الاسم بقى X."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "الشاب اللي بيلف يبص على واحدة معدّية وخطيبته مصدومة. الصورة دي كانت معمولة ليه أصلاً؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "إعلان عن شنط حريمي"
+            },
+            {
+              "id": "q3b",
+              "text": "تتباع كصورة جاهزة للمواقع"
+            },
+            {
+              "id": "q3c",
+              "text": "غلاف رواية عن الخيانة"
+            },
+            {
+              "id": "q3d",
+              "text": "بوستر مسلسل رومانسي إسباني"
+            }
+          ],
+          "correctOptionId": "q3b"
+        },
+        "difficulty": "EASY",
+        "explanation": "المصوّر قال إنه ماكانش يعرف يعني إيه «ميم» أصلاً، والموديلز هم اللي قالوا له."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "البنت المصدومة في ميم «الحبيب المشتّت» اتعذبت وهم بيصوّروا في الشارع. كانت مشكلتها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "المطر بوّظ شعرها"
+            },
+            {
+              "id": "q4b",
+              "text": "مش عارفة تمسك ضحكتها"
+            },
+            {
+              "id": "q4c",
+              "text": "الجزمة كانت بتوجعها"
+            },
+            {
+              "id": "q4d",
+              "text": "الشمس كانت في عينيها"
+            }
+          ],
+          "correctOptionId": "q4b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الناس في شوارع جيرونا في إسبانيا كانت بتقف تتفرج عليهم وتضحك."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "البيبي أبو قبضة إيده مقفولة في ميم «النجاح». على البحر ساعتها كان بيحاول يعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "ياكل رمل"
+            },
+            {
+              "id": "q5b",
+              "text": "يضرب أخوه"
+            },
+            {
+              "id": "q5c",
+              "text": "يوقف على رجله"
+            },
+            {
+              "id": "q5d",
+              "text": "يمسك سمكة"
+            }
+          ],
+          "correctOptionId": "q5a"
+        },
+        "difficulty": "EASY",
+        "explanation": "مامته هي اللي صوّرته سنة 2007، والـCNN قالت إنه غالبًا أشهر بيبي على الإنترنت."
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "القطة المكشّرة «جرامبي كات» ليها اسم حقيقي على اسم صوص. أنهي صوص؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "باربكيو"
+            },
+            {
+              "id": "q6b",
+              "text": "تارتار"
+            },
+            {
+              "id": "q6c",
+              "text": "ترياكي"
+            },
+            {
+              "id": "q6d",
+              "text": "رانش"
+            }
+          ],
+          "correctOptionId": "q6b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "تكشيرتها من شكل فكّها وإنها قزمة، وأصحابها بيقولوا إنها 99% من الوقت قطة عادية ورايقة."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبة «جرامبي كات» سابت شغلها عشان تتفرّغ لمواعيد القطة. كانت شغالة فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "شركة طيران"
+            },
+            {
+              "id": "q7b",
+              "text": "مطعم سمك"
+            },
+            {
+              "id": "q7c",
+              "text": "محل لعب"
+            },
+            {
+              "id": "q7d",
+              "text": "عيادة بيطرية"
+            }
+          ],
+          "correctOptionId": "q7b"
+        },
+        "difficulty": "HARD",
+        "explanation": "المطعم هو سلسلة «ريد لوبستر»، وأخوها مسك موقع القطة وحساباتها."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "«هارولد اللي بيخبّي وجعه» اسمه أندراش أراتو من المجر. كان بيشتغل إيه قبل الشهرة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "مهندس كهربا"
+            },
+            {
+              "id": "q8b",
+              "text": "دكتور أسنان"
+            },
+            {
+              "id": "q8c",
+              "text": "ممثل مسرح"
+            },
+            {
+              "id": "q8d",
+              "text": "مدرّس تاريخ"
+            }
+          ],
+          "correctOptionId": "q8a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المصوّر كان طالب منه يبتسم طول الوقت، وهو قال إنه تعب من كتر الابتسام."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "ناس كتير صدّقت إن «هارولد» مش بني آدم حقيقي، فنزّل صورة ماسك ورقة عليها كلمتين. إيه هم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "كفاية ضحك"
+            },
+            {
+              "id": "q9b",
+              "text": "أنا عايش"
+            },
+            {
+              "id": "q9c",
+              "text": "أنا مبسوط"
+            },
+            {
+              "id": "q9d",
+              "text": "صدّقوني بقى"
+            }
+          ],
+          "correctOptionId": "q9b"
+        },
+        "difficulty": "HARD",
+        "explanation": "كتبهم بالروسي على صفحته، وفي كام ساعة شافهم أكتر من عشر تلاف واحد."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "«ديزاستر جيرل»: بنت بتبتسم بخبث وبيت وراها بيولّع. البيت كان بيولّع ليه فعلاً؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "شواية اتنست في الجنينة"
+            },
+            {
+              "id": "q10b",
+              "text": "تصوير فيلم أكشن"
+            },
+            {
+              "id": "q10c",
+              "text": "تدريب لرجال المطافي"
+            },
+            {
+              "id": "q10d",
+              "text": "ماس كهربائي في المطبخ"
+            }
+          ],
+          "correctOptionId": "q10c"
+        },
+        "difficulty": "EASY",
+        "explanation": "زوي كانت 4 سنين وساكنة جنب المطافي، وأبوها المصوّر الهاوي هو اللي لقطها."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "الولد أبو تقويم وضحكة متجمّدة في ميم «براين المنحوس». الصورة كانت معمولة لإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "مسابقة أحسن ابتسامة"
+            },
+            {
+              "id": "q11b",
+              "text": "كتاب السنة في المدرسة"
+            },
+            {
+              "id": "q11c",
+              "text": "كارنيه نادي الشطرنج"
+            },
+            {
+              "id": "q11d",
+              "text": "إعلان تقويم أسنان"
+            }
+          ],
+          "correctOptionId": "q11b"
+        },
+        "difficulty": "EASY",
+        "explanation": "فرك وشه ببلوفر عشان يحمرّ وضحك كده بالقصد، والناظر خلّاه يعيد الصورة."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "القطة «نيان كات» طايرة في الفضا وقوس قزح طالع وراها. جسمها معمول من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "علبة لبن"
+            },
+            {
+              "id": "q12b",
+              "text": "شريحة بيتزا"
+            },
+            {
+              "id": "q12c",
+              "text": "بسكوتة محشية"
+            },
+            {
+              "id": "q12d",
+              "text": "صباع شوكولاتة"
+            }
+          ],
+          "correctOptionId": "q12c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الرسام كان بيرسم لايف للخير، واحد طلب بوب تارت وواحد طلب قطة، فعمل الاتنين في بعض."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "«كيبورد كات» لابسة قميص وبتعزف أورج ولا أجدع موسيقار. السر إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "في أكل متخبي بين الصوابع"
+            },
+            {
+              "id": "q13b",
+              "text": "متدرّبة في سيرك روسي"
+            },
+            {
+              "id": "q13c",
+              "text": "معمولة بالكمبيوتر كلها"
+            },
+            {
+              "id": "q13d",
+              "text": "صاحبها بيحرّك إيديها"
+            }
+          ],
+          "correctOptionId": "q13d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الفيديو متصوّر سنة 1984 واستنى أكتر من 20 سنة لحد ما اتولد يوتيوب."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "ست بتزعّق وقصادها القطة البيضا «سمادج» قاعدة على السفرة ومكشّرة. قدام القطة طبق إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "سلطة"
+            },
+            {
+              "id": "q14b",
+              "text": "مكرونة"
+            },
+            {
+              "id": "q14c",
+              "text": "سمك"
+            },
+            {
+              "id": "q14d",
+              "text": "آيس كريم"
+            }
+          ],
+          "correctOptionId": "q14a"
+        },
+        "difficulty": "EASY",
+        "explanation": "سمادج بيتضايق لو مالوش كرسي مع الضيوف، فأول ما واحد قام خد مكانه."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "كلب قاعد بيشرب والأوضة بتولّع وهو بيقول «كله تمام». الميم ده جه منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "حملة توعية من الحريق"
+            },
+            {
+              "id": "q15b",
+              "text": "كوميكس على الإنترنت"
+            },
+            {
+              "id": "q15c",
+              "text": "كرتون من الأربعينات"
+            },
+            {
+              "id": "q15d",
+              "text": "لعبة على البلايستيشن"
+            }
+          ],
+          "correctOptionId": "q15b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "دبدوب الكلب ده ظهر في غرفة التحكم وقت نزول العربية «بيرسيفيرانس» على المريخ."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "وش مايكل جوردان وهو بيعيّط بيتركّب على كل فريق يخسر. هو كان بيعيّط في أنهي مناسبة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "آخر ماتش في حياته"
+            },
+            {
+              "id": "q16b",
+              "text": "خسارة نهائي الدوري"
+            },
+            {
+              "id": "q16c",
+              "text": "إصابة ركبته"
+            },
+            {
+              "id": "q16d",
+              "text": "حفل تكريمه"
+            }
+          ],
+          "correctOptionId": "q16d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الصورة من دخوله قاعة مشاهير السلة سنة 2009، وبقت ميم بعدها بسنين."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "«ترول فيس» أبو ضحكة مستفزة اترسم سنة 2008 على أبسط برنامج عندك. أنهي برنامج؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "فوتوشوب"
+            },
+            {
+              "id": "q17b",
+              "text": "كورل درو"
+            },
+            {
+              "id": "q17c",
+              "text": "الرسام بتاع ويندوز"
+            },
+            {
+              "id": "q17d",
+              "text": "باوربوينت"
+            }
+          ],
+          "correctOptionId": "q17c"
+        },
+        "difficulty": "EASY",
+        "explanation": "اللي رسمه طالب عنده 18 سنة، وكسب من حقوقه أكتر من 100 ألف دولار لحد 2015."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "«تشارلي عضّ صباعي» أبوهم رفعه على يوتيوب عشان قريبهم في أمريكا يشوفه. ليه ما بعتهوش إيميل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "الإيميل كان بفلوس"
+            },
+            {
+              "id": "q18b",
+              "text": "قريبهم معندوش إيميل"
+            },
+            {
+              "id": "q18c",
+              "text": "الفيديو حجمه كبير"
+            },
+            {
+              "id": "q18d",
+              "text": "نسي الباسورد"
+            }
+          ],
+          "correctOptionId": "q18c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ومن غير ما يقصد بقى من أشهر فيديوهات يوتيوب، واتباع سنة 2021 في مزاد بأكتر من 700 ألف دولار!"
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "نوفمبر 2020: «بيبي شارك» بقت أكتر فيديو متشاف على يوتيوب، ونزّلت أغنية إسباني من العرش. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "واكا واكا"
+            },
+            {
+              "id": "q19b",
+              "text": "لا كاميسا نيجرا"
+            },
+            {
+              "id": "q19c",
+              "text": "بايلاندو"
+            },
+            {
+              "id": "q19d",
+              "text": "ديسباسيتو"
+            }
+          ],
+          "correctOptionId": "q19d"
+        },
+        "difficulty": "EASY",
+        "explanation": "في يناير 2022 بقت أول فيديو على يوتيوب يعدّي 10 مليار مشاهدة."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "أول ويب كام كانت بتراقب ماكينة قهوة في جامعة كامبريدج. الكاميرا اتقفلت في 2001، والماكينة راحت فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "راحت هدية لمايكروسوفت"
+            },
+            {
+              "id": "q20b",
+              "text": "اتسرقت من الأوضة"
+            },
+            {
+              "id": "q20c",
+              "text": "اترمت في الزبالة"
+            },
+            {
+              "id": "q20d",
+              "text": "اتباعت على إيباي"
+            }
+          ],
+          "correctOptionId": "q20d"
+        },
+        "difficulty": "HARD",
+        "explanation": "مجلة ألمانية اشترتها بأكتر من 3 آلاف جنيه إسترليني، ورجعت اشتغلت بعد التصليح."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "من أول الصور اللي نزلت على الويب خالص صورة فرقة بنات بتغنّي هزار عن شغلهم. كانوا شغالين فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "مطار في أمريكا"
+            },
+            {
+              "id": "q21b",
+              "text": "معمل فيزيا في سويسرا"
+            },
+            {
+              "id": "q21c",
+              "text": "بنك كبير في إنجلترا"
+            },
+            {
+              "id": "q21d",
+              "text": "مصنع سيارات في ألمانيا"
+            }
+          ],
+          "correctOptionId": "q21b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الفرقة من «سيرن»، والحروف الأولى من اسمها LHC، نفس حروف المصادم العملاق هناك."
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحبك بعت «لينك مهم جدًا»، فتحته طلع لك ريك أستلي بيغنّي من التمانينات. اتعمل فيك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "كات فيش"
+            },
+            {
+              "id": "q22b",
+              "text": "سبويلر"
+            },
+            {
+              "id": "q22c",
+              "text": "فوتو بومب"
+            },
+            {
+              "id": "q22d",
+              "text": "ريك رول"
+            }
+          ],
+          "correctOptionId": "q22d"
+        },
+        "difficulty": "EASY",
+        "explanation": "أول مقلب كده سنة 2007، واللينك كان بيوعد الناس بإعلان لعبة GTA IV."
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل مقلب «ريك رول» كان فيه مقلب أقدم: اللينك بيوديك على صورة حيوان متركّب له عجل بدل رجليه. أنهي حيوان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "أرنب"
+            },
+            {
+              "id": "q23b",
+              "text": "سلحفة"
+            },
+            {
+              "id": "q23c",
+              "text": "بطة"
+            },
+            {
+              "id": "q23d",
+              "text": "ضفدعة"
+            }
+          ],
+          "correctOptionId": "q23c"
+        },
+        "difficulty": "HARD",
+        "explanation": "الحكاية بدأت بهزار: موقع كان بيبدّل كلمة egg بكلمة duck، فالـeggroll بقت duckroll."
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "خبير بيتكلم لايف على BBC من مكتبه في البيت سنة 2017، والباب اتفتح ودخل المفاجأة. مين دخل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "مدير القناة"
+            },
+            {
+              "id": "q24b",
+              "text": "كلب الجيران"
+            },
+            {
+              "id": "q24c",
+              "text": "السباك"
+            },
+            {
+              "id": "q24d",
+              "text": "عياله الصغيرين"
+            }
+          ],
+          "correctOptionId": "q24d"
+        },
+        "difficulty": "EASY",
+        "explanation": "بنته أم 4 سنين دخلت الأول، ووراها أخوها 9 شهور، ومامتهم دخلت تتزحلق تلمّهم."
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "فبراير 2021: محامي أمريكي فتح زووم قدام القاضي ومش عارف يشيل الفلتر. كان شكله إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "رائد فضا"
+            },
+            {
+              "id": "q25b",
+              "text": "كائن فضائي أخضر"
+            },
+            {
+              "id": "q25c",
+              "text": "بطاطساية"
+            },
+            {
+              "id": "q25d",
+              "text": "قطة"
+            }
+          ],
+          "correctOptionId": "q25d"
+        },
+        "difficulty": "EASY",
+        "explanation": "القاضي نفسه نشر الفيديو ونصح الناس تراجع الفلاتر لو طفل استخدم الكمبيوتر قبلهم."
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "طالب إنجليزي في 2005 محتاج مصاريف الجامعة، فباع صفحة ويب حتة حتة، الحتة بدولار. بيبيع إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "بكسلات"
+            },
+            {
+              "id": "q26b",
+              "text": "صور قطط"
+            },
+            {
+              "id": "q26c",
+              "text": "كلمات أغاني"
+            },
+            {
+              "id": "q26d",
+              "text": "إيميلات"
+            }
+          ],
+          "correctOptionId": "q26a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كسب أكتر من مليون دولار، وبعدها بشوية ساب الكلية اللي كان بيلم لها الفلوس."
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "كندي بدأ بكليبس ورق أحمر، وفضل يبدّل كل حاجة بحاجة أحسن 14 مرة. وصل في الآخر لإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "عربية فيراري"
+            },
+            {
+              "id": "q27b",
+              "text": "بيت"
+            },
+            {
+              "id": "q27c",
+              "text": "يخت"
+            },
+            {
+              "id": "q27d",
+              "text": "مزرعة خيول"
+            }
+          ],
+          "correctOptionId": "q27b"
+        },
+        "difficulty": "EASY",
+        "explanation": "في النص بدّل مقبض باب وموتوسيكل تلج، وكمان دور في فيلم."
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2016 الإنترنت اختار «بوتي ماكبوتفيس» اسم لسفينة أبحاث، والحكومة البريطانية رفضت. الاسم راح لإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "غواصة صغيرة من غير طاقم"
+            },
+            {
+              "id": "q28b",
+              "text": "بطريق في حديقة لندن"
+            },
+            {
+              "id": "q28c",
+              "text": "قارب إنقاذ في اسكتلندا"
+            },
+            {
+              "id": "q28d",
+              "text": "كافيتيريا السفينة نفسها"
+            }
+          ],
+          "correctOptionId": "q28a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "السفينة اتسمّت «ديفيد أتينبارا»، وده اسم كان طالع الخامس في التصويت."
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "أخين نرويجيين عملوا أغنية «التعلب بيقول إيه؟» سنة 2013 وكانوا فاكرينها هتفشل. عملوها ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "مسابقة يوروفيجن"
+            },
+            {
+              "id": "q29b",
+              "text": "درس إنجليزي للأطفال"
+            },
+            {
+              "id": "q29c",
+              "text": "دعاية لبرنامجهم"
+            },
+            {
+              "id": "q29d",
+              "text": "حملة لحماية التعالب"
+            }
+          ],
+          "correctOptionId": "q29c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كانوا قاصدين أغنية فاشلة بإنتاج غالي، راحت دخلت أول 10 في أمريكا."
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "صوت «الضفدع المجنون» بتاع رنات الموبايل مش ضفدع. شاب سويدي كان بيقلّد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "كلب صغير"
+            },
+            {
+              "id": "q30b",
+              "text": "موتور"
+            },
+            {
+              "id": "q30c",
+              "text": "قطر بخار"
+            },
+            {
+              "id": "q30d",
+              "text": "منبّه قديم"
+            }
+          ],
+          "correctOptionId": "q30b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "سجّل الصوت سنة 1997 وهو عنده 17 سنة، والشخصية نفسها اترسمت بعدها بست سنين."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "المغني الروسي إدوارد خيل غنّى «ترولولو» من غير ولا كلمة، بس كان ليها كلام اتشال. كان عن مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "سواق قطر سيبيريا"
+            },
+            {
+              "id": "q31b",
+              "text": "كاوبوي على حصانه"
+            },
+            {
+              "id": "q31c",
+              "text": "بحّار تايه في عاصفة"
+            },
+            {
+              "id": "q31d",
+              "text": "رائد فضاء لوحده"
+            }
+          ],
+          "correctOptionId": "q31b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الكلام ما كانش ينفع يتنشر وقتها، فقلبها «لا لا لا» وبقت ميم بعد 34 سنة."
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "«القلم والأناناس والتفاح» دخلت قايمة بيلبورد الأمريكية في 2016 برقم قياسي وقتها. كانت أقل أغنية في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "مدتها"
+            },
+            {
+              "id": "q32b",
+              "text": "عدد مشاهداتها"
+            },
+            {
+              "id": "q32c",
+              "text": "عدد لغاتها"
+            },
+            {
+              "id": "q32d",
+              "text": "سعرها"
+            }
+          ],
+          "correctOptionId": "q32a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "طولها 45 ثانية بس، والرقم اللي قبلها كان من سنة 1964."
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "«ريوايند 2018» فيديو عملته يوتيوب بنفسها تحتفل بالسنة. كسر رقم قياسي في أسبوع. رقم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "أعلى تكلفة إنتاج"
+            },
+            {
+              "id": "q33b",
+              "text": "أكتر تعليقات حلوة"
+            },
+            {
+              "id": "q33c",
+              "text": "أكتر ديسلايكات"
+            },
+            {
+              "id": "q33d",
+              "text": "أطول إعلان"
+            }
+          ],
+          "correctOptionId": "q33c"
+        },
+        "difficulty": "EASY",
+        "explanation": "قبله اللقب كان مع «Baby» بتاعة جاستن بيبر أكتر من 7 سنين."
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "صيف 2014 صاحبك تحدّاك تدلق جردل تلج على راسك وقدامك 24 ساعة. لو جبنت، المفروض تعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "تقفل حسابك أسبوع"
+            },
+            {
+              "id": "q34b",
+              "text": "تحلق شعرك"
+            },
+            {
+              "id": "q34c",
+              "text": "تتحدّى 10 غيرك"
+            },
+            {
+              "id": "q34d",
+              "text": "تتبرع بفلوس"
+            }
+          ],
+          "correctOptionId": "q34d"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان لمرضى التصلب الجانبي الضموري، ولمّ أكتر من 100 مليون دولار في سنة واحدة."
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "«تحدي المانيكان» في 2016: كله متجمّد مكانه والكاميرا بتلف حواليهم. الفكرة بدأت من مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "موظفين مطار في طوكيو"
+            },
+            {
+              "id": "q35b",
+              "text": "عارضات أزياء في باريس"
+            },
+            {
+              "id": "q35c",
+              "text": "طلبة ثانوي في فلوريدا"
+            },
+            {
+              "id": "q35d",
+              "text": "لاعيبة ريال مدريد في الأوضة"
+            }
+          ],
+          "correctOptionId": "q35c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أغنية «Black Beatles» ركبت على التحدي، وفرقتها وقفت حفلة كاملة في نصها تعمله."
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "عايز الإزازة تلف في الهوا وتنزل واقفة زي المحترفين. أحسن حاجة تملاها قد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "تلات تربع"
+            },
+            {
+              "id": "q36b",
+              "text": "حوالي التلت"
+            },
+            {
+              "id": "q36c",
+              "text": "لحد البُق"
+            },
+            {
+              "id": "q36d",
+              "text": "نقطتين تلاتة"
+            }
+          ],
+          "correctOptionId": "q36b"
+        },
+        "difficulty": "EASY",
+        "explanation": "التريند كبر في 2016 لدرجة إن مدارس كتير منعته بسبب صوت الخبط."
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "الولد اللي خلّى العالم كله يقلب أزايز في 2016 عمل الحركة قدام جمهور. كان فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "فرح ابن عمه"
+            },
+            {
+              "id": "q37b",
+              "text": "طابور مطعم برجر"
+            },
+            {
+              "id": "q37c",
+              "text": "ماتش سلة أمريكي"
+            },
+            {
+              "id": "q37d",
+              "text": "حفلة مواهب المدرسة"
+            }
+          ],
+          "correctOptionId": "q37d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مايك سيناتوري شهرها، بس نفس الفكرة كانت ظهرت في برنامج مسابقات سنة 2010."
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "أول 15 ثانية من أي فيديو «هارلم شيك» شكلها واحد. بيحصل فيها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "الكل نايم والمنبّه بيرن"
+            },
+            {
+              "id": "q38b",
+              "text": "اتنين بيتخانقوا على كرسي"
+            },
+            {
+              "id": "q38c",
+              "text": "طابور ماشي على الإيقاع"
+            },
+            {
+              "id": "q38d",
+              "text": "واحد بيرقص والباقي مطنّشه"
+            }
+          ],
+          "correctOptionId": "q38d"
+        },
+        "difficulty": "EASY",
+        "explanation": "أول ما المزيكا تقلب، الصورة تقطع على الناس كلها بتتنطط بلبس غريب."
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "«هارلم شيك» كان اسم حاجة في نيويورك من التمانينات، قبل ما يبقى ميم بـ30 سنة. اسم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "محطة مترو"
+            },
+            {
+              "id": "q39b",
+              "text": "رقصة شوارع"
+            },
+            {
+              "id": "q39c",
+              "text": "نادي سلة"
+            },
+            {
+              "id": "q39d",
+              "text": "مشروب لبن"
+            }
+          ],
+          "correctOptionId": "q39b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "رقصة الميم مالهاش أي علاقة بالأصلية غير الاسم اللي جه من أغنية الفيديوهات."
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "«قهوة دالجونا» اللي دراعاتنا اتخلعت فيها أيام الحظر. أنهي قهوة بس اللي تعمل الرغوة دي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "سريعة الذوبان"
+            },
+            {
+              "id": "q40b",
+              "text": "إسبريسو طازة"
+            },
+            {
+              "id": "q40c",
+              "text": "تركي محوّجة"
+            },
+            {
+              "id": "q40d",
+              "text": "عربي شقرا"
+            }
+          ],
+          "correctOptionId": "q40a"
+        },
+        "difficulty": "EASY",
+        "explanation": "السر في طريقة تجفيف الحبيبات، عشان كده البن المطحون عمره ما هينفش كده."
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "اسم «دالجونا» كوري، بس الفنجان اللي الممثل داقه في البرنامج وسمّاه كان في مكان تاني. فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "إيطاليا"
+            },
+            {
+              "id": "q41b",
+              "text": "ماكاو"
+            },
+            {
+              "id": "q41c",
+              "text": "فيتنام"
+            },
+            {
+              "id": "q41d",
+              "text": "إسطنبول"
+            }
+          ],
+          "correctOptionId": "q41b"
+        },
+        "difficulty": "HARD",
+        "explanation": "صاحب الكافيه كان بيضربها بإيده من سنين، ومعظم «قهوة الدالجونا» مفيهاش دالجونا."
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "رقصة «فلوس» (Floss) بتاعة فورتنايت مالهاش دعوة بالفلوس. الاسم جاي من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "خيط السنان"
+            },
+            {
+              "id": "q42b",
+              "text": "حزام الأمان"
+            },
+            {
+              "id": "q42c",
+              "text": "شريط الجزمة"
+            },
+            {
+              "id": "q42d",
+              "text": "حبل الغسيل"
+            }
+          ],
+          "correctOptionId": "q42a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الحركة كأنك ماسك خيط سنان عملاق محدّش شايفه وبتعدّيه حوالين وسطك."
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "حركة «الداب» بتاعة اللاعيبة: راسك تنزل ودراعك يطير. اللي مش فاهم يفتكرك بتعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "بتلبس جاكت"
+            },
+            {
+              "id": "q43b",
+              "text": "بتشدّ قوس"
+            },
+            {
+              "id": "q43c",
+              "text": "بتدوّر على تاكسي"
+            },
+            {
+              "id": "q43d",
+              "text": "بتعطس"
+            }
+          ],
+          "correctOptionId": "q43d"
+        },
+        "difficulty": "EASY",
+        "explanation": "الموضة ولّعت في أواخر 2015 بعد نجم فوتبول أمريكاني عملها 8 ثواني في الملعب."
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل «الداب» بحوالي 20 سنة، شخصية كرتون كانت بتعمل نفس الحركة وهي بتستعرض. في أنهي أنمي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "كابتن ماجد"
+            },
+            {
+              "id": "q44b",
+              "text": "سلام دانك"
+            },
+            {
+              "id": "q44c",
+              "text": "دراجون بول زد"
+            },
+            {
+              "id": "q44d",
+              "text": "سيلور مون"
+            }
+          ],
+          "correctOptionId": "q44c"
+        },
+        "difficulty": "HARD",
+        "explanation": "كانت حركة جوهان وهو لابس البطل الخارق، واليابانيين شافوها قبلها في مسلسلات السبعينات."
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "أول «فلاش موب» ناجح كان في محل في نيويورك 2003: أكتر من 130 واحد اتلمّوا حوالين حاجة واحدة. إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "سجادة"
+            },
+            {
+              "id": "q45b",
+              "text": "بيانو"
+            },
+            {
+              "id": "q45c",
+              "text": "تلاجة"
+            },
+            {
+              "id": "q45d",
+              "text": "سرير"
+            }
+          ],
+          "correctOptionId": "q45a"
+        },
+        "difficulty": "HARD",
+        "explanation": "كانوا متفقين يقولوا للبياع إنهم عايشين كلهم سوا وبياخدوا قرار الشرا مع بعض."
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "رقصة «رينيجيد» كسّرت تيك توك في أول 2020، والكل نسي صاحبتها الأصلية. مين كانت؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "مدرّبة باليه روسية"
+            },
+            {
+              "id": "q46b",
+              "text": "تلميذة عندها 14 سنة"
+            },
+            {
+              "id": "q46c",
+              "text": "مغنية راب من لندن"
+            },
+            {
+              "id": "q46d",
+              "text": "راقصة مع بيونسيه"
+            }
+          ],
+          "correctOptionId": "q46b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جلايا هارمون عملتها في 5 لـ10 دقايق قبل التمرين، واسمها اتعرف متأخر بعد مقال جرنال."
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "«أولد تاون رود» كبرت من تيك توك، وبيلبورد شالتها من قايمة سنة 2019 وقالت دي مش منّنا. قايمة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "الراب"
+            },
+            {
+              "id": "q47b",
+              "text": "الروك"
+            },
+            {
+              "id": "q47c",
+              "text": "الكانتري"
+            },
+            {
+              "id": "q47d",
+              "text": "الجاز"
+            }
+          ],
+          "correctOptionId": "q47c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المزيكا مبنية على حتة من أغنية روك، المنتج لقاها بالصدفة في اقتراحات يوتيوب."
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "الفستان اللي خرب بيوت سنة 2015. بعيد عن الصورة، هو كان لونه إيه بجد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "بنفسجي وفضي"
+            },
+            {
+              "id": "q48b",
+              "text": "أخضر وبني"
+            },
+            {
+              "id": "q48c",
+              "text": "أبيض ودهبي"
+            },
+            {
+              "id": "q48d",
+              "text": "أزرق وأسود"
+            }
+          ],
+          "correctOptionId": "q48d"
+        },
+        "difficulty": "EASY",
+        "explanation": "في أسبوع واحد اتكتب عنه أكتر من 10 مليون تويتة، والمحل باعه كله في نص ساعة."
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "فستان 2015 الشهير كان متجاب لفرح في اسكتلندا. مين اللي كانت هتلبسه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "مغنية الفرح"
+            },
+            {
+              "id": "q49b",
+              "text": "أم العروسة"
+            },
+            {
+              "id": "q49c",
+              "text": "أخت العريس"
+            },
+            {
+              "id": "q49d",
+              "text": "العروسة نفسها"
+            }
+          ],
+          "correctOptionId": "q49b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بعتت صورته لبنتها قبل الفرح تاخد رأيها، ومن ساعتها ما اتفقوش على لونه."
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "بيتزا «هاواي» مالهاش دعوة بجزر هاواي. صاحبها خد الاسم منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "يافطة سينما"
+            },
+            {
+              "id": "q50b",
+              "text": "أغنية في الراديو"
+            },
+            {
+              "id": "q50c",
+              "text": "علبة الأناناس"
+            },
+            {
+              "id": "q50d",
+              "text": "قميص مشجّر"
+            }
+          ],
+          "correctOptionId": "q50c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان متعوّد يعمل أكل صيني كندي مسكّر وحادق، فقال يجرّبها على البيتزا."
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2017 رئيس دولة هزّر مع طلبة وقال لو بإيده يمنع الأناناس على البيتزا. رئيس إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "إيطاليا"
+            },
+            {
+              "id": "q51b",
+              "text": "كرواتيا"
+            },
+            {
+              "id": "q51c",
+              "text": "اليونان"
+            },
+            {
+              "id": "q51d",
+              "text": "أيسلندا"
+            }
+          ],
+          "correctOptionId": "q51d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الهزار قلب خناقة عالمية، ورئيس وزرا كندا رد مدافع عن اختراع بلده."
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "بيضة إنستجرام كسرت الرقم القياسي للايكات في يناير 2019، وفضلت لحد ديسمبر 2022. صورة مين شالتها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "زفاف جاستن بيبر"
+            },
+            {
+              "id": "q52b",
+              "text": "ميسي بكاس العالم"
+            },
+            {
+              "id": "q52c",
+              "text": "محمد صلاح مع بناته"
+            },
+            {
+              "id": "q52d",
+              "text": "رونالدو في السعودية"
+            }
+          ],
+          "correctOptionId": "q52b"
+        },
+        "difficulty": "EASY",
+        "explanation": "حساب البيضة رد عليه بخفة دم: «النهارده خد التاج... لحد دلوقتي»."
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "بيضة إنستجرام بقت تتشقق صورة ورا صورة، وفي الآخر طلع وراها رسالة. عن إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "الأكل الصحي"
+            },
+            {
+              "id": "q53b",
+              "text": "الصحة النفسية"
+            },
+            {
+              "id": "q53c",
+              "text": "الرفق بالفراخ"
+            },
+            {
+              "id": "q53d",
+              "text": "الاحتباس الحراري"
+            }
+          ],
+          "correctOptionId": "q53b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البيضة «قالت» إن ضغط السوشيال ميديا بيشرخها، ونصحت اللي تعبان يتكلم مع حد."
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "كايلي جينر ردّت بفيديو على البيضة اللي خدت منها رقم اللايكات. عملت إيه في الفيديو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "كسرت بيضة على الأرض"
+            },
+            {
+              "id": "q54b",
+              "text": "كلت أومليت بالجبنة"
+            },
+            {
+              "id": "q54c",
+              "text": "لبست فستان بيضاوي"
+            },
+            {
+              "id": "q54d",
+              "text": "حطّت بيضة في متحف"
+            }
+          ],
+          "correctOptionId": "q54a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صورة البيضة نفسها كانت جاهزة على موقع صور من 2015، والعنوان «بيض على خلفية بيضا»."
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "خناقة نطق GIF: مخترعها طلع سنة 2013 وحسمها. على كلامه، مين اللي بينطقها صح؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "اللي بيعطّش الجيم"
+            },
+            {
+              "id": "q55b",
+              "text": "اللي بينطقها «جايف»"
+            },
+            {
+              "id": "q55c",
+              "text": "اللي بينطقها بجيم مصري"
+            },
+            {
+              "id": "q55d",
+              "text": "اللي بيقولها حرف حرف"
+            }
+          ],
+          "correctOptionId": "q55a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الناس طنّشته، وفي تصويت مبرمجين 65% فضلوا ينطقوها بالجيم المصري."
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "اللي عملوا صيغة GIF كانوا بيقولوا إن اسمها على وزن ماركة حاجة من البقالة. ماركة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "مسحوق غسيل"
+            },
+            {
+              "id": "q56b",
+              "text": "زبدة فول سوداني"
+            },
+            {
+              "id": "q56c",
+              "text": "لبان نعناع"
+            },
+            {
+              "id": "q56d",
+              "text": "صلصة طماطم"
+            }
+          ],
+          "correctOptionId": "q56b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الماركة «Jif»، وكانوا بيقلّدوا إعلانها: «المبرمجين اللي بيختاروا صح بيختاروا جِف»."
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "رول المناديل في الحمام: الطرف ينزل من قدام ولا من ورا؟ الاستطلاعات طلعت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "محدّش فارق معاه"
+            },
+            {
+              "id": "q57b",
+              "text": "نص بالنص بالظبط"
+            },
+            {
+              "id": "q57c",
+              "text": "الأغلبية مع قدام"
+            },
+            {
+              "id": "q57d",
+              "text": "الأغلبية مع ورا"
+            }
+          ],
+          "correctOptionId": "q57c"
+        },
+        "difficulty": "EASY",
+        "explanation": "حوالي 70% مع قدام، بس اللي عنده قطة شقية ليه عذره يخليه من ورا."
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "«جافا كيك»: كيكة ولا بسكوتة؟ محكمة بريطانية قعدت تقرر سنة 1991. ليه ده كان مهم أوي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "المقاس بيغيّر السعر"
+            },
+            {
+              "id": "q58b",
+              "text": "الضرايب بتفرق"
+            },
+            {
+              "id": "q58c",
+              "text": "في حساسية من البسكوت"
+            },
+            {
+              "id": "q58d",
+              "text": "المدارس بتمنع الكيك"
+            }
+          ],
+          "correctOptionId": "q58b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الشركة خبزت واحدة عملاقة وقالت: الكيك لما يبات ينشف، والبسكوت يطرى. وكسبت كيكة."
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "الهوت دوج يتحسب ساندوتش؟ قاموس ميريام وبستر قال آه سنة 2016. مين كان قال لأ قبلها بسنة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "قاموس أوكسفورد"
+            },
+            {
+              "id": "q59b",
+              "text": "سلسلة ماكدونالدز"
+            },
+            {
+              "id": "q59c",
+              "text": "وزارة الصحة الأمريكية"
+            },
+            {
+              "id": "q59d",
+              "text": "مجلس الهوت دوج"
+            }
+          ],
+          "correctOptionId": "q59d"
+        },
+        "difficulty": "HARD",
+        "explanation": "قاضية في المحكمة العليا الأمريكية اتسألت كمان، وقالت حسب تعريفك للساندوتش."
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "قرد في إندونيسيا مسك كاميرا مصوّر وخد سيلفي بضحكة لفّت العالم. القضية وصلت المحاكم على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "تمن الكاميرا"
+            },
+            {
+              "id": "q60b",
+              "text": "ملكية القرد"
+            },
+            {
+              "id": "q60c",
+              "text": "رخصة التصوير"
+            },
+            {
+              "id": "q60d",
+              "text": "حقوق الصورة"
+            }
+          ],
+          "correctOptionId": "q60d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "محكمة أمريكية قالت في 2018 إن الحيوانات ماينفعش يبقى لها حقوق نشر."
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "صيف 2023: فيلم كله بمبي وفيلم عن قنبلة نزلوا في يوم واحد، والناس حجزت الاتنين ورا بعض. سمّوها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "باربنهايمر"
+            },
+            {
+              "id": "q61b",
+              "text": "بينك بوم"
+            },
+            {
+              "id": "q61c",
+              "text": "باربيجيدون"
+            },
+            {
+              "id": "q61d",
+              "text": "أوبنباربي"
+            }
+          ],
+          "correctOptionId": "q61a"
+        },
+        "difficulty": "EASY",
+        "explanation": "بدل ما الفيلمين يتنافسوا، الخناقة بقت: تشوف أنهي واحد فيهم الأول؟"
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "السبينر بيفضل يلف ويلف من خبطة صباع واحدة. حتة إيه اللي في نصه هي السر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "سوستة"
+            },
+            {
+              "id": "q62b",
+              "text": "بطارية حجر"
+            },
+            {
+              "id": "q62c",
+              "text": "رولمان بلي"
+            },
+            {
+              "id": "q62d",
+              "text": "مغناطيس"
+            }
+          ],
+          "correctOptionId": "q62c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الجنون بيه كان في 2017، ومدارس في أمريكا وبريطانيا وأستراليا منعته من الفصول."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "دفعت في عروسة لابوبو ومش عارف أنهي واحدة هتطلع لك غير لما تفتح. العلبة دي اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "جيفت كارد"
+            },
+            {
+              "id": "q63b",
+              "text": "هابي ميل"
+            },
+            {
+              "id": "q63c",
+              "text": "لانش بوكس"
+            },
+            {
+              "id": "q63d",
+              "text": "بلايند بوكس"
+            }
+          ],
+          "correctOptionId": "q63d"
+        },
+        "difficulty": "EASY",
+        "explanation": "التقليد بتاعها الناس سمّته «لافوفو»، وفي نسخ منه عدد السنان بيفضحه."
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "عايز تكشف لابوبو المضروبة؟ عدّ سنانها. الأصلية عندها كام سنّة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "9"
+            },
+            {
+              "id": "q64b",
+              "text": "6"
+            },
+            {
+              "id": "q64c",
+              "text": "12"
+            },
+            {
+              "id": "q64d",
+              "text": "32"
+            }
+          ],
+          "correctOptionId": "q64a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لابوبو بنت مش ولد، وليها عصابة صحاب كاملة اسمها «الوحوش»."
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "رسّام لابوبو اتولد في هونج كونج، بس اتربّى في بلد أوروبي وحواديت الشمال أثّرت فيه. أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "سويسرا"
+            },
+            {
+              "id": "q65b",
+              "text": "هولندا"
+            },
+            {
+              "id": "q65c",
+              "text": "البرتغال"
+            },
+            {
+              "id": "q65d",
+              "text": "بولندا"
+            }
+          ],
+          "correctOptionId": "q65b"
+        },
+        "difficulty": "HARD",
+        "explanation": "رسمها في كتاب قصص سنة 2015، قبل ما تبقى لعبة متعلقة في الشنط بسنين."
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "فكرة «بوكيمون جو» بدأت بكدبة أبريل سنة 2014: تصطاد بوكيمونات جوه تطبيق تاني. أنهي تطبيق؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "إنستجرام"
+            },
+            {
+              "id": "q66b",
+              "text": "خرايط جوجل"
+            },
+            {
+              "id": "q66c",
+              "text": "أوبر"
+            },
+            {
+              "id": "q66d",
+              "text": "سناب شات"
+            }
+          ],
+          "correctOptionId": "q66b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الكدبة عجبت الناس لدرجة إنها اتعملت بجد، ونزلت اللعبة في صيف 2016."
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "«عم بوكيمون» في تايوان كان بيلعب بوكيمون جو بـ72 موبايل مرة واحدة. مركّبهم على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "كرسي متحرك"
+            },
+            {
+              "id": "q67b",
+              "text": "عجلة"
+            },
+            {
+              "id": "q67c",
+              "text": "عربية نقل"
+            },
+            {
+              "id": "q67d",
+              "text": "توك توك"
+            }
+          ],
+          "correctOptionId": "q67b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كان مشغّل عليهم أكتر من 20 حساب، يعني فريق كامل في راجل واحد."
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "أسهم نينتندو طارت مع «بوكيمون جو»، وبعدين وقعت 18% في يوم واحد. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "السيرفرات وقعت أسبوع"
+            },
+            {
+              "id": "q68b",
+              "text": "قالت إن اللعبة مش بتاعتها"
+            },
+            {
+              "id": "q68c",
+              "text": "ظهرت لعبة تقليد أقوى"
+            },
+            {
+              "id": "q68d",
+              "text": "اللعبة اتمنعت في أمريكا"
+            }
+          ],
+          "correctOptionId": "q68b"
+        },
+        "difficulty": "HARD",
+        "explanation": "كانت أكبر وقعة للسهم في يوم واحد من سنة 1990."
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "أول لعبة «سلايم» نزلت الأسواق سنة 1976 كانت متعبّية في علبة على شكل مقرف. شكل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "كوز ذرة"
+            },
+            {
+              "id": "q69b",
+              "text": "صفيحة زبالة"
+            },
+            {
+              "id": "q69c",
+              "text": "فردة شراب"
+            },
+            {
+              "id": "q69d",
+              "text": "حلة طبيخ"
+            }
+          ],
+          "correctOptionId": "q69b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "السر في «صمغ الجوار»، وبعد كده نزّلوا نسخ جواها عيون ودود بلاستيك."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 1995 كتاب ياباني حط عصاية السيلفي وسط 101 اختراع. الاختراعات دي كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "غيّرت العالم"
+            },
+            {
+              "id": "q70b",
+              "text": "من أفلام الخيال"
+            },
+            {
+              "id": "q70c",
+              "text": "مالهاش لازمة"
+            },
+            {
+              "id": "q70d",
+              "text": "للعواجيز بس"
+            }
+          ],
+          "correctOptionId": "q70c"
+        },
+        "difficulty": "EASY",
+        "explanation": "عشرين سنة وبقت في إيد كل سايح، لحد ما مدن ديزني منعتها خالص."
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "«الهوفر بورد» اللي الكل ركبه ووقع من عليه في 2015، اسمه في حد ذاته كدبة. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "بيتحرك بالزق مش بموتور"
+            },
+            {
+              "id": "q71b",
+              "text": "له عجلة واحدة مش اتنين"
+            },
+            {
+              "id": "q71c",
+              "text": "بيشتغل ببنزين مش كهربا"
+            },
+            {
+              "id": "q71d",
+              "text": "بيمشي على الأرض مش طاير"
+            }
+          ],
+          "correctOptionId": "q71d"
+        },
+        "difficulty": "EASY",
+        "explanation": "اللوح الطاير بجد كان في فيلم «العودة للمستقبل 2» سنة 1989."
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "«تاماجوتشي»، الكائن اللي كان بيموت منك في الحصة، اسمه كلمتين يابانيين: «ساعة» وإيه كمان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "جيب"
+            },
+            {
+              "id": "q72b",
+              "text": "بيضة"
+            },
+            {
+              "id": "q72c",
+              "text": "قلب"
+            },
+            {
+              "id": "q72d",
+              "text": "قطة"
+            }
+          ],
+          "correctOptionId": "q72b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اللي عملوه كسبوا سنة 1997 جايزة «إيج نوبل» الهزلية، وفي الاقتصاد كمان!"
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "أساور الأستك الملوّنة «لوم باندز» اخترع نولها أب بيلعب مع بناته. كان بيشتغل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "ترزي حريمي"
+            },
+            {
+              "id": "q73b",
+              "text": "دكتور أطفال"
+            },
+            {
+              "id": "q73c",
+              "text": "مهندس تصادم عربيات"
+            },
+            {
+              "id": "q73d",
+              "text": "مدرّس رسم في حضانة"
+            }
+          ],
+          "correctOptionId": "q73c"
+        },
+        "difficulty": "HARD",
+        "explanation": "صوابعه كانت أكبر من إنها تعمل العُقد زي بناته، فرصّ دبابيس في لوح خشب."
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "«البوب سوكيت»، المسكة اللي بتلزق ورا الموبايل، اخترعها أستاذ جامعة. كان بيدرّس إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "فيزيا"
+            },
+            {
+              "id": "q74b",
+              "text": "فلسفة"
+            },
+            {
+              "id": "q74c",
+              "text": "تصميم"
+            },
+            {
+              "id": "q74d",
+              "text": "طب عيون"
+            }
+          ],
+          "correctOptionId": "q74b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الفكرة الأولى كانت جراب آيفون 4 في ضهره حتة تلمّ السماعة."
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "دباديب «بيني بيبيز» جنّنت أمريكا في التسعينات، والشركة كانت عاملة حيلة تجري الناس عليها. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "تخبّي دهب في واحد منهم"
+            },
+            {
+              "id": "q75b",
+              "text": "توقّف إنتاج شخصيات"
+            },
+            {
+              "id": "q75c",
+              "text": "تبيعها للعيال بس"
+            },
+            {
+              "id": "q75d",
+              "text": "تغيّر سعرها كل ساعة"
+            }
+          ],
+          "correctOptionId": "q75b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في عز الجنان كانوا 10% من كل مبيعات إيباي، وناس أمّنت على مجموعتها."
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "كوبايات ستانلي بقت شياكة على تيك توك، بس الشركة عندها أكتر من 100 سنة. كانت مشهورة بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "ترامس الصلب"
+            },
+            {
+              "id": "q76b",
+              "text": "كشافات الصيد"
+            },
+            {
+              "id": "q76c",
+              "text": "ولّاعات البنزين"
+            },
+            {
+              "id": "q76d",
+              "text": "شنط المدارس"
+            }
+          ],
+          "correctOptionId": "q76a"
+        },
+        "difficulty": "EASY",
+        "explanation": "بيتقال إن الجيش الأمريكي كان بيرمي الترمس من الطيارة يشوف هيستحمل ولا لأ."
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2016 آبل غيّرت إيموجي المسدس عشان يبقى أهدى. بقى شكله إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "قوس وسهم"
+            },
+            {
+              "id": "q77b",
+              "text": "مسدس مية"
+            },
+            {
+              "id": "q77c",
+              "text": "بخّاخ ألوان"
+            },
+            {
+              "id": "q77d",
+              "text": "مجفف شعر"
+            }
+          ],
+          "correctOptionId": "q77b"
+        },
+        "difficulty": "EASY",
+        "explanation": "تاني يوم بالظبط مايكروسوفت عملت العكس: كان عندها مسدس لعبة وقلبته حقيقي!"
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "بص على إيموجي النتيجة في الآيفون، هتلاقي عليه تاريخ ثابت عمره ما بيتغير. كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "24 فبراير"
+            },
+            {
+              "id": "q78b",
+              "text": "1 يناير"
+            },
+            {
+              "id": "q78c",
+              "text": "17 يوليو"
+            },
+            {
+              "id": "q78d",
+              "text": "9 سبتمبر"
+            }
+          ],
+          "correctOptionId": "q78c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ده يوم ما آبل أعلنت برنامج النتيجة بتاعها في 2002، وبسببه بقى يوم الإيموجي العالمي."
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل ما نسمع عن الإيموجي، شباب اليابان حبّوا بيجر في التسعينات عشان بيبعت رسمة معينة. رسمة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "قلب"
+            },
+            {
+              "id": "q79b",
+              "text": "وش بيضحك"
+            },
+            {
+              "id": "q79c",
+              "text": "وردة"
+            },
+            {
+              "id": "q79d",
+              "text": "شمس"
+            }
+          ],
+          "correctOptionId": "q79a"
+        },
+        "difficulty": "HARD",
+        "explanation": "واحد من فريقه رسم بعدها 176 إيموجي سنة 1999، كل واحد 12 في 12 نقطة بس."
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "كل بلد شايفة علامة @ حاجة. الطلاينة بيسمّوها على اسم كائن. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "العقرب"
+            },
+            {
+              "id": "q80b",
+              "text": "الفراشة"
+            },
+            {
+              "id": "q80c",
+              "text": "الحلزون"
+            },
+            {
+              "id": "q80d",
+              "text": "السمكة"
+            }
+          ],
+          "correctOptionId": "q80c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الهولنديين شايفينها ديل قرد، واليونانيين بطة، وفي تايوان فار صغير."
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "الإسبان بيقولوا على @ «أروبا»، وده وزن قديم اسمه جاي من العربي. من أنهي كلمة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "القربة"
+            },
+            {
+              "id": "q81b",
+              "text": "الرغبة"
+            },
+            {
+              "id": "q81c",
+              "text": "العربة"
+            },
+            {
+              "id": "q81d",
+              "text": "الربع"
+            }
+          ],
+          "correctOptionId": "q81d"
+        },
+        "difficulty": "HARD",
+        "explanation": "الأروبا كانت حوالي 25 رطل، والتجار كانوا بيختصروها بعلامة شبه @ قبل الإيميل بقرون."
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "بعتّ 😂 في جروب العيلة وابنك قال لك ده بتاع الكبار. جيل زد بيضحك بأنهي إيموجي بداله؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "نار"
+            },
+            {
+              "id": "q82b",
+              "text": "مهرّج"
+            },
+            {
+              "id": "q82c",
+              "text": "وش مقلوب"
+            },
+            {
+              "id": "q82d",
+              "text": "جمجمة"
+            }
+          ],
+          "correctOptionId": "q82d"
+        },
+        "difficulty": "EASY",
+        "explanation": "يعني «موّتني من الضحك». والـ😂 نفسه كان كلمة السنة في أوكسفورد 2015!"
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل «ميوزيكلي» اللي بقى تيك توك، نفس الفريق عمل تطبيق فيديوهات قصيرة وفشل. كان عن إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "الطبخ"
+            },
+            {
+              "id": "q83b",
+              "text": "الرياضة"
+            },
+            {
+              "id": "q83c",
+              "text": "التعليم"
+            },
+            {
+              "id": "q83d",
+              "text": "السفر"
+            }
+          ],
+          "correctOptionId": "q83c"
+        },
+        "difficulty": "HARD",
+        "explanation": "محدّش كمّل عليه، فقلبوا الفكرة لعيال بتحرّك شفايفها على الأغاني."
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "جروب العيلة صدّعك وعايز تكتمه. لحد 2020 أطول كتم على واتساب كان قد إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "سنة"
+            },
+            {
+              "id": "q84b",
+              "text": "8 ساعات"
+            },
+            {
+              "id": "q84c",
+              "text": "شهر"
+            },
+            {
+              "id": "q84d",
+              "text": "أسبوع"
+            }
+          ],
+          "correctOptionId": "q84a"
+        },
+        "difficulty": "EASY",
+        "explanation": "في أكتوبر 2020 واتساب شالها وحط مكانها «دايمًا»، والبشرية ارتاحت."
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "شبح سناب شات كان ليه اسم دلع عند اللي عملوه، على اسم فنان حقيقي. فنان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "مغني راب"
+            },
+            {
+              "id": "q85b",
+              "text": "ممثل أفلام رعب"
+            },
+            {
+              "id": "q85c",
+              "text": "ساحر استعراضي"
+            },
+            {
+              "id": "q85d",
+              "text": "رسام كاريكاتير"
+            }
+          ],
+          "correctOptionId": "q85a"
+        },
+        "difficulty": "HARD",
+        "explanation": "سمّوه «جوست فيس تشيلا» على وزن «جوست فيس كيلا» من فرقة وو تانج كلان."
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "نجوم «فاين» الله يرحمه كانوا بيعملوا قطعات المونتاج وهم بيصوّروا، من غير أي برنامج. إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "يرفعوا صباعهم عن الشاشة"
+            },
+            {
+              "id": "q86b",
+              "text": "يصقّفوا قدام المايك"
+            },
+            {
+              "id": "q86c",
+              "text": "يهزّوا الموبايل مرتين"
+            },
+            {
+              "id": "q86d",
+              "text": "يغطّوا الكاميرا بإيدهم"
+            }
+          ],
+          "correctOptionId": "q86a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الكاميرا كانت بتسجّل بس وإنت لامس الشاشة، والفيديو كله 6 ثواني وبيعيد نفسه."
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل ما يفتحوا القاموس ويلاقوا كلمة «تويتر»، اللي عملوه خطرت لهم كلمة قريبة منها. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "تيكر"
+            },
+            {
+              "id": "q87b",
+              "text": "بيبر"
+            },
+            {
+              "id": "q87c",
+              "text": "تويتش"
+            },
+            {
+              "id": "q87d",
+              "text": "باز"
+            }
+          ],
+          "correctOptionId": "q87c"
+        },
+        "difficulty": "HARD",
+        "explanation": "فكروا فيه عشان الموبايل بيترعش لما تجيلك رسالة، بس حسّوه مش حلو لمنتج."
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "عصفورة تويتر الزرقا كان اسمها «لاري»، على اسم نجم كبير. نجم في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "التنس"
+            },
+            {
+              "id": "q88b",
+              "text": "السينما"
+            },
+            {
+              "id": "q88c",
+              "text": "الجاز"
+            },
+            {
+              "id": "q88d",
+              "text": "كرة السلة"
+            }
+          ],
+          "correctOptionId": "q88d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لاري بيرد لعب لبوسطن سيلتكس، واسم عيلته معناه «عصفور»."
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "زمان كنت بتكتب كلمتين معوّجين عشان تثبت إنك مش روبوت. من غير ما تعرف كنت بتساعد جوجل في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "تعليم الأطفال الإملاء"
+            },
+            {
+              "id": "q89b",
+              "text": "تصليح خطوط اليد في البنوك"
+            },
+            {
+              "id": "q89c",
+              "text": "ترجمة أفلام للغات تانية"
+            },
+            {
+              "id": "q89d",
+              "text": "تحويل كتب قديمة لديجيتال"
+            }
+          ],
+          "correctOptionId": "q89d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بنفس الطريقة اتفرّغ أرشيف جرنال نيويورك تايمز، كلمة كلمة من ملايين الناس."
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "أول «دودل» على لوجو جوجل سنة 1998 رسمه المؤسسين نفسهم. كانوا عايزين يقولوا للناس إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "نزّلنا موقع الصور"
+            },
+            {
+              "id": "q90b",
+              "text": "محتاجين موظفين"
+            },
+            {
+              "id": "q90c",
+              "text": "جوجل بقى عندها سنة"
+            },
+            {
+              "id": "q90d",
+              "text": "إحنا مسافرين"
+            }
+          ],
+          "correctOptionId": "q90d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كانوا رايحين مهرجان في الصحرا، وخافوا الموقع يقع وهم مش موجودين."
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "النت قطع وطلع لك الديناصور على كروم. ليه اختاروا ديناصور بالذات؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "عشان بيجري أسرع من الواي فاي"
+            },
+            {
+              "id": "q91b",
+              "text": "كأنك رجعت لما قبل التاريخ"
+            },
+            {
+              "id": "q91c",
+              "text": "الديناصور كان لوجو جوجل القديم"
+            },
+            {
+              "id": "q91d",
+              "text": "المبرمج كان بيحب «جوراسيك بارك»"
+            }
+          ],
+          "correctOptionId": "q91b"
+        },
+        "difficulty": "EASY",
+        "explanation": "لو مدير الشبكة قفل اللعبة، بيطلع لك نيزك نازل على دماغ الديناصور."
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "في الفرانكو كلمة «سؤال» بتتكتب كده: «so2al». الـ2 دي واقفة مكان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "القاف"
+            },
+            {
+              "id": "q92b",
+              "text": "الهمزة"
+            },
+            {
+              "id": "q92c",
+              "text": "العين"
+            },
+            {
+              "id": "q92d",
+              "text": "الحاء"
+            }
+          ],
+          "correctOptionId": "q92b"
+        },
+        "difficulty": "EASY",
+        "explanation": "وعشان المصريين بيقلبوا القاف همزة، ساعات بيكتبوا القاف 2 برضه."
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "اللي اخترعوا الفرانكو اختاروا رقم 3 بالذات لحرف العين. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "شبه العين في المراية"
+            },
+            {
+              "id": "q93b",
+              "text": "كلمة «عين» 3 حروف"
+            },
+            {
+              "id": "q93c",
+              "text": "زرار الـ3 فوق حرف الـE"
+            },
+            {
+              "id": "q93d",
+              "text": "العين تالت حرف في الأبجدية"
+            }
+          ],
+          "correctOptionId": "q93a"
+        },
+        "difficulty": "EASY",
+        "explanation": "نفس الفكرة مع الـ7 والحاء: رقم شكله قريب من الحرف اللي مالوش مقابل في الإنجليزي."
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "أيام الرسايل الـSMS بفلوس، اللي بيكتب فرانكو كان بيوفّر عن اللي بيكتب عربي. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "بتوصل من غير رصيد"
+            },
+            {
+              "id": "q94b",
+              "text": "الرد عليها ببلاش"
+            },
+            {
+              "id": "q94c",
+              "text": "الشبكة عاملة عليها خصم"
+            },
+            {
+              "id": "q94d",
+              "text": "الرسالة بتاخد حروف أكتر"
+            }
+          ],
+          "correctOptionId": "q94d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ومن هنا ناس كتير كتبت عربي بحروف إنجليزي وهي مش شاطرة في الإنجليزي أصلاً."
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "في الفرانكو لو حطيت شرطة فوق جنب الرقم الحرف بينقّط. يبقى '3 معناها أنهي حرف؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "غ"
+            },
+            {
+              "id": "q95b",
+              "text": "ظ"
+            },
+            {
+              "id": "q95c",
+              "text": "خ"
+            },
+            {
+              "id": "q95d",
+              "text": "ض"
+            }
+          ],
+          "correctOptionId": "q95a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وعلى نفس القاعدة: '7 يعني خ، و'6 يعني ظ، و'9 يعني ض."
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "«أساحبي» كان ليه ابن عم من نفس نوع الكوميكس في بلد عربي تاني، اسمه «بوزبال». أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "العراق"
+            },
+            {
+              "id": "q96b",
+              "text": "لبنان"
+            },
+            {
+              "id": "q96c",
+              "text": "السودان"
+            },
+            {
+              "id": "q96d",
+              "text": "المغرب"
+            }
+          ],
+          "correctOptionId": "q96d"
+        },
+        "difficulty": "HARD",
+        "explanation": "بدأ مسلسل كرتون سنة 2011، يعني قبل أساحبي بسنة، وبعدها بقى له صفحة على فيسبوك."
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "أبلة فاهيتا بتنده بنتها «كارو» باسم دلع أطول عمره ما راح من دماغنا. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "كراميلا"
+            },
+            {
+              "id": "q97b",
+              "text": "كتكوتة"
+            },
+            {
+              "id": "q97c",
+              "text": "كوكي"
+            },
+            {
+              "id": "q97d",
+              "text": "كركورة"
+            }
+          ],
+          "correctOptionId": "q97d"
+        },
+        "difficulty": "EASY",
+        "explanation": "كارو عندها خمس سنين، وليها أخ رضيع اسمه بودي، واللي ورا العروسة شابين مخبيين شخصيتهم."
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "مسلسل «دراما كوين» على نتفليكس: أبلة فاهيتا عاملة مغامرة كاملة عشان تثبت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "إنها بتعرف تغنّي"
+            },
+            {
+              "id": "q98b",
+              "text": "إن المرحوم عايش"
+            },
+            {
+              "id": "q98c",
+              "text": "إن الشقة ملكها"
+            },
+            {
+              "id": "q98d",
+              "text": "براءتها من جريمة"
+            }
+          ],
+          "correctOptionId": "q98d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "6 حلقات نزلوا في مارس 2021، وكركورة هي اللي بتدوّر معاها على الجاني."
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل ما «آه لو لعبت يا زهر» تلف كل فرح ومحل، كانت أغنية جوه فيلم مصري. أنهي فيلم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "جحيم في الهند"
+            },
+            {
+              "id": "q99b",
+              "text": "الهرم الرابع"
+            },
+            {
+              "id": "q99c",
+              "text": "أوشن 14"
+            },
+            {
+              "id": "q99d",
+              "text": "كلب بلدي"
+            }
+          ],
+          "correctOptionId": "q99c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صاحبها أحمد شيبة كان بيغني في أفراح إسكندرية، والناس عرفت صوته قبل وشه."
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "المهرجانات ماطلعتش من استوديو. مين اللي بدأ يخلط الشعبي بالإلكترو حوالي 2006؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "مذيعين الراديو"
+            },
+            {
+              "id": "q100b",
+              "text": "فرق الأندرجراوند"
+            },
+            {
+              "id": "q100c",
+              "text": "دي جيهات الأفراح"
+            },
+            {
+              "id": "q100d",
+              "text": "طلبة معهد الموسيقى"
+            }
+          ],
+          "correctOptionId": "q100c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الراديو والتليفزيون ماكانوش بيذيعوها، فانتشرت من على النت الأول."
+      },
+      {
+        "id": "q101",
+        "prompt": {
+          "kind": "text",
+          "text": "السفينة اللي سدّت قناة السويس في مارس 2021 اسمها «إيفر جيفن». الكلمة العملاقة على جنبها كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q101a",
+              "text": "Evergreen"
+            },
+            {
+              "id": "q101b",
+              "text": "Maersk"
+            },
+            {
+              "id": "q101c",
+              "text": "Everest"
+            },
+            {
+              "id": "q101d",
+              "text": "Panama"
+            }
+          ],
+          "correctOptionId": "q101a"
+        },
+        "difficulty": "EASY",
+        "explanation": "دي الشركة التايوانية اللي بتشغّلها، واسم المركب نفسه مكتوب صغير قدام وورا."
+      },
+      {
+        "id": "q102",
+        "prompt": {
+          "kind": "text",
+          "text": "سفينة السويس وهي واقفة، حد عمل لعبة على النت سمّاها «إيفر جيفن في كل حتة». بتعمل بيها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q102a",
+              "text": "تسابق بيها سفن تانية"
+            },
+            {
+              "id": "q102b",
+              "text": "تركنها في أي مكان في العالم"
+            },
+            {
+              "id": "q102c",
+              "text": "تحفر حواليها بالحفّار"
+            },
+            {
+              "id": "q102d",
+              "text": "تعدّ الكونتينرات اللي عليها"
+            }
+          ],
+          "correctOptionId": "q102b"
+        },
+        "difficulty": "HARD",
+        "explanation": "وناس تانية ركّبت السفينة في لعبة «مايكروسوفت فلايت سيميوليتور» عشان يشوفوها من فوق."
+      },
+      {
+        "id": "q103",
+        "prompt": {
+          "kind": "text",
+          "text": "ورا «شوكولاتة دبي» اللي قلبت تيك توك ست وحشتها كنافة مامتها. الست دي أصولها من أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q103a",
+              "text": "مصر"
+            },
+            {
+              "id": "q103b",
+              "text": "المغرب"
+            },
+            {
+              "id": "q103c",
+              "text": "لبنان"
+            },
+            {
+              "id": "q103d",
+              "text": "تركيا"
+            }
+          ],
+          "correctOptionId": "q103a"
+        },
+        "difficulty": "EASY",
+        "explanation": "سارة حمودة مهندسة مصرية بريطانية، واللي نفّذ معاها الوصفة شيف فلبيني."
+      },
+      {
+        "id": "q104",
+        "prompt": {
+          "kind": "text",
+          "text": "ويكيبيديا عندها نسخة كاملة بلهجة عربية لوحدها من 2008، وفضلت الوحيدة لحد 2020. أنهي لهجة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q104a",
+              "text": "الخليجي"
+            },
+            {
+              "id": "q104b",
+              "text": "التونسي"
+            },
+            {
+              "id": "q104c",
+              "text": "اللبناني"
+            },
+            {
+              "id": "q104d",
+              "text": "المصري"
+            }
+          ],
+          "correctOptionId": "q104d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الموافقة عليها اتعلنت في مؤتمر ويكيبيديا اللي اتعمل في إسكندرية نفس السنة."
+      },
+      {
+        "id": "q105",
+        "prompt": {
+          "kind": "text",
+          "text": "كلمة «سيلفي» أول مرة معروفة اتكتبت على النت كانت في منتدى سنة 2002. في أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q105a",
+              "text": "اليابان"
+            },
+            {
+              "id": "q105b",
+              "text": "كندا"
+            },
+            {
+              "id": "q105c",
+              "text": "أستراليا"
+            },
+            {
+              "id": "q105d",
+              "text": "الهند"
+            }
+          ],
+          "correctOptionId": "q105c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كاتبها كان واقع على وشه في عيد ميلاد وبيوري الناس شفته المتعوّرة، واعتذر إن الصورة مهزوزة."
+      },
+      {
+        "id": "q106",
+        "prompt": {
+          "kind": "text",
+          "text": "صحابك خرجوا من غيرك، وإنت بتتفرج على الستوريهات وبتتقطع من جوه. الإحساس ده النت سمّاه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q106a",
+              "text": "YOLO"
+            },
+            {
+              "id": "q106b",
+              "text": "ASMR"
+            },
+            {
+              "id": "q106c",
+              "text": "DIY"
+            },
+            {
+              "id": "q106d",
+              "text": "FOMO"
+            }
+          ],
+          "correctOptionId": "q106d"
+        },
+        "difficulty": "EASY",
+        "explanation": "يعني «الخوف إن حاجة تفوتك»، وكتبها طالب في هارفارد سنة 2004 في مجلة الكلية."
+      },
+      {
+        "id": "q107",
+        "prompt": {
+          "kind": "text",
+          "text": "لغيت الخروجة، لبست البيجامة، قفلت الموبايل، وحاسس إنك ملك زمانك. إنت في حالة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q107a",
+              "text": "FOBO"
+            },
+            {
+              "id": "q107b",
+              "text": "FOMO"
+            },
+            {
+              "id": "q107c",
+              "text": "JOMO"
+            },
+            {
+              "id": "q107d",
+              "text": "YOLO"
+            }
+          ],
+          "correctOptionId": "q107c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "يعني «متعة إن الحاجة تفوتك». أما FOBO فهي الخوف يطلع فيه اختيار أحسن."
+      },
+      {
+        "id": "q108",
+        "prompt": {
+          "kind": "text",
+          "text": "سنة 2011 باحثين في أمريكا حرقوا نهايات قصص على ناس قبل ما يقروها. الناس دي حصل لها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q108a",
+              "text": "طلبوا فلوسهم"
+            },
+            {
+              "id": "q108b",
+              "text": "استمتعوا أكتر"
+            },
+            {
+              "id": "q108c",
+              "text": "سابوا القصة في نصها"
+            },
+            {
+              "id": "q108d",
+              "text": "نسيوا مين البطل"
+            }
+          ],
+          "correctOptionId": "q108b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "يعني اللي بيحرق لك المسلسل ممكن يكون بيعمل فيك معروف... بس ماتقولش لحد."
+      },
+      {
+        "id": "q109",
+        "prompt": {
+          "kind": "text",
+          "text": "«ترولينج» قبل النت كانت كلمة في صيد السمك، ونفس الفكرة: تستفز اللي قدامك. الصياد بيعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q109a",
+              "text": "يجرّ الطُعم ورا المركب"
+            },
+            {
+              "id": "q109b",
+              "text": "يصيد بإيديه من غير سنارة"
+            },
+            {
+              "id": "q109c",
+              "text": "يغني للسمك بالليل"
+            },
+            {
+              "id": "q109d",
+              "text": "يرمي حجارة في المية"
+            }
+          ],
+          "correctOptionId": "q109a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في الصيني والياباني والكوري كمان، كلمة الترولينج معناها حرفيًا «صيد سمك»."
+      },
+      {
+        "id": "q110",
+        "prompt": {
+          "kind": "text",
+          "text": "«سبام» اسم لانشون معلّب، وبقى اسم الرسايل المزعجة بسبب سكتش كوميدي إنجليزي سنة 1970. بيحصل فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q110a",
+              "text": "فصل مدرسة"
+            },
+            {
+              "id": "q110b",
+              "text": "مطعم"
+            },
+            {
+              "id": "q110c",
+              "text": "مكتب بوستة"
+            },
+            {
+              "id": "q110d",
+              "text": "قطر"
+            }
+          ],
+          "correctOptionId": "q110b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كل طبق في المنيو فيه سبام، وشوية فايكنج قاعدين بيغنّوا «سبام سبام» لحد ما محدّش يسمع حد."
+      },
+      {
+        "id": "q111",
+        "prompt": {
+          "kind": "text",
+          "text": "كلمة «بودكاست» نصها التاني من «برودكاست» يعني إذاعة. نصها الأول جاي من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q111a",
+              "text": "اسم مذيع"
+            },
+            {
+              "id": "q111b",
+              "text": "الآيبود"
+            },
+            {
+              "id": "q111c",
+              "text": "السماعة اللاسلكية"
+            },
+            {
+              "id": "q111d",
+              "text": "كبسولة القهوة"
+            }
+          ],
+          "correctOptionId": "q111b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كتبها صحفي إنجليزي سنة 2004 وهو بيدوّر على اسم للحكاية الجديدة دي."
+      },
+      {
+        "id": "q112",
+        "prompt": {
+          "kind": "text",
+          "text": "مغنية أمريكية رفعت قضية عشان تشيل صورة بيتها من النت، فمئات الألوف دخلوا يشوفوها. الظاهرة اتسمّت على مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q112a",
+              "text": "باربرا سترايسند"
+            },
+            {
+              "id": "q112b",
+              "text": "شير"
+            },
+            {
+              "id": "q112c",
+              "text": "مادونا"
+            },
+            {
+              "id": "q112d",
+              "text": "سيلين ديون"
+            }
+          ],
+          "correctOptionId": "q112a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قبل القضية الصورة كانت متحمّلة 6 مرات بس، اتنين منهم المحامين بتوعها!"
+      },
+      {
+        "id": "q113",
+        "prompt": {
+          "kind": "text",
+          "text": "«ويكي» بتاعة ويكيبيديا كلمة من هاواي، صاحبها سمعها أول مرة في المطار. كانت اسم إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q113a",
+              "text": "أتوبيس سريع"
+            },
+            {
+              "id": "q113b",
+              "text": "محل عصير"
+            },
+            {
+              "id": "q113c",
+              "text": "موظفة استقبال"
+            },
+            {
+              "id": "q113d",
+              "text": "كشك جرايد"
+            }
+          ],
+          "correctOptionId": "q113a"
+        },
+        "difficulty": "HARD",
+        "explanation": "معناها «بسرعة»، وهو فضّلها على إنه يسمّي موقعه «كويك ويب»."
+      },
+      {
+        "id": "q114",
+        "prompt": {
+          "kind": "text",
+          "text": "البروفايل صورة موديل وشغلانة أحلام، وطلع واحد تاني خالص عايش الدور. النوع ده اسمه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q114a",
+              "text": "بوت"
+            },
+            {
+              "id": "q114b",
+              "text": "كات فيش"
+            },
+            {
+              "id": "q114c",
+              "text": "سبويلر"
+            },
+            {
+              "id": "q114d",
+              "text": "إنفلونسر"
+            }
+          ],
+          "correctOptionId": "q114b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الاسم جه من فيلم تسجيلي سنة 2010 عن واحد اتعمل فيه كده بالظبط."
+      },
+      {
+        "id": "q115",
+        "prompt": {
+          "kind": "text",
+          "text": "«تعفّن الدماغ» (Brain rot) كلمة السنة 2024 في أوكسفورد، بس أول واحد كتبها كاتب أمريكي. إمتى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q115a",
+              "text": "في القرن الـ19"
+            },
+            {
+              "id": "q115b",
+              "text": "سنة ظهور يوتيوب"
+            },
+            {
+              "id": "q115c",
+              "text": "مع أول كمبيوتر"
+            },
+            {
+              "id": "q115d",
+              "text": "أيام أول تليفزيون"
+            }
+          ],
+          "correctOptionId": "q115a"
+        },
+        "difficulty": "HARD",
+        "explanation": "هنري ثورو كتبها في كتابه «والدن»، وكان بيشبّهها بعفن البطاطس في إنجلترا."
+      },
+      {
+        "id": "q116",
+        "prompt": {
+          "kind": "text",
+          "text": "الساعة 3 الفجر، بتقلّب في أخبار تجيب اكتئاب ومش قادر تسيب الموبايل. بتعمل إيه بلغة النت؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q116a",
+              "text": "فوتوبومبينج"
+            },
+            {
+              "id": "q116b",
+              "text": "أنبوكسينج"
+            },
+            {
+              "id": "q116c",
+              "text": "دوم سكرولينج"
+            },
+            {
+              "id": "q116d",
+              "text": "كات فيشينج"
+            }
+          ],
+          "correctOptionId": "q116c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الكلمة ظهرت حوالي 2018، بس شهرتها جت مع كورونا لما كلنا عملنا كده."
+      },
+      {
+        "id": "q117",
+        "prompt": {
+          "kind": "text",
+          "text": "كنتوا بتتكلموا كل يوم، وفجأة لا بيرد ولا بيشرح ولا كأنه يعرفك. عمل فيك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q117a",
+              "text": "فلاش موب"
+            },
+            {
+              "id": "q117b",
+              "text": "سبام"
+            },
+            {
+              "id": "q117c",
+              "text": "ريك رول"
+            },
+            {
+              "id": "q117d",
+              "text": "جوستينج"
+            }
+          ],
+          "correctOptionId": "q117d"
+        },
+        "difficulty": "EASY",
+        "explanation": "من كلمة «جوست» يعني شبح: كان موجود واختفى من غير ولا كلمة."
+      },
+      {
+        "id": "q118",
+        "prompt": {
+          "kind": "text",
+          "text": "الوشوش الياباني زي (T_T) و(^_^) بتتقري من غير ما تميل راسك، والسر كله في حاجة في الوش. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q118a",
+              "text": "البُق"
+            },
+            {
+              "id": "q118b",
+              "text": "الحواجب"
+            },
+            {
+              "id": "q118c",
+              "text": "الخدود"
+            },
+            {
+              "id": "q118d",
+              "text": "العينين"
+            }
+          ],
+          "correctOptionId": "q118d"
+        },
+        "difficulty": "HARD",
+        "explanation": "الغربيين العكس: ضحكتهم :) كلها في البُق، وكمان لازم تميل دماغك عشان تشوفها."
+      },
+      {
+        "id": "q119",
+        "prompt": {
+          "kind": "text",
+          "text": "«ديلولو» يعني واحد عايش في وهم جميل ومصدّقه. الكلمة طلعت من جمهور إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q119a",
+              "text": "كرة السلة"
+            },
+            {
+              "id": "q119b",
+              "text": "الكيبوب"
+            },
+            {
+              "id": "q119c",
+              "text": "المصارعة"
+            },
+            {
+              "id": "q119d",
+              "text": "هاري بوتر"
+            }
+          ],
+          "correctOptionId": "q119b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كانت بتتقال على اللي متأكد إن نجمه المفضل هيقابله ويتعرف عليه."
+      },
+      {
+        "id": "q120",
+        "prompt": {
+          "kind": "text",
+          "text": "النت بيقول على حد إنه بقى «ميلك شيك داك». حصل له إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q120a",
+              "text": "كسب مليون متابع في يوم"
+            },
+            {
+              "id": "q120b",
+              "text": "حبّوه وبعدين اتفضح"
+            },
+            {
+              "id": "q120c",
+              "text": "نسي الكاميرا شغالة"
+            },
+            {
+              "id": "q120d",
+              "text": "رجع بعد غياب سنين"
+            }
+          ],
+          "correctOptionId": "q120b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الاسم من تويتة هزار سنة 2016 عن بطة لذيذة بتشرب ميلك شيك وطلعت مش لذيذة خالص."
+      }
+    ]
+  }
+}

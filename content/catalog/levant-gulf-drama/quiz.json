@@ -1,0 +1,3873 @@
+{
+  "title": "دراما الشام والخليج",
+  "description": "من الحارة الشامية لمسلسلات الخليج: نجوم وشخصيات ومشاهد اتربينا عليها.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "television",
+  "subcategory": "arabic-series",
+  "tags": [
+    "party",
+    "مسلسلات",
+    "سوريا",
+    "الخليج"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "FEATURED",
+  "premium": true,
+  "drawCount": 10,
+  "sources": [
+    "q1: https://ar.wikipedia.org/wiki/باب_الحارة",
+    "q2: https://ar.wikipedia.org/wiki/باب_الحارة",
+    "q3: https://ar.wikipedia.org/wiki/باب_الحارة_(الجزء_الأول)",
+    "q4: https://ar.wikipedia.org/wiki/باب_الحارة_(الجزء_الخامس)",
+    "q5: https://elcinema.com/en/work/1357956",
+    "q6: https://ar.wikipedia.org/wiki/أيام_شامية_(مسلسل)",
+    "q7: https://ar.wikipedia.org/wiki/أيام_شامية_(مسلسل)",
+    "q8: https://ar.wikipedia.org/wiki/الخوالي_(مسلسل)",
+    "q9: https://ar.wikipedia.org/wiki/الخوالي_(مسلسل)",
+    "q10: https://ar.wikipedia.org/wiki/طوق_البنات_(مسلسل)",
+    "q11: https://ar.wikipedia.org/wiki/زمن_البرغوت_(مسلسل)",
+    "q12: https://ar.wikipedia.org/wiki/وردة_شامية_(مسلسل)",
+    "q13: https://ar.wikipedia.org/wiki/العربجي_(مسلسل)",
+    "q14: https://ar.wikipedia.org/wiki/بيت_جدي_(مسلسل)",
+    "q15: https://ar.wikipedia.org/wiki/ضيعة_ضايعة_(مسلسل)",
+    "q16: https://ar.wikipedia.org/wiki/ضيعة_ضايعة_(مسلسل)",
+    "q17: https://ar.wikipedia.org/wiki/ضيعة_ضايعة_(مسلسل)",
+    "q18: https://ar.wikipedia.org/wiki/ضيعة_ضايعة_(مسلسل)",
+    "q19: https://ar.wikipedia.org/wiki/أبو_جانتي_1_(مسلسل)",
+    "q20: https://ar.wikipedia.org/wiki/أبو_جانتي_1_(مسلسل)",
+    "q21: https://ar.wikipedia.org/wiki/عيلة_خمس_نجوم_(مسلسل)",
+    "q22: https://ar.wikipedia.org/wiki/عيلة_خمس_نجوم_(مسلسل)",
+    "q23: https://ar.wikipedia.org/wiki/صح_النوم_(مسلسل)",
+    "q24: https://ar.wikipedia.org/wiki/حمام_الهنا_(مسلسل)",
+    "q25: https://ar.wikipedia.org/wiki/غوار_الطوشة",
+    "q26: https://ar.wikipedia.org/wiki/نهاد_قلعي",
+    "q27: https://ar.wikipedia.org/wiki/كاسك_يا_وطن",
+    "q28: https://ar.wikipedia.org/wiki/يوميات_مدير_عام_(مسلسل)",
+    "q29: https://ar.wikipedia.org/wiki/يوميات_جميل_وهناء_(مسلسل)",
+    "q30: https://ar.wikipedia.org/wiki/دنيا_(مسلسل)",
+    "q31: https://ar.wikipedia.org/wiki/التغريبة_الفلسطينية_(مسلسل)",
+    "q32: https://ar.wikipedia.org/wiki/التغريبة_الفلسطينية_(مسلسل)",
+    "q33: https://ar.wikipedia.org/wiki/الزير_سالم_(مسلسل)",
+    "q34: https://ar.wikipedia.org/wiki/الزير_سالم_(مسلسل)",
+    "q35: https://ar.wikipedia.org/wiki/صقر_قريش_(مسلسل)",
+    "q36: https://ar.wikipedia.org/wiki/ربيع_قرطبة_(مسلسل)",
+    "q37: https://ar.wikipedia.org/wiki/ملوك_الطوائف_(مسلسل)",
+    "q38: https://ar.wikipedia.org/wiki/صلاح_الدين_الأيوبي_(مسلسل)",
+    "q39: https://ar.wikipedia.org/wiki/الفصول_الأربعة_(مسلسل)",
+    "q40: https://ar.wikipedia.org/wiki/الفصول_الأربعة_(مسلسل)",
+    "q41: https://ar.wikipedia.org/wiki/الفصول_الأربعة_(مسلسل)",
+    "q42: https://ar.wikipedia.org/wiki/نهاية_رجل_شجاع_(مسلسل)",
+    "q43: https://ar.wikipedia.org/wiki/الجوارح_(مسلسل)",
+    "q44: https://ar.wikipedia.org/wiki/خان_الحرير_(مسلسل)",
+    "q45: https://ar.wikipedia.org/wiki/تيم_حسن",
+    "q46: https://ar.wikipedia.org/wiki/الهيبة_(مسلسل)",
+    "q47: https://ar.wikipedia.org/wiki/الهيبة_(مسلسل)",
+    "q48: https://ar.wikipedia.org/wiki/2020_(مسلسل)",
+    "q49: https://ar.wikipedia.org/wiki/تشيللو_(مسلسل)",
+    "q50: https://ar.wikipedia.org/wiki/عروس_بيروت",
+    "q51: https://ar.wikipedia.org/wiki/خمسة_ونص_(مسلسل)",
+    "q52: https://ar.wikipedia.org/wiki/طريق_(مسلسل)",
+    "q53: https://ar.wikipedia.org/wiki/لعبة_الموت_(مسلسل)",
+    "q54: https://ar.wikipedia.org/wiki/قلم_حمرة_(مسلسل)",
+    "q55: https://ar.wikipedia.org/wiki/المحطة_(مسرحية)",
+    "q56: https://ar.wikipedia.org/wiki/المحطة_(مسرحية)",
+    "q57: https://ar.wikipedia.org/wiki/ميس_الريم_(مسرحية)",
+    "q58: https://ar.wikipedia.org/wiki/بياع_الخواتم_(مسرحية)",
+    "q59: https://ar.wikipedia.org/wiki/شوشو_(مسرحي)",
+    "q60: https://ar.wikipedia.org/wiki/فيلمون_وهبي",
+    "q61: https://ar.wikipedia.org/wiki/درب_الزلق_(مسلسل)",
+    "q62: https://ar.wikipedia.org/wiki/درب_الزلق_(مسلسل)",
+    "q63: https://ar.wikipedia.org/wiki/درب_الزلق_(مسلسل)",
+    "q64: https://ar.wikipedia.org/wiki/عبد_العزيز_النمش",
+    "q65: https://ar.wikipedia.org/wiki/فؤاد_راتب",
+    "q66: https://ar.wikipedia.org/wiki/خالتي_قماشة_(مسلسل)",
+    "q67: https://ar.wikipedia.org/wiki/خالتي_قماشة_(مسلسل)",
+    "q68: https://ar.wikipedia.org/wiki/خالتي_قماشة_(مسلسل)",
+    "q69: https://ar.wikipedia.org/wiki/رقية_وسبيكة_(مسلسل)",
+    "q70: https://ar.wikipedia.org/wiki/باي_باي_لندن_(مسرحية)",
+    "q71: https://ar.wikipedia.org/wiki/انتصار_الشراح",
+    "q72: https://ar.wikipedia.org/wiki/بس_يا_بحر_(فلم)",
+    "q73: https://ar.wikipedia.org/wiki/قاصد_خير_(مسلسل)",
+    "q74: https://ar.wikipedia.org/wiki/دفعة_القاهرة_(مسلسل)",
+    "q75: https://ar.wikipedia.org/wiki/حياة_الفهد",
+    "q76: https://ar.wikipedia.org/wiki/عبد_الحسين_عبد_الرضا",
+    "q77: https://ar.wikipedia.org/wiki/طاش_ما_طاش",
+    "q78: https://ar.wikipedia.org/wiki/طاش_ما_طاش",
+    "q79: https://ar.wikipedia.org/wiki/ناصر_القصبي",
+    "q80: https://ar.wikipedia.org/wiki/العاصوف",
+    "q81: https://ar.wikipedia.org/wiki/بيني_وبينك_(مسلسل)",
+    "q82: https://ar.wikipedia.org/wiki/غشمشم_(مسلسل)",
+    "q83: https://ar.wikipedia.org/wiki/فريج",
+    "q84: https://ar.wikipedia.org/wiki/فريج",
+    "q85: https://ar.wikipedia.org/wiki/فريج",
+    "q86: https://ar.wikipedia.org/wiki/شعبية_الكرتون",
+    "q87: https://ar.wikipedia.org/wiki/شعبية_الكرتون",
+    "q88: https://ar.wikipedia.org/wiki/خوصة_بوصة",
+    "q89: https://ar.wikipedia.org/wiki/إشحفان_(مسلسل)",
+    "q90: https://ar.wikipedia.org/wiki/عيال_الذيب_(مسلسل)",
+    "q91: https://ar.wikipedia.org/wiki/أبو_العصافير_(مسلسل)",
+    "q92: https://ar.wikipedia.org/wiki/كابتن_ماجد",
+    "q93: https://ar.wikipedia.org/wiki/كابتن_ماجد",
+    "q94: https://ar.wikipedia.org/wiki/كابتن_ماجد",
+    "q95: https://ar.wikipedia.org/wiki/طارق_العربي_طرقان",
+    "q96: https://ar.wikipedia.org/wiki/رشا_رزق",
+    "q97: https://ar.wikipedia.org/wiki/مركز_الزهرة",
+    "q98: https://ar.wikipedia.org/wiki/المناهل",
+    "q99: https://ar.wikipedia.org/wiki/عدنان_ولينا",
+    "q100: https://ar.wikipedia.org/wiki/وحيد_جلال",
+    "q101: https://ar.wikipedia.org/wiki/جزيرة_الكنز_(أنمي)",
+    "q102: https://ar.wikipedia.org/wiki/جهاد_الأطرش",
+    "q103: https://ar.wikipedia.org/wiki/مؤسسة_الإنتاج_البرامجي_المشترك",
+    "q104: https://ar.wikipedia.org/wiki/سنوات_الضياع_(مسلسل)",
+    "q105: https://ar.wikipedia.org/wiki/أمل_حويجة",
+    "q106: https://en.wiktionary.org/wiki/هلق",
+    "q107: https://en.wiktionary.org/wiki/شحاطة",
+    "q108: https://en.wiktionary.org/wiki/كندرة",
+    "q109: https://ar.wikipedia.org/wiki/لهجة_كويتية",
+    "q110: https://ar.wikipedia.org/wiki/لهجات_إماراتية",
+    "q111: https://ar.wikipedia.org/wiki/لهجات_إماراتية",
+    "q112: https://ar.wikipedia.org/wiki/طواشة",
+    "q113: https://ar.wikipedia.org/wiki/طواشة",
+    "q114: https://ar.wikipedia.org/wiki/طواشة",
+    "q115: https://ar.wikipedia.org/wiki/قبقاب",
+    "q116: https://ar.wikipedia.org/wiki/حكواتي",
+    "q117: https://ar.wikipedia.org/wiki/ثوب",
+    "q118: https://ar.wikipedia.org/wiki/عراضة_شامية",
+    "q119: https://ar.wikipedia.org/wiki/مثلوثة",
+    "q120: https://ar.wikipedia.org/wiki/برازق"
+  ],
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ],
+      "shuffleOptions": true
+    },
+    "items": [
+      {
+        "id": "q1",
+        "prompt": {
+          "kind": "text",
+          "text": "أبو عصام الحكيم وأبو شهاب والعيلة كلها.. حارة «باب الحارة» نفسها كان اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q1a",
+              "text": "حارة النمر"
+            },
+            {
+              "id": "q1b",
+              "text": "حارة الديب"
+            },
+            {
+              "id": "q1c",
+              "text": "حارة السبع"
+            },
+            {
+              "id": "q1d",
+              "text": "حارة الضبع"
+            }
+          ],
+          "correctOptionId": "q1d"
+        },
+        "difficulty": "EASY",
+        "explanation": "في الجزء العاشر أهل الحارة سابوها ونقلوا يعيشوا في حارة الصالحية."
+      },
+      {
+        "id": "q2",
+        "prompt": {
+          "kind": "text",
+          "text": "معتز في «باب الحارة» لعبه ممثلين اتنين. مين فيهم اللي بدأ الدور وكمّله سبع أجزاء؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q2a",
+              "text": "ميلاد يوسف"
+            },
+            {
+              "id": "q2b",
+              "text": "وائل شرف"
+            },
+            {
+              "id": "q2c",
+              "text": "مصطفى سعد الدين"
+            },
+            {
+              "id": "q2d",
+              "text": "قصي خولي"
+            }
+          ],
+          "correctOptionId": "q2b"
+        },
+        "difficulty": "EASY",
+        "explanation": "في الجزء التامن والتاسع الدور راح لمصطفى سعد الدين."
+      },
+      {
+        "id": "q3",
+        "prompt": {
+          "kind": "text",
+          "text": "أول جزء من «باب الحارة» كله داير على دهب اتسرق من أبو إبراهيم. مين طلع الحرامي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q3a",
+              "text": "أبو غالب"
+            },
+            {
+              "id": "q3b",
+              "text": "أبو بدر"
+            },
+            {
+              "id": "q3c",
+              "text": "الإدعشري"
+            },
+            {
+              "id": "q3d",
+              "text": "العريف نوري"
+            }
+          ],
+          "correctOptionId": "q3c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "لعبه بسام كوسا، وهو في الأصل خريج قسم نحت من كلية الفنون الجميلة."
+      },
+      {
+        "id": "q4",
+        "prompt": {
+          "kind": "text",
+          "text": "أبو دياب رجع الحارة ولقى مأمون بيك عايش وسطهم، فاتنكر علشان يكشفه. اتنكر في إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q4a",
+              "text": "شيخ كتّاب"
+            },
+            {
+              "id": "q4b",
+              "text": "بياع فول"
+            },
+            {
+              "id": "q4c",
+              "text": "تاجر قماش"
+            },
+            {
+              "id": "q4d",
+              "text": "زبال غلبان"
+            }
+          ],
+          "correctOptionId": "q4d"
+        },
+        "difficulty": "HARD",
+        "explanation": "أبو دياب كان عارف حقيقة مأمون من أيام ما اتحبس مع أبو عصام في سجن أرواد."
+      },
+      {
+        "id": "q5",
+        "prompt": {
+          "kind": "text",
+          "text": "في «أيام شامية» محمود كان محتاج فلوس ضروري، فرهن عند التاجر حاجة ملهاش سعر. رهن إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q5a",
+              "text": "خاتم أبوه"
+            },
+            {
+              "id": "q5b",
+              "text": "سيف جده"
+            },
+            {
+              "id": "q5c",
+              "text": "شعرات من شنبه"
+            },
+            {
+              "id": "q5d",
+              "text": "طربوش العيلة"
+            }
+          ],
+          "correctOptionId": "q5c"
+        },
+        "difficulty": "EASY",
+        "explanation": "لما جه يفكّ الرهن طلعت ناقصة: واحدة من ستات التاجر سرقت منها من صندوق ضرتها!"
+      },
+      {
+        "id": "q6",
+        "prompt": {
+          "kind": "text",
+          "text": "محمود بطل «أيام شامية» اللي لعبه عباس النوري، كان فاتح محل بيقدم فيه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q6a",
+              "text": "فول وحمص"
+            },
+            {
+              "id": "q6b",
+              "text": "عصير وتمر هندي"
+            },
+            {
+              "id": "q6c",
+              "text": "كباب وكفتة"
+            },
+            {
+              "id": "q6d",
+              "text": "كنافة وقطايف"
+            }
+          ],
+          "correctOptionId": "q6a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الأحداث في حي باب سريجة في دمشق سنة 1910."
+      },
+      {
+        "id": "q7",
+        "prompt": {
+          "kind": "text",
+          "text": "ياسين، الطفل ابن الداية في «أيام شامية»، كبر وبقى نجم سوري كبير. هو مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q7a",
+              "text": "مكسيم خليل"
+            },
+            {
+              "id": "q7b",
+              "text": "باسل خياط"
+            },
+            {
+              "id": "q7c",
+              "text": "قيس الشيخ نجيب"
+            },
+            {
+              "id": "q7d",
+              "text": "سامر المصري"
+            }
+          ],
+          "correctOptionId": "q7c"
+        },
+        "difficulty": "HARD",
+        "explanation": "ومش لوحده: ندين تحسين بيك ظهرت في نفس المسلسل وهي طفلة."
+      },
+      {
+        "id": "q8",
+        "prompt": {
+          "kind": "text",
+          "text": "في «الخوالي» الوالي منع أي بيت يخزن قمح، فنصار هرّبه للجيران من تحت عينه. خبّاه فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q8a",
+              "text": "جوه صناديق صابون"
+            },
+            {
+              "id": "q8b",
+              "text": "جوه المخدات"
+            },
+            {
+              "id": "q8c",
+              "text": "جوه جرار الزيت"
+            },
+            {
+              "id": "q8d",
+              "text": "تحت عربية تبن"
+            }
+          ],
+          "correctOptionId": "q8b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عمه اتكشف بسبب حبوب قمح وقعت جنب محله، ودخل السجن."
+      },
+      {
+        "id": "q9",
+        "prompt": {
+          "kind": "text",
+          "text": "أبو هاشم في «الخوالي» فرح بابنه، وندر ندر ينفّذه لما الولد يتم سبع سنين. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q9a",
+              "text": "يسيب التجارة ويعلّم العيال"
+            },
+            {
+              "id": "q9b",
+              "text": "يوزع نص محله على الفقرا"
+            },
+            {
+              "id": "q9c",
+              "text": "يبني سبيل مية لأهل الحارة"
+            },
+            {
+              "id": "q9d",
+              "text": "يروح الحج ماشي على رجليه"
+            }
+          ],
+          "correctOptionId": "q9d"
+        },
+        "difficulty": "EASY",
+        "explanation": "السبع سنين عدّوا، وفعلًا بدأ يجهز نفسه للرحلة الطويلة مع حجاج الحي."
+      },
+      {
+        "id": "q10",
+        "prompt": {
+          "kind": "text",
+          "text": "وجه السعد أصغر أخواتها في «طوق البنات» اتخطفت وهي صغيرة وكبرت باسم تاني. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q10a",
+              "text": "نجمة الشام"
+            },
+            {
+              "id": "q10b",
+              "text": "مال الشام"
+            },
+            {
+              "id": "q10c",
+              "text": "ست الشام"
+            },
+            {
+              "id": "q10d",
+              "text": "ورد الشام"
+            }
+          ],
+          "correctOptionId": "q10b"
+        },
+        "difficulty": "HARD",
+        "explanation": "أبوها كان شاري لها طوق، ففكّه ووزع خرزه على بناته، كل واحدة خرزة على صدرها."
+      },
+      {
+        "id": "q11",
+        "prompt": {
+          "kind": "text",
+          "text": "أهل حارة عياش في «زمن البرغوت» كانوا غاويين حاجة بتجري في دمهم. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q11a",
+              "text": "لعب الشطرنج"
+            },
+            {
+              "id": "q11b",
+              "text": "ركوب الخيل"
+            },
+            {
+              "id": "q11c",
+              "text": "صيد السمك"
+            },
+            {
+              "id": "q11d",
+              "text": "تربية الحمام"
+            }
+          ],
+          "correctOptionId": "q11b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في نفس الحارة أبو نجيب، بخيل لدرجة تضحك وتغيظ، ولعبه سلوم حداد."
+      },
+      {
+        "id": "q12",
+        "prompt": {
+          "kind": "text",
+          "text": "المسلسل السوري «وردة شامية» واخد روحه من حكاية مصرية معروفة. أنهي حكاية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q12a",
+              "text": "حسن ونعيمة"
+            },
+            {
+              "id": "q12b",
+              "text": "ياسين وبهية"
+            },
+            {
+              "id": "q12c",
+              "text": "ريا وسكينة"
+            },
+            {
+              "id": "q12d",
+              "text": "شفيقة ومتولي"
+            }
+          ],
+          "correctOptionId": "q12c"
+        },
+        "difficulty": "EASY",
+        "explanation": "البطلتين أختين اسمهم وردة وشامية، ولعبتهم سلافة معمار وشكران مرتجى."
+      },
+      {
+        "id": "q13",
+        "prompt": {
+          "kind": "text",
+          "text": "عبده في مسلسل «العربجي» رزقه كله من الطنبر، العربية الكارو بتاعته. بيشتغل عليها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q13a",
+              "text": "ينقل بضايع"
+            },
+            {
+              "id": "q13b",
+              "text": "يبيع خضار"
+            },
+            {
+              "id": "q13c",
+              "text": "يوصّل عرايس"
+            },
+            {
+              "id": "q13d",
+              "text": "يوزّع لبن"
+            }
+          ],
+          "correctOptionId": "q13a"
+        },
+        "difficulty": "EASY",
+        "explanation": "عبده لعبه باسم ياخور، ومشكلته الكبيرة كانت مع أبو حمزة النشواتي وابنه."
+      },
+      {
+        "id": "q14",
+        "prompt": {
+          "kind": "text",
+          "text": "في الحارات الشامية «البغجاتي» صاحب محل، زي أبو راشد في «بيت جدي». بيبيع إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q14a",
+              "text": "حلويات"
+            },
+            {
+              "id": "q14b",
+              "text": "نحاس"
+            },
+            {
+              "id": "q14c",
+              "text": "سجاد"
+            },
+            {
+              "id": "q14d",
+              "text": "بهارات"
+            }
+          ],
+          "correctOptionId": "q14a"
+        },
+        "difficulty": "HARD",
+        "explanation": "أبو راشد لعبه ناجي جبر، اللي الناس عارفاه برضه باسم أبو عنتر."
+      },
+      {
+        "id": "q15",
+        "prompt": {
+          "kind": "text",
+          "text": "أسعد في «ضيعة ضايعة» ضهره وجعه، والكشف طلّع عنده حاجة زيادة خلّت جودة يولّع من الغيرة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q15a",
+              "text": "صباع سادس"
+            },
+            {
+              "id": "q15b",
+              "text": "ضرس في سقف بقه"
+            },
+            {
+              "id": "q15c",
+              "text": "كلية تالتة"
+            },
+            {
+              "id": "q15d",
+              "text": "ضلع زيادة"
+            }
+          ],
+          "correctOptionId": "q15c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الحلقة اسمها «كلاوي».. وجودة دايمًا عينه من أي حاجة عند أسعد."
+      },
+      {
+        "id": "q16",
+        "prompt": {
+          "kind": "text",
+          "text": "أسعد وجودة نزلوا يصطادوا سمك في «ضيعة ضايعة»، والصيدة طلعت مصيبة. طلّعوا إيه من البحر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q16a",
+              "text": "موتور طيارة"
+            },
+            {
+              "id": "q16b",
+              "text": "قرش صغير"
+            },
+            {
+              "id": "q16c",
+              "text": "لغم بحري"
+            },
+            {
+              "id": "q16d",
+              "text": "صندوق سلاح"
+            }
+          ],
+          "correctOptionId": "q16c"
+        },
+        "difficulty": "EASY",
+        "explanation": "عنوان الحلقة لوحده بيحكي كل حاجة: «صيدة خربان بيت»."
+      },
+      {
+        "id": "q17",
+        "prompt": {
+          "kind": "text",
+          "text": "أبو شملة المهرب في «ضيعة ضايعة» هرب من الحكومة واستخبى عند أسعد في مكان ريحته مش لطيفة. فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q17a",
+              "text": "أوضة البصل"
+            },
+            {
+              "id": "q17b",
+              "text": "حظيرة الخرفان"
+            },
+            {
+              "id": "q17c",
+              "text": "مخزن السمك"
+            },
+            {
+              "id": "q17d",
+              "text": "عشة الفراخ"
+            }
+          ],
+          "correctOptionId": "q17d"
+        },
+        "difficulty": "HARD",
+        "explanation": "طول الجزء الأول أبو شملة كان مجرد اسم بيتقال، وظهر بشحمه ولحمه في التاني."
+      },
+      {
+        "id": "q18",
+        "prompt": {
+          "kind": "text",
+          "text": "بديعة مرات أسعد في «ضيعة ضايعة» إيديها وبقها ما بيبطلوش. بتقزقز إيه طول المسلسل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q18a",
+              "text": "حمص محمص"
+            },
+            {
+              "id": "q18b",
+              "text": "فول سوداني"
+            },
+            {
+              "id": "q18c",
+              "text": "فستق حلبي"
+            },
+            {
+              "id": "q18d",
+              "text": "لب عباد الشمس"
+            }
+          ],
+          "correctOptionId": "q18d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وهي بتقزقز بتحاول تخلي جوزها يفوق لمقالب جودة وسرقاته."
+      },
+      {
+        "id": "q19",
+        "prompt": {
+          "kind": "text",
+          "text": "أبو جانتي سواق التاكسي مسمّي نفسه ملك.. ملك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q19a",
+              "text": "ملك اللانسر"
+            },
+            {
+              "id": "q19b",
+              "text": "ملك الكورولا"
+            },
+            {
+              "id": "q19c",
+              "text": "ملك المرسيدس"
+            },
+            {
+              "id": "q19d",
+              "text": "ملك البيجو"
+            }
+          ],
+          "correctOptionId": "q19a"
+        },
+        "difficulty": "EASY",
+        "explanation": "التاكسي بتاعه كان حيلة المسلسل: كل راكب داخل بحكاية جديدة."
+      },
+      {
+        "id": "q20",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل ما يبقى له مسلسل لوحده، أبو جانتي السواق ظهر الأول ضيف في حلقة من أنهي عمل؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q20a",
+              "text": "بقعة ضوء"
+            },
+            {
+              "id": "q20b",
+              "text": "مرايا"
+            },
+            {
+              "id": "q20c",
+              "text": "يوميات مدير عام"
+            },
+            {
+              "id": "q20d",
+              "text": "عيلة خمس نجوم"
+            }
+          ],
+          "correctOptionId": "q20a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الظهور الأول كان سنة 2003، والمسلسل نفسه اتعرض بعدها بسبع سنين."
+      },
+      {
+        "id": "q21",
+        "prompt": {
+          "kind": "text",
+          "text": "الكاميرا في «عيلة خمس نجوم» التزمت بقاعدة غريبة من أول حلقة لآخر حلقة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q21a",
+              "text": "ما تصوّرش الجيران"
+            },
+            {
+              "id": "q21b",
+              "text": "ما تقربش من الوشوش"
+            },
+            {
+              "id": "q21c",
+              "text": "ما تخرجش من البيت"
+            },
+            {
+              "id": "q21d",
+              "text": "ما تصوّرش بالليل"
+            }
+          ],
+          "correctOptionId": "q21c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كله ديكور واحد: حوش البيت وأوضه وطرقاته، بأسلوب كوميديا الموقف."
+      },
+      {
+        "id": "q22",
+        "prompt": {
+          "kind": "text",
+          "text": "فرحان في «عيلة خمس نجوم» ما بيمشيش من غير حاجة في جيبه، زي سلاح الجندي. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q22a",
+              "text": "مشط خشب"
+            },
+            {
+              "id": "q22b",
+              "text": "مصاصة المتة"
+            },
+            {
+              "id": "q22c",
+              "text": "سبحة كهرمان"
+            },
+            {
+              "id": "q22d",
+              "text": "كوتشينة"
+            }
+          ],
+          "correctOptionId": "q22b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "فرحان لعبه فارس الحلو، وكل شوية يتفاخر إنه يعرف المهم «أبو فؤاد»."
+      },
+      {
+        "id": "q23",
+        "prompt": {
+          "kind": "text",
+          "text": "في مسلسل غوار، «صح النوم» ده يبقى اسم إيه في الحارة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q23a",
+              "text": "الجرنال"
+            },
+            {
+              "id": "q23b",
+              "text": "الحمّام"
+            },
+            {
+              "id": "q23c",
+              "text": "الفندق"
+            },
+            {
+              "id": "q23d",
+              "text": "القهوة"
+            }
+          ],
+          "correctOptionId": "q23c"
+        },
+        "difficulty": "EASY",
+        "explanation": "صاحبته فطوم حيص بيص، وغوار وحسني البورظان بيتخانقوا على قلبها."
+      },
+      {
+        "id": "q24",
+        "prompt": {
+          "kind": "text",
+          "text": "مسلسل «حمام الهنا» لغوار أصله رواية سوفيتية عنوانها عن اتناشر حاجة. اتناشر إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q24a",
+              "text": "مفتاح"
+            },
+            {
+              "id": "q24b",
+              "text": "كرسي"
+            },
+            {
+              "id": "q24c",
+              "text": "صندوق"
+            },
+            {
+              "id": "q24d",
+              "text": "خاتم"
+            }
+          ],
+          "correctOptionId": "q24b"
+        },
+        "difficulty": "HARD",
+        "explanation": "نهاد قلعي نقل حكاية «الكراسي الاتناشر» لحمّام دمشقي شعبي سنة 1968."
+      },
+      {
+        "id": "q25",
+        "prompt": {
+          "kind": "text",
+          "text": "دريد لحام خد اسم «غوار» من راجل بسيط كان اسمه غوار بجد. الراجل ده كان بيشتغل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q25a",
+              "text": "حارس على باب التلفزيون"
+            },
+            {
+              "id": "q25b",
+              "text": "بياع شاي في الاستوديو"
+            },
+            {
+              "id": "q25c",
+              "text": "نجار ديكور في المسرح"
+            },
+            {
+              "id": "q25d",
+              "text": "سواق أتوبيس الممثلين"
+            }
+          ],
+          "correctOptionId": "q25a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الاسم عجبه، وزوّد عليه «الطوشة»، ومعناها الخناقة."
+      },
+      {
+        "id": "q26",
+        "prompt": {
+          "kind": "text",
+          "text": "نهاد قلعي، حسني البورظان، كان خلاص مسافر القاهرة يدرس تمثيل. إيه اللي وقّف السفر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q26a",
+              "text": "أبوه رفض"
+            },
+            {
+              "id": "q26b",
+              "text": "الباسبور ضاع"
+            },
+            {
+              "id": "q26c",
+              "text": "القطر فاته"
+            },
+            {
+              "id": "q26d",
+              "text": "فلوسه اتسرقت"
+            }
+          ],
+          "correctOptionId": "q26d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "فضل في دمشق يشتغل، وبعد سنين رجع القاهرة وهو بيمثل على مسارحها."
+      },
+      {
+        "id": "q27",
+        "prompt": {
+          "kind": "text",
+          "text": "شبح أبو غوار بيطلع له في «كاسك يا وطن» ويسأله عن الأحوال. المشهد متأثر بأنهي مسرحية لشكسبير؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q27a",
+              "text": "تاجر البندقية"
+            },
+            {
+              "id": "q27b",
+              "text": "هاملت"
+            },
+            {
+              "id": "q27c",
+              "text": "روميو وجولييت"
+            },
+            {
+              "id": "q27d",
+              "text": "عطيل"
+            }
+          ],
+          "correctOptionId": "q27b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "غوار بينهار قدام الشبح ويقول له الحقيقة. والنص كتبه محمد الماغوط."
+      },
+      {
+        "id": "q28",
+        "prompt": {
+          "kind": "text",
+          "text": "أيمن زيدان في «يوميات مدير عام» مسك مؤسسة مليانة فساد. كان بيكشف الموظفين إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q28a",
+              "text": "يبعت مراته تراقبهم"
+            },
+            {
+              "id": "q28b",
+              "text": "يقرا جواباتهم"
+            },
+            {
+              "id": "q28c",
+              "text": "يركّب لهم كاميرات"
+            },
+            {
+              "id": "q28d",
+              "text": "يتنكر ويدخل وسطهم"
+            }
+          ],
+          "correctOptionId": "q28d"
+        },
+        "difficulty": "EASY",
+        "explanation": "أفكار التنكر كانت من صاحبه وحيد، مخرج في التلفزيون."
+      },
+      {
+        "id": "q29",
+        "prompt": {
+          "kind": "text",
+          "text": "جميل في «يوميات جميل وهناء» قعد يخطط علشان مراته تعمل حاجة، ولما نجح ندم. كان عايزها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q29a",
+              "text": "تنزل تشتغل"
+            },
+            {
+              "id": "q29b",
+              "text": "تتعلم الطبخ"
+            },
+            {
+              "id": "q29c",
+              "text": "تصالح حماتها"
+            },
+            {
+              "id": "q29d",
+              "text": "تغير عليه"
+            }
+          ],
+          "correctOptionId": "q29d"
+        },
+        "difficulty": "EASY",
+        "explanation": "اللي بيساعده في الخطط صاحبه وسيم، مؤلف وخياله واسع."
+      },
+      {
+        "id": "q30",
+        "prompt": {
+          "kind": "text",
+          "text": "دنيا، بطلة أمل عرفة الرغاية، سابت قريتها واشتغلت في بيوت دمشق علشان تجمع فلوس.. لإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q30a",
+              "text": "تفتح مطعم مع صاحبتها"
+            },
+            {
+              "id": "q30b",
+              "text": "تجهّز نفسها للجواز"
+            },
+            {
+              "id": "q30c",
+              "text": "ترجّع أرضها من أخوها"
+            },
+            {
+              "id": "q30d",
+              "text": "تدخل الجامعة"
+            }
+          ],
+          "correctOptionId": "q30c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "في الشام كسبت صاحبة عمر: طرفة الطباخة، اللي لعبتها شكران مرتجى."
+      },
+      {
+        "id": "q31",
+        "prompt": {
+          "kind": "text",
+          "text": "رشدي كبر في آخر «التغريبة الفلسطينية» وراح لمخبأ قديم يطلّع منه أمانة أبوه وعمه. طلّع إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q31a",
+              "text": "علم مطوي"
+            },
+            {
+              "id": "q31b",
+              "text": "بندقية"
+            },
+            {
+              "id": "q31c",
+              "text": "مفتاح الدار"
+            },
+            {
+              "id": "q31d",
+              "text": "جرة دهب"
+            }
+          ],
+          "correctOptionId": "q31b"
+        },
+        "difficulty": "EASY",
+        "explanation": "رشدي الكبير لعبه حاتم علي نفسه، مخرج المسلسل."
+      },
+      {
+        "id": "q32",
+        "prompt": {
+          "kind": "text",
+          "text": "كل أبطال «التغريبة الفلسطينية» بيتكلموا باللهجة، ما عدا صوت واحد بيتكلم فصحى. صوت مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q32a",
+              "text": "علي وهو بيحكي الحكاية"
+            },
+            {
+              "id": "q32b",
+              "text": "مختار القرية في المضافة"
+            },
+            {
+              "id": "q32c",
+              "text": "أبو صالح في خطبه"
+            },
+            {
+              "id": "q32d",
+              "text": "مذيع نشرة الأخبار"
+            }
+          ],
+          "correctOptionId": "q32a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اختاروا علي بالذات تلميح للمستقبل: هو اللي هيكمل تعليمه وياخد الدكتوراه."
+      },
+      {
+        "id": "q33",
+        "prompt": {
+          "kind": "text",
+          "text": "كليب والزير ورجالتهم دخلوا قصر التبّع في مسلسل «الزير سالم» من غير ما حد ياخد باله. إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q33a",
+              "text": "لابسين لبس الحراس"
+            },
+            {
+              "id": "q33b",
+              "text": "وسط قافلة تجار حرير"
+            },
+            {
+              "id": "q33c",
+              "text": "جوه صناديق جهاز العروسة"
+            },
+            {
+              "id": "q33d",
+              "text": "من نفق تحت السور"
+            }
+          ],
+          "correctOptionId": "q33c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "العروسة كانت الجليلة، والتبّع كان عايز ياخدها غصب."
+      },
+      {
+        "id": "q34",
+        "prompt": {
+          "kind": "text",
+          "text": "في آخر مسلسل «الزير سالم»، مين اللي قتل جساس وخد تار كليب بإيده؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q34a",
+              "text": "الزير سالم نفسه"
+            },
+            {
+              "id": "q34b",
+              "text": "الجرو ابن كليب"
+            },
+            {
+              "id": "q34c",
+              "text": "التبّع اليماني"
+            },
+            {
+              "id": "q34d",
+              "text": "همّام أخو جساس"
+            }
+          ],
+          "correctOptionId": "q34b"
+        },
+        "difficulty": "HARD",
+        "explanation": "الزير قضّى الحرب كلها يدوّر على التار، والضربة الأخيرة جت من ابن أخوه."
+      },
+      {
+        "id": "q35",
+        "prompt": {
+          "kind": "text",
+          "text": "عبد الرحمن في مسلسل «صقر قريش» هرب من اللي بيطاردوه بالسباحة. عدّى أنهي نهر؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q35a",
+              "text": "العاصي"
+            },
+            {
+              "id": "q35b",
+              "text": "الأردن"
+            },
+            {
+              "id": "q35c",
+              "text": "الفرات"
+            },
+            {
+              "id": "q35d",
+              "text": "دجلة"
+            }
+          ],
+          "correctOptionId": "q35c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أخوه صدّق وعدهم بالأمان وهو في الميه، ورجع لهم، ودفع حياته على الشط."
+      },
+      {
+        "id": "q36",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل القصور والجيوش، محمد بن أبي عامر في «ربيع قرطبة» بدأ السلم من شغلانة بسيطة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q36a",
+              "text": "إمام جامع صغير"
+            },
+            {
+              "id": "q36b",
+              "text": "حارس على باب القصر"
+            },
+            {
+              "id": "q36c",
+              "text": "تاجر كتب"
+            },
+            {
+              "id": "q36d",
+              "text": "كاتب عند القاضي"
+            }
+          ],
+          "correctOptionId": "q36d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "خطوته التانية كانت مؤدّب لابن الخليفة.. ومن هنا الباب اتفتح."
+      },
+      {
+        "id": "q37",
+        "prompt": {
+          "kind": "text",
+          "text": "في «ملوك الطوائف» المعتضد جاب راجل على باب الله من السوق ولبّسه لبس الخليفة. ليه ده بالذات؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q37a",
+              "text": "شبه الخليفة الغايب"
+            },
+            {
+              "id": "q37b",
+              "text": "حافظ أسرار القصر"
+            },
+            {
+              "id": "q37c",
+              "text": "صوته حلو في الخطب"
+            },
+            {
+              "id": "q37d",
+              "text": "ابن عم الخليفة"
+            }
+          ],
+          "correctOptionId": "q37a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمه خلف الحصري، وضيف الشرف خالد تاجا هو اللي لعبه."
+      },
+      {
+        "id": "q38",
+        "prompt": {
+          "kind": "text",
+          "text": "غسان مسعود اللي هوليوود اختارته يبقى صلاح الدين، كان مين في المسلسل السوري «صلاح الدين الأيوبي»؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q38a",
+              "text": "الملك العادل"
+            },
+            {
+              "id": "q38b",
+              "text": "نور الدين زنكي"
+            },
+            {
+              "id": "q38c",
+              "text": "أسد الدين شيركوه"
+            },
+            {
+              "id": "q38d",
+              "text": "القاضي الفاضل"
+            }
+          ],
+          "correctOptionId": "q38d"
+        },
+        "difficulty": "HARD",
+        "explanation": "صلاح الدين في المسلسل كان جمال سليمان، والمخرج حاتم علي."
+      },
+      {
+        "id": "q39",
+        "prompt": {
+          "kind": "text",
+          "text": "كريم ونبيلة في «الفصول الأربعة» خلفوا خمس بنات، وسمّوهم على اسم مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q39a",
+              "text": "زهور الجنينة"
+            },
+            {
+              "id": "q39b",
+              "text": "نجمات مصريات"
+            },
+            {
+              "id": "q39c",
+              "text": "ملكات قديمات"
+            },
+            {
+              "id": "q39d",
+              "text": "شاعرات عربيات"
+            }
+          ],
+          "correctOptionId": "q39b"
+        },
+        "difficulty": "EASY",
+        "explanation": "فاتن وماجدة وشادية ونادية وليلى.. البيت كان فيه أفيش سينما كامل!"
+      },
+      {
+        "id": "q40",
+        "prompt": {
+          "kind": "text",
+          "text": "العمة جميلة في «الفصول الأربعة» بتقول إن موسيقار مصري كبير كان عايز يتجوزها زمان. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q40a",
+              "text": "رياض السنباطي"
+            },
+            {
+              "id": "q40b",
+              "text": "فريد الأطرش"
+            },
+            {
+              "id": "q40c",
+              "text": "محمد عبد الوهاب"
+            },
+            {
+              "id": "q40d",
+              "text": "بليغ حمدي"
+            }
+          ],
+          "correctOptionId": "q40c"
+        },
+        "difficulty": "EASY",
+        "explanation": "جميلة لعبتها هالة شوكت، والكلام ده طبعًا «حسب قولها»."
+      },
+      {
+        "id": "q41",
+        "prompt": {
+          "kind": "text",
+          "text": "مالك بيه الجوربار، مليونير «الفصول الأربعة»، شركته بتصنّع حاجة موجودة في كل درج. إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q41a",
+              "text": "صابون"
+            },
+            {
+              "id": "q41b",
+              "text": "أقلام"
+            },
+            {
+              "id": "q41c",
+              "text": "ولاعات"
+            },
+            {
+              "id": "q41d",
+              "text": "شرابات"
+            }
+          ],
+          "correctOptionId": "q41d"
+        },
+        "difficulty": "EASY",
+        "explanation": "عديله نجيب عكسه خالص: موظف في الأرصاد وبيسمي نفسه نصير الغلابة."
+      },
+      {
+        "id": "q42",
+        "prompt": {
+          "kind": "text",
+          "text": "مفيد الوحش في «نهاية رجل شجاع» بدأت مشاكله مع أبوه والقرية بعملة عملها وهو صغير. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q42a",
+              "text": "سرق جرس المدرسة"
+            },
+            {
+              "id": "q42b",
+              "text": "غرّق مركب صيد"
+            },
+            {
+              "id": "q42c",
+              "text": "قطع ديل حمار"
+            },
+            {
+              "id": "q42d",
+              "text": "حرق مخزن تبن"
+            }
+          ],
+          "correctOptionId": "q42c"
+        },
+        "difficulty": "EASY",
+        "explanation": "بعد سنين، السجن علّمه يقرا بطلاقة.. من الجرايد!"
+      },
+      {
+        "id": "q43",
+        "prompt": {
+          "kind": "text",
+          "text": "ابن الوهاج شيخ القبيلة في «الجوارح» عنده تلات ولاد فرسان، وفجأة خد قرار غريب بيهم. عمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q43a",
+              "text": "جوّزهم في ليلة واحدة"
+            },
+            {
+              "id": "q43b",
+              "text": "بعت كل واحد لأرض بعيدة"
+            },
+            {
+              "id": "q43c",
+              "text": "قسّم القبيلة بينهم"
+            },
+            {
+              "id": "q43d",
+              "text": "سلّمهم لشيخ تاني يربّيهم"
+            }
+          ],
+          "correctOptionId": "q43b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفكرة زرعها في راسه راجل حاقد عليه، ولما الولاد مشيوا القبيلة ضعفت."
+      },
+      {
+        "id": "q44",
+        "prompt": {
+          "kind": "text",
+          "text": "معظم مسلسلات زمان السورية بتلف في حواري دمشق، بس «خان الحرير» تجاره من أنهي مدينة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q44a",
+              "text": "حماة"
+            },
+            {
+              "id": "q44b",
+              "text": "حمص"
+            },
+            {
+              "id": "q44c",
+              "text": "اللاذقية"
+            },
+            {
+              "id": "q44d",
+              "text": "حلب"
+            }
+          ],
+          "correctOptionId": "q44d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كتبه نهاد سيريس عن سوق حقيقي بنفس الاسم وناسه في الخمسينات."
+      },
+      {
+        "id": "q45",
+        "prompt": {
+          "kind": "text",
+          "text": "تيم حسن قدّم مرتين في معهد التمثيل. إيه اللي حصل في المرة الأولى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q45a",
+              "text": "اتحوّل لقسم الإخراج"
+            },
+            {
+              "id": "q45b",
+              "text": "اترفض"
+            },
+            {
+              "id": "q45c",
+              "text": "نسي الميعاد"
+            },
+            {
+              "id": "q45d",
+              "text": "اتقبل وساب"
+            }
+          ],
+          "correctOptionId": "q45b"
+        },
+        "difficulty": "EASY",
+        "explanation": "لما اتقبل، رئيس اللجنة كان جمال سليمان.. وبعدها مثلوا مع بعض."
+      },
+      {
+        "id": "q46",
+        "prompt": {
+          "kind": "text",
+          "text": "عليا في أول «الهيبة» رجعت لبنان بابنها علشان تدفن جوزها وسط أهله. كانت عايشة فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q46a",
+              "text": "السويد"
+            },
+            {
+              "id": "q46b",
+              "text": "كندا"
+            },
+            {
+              "id": "q46c",
+              "text": "البرازيل"
+            },
+            {
+              "id": "q46d",
+              "text": "أستراليا"
+            }
+          ],
+          "correctOptionId": "q46b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "القرية كانت على الحدود، وهناك قابلت أخو جوزها.. جبل شيخ الجبل."
+      },
+      {
+        "id": "q47",
+        "prompt": {
+          "kind": "text",
+          "text": "لو عايز تتفرج على «الهيبة» بترتيب الأحداث مش بترتيب العرض، تبدأ بأنهي جزء؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q47a",
+              "text": "الأول"
+            },
+            {
+              "id": "q47b",
+              "text": "الرابع «الرد»"
+            },
+            {
+              "id": "q47c",
+              "text": "التالت «الحصاد»"
+            },
+            {
+              "id": "q47d",
+              "text": "التاني «العودة»"
+            }
+          ],
+          "correctOptionId": "q47d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الجزء ده كله فلاش باك، بيبدأ قبل حكاية عليا بسبع سنين."
+      },
+      {
+        "id": "q48",
+        "prompt": {
+          "kind": "text",
+          "text": "مسلسل «2020» عمل مقلب في اسمه: اتعرض في رمضان سنة كام؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q48a",
+              "text": "2019"
+            },
+            {
+              "id": "q48b",
+              "text": "2021"
+            },
+            {
+              "id": "q48c",
+              "text": "2023"
+            },
+            {
+              "id": "q48d",
+              "text": "2020"
+            }
+          ],
+          "correctOptionId": "q48b"
+        },
+        "difficulty": "EASY",
+        "explanation": "كان المفروض يلحق رمضان 2020، بس التصوير وقف بسبب كورونا."
+      },
+      {
+        "id": "q49",
+        "prompt": {
+          "kind": "text",
+          "text": "ياسمين في مسلسل «تشيللو» عازفة تشيللو، وجوزها آدم مزيكاتي زيها. بيعزف على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q49a",
+              "text": "بيانو"
+            },
+            {
+              "id": "q49b",
+              "text": "كمنجة"
+            },
+            {
+              "id": "q49c",
+              "text": "قانون"
+            },
+            {
+              "id": "q49d",
+              "text": "عود"
+            }
+          ],
+          "correctOptionId": "q49a"
+        },
+        "difficulty": "EASY",
+        "explanation": "صوت الراوي في المسلسل هو جهاد الأطرش، اللي كان صوت «دايسكي» في جرندايزر."
+      },
+      {
+        "id": "q50",
+        "prompt": {
+          "kind": "text",
+          "text": "«عروس بيروت» نسخة عربي من مسلسل تركي اسمه عروس مدينة تانية. عروس إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q50a",
+              "text": "أنقرة"
+            },
+            {
+              "id": "q50b",
+              "text": "إزمير"
+            },
+            {
+              "id": "q50c",
+              "text": "إسطنبول"
+            },
+            {
+              "id": "q50d",
+              "text": "أنطاليا"
+            }
+          ],
+          "correctOptionId": "q50c"
+        },
+        "difficulty": "EASY",
+        "explanation": "والنسخة العربي نفسها اتصورت بين لبنان وتركيا."
+      },
+      {
+        "id": "q51",
+        "prompt": {
+          "kind": "text",
+          "text": "بيان، بطلة «خمسة ونص» اللي حبّت غمار الغانم، كانت بتشتغل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q51a",
+              "text": "مذيعة"
+            },
+            {
+              "id": "q51b",
+              "text": "دكتورة"
+            },
+            {
+              "id": "q51c",
+              "text": "مهندسة"
+            },
+            {
+              "id": "q51d",
+              "text": "محامية"
+            }
+          ],
+          "correctOptionId": "q51b"
+        },
+        "difficulty": "EASY",
+        "explanation": "بيان لعبتها نادين نسيب نجيم، وغمار كان قصي خولي."
+      },
+      {
+        "id": "q52",
+        "prompt": {
+          "kind": "text",
+          "text": "مسلسل «طريق» اللبناني السوري أصله قصة مصرية اسمها «الشريدة». مين كاتبها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q52a",
+              "text": "يوسف إدريس"
+            },
+            {
+              "id": "q52b",
+              "text": "يوسف السباعي"
+            },
+            {
+              "id": "q52c",
+              "text": "إحسان عبد القدوس"
+            },
+            {
+              "id": "q52d",
+              "text": "نجيب محفوظ"
+            }
+          ],
+          "correctOptionId": "q52d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المسلسل اتعرض في رمضان 2018، وإخراجه لرشا شربتجي."
+      },
+      {
+        "id": "q53",
+        "prompt": {
+          "kind": "text",
+          "text": "نايا في «لعبة الموت» كانت عايزة تخلص من جوزها عاصم. هربت منه إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q53a",
+              "text": "لبست لبس راجل"
+            },
+            {
+              "id": "q53b",
+              "text": "خلّته يفتكرها غرقت"
+            },
+            {
+              "id": "q53c",
+              "text": "استخبت في مستشفى"
+            },
+            {
+              "id": "q53d",
+              "text": "سافرت باسم أختها"
+            }
+          ],
+          "correctOptionId": "q53b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بدأت من جديد في مصر، والحكاية مستوحاة من فيلم لجوليا روبرتس."
+      },
+      {
+        "id": "q54",
+        "prompt": {
+          "kind": "text",
+          "text": "أحداث «قلم حمرة» كلها في دمشق، لكن الشوارع اللي شفتها في المسلسل كانت في مدينة تانية. أنهي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q54a",
+              "text": "بيروت"
+            },
+            {
+              "id": "q54b",
+              "text": "عمّان"
+            },
+            {
+              "id": "q54c",
+              "text": "القاهرة"
+            },
+            {
+              "id": "q54d",
+              "text": "إسطنبول"
+            }
+          ],
+          "correctOptionId": "q54a"
+        },
+        "difficulty": "HARD",
+        "explanation": "المخرج حاتم علي رتّب الكادرات علشان المدينة تبان دمشق."
+      },
+      {
+        "id": "q55",
+        "prompt": {
+          "kind": "text",
+          "text": "الناس في مسرحية «المحطة» قعدوا يستنوا القطر في مكان عمره ما عدّى عليه قطر. المكان ده كان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q55a",
+              "text": "سوق غنم"
+            },
+            {
+              "id": "q55b",
+              "text": "غيط بطاطس"
+            },
+            {
+              "id": "q55c",
+              "text": "حوش مدرسة"
+            },
+            {
+              "id": "q55d",
+              "text": "ملعب كورة"
+            }
+          ],
+          "correctOptionId": "q55b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفكرة طلعت من وردة، فيروز، بمجرد سؤال: القطر بييجي امتى؟"
+      },
+      {
+        "id": "q56",
+        "prompt": {
+          "kind": "text",
+          "text": "آخر مسرحية «المحطة» القطر بييجي بجد والكل يركب إلا واحد مالحقش تذكرة. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q56a",
+              "text": "الحرامي"
+            },
+            {
+              "id": "q56b",
+              "text": "رئيس البلدية"
+            },
+            {
+              "id": "q56c",
+              "text": "سعدو صاحب الأرض"
+            },
+            {
+              "id": "q56d",
+              "text": "وردة صاحبة الفكرة"
+            }
+          ],
+          "correctOptionId": "q56d"
+        },
+        "difficulty": "HARD",
+        "explanation": "يعني اللي اخترعت المحطة من خيالها فضلت واقفة فيها لوحدها."
+      },
+      {
+        "id": "q57",
+        "prompt": {
+          "kind": "text",
+          "text": "زيّون، فيروز في «ميس الريم»، كانت معدّية على القرية في طريقها لفرح. إيه اللي وقّفها هناك؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q57a",
+              "text": "عربيتها عطلت"
+            },
+            {
+              "id": "q57b",
+              "text": "الفستان اتقطع"
+            },
+            {
+              "id": "q57c",
+              "text": "التلج قفل الطريق"
+            },
+            {
+              "id": "q57d",
+              "text": "نسيت العنوان"
+            }
+          ],
+          "correctOptionId": "q57a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الميكانيكي الوحيد قافل الورشة، لأنه متخانق مع خطيبته!"
+      },
+      {
+        "id": "q58",
+        "prompt": {
+          "kind": "text",
+          "text": "مختار القرية في «بياع الخواتم» ألّف حكايات عن واحد وهمي اسمه راجح. إيه المفاجأة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q58a",
+              "text": "الناس نسيت الحكاية تاني يوم"
+            },
+            {
+              "id": "q58b",
+              "text": "راجح طلع موجود وجه القرية"
+            },
+            {
+              "id": "q58c",
+              "text": "المختار نفسه هو راجح"
+            },
+            {
+              "id": "q58d",
+              "text": "راجح طلع اسم حصان المختار"
+            }
+          ],
+          "correctOptionId": "q58b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وراجح الحقيقي طلع راجل طيب، شايل خواتم للعرسان."
+      },
+      {
+        "id": "q59",
+        "prompt": {
+          "kind": "text",
+          "text": "الكوميديان اللبناني شوشو كان له صوت زي العيال، ومعاه حاجة في وشه عكس كده خالص. إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q59a",
+              "text": "دقن بيضا"
+            },
+            {
+              "id": "q59b",
+              "text": "حواجب مرسومة"
+            },
+            {
+              "id": "q59c",
+              "text": "نضارة سودا"
+            },
+            {
+              "id": "q59d",
+              "text": "شنب طويل"
+            }
+          ],
+          "correctOptionId": "q59d"
+        },
+        "difficulty": "EASY",
+        "explanation": "جوجل رسم له صورة على صفحته الرئيسية في فبراير 2014."
+      },
+      {
+        "id": "q60",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلمون وهبي كان لقبه «شيخ الملحنين» في لبنان. إيه الغريب في الحكاية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q60a",
+              "text": "كل ألحانه من غير كلام"
+            },
+            {
+              "id": "q60b",
+              "text": "ما درسش مزيكا"
+            },
+            {
+              "id": "q60c",
+              "text": "لحّن غنوة واحدة بس"
+            },
+            {
+              "id": "q60d",
+              "text": "بدأ بعد سن الستين"
+            }
+          ],
+          "correctOptionId": "q60b"
+        },
+        "difficulty": "HARD",
+        "explanation": "وكان ممثل كمان: في مسرحية «المحطة» هو سبع تاجر الغنم."
+      },
+      {
+        "id": "q61",
+        "prompt": {
+          "kind": "text",
+          "text": "حسين وأخوه سعد في «درب الزلق» ناموا على الحديدة وصحيوا أغنيا. الفلوس جت منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q61a",
+              "text": "لقوا بير بترول تحت البيت"
+            },
+            {
+              "id": "q61b",
+              "text": "ورثوا عمهم في الهند"
+            },
+            {
+              "id": "q61c",
+              "text": "كسبوا مزاد لؤلؤ"
+            },
+            {
+              "id": "q61d",
+              "text": "الحكومة اشترت بيتهم"
+            }
+          ],
+          "correctOptionId": "q61d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الكويتيين بيسموها «تثمين»: الدولة تاخد البيت القديم وتدفع تمنه."
+      },
+      {
+        "id": "q62",
+        "prompt": {
+          "kind": "text",
+          "text": "أول صفقة في «درب الزلق» كانت شحنة جزم مستوردة، وخربت بيتهم. ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q62a",
+              "text": "كلها مقاس أطفال"
+            },
+            {
+              "id": "q62b",
+              "text": "كلها فردة شمال"
+            },
+            {
+              "id": "q62c",
+              "text": "كلها كعب عالي"
+            },
+            {
+              "id": "q62d",
+              "text": "كلها من غير نعل"
+            }
+          ],
+          "correctOptionId": "q62b"
+        },
+        "difficulty": "EASY",
+        "explanation": "ما اتعلموش: الصفقة اللي بعدها كانت أكل كلاب، ومحدش اشتراه."
+      },
+      {
+        "id": "q63",
+        "prompt": {
+          "kind": "text",
+          "text": "فؤاد ابن سعيد باشا، النصاب المصري في «درب الزلق»، أقنع حسين إن أبوه مالك حاجة وهيبيعها له. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q63a",
+              "text": "كوبري قصر النيل"
+            },
+            {
+              "id": "q63b",
+              "text": "برج القاهرة"
+            },
+            {
+              "id": "q63c",
+              "text": "القلعة"
+            },
+            {
+              "id": "q63d",
+              "text": "الأهرامات"
+            }
+          ],
+          "correctOptionId": "q63d"
+        },
+        "difficulty": "EASY",
+        "explanation": "النصاب ده كان فؤاد راتب، اللي المصريين عارفينه باسم الخواجة بيجو."
+      },
+      {
+        "id": "q64",
+        "prompt": {
+          "kind": "text",
+          "text": "عبد العزيز النمش من نجوم الكويت الكبار، وطول مشواره ماعملش دور راجل غير مرتين. كان بيلعب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q64a",
+              "text": "أدوار أطفال"
+            },
+            {
+              "id": "q64b",
+              "text": "أدوار ستات"
+            },
+            {
+              "id": "q64c",
+              "text": "راوي مش باين"
+            },
+            {
+              "id": "q64d",
+              "text": "كومبارس صامت"
+            }
+          ],
+          "correctOptionId": "q64b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قبل الشهرة كان سواق لوري، والناس فاكراه أكتر بدور أم سعد في «درب الزلق»."
+      },
+      {
+        "id": "q65",
+        "prompt": {
+          "kind": "text",
+          "text": "الخواجة بيجو، فؤاد راتب، سافر الكويت سنة 1968 علشان شغل مالوش دعوة بالتمثيل. اشتغل فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q65a",
+              "text": "مينا بترول"
+            },
+            {
+              "id": "q65b",
+              "text": "مدرسة ثانوي"
+            },
+            {
+              "id": "q65c",
+              "text": "شركة أسمدة"
+            },
+            {
+              "id": "q65d",
+              "text": "بنك تجاري"
+            }
+          ],
+          "correctOptionId": "q65c"
+        },
+        "difficulty": "HARD",
+        "explanation": "كان ماسك العلاقات العامة، وبعد كام سنة ظهر نصاب في «درب الزلق»."
+      },
+      {
+        "id": "q66",
+        "prompt": {
+          "kind": "text",
+          "text": "«خالتي قماشة» كانت عارفة كل كلمة بتتقال في أوض ولادها المتجوزين. إزاي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q66a",
+              "text": "بتقرا جواباتهم"
+            },
+            {
+              "id": "q66b",
+              "text": "مركّبة كاميرات تجسس"
+            },
+            {
+              "id": "q66c",
+              "text": "مشغّلة الخدامة جاسوسة"
+            },
+            {
+              "id": "q66d",
+              "text": "بتنام ورا الباب"
+            }
+          ],
+          "correctOptionId": "q66b"
+        },
+        "difficulty": "EASY",
+        "explanation": "المسلسل ده اتعمل في التمانينات، قبل ما كاميرات المراقبة تدخل البيوت."
+      },
+      {
+        "id": "q67",
+        "prompt": {
+          "kind": "text",
+          "text": "سر «خالتي قماشة» فضل مستخبي لحد ما دخلت البيت عروسة مش زي الباقيين. محبوبة كانت غاوية إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q67a",
+              "text": "الروايات البوليسية"
+            },
+            {
+              "id": "q67b",
+              "text": "التصوير الفوتوغرافي"
+            },
+            {
+              "id": "q67c",
+              "text": "تصليح الساعات"
+            },
+            {
+              "id": "q67d",
+              "text": "الاختراعات"
+            }
+          ],
+          "correctOptionId": "q67d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "محبوبة كانت سعاد عبد الله، ومرات آخر العنقود سلطان."
+      },
+      {
+        "id": "q68",
+        "prompt": {
+          "kind": "text",
+          "text": "حياة الفهد رفضت نص «خالتي قماشة» أول ما اتعرض عليها. كانت شايفة إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q68a",
+              "text": "الفكرة خيال زيادة"
+            },
+            {
+              "id": "q68b",
+              "text": "الدور صغير"
+            },
+            {
+              "id": "q68c",
+              "text": "الاسم مش حلو"
+            },
+            {
+              "id": "q68d",
+              "text": "الحلقات كتير"
+            }
+          ],
+          "correctOptionId": "q68a"
+        },
+        "difficulty": "HARD",
+        "explanation": "زمايلها أصرّوا لحد ما وافقت، وبقى من أشهر أدوارها في الخليج كله."
+      },
+      {
+        "id": "q69",
+        "prompt": {
+          "kind": "text",
+          "text": "سبيكة في «رقية وسبيكة» ركبت توصيلة مش قانونية، والشرطة وقفتهم. قالت للشرطة إن السواق يبقى مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q69a",
+              "text": "جوزها"
+            },
+            {
+              "id": "q69b",
+              "text": "أخوها"
+            },
+            {
+              "id": "q69c",
+              "text": "جارها"
+            },
+            {
+              "id": "q69d",
+              "text": "ابنها"
+            }
+          ],
+          "correctOptionId": "q69a"
+        },
+        "difficulty": "EASY",
+        "explanation": "الكدبة قلبت جد: سبيكة وذياب سواق الوانيت اتجوزوا فعلًا."
+      },
+      {
+        "id": "q70",
+        "prompt": {
+          "kind": "text",
+          "text": "عبد الحسين عبد الرضا في «باي باي لندن» وقع وسط نصابين في الغربة. مين اللي كان بيحاول ينقذه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q70a",
+              "text": "موظف السفارة"
+            },
+            {
+              "id": "q70b",
+              "text": "ابن أخوه الطالب هناك"
+            },
+            {
+              "id": "q70c",
+              "text": "سواق تاكسي مصري"
+            },
+            {
+              "id": "q70d",
+              "text": "صاحب الفندق"
+            }
+          ],
+          "correctOptionId": "q70b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ابن الأخ كان داود حسين، والعم اسمه شارد بن جمعة."
+      },
+      {
+        "id": "q71",
+        "prompt": {
+          "kind": "text",
+          "text": "انتصار الشراح خدت دورها في «باي باي لندن» لأن هدى حسين اعتذرت في آخر لحظة. اعتذرت ليه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q71a",
+              "text": "عندها امتحانات مدرسة"
+            },
+            {
+              "id": "q71b",
+              "text": "صوتها راح"
+            },
+            {
+              "id": "q71c",
+              "text": "مسافرة مع أهلها"
+            },
+            {
+              "id": "q71d",
+              "text": "ما عجبهاش الدور"
+            }
+          ],
+          "correctOptionId": "q71a"
+        },
+        "difficulty": "HARD",
+        "explanation": "الدور اسمه سميرة، وانتصار كانت لسه في أول الطريق سنة 1981."
+      },
+      {
+        "id": "q72",
+        "prompt": {
+          "kind": "text",
+          "text": "فيلم «بس يا بحر» عن غواص لؤلؤ. في آخره، أمه مسكت اللؤلؤ اللي ابنها صاده وعملت بيه إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q72a",
+              "text": "علّقته في رقبتها"
+            },
+            {
+              "id": "q72b",
+              "text": "باعته وسددت الدين"
+            },
+            {
+              "id": "q72c",
+              "text": "رمته في البحر"
+            },
+            {
+              "id": "q72d",
+              "text": "دفنته في الرمل"
+            }
+          ],
+          "correctOptionId": "q72c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الفيلم من سنة 1972، وأول فيلم الكويت تقدّمه لسباق الأوسكار."
+      },
+      {
+        "id": "q73",
+        "prompt": {
+          "kind": "text",
+          "text": "بو ردح ساعي البريد في «قاصد خير» كان مخبي عن الناس سر كبير. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q73a",
+              "text": "إنه ما بيعرفش يقرا"
+            },
+            {
+              "id": "q73b",
+              "text": "إنه كان لاعب كورة"
+            },
+            {
+              "id": "q73c",
+              "text": "إنه بيفتح جواباتهم"
+            },
+            {
+              "id": "q73d",
+              "text": "إنه غني ومش مبيّن"
+            }
+          ],
+          "correctOptionId": "q73d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المسلسل اتصوّر مرتين، لأن شرايط المرة الأولى ضاعت كلها."
+      },
+      {
+        "id": "q74",
+        "prompt": {
+          "kind": "text",
+          "text": "أبطال «دفعة القاهرة» كويتيين وكويتيات جم مصر سنة 1956 علشان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q74a",
+              "text": "يشتغلوا في قناة السويس"
+            },
+            {
+              "id": "q74b",
+              "text": "يدرسوا في الجامعة"
+            },
+            {
+              "id": "q74c",
+              "text": "يفتحوا محلات قماش"
+            },
+            {
+              "id": "q74d",
+              "text": "يصوّروا فيلم مع نجوم مصر"
+            }
+          ],
+          "correctOptionId": "q74b"
+        },
+        "difficulty": "EASY",
+        "explanation": "اسم المسلسل اتغير مرتين: كان «القاهرة 56»، وبعدها «من الزمن الجميل»."
+      },
+      {
+        "id": "q75",
+        "prompt": {
+          "kind": "text",
+          "text": "حياة الفهد دخلت التمثيل صدفة من شغلها: فرقة كوميدية جت تزور المكان. كانت بتشتغل فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q75a",
+              "text": "في مكتبة"
+            },
+            {
+              "id": "q75b",
+              "text": "في مطار"
+            },
+            {
+              "id": "q75c",
+              "text": "في مستشفى"
+            },
+            {
+              "id": "q75d",
+              "text": "في بنك"
+            }
+          ],
+          "correctOptionId": "q75c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وحبها للسينما بدأ من فيلم لفريد الأطرش شافته وهي صغيرة."
+      },
+      {
+        "id": "q76",
+        "prompt": {
+          "kind": "text",
+          "text": "عبد الحسين عبد الرضا جه مصر سنة 1956 يتعلم صنعة على حساب الحكومة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q76a",
+              "text": "التصوير"
+            },
+            {
+              "id": "q76b",
+              "text": "الطباعة"
+            },
+            {
+              "id": "q76c",
+              "text": "الخياطة"
+            },
+            {
+              "id": "q76d",
+              "text": "الميكانيكا"
+            }
+          ],
+          "correctOptionId": "q76b"
+        },
+        "difficulty": "HARD",
+        "explanation": "وكمّل دراستها في ألمانيا سنة 1961، قبل ما التمثيل ياخده."
+      },
+      {
+        "id": "q77",
+        "prompt": {
+          "kind": "text",
+          "text": "اسم «طاش ما طاش» جاي من لعبة شباب: يخضّوا حاجة ويراهنوا هتفور ولا لأ. بيخضّوا إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q77a",
+              "text": "برطمان عسل"
+            },
+            {
+              "id": "q77b",
+              "text": "إزازة حاجة ساقعة"
+            },
+            {
+              "id": "q77c",
+              "text": "كيس لبن"
+            },
+            {
+              "id": "q77d",
+              "text": "علبة بوية"
+            }
+          ],
+          "correctOptionId": "q77b"
+        },
+        "difficulty": "EASY",
+        "explanation": "«طاش» يعني فارت، و«ما طاش» يعني فضلت هادية. اختار بقى!"
+      },
+      {
+        "id": "q78",
+        "prompt": {
+          "kind": "text",
+          "text": "مكان أمريكي مشهور طلب أجزاء من «طاش ما طاش» علشان يحفظها عنده. أنهي مكان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q78a",
+              "text": "وكالة ناسا"
+            },
+            {
+              "id": "q78b",
+              "text": "متحف هوليوود"
+            },
+            {
+              "id": "q78c",
+              "text": "مكتبة الكونجرس"
+            },
+            {
+              "id": "q78d",
+              "text": "جامعة هارفارد"
+            }
+          ],
+          "correctOptionId": "q78c"
+        },
+        "difficulty": "HARD",
+        "explanation": "المسلسل كان عادة رمضانية من التسعينات، ورجع بجزء اسمه «طاش العودة»."
+      },
+      {
+        "id": "q79",
+        "prompt": {
+          "kind": "text",
+          "text": "ناصر القصبي، نجم «طاش ما طاش»، خريج كلية ملهاش أي علاقة بالتمثيل. أنهي كلية؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q79a",
+              "text": "الهندسة"
+            },
+            {
+              "id": "q79b",
+              "text": "الصيدلة"
+            },
+            {
+              "id": "q79c",
+              "text": "الطب البيطري"
+            },
+            {
+              "id": "q79d",
+              "text": "الزراعة"
+            }
+          ],
+          "correctOptionId": "q79d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "التمثيل شدّه من مسرح الجامعة نفسها، جامعة الملك سعود في الرياض."
+      },
+      {
+        "id": "q80",
+        "prompt": {
+          "kind": "text",
+          "text": "المسلسل السعودي «العاصوف» بيحكي عن السعودية زمان. كلمة العاصوف معناها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q80a",
+              "text": "البيت القديم"
+            },
+            {
+              "id": "q80b",
+              "text": "الراجل العنيد"
+            },
+            {
+              "id": "q80c",
+              "text": "الريح الشديدة"
+            },
+            {
+              "id": "q80d",
+              "text": "السوق الكبير"
+            }
+          ],
+          "correctOptionId": "q80c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عيلة المسلسل اسمها «الطيان»، من شغلانتهم القديمة: بُنا البيوت الطين."
+      },
+      {
+        "id": "q81",
+        "prompt": {
+          "kind": "text",
+          "text": "مناحي ومفرح في المسلسل السعودي «بيني وبينك» اتقابلوا صدفة، وكل واحد خايف من التاني. فاكره مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q81a",
+              "text": "مباحث"
+            },
+            {
+              "id": "q81b",
+              "text": "لص بنوك"
+            },
+            {
+              "id": "q81c",
+              "text": "قاطع طريق"
+            },
+            {
+              "id": "q81d",
+              "text": "طالب تار"
+            }
+          ],
+          "correctOptionId": "q81a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الاتنين طيبين زيادة، فوقعوا في إيد نصاب مفلس اسمه طارق."
+      },
+      {
+        "id": "q82",
+        "prompt": {
+          "kind": "text",
+          "text": "لو واحد سعودي قال عليك «غشمشم» زي اسم مسلسل فهد الحيان، يبقى يقصد إنك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q82a",
+              "text": "ماسك إيدك في الفلوس"
+            },
+            {
+              "id": "q82b",
+              "text": "بتنسى كتير"
+            },
+            {
+              "id": "q82c",
+              "text": "راكب دماغك"
+            },
+            {
+              "id": "q82d",
+              "text": "خفيف الدم"
+            }
+          ],
+          "correctOptionId": "q82c"
+        },
+        "difficulty": "HARD",
+        "explanation": "المسلسل نجح واتعمل منه ست أجزاء، والبطل اسمه ارشيد."
+      },
+      {
+        "id": "q83",
+        "prompt": {
+          "kind": "text",
+          "text": "بطلات الكرتون الإماراتي «فريج» أربع ستات كبار في دبي. إيه اللي كلهم لابسينه على وشهم؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q83a",
+              "text": "نضارة نظر"
+            },
+            {
+              "id": "q83b",
+              "text": "طرحة شيفون"
+            },
+            {
+              "id": "q83c",
+              "text": "قناع دهب"
+            },
+            {
+              "id": "q83d",
+              "text": "البرقع"
+            }
+          ],
+          "correctOptionId": "q83d"
+        },
+        "difficulty": "EASY",
+        "explanation": "كل يوم بيتجمعوا على القهوة في بيت أم سعيد، أقصر واحدة فيهم."
+      },
+      {
+        "id": "q84",
+        "prompt": {
+          "kind": "text",
+          "text": "محمد سعيد حارب صاحب «فريج» سمّى أول شخصية رسمها «أم سعيد» على اسم واحدة غالية عليه. مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q84a",
+              "text": "مراته"
+            },
+            {
+              "id": "q84b",
+              "text": "جدته"
+            },
+            {
+              "id": "q84c",
+              "text": "مدرّسته"
+            },
+            {
+              "id": "q84d",
+              "text": "جارته"
+            }
+          ],
+          "correctOptionId": "q84b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الغريب إن صوتها في الخمس مواسم الأولى كان راجل: ماجد الفلاسي."
+      },
+      {
+        "id": "q85",
+        "prompt": {
+          "kind": "text",
+          "text": "أم علاوي في «فريج» معاها لابتوب وموبايل ومش مركزة في الطبيخ. بتتابع إيه طول الوقت؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q85a",
+              "text": "ماتشات الكورة"
+            },
+            {
+              "id": "q85b",
+              "text": "المسلسلات التركي"
+            },
+            {
+              "id": "q85c",
+              "text": "حالة الجو"
+            },
+            {
+              "id": "q85d",
+              "text": "البورصة"
+            }
+          ],
+          "correctOptionId": "q85d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وصاحبتها أم خماس عندها مشروعين: أكل للحفلات وفرقة مزيكا شعبية."
+      },
+      {
+        "id": "q86",
+        "prompt": {
+          "kind": "text",
+          "text": "أم سيد المصرية في «شعبية الكرتون» الجيران بيخبطوا عليها دايمًا يطلبوا نفس الطلب. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q86a",
+              "text": "تمسك لهم العيال"
+            },
+            {
+              "id": "q86b",
+              "text": "تخيّط لهم هدوم العيد"
+            },
+            {
+              "id": "q86c",
+              "text": "تطبخ لهم أكل مصري"
+            },
+            {
+              "id": "q86d",
+              "text": "تعلّمهم إنجليزي"
+            }
+          ],
+          "correctOptionId": "q86c"
+        },
+        "difficulty": "EASY",
+        "explanation": "ابنها حنفي مراهق عايش معاها وسط جيران من كل البلاد في نفس الحي."
+      },
+      {
+        "id": "q87",
+        "prompt": {
+          "kind": "text",
+          "text": "بو سليمان في «شعبية الكرتون» مش عارف يهرب من عين مراته أم سليمان. بتراقبه بإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q87a",
+              "text": "طيارة ورق بكاميرا"
+            },
+            {
+              "id": "q87b",
+              "text": "عيال الحي"
+            },
+            {
+              "id": "q87c",
+              "text": "أقمار صناعية"
+            },
+            {
+              "id": "q87d",
+              "text": "ببغان بيتكلم"
+            }
+          ],
+          "correctOptionId": "q87c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بو سليمان عُماني، ومشهور في الحي بخفة دمه وخوفه منها."
+      },
+      {
+        "id": "q88",
+        "prompt": {
+          "kind": "text",
+          "text": "«خوصة بوصة» كرتون خليجي نزل في رمضان 2009، بس الرسامين والاستوديو كانوا في أنهي بلد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q88a",
+              "text": "مصر"
+            },
+            {
+              "id": "q88b",
+              "text": "الهند"
+            },
+            {
+              "id": "q88c",
+              "text": "لبنان"
+            },
+            {
+              "id": "q88d",
+              "text": "الأردن"
+            }
+          ],
+          "correctOptionId": "q88a"
+        },
+        "difficulty": "HARD",
+        "explanation": "الشغل كان 3D، ونفّذته استوديوهات طارق راشد."
+      },
+      {
+        "id": "q89",
+        "prompt": {
+          "kind": "text",
+          "text": "«إشحفان» الإماراتي من السبعينات بقى مثل في الخليج. بيتقال على الراجل اللي إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q89a",
+              "text": "بخيل"
+            },
+            {
+              "id": "q89b",
+              "text": "فضولي"
+            },
+            {
+              "id": "q89c",
+              "text": "كداب"
+            },
+            {
+              "id": "q89d",
+              "text": "كسلان"
+            }
+          ],
+          "correctOptionId": "q89a"
+        },
+        "difficulty": "EASY",
+        "explanation": "سلطان الشاعر كتب المسلسل ولعب إشحفان بنفسه."
+      },
+      {
+        "id": "q90",
+        "prompt": {
+          "kind": "text",
+          "text": "المسلسل القطري التراثي «عيال الذيب» أحداثه في قرية زمان. القرية اللي شفناها دي كانت إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q90a",
+              "text": "رسومات كمبيوتر"
+            },
+            {
+              "id": "q90b",
+              "text": "مبنية مخصوص للمسلسل"
+            },
+            {
+              "id": "q90c",
+              "text": "قرية قديمة في المغرب"
+            },
+            {
+              "id": "q90d",
+              "text": "متحف مفتوح في الدوحة"
+            }
+          ],
+          "correctOptionId": "q90b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بنوها في بروق غرب قطر، ومن الأبطال حياة الفهد وسعاد عبد الله."
+      },
+      {
+        "id": "q91",
+        "prompt": {
+          "kind": "text",
+          "text": "في حلقة من «أبو العصافير» سنة 2004، عريس اختار ميعاد فرحه بعيد أوي. أنهي ميعاد؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q91a",
+              "text": "10/10/2010"
+            },
+            {
+              "id": "q91b",
+              "text": "2/2/2022"
+            },
+            {
+              "id": "q91c",
+              "text": "9/9/2009"
+            },
+            {
+              "id": "q91d",
+              "text": "1/1/2030"
+            }
+          ],
+          "correctOptionId": "q91b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "يعني تمنتاشر سنة خطوبة.. علشان التاريخ شكله حلو في الكارت!"
+      },
+      {
+        "id": "q92",
+        "prompt": {
+          "kind": "text",
+          "text": "تسوباسا الياباني بقى «ماجد» في الدبلجة العربي، على اسم لاعب كورة حقيقي. مين اللاعب؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q92a",
+              "text": "ماجد ناصر"
+            },
+            {
+              "id": "q92b",
+              "text": "ماجد حسن"
+            },
+            {
+              "id": "q92c",
+              "text": "ماجد عبد الله"
+            },
+            {
+              "id": "q92d",
+              "text": "ماجد المرشدي"
+            }
+          ],
+          "correctOptionId": "q92c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "ماجد عبد الله كان مهاجم النصر ومنتخب السعودية، يعني الاسم راكب على الدور."
+      },
+      {
+        "id": "q93",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل النسخة السورية، أول 55 حلقة من «كابتن ماجد» اتدبلجت في بلد تاني. أنهي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q93a",
+              "text": "الكويت"
+            },
+            {
+              "id": "q93b",
+              "text": "مصر"
+            },
+            {
+              "id": "q93c",
+              "text": "لبنان"
+            },
+            {
+              "id": "q93d",
+              "text": "الأردن"
+            }
+          ],
+          "correctOptionId": "q93d"
+        },
+        "difficulty": "HARD",
+        "explanation": "سوريا كمّلت الحلقات الباقية باسم «الجزء التاني»، بنفس أسامي اللاعيبة."
+      },
+      {
+        "id": "q94",
+        "prompt": {
+          "kind": "text",
+          "text": "فيه دبلجة من «كابتن ماجد» البطولة فيها اتسمّت على اسم منتج بيشربه العيال الصبح. إيه هو؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q94a",
+              "text": "عصير"
+            },
+            {
+              "id": "q94b",
+              "text": "شاي"
+            },
+            {
+              "id": "q94c",
+              "text": "كاكاو"
+            },
+            {
+              "id": "q94d",
+              "text": "لبن"
+            }
+          ],
+          "correctOptionId": "q94d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البطولة بقت «كأس نيدو للأبطال»، دعاية لبن بودرة وسط الجون والهجمة."
+      },
+      {
+        "id": "q95",
+        "prompt": {
+          "kind": "text",
+          "text": "طارق العربي طرقان، ملحن شارات سبيستون، دخل كلية الفنون يدرس حاجة غير المزيكا. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q95a",
+              "text": "النحت"
+            },
+            {
+              "id": "q95b",
+              "text": "تصميم الأزياء"
+            },
+            {
+              "id": "q95c",
+              "text": "العمارة"
+            },
+            {
+              "id": "q95d",
+              "text": "الخط العربي"
+            }
+          ],
+          "correctOptionId": "q95a"
+        },
+        "difficulty": "HARD",
+        "explanation": "هو جزائري الأصل واتولد وكبر في دمشق، والظروف ما سابتوش يكمّل الكلية."
+      },
+      {
+        "id": "q96",
+        "prompt": {
+          "kind": "text",
+          "text": "رشا رزق اللي حفظنا صوتها من شارات الكرتون، كانت بتدرّس في معهد دمشق نوع غنا تاني خالص. إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q96a",
+              "text": "جاز"
+            },
+            {
+              "id": "q96b",
+              "text": "أوبرا"
+            },
+            {
+              "id": "q96c",
+              "text": "موشحات"
+            },
+            {
+              "id": "q96d",
+              "text": "راب"
+            }
+          ],
+          "correctOptionId": "q96b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وشاركت في أوبرا «ابن سينا» في قطر بدور جمانة."
+      },
+      {
+        "id": "q97",
+        "prompt": {
+          "kind": "text",
+          "text": "مركز الزهرة في دمشق دبلج نص كرتون طفولتنا بطريقة كلام واحدة ما بيتنازلش عنها. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q97a",
+              "text": "لهجة مصرية"
+            },
+            {
+              "id": "q97b",
+              "text": "فصحى مظبوطة"
+            },
+            {
+              "id": "q97c",
+              "text": "لهجة شامية"
+            },
+            {
+              "id": "q97d",
+              "text": "لهجة خليجية"
+            }
+          ],
+          "correctOptionId": "q97b"
+        },
+        "difficulty": "EASY",
+        "explanation": "والممثلين كانوا بيظبطوا الجملة على حركة شفايف الشخصية."
+      },
+      {
+        "id": "q98",
+        "prompt": {
+          "kind": "text",
+          "text": "«أبو الحروف» في «المناهل» بينقذ الكلمة لما خربوط يبوّظها. كان بيطلّع الحروف منين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q98a",
+              "text": "من صندوق خشب"
+            },
+            {
+              "id": "q98b",
+              "text": "من بطنه"
+            },
+            {
+              "id": "q98c",
+              "text": "من كمّه"
+            },
+            {
+              "id": "q98d",
+              "text": "من طربوشه"
+            }
+          ],
+          "correctOptionId": "q98b"
+        },
+        "difficulty": "EASY",
+        "explanation": "الشخصية مأخوذة من بطل أمريكي خارق شغلته الحروف اسمه «ليترمان»."
+      },
+      {
+        "id": "q99",
+        "prompt": {
+          "kind": "text",
+          "text": "كلنا بنقول «عدنان ولينا»، بس ده مش الاسم الرسمي للنسخة العربي. الاسم المكتوب كان إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q99a",
+              "text": "جزيرة الأمل"
+            },
+            {
+              "id": "q99b",
+              "text": "فتى المستقبل عدنان"
+            },
+            {
+              "id": "q99c",
+              "text": "مغامرات عدنان"
+            },
+            {
+              "id": "q99d",
+              "text": "عدنان والقبطان نامق"
+            }
+          ],
+          "correctOptionId": "q99c"
+        },
+        "difficulty": "HARD",
+        "explanation": "اتدبلج سنة 1981 بأصوات من الخليج والعراق، وعدنان كان فلاح هاشم."
+      },
+      {
+        "id": "q100",
+        "prompt": {
+          "kind": "text",
+          "text": "«سيلفر» قرصان «جزيرة الكنز» أبو صوت يخوّف ويضحّك في نفس الوقت. صوت مين من لبنان؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q100a",
+              "text": "جهاد الأطرش"
+            },
+            {
+              "id": "q100b",
+              "text": "نصري شمس الدين"
+            },
+            {
+              "id": "q100c",
+              "text": "شوشو"
+            },
+            {
+              "id": "q100d",
+              "text": "وحيد جلال"
+            }
+          ],
+          "correctOptionId": "q100d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وحيد جلال كان من أشد المعجبين بنجيب الريحاني."
+      },
+      {
+        "id": "q101",
+        "prompt": {
+          "kind": "text",
+          "text": "الولد «جيم» في الدبلجة اللبناني لـ«جزيرة الكنز» كان وراه مفاجأة. صوته كان صوت مين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q101a",
+              "text": "نفس صوت سيلفر"
+            },
+            {
+              "id": "q101b",
+              "text": "ابن المخرج"
+            },
+            {
+              "id": "q101c",
+              "text": "طفل من كورال مدرسة"
+            },
+            {
+              "id": "q101d",
+              "text": "ممثلة ست"
+            }
+          ],
+          "correctOptionId": "q101d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "اسمها أنطوانيت ملوحي، ولعبت كمان مرات سيلفر في نفس المسلسل."
+      },
+      {
+        "id": "q102",
+        "prompt": {
+          "kind": "text",
+          "text": "جهاد الأطرش، صوت «دايسكي» في «جرندايزر»، كان حلمه الأصلي قريب من الدور. كان عايز يبقى إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q102a",
+              "text": "عالم فضاء"
+            },
+            {
+              "id": "q102b",
+              "text": "مخترع روبوتات"
+            },
+            {
+              "id": "q102c",
+              "text": "قبطان سفينة"
+            },
+            {
+              "id": "q102d",
+              "text": "طيار"
+            }
+          ],
+          "correctOptionId": "q102d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بدأ يدرس ميكانيكا الطيران، وبعدين الإذاعة خطفته سنة 1962."
+      },
+      {
+        "id": "q103",
+        "prompt": {
+          "kind": "text",
+          "text": "المؤسسة الخليجية اللي دبلجت «عدنان ولينا» بدأت شغلها سنة 1977 بأنهي برنامج أطفال؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q103a",
+              "text": "افتح يا سمسم"
+            },
+            {
+              "id": "q103b",
+              "text": "مدينة المعلومات"
+            },
+            {
+              "id": "q103c",
+              "text": "سلامتك"
+            },
+            {
+              "id": "q103d",
+              "text": "المناهل"
+            }
+          ],
+          "correctOptionId": "q103a"
+        },
+        "difficulty": "HARD",
+        "explanation": "مقرها في الكويت، واتأسست باتفاق وزارات إعلام دول الخليج."
+      },
+      {
+        "id": "q104",
+        "prompt": {
+          "kind": "text",
+          "text": "رفيف في «سنوات الضياع» المدبلج سوري كانت بتشتغل إيه لما قابلت عمر ابن صاحب الشركة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q104a",
+              "text": "ممرضة"
+            },
+            {
+              "id": "q104b",
+              "text": "بياعة ورد"
+            },
+            {
+              "id": "q104c",
+              "text": "خياطة"
+            },
+            {
+              "id": "q104d",
+              "text": "سكرتيرة"
+            }
+          ],
+          "correctOptionId": "q104c"
+        },
+        "difficulty": "EASY",
+        "explanation": "اتحولت لوش إعلانات الشركة، ومن هنا بدأت المشاكل مع خطيبها يحيى."
+      },
+      {
+        "id": "q105",
+        "prompt": {
+          "kind": "text",
+          "text": "أمل حويجة، صوت كابتن ماجد، راحت الإمارات سنة 2009 تشتغل في مجلة أطفال اسمها صدفة حلوة. إيه هي؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q105a",
+              "text": "مجلة ماجد"
+            },
+            {
+              "id": "q105b",
+              "text": "مجلة العربي الصغير"
+            },
+            {
+              "id": "q105c",
+              "text": "مجلة سمير"
+            },
+            {
+              "id": "q105d",
+              "text": "مجلة باسم"
+            }
+          ],
+          "correctOptionId": "q105a"
+        },
+        "difficulty": "EASY",
+        "explanation": "غير ماجد، كانت صوت فلة في «فلة والأقزام السبعة»."
+      },
+      {
+        "id": "q106",
+        "prompt": {
+          "kind": "text",
+          "text": "مراته في المسلسل الشامي نادت عليه يتعشى، فقال «هلق جاي». هييجي امتى؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q106a",
+              "text": "بكرة الصبح"
+            },
+            {
+              "id": "q106b",
+              "text": "بعد العشا"
+            },
+            {
+              "id": "q106c",
+              "text": "دلوقتي"
+            },
+            {
+              "id": "q106d",
+              "text": "لما يفضى"
+            }
+          ],
+          "correctOptionId": "q106c"
+        },
+        "difficulty": "EASY",
+        "explanation": "في الأردن وفلسطين بتسمعها «هلأ» أو «هلا»، وكلها نفس الكلمة."
+      },
+      {
+        "id": "q107",
+        "prompt": {
+          "kind": "text",
+          "text": "أم العيلة في المسلسل السوري قلعت «الشحّاطة» وبصّت لابنها، والولد جري. ماسكة إيه في إيدها؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q107a",
+              "text": "حزام"
+            },
+            {
+              "id": "q107b",
+              "text": "معلقة خشب"
+            },
+            {
+              "id": "q107c",
+              "text": "شبشب"
+            },
+            {
+              "id": "q107d",
+              "text": "مضرب سجاد"
+            }
+          ],
+          "correctOptionId": "q107c"
+        },
+        "difficulty": "EASY",
+        "explanation": "السلاح ده واحد في كل البيوت العربية، الاسم بس بيتغير."
+      },
+      {
+        "id": "q108",
+        "prompt": {
+          "kind": "text",
+          "text": "صاحب البيت الشامي بيلف في الأوضة ويزعق «وين الكندرة؟». رجله حافية وبيدوّر على إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q108a",
+              "text": "الكرسي"
+            },
+            {
+              "id": "q108b",
+              "text": "السجادة"
+            },
+            {
+              "id": "q108c",
+              "text": "الجزمة"
+            },
+            {
+              "id": "q108d",
+              "text": "العكاز"
+            }
+          ],
+          "correctOptionId": "q108c"
+        },
+        "difficulty": "EASY",
+        "explanation": "الكلمة وصلت للشام من التركي، زي كلمات كتير في المسلسلات دي."
+      },
+      {
+        "id": "q109",
+        "prompt": {
+          "kind": "text",
+          "text": "في مسلسل كويتي، البطل مسك «السكّان» بإيديه الاتنين وداس بنزين. ماسك إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q109a",
+              "text": "باب العربية"
+            },
+            {
+              "id": "q109b",
+              "text": "الموبايل"
+            },
+            {
+              "id": "q109c",
+              "text": "فرامل الإيد"
+            },
+            {
+              "id": "q109d",
+              "text": "الدركسيون"
+            }
+          ],
+          "correctOptionId": "q109d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الكلمة أصلها دفة المركب، وطبيعي بلد بحّارة تنقلها للعربية."
+      },
+      {
+        "id": "q110",
+        "prompt": {
+          "kind": "text",
+          "text": "يوم حر في مسلسل إماراتي، والأب داخل البيت شايل «يحّة» كبيرة. جايب إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q110a",
+              "text": "بطيخة"
+            },
+            {
+              "id": "q110b",
+              "text": "سمكة"
+            },
+            {
+              "id": "q110c",
+              "text": "مروحة"
+            },
+            {
+              "id": "q110d",
+              "text": "قربة مية"
+            }
+          ],
+          "correctOptionId": "q110a"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الإماراتي كمان بيقلب حرف الجيم ياء: الجبل «يبل»، والجمل «يمل»."
+      },
+      {
+        "id": "q111",
+        "prompt": {
+          "kind": "text",
+          "text": "الضيف في المسلسل الإماراتي تعبان، فقالوا له الشبرية جاهزة. جاهزة لإيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q111a",
+              "text": "يستحمى فيها"
+            },
+            {
+              "id": "q111b",
+              "text": "يسافر بيها"
+            },
+            {
+              "id": "q111c",
+              "text": "يشرب منها"
+            },
+            {
+              "id": "q111d",
+              "text": "ينام عليها"
+            }
+          ],
+          "correctOptionId": "q111d"
+        },
+        "difficulty": "HARD",
+        "explanation": "الشبرية يعني السرير، ولو صحي مبسوط يبقى «مستانس»."
+      },
+      {
+        "id": "q112",
+        "prompt": {
+          "kind": "text",
+          "text": "على سفينة الغوص في الخليج زمان كان فيه واحد لا بيغوص ولا بيشد حبال، ومحدش يستغنى عنه. النهّام بيعمل إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q112a",
+              "text": "يطبخ لهم الغدا"
+            },
+            {
+              "id": "q112b",
+              "text": "يحرس اللؤلؤ"
+            },
+            {
+              "id": "q112c",
+              "text": "يغنّي للبحارة"
+            },
+            {
+              "id": "q112d",
+              "text": "يراقب النجوم"
+            }
+          ],
+          "correctOptionId": "q112c"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "غناه اسمه «النهمة»، وكان بيهوّن شهور الغربة ويحمّسهم على الشغل."
+      },
+      {
+        "id": "q113",
+        "prompt": {
+          "kind": "text",
+          "text": "غواص اللؤلؤ بيسلّم روحه لزميله «السيب» اللي واقف فوق على السفينة. السيب شغلته إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q113a",
+              "text": "يفتح له المحار"
+            },
+            {
+              "id": "q113b",
+              "text": "يشدّه من القاع"
+            },
+            {
+              "id": "q113c",
+              "text": "يمسك الدفة"
+            },
+            {
+              "id": "q113d",
+              "text": "يعدّ له الوقت"
+            }
+          ],
+          "correctOptionId": "q113b"
+        },
+        "difficulty": "HARD",
+        "explanation": "اللي بيفتح المحار اسمه الجلّاس، واللي على الدفة السكّوني."
+      },
+      {
+        "id": "q114",
+        "prompt": {
+          "kind": "text",
+          "text": "قبل النضارات والأنابيب، غواص اللؤلؤ كان بيلبس «الفطام» وهو نازل. بيتحط فين؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q114a",
+              "text": "على العينين"
+            },
+            {
+              "id": "q114b",
+              "text": "في الرجلين"
+            },
+            {
+              "id": "q114c",
+              "text": "على الودان"
+            },
+            {
+              "id": "q114d",
+              "text": "على المناخير"
+            }
+          ],
+          "correctOptionId": "q114d"
+        },
+        "difficulty": "HARD",
+        "explanation": "مشبك صغير يمنع المية تدخل، ومعاه حجر تقيل ينزّله للقاع بسرعة."
+      },
+      {
+        "id": "q115",
+        "prompt": {
+          "kind": "text",
+          "text": "القبقاب الخشب اللي بيرن في حواري المسلسلات الشامية، اسمه جاي من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q115a",
+              "text": "صوته وهو ماشي"
+            },
+            {
+              "id": "q115b",
+              "text": "اسم أول نجار عمله"
+            },
+            {
+              "id": "q115c",
+              "text": "نوع الخشب بتاعه"
+            },
+            {
+              "id": "q115d",
+              "text": "اسم حارة في دمشق"
+            }
+          ],
+          "correctOptionId": "q115a"
+        },
+        "difficulty": "EASY",
+        "explanation": "في دمشق كان بيتعرض مع جهاز العروسة، مطعّم بمعادن وأحجار."
+      },
+      {
+        "id": "q116",
+        "prompt": {
+          "kind": "text",
+          "text": "راجل قاعد في القهوة الشامية بيحكي سيرة عنترة ويقلّد صوت الأبطال وحركتهم. شغلته اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q116a",
+              "text": "حكواتي"
+            },
+            {
+              "id": "q116b",
+              "text": "مسحراتي"
+            },
+            {
+              "id": "q116c",
+              "text": "مطبّلاتي"
+            },
+            {
+              "id": "q116d",
+              "text": "عرضحالجي"
+            }
+          ],
+          "correctOptionId": "q116a"
+        },
+        "difficulty": "EASY",
+        "explanation": "ما كانش فيه قهوة قديمة في دمشق من غير واحد منهم."
+      },
+      {
+        "id": "q117",
+        "prompt": {
+          "kind": "text",
+          "text": "الجلابية البيضا اللي بيلبسها أبطال المسلسلات الكويتية، هم نفسهم بيقولوا عليها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q117a",
+              "text": "كندورة"
+            },
+            {
+              "id": "q117b",
+              "text": "دشداشة"
+            },
+            {
+              "id": "q117c",
+              "text": "بشت"
+            },
+            {
+              "id": "q117d",
+              "text": "غترة"
+            }
+          ],
+          "correctOptionId": "q117b"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نفس الهدمة في الإمارات اسمها «كندورة»، وفي أغلب السعودية «ثوب»."
+      },
+      {
+        "id": "q118",
+        "prompt": {
+          "kind": "text",
+          "text": "عريس شامي داخل الحارة والرجالة قدامه بسيف وترس وأهازيج. الزفة دي اسمها إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q118a",
+              "text": "عرضة نجدية"
+            },
+            {
+              "id": "q118b",
+              "text": "سيران"
+            },
+            {
+              "id": "q118c",
+              "text": "موّال"
+            },
+            {
+              "id": "q118d",
+              "text": "عراضة"
+            }
+          ],
+          "correctOptionId": "q118d"
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بتتعمل في الأفراح والمناسبات، وساعات معاها دبكة."
+      },
+      {
+        "id": "q119",
+        "prompt": {
+          "kind": "text",
+          "text": "«المثلوثة» طبق نجدي بيتعمل في العزومات الكبيرة. اسمها جاي من إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q119a",
+              "text": "بتتاكل بتلات صوابع"
+            },
+            {
+              "id": "q119b",
+              "text": "بتستوي في تلات ساعات"
+            },
+            {
+              "id": "q119c",
+              "text": "تلات طبقات فوق بعض"
+            },
+            {
+              "id": "q119d",
+              "text": "بتكفي تلات عائلات"
+            }
+          ],
+          "correctOptionId": "q119c"
+        },
+        "difficulty": "HARD",
+        "explanation": "جريش تحت، وقرصان في النص، ورز فوق، ومعاهم لحمة أو فراخ."
+      },
+      {
+        "id": "q120",
+        "prompt": {
+          "kind": "text",
+          "text": "علبة حلويات من دمشق فيها أقراص رفيعة مقرمشة، وش سمسم وضهر فستق. دي إيه؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "q120a",
+              "text": "برازق"
+            },
+            {
+              "id": "q120b",
+              "text": "بقلاوة"
+            },
+            {
+              "id": "q120c",
+              "text": "معمول"
+            },
+            {
+              "id": "q120d",
+              "text": "غريبة"
+            }
+          ],
+          "correctOptionId": "q120a"
+        },
+        "difficulty": "EASY",
+        "explanation": "حي الميدان في دمشق مشهور بمحلاتها، والزوار بيرجعوا بيها هدايا."
+      }
+    ]
+  }
+}
