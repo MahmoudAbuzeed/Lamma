@@ -998,5 +998,40 @@
     "q054bbbf00341": {"hits":["other_religion:الدير","other_religion:دير","other_religion:كاتدرائية"],"why":"where a monastery stood"},
     "q18ffde5b1789": {"hits":["other_religion:الصليب"],"why":"army Hitler served in; a medal's name"},
     "q862d4869336b": {"hits":["other_religion:الفاتيكان"],"why":"Vatican state treaty"}
+  },
+  "coffee-shop-football": {
+    "q121": {"hits": ["other_religion:دير"], "why": "a Dutch surname, Van der"},
+    "q138": {"hits": ["other_god:أسطورة"], "why": "a great player, a figure of speech"},
+    "q156": {"hits": ["other_religion:دير"], "why": "a Dutch surname, Van der"},
+    "q190": {"hits": ["other_god:أسطورة"], "why": "a great player, a figure of speech"},
+    "q312": {"hits": ["other_religion:دير"], "why": "a Dutch surname, Van der"}
+  },
+  "emoji-riddles": {
+    "q216": {"hits": ["other_religion:فسيخ"], "why": "salted fish"},
+    "q417": {"hits": ["other_god:الأسطورة"], "why": "a series title, not a deity"}
+  },
+  "food-table": {
+    "q154": {"hits": ["other_religion:السيخ"], "why": "a skewer"},
+    "q241": {"hits": ["other_religion:سيخ"], "why": "a skewer"},
+    "q310": {"hits": ["other_religion:والبابا"], "why": "baba ghanoush, a dish"},
+    "q356": {"hits": ["other_religion:السيخ"], "why": "a skewer"},
+    "q367": {"hits": ["other_religion:سيخ"], "why": "a skewer"},
+    "q395": {"hits": ["other_religion:فسيخ"], "why": "salted fish"},
+    "q430": {"hits": ["other_religion:سيخ"], "why": "a skewer"},
+    "q470": {"hits": ["other_religion:البابا"], "why": "baba ghanoush, a dish"},
+    "q493": {"hits": ["other_religion:سيخ"], "why": "a skewer"}
+  },
+  "iconic-lines": {
+    "q222": {"hits": ["other_god:الأسطورة"], "why": "a series title, not a deity"},
+    "q260": {"hits": ["other_god:الأسطورة"], "why": "a series title, not a deity"},
+    "q388": {"hits": ["other_religion:بدير"], "why": "the actor Ahmed Bedair"},
+    "q419": {"hits": ["other_religion:دير"], "why": "a street name, Deir el-Nahhas"},
+    "q456": {"hits": ["other_religion:بدير"], "why": "a character of the film"}
+  },
+  "say-it-in-egyptian": {
+    "q431": {"hits": ["other_religion:سيخ"], "why": "a skewer"}
+  },
+  "stars-and-nicknames": {
+    "q296": {"hits": ["other_god:الأسطورة"], "why": "a series title, not a deity"}
   }
 }
