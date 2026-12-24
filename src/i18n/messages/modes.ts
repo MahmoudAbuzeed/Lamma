@@ -57,9 +57,9 @@ export const modes = defineMessages({
     en: 'Speed Run',
   },
   'speed-run.description': {
-    'ar-EG': 'خمس ثواني لكل سؤال، السرعة هي كل حاجة.',
-    ar: 'خمس ثوانٍ لكل سؤال، والسرعة هي كل شيء.',
-    en: 'Five seconds per item; speed is everything.',
+    'ar-EG': 'كل ما تجاوب أسرع تكسب نقط أكتر، في وقت السؤال اللي اخترته.',
+    ar: 'كلما أجبت أسرع كسبت نقاطًا أكثر، في وقت السؤال الذي اخترته.',
+    en: 'The faster the answer, the more points, in the time you chose for a question.',
   },
   'wager-party.name': {
     'ar-EG': 'حفلة رهان',

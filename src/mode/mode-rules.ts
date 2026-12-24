@@ -318,8 +318,9 @@ export function validateRuleCombination(
 /**
  * Official modes the pickers leave out, because another one plays the same or because it is
  * not chosen there: Minefield is Sudden Death, the two orders are Classic, Live 5 is Classic
- * in a room, Showdown has its own queue, and Teams has no captain's screen in the app. They
- * still play by slug or id, so stored matches, rooms and scores keep working.
+ * in a room, and Showdown has its own queue. Teams is left out for the app versions with no
+ * captain's screen: one that has it asks for `GET /modes/teams` and adds it to its own list.
+ * They still play by slug or id, so stored matches, rooms and scores keep working.
  */
 export const UNLISTED_MODE_SLUGS: readonly string[] = [
   'minefield',
@@ -394,7 +395,8 @@ export const OFFICIAL_MODES: OfficialMode[] = [
   {
     slug: 'speed-run',
     name: 'Speed Run',
-    description: 'Five seconds per item; speed is everything.',
+    description:
+      'The faster the answer, the more points, in the time you chose for a question.',
     rules: {
       timer: { kind: 'perItem', seconds: 5 },
       scoring: { speed: { minFraction: 0.2, exponent: 2 } },
@@ -402,10 +404,12 @@ export const OFFICIAL_MODES: OfficialMode[] = [
     },
     applicableFormats: [
       'MULTIPLE_CHOICE',
+      'CLASSIC',
       'CLICKABLE',
       'PICTURE_CLICK',
       'MAP',
       'SLIDESHOW',
+      'PICTURE_BOX',
     ],
   },
   {

@@ -3,6 +3,18 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.42.0 (2026-12-24)
+Speed on every quiz of questions, and Teams for the apps that can play it. No field, route or
+event changed: an app on 0.41 keeps working.
+
+- **Speed Run** (`speed-run`) also applies to `CLASSIC` and `PICTURE_BOX`, so every quiz a room
+  plays has it. In a room it runs at the seconds the host chose (`itemSeconds` /
+  `nextItemSeconds`), as every mode with a clock for each question does; its own 5 seconds are
+  for a solo play and for a room whose host chose none. Its `description` says so.
+- **Teams.** `GET /modes` still leaves `teams` out, for the apps with no captain's screen. An
+  app that has one reads `GET /modes/teams` while `team_play` is on and adds it to the modes a
+  room may pick (it applies to every format). Creators' own Teams modes are listed as before.
+
 ## 0.41.0 (2026-12-23)
 Rooms that stay, one way of answering for a whole game, and a shorter list of modes. An app on
 0.40 keeps working: everything here is a new optional field, a new route or a new event, and

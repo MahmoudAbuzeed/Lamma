@@ -217,6 +217,12 @@ Order is by value and risk. Each item is checked off when implemented and verifi
 - [x] Ten premium packs of their own topics, each written with sources and answered by a second reader who did not see the key
 - [ ] Known limits: a pinned room is not pinned to a list the player orders; the call is a push and says nothing to a player with notifications off; the modes left out of the list are still in the database
 
+## 27. Speed Run in every pack, Teams in the app (2026-12-24, contracts 0.42.0)
+
+- [x] Speed Run plays every format a room plays (`CLASSIC` and `PICTURE_BOX` added to `applicableFormats`), and its description says the clock is the one the host chose: `match:start` already replaced a per-question clock with the host's seconds
+- [x] Teams stays out of `GET /modes` (`UNLISTED_MODE_SLUGS`): the app versions with no captain's screen would list it. The app that has one reads `GET /modes/teams` while `team_play` is on
+- [ ] Known limits: a player on an older app in a Teams room still sees the shared screens, and that phone does not keep its microphone to its side while a question is open
+
 ## Local environment note (2026-11-03, later)
 - Docker Desktop had wedged (VM stopped, backend hung): force-killed and relaunched; `postgres`, `redis`, `livekit` are up again. The dev database on 5434 is migrated and seeded (7 migrations incl. `play_context_pack`, `ai_packs`, `locale_ar_sa_to_ar`), the API on 3100 runs the current tree, and every smoke passed against it before the smokes were replaced by the e2e suite (section 12). Prisma CLI needs the host rewritten to `127.0.0.1` in this shell.
 - Rate limits key by user for a verified access token and by IP otherwise (`UserThrottlerGuard` verifies the bearer itself because it runs before `JwtAuthGuard`).

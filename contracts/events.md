@@ -349,9 +349,10 @@ locks the team's one answer. Official mode `teams` (`rules.team = { enabled: tru
 answer: 'captain' }`, a per-item timer of 30 seconds, every quiz format). A mode is a Teams mode
 when `rules.team.enabled && rules.team.answer === 'captain'`; a missing `answer`, or `'each'`,
 is the older team rule where players answer alone and a team's score is the sum of its
-members' (`teams: [{ team, score, members }]`). Teams modes are listed by `GET /modes`, can be
-built by creators and can be started only while the public flag `team_play` is on
-(`GET /feature-flags`); otherwise `room:start` answers `TEAMS_OFF`. They are live only
+members' (`teams: [{ team, score, members }]`). Teams modes can be built by creators and can be
+started only while the public flag `team_play` is on (`GET /feature-flags`); otherwise
+`room:start` answers `TEAMS_OFF`. `GET /modes` lists the creators' ones and leaves the official
+one out, for the apps that cannot play it: read it from `GET /modes/teams`. They are live only
 (`MODE_LIVE_ONLY` for a solo play) and room matches only.
 
 - **Sides.** Side 0 is `red`, side 1 is `blue` (`color` is the only thing the server says

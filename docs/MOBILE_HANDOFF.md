@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.41.0
+# Lamma mobile handoff (Flutter) — v0.42.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.41.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.42.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -822,8 +822,9 @@ locale; user-made modes come back as written. Only published modes can be fetche
 draft (created with `publish: false`) is visible in `GET /api/modes/mine` only, and anywhere else
 its id answers 404 `MODE_NOT_FOUND`. The list leaves out the modes nobody has to choose between
 (0.41.0): `minefield`, `forced-order`, `random-order`, `live-5`, `showdown` (the 1v1 picks it by
-itself) and `teams`; each still plays, and `GET /api/modes/:idOrSlug` still returns it. Official
-slugs:
+itself) and `teams` (an app with the screens of section 8.2 reads it by its slug and adds it to
+the modes a room may pick, 0.42.0); each still plays, and `GET /api/modes/:idOrSlug` still
+returns it. Official slugs:
 `classic`, `minefield`, `forced-order`, `random-order`, `sudden-death`, `speed-run`,
 `wager-party`, `buzzer`, `live-5`, `showdown`, `trivia-bingo`, `party`, and `aflam` and `teams`
 while their flags are on. Rules schema: `contracts/schemas/mode-rules.schema.json`.
@@ -1318,8 +1319,9 @@ team until the reveal; the app draws the lobby, the huddle and the team table, a
 team's voice private while a question is open. `contracts/events.md` ("Teams") has every
 payload; `test/e2e/socket-teams.e2e-spec.ts` plays a whole match with four clients.
 
-**Where it shows.** Only while `team_play` is `true` in `GET feature-flags`: Teams modes are
-then in `GET modes` (the official one is `slug: 'teams'`). It plays any quiz in a room, needs
+**Where it shows.** Only while `team_play` is `true` in `GET feature-flags`: read the official
+one from `GET modes/teams` and add it to the modes a room may pick. `GET modes` leaves it out
+for the app versions that have none of these screens; creators' own are listed there. It plays any quiz in a room, needs
 no video, and at least one connected player on each side (two players is a legal match, one
 against one, each their own captain).
 
@@ -2094,7 +2096,8 @@ check in an isolate-free hot path; they run on every keystroke.
 | v0.13 | A room-size picker that offers "no limit" when `subscription/me` answers `maxPlayers: null`, sends `maxPlayers: null`, shows such a room without a seat count and keeps it audio-only (`test/e2e/subscription.e2e-spec.ts`, `socket-room.e2e-spec.ts`). |
 | v0.14 | The auto-rematch banner clears the moment `room:rematch_cancelled` arrives (host turns it off, last opponent leaves, host gone with nobody to take over); a host who leaves during the countdown is replaced at once and the rematch still starts; rejoining during the countdown restores it from `RoomState.scheduledRematch` (`test/e2e/socket-room.e2e-spec.ts`, `socket-match`, `modes`). |
 | v0.16 | A launch catalogue seeded into every database (the fixtures only on demand), private player packs (`PRIVATE`, `publish { visibility }`, `studio/quizzes/:id/visibility`), `tag`/`formats` on browse and search, `PreloadEntry.attribution` for picture credits, and a daily quiz that never goes missing. |
-| v0.41 (current) | Rooms that stay (section 8): a pin from the host with a name, the pinned rooms on home whether anybody is in them or not, a way in without a code, and a button that calls the players who are not there with its 10-minute wait; one way of answering picked before a game (`answerWay`) and kept for all of it; a short list of modes, each with a line on how it plays; pictures waited for, up to 8 s, and a way to load one again (`test/e2e/pinned-rooms.e2e-spec.ts`, `socket-party-table`, `modes`). |
+| v0.42 (current) | The mode picked with the pack: on the screen that sets a room up, and kept when the host changes the pack while the new one has it; Speed Run on every quiz a room plays, at the seconds the host chose; Teams (section 8.2) read from `GET modes/teams` and added to a room's modes while `team_play` is on; a way to play any pack alone from wherever it is hosted (`test/e2e/modes.e2e-spec.ts`, `socket-teams`). |
+| v0.41 | Rooms that stay (section 8): a pin from the host with a name, the pinned rooms on home whether anybody is in them or not, a way in without a code, and a button that calls the players who are not there with its 10-minute wait; one way of answering picked before a game (`answerWay`) and kept for all of it; a short list of modes, each with a line on how it plays; pictures waited for, up to 8 s, and a way to load one again (`test/e2e/pinned-rooms.e2e-spec.ts`, `socket-party-table`, `modes`). |
 | v0.40 | The record between two players (section 12.2): the score against a player from `GET social/head-to-head/:userId` and its matches from `…/games`; one call with `ids` for a friends list or a room; a reset asked with `POST …/reset`, shown to the other player from `social:head_to_head_reset` or `reset.byMe === false`, agreed with the same call or declined with `DELETE`, and the record at zeros for both after it (`test/e2e/head-to-head.e2e-spec.ts`). |
 | v0.37 | Room codes of six digits typed on a number pad, older letter codes still accepted when pasted or opened from a link; the finale offers exactly the bets of `rules.party.finale.bets` (`[0, 10, 20]`) and shows a silent player's lost bet; the party picker lists Lamma's starter packs with `tag=party&bank=false` (`test/e2e/rooms.e2e-spec.ts`, `socket-party*.e2e-spec.ts`, `quiz-bank.e2e-spec.ts`). |
 | v0.36 | Sign in with Apple bound to a challenge (section 3.2): `apple/challenge` before every attempt, its `nonce` given to Apple unchanged, `challengeId` and `authorizationCode` sent with the token; `APPLE_CHALLENGE_INVALID` and `APPLE_TOKEN_INVALID` start the attempt again, `APPLE_CHALLENGE_REQUIRED` says to update the app; deleting an Apple account handles 409 `APPLE_CONFIRM_REQUIRED` by asking Apple again and resending with `appleAuthorizationCode`, and 400 `APPLE_CODE_INVALID` / 503 `APPLE_UNAVAILABLE` leave the account in place (`test/e2e/auth.e2e-spec.ts`, "Sign in with Apple bound to a challenge"). |

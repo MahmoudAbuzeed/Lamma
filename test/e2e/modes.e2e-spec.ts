@@ -94,6 +94,21 @@ describe('modes (e2e)', () => {
       }
     });
 
+    it('offers Speed Run for every format a room plays', async () => {
+      for (const format of [
+        'CLASSIC',
+        'MULTIPLE_CHOICE',
+        'SLIDESHOW',
+        'PICTURE_BOX',
+      ]) {
+        const res = await client(t).get(`/modes?format=${format}`);
+        expect([format, res.body.map((m: any) => m.slug)]).toEqual([
+          format,
+          expect.arrayContaining(['speed-run']),
+        ]);
+      }
+    });
+
     it('GET /game/modes answers the same catalog', async () => {
       const [canonical, alias] = await Promise.all([
         client(t).get('/modes?format=CLICKABLE'),
