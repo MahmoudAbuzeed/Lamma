@@ -87,6 +87,8 @@ model User {
   riddleAnswers        RiddleAnswer[]
   boardPlays           BoardPlay[]
   boardSeen            BoardSeen[]
+  daresSent            ScoreDare[]
+  dareAnswers          DareAnswer[]
   friendshipsRequested Friendship[]        @relation("FriendRequester")
   friendshipsReceived  Friendship[]        @relation("FriendAddressee")
   headToHeadLow        HeadToHead[]        @relation("HeadToHeadLow")
@@ -564,6 +566,57 @@ model BoardSeen {
   @@id([userId, game, itemId])
 }
 
+// A finished round kept for a day behind a link: whoever opens it plays the same round.
+model ScoreDare {
+  id          String     @id @default(uuid())
+  code        String     @unique
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // The play it was made from: a QuizPlay, or a BoardPlay when `game` is set.
+  playId      String     @unique
+  quizId      String?
+  quiz        Quiz?      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  quizVersion Int        @default(0)
+  modeId      String?
+  mode        Mode?      @relation(fields: [modeId], references: [id], onDelete: Cascade)
+  difficulty  Difficulty @default(MEDIUM)
+  // The questions of a topic's round; empty when the quiz is played whole.
+  itemIds     String[]
+  // A game with no quiz, and what was dealt in it.
+  game        String?
+  deal        Json?
+  score       Int
+  correct     Int
+  total       Int
+  ms          Int
+  createdAt   DateTime   @default(now())
+  expiresAt   DateTime
+
+  answers DareAnswer[]
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
+// One player's only go at a dare.
+model DareAnswer {
+  id        String    @id @default(uuid())
+  dareId    String
+  dare      ScoreDare @relation(fields: [dareId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  playId    String
+  score     Int
+  correct   Int
+  total     Int
+  ms        Int
+  createdAt DateTime  @default(now())
+
+  @@unique([dareId, userId])
+  @@index([userId, createdAt])
+  @@index([playId])
+}
+
 model Mission {
   id          String            @id @default(uuid())
   date        DateTime          @db.Date
@@ -716,6 +769,7 @@ model Quiz {
   dailyDoses    DailyDose[]
   matches       Match[]
   bankProgress  QuizBankProgress[]
+  dares         ScoreDare[]
 
   @@index([status, lang, categoryId])
   @@index([authorId, status])
@@ -849,6 +903,7 @@ model Mode {
   leaderboard       LeaderboardEntry[]
   dailyDoses        DailyDose[]
   matches           Match[]
+  dares             ScoreDare[]
 
   @@index([isOfficial, status])
   @@index([authorId, status])

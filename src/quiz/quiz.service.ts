@@ -23,6 +23,8 @@ import {
   matchTyped,
   normalize,
 } from '../answer-match/normalize';
+import { DareStore } from '../dares/dare.store';
+import { roundOfPlay } from '../dares/dares';
 import { FeatureFlagService } from '../feature-flag/feature-flag.service';
 import { searchTerm } from '../common/utils/search-term';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
@@ -65,7 +67,12 @@ import { CATEGORY_REF_SELECT } from './quiz-card';
 import { estimateSeconds } from './estimate';
 import { QuizBankService, type BankQuiz } from './quiz-bank.service';
 import { type GameDef, gameOf, playsGame } from '../games/games';
-import { TOPIC_TAG, roundDocument, roundKeys } from './bank-draw';
+import {
+  TOPIC_TAG,
+  roundDocument,
+  roundKeys,
+  type RoundMatch,
+} from './bank-draw';
 import {
   CheckItemDto,
   CreateQuizDto,
@@ -212,6 +219,7 @@ export class QuizService {
     private readonly audit: AuditService,
     private readonly entitlements: EntitlementService,
     private readonly bank: QuizBankService,
+    private readonly dares: DareStore,
   ) {}
 
   /** JSON Schema check only (used by the AI drafter before semantic validation). */
@@ -822,12 +830,14 @@ export class QuizService {
   async getPublic(
     quizId: string,
     userId?: string,
-    opts: { tokenExpired?: boolean; level?: DifficultyLevel } = {},
+    opts: {
+      tokenExpired?: boolean;
+      level?: DifficultyLevel;
+      /** The round of a dare: these questions of this version, none dealt. */
+      round?: { version: number; itemIds: string[] };
+    } = {},
   ) {
-    const quiz = await this.prisma.quiz.findUnique({
-      where: { id: quizId },
-      select: QUIZ_CARD_SELECT,
-    });
+    const quiz = await this.cardOf(quizId);
     if (!quiz || quiz.status === 'REMOVED')
       throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     const isOwner = userId !== undefined && quiz.author.id === userId;
@@ -874,18 +884,26 @@ export class QuizService {
       };
     }
     const version = await this.prisma.quizVersion.findUnique({
-      where: { quizId_version: { quizId, version: quiz.publishedVersion } },
+      where: {
+        quizId_version: {
+          quizId,
+          version: opts.round?.version ?? quiz.publishedVersion,
+        },
+      },
       select: { doc: true, answerKeys: true, version: true },
     });
     if (!version) throw new NotFoundException(coded('QUIZ_VERSION_NOT_FOUND'));
     const full = version.doc as unknown as QuizDocument;
-    const bankQuiz = this.bankQuiz(quiz);
+    const bankQuiz = opts.round ? null : this.bankQuiz(quiz);
     // The app treats an expired token as "refresh and ask again" only on a
     // 401; read as a stranger it would be dealt a round no play can match.
     if (bankQuiz && !userId && opts.tokenExpired)
       throw new UnauthorizedException(coded('UNAUTHORIZED'));
+    const given = opts.round?.itemIds.length
+      ? { itemIds: opts.round.itemIds, bank: null }
+      : null;
     const round = !bankQuiz
-      ? null
+      ? given
       : userId
         ? await this.bank.openRound(
             userId,
@@ -928,6 +946,8 @@ export class QuizService {
     ]);
     return {
       ...quiz,
+      // The version a play of this document names.
+      publishedVersion: version.version,
       locked: false,
       doc,
       answerKeys: round
@@ -988,6 +1008,30 @@ export class QuizService {
   }): GameDef | null {
     const game = gameOf(quiz);
     return game && this.flags.isExplicitlyEnabled(game.flag) ? game : null;
+  }
+
+  /** A quiz as the lists show it, whatever its status; null when there is none. */
+  cardOf(quizId: string) {
+    return this.prisma.quiz.findUnique({
+      where: { id: quizId },
+      select: QUIZ_CARD_SELECT,
+    });
+  }
+
+  /**
+   * Whether a round of this quiz can be sent to anyone with the link: what is
+   * open to everybody, and no premium pack, which most could not open.
+   */
+  mayDare(quiz: {
+    drawCount: number | null;
+    status: QuizStatus;
+    tags: string[];
+    isPremium: boolean;
+  }): boolean {
+    return (
+      !quiz.isPremium &&
+      (PUBLIC_STATUSES.includes(quiz.status) || !!this.openGame(quiz))
+    );
   }
 
   /** The modes a quiz can be played in: a game's pack has its game's only. */
@@ -1244,14 +1288,26 @@ export class QuizService {
     // A question bank is played a round at a time: the play is scored
     // against the round it answers, not against the whole pool.
     const bankQuiz = this.bankQuiz(quiz);
-    const round = bankQuiz
-      ? await this.bank.resolvePlay(
-          userId,
-          bankQuiz,
-          dto.version,
-          dto.answers.map((a) => a.itemId),
-        )
+    const answeredIds = dto.answers.map((a) => a.itemId);
+    const dare = dto.dare
+      ? await this.dares.ofPlay(dto.dare, {
+          quizId,
+          version: dto.version,
+          modeId: mode.id,
+          difficulty,
+          itemIds: answeredIds,
+        })
       : null;
+    const round: RoundMatch | null = !bankQuiz
+      ? null
+      : dare
+        ? { kind: 'none', itemIds: dare.itemIds }
+        : await this.bank.resolvePlay(
+            userId,
+            bankQuiz,
+            dto.version,
+            answeredIds,
+          );
     const played: Item[] = round
       ? round.itemIds.flatMap((id) => byId.get(id) ?? [])
       : doc.items;
@@ -1404,8 +1460,26 @@ export class QuizService {
           });
         }
       }
-      return { id: created.id, ranks, seen: closing?.seen ?? null };
+      const answer =
+        dare && this.dares.counts(dare, userId)
+          ? await tx.dareAnswer.createMany(
+              this.dares.answerRow(dare.id, userId, {
+                playId: created.id,
+                score: score.score,
+                correct: score.correct,
+                total: score.total,
+                ms: durationMs,
+              }),
+            )
+          : null;
+      return {
+        id: created.id,
+        ranks,
+        seen: closing?.seen ?? null,
+        answered: !!answer?.count,
+      };
     });
+    if (dare && play.answered) this.dares.announce(dare, userId, score.score);
 
     let rank: number | null = null;
     if (play.ranks) {
@@ -1456,6 +1530,21 @@ export class QuizService {
       xpAwarded: xp,
       rank,
       progress,
+      // `DaresService` asks the same again when the dare is made.
+      canDare:
+        this.dares.on &&
+        finished &&
+        !dto.gaveUp &&
+        !dto.leftApp &&
+        score.score > 0 &&
+        !card &&
+        this.mayDare(quiz) &&
+        (!round ||
+          !!roundOfPlay(
+            [...seen],
+            score.total,
+            round.kind === 'none' && !dare ? null : round.itemIds,
+          )),
       perItem: score.perItem
         .filter((p) => !p.itemId.startsWith(UNPLACED_ITEM))
         .map((p) => ({

@@ -253,6 +253,13 @@ function harness(
   const audit = makeAudit();
   const entitlements = { has: jest.fn().mockResolvedValue(false) };
   const bank = new QuizBankService(prisma as any);
+  const dares = {
+    on: false,
+    ofPlay: jest.fn().mockResolvedValue(null),
+    counts: jest.fn().mockReturnValue(true),
+    answerRow: jest.fn().mockReturnValue({ data: [] }),
+    announce: jest.fn(),
+  };
   const service = new QuizService(
     prisma as any,
     flags as any,
@@ -266,6 +273,7 @@ function harness(
     audit as any,
     entitlements as any,
     bank,
+    dares as any,
   );
   return {
     service,
@@ -281,6 +289,7 @@ function harness(
     audit,
     media,
     entitlements,
+    dares,
     doc,
     meta,
   };

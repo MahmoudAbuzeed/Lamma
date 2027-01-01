@@ -149,6 +149,18 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     category: 'games',
     enabled: true,
   },
+  {
+    key: 'room_evening',
+    label: 'Game night: four short games in a row with one table',
+    category: 'games',
+    enabled: true,
+  },
+  {
+    key: 'score_dares',
+    label: 'Dares: send a finished round to a friend to beat',
+    category: 'games',
+    enabled: true,
+  },
   // AI
   {
     key: 'ai_enabled',

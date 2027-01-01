@@ -31,6 +31,7 @@ import type { DifficultyChoice } from '../mode/difficulty';
 import type { AnswerWay, BoardLength, PartyFlow } from '../mode/mode-rules';
 import type { AflamTeam } from '../match/aflam/aflam.types';
 import { isAflamTeam } from '../match/aflam/aflam-turns';
+import { eveningKey, type Evening } from '../match/evening/evening';
 import {
   TEAM_NAME_MAX,
   TEAM_SIDES,
@@ -185,6 +186,8 @@ export interface RoomState {
   scheduledRematch: ScheduledRematch | null;
   /** Pending requests to join, for the host only; empty for everyone else. */
   joinRequests: JoinRequestView[];
+  /** The night of four games this room is in the middle of, or has just finished. */
+  evening: Evening | null;
   /** `OBSERVER`: a moderator watching unseen (`mod:watch`). */
   me?: { role: MemberRole | 'OBSERVER' };
 }
@@ -843,8 +846,15 @@ export class RoomService {
       teamInfo: info,
       scheduledRematch: await this.pendingRematch(roomId),
       joinRequests,
+      evening: await this.eveningOf(roomId),
       ...(me && { me: { role: me.role } }),
     };
+  }
+
+  /** Written by `EveningEngine`. */
+  private async eveningOf(roomId: string): Promise<Evening | null> {
+    const raw = await this.redis.client.get(eveningKey(roomId));
+    return raw ? (JSON.parse(raw) as Evening) : null;
   }
 
   /** Joining is idempotent. Private rooms need the code or an invite code. */

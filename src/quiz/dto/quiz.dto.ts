@@ -13,11 +13,13 @@ import {
   IsString,
   IsUUID,
   Length,
+  Matches,
   Max,
   MaxLength,
   Min,
   ValidateNested,
 } from 'class-validator';
+import { DARE_CODE } from '../../dares/dares';
 import { IsLocale } from '../../i18n';
 import { DIFFICULTY_LEVELS, type DifficultyLevel } from '../../mode/difficulty';
 
@@ -184,6 +186,11 @@ export class SubmitPlayDto {
   @IsOptional()
   @IsIn(DIFFICULTY_LEVELS)
   difficulty?: DifficultyLevel;
+
+  /** The dare whose round this is (`GET /dares/:code/round`): the play answers it. */
+  @IsOptional()
+  @Matches(DARE_CODE)
+  dare?: string;
 }
 
 export class GetQuizQuery {

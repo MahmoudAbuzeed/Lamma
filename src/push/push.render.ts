@@ -17,6 +17,9 @@ export type PushKind =
   | 'room_call'
   | 'head_to_head_reset_request'
   | 'head_to_head_reset_done'
+  | 'dare_beaten'
+  | 'dare_kept'
+  | 'dare_tied'
   | 'generic';
 
 export type PushVars = Record<string, string | number | null | undefined>;

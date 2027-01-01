@@ -40,6 +40,8 @@ function make(
     room?: unknown;
     invite?: unknown;
     quiz?: unknown;
+    dare?: unknown;
+    mode?: unknown;
     fail?: boolean;
   } = {},
 ) {
@@ -51,6 +53,8 @@ function make(
     room: { findUnique: lookup(db.room) },
     invite: { findUnique: lookup(db.invite) },
     quiz: { findUnique: lookup(db.quiz) },
+    scoreDare: { findUnique: lookup(db.dare) },
+    mode: { findUnique: lookup(db.mode) },
   });
   return new AppLinkService(
     { get: (key: string) => env[key] } as never,
@@ -78,7 +82,7 @@ describe('AppLinkService', () => {
           details: [
             {
               appIDs: ['TEAM.app.lamma.lamma', 'TEAM.app.lamma.partner'],
-              components: [{ '/': '/r/*' }, { '/': '/f/*' }],
+              components: [{ '/': '/r/*' }, { '/': '/f/*' }, { '/': '/d/*' }],
             },
           ],
         },
@@ -181,6 +185,76 @@ describe('AppLinkService', () => {
       expect(friend.html).toContain(
         'data-android="intent://f/FRIEND1#Intent;scheme=lamma;package=app.lamma.lammah;end"',
       );
+    });
+
+    describe('a dare', () => {
+      const DARE = {
+        score: 940,
+        game: null as string | null,
+        expiresAt: new Date(Date.now() + HOUR),
+        user: { name: '<b>نور</b>' },
+        quiz: { title: 'عواصم', status: 'PUBLISHED' } as object | null,
+      };
+
+      it('names who dares, on what and the score to beat', async () => {
+        const res = await make({}, { dare: DARE }).invitePage(
+          'd',
+          'ABCD2345',
+          undefined,
+          'en',
+        );
+        expect(res.status).toBe(200);
+        expect(res.html).toContain('dares you at “عواصم”');
+        expect(res.html).toContain('The score to beat is 940');
+        expect(res.html).toContain('lamma://d/ABCD2345');
+        expect(res.html).not.toContain('<b>نور');
+      });
+
+      it('calls a game with no quiz by the name of its mode', async () => {
+        const res = await make(
+          {},
+          {
+            dare: { ...DARE, quiz: null, game: 'quick-eye' },
+            mode: {
+              slug: 'quick-eye',
+              isOfficial: true,
+              name: 'العين السريعة',
+              description: '',
+            },
+          },
+        ).invitePage('d', 'ABCD2345', undefined, 'ar-EG');
+        expect(res.html).toContain('في «العين السريعة»');
+      });
+
+      it('ends with its day, and with its quiz', async () => {
+        for (const dare of [
+          null,
+          { ...DARE, expiresAt: new Date(Date.now() - 1) },
+          { ...DARE, quiz: { title: 'عواصم', status: 'REMOVED' } },
+        ]) {
+          const res = await make({}, { dare }).invitePage(
+            'd',
+            'ABCD2345',
+            undefined,
+            'en',
+          );
+          expect(res.status).toBe(404);
+          expect(res.html).toContain('This dare has run out');
+          expect(res.html).not.toContain('عواصم');
+        }
+      });
+
+      it('still opens the app when the lookup fails', async () => {
+        const res = await make({}, { fail: true }).invitePage(
+          'd',
+          'ABCD2345',
+          undefined,
+          'en',
+        );
+        expect(res.status).toBe(200);
+        expect(res.html).toContain('A friend dares you on Lamma');
+        expect(res.html).toContain('lamma://d/ABCD2345');
+      });
     });
 
     it('reads fusha for a Gulf browser and English for any other language', async () => {
@@ -499,7 +573,7 @@ describe('AppLinkService', () => {
         expect(html).toContain(`<h1>${ar}</h1>`);
         expect(html).toContain(`<title>${ar} · لمّة</title>`);
         expect(html).toContain(`href="mailto:${LAMMA_SUPPORT_EMAIL}"`);
-        expect(html).toContain('<time datetime="2026-12-22">');
+        expect(html).toContain('<time datetime="2027-01-01">');
         expect(html).toContain(`href="/${kind}?lang=en" hreflang="en"`);
         expect(html).not.toContain('noindex');
       },

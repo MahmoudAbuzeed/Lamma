@@ -107,6 +107,8 @@ export interface BoardDeps {
   ) => Promise<void>;
   ayahIndex: () => AyahIndex;
   abort: (ctx: MatchContext) => Promise<void>;
+  /** The room's night, if this game is one of its four. */
+  evening: (ctx: MatchContext, standings: Standing[]) => Promise<boolean>;
   finished: (
     matchId: string,
     results: Array<{ userId: string; score: number; rank: number; xp: number }>,
@@ -812,6 +814,7 @@ export class BoardEngine {
       xp: Object.fromEntries(xpBy),
       recapPending: false,
     });
+    await this.d.evening(ctx, standings);
     this.d.finished(
       id,
       standings.map((s) => ({

@@ -122,6 +122,41 @@ export const liveErrors = defineMessages({
     ar: 'انتهت هذه اللعبة، ابدأ لعبة جديدة.',
     en: 'This game is over, start a new one.',
   },
+  EVENING_OFF: {
+    'ar-EG': 'السهرة مش متاحة دلوقتي.',
+    ar: 'السهرة غير متاحة حاليًا.',
+    en: 'Game night is unavailable.',
+  },
+  EVENING_OVER: {
+    'ar-EG': 'السهرة دي خلصت.',
+    ar: 'انتهت هذه السهرة.',
+    en: 'This game night is over.',
+  },
+  DARE_NOT_FOUND: {
+    'ar-EG': 'التحدّي ده مش موجود.',
+    ar: 'هذا التحدي غير موجود.',
+    en: 'This dare was not found.',
+  },
+  DARE_OVER: {
+    'ar-EG': 'التحدّي ده خلص وقته.',
+    ar: 'انتهى وقت هذا التحدي.',
+    en: 'This dare has run out.',
+  },
+  DARE_OWN: {
+    'ar-EG': 'ده التحدّي بتاعك. ابعته لصاحبك يلعبه.',
+    ar: 'هذا تحديك. أرسله إلى صديقك ليلعبه.',
+    en: 'This is your own dare. Send it to a friend to play.',
+  },
+  DARE_ANSWERED: {
+    'ar-EG': 'لعبت التحدّي ده قبل كده، وأول مرة هي اللي بتتحسب.',
+    ar: 'لعبت هذا التحدي من قبل، والمحاولة الأولى هي التي تُحسب.',
+    en: 'You have played this dare already, and only the first go counts.',
+  },
+  DARE_NOT_POSSIBLE: {
+    'ar-EG': 'الجولة دي مينفعش تتبعت تحدّي. العب واحدة جديدة وابعتها.',
+    ar: 'لا يمكن إرسال هذه الجولة كتحدٍّ. العب جولة جديدة وأرسلها.',
+    en: 'This round cannot be sent as a dare. Play a new one and send it.',
+  },
   AFLAM_OFF: {
     'ar-EG': 'لعبة أفلام مش متاحة دلوقتي.',
     ar: 'لعبة أفلام غير متاحة حاليًا.',

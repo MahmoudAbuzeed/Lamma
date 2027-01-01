@@ -4,9 +4,10 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { Prisma, type ScoreDare } from '@prisma/client';
 import { randomUUID } from 'crypto';
 import type Redis from 'ioredis';
+import { DareStore } from '../dares/dare.store';
 import { FeatureFlagService } from '../feature-flag/feature-flag.service';
 import { GamificationService } from '../gamification/gamification.service';
 import { coded } from '../i18n';
@@ -76,6 +77,8 @@ interface PlayBase {
   createdAt: number;
   /** Set once the game is scored: finishing twice answers the same. */
   result?: BoardResult;
+  /** The dare whose round this is. */
+  dare?: Pick<ScoreDare, 'id' | 'code' | 'userId' | 'score' | 'expiresAt'>;
 }
 
 type Play = PlayBase &
@@ -106,6 +109,13 @@ type Play = PlayBase &
       }
   );
 
+/** What was dealt in a game, so the same can be dealt to another player. */
+export type BoardDeal =
+  | { deals: EyeDeal[] }
+  | { photo: string }
+  | { cards: MemoryTable['cards'] }
+  | { doodles: string[] };
+
 interface DoodleAnswer {
   right: boolean;
   ms: number;
@@ -123,6 +133,12 @@ export interface BoardResult {
   xp: number;
 }
 
+/** A play is kept as JSON, and so is the day its dare ends. */
+const asDare = (d: NonNullable<PlayBase['dare']>) => ({
+  ...d,
+  expiresAt: new Date(d.expiresAt),
+});
+
 @Injectable()
 export class BoardsService {
   private readonly redis: Redis;
@@ -133,6 +149,7 @@ export class BoardsService {
     private readonly flags: FeatureFlagService,
     private readonly media: MediaService,
     private readonly gamification: GamificationService,
+    private readonly dares: DareStore,
   ) {
     this.redis = redis.client;
     this.redis.defineCommand('boardPlayCas', {
@@ -213,12 +230,50 @@ export class BoardsService {
   }
 
   async start(userId: string, name: string) {
+    return this.open(userId, name);
+  }
+
+  /** The round of a dare, dealt as it was for whoever sent it. */
+  async startDare(userId: string, dare: ScoreDare) {
+    const { id, code, score, expiresAt } = dare;
+    return this.open(userId, dare.game ?? '', {
+      deal: dare.deal as unknown as BoardDeal,
+      dare: { id, code, userId: dare.userId, score, expiresAt },
+    });
+  }
+
+  /** What was dealt in a game this player has just finished, and its score. */
+  async dealOf(userId: string, id: string) {
+    const raw = await this.redis.get(this.key(id));
+    const play = raw ? (JSON.parse(raw) as Play) : null;
+    if (play?.userId !== userId || !play.result || play.result.score <= 0)
+      throw new BadRequestException(coded('DARE_NOT_POSSIBLE'));
+    const deal: BoardDeal =
+      play.game === 'quick-eye'
+        ? { deals: play.deals }
+        : play.game === 'spot-the-difference'
+          ? { photo: play.photo }
+          : play.game === 'memory-pairs'
+            ? { cards: play.table.cards }
+            : { doodles: play.doodles };
+    return { game: play.game, deal, result: play.result };
+  }
+
+  private async open(
+    userId: string,
+    name: string,
+    from?: { deal: BoardDeal; dare: PlayBase['dare'] },
+  ) {
     const game = BOARD_GAMES.find((g) => g === name);
     if (!game || !this.flags.isExplicitlyEnabled(BOARD_FLAGS[game]))
       throw new NotFoundException(coded('BOARD_OFF'));
     const id = randomUUID();
-    const base = { userId, createdAt: Date.now() };
-    const { play, view } = await this.deal(game, base);
+    const base: PlayBase = {
+      userId,
+      createdAt: Date.now(),
+      ...(from && { dare: from.dare }),
+    };
+    const { play, view } = await this.deal(game, base, from?.deal);
     await this.redis.set(this.key(id), JSON.stringify(play), 'EX', TTL_S);
     return {
       playId: id,
@@ -231,10 +286,12 @@ export class BoardsService {
   private async deal(
     game: BoardGame,
     base: PlayBase,
+    from?: BoardDeal,
   ): Promise<{ play: Play; view: Record<string, unknown> }> {
     switch (game) {
       case 'quick-eye': {
-        const deals = dealEyeRun(Math.random);
+        const deals =
+          from && 'deals' in from ? from.deals : dealEyeRun(Math.random);
         return {
           play: { ...base, game, deals },
           view: {
@@ -246,7 +303,11 @@ export class BoardsService {
         };
       }
       case 'spot-the-difference': {
-        const photo = await this.nextPhoto(base.userId);
+        const photo =
+          from && 'photo' in from
+            ? diffPhoto(from.photo)
+            : await this.nextPhoto(base.userId);
+        if (!photo) throw new NotFoundException(coded('BOARD_OFF'));
         const at = new Date();
         await this.prisma.boardSeen.upsert({
           where: {
@@ -292,12 +353,15 @@ export class BoardsService {
         };
       }
       case 'memory-pairs': {
-        const table = dealMemory(MEMORY_SOLO_PAIRS, Math.random);
+        const table: MemoryTable =
+          from && 'cards' in from
+            ? { cards: from.cards, taken: {}, open: [] }
+            : dealMemory(MEMORY_SOLO_PAIRS, Math.random);
         return {
           play: { ...base, game, table, turns: 0, endedAt: null },
           view: {
             limitMs: null,
-            total: MEMORY_SOLO_PAIRS,
+            total: table.cards.length / 2,
             ...tableView(table),
           },
         };
@@ -308,10 +372,15 @@ export class BoardsService {
           select: { itemId: true, at: true },
         });
         // The ones not met come first, then those met longest ago.
-        const dealt = dealDoodles(
-          new Map(seen.map((s) => [s.itemId, s.at.getTime()])),
-          Math.random,
-        );
+        const dealt =
+          from && 'doodles' in from
+            ? from.doodles.flatMap(
+                (id) => doodles().find((d) => d.id === id) ?? [],
+              )
+            : dealDoodles(
+                new Map(seen.map((s) => [s.itemId, s.at.getTime()])),
+                Math.random,
+              );
         if (!dealt.length) throw new NotFoundException(coded('BOARD_OFF'));
         const ids = dealt.map((d) => d.id);
         const row = { userId: base.userId, game };
@@ -585,7 +654,8 @@ export class BoardsService {
   ) {
     const { raw, play } = await this.load(user.id, id);
     const { perfect, shown, xp: full, ...sum } = this.tally(play, dto);
-    if (play.result) return { ...play.result, ...shown };
+    const canDare = this.dares.on && sum.score > 0;
+    if (play.result) return { ...play.result, ...shown, canDare };
     // A table left half done has no score.
     if (play.game === 'memory-pairs' && !allTaken(play.table))
       throw new ConflictException(coded('BOARD_PLAY_OVER'));
@@ -607,8 +677,13 @@ export class BoardsService {
       record: sum.score > (previousBest ?? 0),
     };
     await this.store(id, raw, { ...play, result });
+    const dare =
+      play.dare && this.dares.counts(asDare(play.dare), user.id)
+        ? play.dare
+        : null;
+    let answered = false;
     try {
-      await this.prisma.$transaction([
+      const done = await this.prisma.$transaction([
         this.prisma.boardPlay.create({
           data: {
             id,
@@ -625,20 +700,35 @@ export class BoardsService {
           where: { id: user.id },
           data: { xp: { increment: xp } },
         }),
+        ...(dare
+          ? [
+              this.prisma.dareAnswer.createMany(
+                this.dares.answerRow(dare.id, user.id, {
+                  playId: id,
+                  score: sum.score,
+                  correct: sum.correct,
+                  total: sum.total,
+                  ms: sum.ms,
+                }),
+              ),
+            ]
+          : []),
       ]);
+      answered = !!(done[2] as Prisma.BatchPayload | undefined)?.count;
     } catch (err) {
       if (
         err instanceof Prisma.PrismaClientKnownRequestError &&
         err.code === 'P2002'
       )
-        return { ...result, ...shown };
+        return { ...result, ...shown, canDare };
       throw err;
     }
+    if (dare && answered) this.dares.announce(dare, user.id, sum.score);
     const progress = await this.gamification.onBoardPlay(
       user.id,
       !!user.isGuest,
       { xp, perfect },
     );
-    return { ...result, ...shown, ...progress };
+    return { ...result, ...shown, ...progress, canDare };
   }
 }

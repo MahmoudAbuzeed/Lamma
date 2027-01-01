@@ -65,7 +65,22 @@ export type InvitePage =
       path: string;
       inviter?: string;
     }
-  | { kind: 'r' | 'f'; state: 'ended'; path: string };
+  | {
+      kind: 'd';
+      state: 'open';
+      appUrl: string;
+      androidUrl?: string;
+      path: string;
+      /** Whose score, on what; absent when it could not be read. */
+      dare?: { name: string; game: string; score: number };
+    }
+  | { kind: 'r' | 'f' | 'd'; state: 'ended'; path: string };
+
+const ENDED = {
+  r: 'ended.room',
+  f: 'ended.friend',
+  d: 'ended.dare',
+} as const;
 
 const BRAND = { teal: '#16756B', amber: '#EDA445' };
 
@@ -270,7 +285,7 @@ export function invitePage(
 ): string {
   if (page.state === 'ended') {
     const title = say(locale, 'ended.title');
-    const body = say(locale, page.kind === 'r' ? 'ended.room' : 'ended.friend');
+    const body = say(locale, ENDED[page.kind]);
     return shell(locale, env, {
       title,
       description: body,
@@ -285,6 +300,28 @@ ${getSection(locale, env, undefined, false)}`,
     : '';
   const open = `<a class="btn open" href="${escapeHtml(page.appUrl)}"${android}>${say(locale, 'open')}</a>`;
   const desktop = `<p class="desktop">${say(locale, 'desktop')}</p>`;
+  if (page.kind === 'd') {
+    const headline = page.dare
+      ? say(locale, 'dare.title', {
+          name: page.dare.name,
+          game: page.dare.game,
+        })
+      : say(locale, 'dare.any');
+    const line = page.dare
+      ? say(locale, 'dare.score', { score: page.dare.score })
+      : say(locale, 'tagline');
+    return shell(locale, env, {
+      title: headline,
+      description: line,
+      path: page.path,
+      script: true,
+      body: `<h1>${headline}</h1>
+<p class="sub">${line}</p>
+${desktop}
+${open}
+${getSection(locale, env, 'dare.after_install')}`,
+    });
+  }
   if (page.kind === 'f') {
     const headline = page.inviter
       ? say(locale, 'friend.invited_by', { name: page.inviter })

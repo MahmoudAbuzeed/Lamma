@@ -7,7 +7,9 @@ import {
   Locale,
   normalizeLocale,
   parseAcceptLanguage,
+  t,
 } from '../i18n';
+import { localizeMode } from '../mode/mode-i18n';
 import { paymobReturn } from '../subscription/providers/paymob-return';
 import {
   badLinkPage,
@@ -26,9 +28,9 @@ import { landingPage } from './landing/landing.page';
 const PLANS_PATH = 'plans';
 
 /** Paths the apps claim on the link host; the share links the API hands out. */
-export const APP_LINK_PATHS = ['/r/*', '/f/*'] as const;
+export const APP_LINK_PATHS = ['/r/*', '/f/*', '/d/*'] as const;
 
-export type AppLinkKind = 'r' | 'f';
+export type AppLinkKind = 'r' | 'f' | 'd';
 
 const CODE = /^[A-Za-z0-9_-]{1,64}$/;
 
@@ -201,7 +203,7 @@ export class AppLinkService {
     return `intent://${rest}#Intent;scheme=${this.scheme};package=${this.androidPackage};${fallback}end`;
   }
 
-  /** The page behind `/r/<code>?i=<invite>` or `/f/<code>`. */
+  /** The page behind `/r/<code>?i=<invite>`, `/f/<code>` or `/d/<code>`. */
   async invitePage(
     kind: AppLinkKind,
     code: string,
@@ -237,6 +239,11 @@ export class AppLinkService {
               path,
               ...found.view,
             }
+          : { kind, state: 'ended', path };
+      } else if (kind === 'd') {
+        const dare = await this.dare(code, this.pageLocale(acceptLanguage));
+        page = dare
+          ? { kind, state: 'open', appUrl, androidUrl, path, dare }
           : { kind, state: 'ended', path };
       } else {
         const found = await this.friend(code);
@@ -331,6 +338,33 @@ export class AppLinkService {
             ? clip(quiz.title)
             : undefined,
       },
+    };
+  }
+
+  /** Whose score a live dare holds, and on what; null when its day is over. */
+  private async dare(code: string, locale: Locale) {
+    const dare = await this.prisma.scoreDare.findUnique({
+      where: { code: code.toUpperCase() },
+      select: {
+        score: true,
+        game: true,
+        expiresAt: true,
+        user: { select: { name: true } },
+        quiz: { select: { title: true, status: true } },
+      },
+    });
+    if (!dare || dare.expiresAt <= new Date()) return null;
+    if (dare.quiz?.status === 'REMOVED') return null;
+    // A game with no quiz goes by the name of its mode.
+    const mode = dare.game
+      ? await this.prisma.mode.findUnique({ where: { slug: dare.game } })
+      : null;
+    return {
+      name: clip(dare.user.name) ?? t(locale, 'link.brand'),
+      game:
+        clip(dare.quiz?.title) ??
+        (mode ? localizeMode(mode, locale).name : t(locale, 'link.brand')),
+      score: dare.score,
     };
   }
 

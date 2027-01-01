@@ -164,6 +164,18 @@ site/           the landing page's static files and the emails' pictures (site/m
   (`match:{id}:ink:{round}`), kept a few hours so a drawing can still be reported; the report keeps its own
   copy (`Report.evidence`). A word or a doodle is added only after it has been looked at: nothing religious
   but Islam's own, no weapons, nothing that reads as something else.
+- **Dares** (`src/dares`, flag `score_dares`, fail-closed): a finished round kept for a day behind
+  `/d/<code>`. `DareStore` is what the plays use: `QuizService.submitPlay` and `BoardsService.finish`
+  write the answer in the play's own transaction (one a player, the first), and announce it only
+  when that row was really written. A late or mistaken `dare` on a play never refuses the play. A
+  dare is made only of what everyone with the link may open (`QuizService.mayDare`): never a
+  premium or a private pack, and it closes when its quiz stops being that. A new game with no
+  quiz needs its deal in `BoardDeal`, or it cannot be dared on.
+- **A night of four games** (`src/match/evening`, flag `room_evening`, fail-closed): `evening` is a
+  word `room:start` knows, not a mode, and no mode row has it. Its games are ordinary matches;
+  the night is one Redis record changed only by compare-and-set, so the timer and the host's
+  button start one game. A match engine that ends a match must tell `EveningEngine.finished`, and
+  one that returned true must not start a rematch.
 - **Nightly riddles.** `src/riddles`: a season is a file (`content/riddles/<slug>.json`) in the image,
   played by everyone on the same night, which opens at 19:00 in Cairo (`cairoInstant`, never a fixed
   offset). `RiddleSeason` holds only the real first night, set by an admin before anyone has

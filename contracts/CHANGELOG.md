@@ -3,6 +3,23 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.47.0 (2027-01-01)
+Beat my score, and a night of four games in a room. An app on 0.46 keeps working: it never asks
+for a dare, and a room has a night only when a host's app starts one.
+
+- **Dares.** `POST /dares { playId, kind: 'quiz' | 'board' }` keeps the round the player just
+  finished for 24 hours behind `<APP_LINK_BASE>/d/<code>`; `GET /dares/{code}` is whose it is and
+  both scores; `GET /dares/{code}/round` is its quiz with the same questions, and
+  `POST /dares/{code}/plays` deals its game with no quiz again; `GET /dares` is the week's.
+  `POST /quizzes/{id}/plays` takes `dare: code`, and its result, like that of
+  `boards/plays/{id}/finish`, says `canDare`. Behind `score_dares`, off unless explicitly `true`.
+- Push kinds `dare_beaten`, `dare_kept`, `dare_tied` (`data.code`). The link host claims `/d/*`.
+- **A night.** `room:start { roomId, modeId: 'evening' }` plays four short games one after
+  another. New: `room:evening` both ways, and `RoomState.evening`. Behind `room_evening`, off
+  unless explicitly `true`.
+- New codes: `DARE_NOT_FOUND`, `DARE_OVER`, `DARE_OWN`, `DARE_ANSWERED`, `DARE_NOT_POSSIBLE`,
+  `EVENING_OFF`, `EVENING_OVER`.
+
 ## 0.46.0 (2027-01-01)
 Draw and guess, alone and in a room. An app on 0.45 keeps working: it does not know the key, so
 it leaves the game off its shelf.

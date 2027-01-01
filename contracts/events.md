@@ -35,7 +35,8 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 | `room:team` | `{ roomId, team: 0 \| 1 \| null, userId? }` in the lobby: a player takes a side for the next match played in two teams (Aflam, Teams), or leaves it with `null`. `userId` names another player and is the host's only. The room hears `room:teams_changed` | `teams: { userId: 0 \| 1 }` (the room's players who have a side); `BAD_REQUEST` (a side that is not 0, 1 or null; a spectator), `NOT_HOST`, `MATCH_RUNNING`, `JOIN_ROOM_FIRST`, `ROOM_NOT_FOUND` |
 | `room:teams` | `{ roomId, action: 'shuffle' \| 'clear' }` (host, in the lobby). `shuffle` deals every player a side at random, the sides level or one apart; `clear` takes everyone off their side. The room hears `room:teams_changed` | `teams`, `teamInfo` (as in `room:teams_changed`); `BAD_REQUEST`, `NOT_HOST`, `MATCH_RUNNING`, `ROOM_NOT_FOUND` |
 | `room:team_edit` | `{ roomId, team: 0 \| 1, name?: string \| null, captainId?: userId }` in the lobby, from that side's captain or the host; at least one of `name` and `captainId`. `name` (at most 24 characters after trimming; `null` or empty goes back to the default) names the side; `captainId` (a player of that side) hands the armband over. The room hears `room:teams_changed` | `teams`, `teamInfo`; `NOT_CAPTAIN` (neither that side's captain nor the host), `CONTENT_POLICY` (the name breaks `contracts/content-rules.json`; `errors: [{ rule, code, path: 'name', term?, message }]`), `BAD_REQUEST` (`details`: a name too long, a `captainId` who is not a player of that side, a `team` that is not 0 or 1), `MATCH_RUNNING`, `ROOM_NOT_FOUND` |
-| `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM', itemCount?, itemSeconds?, partyFlow?: 'referee' \| 'table', hostPlays?, answerWay?: 'choices' \| 'typing' }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`. On a question bank a named level also chooses the round's questions ("Topic rounds in a match" there); with none the round is mixed. The five start options each fall back to their `settings.next…` key, then to the quiz and the mode as written; see "Start options" below. A malformed one answers `BAD_REQUEST` with `details`. **Aflam**: `{ roomId, modeId: 'aflam', targetScore?: 3..30, actSeconds?: 30..300, difficulty? }` with no `quizId`; see "Aflam" below. **Games with no quiz**: `{ roomId, modeId, length?: 'SHORT' \| 'NORMAL' \| 'LONG' }` with no `quizId`; see "Games with no quiz" below. Every other mode answers `BAD_REQUEST` (`details: ['quizId is required']`) without one) | `matchId` |
+| `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM', itemCount?, itemSeconds?, partyFlow?: 'referee' \| 'table', hostPlays?, answerWay?: 'choices' \| 'typing' }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`. On a question bank a named level also chooses the round's questions ("Topic rounds in a match" there); with none the round is mixed. The five start options each fall back to their `settings.next…` key, then to the quiz and the mode as written; see "Start options" below. A malformed one answers `BAD_REQUEST` with `details`. **Aflam**: `{ roomId, modeId: 'aflam', targetScore?: 3..30, actSeconds?: 30..300, difficulty? }` with no `quizId`; see "Aflam" below. **Games with no quiz**: `{ roomId, modeId, length?: 'SHORT' \| 'NORMAL' \| 'LONG' }` with no `quizId`; see "Games with no quiz" below. **A night** (0.47.0): `{ roomId, modeId: 'evening' }` and nothing else; see "A night of four games" below. Every other mode answers `BAD_REQUEST` (`details: ['quizId is required']`) without one) | `matchId` |
+| `room:evening` | `{ roomId, action: 'next' \| 'stop' }` (0.47.0, host). `next`: the next game of the night now, without waiting for its time; `stop`: the night ends here | `matchId` (for `next`); `EVENING_OVER` (there is no next game to start), `NOT_HOST`, `MATCH_RUNNING` |
 | `room:ping` | `{ t?, rtt? }` — send your measured RTT so the server credits up to 150 ms on answers (`match:ping` is the same event) | `t, serverNow` |
 | `media:state` | `{ roomId, mic, cam }` (UI mirror only) | — |
 | `room:react` | `{ roomId?, kind: 'tomato' \| 'heart' \| 'laugh' \| 'zaghrouta', toUserId?: userId \| null }` (0.43.0; any member, spectators too, in the lobby and in every phase of a match; `toUserId` is one other member, `null` or absent the whole room). Six at once, then two a second per connection | `sent`: false when the other player has left or cannot be reached; `REACTIONS_OFF` (the host's `settings.reactions` or the `reactions` flag is off), `RATE_LIMITED`, `BAD_REQUEST`, `ROOM_UNAVAILABLE`, `ROOM_NOT_FOUND` |
@@ -80,6 +81,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `room:host_changed` | `{ hostUserId, serverNow }` |
 | `room:info_changed` | `{ title: string \| null, ownerUserId: userId \| null, serverNow }` (0.41.0: the room was renamed, pinned or unpinned. Replace both in `RoomState.room`; `ownerUserId` is null in a room that is not pinned) |
 | `room:settings_changed` | `{ settings, serverNow }` |
+| `room:evening` | `{ roomId, evening: Evening \| null, serverNow }` (0.47.0: the room's night changed; `null`: there is none any more). Replace it whole; see "A night of four games" |
 | `room:reaction` | `{ userId, toUserId: userId \| null, kind, serverNow }` (0.43.0: a player threw something at another, or at the whole room. Sent to everyone in the room, the sender included: decoration only, never over the question, and nothing to keep for a reconnect) |
 | `room:role_changed` | `{ userId, role, serverNow }` |
 | `room:teams_changed` | `{ teams: { userId: 0 \| 1 }, teamInfo: [{ team: 0 \| 1, name: string \| null, color: 'red' \| 'blue', captainId: userId \| null }], serverNow }` (the sides changed: `room:team`, `room:teams`, `room:team_edit`, or a member with a side left, was kicked or became a spectator. Replace the lobby's sides with it. `teamInfo` always has both sides, side 0 first; a null `name` shows the default for its `color`; `captainId` is the captain the side chose while they still sit on it, else its first player by join time, null for a side with nobody. The same values are `RoomState.teams` and `RoomState.teamInfo`) |
@@ -409,6 +411,33 @@ NORMAL, and sets `target`:
 - **Snapshot.** The common keys (`quizId` and `item` are null, `itemTimeMs` is `playSeconds`) plus
   `board` as in the phase (with the answer during BOARD_RESULT) and `myFreezeMs`, what is left of
   the caller's wait.
+
+## A night of four games
+
+«سهرة» (0.47.0, flag `room_evening`): the host presses once and four short games follow one
+another, with one table through them. `room:start { roomId, modeId: 'evening' }` picks four of
+the games that are on (both kinds of the shelf; the same game twice only when fewer than four
+are on) and starts the first. It answers `EVENING_OFF` with the flag off or fewer than two games
+on, and `BOARD_PLAYERS` with fewer than two connected players.
+
+Each game is an ordinary match with its own `match:started`, phases and podium, in its shortest
+version (`SHORT`, or 5 questions). What is added is the night:
+
+`Evening = { id, state, idx, games: [{ key, matchId, places }], table, nextAt, waiting }`, sent in
+`room:evening` at every change and in `RoomState.evening` (null when there is none).
+
+- `state`: `playing` (game `idx` is on); `between` (game `idx` starts by itself at `nextAt`, a
+  server time: 20 seconds after a podium, 8 after a game the host ended); `waiting` (it starts
+  when the host sends `next`; `waiting` says why: `not_enough_players` or `start_failed`); `done`
+  (`idx` is 4).
+- `games[].places`: null until that game is over, then `[{ userId, score, place, points }]`, empty
+  for a game the host ended. `points` are 5, 3, 2 and then 1 by place, whatever the scores were;
+  a player who scored nothing takes none, and equal scores share a place.
+- `table`: `[{ userId, name, avatarUrl, points, wins, place }]`, in order; `wins` part players level
+  on points. It is the server's: never add it up in the app.
+- There is no auto-rematch inside a night. Any other `room:start` puts the night away, and so does
+  a game everyone left. `stop` keeps the table if a game was played, and a game that is on when
+  the host stops still counts.
 
 ## Teams
 

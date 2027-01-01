@@ -54,6 +54,26 @@ export const link = defineMessages({
     ar: 'بعد تثبيت لمّة افتح هذا الرابط مجددًا.',
     en: 'After installing Lamma, open this link again.',
   },
+  'dare.title': {
+    'ar-EG': '{name} بيتحداك في «{game}»',
+    ar: '{name} يتحداك في «{game}»',
+    en: '{name} dares you at “{game}”',
+  },
+  'dare.score': {
+    'ar-EG': 'النتيجة: {score}. تقدر تجيب أكتر؟ هتلعب نفس الجولة بالظبط.',
+    ar: 'النتيجة: {score}. هل تستطيع أن تحرز أكثر؟ ستلعب الجولة نفسها تمامًا.',
+    en: 'The score to beat is {score}. You play exactly the same round.',
+  },
+  'dare.any': {
+    'ar-EG': 'صاحبك بيتحداك على لمّة',
+    ar: 'صديقك يتحداك على لمّة',
+    en: 'A friend dares you on Lamma',
+  },
+  'dare.after_install': {
+    'ar-EG': 'بعد ما تنزّل لمّة افتح اللينك ده تاني.',
+    ar: 'بعد تثبيت لمّة افتح هذا الرابط مجددًا.',
+    en: 'After installing Lamma, open this link again.',
+  },
   open: { 'ar-EG': 'افتح في لمّة', ar: 'افتح في لمّة', en: 'Open in Lamma' },
   copy: { 'ar-EG': 'انسخ', ar: 'انسخ', en: 'Copy' },
   copied: { 'ar-EG': 'اتنسخ', ar: 'تم النسخ', en: 'Copied' },
@@ -131,6 +151,11 @@ export const link = defineMessages({
     'ar-EG': 'الروم اتقفل أو اللينك انتهى. اطلب من صاحبك لينك جديد.',
     ar: 'أُغلقت الغرفة أو انتهت صلاحية الرابط. اطلب من صديقك رابطًا جديدًا.',
     en: 'The room has closed or the link has expired. Ask your friend for a new one.',
+  },
+  'ended.dare': {
+    'ar-EG': 'التحدّي ده خلص وقته. اطلب من صاحبك واحد جديد.',
+    ar: 'انتهى وقت هذا التحدي. اطلب من صديقك تحديًا جديدًا.',
+    en: 'This dare has run out. Ask your friend for a new one.',
   },
   'ended.friend': {
     'ar-EG': 'اللينك ده انتهى. اطلب من صاحبك لينك جديد.',

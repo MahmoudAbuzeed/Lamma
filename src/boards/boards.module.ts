@@ -7,5 +7,6 @@ import { BoardsService } from './boards.service';
   imports: [MediaModule],
   controllers: [BoardsController],
   providers: [BoardsService],
+  exports: [BoardsService],
 })
 export class BoardsModule {}

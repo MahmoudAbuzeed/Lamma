@@ -67,6 +67,8 @@ import { MatchState, tallyVotes } from './match-state';
 import { AflamEngine, type AflamActorJob } from './aflam/aflam.engine';
 import { aflamTitles } from './aflam/aflam-titles';
 import { BoardEngine } from './board/board.engine';
+import { EVENING_MODE } from './evening/evening';
+import { EveningEngine, type EveningJob } from './evening/evening.engine';
 import { TeamPlayEngine } from './team-play/team-play.engine';
 import type { TeamRow } from './team-play/team-play.types';
 import {
@@ -204,6 +206,27 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
+/** What `start` may be asked for. */
+interface StartOptions {
+  /** Every mode but Aflam and the board games plays a quiz. */
+  quizId?: string;
+  modeId: string;
+  kind?: MatchKind;
+  startingMs?: number;
+  botCount?: number;
+  difficulty?: DifficultyChoice;
+  itemCount?: number;
+  itemSeconds?: number;
+  partyFlow?: PartyFlow;
+  hostPlays?: boolean;
+  answerWay?: AnswerWay;
+  /** Aflam only. */
+  targetScore?: number;
+  actSeconds?: number;
+  /** Board games only. */
+  length?: BoardLength;
+}
+
 @Injectable()
 export class MatchEngine {
   private readonly logger = new Logger(MatchEngine.name);
@@ -216,6 +239,8 @@ export class MatchEngine {
   readonly boards: BoardEngine;
   /** What a team does instead of a player in a match two teams answer together. */
   readonly teamPlay: TeamPlayEngine;
+  /** Four games in a row with one table. */
+  readonly evening: EveningEngine;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -272,7 +297,26 @@ export class MatchEngine {
         this.emitTo(ctx, userIds, event, payload),
       ayahIndex: quranIndex,
       abort: (ctx) => this.abort(ctx),
+      evening: (ctx, standings) => this.evening.finished(ctx, standings),
       finished: (matchId, results) => this.runFinishHooks(matchId, results),
+    });
+    this.evening = new EveningEngine({
+      prisma: this.prisma,
+      redis: this.redis.client,
+      flags: this.flags,
+      realtime: this.realtime,
+      rooms: this.rooms,
+      rng: () => this.rng(),
+      start: (hostUserId, roomId, opts) =>
+        this.startMatch(hostUserId, roomId, opts),
+      schedule: (job, delayMs) =>
+        this.schedule(
+          job.eveningId,
+          'evening',
+          job,
+          delayMs,
+          `evening-${job.eveningId}-${job.idx}`,
+        ),
     });
     this.teamPlay = new TeamPlayEngine({
       redis: this.redis.client,
@@ -287,7 +331,7 @@ export class MatchEngine {
       docAt: (ctx, idx) => this.docAt(ctx, idx),
     });
     this.queues.worker<
-      AdvanceJob | BotJob | CheckJob | RematchJob | AflamActorJob
+      AdvanceJob | BotJob | CheckJob | RematchJob | AflamActorJob | EveningJob
     >(
       QUEUES.MATCH_PHASE,
       async (job) => {
@@ -300,13 +344,15 @@ export class MatchEngine {
           case 'bot':
             return this.botAnswer(job.data as BotJob);
           case 'hostcheck':
-            return this.hostCheck(job.data);
+            return this.hostCheck(job.data as CheckJob);
           case 'abortcheck':
             return this.abortCheck((job.data as CheckJob).matchId);
           case 'rematch':
             return this.rematch(job.data as RematchJob);
           case 'aflamcheck':
             return this.aflam.actorCheck(job.data as AflamActorJob);
+          case 'evening':
+            return this.evening.due(job.data as EveningJob);
           default:
             return;
         }
@@ -603,7 +649,13 @@ export class MatchEngine {
   private async schedule(
     matchId: string,
     name:
-      'advance' | 'bot' | 'hostcheck' | 'abortcheck' | 'rematch' | 'aflamcheck',
+      | 'advance'
+      | 'bot'
+      | 'hostcheck'
+      | 'abortcheck'
+      | 'rematch'
+      | 'aflamcheck'
+      | 'evening',
     data: object,
     delay: number,
     jobId: string,
@@ -809,28 +861,26 @@ export class MatchEngine {
 
   // ─── Start ────────────────────────────────────────────────────────
 
+  /** A match, or a night of four (`modeId` is `evening`). Any match ends the night before it. */
   async start(
     hostUserId: string,
     roomId: string,
-    opts: {
-      /** Every mode but Aflam and the board games plays a quiz. */
-      quizId?: string;
-      modeId: string;
-      kind?: MatchKind;
-      startingMs?: number;
-      botCount?: number;
-      difficulty?: DifficultyChoice;
-      itemCount?: number;
-      itemSeconds?: number;
-      partyFlow?: PartyFlow;
-      hostPlays?: boolean;
-      answerWay?: AnswerWay;
-      /** Aflam only. */
-      targetScore?: number;
-      actSeconds?: number;
-      /** Board games only. */
-      length?: BoardLength;
-    },
+    opts: StartOptions,
+  ): Promise<{ matchId: string }> {
+    if (opts.modeId === EVENING_MODE) {
+      if (!this.flags.isEnabled('rooms'))
+        throw new ForbiddenException(coded('ROOMS_OFF'));
+      return this.evening.begin(hostUserId, roomId);
+    }
+    const started = await this.startMatch(hostUserId, roomId, opts);
+    await this.evening.drop(roomId);
+    return started;
+  }
+
+  private async startMatch(
+    hostUserId: string,
+    roomId: string,
+    opts: StartOptions,
   ): Promise<{ matchId: string }> {
     if (!this.flags.isEnabled('rooms'))
       throw new ForbiddenException(coded('ROOMS_OFF'));
@@ -1831,7 +1881,8 @@ export class MatchEngine {
       xp: Object.fromEntries(xpBy),
       recapPending: this.ai.isAvailable(),
     });
-    await this.scheduleRematch(ctx);
+    if (!(await this.evening.finished(ctx, standings)))
+      await this.scheduleRematch(ctx);
     if (teamPlay) {
       const first = (teams as TeamRow[]).filter((row) => row.rank === 1);
       if (first.length === 1)
@@ -3282,6 +3333,7 @@ export class MatchEngine {
     await this.rooms.setCurrentMatch(ctx.meta.roomId, null);
     await this.rooms.setStatus(ctx.meta.roomId, 'OPEN');
     if (ctx.rules.aflam.enabled) await this.aflam.release(ctx);
+    await this.evening.aborted(ctx, endedBy);
   }
 
   /** The PAUSED timer doubles as the abort check. */

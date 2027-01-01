@@ -34,7 +34,7 @@ The API serves the link host (`APP_LINK_BASE`) at the root of the host, outside 
 
 | Path | Needs | Serves |
 |---|---|---|
-| `/.well-known/apple-app-site-association` | `APPLE_TEAM_ID`, `APPLE_BUNDLE_ID` (comma-separated for several apps) | iOS universal links for `/r/*` and `/f/*` |
+| `/.well-known/apple-app-site-association` | `APPLE_TEAM_ID`, `APPLE_BUNDLE_ID` (comma-separated for several apps) | iOS universal links for `/r/*`, `/f/*` and `/d/*` |
 | `/.well-known/assetlinks.json` | `ANDROID_PACKAGE_NAME` (`app.lamma.lammah`), `ANDROID_CERT_SHA256` (SHA-256 fingerprints, comma-separated) | Android app links |
 | `/r/<code>`, `/f/<code>` | optional `APP_STORE_URL`, `PLAY_STORE_URL` | A page for a browser: who invited, the room code to copy, `lamma://…`, the stores; "this invite has ended" for a closed room or an expired link (404) |
 | `/` | optional `APP_STORE_URL`, `PLAY_STORE_URL` | Lamma's landing page, with its files under `/site/` (`site/README.md`). A store whose URL is not set shows as a "soon" placeholder and becomes the link once it is. `?lang=ar` or `?lang=en` picks the language. The API's own root stays `GET /api` |

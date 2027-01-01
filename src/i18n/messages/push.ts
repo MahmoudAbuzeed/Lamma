@@ -140,6 +140,36 @@ export const push = defineMessages({
     ar: 'وافق أو ارفض من التطبيق',
     en: 'Agree or decline in the app',
   },
+  'dare_beaten.title': {
+    'ar-EG': '{name} عدّاك في تحدّيك',
+    ar: '{name} تفوّق عليك في تحديك',
+    en: '{name} beat your score',
+  },
+  'dare_beaten.body': {
+    'ar-EG': 'جاب {score}، وإنت جبت {mine}.',
+    ar: 'أحرز {score}، وأحرزت أنت {mine}.',
+    en: 'They got {score}, you got {mine}.',
+  },
+  'dare_kept.title': {
+    'ar-EG': '{name} لعب تحدّيك، ولسه إنت الأحسن',
+    ar: '{name} لعب تحديك، وما زلت أنت الأفضل',
+    en: '{name} played your dare, and you are still ahead',
+  },
+  'dare_kept.body': {
+    'ar-EG': 'جاب {score}، وإنت جبت {mine}.',
+    ar: 'أحرز {score}، وأحرزت أنت {mine}.',
+    en: 'They got {score}, you got {mine}.',
+  },
+  'dare_tied.title': {
+    'ar-EG': '{name} لعب تحدّيك واتعادلتوا',
+    ar: '{name} لعب تحديك وتعادلتما',
+    en: '{name} played your dare, and it is a tie',
+  },
+  'dare_tied.body': {
+    'ar-EG': 'كل واحد جاب {score}.',
+    ar: 'أحرز كلٌّ منكما {score}.',
+    en: 'You both got {score}.',
+  },
   'head_to_head_reset_done.title': {
     'ar-EG': '{name} وافق والنتيجة اتصفّرت',
     ar: '{name} وافق وصُفّرت النتيجة',

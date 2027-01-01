@@ -63,7 +63,7 @@ describe('app links (e2e)', () => {
     expect(res.body.applinks.details).toEqual([
       {
         appIDs: ['TEAM123456.app.lamma.lamma'],
-        components: [{ '/': '/r/*' }, { '/': '/f/*' }],
+        components: [{ '/': '/r/*' }, { '/': '/f/*' }, { '/': '/d/*' }],
       },
     ]);
   });

@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.46.0
+# Lamma mobile handoff (Flutter) — v0.47.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.46.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.47.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -87,7 +87,7 @@ npm run start:dev                                         # http://localhost:310
   event. Build the UI so those states are normal, not errors.
 - Feature flags: `GET /api/feature-flags` (public, no auth). Fetch at startup and after sign-in.
   Treat a missing flag as **on**, except `subscription`, `payment_revenuecat`, `payment_paymob`,
-  `coins_store`, `gifting`, `ai_packs`, `phone_auth`, `aflam`, `reactions`, `ramadan_nights` and every `game_…`, which are **off** unless explicitly `true`. Flags you will switch UI
+  `coins_store`, `gifting`, `ai_packs`, `phone_auth`, `aflam`, `reactions`, `ramadan_nights`, `score_dares`, `room_evening` and every `game_…`, which are **off** unless explicitly `true`. Flags you will switch UI
   on: `rooms`, `video_rooms`, `public_rooms`, `showdown`, `studio`, `mode_builder`, `playlists`,
   `daily_dose`, `leagues`, `badges`, `push`, `guest_play`, `ai_drafts`, `ai_packs`, `ai_host`,
   `ai_referee`, `handwriting_input`, `voice_input`, `audio_prompts`, `video_prompts`,
@@ -668,7 +668,7 @@ abandoned play. An `itemId` sent twice is 400 `DUPLICATE_ANSWER`, one that is no
 "Difficulty levels"); omit it for `MEDIUM`. Draw `RANDOM` in the app before playing and send the
 drawn level: the server scores with the effective rules of that level and refuses `RANDOM`.
 
-Response: `{ playId, score, maxScore, correct, total, bestStreak, xpAwarded, rank, perItem: [{ itemId, points, isCorrect, closeness, streak, reveal, explanation }], progress: { streak, missions, level: { level, xpIntoLevel, xpForNextLevel, previousLevel } }, bingo }`.
+Response: `{ playId, score, maxScore, correct, total, bestStreak, xpAwarded, rank, perItem: [{ itemId, points, isCorrect, closeness, streak, reveal, explanation }], progress: { streak, missions, level: { level, xpIntoLevel, xpForNextLevel, previousLevel } }, bingo, canDare }`.
 `explanation` is a string or `null`. `rank` is your place on the (quiz, mode) leaderboard from
 your best entry, with the leaderboard's own order (score, then time, then whoever set it first),
 so a play below your best still shows your best's place; `null` when the play does not rank.
@@ -939,6 +939,42 @@ correct, total, ms, xp, streak, level, … }`. Finishing twice answers the same,
   `done`. Show `credit` by the doodle: the drawings are from Google's Quick, Draw! set, CC BY 4.0.
 
 `art` is an emoji: draw it with the app's own picture set.
+
+#### A night of four games
+
+«سهرة» (0.47.0, flag `room_evening`): one button for a room that does not want to choose.
+`room:start { roomId, modeId: 'evening' }` runs four short games with one table; the host can press
+«Next» or end it. Show `RoomState.evening` and every `room:evening` as they are
+(`contracts/events.md`, "A night of four games"). Put it on the shelf with the room games, for two
+players or more.
+
+### 7.2 Dares: beat my score
+
+«تقدر تجيب أكتر؟» (0.47.0, flag `score_dares`). A player sends the round they just finished; the
+friend plays exactly the same one, and both scores show. It lasts 24 hours.
+
+1. Offer it on the result while `canDare` is true (in the result of `POST /quizzes/:id/plays` and of
+   `POST /boards/plays/:id/finish`). `POST /api/dares { playId, kind }` (`quiz` or `board`) →
+   `{ code, link, expiresAt }`. Asking twice for one play answers the same. `link` is
+   `<APP_LINK_BASE>/d/<code>`; an app must also open `lamma://d/<code>`. 400 `DARE_NOT_POSSIBLE` for
+   a round that cannot be sent: given up on, left, without points, a premium pack, a bingo card, or
+   a game with no quiz finished more than an hour ago.
+2. `GET /api/dares/:code` → `{ code, link, from: { id, name, avatarUrl }, mine, quiz: QuizCard | null,
+   game: key | null, mode: { id, slug, name } | null, difficulty, score, correct, total, ms, createdAt,
+   expiresAt, over, myAnswer: { score, correct, total, ms, outcome } | null, answers: [{ user, score,
+   correct, total, ms, outcome, at }], serverNow }`. `outcome` is what the answer did to the dare:
+   `beaten`, `kept` or `tied`. `answers` is empty until you have played it, unless it is yours.
+   `over` is true after its day, or when its quiz is gone.
+3. To play a dare on a quiz, `GET /api/dares/:code/round`: the same shape as `GET /quizzes/:id`, with
+   the dare's questions and `bank: null`. Play it in `mode`, at `difficulty`, and send the play with
+   `dare: code`, `modeId`, `difficulty` and the `publishedVersion` you were given. For a game with no
+   quiz, `POST /api/dares/:code/plays` answers as `POST /boards/:key/plays` does; the rest is the same.
+4. Only the first play sent counts, one given up on included. Then the round is not handed out again (400
+   `DARE_ANSWERED`), and whoever sent it gets a push: `dare_beaten`, `dare_kept` or `dare_tied`.
+   A play sent up to an hour after the end still counts; later, it is kept as an ordinary play.
+
+`GET /api/dares` → `{ items: Dare[], serverNow }`: the ones I sent or answered this week. Guests send
+and answer dares too. Players who blocked each other do not see each other's (404).
 
 ### Difficulty levels
 
@@ -1899,10 +1935,10 @@ returns `[]`), `GET /api/social/presence?ids=a,b`. Socket events `social:friend_
 
 Both links are https links on the link host (`APP_LINK_BASE`), which this API serves at the root of
 the host, outside `/api`: `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`
-claim `/r/*` and `/f/*` for the apps (so an installed app opens the link directly: add the host
-as an Associated Domain on iOS and an `autoVerify` intent filter on Android), and `/r/<code>` and
-`/f/<code>` answer a browser with a page whose button opens `lamma://r/<code>?i=…` or
-`lamma://f/<code>`. An app must handle both forms of the link.
+claim `/r/*`, `/f/*` and `/d/*` (a dare, section 7.2) for the apps (so an installed app opens the link directly: add the host
+as an Associated Domain on iOS and an `autoVerify` intent filter on Android), and `/r/<code>`,
+`/f/<code>` and `/d/<code>` answer a browser with a page whose button opens `lamma://r/<code>?i=…`,
+`lamma://f/<code>` or `lamma://d/<code>`. An app must handle both forms of the link.
 
 A room code is six digits (`482913`) for a room made from 0.37.0 on; a room made before keeps
 its six letters and digits (`XQ9BU4`), and `rooms/code/:code`, `room:join { code }` and the room
@@ -1924,10 +1960,10 @@ Push: register the FCM token with `POST /api/push/devices { token, platform: IOS
 remove it with `DELETE /api/push/devices/:token` (only removes your own device). While the socket is connected notifications
 arrive as the `notify` socket event instead of a push. `data.kind` is one of `invite`,
 `room_opened_by_friend`, `match_starting`, `friend_request`, `friend_accepted`,
-`friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `moderation_warning`, `join_request`, `join_request_approved`, `room_call`, `head_to_head_reset_request`, `head_to_head_reset_done`, `generic`. Data keys: `invite` → `roomId`,
+`friend_joined_app`, `pack_ready`, `pack_failed`, `quiz_approved`, `quiz_declined`, `moderation_warning`, `join_request`, `join_request_approved`, `room_call`, `head_to_head_reset_request`, `head_to_head_reset_done`, `dare_beaten`, `dare_kept`, `dare_tied`, `generic`. Data keys: `invite` → `roomId`,
 `roomCode`, `inviteCode`; `room_opened_by_friend` → `roomId`, `roomCode`; `match_starting` →
 `roomId`, `roomCode`, `matchId`; `friend_request`, `friend_accepted`, `friend_joined_app` →
-`userId`; `pack_ready`, `pack_failed` → `packId`, `status`; `quiz_approved`, `quiz_declined` → `quizId`, `status`, `reason?`; `moderation_warning` → `warningId` (open the app and read `GET me/warnings`, section 3.3); `join_request` → `roomId`, `requestId` (open the room's requests); `join_request_approved` → `roomId` (offer Join); `room_call` → `roomId`, `roomCode` (open the pinned room); `head_to_head_reset_request`, `head_to_head_reset_done` → `userId` (open the record with that player, section 12.2). Deep-link on `data.roomCode` /
+`userId`; `pack_ready`, `pack_failed` → `packId`, `status`; `quiz_approved`, `quiz_declined` → `quizId`, `status`, `reason?`; `moderation_warning` → `warningId` (open the app and read `GET me/warnings`, section 3.3); `join_request` → `roomId`, `requestId` (open the room's requests); `join_request_approved` → `roomId` (offer Join); `room_call` → `roomId`, `roomCode` (open the pinned room); `head_to_head_reset_request`, `head_to_head_reset_done` → `userId` (open the record with that player, section 12.2); `dare_beaten`, `dare_kept`, `dare_tied` → `code` (open the dare, section 7.2). Deep-link on `data.roomCode` /
 `data.inviteCode` when present and open the pack on `data.packId`.
 
 ### 12.1 Moderator tools (super admins)
@@ -2256,6 +2292,12 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `BOARD_OFF` | games with no quiz (section 7.1) | the game is switched off or this app names one the server does not have; read `GET /games` again |
 | `BOARD_PLAYERS` | `room:start` | a game in a room needs two connected players |
 | `BOARD_PLAY_OVER` | `boards/plays` | the game was finished, left too long, or is not finished yet; start a new one |
+| `EVENING_OFF` | `room:start` with `evening` | the flag is off, or fewer than two games are on; hide the card |
+| `EVENING_OVER` | `room:evening` | there is no next game to start; read the room again |
+| `DARE_NOT_FOUND` | dares (section 7.2) | no such dare, the flag is off, or a block stands between the two |
+| `DARE_OVER` | dares | its day is over, or its quiz is gone |
+| `DARE_OWN`, `DARE_ANSWERED` | dares | your own, or played already; show both scores |
+| `DARE_NOT_POSSIBLE` | `POST /dares` | this round cannot be sent (section 7.2); offer a new one |
 | `RIDDLES_OFF`, `RIDDLE_LOCKED` | riddles (section 13.1) | no season now, or that night has not opened; read `GET /riddles` again |
 | `RIDDLE_ANSWER_INVALID` | riddles | the payload does not fit the night; the one answer is not used up |
 | `REACTIONS_OFF` | rooms (section 8.4) | the host or the `reactions` flag turned throwing things off; hide the button |

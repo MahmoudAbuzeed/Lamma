@@ -3,7 +3,7 @@ import { Locale } from '../i18n';
 /** The one address the privacy, terms and support pages give for every request. */
 export const LAMMA_SUPPORT_EMAIL = 'support@lamma.archeticto.com';
 
-export const LEGAL_UPDATED = '2026-12-22';
+export const LEGAL_UPDATED = '2027-01-01';
 
 /** What `DELETE /auth/account` requires in `confirmation` (`DeleteAccountDto`). */
 export const DELETE_ACCOUNT_PHRASE = 'DELETE MY ACCOUNT';
@@ -53,7 +53,7 @@ export interface LegalUi {
 export const LEGAL_UI: Record<LegalLang, LegalUi> = {
   ar: {
     updated: 'آخر تحديث:',
-    date: '22 ديسمبر 2026',
+    date: '1 يناير 2027',
     contents: 'في الصفحة دي',
     contact: 'عندك سؤال أو محتاج مساعدة؟ ابعتلنا:',
     switchLabel: 'English',
@@ -66,7 +66,7 @@ export const LEGAL_UI: Record<LegalLang, LegalUi> = {
   },
   en: {
     updated: 'Last updated:',
-    date: '22 December 2026',
+    date: '1 January 2027',
     contents: 'On this page',
     contact: 'A question, or need a hand? Write to us:',
     switchLabel: 'العربية',
@@ -124,7 +124,8 @@ const privacyAr: LegalDoc = {
           'الرومات اللي بتعملها أو بتدخلها وأساميها، والماتشات ونتايجها.',
           'صحابك، وطلبات الصداقة، واللي عملتلهم بلوك، ولينكات الدعوة اللي بتعملها.',
           'اللي بتعمله بنفسك: الكويزات والباكدجات والصور اللي بتحطها فيها، والكومنتات.',
-          'البلاغات اللي بتبعتها.',
+          'البلاغات اللي بتبعتها. ولو بلّغت عن رسمة في «ارسم وخمّن»، الرسمة بتتحفظ مع البلاغ عشان فريقنا يراجعها.',
+          '**لو بعت تحدّي لصاحبك:** أي حد يفتح اللينك بيشوف اسمك وصورتك ونتيجتك في الجولة دي، واللي يلعبه بتظهر نتيجته ليك وللي لعبوه. اللينك بيشتغل 24 ساعة.',
           '**لو خرجت من التطبيق والسؤال مفتوح:** التطبيق بيبلّغ السيرفر. في اللعب لوحدك، اللعبة دي بتتعلّم وما بتدخلش لوحة الشرف. في الماتش الحي، اللاعيبة التانيين والهوست ممكن يشوفوا إنك خرجت. ده عشان اللعب يفضل عادل، ومش بنقفل حساب حد بسببه لوحده.',
           'صحابك بيشوفوا إنت أونلاين ولا في روم ولا في ماتش.',
         ],
@@ -377,7 +378,8 @@ const privacyEn: LegalDoc = {
           'The rooms you host or join and their names, and matches with their results.',
           "Your friends, friend requests, the people you've blocked and the invite links you create.",
           'What you make yourself: quizzes, packs and the pictures in them, and comments.',
-          'The reports you send.',
+          'The reports you send. If you report a drawing in Draw and guess, the drawing is kept with the report so our team can review it.',
+          '**If you send a friend a dare:** whoever opens the link sees your name, picture and score in that round, and the score of anyone who plays it is shown to you and to the others who played. The link works for 24 hours.',
           "**Leaving the app while a question is open:** the app tells our server. In solo play, that play is marked and kept off the leaderboard. In a live match, the other players and the host may see that you left. It's there to keep games fair, and we never close an account on that signal alone.",
           "Your friends can see whether you're online, in a room or in a match.",
         ],

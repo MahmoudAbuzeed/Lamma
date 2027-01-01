@@ -627,6 +627,32 @@ export class GameGateway
     }
   }
 
+  /** Between two games of a night the host starts the next one now, or ends it there. */
+  @SubscribeMessage('room:evening')
+  async evening(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { roomId: string; action: 'next' | 'stop' },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    if (!body?.roomId || !['next', 'stop'].includes(body.action))
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['roomId, action next or stop required'],
+      });
+    try {
+      const { userId } = client.data;
+      if (body.action === 'next')
+        return {
+          ok: true,
+          ...(await this.engine.evening.next(userId, body.roomId)),
+        };
+      await this.engine.evening.stop(userId, body.roomId);
+      return { ok: true };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
   /** Alias of `room:ping`. */
   @SubscribeMessage('match:ping')
   matchPing(

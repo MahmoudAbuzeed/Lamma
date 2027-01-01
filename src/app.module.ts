@@ -48,6 +48,7 @@ import { GamificationModule } from './gamification/gamification.module';
 // After the match engine and the quiz service, which the riddles' imports lead back to.
 import { RiddlesModule } from './riddles/riddles.module';
 import { BoardsModule } from './boards/boards.module';
+import { DareStoreModule, DaresModule } from './dares/dares.module';
 import { PlaylistModule } from './playlist/playlist.module';
 import { PackModule } from './pack/pack.module';
 import { AnalyticsModule } from './analytics/analytics.module';
@@ -127,6 +128,8 @@ import { AppController } from './app.controller';
     GamificationModule,
     RiddlesModule,
     BoardsModule,
+    DareStoreModule,
+    DaresModule,
     PlaylistModule,
     PackModule,
     AnalyticsModule,

@@ -11,7 +11,7 @@ import {
 import { ApiExcludeController } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { coded } from '../i18n';
-import { AppLinkService } from './app-link.service';
+import { AppLinkService, type AppLinkKind } from './app-link.service';
 
 /** Mounted at the root of the host, outside the `/api` prefix; `main.ts` serves `/`. */
 export const APP_LINK_ROUTES = [
@@ -19,6 +19,7 @@ export const APP_LINK_ROUTES = [
   '.well-known/assetlinks.json',
   'r/:code',
   'f/:code',
+  'd/:code',
   'privacy',
   'terms',
   'support',
@@ -69,6 +70,17 @@ export class AppLinkController {
     return this.page(res, 'f', code, undefined, acceptLanguage);
   }
 
+  @Get('d/:code')
+  @Header('Content-Type', 'text/html; charset=utf-8')
+  @Header('Cache-Control', 'no-store')
+  dare(
+    @Param('code') code: string,
+    @Headers('accept-language') acceptLanguage: string | undefined,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    return this.page(res, 'd', code, undefined, acceptLanguage);
+  }
+
   /** The store listings link these three; the language follows `?lang=` or the browser. */
   @Get('privacy')
   @Header('Content-Type', 'text/html; charset=utf-8')
@@ -116,7 +128,7 @@ export class AppLinkController {
 
   private async page(
     res: Response,
-    kind: 'r' | 'f',
+    kind: AppLinkKind,
     code: string,
     invite: unknown,
     acceptLanguage: string | undefined,
