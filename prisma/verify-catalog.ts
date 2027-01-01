@@ -19,7 +19,7 @@ export async function verifyCatalog(prisma: PrismaClient): Promise<void> {
   const catalog = loadCatalog(root);
   const files = catalog.filter((e) => e.slug.startsWith('topic-'));
   const packs = catalog.filter(
-    (e) => e.file.premium && !e.slug.startsWith('topic-'),
+    (e) => (e.file.premium || e.file.game) && !e.slug.startsWith('topic-'),
   );
   if (!files.length) throw new Error('No question banks found in the image');
   assertUniqueBankOwners(catalogBankOwners(files));
@@ -90,6 +90,10 @@ export async function verifyCatalog(prisma: PrismaClient): Promise<void> {
     if (file.file.premium)
       console.log(
         `${entry.slug}: ${quiz.itemCount} questions, published v${quiz.publishedVersion}, status=${quiz.status}, premium=${quiz.isPremium}`,
+      );
+    if (file.file.game)
+      console.log(
+        `${entry.slug}: ${quiz.itemCount} questions, published v${quiz.publishedVersion}, status=${quiz.status}`,
       );
     if (!file.slug.startsWith('topic-')) continue;
     const levels = { EASY: 0, MEDIUM: 0, HARD: 0 };
