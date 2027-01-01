@@ -112,6 +112,27 @@ export const modes = defineMessages({
     ar: 'فريقان: يقترح كل لاعب إجابة، ويثبّت القائد إجابة الفريق.',
     en: 'Two teams: everyone suggests, the captain locks one answer for the team.',
   },
+  'where-is-it.name': {
+    'ar-EG': 'فين ده؟',
+    ar: 'أين هذا؟',
+    en: 'Where is it?',
+  },
+  'where-is-it.description': {
+    'ar-EG': 'شوف الصورة وحط الدبوس على الكورة: كل ما تقرّب تاخد نقط أكتر.',
+    ar: 'انظر إلى الصورة وضع الدبوس على الكرة الأرضية: كلما اقتربت زادت نقاطك.',
+    en: 'Look at the photo and drop a pin on the globe: the nearer, the more points.',
+  },
+  'hidden-picture.name': {
+    'ar-EG': 'الصورة المستخبية',
+    ar: 'الصورة المخفية',
+    en: 'Hidden picture',
+  },
+  'hidden-picture.description': {
+    'ar-EG':
+      'المربعات بتتشال من على الصورة واحد واحد: كل ما تعرفها أسرع تاخد نقط أكتر.',
+    ar: 'تُرفع المربعات عن الصورة واحدًا تلو الآخر: كلما أجبت أبكر زادت نقاطك.',
+    en: 'Tiles lift off a photo one by one: the earlier the right answer, the more points.',
+  },
   'aflam.name': { 'ar-EG': 'أفلام', ar: 'أفلام', en: 'Aflam' },
   'aflam.description': {
     'ar-EG': 'فريقين: مثّل الفيلم قدام الكاميرا من غير ولا كلمة وفريقك يخمّن.',

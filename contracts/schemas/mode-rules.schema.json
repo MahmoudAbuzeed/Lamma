@@ -116,7 +116,8 @@
       "required": ["sliderPct", "mapKm"],
       "properties": {
         "sliderPct": { "type": "number", "minimum": 0, "maximum": 100 },
-        "mapKm": { "type": "number", "minimum": 0, "maximum": 20000 }
+        "mapKm": { "type": "number", "minimum": 0, "maximum": 20000 },
+        "mapReachKm": { "type": "number", "minimum": 100, "maximum": 20000, "description": "A dropped pin scores by how near it is (0.43.0): closeness is 1 within 25 km, then ((mapReachKm - km) / (mapReachKm - 25))^2, and 0 from mapReachKm on. An item's own tolerance.km and mapKm are not read. Official modes only." }
       }
     },
     "party": {
@@ -157,6 +158,7 @@
         "hints": { "type": "boolean" }
       }
     },
-    "answerWay": { "enum": ["choices", "typing"], "description": "How the players answer the choice questions of this match (0.41.0), set by the start options (room:start answerWay / settings.nextAnswerWay); missing means choices. typing: a client shows no choices for a question whose choices are all words, takes text, and sends the optionId that text names, or the text when it names none. No official mode sets it and a user-made mode may not." }
+    "answerWay": { "enum": ["choices", "typing"], "description": "How the players answer the choice questions of this match (0.41.0), set by the start options (room:start answerWay / settings.nextAnswerWay); missing means choices. typing: a client shows no choices for a question whose choices are all words, takes text, and sends the optionId that text names, or the text when it names none. No official mode sets it and a user-made mode may not." },
+    "pictureCover": { "enum": ["tiles"], "description": "A client covers the question's picture with tiles and lifts them evenly over the question's time (0.43.0); missing shows the picture. The speed score is what makes an early answer worth more, so nothing else on the wire changes. Official modes only." }
   }
 }

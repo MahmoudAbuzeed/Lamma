@@ -27,6 +27,12 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     enabled: true,
   },
   {
+    key: 'reactions',
+    label: 'Reactions thrown at players in a room',
+    category: 'modules',
+    enabled: true,
+  },
+  {
     key: 'showdown',
     label: 'Showdown 1v1',
     category: 'modules',
@@ -96,6 +102,20 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     label: 'Rooms on home: listed private rooms take join requests',
     category: 'modules',
     enabled: false,
+  },
+  // Games shelf: read with isExplicitlyEnabled (missing → OFF). On from the
+  // start, because only an app that has the shelf asks for them (`GET /games`).
+  {
+    key: 'game_where_is_it',
+    label: 'Game: Where is it? (photo, pin on the globe)',
+    category: 'games',
+    enabled: true,
+  },
+  {
+    key: 'game_hidden_picture',
+    label: 'Game: Hidden picture (tiles lift off a photo)',
+    category: 'games',
+    enabled: true,
   },
   // AI
   {

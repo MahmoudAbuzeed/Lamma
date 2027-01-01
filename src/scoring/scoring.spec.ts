@@ -2,6 +2,7 @@ import { OFFICIAL_MODES, mergeRules } from '../mode/mode-rules';
 import {
   clampWager,
   closenessFromDistance,
+  closenessFromPin,
   maxItemPoints,
   partyPoints,
   scoreItem,
@@ -89,6 +90,18 @@ describe('scoring', () => {
     expect(closenessFromDistance(10, 5)).toBeCloseTo(0.5);
     expect(closenessFromDistance(15, 5)).toBe(0);
     expect(closenessFromDistance(1, 0)).toBe(0);
+  });
+
+  it('a pin earns more the nearer it is, down to zero at the reach', () => {
+    expect(closenessFromPin(0, 3000)).toBe(1);
+    expect(closenessFromPin(25, 3000)).toBe(1);
+    expect(closenessFromPin(3000, 3000)).toBe(0);
+    expect(closenessFromPin(20_000, 3000)).toBe(0);
+    expect(closenessFromPin(500, 3000)).toBeCloseTo(0.706, 3);
+    for (let km = 25; km < 3000; km += 25)
+      expect(closenessFromPin(km + 25, 3000)).toBeLessThan(
+        closenessFromPin(km, 3000),
+      );
   });
 
   it('scores a whole play with streak carry and extras excluded from totals', () => {

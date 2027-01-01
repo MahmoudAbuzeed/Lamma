@@ -12,6 +12,7 @@ import {
   isQuranicCategory,
 } from '../content-policy/content-policy';
 import { quranIndex } from '../content-policy/quran-corpus';
+import { GAME_TAG_PREFIX, gameByKey } from '../games/games';
 import { levelOfContent, type DifficultyLevel } from '../mode/difficulty';
 import { roundDocument, TOPIC_TAG } from '../quiz/bank-draw';
 import { QuizDocument, validateDocumentSemantics } from '../quiz/quiz-document';
@@ -45,7 +46,13 @@ export const BANK_MAX_PICTURE_SHARE = 0.15;
 /** Items a JSON schema check of a bank takes at a time (the schema caps a document at 500). */
 const BANK_SCHEMA_CHUNK = 100;
 
-export type CatalogStatus = 'LAB' | 'CURATOR_PICK' | 'EDITOR_PICK' | 'FEATURED';
+export type CatalogStatus =
+  | 'LAB'
+  | 'CURATOR_PICK'
+  | 'EDITOR_PICK'
+  | 'FEATURED'
+  /** A game's pack (`game`), opened from the games shelf and on no list. */
+  | 'UNLISTED';
 const STATUSES: CatalogStatus[] = [
   'LAB',
   'CURATOR_PICK',
@@ -80,6 +87,11 @@ export interface CatalogQuizFile {
    * play is one round of this many questions (`src/quiz/bank-draw.ts`).
    */
   drawCount?: number;
+  /**
+   * The game this is the pack of (`src/games/games.ts`). It needs `drawCount`
+   * and status UNLISTED, and plays by its game's mode only.
+   */
+  game?: string;
   /** Initial premium flag. Later changes belong to the admin. */
   premium?: boolean;
   /** The media `id` used as the quiz cover. */
@@ -119,6 +131,11 @@ export interface CatalogMedia {
   width?: number;
   height?: number;
   bytes?: Partial<Record<Rendition, number>>;
+  /**
+   * A bank picture whose renditions are in git (`content/media/<assetId>`), so
+   * the seed stores them: one that no upload to the media bucket has brought.
+   */
+  inRepo?: boolean;
 }
 
 /** What `tools/content/fetch-media.ts` writes next to the renditions. */
@@ -240,7 +257,11 @@ function loadEntry(dir: string, slug: string): CatalogEntry {
   const tags = [
     ...new Set([
       ...(file.tags ?? []),
-      ...(file.drawCount != null ? [TOPIC_TAG, PARTY_TAG] : []),
+      ...(file.game
+        ? [`${GAME_TAG_PREFIX}${file.game}`]
+        : file.drawCount != null
+          ? [TOPIC_TAG, PARTY_TAG]
+          : []),
       `${CATALOG_TAG_PREFIX}${slug}`,
     ]),
   ];
@@ -439,7 +460,8 @@ export function catalogProblems(
   if (/[\u0660-\u0669\u06F0-\u06F9]/.test(file.title ?? ''))
     add('write the title with Western digits, as the app does');
   if (!LANGS.includes(file.lang)) add(`unknown lang ${file.lang}`);
-  if (!STATUSES.includes(file.status)) add(`unknown status ${file.status}`);
+  if (!STATUSES.includes(file.status) && !file.game)
+    add(`unknown status ${file.status}`);
   if (file.premium !== undefined && typeof file.premium !== 'boolean')
     add('premium must be true or false');
   if (file.doc?.format !== file.format) add('doc.format differs from format');
@@ -473,6 +495,10 @@ export function catalogProblems(
       add(`media ${m.id} (${m.license}) needs a credit or an author`);
     if (file.drawCount != null) {
       for (const p of bucketRecordProblems(m)) add(`media ${m.id} ${p}`);
+      if (m.inRepo)
+        for (const r of BUCKET_RENDITIONS)
+          if (!existsSync(renditionPath(root, mediaAssetId(slug, file, m), r)))
+            add(`media ${m.id} is missing ${r}.webp`);
       continue;
     }
     const assetId = catalogAssetId(slug, m.id);
@@ -489,7 +515,8 @@ export function catalogProblems(
   if (entry.tags.includes(PARTY_TAG))
     for (const p of partyPackProblems(file.format, doc, file.difficulty))
       add(p);
-  if (file.drawCount != null) for (const p of bankProblems(entry)) add(p);
+  if (file.game) for (const p of gamePackProblems(entry)) add(p);
+  else if (file.drawCount != null) for (const p of bankProblems(entry)) add(p);
   else if ((file.tags ?? []).includes(TOPIC_TAG))
     add(`only a question bank (drawCount) carries the ${TOPIC_TAG} tag`);
   return out;
@@ -626,6 +653,56 @@ export function bankProblems(entry: CatalogEntry): string[] {
         `at most ${BANK_MAX_PICTURE_SHARE * 100}% of a bank's ${level} questions show a picture; it has ${pictured[level]} of ${levels[level]}`,
       );
   // doc.media is built from media.json in its order.
+  (doc.media ?? []).forEach((ref, i) => {
+    if (!shown.has(ref.id))
+      out.push(`media ${media[i]?.id ?? ref.id} is not shown by any question`);
+  });
+  return out;
+}
+
+/**
+ * What keeps a pack from being the one its game deals rounds from: every
+ * question is a picture, shown once, answered the way the game asks for.
+ */
+export function gamePackProblems(entry: CatalogEntry): string[] {
+  const { file, media, doc } = entry;
+  const game = gameByKey(file.game ?? '');
+  if (!game) return [`unknown game ${file.game}`];
+  const out: string[] = [];
+  const items = doc.items ?? [];
+  const n = file.drawCount;
+  if (
+    !Number.isInteger(n) ||
+    n! < BANK_DRAW_RANGE.min ||
+    n! > BANK_DRAW_RANGE.max
+  )
+    out.push(
+      `drawCount must be an integer from ${BANK_DRAW_RANGE.min} to ${BANK_DRAW_RANGE.max}`,
+    );
+  if (file.status !== 'UNLISTED')
+    out.push('a game pack is UNLISTED: it opens from the games shelf');
+  if (file.format !== game.format)
+    out.push(`the pack of ${game.key} must be ${game.format}`);
+  if (items.length < BANK_MIN_POOL)
+    out.push(`a game pack needs at least ${BANK_MIN_POOL} questions`);
+  const input = game.format === 'MAP' ? 'point_map' : 'mcq';
+  const shown = new Map<string, string>();
+  for (const item of items) {
+    if (item.input?.kind !== input)
+      out.push(`item ${item.id}: ${game.key} asks ${input} questions only`);
+    if (item.input?.options?.some((o) => o.mediaId))
+      out.push(`item ${item.id}: the options of a game are words`);
+    if (!item.difficulty) out.push(`item ${item.id} has no difficulty`);
+    if (item.extra) out.push(`item ${item.id}: a game pack has no extras`);
+    const picture = item.prompt?.kind === 'image' && item.prompt.mediaId;
+    if (!picture) {
+      out.push(`item ${item.id} shows no picture`);
+      continue;
+    }
+    const twin = shown.get(picture);
+    if (twin) out.push(`item ${item.id} shows the same picture as ${twin}`);
+    else shown.set(picture, item.id);
+  }
   (doc.media ?? []).forEach((ref, i) => {
     if (!shown.has(ref.id))
       out.push(`media ${media[i]?.id ?? ref.id} is not shown by any question`);

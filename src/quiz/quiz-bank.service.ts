@@ -24,6 +24,8 @@ export interface BankQuiz {
   id: string;
   difficulty: Difficulty;
   drawCount: number;
+  /** A game's pack never runs out: its pool starts again once it has been seen. */
+  endless?: boolean;
 }
 
 export interface BankState extends BankProgress {
@@ -187,13 +189,17 @@ export class QuizBankService {
         select: ROW_SELECT,
       });
       const stored = asSeenMap(row?.seen);
-      const seen = pruneSeen(stored, poolIds);
+      let seen = pruneSeen(stored, poolIds);
       if (row?.drawId && stands(row))
         return state(seen, row.drawId, row.drawItemIds);
 
-      const itemIds = drawFromBank(pool, seen, quiz.drawCount, this.rng, {
-        level,
-      });
+      const draw = () =>
+        drawFromBank(pool, seen, quiz.drawCount, this.rng, { level });
+      let itemIds = draw();
+      if (quiz.endless && itemIds.length < quiz.drawCount) {
+        seen = {};
+        itemIds = draw();
+      }
       const drawId = itemIds.length ? randomUUID() : null;
       // A round dealt from an older version may still be played out: it
       // becomes the previous round, so its play is scored against it.
@@ -294,7 +300,7 @@ export class QuizBankService {
   /** The bank state after a play, read from the document that was played. */
   stateAfter(quiz: BankQuiz, doc: QuizDocument, seen: SeenMap): BankProgress {
     const pool = bankPool(doc, quiz.difficulty);
-    return bankProgress(
+    const progress = bankProgress(
       pool.length,
       pruneSeen(
         seen,
@@ -302,14 +308,21 @@ export class QuizBankService {
       ),
       quiz.drawCount,
     );
+    // The next read deals from the whole pool again.
+    return quiz.endless && progress.roundsLeft === 0
+      ? { ...progress, roundsLeft: 1, finished: false }
+      : progress;
   }
 
-  /** Every bank this player has opened, most recent first. */
+  /** Every topic this player has opened, most recent first; a game's pack is no topic. */
   async progressFor(userId: string) {
     const rows = await this.prisma.quizBankProgress.findMany({
       where: {
         userId,
-        quiz: { drawCount: { not: null }, status: { not: 'REMOVED' } },
+        quiz: {
+          drawCount: { not: null },
+          status: { notIn: ['REMOVED', 'UNLISTED'] },
+        },
       },
       orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
       take: 500,

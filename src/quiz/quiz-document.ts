@@ -14,7 +14,7 @@ import {
   matchTyped,
   normalize,
 } from '../answer-match/normalize';
-import { closenessFromDistance } from '../scoring/scoring';
+import { closenessFromDistance, closenessFromPin } from '../scoring/scoring';
 
 export type InputKind =
   | 'typed'
@@ -440,7 +440,7 @@ export function checkAnswer(
   doc: QuizDocument,
   item: Item,
   payload: AnswerPayload,
-  tolerance: { sliderPct: number; mapKm: number },
+  tolerance: { sliderPct: number; mapKm: number; mapReachKm?: number },
 ): CheckResult {
   const opts = matchOptionsOf(doc);
   const p = payload as Record<string, unknown>;
@@ -510,11 +510,10 @@ export function checkAnswer(
         !inp.correctPoint
       )
         return { isCorrect: false, closeness: 0 };
-      const tol = inp.tolerance?.km ?? tolerance.mapKm;
-      const closeness = closenessFromDistance(
-        haversineKm({ lat: p.lat, lng: p.lng }, inp.correctPoint),
-        tol,
-      );
+      const km = haversineKm({ lat: p.lat, lng: p.lng }, inp.correctPoint);
+      const closeness = tolerance.mapReachKm
+        ? closenessFromPin(km, tolerance.mapReachKm)
+        : closenessFromDistance(km, inp.tolerance?.km ?? tolerance.mapKm);
       return { isCorrect: closeness > 0, closeness };
     }
     default:

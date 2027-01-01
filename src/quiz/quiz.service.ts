@@ -64,6 +64,7 @@ import {
 import { CATEGORY_REF_SELECT } from './quiz-card';
 import { estimateSeconds } from './estimate';
 import { QuizBankService, type BankQuiz } from './quiz-bank.service';
+import { type GameDef, gameOf, playsGame } from '../games/games';
 import { TOPIC_TAG, roundDocument, roundKeys } from './bank-draw';
 import {
   CheckItemDto,
@@ -830,7 +831,11 @@ export class QuizService {
     if (!quiz || quiz.status === 'REMOVED')
       throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     const isOwner = userId !== undefined && quiz.author.id === userId;
-    if (!PUBLIC_STATUSES.includes(quiz.status) && !isOwner) {
+    if (
+      !PUBLIC_STATUSES.includes(quiz.status) &&
+      !isOwner &&
+      !this.openGame(quiz)
+    ) {
       // UNLISTED is also the moderation hide for creators' quizzes: only the AI
       // author's quizzes open through a pack grant.
       const granted =
@@ -846,7 +851,7 @@ export class QuizService {
         locked: false,
         doc: null,
         answerKeys: null,
-        modes: await this.modes.list(quiz.format),
+        modes: await this.modesFor(quiz),
         myBest: null,
         bank: null,
       };
@@ -862,7 +867,7 @@ export class QuizService {
         locked: true,
         doc: null,
         answerKeys: null,
-        modes: await this.modes.list(quiz.format),
+        modes: await this.modesFor(quiz),
         myBest: null,
         preload: [],
         bank: null,
@@ -899,7 +904,7 @@ export class QuizService {
         : Promise.resolve([]);
     if (round && !round.itemIds.length) {
       const [modes, myBest] = await Promise.all([
-        this.modes.list(quiz.format),
+        this.modesFor(quiz),
         myBestOf(),
       ]);
       return {
@@ -917,7 +922,7 @@ export class QuizService {
       round ? roundDocument(full, round.itemIds) : full,
     );
     const [modes, myBest, preload] = await Promise.all([
-      this.modes.list(quiz.format),
+      this.modesFor(quiz),
       myBestOf(),
       this.media.manifestFor(doc),
     ]);
@@ -962,10 +967,40 @@ export class QuizService {
     id: string;
     difficulty: Difficulty;
     drawCount: number | null;
+    status: QuizStatus;
+    tags: string[];
   }): BankQuiz | null {
     return quiz.drawCount
-      ? { id: quiz.id, difficulty: quiz.difficulty, drawCount: quiz.drawCount }
+      ? {
+          id: quiz.id,
+          difficulty: quiz.difficulty,
+          drawCount: quiz.drawCount,
+          ...(gameOf(quiz) && { endless: true }),
+        }
       : null;
+  }
+
+  /** The game a quiz is the pack of, while that game is on. */
+  private openGame(quiz: {
+    drawCount: number | null;
+    status: QuizStatus;
+    tags: string[];
+  }): GameDef | null {
+    const game = gameOf(quiz);
+    return game && this.flags.isExplicitlyEnabled(game.flag) ? game : null;
+  }
+
+  /** The modes a quiz can be played in: a game's pack has its game's only. */
+  private async modesFor(quiz: {
+    format: QuizFormat;
+    drawCount: number | null;
+    status: QuizStatus;
+    tags: string[];
+  }) {
+    const game = this.openGame(quiz);
+    return game
+      ? [await this.modes.getBySlugOrId(game.modeSlug)]
+      : this.modes.list(quiz.format);
   }
 
   // ─── Play ─────────────────────────────────────────────────────────
@@ -991,6 +1026,7 @@ export class QuizService {
         authorId: true,
         drawCount: true,
         isPremium: true,
+        tags: true,
       },
     });
     if (!quiz || quiz.status === 'REMOVED')
@@ -1101,12 +1137,16 @@ export class QuizService {
     if (
       quiz.status === 'UNLISTED' &&
       quiz.authorId !== userId &&
+      !this.openGame(quiz) &&
       !(await this.packGrant(quizId, userId))
     )
       throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
     await this.assertPremiumAccess(quiz, userId);
     const mode = await this.modes.getBySlugOrId(dto.modeId);
-    if (!mode.applicableFormats.includes(quiz.format)) {
+    if (
+      !mode.applicableFormats.includes(quiz.format) ||
+      !playsGame(mode.slug, quiz)
+    ) {
       throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
     }
     const difficulty = dto.difficulty ?? 'MEDIUM';

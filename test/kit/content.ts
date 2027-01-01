@@ -1,11 +1,23 @@
 import { randomBytes } from 'crypto';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'fs';
+import { tmpdir } from 'os';
+import { dirname, join, resolve } from 'path';
 import type { Prisma, PrismaClient } from '@prisma/client';
 import type { Response } from 'supertest';
 import {
   computeAnswerKeys,
   type QuizDocument,
 } from '../../src/quiz/quiz-document';
-import { bucketAssetId, renditionKey } from '../../src/catalog/catalog';
+import { seedCatalog } from '../../prisma/seed-catalog';
+import {
+  bucketAssetId,
+  CATALOG_DIR,
+  CATALOG_MEDIA_DIR,
+  loadCatalog,
+  mediaAssetId,
+  POLICY_KEPT_PATH,
+  renditionKey,
+} from '../../src/catalog/catalog';
 import type { DifficultyLevel } from '../../src/mode/difficulty';
 import { TOPIC_TAG } from '../../src/quiz/bank-draw';
 import type { TestApp } from './app';
@@ -281,6 +293,31 @@ export async function seedBank(
     select: { id: true },
   });
   return { id: quiz.id, version: 1, drawCount, doc };
+}
+
+/** The packs of the games shelf, as the real seed stores them; the test setup seeds no catalogue. */
+export async function seedGamePacks(prisma: PrismaClient): Promise<void> {
+  const from = resolve(__dirname, '../..');
+  const root = mkdtempSync(join(tmpdir(), 'lamma-games-'));
+  const copy = (path: string) => {
+    if (!existsSync(join(from, path))) return;
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    cpSync(join(from, path), join(root, path), { recursive: true });
+  };
+  const log = jest.spyOn(console, 'log').mockImplementation(() => undefined);
+  try {
+    copy(POLICY_KEPT_PATH);
+    for (const e of loadCatalog(from).filter((x) => x.file.game)) {
+      copy(`${CATALOG_DIR}/${e.slug}`);
+      for (const m of e.media)
+        if (m.inRepo)
+          copy(`${CATALOG_MEDIA_DIR}/${mediaAssetId(e.slug, e.file, m)}`);
+    }
+    await seedCatalog(prisma, { root });
+  } finally {
+    log.mockRestore();
+    rmSync(root, { recursive: true, force: true });
+  }
 }
 
 /** Turns the questions of `level` into picture questions, with a READY asset each. */

@@ -58,6 +58,19 @@ export function closenessFromDistance(
   return 1 - (distance - tolerance) / (limit - tolerance);
 }
 
+/** A pin this near is on the spot: a thumb on a globe is no finer. */
+export const MAP_ON_THE_SPOT_KM = 25;
+
+/**
+ * How near a dropped pin is, 0..1. It falls all the way to `reachKm`, fastest
+ * near the place, so of two pins the nearer one always earns more.
+ */
+export function closenessFromPin(km: number, reachKm: number): number {
+  if (km <= MAP_ON_THE_SPOT_KM) return 1;
+  if (km >= reachKm) return 0;
+  return ((reachKm - km) / (reachKm - MAP_ON_THE_SPOT_KM)) ** 2;
+}
+
 /**
  * Jeopardy-style bet: never above the current score, but always at least
  * `min`, so a player at (or below) zero can still climb back.

@@ -1,0 +1,3468 @@
+{
+  "title": "الصورة المستخبية",
+  "description": "صورة متغطية بتبان حتة حتة. قول دي إيه قبل ما تبان كلها.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "miscellaneous",
+  "subcategory": "general-knowledge",
+  "tags": [
+    "صور"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "UNLISTED",
+  "game": "hidden-picture",
+  "drawCount": 10,
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ]
+    },
+    "items": [
+      {
+        "id": "hfb8e1541413",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hfb8e1541413",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hfb8e1541413a",
+              "text": "فهد"
+            },
+            {
+              "id": "hfb8e1541413b",
+              "text": "أسد"
+            },
+            {
+              "id": "hfb8e1541413c",
+              "text": "ديب"
+            },
+            {
+              "id": "hfb8e1541413d",
+              "text": "نمر"
+            }
+          ],
+          "correctOptionId": "hfb8e1541413b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h15bcff05c73",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h15bcff05c73",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h15bcff05c73a",
+              "text": "نمر"
+            },
+            {
+              "id": "h15bcff05c73b",
+              "text": "حمار وحشي"
+            },
+            {
+              "id": "h15bcff05c73c",
+              "text": "أسد"
+            },
+            {
+              "id": "h15bcff05c73d",
+              "text": "فهد"
+            }
+          ],
+          "correctOptionId": "h15bcff05c73a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h44b0be63fa9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h44b0be63fa9",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h44b0be63fa9a",
+              "text": "زرافة"
+            },
+            {
+              "id": "h44b0be63fa9b",
+              "text": "نمر"
+            },
+            {
+              "id": "h44b0be63fa9c",
+              "text": "قطة برية"
+            },
+            {
+              "id": "h44b0be63fa9d",
+              "text": "فهد"
+            }
+          ],
+          "correctOptionId": "h44b0be63fa9d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h25f66d508b2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h25f66d508b2",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h25f66d508b2a",
+              "text": "سيد قشطة"
+            },
+            {
+              "id": "h25f66d508b2b",
+              "text": "فيل"
+            },
+            {
+              "id": "h25f66d508b2c",
+              "text": "خرتيت"
+            },
+            {
+              "id": "h25f66d508b2d",
+              "text": "جاموسة"
+            }
+          ],
+          "correctOptionId": "h25f66d508b2b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hb5faf3c0413",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hb5faf3c0413",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hb5faf3c0413a",
+              "text": "زرافة"
+            },
+            {
+              "id": "hb5faf3c0413b",
+              "text": "نعامة"
+            },
+            {
+              "id": "hb5faf3c0413c",
+              "text": "حمار وحشي"
+            },
+            {
+              "id": "hb5faf3c0413d",
+              "text": "جمل"
+            }
+          ],
+          "correctOptionId": "hb5faf3c0413a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hccc8c88c8ba",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hccc8c88c8ba",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hccc8c88c8baa",
+              "text": "حصان"
+            },
+            {
+              "id": "hccc8c88c8bab",
+              "text": "زرافة"
+            },
+            {
+              "id": "hccc8c88c8bac",
+              "text": "حمار وحشي"
+            },
+            {
+              "id": "hccc8c88c8bad",
+              "text": "نمر"
+            }
+          ],
+          "correctOptionId": "hccc8c88c8bac"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h28285ae4620",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h28285ae4620",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h28285ae4620a",
+              "text": "خرتيت"
+            },
+            {
+              "id": "h28285ae4620b",
+              "text": "فيل"
+            },
+            {
+              "id": "h28285ae4620c",
+              "text": "سيد قشطة"
+            },
+            {
+              "id": "h28285ae4620d",
+              "text": "فظ البحر"
+            }
+          ],
+          "correctOptionId": "h28285ae4620c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "habf25f5ca2e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "habf25f5ca2e",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "habf25f5ca2ea",
+              "text": "خرتيت"
+            },
+            {
+              "id": "habf25f5ca2eb",
+              "text": "جاموسة"
+            },
+            {
+              "id": "habf25f5ca2ec",
+              "text": "فيل"
+            },
+            {
+              "id": "habf25f5ca2ed",
+              "text": "سيد قشطة"
+            }
+          ],
+          "correctOptionId": "habf25f5ca2ea"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hc92fac2a101",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hc92fac2a101",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hc92fac2a101a",
+              "text": "جمل"
+            },
+            {
+              "id": "hc92fac2a101b",
+              "text": "لاما"
+            },
+            {
+              "id": "hc92fac2a101c",
+              "text": "حصان"
+            },
+            {
+              "id": "hc92fac2a101d",
+              "text": "زرافة"
+            }
+          ],
+          "correctOptionId": "hc92fac2a101a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h5808c65e419",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h5808c65e419",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h5808c65e419a",
+              "text": "باندا"
+            },
+            {
+              "id": "h5808c65e419b",
+              "text": "راكون"
+            },
+            {
+              "id": "h5808c65e419c",
+              "text": "كوالا"
+            },
+            {
+              "id": "h5808c65e419d",
+              "text": "كسلان"
+            }
+          ],
+          "correctOptionId": "h5808c65e419c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h03711f00052",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h03711f00052",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h03711f00052a",
+              "text": "كوالا"
+            },
+            {
+              "id": "h03711f00052b",
+              "text": "دب"
+            },
+            {
+              "id": "h03711f00052c",
+              "text": "باندا"
+            },
+            {
+              "id": "h03711f00052d",
+              "text": "بقرة"
+            }
+          ],
+          "correctOptionId": "h03711f00052c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "he082df575f8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "he082df575f8",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "he082df575f8a",
+              "text": "طوقان"
+            },
+            {
+              "id": "he082df575f8b",
+              "text": "بجعة"
+            },
+            {
+              "id": "he082df575f8c",
+              "text": "بطة"
+            },
+            {
+              "id": "he082df575f8d",
+              "text": "بطريق"
+            }
+          ],
+          "correctOptionId": "he082df575f8d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hdfd26ff97dc",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hdfd26ff97dc",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hdfd26ff97dca",
+              "text": "طاووس"
+            },
+            {
+              "id": "hdfd26ff97dcb",
+              "text": "ديك رومي"
+            },
+            {
+              "id": "hdfd26ff97dcc",
+              "text": "نعامة"
+            },
+            {
+              "id": "hdfd26ff97dcd",
+              "text": "فلامنجو"
+            }
+          ],
+          "correctOptionId": "hdfd26ff97dcc"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hab25e0fab59",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hab25e0fab59",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hab25e0fab59a",
+              "text": "فلامنجو"
+            },
+            {
+              "id": "hab25e0fab59b",
+              "text": "بجعة"
+            },
+            {
+              "id": "hab25e0fab59c",
+              "text": "أبو قردان"
+            },
+            {
+              "id": "hab25e0fab59d",
+              "text": "نعامة"
+            }
+          ],
+          "correctOptionId": "hab25e0fab59a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h7ee961e897d",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h7ee961e897d",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h7ee961e897da",
+              "text": "ديك رومي"
+            },
+            {
+              "id": "h7ee961e897db",
+              "text": "نعامة"
+            },
+            {
+              "id": "h7ee961e897dc",
+              "text": "طاووس"
+            },
+            {
+              "id": "h7ee961e897dd",
+              "text": "ببغاء"
+            }
+          ],
+          "correctOptionId": "h7ee961e897dc"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hfe14d685286",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hfe14d685286",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hfe14d685286a",
+              "text": "نسر"
+            },
+            {
+              "id": "hfe14d685286b",
+              "text": "حمامة"
+            },
+            {
+              "id": "hfe14d685286c",
+              "text": "بومة"
+            },
+            {
+              "id": "hfe14d685286d",
+              "text": "ديب قطبي"
+            }
+          ],
+          "correctOptionId": "hfe14d685286c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h7c29826e5a8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h7c29826e5a8",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h7c29826e5a8a",
+              "text": "غراب"
+            },
+            {
+              "id": "h7c29826e5a8b",
+              "text": "صقر"
+            },
+            {
+              "id": "h7c29826e5a8c",
+              "text": "بومة"
+            },
+            {
+              "id": "h7c29826e5a8d",
+              "text": "نسر"
+            }
+          ],
+          "correctOptionId": "h7c29826e5a8d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h4486316a9c3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h4486316a9c3",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h4486316a9c3a",
+              "text": "طوقان"
+            },
+            {
+              "id": "h4486316a9c3b",
+              "text": "ببغاء"
+            },
+            {
+              "id": "h4486316a9c3c",
+              "text": "غراب"
+            },
+            {
+              "id": "h4486316a9c3d",
+              "text": "بطريق"
+            }
+          ],
+          "correctOptionId": "h4486316a9c3a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h23b25f6c4f6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h23b25f6c4f6",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h23b25f6c4f6a",
+              "text": "هدهد"
+            },
+            {
+              "id": "h23b25f6c4f6b",
+              "text": "ببغاء"
+            },
+            {
+              "id": "h23b25f6c4f6c",
+              "text": "طوقان"
+            },
+            {
+              "id": "h23b25f6c4f6d",
+              "text": "عصفور كناريا"
+            }
+          ],
+          "correctOptionId": "h23b25f6c4f6b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h0dbab65c3d6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h0dbab65c3d6",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h0dbab65c3d6a",
+              "text": "عصفور"
+            },
+            {
+              "id": "h0dbab65c3d6b",
+              "text": "طائر طنان"
+            },
+            {
+              "id": "h0dbab65c3d6c",
+              "text": "يعسوب"
+            },
+            {
+              "id": "h0dbab65c3d6d",
+              "text": "هدهد"
+            }
+          ],
+          "correctOptionId": "h0dbab65c3d6b"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "hc70e9592b4c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hc70e9592b4c",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hc70e9592b4ca",
+              "text": "عصفور"
+            },
+            {
+              "id": "hc70e9592b4cb",
+              "text": "نقار الخشب"
+            },
+            {
+              "id": "hc70e9592b4cc",
+              "text": "ديك"
+            },
+            {
+              "id": "hc70e9592b4cd",
+              "text": "هدهد"
+            }
+          ],
+          "correctOptionId": "hc70e9592b4cd"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h38d5aa6778a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h38d5aa6778a",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h38d5aa6778aa",
+              "text": "سحلية"
+            },
+            {
+              "id": "h38d5aa6778ab",
+              "text": "تعبان"
+            },
+            {
+              "id": "h38d5aa6778ac",
+              "text": "تمساح"
+            },
+            {
+              "id": "h38d5aa6778ad",
+              "text": "سلحفاة"
+            }
+          ],
+          "correctOptionId": "h38d5aa6778ac"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h1e74a1834cd",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h1e74a1834cd",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h1e74a1834cda",
+              "text": "سحلية"
+            },
+            {
+              "id": "h1e74a1834cdb",
+              "text": "تمساح صغير"
+            },
+            {
+              "id": "h1e74a1834cdc",
+              "text": "حرباية"
+            },
+            {
+              "id": "h1e74a1834cdd",
+              "text": "ضفدعة"
+            }
+          ],
+          "correctOptionId": "h1e74a1834cdc"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h09e6d003aad",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h09e6d003aad",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h09e6d003aada",
+              "text": "سمكة موسى"
+            },
+            {
+              "id": "h09e6d003aadb",
+              "text": "أخطبوط"
+            },
+            {
+              "id": "h09e6d003aadc",
+              "text": "سلحفاة بحرية"
+            },
+            {
+              "id": "h09e6d003aadd",
+              "text": "فقمة"
+            }
+          ],
+          "correctOptionId": "h09e6d003aadc"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hd25f1ed5404",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hd25f1ed5404",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hd25f1ed5404a",
+              "text": "برص"
+            },
+            {
+              "id": "hd25f1ed5404b",
+              "text": "ضفدعة"
+            },
+            {
+              "id": "hd25f1ed5404c",
+              "text": "حرباية"
+            },
+            {
+              "id": "hd25f1ed5404d",
+              "text": "سحلية"
+            }
+          ],
+          "correctOptionId": "hd25f1ed5404b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hb55b5692dab",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hb55b5692dab",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hb55b5692daba",
+              "text": "سبيط"
+            },
+            {
+              "id": "hb55b5692dabb",
+              "text": "قنديل البحر"
+            },
+            {
+              "id": "hb55b5692dabc",
+              "text": "نجمة البحر"
+            },
+            {
+              "id": "hb55b5692dabd",
+              "text": "أخطبوط"
+            }
+          ],
+          "correctOptionId": "hb55b5692dabd"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hadd790912bb",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hadd790912bb",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hadd790912bba",
+              "text": "قنديل البحر"
+            },
+            {
+              "id": "hadd790912bbb",
+              "text": "شمسية"
+            },
+            {
+              "id": "hadd790912bbc",
+              "text": "عش غراب"
+            },
+            {
+              "id": "hadd790912bbd",
+              "text": "أخطبوط"
+            }
+          ],
+          "correctOptionId": "hadd790912bba"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hc8fa86cdad6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hc8fa86cdad6",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hc8fa86cdad6a",
+              "text": "كابوريا"
+            },
+            {
+              "id": "hc8fa86cdad6b",
+              "text": "صدفة"
+            },
+            {
+              "id": "hc8fa86cdad6c",
+              "text": "نجمة البحر"
+            },
+            {
+              "id": "hc8fa86cdad6d",
+              "text": "أخطبوط"
+            }
+          ],
+          "correctOptionId": "hc8fa86cdad6c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "ha7caf44b500",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ha7caf44b500",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ha7caf44b500a",
+              "text": "تعبان البحر"
+            },
+            {
+              "id": "ha7caf44b500b",
+              "text": "سمكة"
+            },
+            {
+              "id": "ha7caf44b500c",
+              "text": "جمبري"
+            },
+            {
+              "id": "ha7caf44b500d",
+              "text": "حصان البحر"
+            }
+          ],
+          "correctOptionId": "ha7caf44b500d"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "h9ca36284619",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h9ca36284619",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h9ca36284619a",
+              "text": "فقمة"
+            },
+            {
+              "id": "h9ca36284619b",
+              "text": "حوت"
+            },
+            {
+              "id": "h9ca36284619c",
+              "text": "سمكة قرش"
+            },
+            {
+              "id": "h9ca36284619d",
+              "text": "دولفين"
+            }
+          ],
+          "correctOptionId": "h9ca36284619d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hf62bf599e34",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hf62bf599e34",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hf62bf599e34a",
+              "text": "سمكة قرش"
+            },
+            {
+              "id": "hf62bf599e34b",
+              "text": "دولفين"
+            },
+            {
+              "id": "hf62bf599e34c",
+              "text": "حوت"
+            },
+            {
+              "id": "hf62bf599e34d",
+              "text": "سمكة تونة"
+            }
+          ],
+          "correctOptionId": "hf62bf599e34a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h499b3d92c05",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h499b3d92c05",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h499b3d92c05a",
+              "text": "كابوريا"
+            },
+            {
+              "id": "h499b3d92c05b",
+              "text": "استاكوزا"
+            },
+            {
+              "id": "h499b3d92c05c",
+              "text": "جمبري"
+            },
+            {
+              "id": "h499b3d92c05d",
+              "text": "سلحفاة"
+            }
+          ],
+          "correctOptionId": "h499b3d92c05a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h3bf56192a9b",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h3bf56192a9b",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h3bf56192a9ba",
+              "text": "يعسوب"
+            },
+            {
+              "id": "h3bf56192a9bb",
+              "text": "فراشة"
+            },
+            {
+              "id": "h3bf56192a9bc",
+              "text": "نحلة"
+            },
+            {
+              "id": "h3bf56192a9bd",
+              "text": "خفاش"
+            }
+          ],
+          "correctOptionId": "h3bf56192a9bb"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h61063d820ae",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h61063d820ae",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h61063d820aea",
+              "text": "خنفسة سودا"
+            },
+            {
+              "id": "h61063d820aeb",
+              "text": "دعسوقة"
+            },
+            {
+              "id": "h61063d820aec",
+              "text": "نحلة"
+            },
+            {
+              "id": "h61063d820aed",
+              "text": "عنكبوت"
+            }
+          ],
+          "correctOptionId": "h61063d820aeb"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h6742bef2232",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h6742bef2232",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h6742bef2232a",
+              "text": "نحلة"
+            },
+            {
+              "id": "h6742bef2232b",
+              "text": "دبانة"
+            },
+            {
+              "id": "h6742bef2232c",
+              "text": "فراشة"
+            },
+            {
+              "id": "h6742bef2232d",
+              "text": "دبور"
+            }
+          ],
+          "correctOptionId": "h6742bef2232a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h18855164428",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h18855164428",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h18855164428a",
+              "text": "ناموسة"
+            },
+            {
+              "id": "h18855164428b",
+              "text": "جرادة"
+            },
+            {
+              "id": "h18855164428c",
+              "text": "فراشة"
+            },
+            {
+              "id": "h18855164428d",
+              "text": "يعسوب"
+            }
+          ],
+          "correctOptionId": "h18855164428d"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "h32961a89ac6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h32961a89ac6",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h32961a89ac6a",
+              "text": "نملة"
+            },
+            {
+              "id": "h32961a89ac6b",
+              "text": "يعسوب"
+            },
+            {
+              "id": "h32961a89ac6c",
+              "text": "فرس النبي"
+            },
+            {
+              "id": "h32961a89ac6d",
+              "text": "جرادة"
+            }
+          ],
+          "correctOptionId": "h32961a89ac6c"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "h617c6184d48",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h617c6184d48",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h617c6184d48a",
+              "text": "دودة"
+            },
+            {
+              "id": "h617c6184d48b",
+              "text": "سلحفاة"
+            },
+            {
+              "id": "h617c6184d48c",
+              "text": "قوقع"
+            },
+            {
+              "id": "h617c6184d48d",
+              "text": "سحلية"
+            }
+          ],
+          "correctOptionId": "h617c6184d48c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hf40628c8bd6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hf40628c8bd6",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hf40628c8bd6a",
+              "text": "أرنب"
+            },
+            {
+              "id": "hf40628c8bd6b",
+              "text": "نيص"
+            },
+            {
+              "id": "hf40628c8bd6c",
+              "text": "قنفد"
+            },
+            {
+              "id": "hf40628c8bd6d",
+              "text": "فار"
+            }
+          ],
+          "correctOptionId": "hf40628c8bd6c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hee9835e54df",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hee9835e54df",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hee9835e54dfa",
+              "text": "فار"
+            },
+            {
+              "id": "hee9835e54dfb",
+              "text": "أرنب"
+            },
+            {
+              "id": "hee9835e54dfc",
+              "text": "سنجاب"
+            },
+            {
+              "id": "hee9835e54dfd",
+              "text": "نسناس"
+            }
+          ],
+          "correctOptionId": "hee9835e54dfc"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hd3f579ca026",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hd3f579ca026",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hd3f579ca026a",
+              "text": "قطة"
+            },
+            {
+              "id": "hd3f579ca026b",
+              "text": "كلب"
+            },
+            {
+              "id": "hd3f579ca026c",
+              "text": "تعلب"
+            },
+            {
+              "id": "hd3f579ca026d",
+              "text": "ديب"
+            }
+          ],
+          "correctOptionId": "hd3f579ca026c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h5e8b993c0a5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h5e8b993c0a5",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h5e8b993c0a5a",
+              "text": "كلب هاسكي"
+            },
+            {
+              "id": "h5e8b993c0a5b",
+              "text": "ديب"
+            },
+            {
+              "id": "h5e8b993c0a5c",
+              "text": "ضبع"
+            },
+            {
+              "id": "h5e8b993c0a5d",
+              "text": "تعلب"
+            }
+          ],
+          "correctOptionId": "h5e8b993c0a5b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h850380fba04",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h850380fba04",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h850380fba04a",
+              "text": "فنك"
+            },
+            {
+              "id": "h850380fba04b",
+              "text": "تعلب أحمر"
+            },
+            {
+              "id": "h850380fba04c",
+              "text": "ابن آوى"
+            },
+            {
+              "id": "h850380fba04d",
+              "text": "أرنب"
+            }
+          ],
+          "correctOptionId": "h850380fba04a"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "h6faafeb56fc",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h6faafeb56fc",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h6faafeb56fca",
+              "text": "سنجاب"
+            },
+            {
+              "id": "h6faafeb56fcb",
+              "text": "نمس"
+            },
+            {
+              "id": "h6faafeb56fcc",
+              "text": "سرقاط"
+            },
+            {
+              "id": "h6faafeb56fcd",
+              "text": "فار"
+            }
+          ],
+          "correctOptionId": "h6faafeb56fcc"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "h5db399bbaef",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h5db399bbaef",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h5db399bbaefa",
+              "text": "كوالا"
+            },
+            {
+              "id": "h5db399bbaefb",
+              "text": "كسلان"
+            },
+            {
+              "id": "h5db399bbaefc",
+              "text": "دب"
+            },
+            {
+              "id": "h5db399bbaefd",
+              "text": "نسناس"
+            }
+          ],
+          "correctOptionId": "h5db399bbaefb"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "h9e643f6eb91",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h9e643f6eb91",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h9e643f6eb91a",
+              "text": "دب أسود"
+            },
+            {
+              "id": "h9e643f6eb91b",
+              "text": "غوريلا"
+            },
+            {
+              "id": "h9e643f6eb91c",
+              "text": "نسناس"
+            },
+            {
+              "id": "h9e643f6eb91d",
+              "text": "شمبانزي"
+            }
+          ],
+          "correctOptionId": "h9e643f6eb91b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hd54501e78f3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hd54501e78f3",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hd54501e78f3a",
+              "text": "راكون"
+            },
+            {
+              "id": "hd54501e78f3b",
+              "text": "ليمور"
+            },
+            {
+              "id": "hd54501e78f3c",
+              "text": "نسناس"
+            },
+            {
+              "id": "hd54501e78f3d",
+              "text": "قطة"
+            }
+          ],
+          "correctOptionId": "hd54501e78f3b"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "hcdf61e57df3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hcdf61e57df3",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hcdf61e57df3a",
+              "text": "باندا حمرا"
+            },
+            {
+              "id": "hcdf61e57df3b",
+              "text": "ليمور"
+            },
+            {
+              "id": "hcdf61e57df3c",
+              "text": "راكون"
+            },
+            {
+              "id": "hcdf61e57df3d",
+              "text": "تعلب"
+            }
+          ],
+          "correctOptionId": "hcdf61e57df3c"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "h53059fd8e6e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h53059fd8e6e",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h53059fd8e6ea",
+              "text": "باندا حمرا"
+            },
+            {
+              "id": "h53059fd8e6eb",
+              "text": "راكون"
+            },
+            {
+              "id": "h53059fd8e6ec",
+              "text": "سنجاب"
+            },
+            {
+              "id": "h53059fd8e6ed",
+              "text": "تعلب"
+            }
+          ],
+          "correctOptionId": "h53059fd8e6ea"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "hf6fe1ea6b4a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hf6fe1ea6b4a",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hf6fe1ea6b4aa",
+              "text": "فيل صغير"
+            },
+            {
+              "id": "hf6fe1ea6b4ab",
+              "text": "سيد قشطة"
+            },
+            {
+              "id": "hf6fe1ea6b4ac",
+              "text": "فقمة"
+            },
+            {
+              "id": "hf6fe1ea6b4ad",
+              "text": "فظ البحر"
+            }
+          ],
+          "correctOptionId": "hf6fe1ea6b4ad"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "hc26c0a5348b",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hc26c0a5348b",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hc26c0a5348ba",
+              "text": "نورس"
+            },
+            {
+              "id": "hc26c0a5348bb",
+              "text": "بجعة"
+            },
+            {
+              "id": "hc26c0a5348bc",
+              "text": "فلامنجو"
+            },
+            {
+              "id": "hc26c0a5348bd",
+              "text": "بطة"
+            }
+          ],
+          "correctOptionId": "hc26c0a5348bb"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "haed4636d79c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "haed4636d79c",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "haed4636d79ca",
+              "text": "بطة"
+            },
+            {
+              "id": "haed4636d79cb",
+              "text": "ديك رومي"
+            },
+            {
+              "id": "haed4636d79cc",
+              "text": "ديك"
+            },
+            {
+              "id": "haed4636d79cd",
+              "text": "حمامة"
+            }
+          ],
+          "correctOptionId": "haed4636d79cc"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h64a07990815",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h64a07990815",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h64a07990815a",
+              "text": "قرع"
+            },
+            {
+              "id": "h64a07990815b",
+              "text": "كوسة"
+            },
+            {
+              "id": "h64a07990815c",
+              "text": "بطيخ"
+            },
+            {
+              "id": "h64a07990815d",
+              "text": "شمام"
+            }
+          ],
+          "correctOptionId": "h64a07990815c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hb6f0932b166",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hb6f0932b166",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hb6f0932b166a",
+              "text": "تفاح"
+            },
+            {
+              "id": "hb6f0932b166b",
+              "text": "بنجر"
+            },
+            {
+              "id": "hb6f0932b166c",
+              "text": "طماطم"
+            },
+            {
+              "id": "hb6f0932b166d",
+              "text": "رمان"
+            }
+          ],
+          "correctOptionId": "hb6f0932b166d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h504cc98c8f4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h504cc98c8f4",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h504cc98c8f4a",
+              "text": "كمترى"
+            },
+            {
+              "id": "h504cc98c8f4b",
+              "text": "باباظ"
+            },
+            {
+              "id": "h504cc98c8f4c",
+              "text": "خوخ"
+            },
+            {
+              "id": "h504cc98c8f4d",
+              "text": "مانجا"
+            }
+          ],
+          "correctOptionId": "h504cc98c8f4d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hfaf21e9b3fe",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hfaf21e9b3fe",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hfaf21e9b3fea",
+              "text": "صبار"
+            },
+            {
+              "id": "hfaf21e9b3feb",
+              "text": "خرشوف"
+            },
+            {
+              "id": "hfaf21e9b3fec",
+              "text": "أناناس"
+            },
+            {
+              "id": "hfaf21e9b3fed",
+              "text": "قمع الدرة"
+            }
+          ],
+          "correctOptionId": "hfaf21e9b3fec"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h84b9af3805c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h84b9af3805c",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h84b9af3805ca",
+              "text": "كريز"
+            },
+            {
+              "id": "h84b9af3805cb",
+              "text": "فراولة"
+            },
+            {
+              "id": "h84b9af3805cc",
+              "text": "طماطم"
+            },
+            {
+              "id": "h84b9af3805cd",
+              "text": "توت"
+            }
+          ],
+          "correctOptionId": "h84b9af3805cb"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h0cbb7894223",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h0cbb7894223",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h0cbb7894223a",
+              "text": "خيار"
+            },
+            {
+              "id": "h0cbb7894223b",
+              "text": "بامية"
+            },
+            {
+              "id": "h0cbb7894223c",
+              "text": "موز"
+            },
+            {
+              "id": "h0cbb7894223d",
+              "text": "مانجا"
+            }
+          ],
+          "correctOptionId": "h0cbb7894223c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hfdf7af30ec7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hfdf7af30ec7",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hfdf7af30ec7a",
+              "text": "جوافة"
+            },
+            {
+              "id": "hfdf7af30ec7b",
+              "text": "تين"
+            },
+            {
+              "id": "hfdf7af30ec7c",
+              "text": "كمترى"
+            },
+            {
+              "id": "hfdf7af30ec7d",
+              "text": "ليمون"
+            }
+          ],
+          "correctOptionId": "hfdf7af30ec7b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hedfd518f28c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hedfd518f28c",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hedfd518f28ca",
+              "text": "تين"
+            },
+            {
+              "id": "hedfd518f28cb",
+              "text": "جوز هند"
+            },
+            {
+              "id": "hedfd518f28cc",
+              "text": "بطاطس"
+            },
+            {
+              "id": "hedfd518f28cd",
+              "text": "كيوي"
+            }
+          ],
+          "correctOptionId": "hedfd518f28cd"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hf65e6b69a64",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hf65e6b69a64",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hf65e6b69a64a",
+              "text": "تين شوكي"
+            },
+            {
+              "id": "hf65e6b69a64b",
+              "text": "أناناس"
+            },
+            {
+              "id": "hf65e6b69a64c",
+              "text": "دراجون فروت"
+            },
+            {
+              "id": "hf65e6b69a64d",
+              "text": "رمان"
+            }
+          ],
+          "correctOptionId": "hf65e6b69a64c"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "h83e2b18c188",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h83e2b18c188",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h83e2b18c188a",
+              "text": "زتون"
+            },
+            {
+              "id": "h83e2b18c188b",
+              "text": "بتنجان"
+            },
+            {
+              "id": "h83e2b18c188c",
+              "text": "كمترى"
+            },
+            {
+              "id": "h83e2b18c188d",
+              "text": "أفوكادو"
+            }
+          ],
+          "correctOptionId": "h83e2b18c188d"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "hc348b76c810",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hc348b76c810",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hc348b76c810a",
+              "text": "أناناس"
+            },
+            {
+              "id": "hc348b76c810b",
+              "text": "رز"
+            },
+            {
+              "id": "hc348b76c810c",
+              "text": "درة"
+            },
+            {
+              "id": "hc348b76c810d",
+              "text": "قمح"
+            }
+          ],
+          "correctOptionId": "hc348b76c810c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h1cc049497fb",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h1cc049497fb",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h1cc049497fba",
+              "text": "زتون أسود"
+            },
+            {
+              "id": "h1cc049497fbb",
+              "text": "بتنجان"
+            },
+            {
+              "id": "h1cc049497fbc",
+              "text": "برقوق"
+            },
+            {
+              "id": "h1cc049497fbd",
+              "text": "بصل أحمر"
+            }
+          ],
+          "correctOptionId": "h1cc049497fbb"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hd631730dac0",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hd631730dac0",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hd631730dac0a",
+              "text": "أناناس"
+            },
+            {
+              "id": "hd631730dac0b",
+              "text": "خرشوف"
+            },
+            {
+              "id": "hd631730dac0c",
+              "text": "خس"
+            },
+            {
+              "id": "hd631730dac0d",
+              "text": "كرنب"
+            }
+          ],
+          "correctOptionId": "hd631730dac0b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h3649001cfaf",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h3649001cfaf",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h3649001cfafa",
+              "text": "فلفل أخضر"
+            },
+            {
+              "id": "h3649001cfafb",
+              "text": "خيار"
+            },
+            {
+              "id": "h3649001cfafc",
+              "text": "فاصوليا"
+            },
+            {
+              "id": "h3649001cfafd",
+              "text": "بامية"
+            }
+          ],
+          "correctOptionId": "h3649001cfafd"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hf40d447c055",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hf40d447c055",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hf40d447c055a",
+              "text": "زنجبيل"
+            },
+            {
+              "id": "hf40d447c055b",
+              "text": "فجل"
+            },
+            {
+              "id": "hf40d447c055c",
+              "text": "بصل"
+            },
+            {
+              "id": "hf40d447c055d",
+              "text": "توم"
+            }
+          ],
+          "correctOptionId": "hf40d447c055d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hbad33713695",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hbad33713695",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hbad33713695a",
+              "text": "فلفل رومي"
+            },
+            {
+              "id": "hbad33713695b",
+              "text": "تفاح"
+            },
+            {
+              "id": "hbad33713695c",
+              "text": "قرع"
+            },
+            {
+              "id": "hbad33713695d",
+              "text": "طماطم"
+            }
+          ],
+          "correctOptionId": "hbad33713695a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h68f940c71a1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h68f940c71a1",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h68f940c71a1a",
+              "text": "بلح"
+            },
+            {
+              "id": "h68f940c71a1b",
+              "text": "عنب أحمر"
+            },
+            {
+              "id": "h68f940c71a1c",
+              "text": "كريز"
+            },
+            {
+              "id": "h68f940c71a1d",
+              "text": "زتون"
+            }
+          ],
+          "correctOptionId": "h68f940c71a1a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h331e8ed76cc",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h331e8ed76cc",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h331e8ed76cca",
+              "text": "كستنا"
+            },
+            {
+              "id": "h331e8ed76ccb",
+              "text": "عين جمل"
+            },
+            {
+              "id": "h331e8ed76ccc",
+              "text": "لوز"
+            },
+            {
+              "id": "h331e8ed76ccd",
+              "text": "بندق"
+            }
+          ],
+          "correctOptionId": "h331e8ed76ccb"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "haf6cdc9eef1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "haf6cdc9eef1",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "haf6cdc9eef1a",
+              "text": "لوز"
+            },
+            {
+              "id": "haf6cdc9eef1b",
+              "text": "سوداني"
+            },
+            {
+              "id": "haf6cdc9eef1c",
+              "text": "فستق"
+            },
+            {
+              "id": "haf6cdc9eef1d",
+              "text": "بندق"
+            }
+          ],
+          "correctOptionId": "haf6cdc9eef1c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h6b24bdf09ca",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h6b24bdf09ca",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h6b24bdf09caa",
+              "text": "سلطة فواكه"
+            },
+            {
+              "id": "h6b24bdf09cab",
+              "text": "حلويات شرقية"
+            },
+            {
+              "id": "h6b24bdf09cac",
+              "text": "سوشي"
+            },
+            {
+              "id": "h6b24bdf09cad",
+              "text": "محشي"
+            }
+          ],
+          "correctOptionId": "h6b24bdf09cac"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hf9531141973",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hf9531141973",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hf9531141973a",
+              "text": "كنافة"
+            },
+            {
+              "id": "hf9531141973b",
+              "text": "بيتزا"
+            },
+            {
+              "id": "hf9531141973c",
+              "text": "فطير مشلتت"
+            },
+            {
+              "id": "hf9531141973d",
+              "text": "حواوشي"
+            }
+          ],
+          "correctOptionId": "hf9531141973b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h0f6a71b340c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h0f6a71b340c",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h0f6a71b340ca",
+              "text": "بقلاوة"
+            },
+            {
+              "id": "h0f6a71b340cb",
+              "text": "قراقيش"
+            },
+            {
+              "id": "h0f6a71b340cc",
+              "text": "كرواسون"
+            },
+            {
+              "id": "h0f6a71b340cd",
+              "text": "عيش فينو"
+            }
+          ],
+          "correctOptionId": "h0f6a71b340cc"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hedbc2dc3d30",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hedbc2dc3d30",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hedbc2dc3d30a",
+              "text": "سجادة"
+            },
+            {
+              "id": "hedbc2dc3d30b",
+              "text": "سفنج"
+            },
+            {
+              "id": "hedbc2dc3d30c",
+              "text": "وافل"
+            },
+            {
+              "id": "hedbc2dc3d30d",
+              "text": "شمع عسل"
+            }
+          ],
+          "correctOptionId": "hedbc2dc3d30d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h2d929148fdd",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h2d929148fdd",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h2d929148fdda",
+              "text": "عنب"
+            },
+            {
+              "id": "h2d929148fddb",
+              "text": "برقوق"
+            },
+            {
+              "id": "h2d929148fddc",
+              "text": "زتون"
+            },
+            {
+              "id": "h2d929148fddd",
+              "text": "توت"
+            }
+          ],
+          "correctOptionId": "h2d929148fdda"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h9778d6c8438",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h9778d6c8438",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h9778d6c8438a",
+              "text": "كريز"
+            },
+            {
+              "id": "h9778d6c8438b",
+              "text": "فراولة"
+            },
+            {
+              "id": "h9778d6c8438c",
+              "text": "عنب أحمر"
+            },
+            {
+              "id": "h9778d6c8438d",
+              "text": "طماطم شيري"
+            }
+          ],
+          "correctOptionId": "h9778d6c8438a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h74ee03a885d",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h74ee03a885d",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h74ee03a885da",
+              "text": "ليمون"
+            },
+            {
+              "id": "h74ee03a885db",
+              "text": "برتقان"
+            },
+            {
+              "id": "h74ee03a885dc",
+              "text": "جوافة"
+            },
+            {
+              "id": "h74ee03a885dd",
+              "text": "مشمش"
+            }
+          ],
+          "correctOptionId": "h74ee03a885da"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hca111e892b9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hca111e892b9",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hca111e892b9a",
+              "text": "تفاح"
+            },
+            {
+              "id": "hca111e892b9b",
+              "text": "فلفل أحمر"
+            },
+            {
+              "id": "hca111e892b9c",
+              "text": "كريز"
+            },
+            {
+              "id": "hca111e892b9d",
+              "text": "طماطم"
+            }
+          ],
+          "correctOptionId": "hca111e892b9d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h3c0da23a7c7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h3c0da23a7c7",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h3c0da23a7c7a",
+              "text": "فحم"
+            },
+            {
+              "id": "h3c0da23a7c7b",
+              "text": "قرفة"
+            },
+            {
+              "id": "h3c0da23a7c7c",
+              "text": "خشب للمدفأة"
+            },
+            {
+              "id": "h3c0da23a7c7d",
+              "text": "عود بخور"
+            }
+          ],
+          "correctOptionId": "h3c0da23a7c7b"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "ha1f1020c2f1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ha1f1020c2f1",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ha1f1020c2f1a",
+              "text": "كمان"
+            },
+            {
+              "id": "ha1f1020c2f1b",
+              "text": "عود"
+            },
+            {
+              "id": "ha1f1020c2f1c",
+              "text": "جيتار"
+            },
+            {
+              "id": "ha1f1020c2f1d",
+              "text": "ربابة"
+            }
+          ],
+          "correctOptionId": "ha1f1020c2f1b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h0bc50ba4aa3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h0bc50ba4aa3",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h0bc50ba4aa3a",
+              "text": "ساكسفون"
+            },
+            {
+              "id": "h0bc50ba4aa3b",
+              "text": "ناي"
+            },
+            {
+              "id": "h0bc50ba4aa3c",
+              "text": "مزمار"
+            },
+            {
+              "id": "h0bc50ba4aa3d",
+              "text": "ترومبيت"
+            }
+          ],
+          "correctOptionId": "h0bc50ba4aa3a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h43a9797ffe1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h43a9797ffe1",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h43a9797ffe1a",
+              "text": "ساعة رملية"
+            },
+            {
+              "id": "h43a9797ffe1b",
+              "text": "فانوس"
+            },
+            {
+              "id": "h43a9797ffe1c",
+              "text": "ملاحة"
+            },
+            {
+              "id": "h43a9797ffe1d",
+              "text": "فازة"
+            }
+          ],
+          "correctOptionId": "h43a9797ffe1a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hdb6f7f19cff",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hdb6f7f19cff",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hdb6f7f19cffa",
+              "text": "بوصلة"
+            },
+            {
+              "id": "hdb6f7f19cffb",
+              "text": "ساعة جيب"
+            },
+            {
+              "id": "hdb6f7f19cffc",
+              "text": "مراية مكياج"
+            },
+            {
+              "id": "hdb6f7f19cffd",
+              "text": "منبه"
+            }
+          ],
+          "correctOptionId": "hdb6f7f19cffa"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "he9f9dfedd44",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "he9f9dfedd44",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "he9f9dfedd44a",
+              "text": "بولينج"
+            },
+            {
+              "id": "he9f9dfedd44b",
+              "text": "تماثيل"
+            },
+            {
+              "id": "he9f9dfedd44c",
+              "text": "شطرنج"
+            },
+            {
+              "id": "he9f9dfedd44d",
+              "text": "دومينو"
+            }
+          ],
+          "correctOptionId": "he9f9dfedd44c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hfb0dd4311bc",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hfb0dd4311bc",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hfb0dd4311bca",
+              "text": "زهر"
+            },
+            {
+              "id": "hfb0dd4311bcb",
+              "text": "دومينو"
+            },
+            {
+              "id": "hfb0dd4311bcc",
+              "text": "علب هدايا"
+            },
+            {
+              "id": "hfb0dd4311bcd",
+              "text": "مكعب روبيك"
+            }
+          ],
+          "correctOptionId": "hfb0dd4311bca"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h6285000f179",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h6285000f179",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h6285000f179a",
+              "text": "كورة أرضية"
+            },
+            {
+              "id": "h6285000f179b",
+              "text": "بالونة"
+            },
+            {
+              "id": "h6285000f179c",
+              "text": "بطيخة"
+            },
+            {
+              "id": "h6285000f179d",
+              "text": "كورة قدم"
+            }
+          ],
+          "correctOptionId": "h6285000f179a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h855c689937f",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h855c689937f",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h855c689937fa",
+              "text": "مدخنة مصنع"
+            },
+            {
+              "id": "h855c689937fb",
+              "text": "طاحونة هوا"
+            },
+            {
+              "id": "h855c689937fc",
+              "text": "صاروخ"
+            },
+            {
+              "id": "h855c689937fd",
+              "text": "فنار"
+            }
+          ],
+          "correctOptionId": "h855c689937fd"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h90cc6128aa5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h90cc6128aa5",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h90cc6128aa5a",
+              "text": "بالونة عيد ميلاد"
+            },
+            {
+              "id": "h90cc6128aa5b",
+              "text": "منطاد"
+            },
+            {
+              "id": "h90cc6128aa5c",
+              "text": "لمبة"
+            },
+            {
+              "id": "h90cc6128aa5d",
+              "text": "باراشوت"
+            }
+          ],
+          "correctOptionId": "h90cc6128aa5b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hfcb1b8b7f34",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hfcb1b8b7f34",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hfcb1b8b7f34a",
+              "text": "حوت"
+            },
+            {
+              "id": "hfcb1b8b7f34b",
+              "text": "مركب صيد"
+            },
+            {
+              "id": "hfcb1b8b7f34c",
+              "text": "باخرة"
+            },
+            {
+              "id": "hfcb1b8b7f34d",
+              "text": "غواصة"
+            }
+          ],
+          "correctOptionId": "hfcb1b8b7f34d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hf42dbc87188",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hf42dbc87188",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hf42dbc87188a",
+              "text": "ترام"
+            },
+            {
+              "id": "hf42dbc87188b",
+              "text": "مترو"
+            },
+            {
+              "id": "hf42dbc87188c",
+              "text": "قطر بخار"
+            },
+            {
+              "id": "hf42dbc87188d",
+              "text": "جرار زراعي"
+            }
+          ],
+          "correctOptionId": "hf42dbc87188c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h1ac652c39ef",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h1ac652c39ef",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h1ac652c39efa",
+              "text": "موتوسيكل"
+            },
+            {
+              "id": "h1ac652c39efb",
+              "text": "عجلة"
+            },
+            {
+              "id": "h1ac652c39efc",
+              "text": "كرسي متحرك"
+            },
+            {
+              "id": "h1ac652c39efd",
+              "text": "سكوتر"
+            }
+          ],
+          "correctOptionId": "h1ac652c39efb"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hc7d3d2781d6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hc7d3d2781d6",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hc7d3d2781d6a",
+              "text": "برج تليفزيون"
+            },
+            {
+              "id": "hc7d3d2781d6b",
+              "text": "عجلة بسكلتة"
+            },
+            {
+              "id": "hc7d3d2781d6c",
+              "text": "ساقية ملاهي"
+            },
+            {
+              "id": "hc7d3d2781d6d",
+              "text": "كوبري"
+            }
+          ],
+          "correctOptionId": "hc7d3d2781d6c"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "h320079ae989",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h320079ae989",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h320079ae989a",
+              "text": "عروسة المولد"
+            },
+            {
+              "id": "h320079ae989b",
+              "text": "أراجوز"
+            },
+            {
+              "id": "h320079ae989c",
+              "text": "بيض ملون"
+            },
+            {
+              "id": "h320079ae989d",
+              "text": "عروسة روسي"
+            }
+          ],
+          "correctOptionId": "h320079ae989d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hc2067815318",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hc2067815318",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hc2067815318a",
+              "text": "فانوس"
+            },
+            {
+              "id": "hc2067815318b",
+              "text": "أباجورة"
+            },
+            {
+              "id": "hc2067815318c",
+              "text": "شمعة"
+            },
+            {
+              "id": "hc2067815318d",
+              "text": "مبخرة"
+            }
+          ],
+          "correctOptionId": "hc2067815318a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "hc15d91d5baf",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hc15d91d5baf",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hc15d91d5bafa",
+              "text": "تلسكوب"
+            },
+            {
+              "id": "hc15d91d5bafb",
+              "text": "ميكروسكوب"
+            },
+            {
+              "id": "hc15d91d5bafc",
+              "text": "مكنة خياطة"
+            },
+            {
+              "id": "hc15d91d5bafd",
+              "text": "كاميرا"
+            }
+          ],
+          "correctOptionId": "hc15d91d5bafb"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h5d957c78a40",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h5d957c78a40",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h5d957c78a40a",
+              "text": "باراشوت"
+            },
+            {
+              "id": "h5d957c78a40b",
+              "text": "شمسية"
+            },
+            {
+              "id": "h5d957c78a40c",
+              "text": "مروحة"
+            },
+            {
+              "id": "h5d957c78a40d",
+              "text": "خيمة"
+            }
+          ],
+          "correctOptionId": "h5d957c78a40b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h74a12449a2e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h74a12449a2e",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h74a12449a2ea",
+              "text": "طيارة ورق"
+            },
+            {
+              "id": "h74a12449a2eb",
+              "text": "شمسية"
+            },
+            {
+              "id": "h74a12449a2ec",
+              "text": "علم"
+            },
+            {
+              "id": "h74a12449a2ed",
+              "text": "شراع مركب"
+            }
+          ],
+          "correctOptionId": "h74a12449a2ea"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hb158d78db75",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hb158d78db75",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hb158d78db75a",
+              "text": "مروحة"
+            },
+            {
+              "id": "hb158d78db75b",
+              "text": "طاحونة هوا"
+            },
+            {
+              "id": "hb158d78db75c",
+              "text": "برج حمام"
+            },
+            {
+              "id": "hb158d78db75d",
+              "text": "فنار"
+            }
+          ],
+          "correctOptionId": "hb158d78db75b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hb082188878e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hb082188878e",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hb082188878ea",
+              "text": "شمعة"
+            },
+            {
+              "id": "hb082188878eb",
+              "text": "فانوس"
+            },
+            {
+              "id": "hb082188878ec",
+              "text": "لمبة"
+            },
+            {
+              "id": "hb082188878ed",
+              "text": "ولاعة"
+            }
+          ],
+          "correctOptionId": "hb082188878ea"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "he783f0df876",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "he783f0df876",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "he783f0df876a",
+              "text": "طاولة"
+            },
+            {
+              "id": "he783f0df876b",
+              "text": "قانون"
+            },
+            {
+              "id": "he783f0df876c",
+              "text": "عداد خرز"
+            },
+            {
+              "id": "he783f0df876d",
+              "text": "سبحة"
+            }
+          ],
+          "correctOptionId": "he783f0df876c"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "h06f47a9ab81",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h06f47a9ab81",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h06f47a9ab81a",
+              "text": "طيارة ركاب"
+            },
+            {
+              "id": "h06f47a9ab81b",
+              "text": "هليكوبتر"
+            },
+            {
+              "id": "h06f47a9ab81c",
+              "text": "درون"
+            },
+            {
+              "id": "h06f47a9ab81d",
+              "text": "مركب سريع"
+            }
+          ],
+          "correctOptionId": "h06f47a9ab81b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h16bf8894fde",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h16bf8894fde",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h16bf8894fdea",
+              "text": "مركب شراع"
+            },
+            {
+              "id": "h16bf8894fdeb",
+              "text": "فلوكة صيد"
+            },
+            {
+              "id": "h16bf8894fdec",
+              "text": "طيارة ورق"
+            },
+            {
+              "id": "h16bf8894fded",
+              "text": "باخرة"
+            }
+          ],
+          "correctOptionId": "h16bf8894fdea"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "ha2c33426827",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ha2c33426827",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ha2c33426827a",
+              "text": "المشترى"
+            },
+            {
+              "id": "ha2c33426827b",
+              "text": "زحل"
+            },
+            {
+              "id": "ha2c33426827c",
+              "text": "القمر"
+            },
+            {
+              "id": "ha2c33426827d",
+              "text": "طبق طاير"
+            }
+          ],
+          "correctOptionId": "ha2c33426827b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "h5e66ce67eea",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h5e66ce67eea",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h5e66ce67eeaa",
+              "text": "ورد أصفر"
+            },
+            {
+              "id": "h5e66ce67eeab",
+              "text": "أقحوان"
+            },
+            {
+              "id": "h5e66ce67eeac",
+              "text": "حقل قمح"
+            },
+            {
+              "id": "h5e66ce67eead",
+              "text": "عباد الشمس"
+            }
+          ],
+          "correctOptionId": "h5e66ce67eead"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h35bce3dc6c5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h35bce3dc6c5",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h35bce3dc6c5a",
+              "text": "لوتس"
+            },
+            {
+              "id": "h35bce3dc6c5b",
+              "text": "توليب"
+            },
+            {
+              "id": "h35bce3dc6c5c",
+              "text": "قرنفل"
+            },
+            {
+              "id": "h35bce3dc6c5d",
+              "text": "ورد بلدي"
+            }
+          ],
+          "correctOptionId": "h35bce3dc6c5b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hff0f70a69ed",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hff0f70a69ed",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hff0f70a69eda",
+              "text": "قوس قزح"
+            },
+            {
+              "id": "hff0f70a69edb",
+              "text": "برق"
+            },
+            {
+              "id": "hff0f70a69edc",
+              "text": "ألعاب نارية"
+            },
+            {
+              "id": "hff0f70a69edd",
+              "text": "شفق قطبي"
+            }
+          ],
+          "correctOptionId": "hff0f70a69edb"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "ha9ca6de7ecd",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ha9ca6de7ecd",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ha9ca6de7ecda",
+              "text": "شفق قطبي"
+            },
+            {
+              "id": "ha9ca6de7ecdb",
+              "text": "برق"
+            },
+            {
+              "id": "ha9ca6de7ecdc",
+              "text": "ألعاب نارية"
+            },
+            {
+              "id": "ha9ca6de7ecdd",
+              "text": "قوس قزح"
+            }
+          ],
+          "correctOptionId": "ha9ca6de7ecdd"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h5d28bc9313c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h5d28bc9313c",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h5d28bc9313ca",
+              "text": "مركب غرقان"
+            },
+            {
+              "id": "h5d28bc9313cb",
+              "text": "جبل جليد"
+            },
+            {
+              "id": "h5d28bc9313cc",
+              "text": "سحابة"
+            },
+            {
+              "id": "h5d28bc9313cd",
+              "text": "جبل تلج بري"
+            }
+          ],
+          "correctOptionId": "h5d28bc9313cb"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "h8cc354d57cd",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "h8cc354d57cd",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "h8cc354d57cda",
+              "text": "نجمة البحر"
+            },
+            {
+              "id": "h8cc354d57cdb",
+              "text": "شبكة عنكبوت"
+            },
+            {
+              "id": "h8cc354d57cdc",
+              "text": "إزاز مكسور"
+            },
+            {
+              "id": "h8cc354d57cdd",
+              "text": "ندفة تلج"
+            }
+          ],
+          "correctOptionId": "h8cc354d57cdd"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "hb99d8971936",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "hb99d8971936",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "hb99d8971936a",
+              "text": "ياسمين"
+            },
+            {
+              "id": "hb99d8971936b",
+              "text": "توليب"
+            },
+            {
+              "id": "hb99d8971936c",
+              "text": "زهرة اللوتس"
+            },
+            {
+              "id": "hb99d8971936d",
+              "text": "ورد بلدي"
+            }
+          ],
+          "correctOptionId": "hb99d8971936c"
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

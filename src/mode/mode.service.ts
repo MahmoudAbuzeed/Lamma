@@ -110,6 +110,9 @@ export class ModeService {
     const errors = [...schemaErrors, ...comboErrors];
     // Aflam plays no quiz, so no rule set a creator writes can turn it on.
     if (rules.aflam.enabled) errors.push('aflam is an official mode only');
+    // Both belong to a game of the shelf, which explains itself to its players.
+    if (rules.pictureCover || rules.tolerance.mapReachKm)
+      errors.push('pictureCover and mapReachKm are for official modes only');
     // A mode nobody could start is not worth saving.
     if (isTeamPlay(rules) && !this.flags.isExplicitlyEnabled(TEAM_PLAY_FLAG))
       errors.push('captain-answer team modes are not available');

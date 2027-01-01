@@ -27,6 +27,11 @@ import type { FinaleDifficulty } from '../match/match.types';
 import type { DifficultyChoice } from '../mode/difficulty';
 import type { AnswerWay, PartyFlow } from '../mode/mode-rules';
 import { Locale, resolveLocale, t } from '../i18n';
+import {
+  isReactionKind,
+  REACTION_KINDS,
+  REACTION_RATE,
+} from '../room/reactions';
 import { fail, fromError } from './ack';
 import type { Ack } from './ack';
 
@@ -44,6 +49,7 @@ interface SocketData {
   heartbeat?: NodeJS.Timeout;
   bucket: { tokens: number; at: number };
   answerBucket: { tokens: number; at: number };
+  reactionBucket: { tokens: number; at: number };
 }
 
 type GameSocket = Socket<any, any, any, SocketData>;
@@ -177,6 +183,10 @@ export class GameGateway
       client.data.rtt = 0;
       client.data.bucket = { tokens: 20, at: Date.now() };
       client.data.answerBucket = { tokens: 5, at: Date.now() };
+      client.data.reactionBucket = {
+        tokens: REACTION_RATE.burst,
+        at: Date.now(),
+      };
       await client.join(`user:${user.id}`);
       await this.realtime.setPresence(user.id, { status: 'online' });
       client.data.heartbeat = setInterval(
@@ -631,6 +641,49 @@ export class GameGateway
     if (typeof body?.rtt === 'number')
       client.data.rtt = Math.max(0, Math.min(400, body.rtt));
     return { ok: true, t: body?.t ?? null, serverNow: Date.now() };
+  }
+
+  /** Something small thrown at one player (`toUserId`) or at the whole room. */
+  @SubscribeMessage('room:react')
+  async react(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody()
+    body: { roomId?: string; kind?: string; toUserId?: string | null },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    if (
+      !refill(
+        client.data.reactionBucket,
+        REACTION_RATE.perSecond,
+        REACTION_RATE.burst,
+      )
+    )
+      return fail(client.data.locale, 'RATE_LIMITED');
+    const roomId = body?.roomId ?? client.data.roomId;
+    const to = body?.toUserId ?? null;
+    const details = [
+      ...(roomId ? [] : ['roomId required']),
+      ...(isReactionKind(body?.kind)
+        ? []
+        : [`kind must be one of ${REACTION_KINDS.join(', ')}`]),
+      ...(to === null || (typeof to === 'string' && to !== client.data.userId)
+        ? []
+        : ['toUserId must be another player']),
+    ];
+    if (!roomId || !isReactionKind(body?.kind) || details.length)
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, { details });
+    try {
+      const res = await this.rooms.react(
+        client.data.userId,
+        roomId,
+        body.kind,
+        to,
+      );
+      return { ok: true, ...res };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
   }
 
   @SubscribeMessage('media:state')

@@ -52,6 +52,7 @@ import {
   sanitizeDocument,
 } from '../quiz/quiz-document';
 import { PUBLIC_STATUSES } from '../quiz/quiz.service';
+import { gameOf, playsGame } from '../games/games';
 import {
   bankPool,
   drawFromBank,
@@ -720,11 +721,18 @@ export class MatchEngine {
    * still starts.
    */
   private async mayPlayInRoom(
-    quiz: { status: QuizStatus; authorId: string },
+    quiz: {
+      status: QuizStatus;
+      authorId: string;
+      tags: string[];
+      drawCount: number | null;
+    },
     hostUserId: string,
     roomId: string,
   ): Promise<boolean> {
     if (PUBLIC_STATUSES.includes(quiz.status)) return true;
+    const game = gameOf(quiz);
+    if (game) return this.flags.isExplicitlyEnabled(game.flag);
     if (quiz.authorId === hostUserId) return true;
     if (quiz.status !== 'PRIVATE' && quiz.status !== 'REVIEW') return false;
     const member = await this.prisma.roomMember.findFirst({
@@ -842,6 +850,7 @@ export class MatchEngine {
         title: true,
         drawCount: true,
         isPremium: true,
+        tags: true,
       },
     });
     if (
@@ -868,7 +877,11 @@ export class MatchEngine {
     if (!version) throw new NotFoundException(coded('QUIZ_VERSION_MISSING'));
     const doc = version.doc as unknown as QuizDocument;
 
-    if (!mode.applicableFormats.includes(quiz.format))
+    // A game's pack is played by its game's rules, and they by no other pack.
+    if (
+      !mode.applicableFormats.includes(quiz.format) ||
+      !playsGame(mode.slug, quiz)
+    )
       throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
     if (opts.difficulty !== undefined && !isDifficultyChoice(opts.difficulty))
       throw new BadRequestException(

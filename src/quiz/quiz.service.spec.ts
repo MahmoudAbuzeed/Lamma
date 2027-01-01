@@ -558,6 +558,58 @@ describe('QuizService', () => {
       );
     });
 
+    describe('the pack of a game', () => {
+      const pack = {
+        status: 'UNLISTED' as const,
+        drawCount: 10,
+        tags: ['game:where-is-it'],
+      };
+      const on = { flags: { game_where_is_it: true } };
+
+      it('opens for anyone while its game is on, with its own mode only', async () => {
+        const h = harness({ quiz: pack, ...on });
+        const out = await h.service.getPublic('q1', 'player');
+        expect(out.modes.map((m) => m.slug)).toEqual(['where-is-it']);
+        expect(h.modes.list).not.toHaveBeenCalled();
+      });
+
+      it.each([
+        ['its game is off', pack, {}],
+        ['only the tag says so', { ...pack, drawCount: null }, on],
+        ['no game has that key', { ...pack, tags: ['game:chess'] }, on],
+      ])('stays hidden when %s', async (_label, quiz, opts) => {
+        const h = harness({ quiz, ...opts });
+        await expectCode(
+          h.service.getPublic('q1', 'player'),
+          NotFoundException,
+          'QUIZ_NOT_FOUND',
+        );
+      });
+
+      it('is played by its game’s rules and no others', async () => {
+        const play = (modeId: string, opts: object = on) =>
+          harness({
+            quiz: { ...pack, format: 'MAP' },
+            ...opts,
+          }).service.submitPlay('player', 'q1', {
+            version: 1,
+            modeId,
+            answers: [],
+            durationMs: 1000,
+          });
+        await expectCode(
+          play('classic'),
+          BadRequestException,
+          'MODE_NOT_APPLICABLE',
+        );
+        await expectCode(
+          play('where-is-it', {}),
+          NotFoundException,
+          'QUIZ_NOT_FOUND',
+        );
+      });
+    });
+
     it('an unpublished quiz returns a null document', async () => {
       const h = harness({ quiz: { publishedVersion: 0, status: 'LAB' } });
       const out = await h.service.getPublic('q1');

@@ -199,6 +199,38 @@ describe('MatchEngine.start', () => {
     ).resolves.toEqual({ matchId: 'm1' });
   });
 
+  describe('the pack of a game', () => {
+    const pack = {
+      status: 'UNLISTED',
+      drawCount: 10,
+      tags: ['game:hidden-picture'],
+    };
+    const ready = (flags: Record<string, boolean>, slug: string) => {
+      const k = makeEngine({ flags });
+      arrangeStart(k, { quiz: pack, doc: mcqDoc(40) });
+      k.modes.getBySlugOrId.mockResolvedValue({ ...k.modes.mode, slug });
+      return k.engine.start('u1', 'room-1', { quizId: 'quiz-1', modeId: slug });
+    };
+
+    it('starts in a room while its game is on', async () => {
+      await expect(
+        ready({ game_hidden_picture: true }, 'hidden-picture'),
+      ).resolves.toEqual({ matchId: 'm1' });
+    });
+
+    it('is hidden while its game is off', async () => {
+      await expect(ready({}, 'hidden-picture')).rejects.toMatchObject(
+        codeOf('QUIZ_NOT_FOUND'),
+      );
+    });
+
+    it('is not played by the rules of a quiz', async () => {
+      await expect(
+        ready({ game_hidden_picture: true }, 'classic'),
+      ).rejects.toMatchObject(codeOf('MODE_NOT_APPLICABLE'));
+    });
+  });
+
   it('fails when the published version row is missing', async () => {
     const k = makeEngine();
     arrangeStart(k, { doc: null });

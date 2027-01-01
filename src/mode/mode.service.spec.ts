@@ -60,6 +60,8 @@ describe('ModeService', () => {
             'live-5',
             'showdown',
             'teams',
+            'where-is-it',
+            'hidden-picture',
           ],
         },
       },
@@ -219,6 +221,26 @@ describe('ModeService', () => {
         expect(body.errors).toContain(
           'bingo applies to CLICKABLE quizzes only',
         );
+      }
+    });
+
+    it.each([
+      ['a cover over the picture', { pictureCover: 'tiles' }],
+      ['a reach for the pin', { tolerance: { mapReachKm: 3000 } }],
+    ])('keeps %s for the games', (_label, rules) => {
+      const { service } = setup();
+      try {
+        service.buildRules(rules, ['MULTIPLE_CHOICE'] as never);
+        throw new Error('expected a rejection');
+      } catch (e) {
+        const res = (e as BadRequestException).getResponse() as {
+          code: string;
+          errors: string[];
+        };
+        expect(res.code).toBe('INVALID_MODE');
+        expect(res.errors).toEqual([
+          'pictureCover and mapReachKm are for official modes only',
+        ]);
       }
     });
 

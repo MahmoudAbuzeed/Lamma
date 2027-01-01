@@ -6,6 +6,7 @@ import {
 } from '../src/catalog/bank-ownership';
 import {
   attributionOf,
+  BUCKET_RENDITIONS,
   CATALOG_RENDITIONS,
   CATALOG_TAG_PREFIX,
   CatalogEntry,
@@ -24,6 +25,7 @@ import {
   stableJson,
 } from '../src/catalog/catalog-publish';
 import { chooseSeedEntry } from '../src/catalog/question-edits';
+import { GAMES, gameByKey } from '../src/games/games';
 import { StorageDriver, storageFromSettings } from '../src/media/storage';
 import { computeAnswerKeys } from '../src/quiz/quiz-document';
 import { catalogCheck } from './catalog-check';
@@ -70,13 +72,15 @@ export async function seedCatalog(
 
   const storage = storageFromSettings((key) => process.env[key]);
   if (storage) await storage.init();
-  const [categories, classic] = await Promise.all([
+  const [categories, modes] = await Promise.all([
     prisma.category.findMany({ include: { subcategories: true } }),
-    prisma.mode.findUnique({
-      where: { slug: 'classic' },
-      select: { id: true },
+    prisma.mode.findMany({
+      where: { slug: { in: ['classic', ...GAMES.map((g) => g.modeSlug)] } },
+      select: { id: true, slug: true },
     }),
   ]);
+  const modeId = (slug: string) =>
+    modes.find((m) => m.slug === slug)?.id ?? null;
 
   const { kept, check } = catalogCheck(root);
 
@@ -117,13 +121,15 @@ export async function seedCatalog(
         return 'skipped' as const;
       }
       const { entry } = choice;
-      if (bank) await seedBucketMedia(tx, entry, author.id);
+      if (bank) await seedBucketMedia(tx, entry, author.id, { storage, root });
       else if (storage) await seedMedia(tx, storage, root, entry, author.id);
       return seedQuiz(tx, entry, {
         authorId: author.id,
         categoryId: category?.id ?? null,
         subcategoryId: subcategory?.id ?? null,
-        defaultModeId: classic?.id ?? null,
+        defaultModeId: modeId(
+          gameByKey(file.file.game ?? '')?.modeSlug ?? 'classic',
+        ),
       });
     }, CATALOG_TX);
     if (result === 'skipped') skipped += 1;
@@ -183,15 +189,28 @@ async function seedMedia(
 /**
  * A bank's pictures: their files are put in the bucket by
  * `npm run content:media upload`, so the seed only writes their rows and
- * never touches storage (thousands of HEAD requests on every container start).
+ * never touches storage (thousands of HEAD requests on every container start),
+ * but for the few kept in git (`inRepo`).
  */
 async function seedBucketMedia(
   prisma: Db,
   entry: CatalogEntry,
   ownerId: string,
+  files: { storage: StorageDriver | null; root: string },
 ): Promise<void> {
   for (const m of entry.media) {
     const id = mediaAssetId(entry.slug, entry.file, m);
+    if (m.inRepo && files.storage)
+      for (const r of BUCKET_RENDITIONS) {
+        const key = renditionKey(id, r);
+        const stored = await files.storage.head(key);
+        if (stored?.size !== m.bytes?.[r])
+          await files.storage.put(
+            key,
+            readFileSync(renditionPath(files.root, id, r)),
+            'image/webp',
+          );
+      }
     const data = {
       ownerId,
       kind: 'IMAGE' as const,

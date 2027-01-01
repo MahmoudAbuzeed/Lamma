@@ -3,6 +3,34 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.43.0 (2027-01-01)
+A shelf of games, the first two games on it, and things to throw in a room. An app on 0.42
+keeps working: it never asks for the shelf, and every other change is an optional field or an
+event it ignores.
+
+- **Games shelf.** `GET /games` (public) → `{ games: [{ key, mode: { id, slug }, quizId,
+  roundSize, solo, room }] }`, the games that are on, in the order to show them. A client shows
+  the keys it knows and skips the rest. Each game has a flag of its own (`game_where_is_it`,
+  `game_hidden_picture`), off unless explicitly `true`; with it off the card, the pack and its
+  plays are gone (404 `QUIZ_NOT_FOUND`).
+- **A game's pack** is a question bank that is on no list of quizzes, and its mode is on no list
+  of modes: `GET /quizzes/{quizId}` names that one mode, and a play or a room start that pairs
+  either with anything else is 400 `MODE_NOT_APPLICABLE`. It never finishes (`bank.finished` is
+  always false: the pool starts again once it has been seen), and it is not in
+  `GET /me/bank-progress`.
+- **`where-is-it`** (MAP, `point_map` items over a photo): a pin scores by how near it is.
+  `rules.tolerance.mapReachKm`: closeness is 1 within 25 km, then
+  `((mapReachKm - km) / (mapReachKm - 25))^2`, and 0 from `mapReachKm` on; `tolerance.km` and
+  `mapKm` are not read. Speed and streaks add nothing. The place's name is the `explanation`.
+- **`hidden-picture`** (MULTIPLE_CHOICE over a photo): `rules.pictureCover: "tiles"` asks the
+  client to cover the picture and lift the tiles evenly over the question's time. The speed
+  score does the rest (`minFraction` 0.1).
+- Both rules are for official modes: a user-made mode that sets one is 400 `INVALID_MODE`.
+- **Reactions.** `room:react { roomId?, kind, toUserId? }` → `{ sent }` and the event
+  `room:reaction { userId, toUserId, kind, serverNow }`, with `kind` one of `tomato`, `heart`,
+  `laugh`, `zaghrouta`. The host turns them off with `settings.reactions` (default true); the
+  flag `reactions` is off unless explicitly `true`. New error code `REACTIONS_OFF`.
+
 ## 0.42.0 (2026-12-24)
 Speed on every quiz of questions, and Teams for the apps that can play it. No field, route or
 event changed: an app on 0.41 keeps working.

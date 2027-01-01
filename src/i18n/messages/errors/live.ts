@@ -77,6 +77,11 @@ export const liveErrors = defineMessages({
     ar: 'هناك مباراة جارية بالفعل.',
     en: 'A match is already running.',
   },
+  REACTIONS_OFF: {
+    'ar-EG': 'صاحب الروم قافل الرمي دلوقتي.',
+    ar: 'أوقف صاحب الغرفة التفاعلات الآن.',
+    en: 'Reactions are off in this room.',
+  },
   NO_PLAYERS: {
     'ar-EG': 'مفيش لاعيبة متصلين.',
     ar: 'لا يوجد لاعبون متصلون.',

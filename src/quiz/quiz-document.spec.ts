@@ -1052,6 +1052,33 @@ describe('revealFor', () => {
   });
 });
 
+describe('a pin scored by how near it is', () => {
+  const q = item('point_map', {
+    input: {
+      kind: 'point_map',
+      correctPoint: { lat: 30, lng: 31 },
+      tolerance: { km: 1 },
+    },
+  });
+  const d = doc('MAP', [q]);
+  const pin = (lat: number, lng: number) =>
+    checkAnswer(
+      d,
+      q,
+      { lat, lng },
+      { sliderPct: 5, mapKm: 1, mapReachKm: 3000 },
+    );
+
+  it('takes the reach of the mode over any tolerance', () => {
+    expect(pin(30, 31)).toMatchObject({ isCorrect: true, closeness: 1 });
+    const near = pin(33, 35);
+    const far = pin(45, 20);
+    expect(near.isCorrect && far.isCorrect).toBe(true);
+    expect(near.closeness).toBeGreaterThan(far.closeness);
+    expect(pin(-33, 151)).toMatchObject({ isCorrect: false, closeness: 0 });
+  });
+});
+
 describe('helpers', () => {
   it('matchOptionsOf overlays typedMatching on the defaults', () => {
     const d = doc('CLASSIC', []);

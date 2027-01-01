@@ -96,6 +96,7 @@ function setup() {
     ),
     leave: jest.fn().mockResolvedValue({ left: true }),
     updateSettings: jest.fn().mockResolvedValue({ lang: 'en' }),
+    react: jest.fn().mockResolvedValue({ sent: true }),
     kick: jest.fn().mockResolvedValue(undefined),
     promote: jest.fn().mockResolvedValue({ role: 'PLAYER' }),
     currentMatchId: jest.fn().mockResolvedValue(null),
@@ -527,6 +528,59 @@ describe('GameGateway rate limits', () => {
     clock.mockReturnValue(now + 200);
     expect((await k.gw.answer(s as any, dto)).ok).toBe(true);
     expect(k.engine.answer).toHaveBeenCalledTimes(4);
+  });
+});
+
+describe('GameGateway room:react', () => {
+  it('throws at a player or at the room the socket is in', async () => {
+    const k = setup();
+    const s = await connect(k);
+    s.data.roomId = 'room-1';
+    expect(
+      await k.gw.react(s as any, { kind: 'tomato', toUserId: 'u2' }),
+    ).toEqual({ ok: true, sent: true });
+    expect(k.rooms.react).toHaveBeenLastCalledWith(
+      'u1',
+      'room-1',
+      'tomato',
+      'u2',
+    );
+    await k.gw.react(s as any, { roomId: 'room-1', kind: 'heart' });
+    expect(k.rooms.react).toHaveBeenLastCalledWith(
+      'u1',
+      'room-1',
+      'heart',
+      null,
+    );
+  });
+
+  it('refuses an unknown kind, no room, and throwing at yourself', async () => {
+    const k = setup();
+    const s = await connect(k);
+    for (const body of [
+      { roomId: 'r', kind: 'brick' },
+      { kind: 'heart' },
+      { roomId: 'r', kind: 'heart', toUserId: 'u1' },
+      { roomId: 'r', kind: 'heart', toUserId: 7 },
+    ])
+      expect(errCode(await k.gw.react(s as any, body as any))).toBe(
+        'BAD_REQUEST',
+      );
+    expect(k.rooms.react).not.toHaveBeenCalled();
+  });
+
+  it('allows six at once, then two a second', async () => {
+    const now = 1_700_000_000_000;
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(now);
+    const k = setup();
+    const s = await connect(k);
+    const body = { roomId: 'r', kind: 'laugh' };
+    for (let i = 0; i < 6; i++)
+      expect((await k.gw.react(s as any, body)).ok).toBe(true);
+    expect(errCode(await k.gw.react(s as any, body))).toBe('RATE_LIMITED');
+    clock.mockReturnValue(now + 500);
+    expect((await k.gw.react(s as any, body)).ok).toBe(true);
+    expect(errCode(await k.gw.react(s as any, body))).toBe('RATE_LIMITED');
   });
 });
 

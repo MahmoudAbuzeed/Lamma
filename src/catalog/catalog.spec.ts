@@ -9,6 +9,7 @@ import { assertUniqueBankOwners, catalogBankOwners } from './bank-ownership';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
+import { GAMES } from '../games/games';
 import { bankPool, drawFromBank } from '../quiz/bank-draw';
 import {
   attributionOf,
@@ -632,6 +633,90 @@ describe('a question bank in the catalogue', () => {
     ).toEqual(['topic: item q0: a question bank asks mcq questions only']);
   });
 
+  describe('the pack of a game', () => {
+    const photo = (id: string, over: object = {}) => ({
+      id,
+      prompt: { kind: 'image', mediaId: id },
+      input: { kind: 'point_map', correctPoint: { lat: 30, lng: 31 } },
+      difficulty: 'EASY',
+      ...over,
+    });
+    const record = (id: string) => ({
+      id,
+      commons: `File:${id}.jpg`,
+      source: `https://commons.wikimedia.org/wiki/File:${id}.jpg`,
+      page: `https://commons.wikimedia.org/wiki/File:${id}.jpg`,
+      license: 'CC0',
+      author: 'Someone',
+      credit: 'Someone, CC0, Wikimedia Commons',
+      alt: id,
+      version: '2020-01-01T00:00:00Z',
+      sha1: '1d87821be0129d9bda864c3e309986febd552ac9',
+      width: 800,
+      height: 600,
+      bytes: { 800: 1000, thumb: 100 },
+    });
+    const ids = Array.from({ length: 40 }, (_, i) => `g${i}`);
+    const game = (items: object[], over: object = {}) => ({
+      ...bank({ game: 'where-is-it', status: 'UNLISTED', format: 'MAP' }),
+      doc: {
+        version: 1,
+        format: 'MAP',
+        settings: { defaultInput: 'point_map', allowedInputs: ['point_map'] },
+        mapAssetId: 'map-world',
+        regions: [],
+        items,
+      },
+      ...over,
+    });
+    const problems = (items: object[], over: object = {}) =>
+      problemsOf(game(items, over), ids.map(record));
+
+    it('seeds cleanly, tagged as the game and not as a topic', () => {
+      expect(problems(ids.map((id) => photo(id)))).toEqual([]);
+      expect(loadCatalog(root)[0].tags).toEqual([
+        'game:where-is-it',
+        'catalog:topic',
+      ]);
+    });
+
+    it('is never listed and belongs to a game we have', () => {
+      const items = ids.map((id) => photo(id));
+      expect(problems(items, { status: 'LAB' })).toEqual([
+        'topic: a game pack is UNLISTED: it opens from the games shelf',
+      ]);
+      expect(problems(items, { game: 'chess' })).toEqual([
+        'topic: unknown game chess',
+      ]);
+    });
+
+    it('shows a picture of its own in every question, asked its game’s way', () => {
+      const items: object[] = ids.map((id) => photo(id));
+      items[1] = photo('g1', { prompt: { kind: 'image', mediaId: 'g0' } });
+      items[2] = photo('g2', { difficulty: undefined });
+      expect(problems(items)).toEqual(
+        expect.arrayContaining([
+          'topic: item g1 shows the same picture as g0',
+          'topic: item g2 has no difficulty',
+          'topic: media g1 is not shown by any question',
+        ]),
+      );
+    });
+
+    it('needs the files of a picture that only git has', () => {
+      const media = ids.map(record);
+      expect(
+        problemsOf(game(ids.map((id) => photo(id))), [
+          { ...media[0], inRepo: true },
+          ...media.slice(1),
+        ]),
+      ).toEqual([
+        'topic: media g0 is missing 800.webp',
+        'topic: media g0 is missing thumb.webp',
+      ]);
+    });
+  });
+
   it('has no bonus questions', () => {
     const withExtra = pool(40);
     withExtra[5] = mcq('q5', 'HARD', { extra: true });
@@ -831,13 +916,25 @@ describe('the launch catalogue in content/catalog', () => {
     // A round is ten questions and a player meets a question three times at
     // most: 300 questions are thirty rounds before anything repeats.
     const topics = entries.filter(
-      (e) => e.file.drawCount != null && !e.file.premium,
+      (e) => e.file.drawCount != null && !e.file.premium && !e.file.game,
     );
     const thin = topics
       .filter((e) => e.doc.items.length < 300)
       .map((e) => `${e.slug}: ${e.doc.items.length}`);
     expect(thin).toEqual([]);
     expect(topics.length).toBeGreaterThanOrEqual(50);
+  });
+
+  it('has one pack for every game that plays one, big enough for ten rounds', () => {
+    const packs = entries.filter((e) => e.file.game);
+    expect(packs.map((e) => e.file.game).sort()).toEqual(
+      GAMES.map((g) => g.key).sort(),
+    );
+    for (const e of packs) {
+      expect(e.doc.items.length).toBeGreaterThanOrEqual(100);
+      expect(e.tags).not.toContain('topic');
+      expect(e.tags).not.toContain('party');
+    }
   });
 
   it('plays every premium pack a round at a time, new questions first', () => {

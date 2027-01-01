@@ -207,6 +207,44 @@ describe('QuizBankService', () => {
     });
   });
 
+  describe('a game pack', () => {
+    const GAME: BankQuiz = { ...QUIZ, endless: true };
+    const seenOut = (n = 40): SeenMap =>
+      Object.fromEntries(
+        Array.from({ length: n }, (_, i) => [`q${i}`, BANK_MAX_VIEWS]),
+      );
+
+    it('starts its pool again once every question has been seen', async () => {
+      const h = harness({ seen: seenOut() });
+      const round = await h.service.openRound('u1', GAME, 1, docOf(40));
+      expect(round.itemIds).toHaveLength(10);
+      expect(round.bank).toMatchObject({ seen: 0, finished: false });
+      expect(h.row()!.seen).toEqual({});
+      const again = await h.service.openRound('u1', GAME, 1, docOf(40));
+      expect(again.itemIds).toEqual(round.itemIds);
+    });
+
+    it('starts again rather than deal a round too short', async () => {
+      const seen = seenOut();
+      for (const i of [0, 1, 2]) delete seen[`q${i}`];
+      const h = harness({ seen });
+      const round = await h.service.openRound('u1', GAME, 1, docOf(40));
+      expect(round.itemIds).toHaveLength(10);
+    });
+
+    it('is never finished after a play', () => {
+      const { service } = harness();
+      expect(service.stateAfter(QUIZ, docOf(40), seenOut())).toMatchObject({
+        finished: true,
+        roundsLeft: 0,
+      });
+      expect(service.stateAfter(GAME, docOf(40), seenOut())).toMatchObject({
+        finished: false,
+        roundsLeft: 1,
+      });
+    });
+  });
+
   describe('resolvePlay', () => {
     const state = {
       drawId: 'open',
@@ -390,7 +428,11 @@ describe('QuizBankService', () => {
         expect.objectContaining({
           where: {
             userId: 'u1',
-            quiz: { drawCount: { not: null }, status: { not: 'REMOVED' } },
+            quiz: {
+              drawCount: { not: null },
+              // A hidden bank is a game's pack, which is no topic.
+              status: { notIn: ['REMOVED', 'UNLISTED'] },
+            },
           },
         }),
       );

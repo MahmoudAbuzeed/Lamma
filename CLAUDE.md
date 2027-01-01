@@ -144,6 +144,15 @@ site/           the landing page's static files and the emails' pictures (site/m
   `QuizService.assertPremiumAccess` (a room asks its host's plan, `RoomService.hostHasPremiumPacks`);
   anything new that picks a quiz for a player (as Daily, random, AI packs and Showdown do) adds
   `NOT "isPremium"`; every card select carries `isPremium`.
+- **Games shelf.** `src/games/games.ts` is the one list of games: a key, a mode of its own, a flag
+  read with `isExplicitlyEnabled`, and the pack tagged `game:<key>` (`game` in its `quiz.json`). A
+  game's mode and pack are on no list (`UNLISTED_MODE_SLUGS`, status `UNLISTED`), play only with each
+  other (`MODE_NOT_APPLICABLE` otherwise), and the pool never finishes. Anything new that lists or
+  picks modes or quizzes must leave them out. Its pictures are kept in git (`inRepo: true`,
+  `content/media/<assetId>`), and the seed puts them in the bucket.
+- **Reactions.** `room:react` (`src/room/reactions.ts`) reaches everyone in the room through a limit
+  of its own and is stored nowhere; the host's `settings.reactions` and the `reactions` flag both
+  have to be on.
 - **Feature flags.** `isEnabled(key)` treats a missing flag as on; anything that charges money or
   calls a paid provider uses `isExplicitlyEnabled` (fail-closed). Flags cache for 30 s per task.
 - **Payments.** A store event is applied once: by the provider's event id, and a purchase by its

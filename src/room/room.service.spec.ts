@@ -1530,6 +1530,78 @@ describe('RoomService', () => {
     });
   });
 
+  describe('reactions', () => {
+    beforeEach(() => {
+      flags.isExplicitlyEnabled.mockImplementation(
+        (k: string) => k === 'reactions',
+      );
+    });
+
+    const inRoom = (ids: string[], over: Record<string, unknown> = {}) =>
+      prisma.room.findUnique.mockResolvedValue({
+        status: 'OPEN',
+        settings: {},
+        members: ids.map((userId) => ({ userId })),
+        ...over,
+      });
+
+    it('goes to the room with who threw it and at whom', async () => {
+      inRoom(['u1', 'u2']);
+      expect(await svc.react('u1', ROOM, 'tomato', 'u2')).toEqual({
+        sent: true,
+      });
+      expect(realtime.events('room:reaction')[0].payload).toEqual({
+        userId: 'u1',
+        toUserId: 'u2',
+        kind: 'tomato',
+        serverNow: expect.any(Number),
+      });
+      inRoom(['u1']);
+      await svc.react('u1', ROOM, 'heart', null);
+      expect(realtime.events('room:reaction')[1].payload).toMatchObject({
+        toUserId: null,
+        kind: 'heart',
+      });
+    });
+
+    it('is refused when the host or the switch turned it off', async () => {
+      inRoom(['u1'], { settings: { reactions: false } });
+      await expect(svc.react('u1', ROOM, 'laugh', null)).rejects.toMatchObject({
+        response: { code: 'REACTIONS_OFF' },
+      });
+      inRoom(['u1']);
+      flags.isExplicitlyEnabled.mockReturnValue(false);
+      await expect(svc.react('u1', ROOM, 'laugh', null)).rejects.toMatchObject({
+        response: { code: 'REACTIONS_OFF' },
+      });
+      expect(realtime.events('room:reaction')).toHaveLength(0);
+    });
+
+    it('is for members only, and not in a closed room', async () => {
+      inRoom(['u2']);
+      await expect(svc.react('u1', ROOM, 'heart', 'u2')).rejects.toMatchObject({
+        response: { code: 'ROOM_UNAVAILABLE' },
+      });
+      inRoom(['u1'], { status: 'CLOSED' });
+      await expect(svc.react('u1', ROOM, 'heart', null)).rejects.toMatchObject({
+        response: { code: 'ROOM_NOT_FOUND' },
+      });
+    });
+
+    it('reaches neither someone who left nor someone blocked, without saying why', async () => {
+      inRoom(['u1']);
+      expect(await svc.react('u1', ROOM, 'tomato', 'u2')).toEqual({
+        sent: false,
+      });
+      inRoom(['u1', 'u2']);
+      prisma.friendship.findFirst.mockResolvedValue({ id: 'f1' });
+      expect(await svc.react('u1', ROOM, 'tomato', 'u2')).toEqual({
+        sent: false,
+      });
+      expect(realtime.events('room:reaction')).toHaveLength(0);
+    });
+  });
+
   describe('live keys', () => {
     it('setCurrentMatch stores with a TTL and clears with null', async () => {
       await svc.setCurrentMatch(ROOM, 'm-1');

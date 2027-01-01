@@ -1,0 +1,2494 @@
+{
+  "title": "فين ده؟",
+  "description": "شوف الصورة وحط الدبوس على مكانها في الكورة الأرضية.",
+  "lang": "ar-EG",
+  "format": "MAP",
+  "category": "geography",
+  "subcategory": "world",
+  "tags": [
+    "صور",
+    "خرايط"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "UNLISTED",
+  "game": "where-is-it",
+  "drawCount": 10,
+  "doc": {
+    "version": 1,
+    "format": "MAP",
+    "settings": {
+      "defaultInput": "point_map",
+      "allowedInputs": [
+        "point_map"
+      ]
+    },
+    "mapAssetId": "map-world",
+    "regions": [],
+    "items": [
+      {
+        "id": "w86d67887921",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w86d67887921"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 52.9361,
+            "lng": -9.4708
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "منحدرات موهر، أيرلندا"
+      },
+      {
+        "id": "w32f1ad2eaa3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w32f1ad2eaa3"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 35.6814,
+            "lng": 10.1039
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جامع عقبة بن نافع، القيروان، تونس"
+      },
+      {
+        "id": "w3f5b80d2dab",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w3f5b80d2dab"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -7.9431,
+            "lng": 112.9539
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "بركان برومو، إندونيسيا"
+      },
+      {
+        "id": "w43ac12a4dee",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w43ac12a4dee"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 37.8789,
+            "lng": -4.7793
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جامع قرطبة، إسبانيا"
+      },
+      {
+        "id": "wce9e8bc1e7a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wce9e8bc1e7a"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 41.0847,
+            "lng": 29.0561
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "قلعة روملي حصار، إسطنبول، تركيا"
+      },
+      {
+        "id": "wf69265cb962",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wf69265cb962"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 25.0336,
+            "lng": 121.5647
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "برج تايبيه 101، تايوان"
+      },
+      {
+        "id": "wfb5c2d4b643",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wfb5c2d4b643"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 5.9701,
+            "lng": -62.5362
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شلالات آنجل، فنزويلا"
+      },
+      {
+        "id": "w3a77a3666c1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w3a77a3666c1"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 38.8897,
+            "lng": -77.0092
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "مبنى الكابيتول، واشنطن، أمريكا"
+      },
+      {
+        "id": "wcd247892a02",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wcd247892a02"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 44.8804,
+            "lng": 15.616
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "بحيرات بليتفيتش، كرواتيا"
+      },
+      {
+        "id": "w700871bea28",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w700871bea28"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 58.9867,
+            "lng": 6.1875
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "صخرة بريكستولن، النرويج"
+      },
+      {
+        "id": "w64049dc2318",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w64049dc2318"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 46.6186,
+            "lng": 12.3056
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "القمم التلاتة، جبال الدولوميت، إيطاليا"
+      },
+      {
+        "id": "wf0aee5e62dd",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wf0aee5e62dd"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 33.7297,
+            "lng": 73.0372
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مسجد فيصل، إسلام آباد، باكستان"
+      },
+      {
+        "id": "wa0c21fbecce",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wa0c21fbecce"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 51.8833,
+            "lng": 4.6333
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "طواحين كيندردايك، هولندا"
+      },
+      {
+        "id": "w32e26f77d35",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w32e26f77d35"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 1.2825,
+            "lng": 103.86
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "مارينا باي ساندز، سنغافورة"
+      },
+      {
+        "id": "w89089852080",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w89089852080"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 23.0361,
+            "lng": 59.0711
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "هوية نجم، عُمان"
+      },
+      {
+        "id": "wb8eae365d31",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wb8eae365d31"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 36.9961,
+            "lng": -112.006
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "صخور الموجة، أريزونا، أمريكا"
+      },
+      {
+        "id": "w4420def9176",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w4420def9176"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 24.7114,
+            "lng": 46.6744
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "برج المملكة، الرياض، السعودية"
+      },
+      {
+        "id": "w9a5592f8006",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w9a5592f8006"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -16.498,
+            "lng": -151.736
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "جزيرة بورا بورا، المحيط الهادي"
+      },
+      {
+        "id": "wee4ad5a8c8c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wee4ad5a8c8c"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 47.5069,
+            "lng": 19.0456
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مبنى البرلمان، بودابست، المجر"
+      },
+      {
+        "id": "wc46cf3378d1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wc46cf3378d1"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 43.768,
+            "lng": 11.2532
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "جسر بونتي فيكيو، فلورنسا، إيطاليا"
+      },
+      {
+        "id": "wab39b73f114",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wab39b73f114"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 26.8142,
+            "lng": 37.9475
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قصر الفريد، الحِجر، السعودية"
+      },
+      {
+        "id": "w04bc22833ad",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w04bc22833ad"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -50.9831,
+            "lng": -72.9664
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "توريس ديل باين، تشيلي"
+      },
+      {
+        "id": "w6ed22a53f9d",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w6ed22a53f9d"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 28.5722,
+            "lng": 34.5374
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "البلو هول، دهب، مصر"
+      },
+      {
+        "id": "w67bb5db6cee",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w67bb5db6cee"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.0287,
+            "lng": 31.2495
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "جامع أحمد بن طولون، القاهرة، مصر"
+      },
+      {
+        "id": "w4558f7508da",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w4558f7508da"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.6241,
+            "lng": -7.9935
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جامع الكتبية، مراكش، المغرب"
+      },
+      {
+        "id": "w35334742f84",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w35334742f84"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 41.0083,
+            "lng": 28.98
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "آيا صوفيا، إسطنبول، تركيا"
+      },
+      {
+        "id": "wd34225d3bfa",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wd34225d3bfa"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 27.175,
+            "lng": 78.0419
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "تاج محل، أجرا، الهند"
+      },
+      {
+        "id": "w99df02e6ec1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w99df02e6ec1"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 36.7458,
+            "lng": 3.0697
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مقام الشهيد، الجزائر العاصمة"
+      },
+      {
+        "id": "w1a94694167e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w1a94694167e"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 13.4125,
+            "lng": 103.8667
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "أنكور وات، كمبوديا"
+      },
+      {
+        "id": "w43cf618861c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w43cf618861c"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -3.0667,
+            "lng": 37.3592
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جبل كليمنجارو، تنزانيا"
+      },
+      {
+        "id": "w7d62803cc81",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w7d62803cc81"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 24.4683,
+            "lng": 39.6108
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "المسجد النبوي، المدينة المنورة، السعودية"
+      },
+      {
+        "id": "w2ace976dc2a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w2ace976dc2a"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 21.124,
+            "lng": -11.402
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "عين الصحرا، موريتانيا"
+      },
+      {
+        "id": "wa6dd82c0c06",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wa6dd82c0c06"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 39.776,
+            "lng": 64.4142
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "مئذنة كاليان، بخارى، أوزبكستان"
+      },
+      {
+        "id": "w974deea9e99",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w974deea9e99"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 37.0872,
+            "lng": -8.4237
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "كهف بيناجيل، البرتغال"
+      },
+      {
+        "id": "wd51815189c8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wd51815189c8"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 47.5575,
+            "lng": 10.7494
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قلعة نويشفانشتاين، ألمانيا"
+      },
+      {
+        "id": "w9cbfa3a677e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w9cbfa3a677e"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 22.3369,
+            "lng": 31.6256
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "أبو سمبل، أسوان، مصر"
+      },
+      {
+        "id": "w4e331677488",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w4e331677488"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 4.8896,
+            "lng": 114.9391
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "مسجد عمر علي سيف الدين، بروناي"
+      },
+      {
+        "id": "w7b085e3bee8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w7b085e3bee8"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 19.4353,
+            "lng": -99.1414
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "قصر الفنون الجميلة، مدينة المكسيك"
+      },
+      {
+        "id": "w65c3106d3d2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w65c3106d3d2"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 12.51,
+            "lng": 53.92
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شجرة دم الأخوين، سقطرى، اليمن"
+      },
+      {
+        "id": "w1c7ba65db6c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w1c7ba65db6c"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 25.1972,
+            "lng": 55.2742
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "برج خليفة، دبي، الإمارات"
+      },
+      {
+        "id": "wf950077b3a7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wf950077b3a7"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 47.6204,
+            "lng": -122.3491
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "برج سبيس نيدل، سياتل، أمريكا"
+      },
+      {
+        "id": "w444fe13a970",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w444fe13a970"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -22.9494,
+            "lng": -43.1567
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جبل السكر، ريو دي جانيرو، البرازيل"
+      },
+      {
+        "id": "w946680a2523",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w946680a2523"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 34.7569,
+            "lng": 36.2947
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قلعة الحصن، سوريا"
+      },
+      {
+        "id": "w17fc6a316e2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w17fc6a316e2"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 43.723,
+            "lng": 10.3966
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "برج بيزا المايل، إيطاليا"
+      },
+      {
+        "id": "wf67dc38c6cf",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wf67dc38c6cf"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 44.525,
+            "lng": -110.8381
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "النبع المنشوري، يلوستون، أمريكا"
+      },
+      {
+        "id": "w2283d5ee51d",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w2283d5ee51d"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 39.9158,
+            "lng": 116.3908
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "المدينة المحرّمة، بكين، الصين"
+      },
+      {
+        "id": "wfef8eb9c10e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wfef8eb9c10e"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 38.8978,
+            "lng": -77.0367
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "البيت الأبيض، واشنطن، أمريكا"
+      },
+      {
+        "id": "wa28cb5267b2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wa28cb5267b2"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 41.3953,
+            "lng": 2.1617
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كازا ميلا، برشلونة، إسبانيا"
+      },
+      {
+        "id": "w86f230cb3a3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w86f230cb3a3"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -17.9248,
+            "lng": 25.8581
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شلالات فيكتوريا، بين زامبيا وزيمبابوي"
+      },
+      {
+        "id": "w9c664c03906",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w9c664c03906"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 39.9064,
+            "lng": -79.4681
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "بيت الشلال، بنسلفانيا، أمريكا"
+      },
+      {
+        "id": "w8cdd02474a4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w8cdd02474a4"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 43.9473,
+            "lng": 4.5355
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "جسر بون دو جار، فرنسا"
+      },
+      {
+        "id": "we24585b3499",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "we24585b3499"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 40.7514,
+            "lng": -73.9757
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مبنى كرايسلر، نيويورك، أمريكا"
+      },
+      {
+        "id": "w5bc29f98ffe",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w5bc29f98ffe"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 62.2579,
+            "lng": 59.298
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "أعمدة مانبوبونير، روسيا"
+      },
+      {
+        "id": "wf1895ad8143",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wf1895ad8143"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -46.4375,
+            "lng": -71.715
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "كهوف الرخام، تشيلي"
+      },
+      {
+        "id": "w2860c429760",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w2860c429760"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 36.3547,
+            "lng": 53.8564
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "مدرجات باداب سورت، إيران"
+      },
+      {
+        "id": "w44234066526",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w44234066526"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 50.0756,
+            "lng": 14.4142
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "البيت الراقص، براغ، التشيك"
+      },
+      {
+        "id": "wba6d088f232",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wba6d088f232"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 47.6772,
+            "lng": 8.6158
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "شلالات الراين، سويسرا"
+      },
+      {
+        "id": "w4994adf10c1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w4994adf10c1"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 48.6358,
+            "lng": -1.5103
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جزيرة مون سان ميشيل، فرنسا"
+      },
+      {
+        "id": "wcd21dbb27c9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wcd21dbb27c9"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 36.8794,
+            "lng": -111.5139
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "منحنى حدوة الحصان، أريزونا، أمريكا"
+      },
+      {
+        "id": "w01a1c63f566",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w01a1c63f566"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 35.3606,
+            "lng": 138.7275
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "جبل فوجي، اليابان"
+      },
+      {
+        "id": "w24f936bb23e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w24f936bb23e"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 33.6073,
+            "lng": -7.6326
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "مسجد الحسن التاني، الدار البيضاء، المغرب"
+      },
+      {
+        "id": "waeed3fe6b87",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "waeed3fe6b87"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 37.9717,
+            "lng": 23.7261
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "الأكروبوليس، أثينا، اليونان"
+      },
+      {
+        "id": "w81d881838c4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w81d881838c4"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.1794,
+            "lng": 30.4406
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "شلالات وادي الريان، الفيوم، مصر"
+      },
+      {
+        "id": "w01adf0e92e7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w01adf0e92e7"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 40.4314,
+            "lng": 116.5644
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "سور الصين العظيم، الصين"
+      },
+      {
+        "id": "w35bcba98071",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w35bcba98071"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 21.4225,
+            "lng": 39.8262
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "الكعبة المشرفة، مكة المكرمة، السعودية"
+      },
+      {
+        "id": "waf4edab1144",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "waf4edab1144"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.8711,
+            "lng": 31.2167
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "هرم زوسر المدرج، سقارة، مصر"
+      },
+      {
+        "id": "w2c63da254fc",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w2c63da254fc"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 45.9764,
+            "lng": 7.6586
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جبل ماترهورن، بين سويسرا وإيطاليا"
+      },
+      {
+        "id": "w684fbc93b89",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w684fbc93b89"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 36.0975,
+            "lng": -112.0953
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "جراند كانيون، أمريكا"
+      },
+      {
+        "id": "w049f0926baa",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w049f0926baa"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 25.1414,
+            "lng": 55.1853
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "برج العرب، دبي، الإمارات"
+      },
+      {
+        "id": "w8ee3784fb40",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w8ee3784fb40"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 17.3156,
+            "lng": -87.5344
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "الحفرة الزرقا، بليز"
+      },
+      {
+        "id": "w2ba7ed19c24",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w2ba7ed19c24"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 2.2642,
+            "lng": -73.7944
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "نهر كانيو كريستاليس، كولومبيا"
+      },
+      {
+        "id": "w92c93b5f69d",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w92c93b5f69d"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.3274,
+            "lng": 110.416
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "غابة تشانغجياجيه، الصين"
+      },
+      {
+        "id": "w0ab249e0c81",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w0ab249e0c81"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 51.5056,
+            "lng": -0.0753
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "جسر البرج، لندن، إنجلترا"
+      },
+      {
+        "id": "w9e6eea95ae8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w9e6eea95ae8"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 39.6547,
+            "lng": 66.9756
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "ميدان ريجستان، سمرقند، أوزبكستان"
+      },
+      {
+        "id": "wab85eec3b07",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wab85eec3b07"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 7.9569,
+            "lng": 80.7597
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صخرة سيجيريا، سريلانكا"
+      },
+      {
+        "id": "wf62f676fe05",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wf62f676fe05"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 27.9881,
+            "lng": 86.925
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "جبل إيفرست، بين نيبال والصين"
+      },
+      {
+        "id": "w7ec7b4f76f5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w7ec7b4f76f5"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -24.4914,
+            "lng": 30.7597
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "الروندافيل التلاتة، جنوب أفريقيا"
+      },
+      {
+        "id": "w327aa8a075a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w327aa8a075a"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 40.7483,
+            "lng": -73.9856
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "مبنى إمباير ستيت، نيويورك، أمريكا"
+      },
+      {
+        "id": "w05d4e2eb90a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w05d4e2eb90a"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 8.2744,
+            "lng": 98.5008
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جزيرة كو تابو، تايلاند"
+      },
+      {
+        "id": "w22a07153cc3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w22a07153cc3"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 35.6997,
+            "lng": 51.3381
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "برج آزادي، طهران، إيران"
+      },
+      {
+        "id": "w0c46a98df4a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w0c46a98df4a"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 48.861,
+            "lng": 2.3359
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "متحف اللوفر، باريس، فرنسا"
+      },
+      {
+        "id": "w41a133ec74b",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w41a133ec74b"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 28.5933,
+            "lng": 77.2506
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "ضريح همايون، دلهي، الهند"
+      },
+      {
+        "id": "w0861ebea083",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w0861ebea083"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 51.3225,
+            "lng": -116.1856
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "بحيرة مورين، كندا"
+      },
+      {
+        "id": "wcf9994dd71a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wcf9994dd71a"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 15.9269,
+            "lng": 48.6267
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مدينة شبام، حضرموت، اليمن"
+      },
+      {
+        "id": "wc61d1f98d5a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wc61d1f98d5a"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -33.8571,
+            "lng": 151.2149
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "دار أوبرا سيدني، أستراليا"
+      },
+      {
+        "id": "w5bbc6546b24",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w5bbc6546b24"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 34.1734,
+            "lng": 35.8704
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شلال بعتارة، لبنان"
+      },
+      {
+        "id": "wdd1f6840486",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wdd1f6840486"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 37.8197,
+            "lng": -122.4786
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "جسر البوابة الدهبية، سان فرانسيسكو، أمريكا"
+      },
+      {
+        "id": "w7305ab4b3a7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w7305ab4b3a7"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 38.7436,
+            "lng": -109.4994
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "قوس ديليكيت، يوتا، أمريكا"
+      },
+      {
+        "id": "w4e105fac9ee",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w4e105fac9ee"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 34.0241,
+            "lng": -6.8227
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صومعة حسان، الرباط، المغرب"
+      },
+      {
+        "id": "wc41bf70356c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wc41bf70356c"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 48.8738,
+            "lng": 2.295
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "قوس النصر، باريس، فرنسا"
+      },
+      {
+        "id": "w376b7bf6a94",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w376b7bf6a94"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.3221,
+            "lng": 35.4515
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "الخزنة، البترا، الأردن"
+      },
+      {
+        "id": "we8376fedcc6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "we8376fedcc6"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 13.9053,
+            "lng": -4.5556
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جامع جينيه الكبير، مالي"
+      },
+      {
+        "id": "w24d84d362a0",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w24d84d362a0"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 55.2408,
+            "lng": -6.5117
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "جسر العمالقة، أيرلندا الشمالية"
+      },
+      {
+        "id": "w34437e669d4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w34437e669d4"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 27.2773,
+            "lng": 28.2004
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "الصحرا البيضا، الفرافرة، مصر"
+      },
+      {
+        "id": "w67e62b07d7e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w67e62b07d7e"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 26.6089,
+            "lng": 37.9236
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جبل الفيل، العُلا، السعودية"
+      },
+      {
+        "id": "wccad3b70067",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wccad3b70067"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -20.2508,
+            "lng": 44.4183
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "طريق الباوباب، مدغشقر"
+      },
+      {
+        "id": "wc64164e6c2f",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wc64164e6c2f"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 64.9475,
+            "lng": -23.3108
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "جبل كيركيوفيل، آيسلندا"
+      },
+      {
+        "id": "wca9bc160661",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wca9bc160661"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.213,
+            "lng": 29.8852
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "قلعة قايتباي، إسكندرية، مصر"
+      },
+      {
+        "id": "w57556e31f47",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w57556e31f47"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 35.2964,
+            "lng": 10.7069
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قصر الجم، تونس"
+      },
+      {
+        "id": "wb8538e0bc40",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wb8538e0bc40"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -13.8695,
+            "lng": -71.303
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جبل قوس قزح، بيرو"
+      },
+      {
+        "id": "w9c5998ba963",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w9c5998ba963"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.7781,
+            "lng": 35.2353
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "قبة الصخرة، القدس، فلسطين"
+      },
+      {
+        "id": "w41a5ed46d9b",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w41a5ed46d9b"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -33.9622,
+            "lng": 18.4135
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جبل الطاولة، كيب تاون، جنوب أفريقيا"
+      },
+      {
+        "id": "w9fe73e475ef",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w9fe73e475ef"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.0286,
+            "lng": 31.2597
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "مسجد محمد علي، القلعة، القاهرة، مصر"
+      },
+      {
+        "id": "we3dadfe3131",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "we3dadfe3131"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.0458,
+            "lng": 31.2244
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "برج القاهرة، مصر"
+      },
+      {
+        "id": "wa81abfad196",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wa81abfad196"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 51.501,
+            "lng": -0.142
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "قصر باكنجهام، لندن، إنجلترا"
+      },
+      {
+        "id": "w9abbe0e5b72",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w9abbe0e5b72"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 34.2062,
+            "lng": 43.8798
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المئذنة الملوية، سامراء، العراق"
+      },
+      {
+        "id": "w535c1ef0b36",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w535c1ef0b36"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 43.6428,
+            "lng": -79.3871
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "برج سي إن، تورونتو، كندا"
+      },
+      {
+        "id": "wb10e29c6c90",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wb10e29c6c90"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -18.9006,
+            "lng": 44.814
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "غابة الصخور تسينجي، مدغشقر"
+      },
+      {
+        "id": "w4bf6ba581f2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w4bf6ba581f2"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.5881,
+            "lng": 74.3094
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مسجد بادشاهي، لاهور، باكستان"
+      },
+      {
+        "id": "wd73f1a3d9c5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wd73f1a3d9c5"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.6086,
+            "lng": 52.5485
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "مسجد نصير الملك، شيراز، إيران"
+      },
+      {
+        "id": "w292730c886a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w292730c886a"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 62.0944,
+            "lng": 7.0806
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "خليج جيرانجر، النرويج"
+      },
+      {
+        "id": "w1784725d976",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w1784725d976"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 37.3861,
+            "lng": -5.9924
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "برج الخيرالدا، إشبيلية، إسبانيا"
+      },
+      {
+        "id": "w79a720e3589",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w79a720e3589"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.9761,
+            "lng": 31.1328
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "أهرامات الجيزة، مصر"
+      },
+      {
+        "id": "wb9d77dbfabb",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wb9d77dbfabb"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.05,
+            "lng": -7.1333
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قصر آيت بن حدو، المغرب"
+      },
+      {
+        "id": "w5c9f87806f4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w5c9f87806f4"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 17.3616,
+            "lng": 78.4747
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "شارمينار، حيدر آباد، الهند"
+      },
+      {
+        "id": "wb013b39c1b9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wb013b39c1b9"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -25.345,
+            "lng": 131.0361
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "صخرة أولورو، أستراليا"
+      },
+      {
+        "id": "wd10bcab1792",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wd10bcab1792"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 33.3433,
+            "lng": 44.4459
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "نصب الشهيد، بغداد، العراق"
+      },
+      {
+        "id": "wdfe7e21a8a8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wdfe7e21a8a8"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 37.1763,
+            "lng": -3.5882
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "قصر الحمرا، غرناطة، إسبانيا"
+      },
+      {
+        "id": "w4c82a2afe2d",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w4c82a2afe2d"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 34.385,
+            "lng": 109.2731
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جيش التيراكوتا، شيان، الصين"
+      },
+      {
+        "id": "wfeecdbc3a87",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wfeecdbc3a87"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.39,
+            "lng": 48.0031
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "أبراج الكويت، الكويت"
+      },
+      {
+        "id": "wf7e60ba7a9f",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wf7e60ba7a9f"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -19.778,
+            "lng": 149.2487
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الحاجز المرجاني العظيم، أستراليا"
+      },
+      {
+        "id": "wa055b55683c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wa055b55683c"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -24.7633,
+            "lng": 15.2947
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "وادي ديدفلاي، ناميبيا"
+      },
+      {
+        "id": "waa0620b39bb",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "waa0620b39bb"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 20.6831,
+            "lng": -88.5686
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "هرم تشيتشن إيتزا، المكسيك"
+      },
+      {
+        "id": "w0c4137e7f84",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w0c4137e7f84"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -25.6953,
+            "lng": -54.4367
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شلالات إجوازو، بين الأرجنتين والبرازيل"
+      },
+      {
+        "id": "w8fcd12555b0",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w8fcd12555b0"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 51.1789,
+            "lng": -1.8261
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "ستونهنج، إنجلترا"
+      },
+      {
+        "id": "wd323055ec14",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wd323055ec14"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.2053,
+            "lng": 25.5194
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قلعة شالي، سيوة، مصر"
+      },
+      {
+        "id": "w63820633dc1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w63820633dc1"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 43.2688,
+            "lng": -2.9341
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "متحف جوجنهايم، بلباو، إسبانيا"
+      },
+      {
+        "id": "w30cdc3feb73",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w30cdc3feb73"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 43.3373,
+            "lng": 17.815
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "الجسر القديم، موستار، البوسنة"
+      },
+      {
+        "id": "wf5d58bd019a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wf5d58bd019a"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 26.924,
+            "lng": 75.8267
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "قصر هوا محل، جايبور، الهند"
+      },
+      {
+        "id": "wc2ff7503e87",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wc2ff7503e87"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 47.6161,
+            "lng": 1.5172
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "قصر شامبور، فرنسا"
+      },
+      {
+        "id": "wf90b187ecc3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wf90b187ecc3"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.2886,
+            "lng": 30.0159
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "قصر المنتزه، إسكندرية، مصر"
+      },
+      {
+        "id": "w69cfdcc1f73",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w69cfdcc1f73"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 34.8394,
+            "lng": 134.6936
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قلعة هيميجي، اليابان"
+      },
+      {
+        "id": "w410a6cc8de4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w410a6cc8de4"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 38.6706,
+            "lng": 34.8392
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "كابادوكيا، تركيا"
+      },
+      {
+        "id": "w0aaf2685c48",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w0aaf2685c48"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 49.7064,
+            "lng": 0.2067
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "منحدرات إتريتا، فرنسا"
+      },
+      {
+        "id": "wf9a96ec088c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wf9a96ec088c"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 15.4412,
+            "lng": 44.1253
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "دار الحجر، صنعاء، اليمن"
+      },
+      {
+        "id": "w130742bb6d4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w130742bb6d4"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.2417,
+            "lng": 121.4947
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "برج لؤلؤة الشرق، شنغهاي، الصين"
+      },
+      {
+        "id": "w67ebf70a7ee",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w67ebf70a7ee"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.5765,
+            "lng": 35.4199
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "وادي رم، الأردن"
+      },
+      {
+        "id": "w607be70ea52",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w607be70ea52"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 36.8578,
+            "lng": -111.3722
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وادي أنتيلوب، أريزونا، أمريكا"
+      },
+      {
+        "id": "we65059c0b32",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "we65059c0b32"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -2.4833,
+            "lng": -43.1333
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "كثبان لينسويس، البرازيل"
+      },
+      {
+        "id": "w8e987036ba0",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w8e987036ba0"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 20.9,
+            "lng": 107.2
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "خليج ها لونج، فيتنام"
+      },
+      {
+        "id": "w1beef14b329",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w1beef14b329"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 40.7057,
+            "lng": -73.9963
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "جسر بروكلين، نيويورك، أمريكا"
+      },
+      {
+        "id": "w77dd613bce0",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w77dd613bce0"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.2708,
+            "lng": 30.0439
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وادي الحيتان، الفيوم، مصر"
+      },
+      {
+        "id": "w38b7c14cb9d",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w38b7c14cb9d"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 34.3964,
+            "lng": 64.5159
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "مئذنة جام، أفغانستان"
+      },
+      {
+        "id": "wd0b23abd166",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wd0b23abd166"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 48.8583,
+            "lng": 2.2945
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "برج إيفل، باريس، فرنسا"
+      },
+      {
+        "id": "w086c7159c8d",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w086c7159c8d"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 56.4314,
+            "lng": -6.3414
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "كهف فينجال، اسكتلندا"
+      },
+      {
+        "id": "wb659410da55",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wb659410da55"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 45.438,
+            "lng": 12.3356
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جسر ريالتو، البندقية، إيطاليا"
+      },
+      {
+        "id": "wa413e2f944c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wa413e2f944c"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": -33.8522,
+            "lng": 151.2107
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جسر ميناء سيدني، أستراليا"
+      },
+      {
+        "id": "wa7453031753",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "wa7453031753"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 28.5244,
+            "lng": 77.1852
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قطب منار، دلهي، الهند"
+      },
+      {
+        "id": "we48b9856190",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "we48b9856190"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.9753,
+            "lng": 31.1377
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "أبو الهول، الجيزة، مصر"
+      },
+      {
+        "id": "w3c62577e2d8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w3c62577e2d8"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 36.9833,
+            "lng": -110.1
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مونيومنت فالي، أمريكا"
+      },
+      {
+        "id": "w98ada467ac0",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w98ada467ac0"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 9.9167,
+            "lng": 124.1667
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "تلال الشوكولاتة، الفلبين"
+      },
+      {
+        "id": "w14e4b9b4840",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w14e4b9b4840"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 51.5007,
+            "lng": -0.1246
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "بيج بن، لندن، إنجلترا"
+      },
+      {
+        "id": "w626ab659c83",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w626ab659c83"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 43.08,
+            "lng": -79.071
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "شلالات نياجرا، بين كندا وأمريكا"
+      },
+      {
+        "id": "w6445faad383",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "w6445faad383"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 41.8903,
+            "lng": 12.4922
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "الكولوسيوم، روما، إيطاليا"
+      }
+    ]
+  }
+}

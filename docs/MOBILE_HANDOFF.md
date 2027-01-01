@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.42.0
+# Lamma mobile handoff (Flutter) — v0.43.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.42.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.43.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -19,7 +19,7 @@ What you receive:
 | `tools/reference-client`, `test/e2e/*.e2e-spec.ts` | Headless TypeScript clients that do everything the app does: the reference client plays every fixture, and the e2e suites (one per area, plus `socket-room`, `socket-match`, `socket-showdown`) show the exact request and event order for every route. |
 
 Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth (3.1 phone sign-in, 3.2 Sign in with Apple, 3.3 warnings and a banned account) · 4 REST conventions and
-route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes · 8 Realtime (8.1 Aflam, 8.2 Teams, 8.3 rooms on home and join requests) · 9
+route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes (7.1 games shelf) · 8 Realtime (8.1 Aflam, 8.2 Teams, 8.3 rooms on home and join requests, 8.4 reactions) · 9
 Audio/video · 10 Media · 11 Studio (11.6 content rules) · 12 Social, push, presence (12.1 moderator tools, 12.2 the record between two players) · 13 Gamification · 14
 Monetization plumbing · 15 Observability · 16 Recommended Flutter architecture · 17 Acceptance
 checklist · Appendix A error codes · Appendix B a room match, event by event.
@@ -87,7 +87,7 @@ npm run start:dev                                         # http://localhost:310
   event. Build the UI so those states are normal, not errors.
 - Feature flags: `GET /api/feature-flags` (public, no auth). Fetch at startup and after sign-in.
   Treat a missing flag as **on**, except `subscription`, `payment_revenuecat`, `payment_paymob`,
-  `coins_store`, `gifting`, `ai_packs`, `phone_auth` and `aflam`, which are **off** unless explicitly `true`. Flags you will switch UI
+  `coins_store`, `gifting`, `ai_packs`, `phone_auth`, `aflam`, `reactions` and every `game_…`, which are **off** unless explicitly `true`. Flags you will switch UI
   on: `rooms`, `video_rooms`, `public_rooms`, `showdown`, `studio`, `mode_builder`, `playlists`,
   `daily_dose`, `leagues`, `badges`, `push`, `guest_play`, `ai_drafts`, `ai_packs`, `ai_host`,
   `ai_referee`, `handwriting_input`, `voice_input`, `audio_prompts`, `video_prompts`,
@@ -841,6 +841,9 @@ filtered by `format` never shows it. It is live-only and for two sides over vide
 block is `aflam: { enabled, targetScore, pickSeconds, actSeconds, resultSeconds, hints }`, and
 the Mode Builder cannot turn it on. The whole game is in section 8.1.
 
+`where-is-it` and `hidden-picture` belong to the games shelf (section 7.1) and are never in
+`GET /api/modes`.
+
 `party` is live-only (solo plays answer 400 `MODE_LIVE_ONLY`): the host referees instead of
 playing, every player spends the confidence values 1..itemCount once each, the host paces each
 reveal and may flip a verdict, and a voted finale question with a free bet closes the match. Its
@@ -869,6 +872,34 @@ so a player at zero can still bet `min`. `wager-party` uses 100–1000), `team`,
 linear decay to zero at three times the tolerance).
 
 Every leaderboard is keyed by (quiz, mode), so a user-made mode has its own ranking.
+
+### 7.1 Games shelf
+
+Short games that explain themselves, each opened from a card of its own (0.43.0). They are not
+modes to choose for a quiz, so do not add them to a mode picker.
+
+`GET /api/games` (public) → `{ games: [{ key, mode: { id, slug }, quizId, roundSize, solo,
+room }] }`, in the order to show them. Show the cards whose `key` you know and skip the rest.
+A game that is switched off, or whose pack is not on this server, is not in the list.
+
+- **Solo** is an ordinary play: `GET /api/quizzes/{quizId}` deals a round of `roundSize`
+  questions (section 5.5; `modes` is the game's one mode), `POST /quizzes/{quizId}/check` after
+  an answer, `POST /quizzes/{quizId}/plays` with `modeId: mode.slug`. The pack never finishes.
+- **In a room** it is an ordinary match: `nextQuizId` and `nextModeId` in the room settings,
+  then `room:start { roomId, quizId, modeId }`. `itemCount` and `itemSeconds` work as for any
+  quiz. The mode and the pack go together: anything else is 400 `MODE_NOT_APPLICABLE`.
+
+`where-is-it` («فين ده؟»): items are `{ prompt: { kind: 'image', mediaId }, input: { kind:
+'point_map' } }` with no text, and the answer is `{ lat, lng }`. Closeness is 1 within 25 km of
+the place, then `((reach - km) / (reach - 25))^2` with `reach = rules.tolerance.mapReachKm`
+(3000), and 0 from there on; the points are the item's points times that. The reveal has
+`point`, and the place's name is the `explanation`. `match:reveal.perPlayer[].payload` carries
+everyone's pin: draw them all.
+
+`hidden-picture` («الصورة المستخبية»): multiple choice over a photo. While `rules.pictureCover`
+is `tiles`, cover the photo and lift the tiles evenly from the moment the question opens to the
+end of its time, in an order every client works out from the item id, so a room sees one
+picture. Uncover it all at the reveal. An early answer is worth more through the speed score.
 
 ### Difficulty levels
 
@@ -1492,6 +1523,19 @@ who takes over after a migration sees the same list.
 **The switch.** Create a private room with `settings.listed` (default `true`) and change it with
 `room:settings { patch: { listed } }`: a "Show on home" switch, shown for private rooms only (a
 public room is always listed).
+
+### 8.4 Reactions
+
+Things players throw at each other for fun (0.43.0): `tomato`, `heart`, `laugh`, `zaghrouta`.
+Show the button only while the flag `reactions` is explicitly `true` and the room's
+`settings.reactions` is not `false` (the host's switch, default true).
+
+`room:react { roomId, kind, toUserId? }` → `{ sent }`, in the lobby and in every phase of a
+match; with no `toUserId` it goes to the whole room. Everyone in the room, the sender included,
+gets `room:reaction { userId, toUserId, kind, serverNow }`. It is decoration: never draw it over
+the question or the answers, skip it under reduced motion, drop the ones you cannot draw in
+time, and ignore the ones from a player the caller has blocked. Six at once, then two a second
+(`RATE_LIMITED`); `REACTIONS_OFF` when the host or the flag turned them off.
 
 ## 9. Audio/video
 
@@ -2139,6 +2183,7 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `ROOMS_OFF`, `SHOWDOWN_OFF`, `LIVEKIT_OFF`, `MODE_BUILDER_OFF`, `FEATURE_UNAVAILABLE` | flags / config | feature disabled; hide the entry point |
 | `AFLAM_OFF`, `AFLAM_NEEDS_VIDEO`, `AFLAM_TEAMS` | Aflam (section 8.1) | the flag is off (hide the mode; re-read `feature-flags`); the room has no video; a side has fewer than two connected players |
 | `TEAMS_OFF`, `TEAM_EMPTY`, `NOT_CAPTAIN` | Teams (section 8.2) | the flag is off (hide the mode; re-read `feature-flags`); a side has no connected player; only that side's captain or the host may name the side or hand its armband over |
+| `REACTIONS_OFF` | rooms (section 8.4) | the host or the `reactions` flag turned throwing things off; hide the button |
 | `ROOM_SIZE_PLAN`, `AI_DRAFT_QUOTA`, `PAYMENTS_OFF` | plan | needs Pro, or checkout is not open yet |
 | `PREMIUM_REQUIRED` | premium packs (section 5.1) | the pack is premium and the caller's plan (starting a room game: the host's) does not hold `premiumPacks`; show the paywall |
 | `CHECKOUT_TARGET_REQUIRED`, `PLAN_NOT_FOUND`, `PASS_NOT_FOUND`, `NO_ACTIVE_SUBSCRIPTION`, `MANAGE_IN_STORE` | subscription | send `planSlug` or `passSlug`; unknown plan; unknown day pass; nothing to cancel; cancel in the store |

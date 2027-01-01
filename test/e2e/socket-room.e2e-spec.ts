@@ -576,6 +576,45 @@ describe('socket rooms (e2e)', () => {
     });
   });
 
+  describe('room:react', () => {
+    it('everyone in the room sees who threw what at whom, until the host turns it off', async () => {
+      const [h, p, out] = await users(3);
+      const r = await room(h, [p]);
+      const outsider = await conn(out);
+      const ack = await r.clients[1].emit('room:react', {
+        roomId: r.roomId,
+        kind: 'tomato',
+        toUserId: h.id,
+      });
+      expect(ack).toEqual({ ok: true, sent: true });
+      for (const c of r.clients)
+        expect(await c.waitFor('room:reaction')).toEqual({
+          userId: p.id,
+          toUserId: h.id,
+          kind: 'tomato',
+          serverNow: expect.any(Number),
+        });
+      const foreign = await outsider.emit('room:react', {
+        roomId: r.roomId,
+        kind: 'heart',
+      });
+      expect(foreign.error.code).toBe('ROOM_UNAVAILABLE');
+
+      const off = await r.clients[0].emit('room:settings', {
+        roomId: r.roomId,
+        patch: { reactions: false },
+      });
+      expect(off.settings.reactions).toBe(false);
+      r.clients[0].clear();
+      const refused = await r.clients[1].emit('room:react', {
+        roomId: r.roomId,
+        kind: 'zaghrouta',
+      });
+      expect(refused.error.code).toBe('REACTIONS_OFF');
+      expect(await noEvent(r.clients[0], 'room:reaction')).toBe(true);
+    });
+  });
+
   describe('room:settings', () => {
     it('host patches settings and the room hears room:settings_changed', async () => {
       const [h, p] = await users(2);

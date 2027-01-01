@@ -23,6 +23,7 @@ import { EntitlementService } from '../subscription/entitlement.service';
 import { PushService } from '../push/push.service';
 import { CallRoomsService } from '../livekit/call-rooms.service';
 import { CreateRoomDto, RoomSettingsDto } from './dto/room.dto';
+import { REACTIONS_FLAG, type ReactionKind } from './reactions';
 import { coded, DEFAULT_LOCALE, toLocale } from '../i18n';
 import { recordServerEvent } from '../analytics/server-events';
 import { voiceById } from '../tts/voices';
@@ -52,6 +53,8 @@ export interface RoomSettings {
   lang: string;
   hostVoice?: string;
   autoRematch?: boolean;
+  /** Players may throw reactions at one another (`room:react`). */
+  reactions?: boolean;
   /** A private room on the home list (`Room.listed`); public rooms always are. */
   listed?: boolean;
   /** Lobby preview of what the host will start; `room:start` is still authoritative. */
@@ -77,6 +80,7 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   allowLateJoin: true,
   lang: DEFAULT_LOCALE,
   autoRematch: false,
+  reactions: true,
   listed: true,
 };
 
@@ -984,6 +988,53 @@ export class RoomService {
     if (!next) return;
     if (next.userId === room.hostUserId && next.role === 'HOST') return;
     await this.handHost(roomId, next.userId);
+  }
+
+  /**
+   * A reaction from a member of the room, to one other member or to everyone.
+   * Two players who blocked one another do not reach each other with it; the
+   * sender is not told, as with every other sign of a block.
+   */
+  async react(
+    userId: string,
+    roomId: string,
+    kind: ReactionKind,
+    toUserId: string | null,
+  ): Promise<{ sent: boolean }> {
+    if (!this.flags.isExplicitlyEnabled(REACTIONS_FLAG))
+      throw new ForbiddenException(coded('REACTIONS_OFF'));
+    const room = await this.prisma.room.findUnique({
+      where: { id: roomId },
+      select: {
+        status: true,
+        settings: true,
+        members: {
+          where: {
+            leftAt: null,
+            userId: { in: toUserId ? [userId, toUserId] : [userId] },
+          },
+          select: { userId: true },
+        },
+      },
+    });
+    if (!room || room.status === 'CLOSED')
+      throw new NotFoundException(coded('ROOM_NOT_FOUND'));
+    const here = new Set(room.members.map((m) => m.userId));
+    if (!here.has(userId))
+      throw new ForbiddenException(coded('ROOM_UNAVAILABLE'));
+    if (this.settingsOf(room).reactions === false)
+      throw new ForbiddenException(coded('REACTIONS_OFF'));
+    // They left while it was on its way.
+    if (toUserId && !here.has(toUserId)) return { sent: false };
+    if (toUserId && (await this.blockedAcross(userId, [toUserId])))
+      return { sent: false };
+    this.realtime.toRoom(roomId, 'room:reaction', {
+      userId,
+      toUserId,
+      kind,
+      serverNow: Date.now(),
+    });
+    return { sent: true };
   }
 
   /** Whether [userId] and any of [others] have blocked one another. */

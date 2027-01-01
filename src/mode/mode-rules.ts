@@ -31,7 +31,15 @@ export interface ModeRules {
   suddenDeath: boolean;
   bingo: { enabled: boolean; size: number };
   /** Distance inputs: full points inside tolerance, linear decay to 0 at 3x. */
-  tolerance: { sliderPct: number; mapKm: number };
+  tolerance: {
+    sliderPct: number;
+    mapKm: number;
+    /**
+     * A dropped pin scores by how near it is, down to 0 at this distance
+     * (`closenessFromPin`), and no item tolerance is read.
+     */
+    mapReachKm?: number;
+  };
   /**
    * Hosted party: the host referees instead of playing, each player spends
    * the confidence values 1..N once, REVEAL waits for the host, and a voted
@@ -49,6 +57,12 @@ export interface ModeRules {
    * match (0.41.0). Set per match by the start options; missing is `choices`.
    */
   answerWay?: AnswerWay;
+  /**
+   * `tiles`: a client covers the question's picture with tiles and lifts them
+   * evenly over the question's time. What is lifted earns less, which is the
+   * speed score, so the server needs to know nothing of it. Missing is shown.
+   */
+  pictureCover?: 'tiles';
 }
 
 /**
@@ -329,6 +343,9 @@ export const UNLISTED_MODE_SLUGS: readonly string[] = [
   'live-5',
   'showdown',
   TEAMS_MODE_SLUG,
+  // Games: each is opened from its own card (`src/games/games.ts`).
+  'where-is-it',
+  'hidden-picture',
 ];
 
 export interface OfficialMode {
@@ -510,5 +527,40 @@ export const OFFICIAL_MODES: OfficialMode[] = [
       aflam: { enabled: true },
     },
     applicableFormats: [],
+  },
+  {
+    slug: 'where-is-it',
+    name: 'Where is it?',
+    description:
+      'Look at the photo and drop a pin on the globe: the nearer, the more points.',
+    rules: {
+      timer: { kind: 'perItem', seconds: 30 },
+      order: 'forced',
+      hints: 'never',
+      tolerance: { mapReachKm: 3000 },
+      // The distance alone decides, so the closest pin always wins the photo.
+      scoring: {
+        speed: { minFraction: 1, exponent: 1 },
+        streak: { startAt: 3, perStep: 0, cap: 0 },
+      },
+    },
+    applicableFormats: ['MAP'],
+  },
+  {
+    slug: 'hidden-picture',
+    name: 'Hidden picture',
+    description:
+      'Tiles lift off a photo one by one: the earlier the right answer, the more points.',
+    rules: {
+      timer: { kind: 'perItem', seconds: 20 },
+      order: 'forced',
+      hints: 'never',
+      pictureCover: 'tiles',
+      scoring: {
+        speed: { minFraction: 0.1, exponent: 1 },
+        streak: { startAt: 3, perStep: 0, cap: 0 },
+      },
+    },
+    applicableFormats: ['MULTIPLE_CHOICE'],
   },
 ];

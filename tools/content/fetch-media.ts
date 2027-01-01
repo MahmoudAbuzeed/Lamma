@@ -33,7 +33,7 @@ import {
 import { commonsCredit, commonsFile, download } from './commons';
 
 const ROOT = resolve(__dirname, '../..');
-const BUDGET_MB = 25;
+const BUDGET_MB = 40;
 
 async function renditions(
   original: Buffer,
