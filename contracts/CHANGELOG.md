@@ -3,6 +3,22 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.46.0 (2027-01-01)
+Draw and guess, alone and in a room. An app on 0.45 keeps working: it does not know the key, so
+it leaves the game off its shelf.
+
+- **Shelf.** `boards` on `GET /games` adds `draw-and-guess`, behind `game_draw_guess` (off unless
+  explicitly `true`).
+- **In a room.** `rules.board.game` may be `draw-and-guess`. Its `board` has `drawer`, `turns`,
+  `letters` and `guessed`, the result adds `word`, and the snapshot adds `lines`.
+  `match:board_move` takes `text`, answers `close` or `refused` too, and tells the room `guess`,
+  `guessed` and `changed`. New: `match:draw`, `match:draw_turn`, `match:drawn`,
+  `match:draw_word` (the word, to those who may know it and nobody else).
+- **Alone.** `POST /boards/draw-and-guess/plays` deals ten doodles with the salted keys of their
+  names; `move { item, text?, pass?, ms? }` names one.
+- **Reports.** `POST /reports` takes `drawing: { matchId, round }` with a `USER` target: the server
+  keeps the drawing with the report.
+
 ## 0.45.0 (2027-01-01)
 Three games with no quiz, alone and in a room. An app on 0.44 keeps working: the shelf names
 them in a list it does not read, and a room plays one only when a host's app starts it.

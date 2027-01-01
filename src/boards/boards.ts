@@ -15,6 +15,7 @@ export const BOARD_FLAGS: Record<BoardGame, string> = {
   'quick-eye': 'game_quick_eye',
   'spot-the-difference': 'game_spot_difference',
   'memory-pairs': 'game_memory_pairs',
+  'draw-and-guess': 'game_draw_guess',
 };
 
 const files = new Map<string, unknown>();

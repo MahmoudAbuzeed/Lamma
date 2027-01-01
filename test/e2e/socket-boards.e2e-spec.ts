@@ -80,7 +80,14 @@ describe('games with no quiz in a room (e2e)', () => {
     admin = await asAdmin(t);
     for (const m of await t.prisma.mode.findMany({
       where: {
-        slug: { in: ['quick-eye', 'spot-the-difference', 'memory-pairs'] },
+        slug: {
+          in: [
+            'quick-eye',
+            'spot-the-difference',
+            'memory-pairs',
+            'draw-and-guess',
+          ],
+        },
       },
     }))
       rules.set(m.slug!, m.rules as Prisma.JsonObject);
@@ -90,6 +97,7 @@ describe('games with no quiz in a room (e2e)', () => {
       resultSeconds: 0.3,
     });
     await setTimes('memory-pairs', { playSeconds: 3, resultSeconds: 0.2 });
+    await setTimes('draw-and-guess', { playSeconds: 8, resultSeconds: 0.4 });
   });
   afterAll(async () => {
     closeAll(...open);
@@ -335,6 +343,280 @@ describe('games with no quiz in a room (e2e)', () => {
     expect(two.board.turn).not.toBe(one.board.turn);
     await setTimes('memory-pairs', { playSeconds: 3, resultSeconds: 0.2 });
     await clients[0].emit('match:end', { matchId });
+  });
+
+  describe('Draw and guess', () => {
+    const line = (id: number, p: number[], c = 1, w = 1) => ({ id, c, w, p });
+    /** Who draws this turn, with its word, and those who guess. */
+    async function turn(
+      actors: Actor[],
+      clients: GameClient[],
+      matchId: string,
+      round: number,
+    ) {
+      const p = await phase(clients[0], matchId, 'BOARD_PLAY', round);
+      const i = actors.findIndex((a) => a.user.id === p.board.drawer);
+      expect(i).toBeGreaterThanOrEqual(0);
+      const secret = await clients[i].waitFor(
+        'match:draw_word',
+        (d) => d.matchId === matchId && d.round === round,
+      );
+      return {
+        board: p.board as Json,
+        drawer: clients[i],
+        artist: actors[i],
+        word: secret.word as string,
+        secret,
+        guessers: clients.filter((_, n) => n !== i),
+        players: actors.filter((_, n) => n !== i),
+      };
+    }
+    const guess = (
+      c: GameClient,
+      matchId: string,
+      round: number,
+      text: string,
+    ) => c.emit('match:board_move', { matchId, round, text });
+
+    it('the word is told to its player only, the lines to everyone, and the first guess is worth most', async () => {
+      const { r, actors, clients } = await room(3, {
+        nextBoardLength: 'SHORT',
+      });
+      const matchId = await begin(r, 'draw-and-guess');
+      const one = await turn(actors, clients, matchId, 0);
+      // Four drawings at least, and everyone draws as often: six for three players.
+      expect(one.board).toMatchObject({ game: 'draw-and-guess', turns: 6 });
+      expect(one.secret).toMatchObject({ canChange: true });
+      expect(one.board).not.toHaveProperty('word');
+      expect(
+        (one.board.letters as number[]).reduce((n, x) => n + x, 0),
+      ).toBeGreaterThan(1);
+      const [b, c] = one.guessers;
+      for (const g of [b, c])
+        expect(g.events.filter((e) => e.event === 'match:draw_word')).toEqual(
+          [],
+        );
+
+      const draw = (who: GameClient, op: Json) =>
+        who.emit('match:draw', { matchId, round: 0, ...op });
+      expect(await draw(b, { lines: [line(1, [1, 1])] })).toMatchObject({
+        ok: true,
+        status: 'not_your_turn',
+      });
+      expect(await draw(one.drawer, { lines: 'x' })).toMatchObject({
+        ok: false,
+        error: { code: 'BAD_REQUEST' },
+      });
+      expect(
+        await draw(one.drawer, { lines: [line(1, [10, 10, 20, 20])] }),
+      ).toMatchObject({ ok: true, status: 'ok' });
+      expect(await c.waitFor('match:drawn')).toMatchObject({
+        round: 0,
+        lines: [line(1, [10, 10, 20, 20])],
+      });
+      // The same line goes on, a second one is taken back.
+      await draw(one.drawer, { lines: [line(1, [30, 30])] });
+      await draw(one.drawer, { lines: [line(2, [500, 500, 600, 600], 3, 2)] });
+      await draw(one.drawer, { undo: true });
+      // It cannot be another word once something is drawn.
+      expect(
+        await one.drawer.emit('match:draw_turn', {
+          matchId,
+          round: 0,
+          action: 'change',
+        }),
+      ).toMatchObject({ ok: true, status: 'not_allowed' });
+
+      // A wrong guess is on everyone's screen; the player who draws may not guess.
+      expect(await guess(b, matchId, 0, 'حاجة تانية خالص')).toMatchObject({
+        status: 'wrong',
+      });
+      expect(
+        await c.waitFor('match:board_move', (m) => m.kind === 'guess'),
+      ).toMatchObject({
+        text: 'حاجة تانية خالص',
+        userId: one.players[0].user.id,
+      });
+      expect(await guess(one.drawer, matchId, 0, one.word)).toMatchObject({
+        status: 'not_allowed',
+      });
+
+      expect(await guess(b, matchId, 0, one.word)).toMatchObject({
+        status: 'right',
+      });
+      const first = await c.waitFor(
+        'match:board_move',
+        (m) => m.kind === 'guessed',
+      );
+      expect(first).toMatchObject({ points: 3 });
+      expect(JSON.stringify(first)).not.toContain(one.word);
+      expect(first.scores).toEqual({
+        [one.players[0].user.id]: 3,
+        [one.artist.user.id]: 1,
+      });
+      expect(
+        await b.waitFor('match:draw_word', (d) => d.round === 0),
+      ).toMatchObject({ word: one.word, canChange: false });
+      expect(c.events.filter((e) => e.event === 'match:draw_word')).toEqual([]);
+
+      // Whoever joins again finds the drawing as it is, and no word.
+      const joined = await c.emit('room:join', { roomId: r.roomId });
+      expect(joined.ok).toBe(true);
+      const again = (joined.match ?? joined.snapshot) as Json;
+      expect(again.board).toMatchObject({
+        round: 0,
+        drawer: one.artist.user.id,
+        guessed: { [one.players[0].user.id]: 3 },
+        lines: [line(1, [10, 10, 20, 20, 30, 30])],
+      });
+      expect(again.board).not.toHaveProperty('word');
+
+      // The last one to guess ends the turn, and the word is shown to all.
+      expect(await guess(c, matchId, 0, one.word)).toMatchObject({
+        status: 'right',
+      });
+      const end = await phase(c, matchId, 'BOARD_RESULT', 0);
+      expect(end.board).toMatchObject({
+        word: one.word,
+        guessed: {
+          [one.players[0].user.id]: 3,
+          [one.players[1].user.id]: 2,
+        },
+        scores: { [one.artist.user.id]: 2 },
+      });
+
+      // Another player draws next, another word on a clean sheet.
+      const two = await turn(actors, clients, matchId, 1);
+      expect(two.artist.user.id).not.toBe(one.artist.user.id);
+      expect(two.word).not.toBe(one.word);
+
+      // The drawing of the turn before can still be reported, against its player only.
+      const report = (who: Actor, body: Json) =>
+        client(t, who).post('/reports', {
+          targetType: 'USER',
+          targetId: one.artist.user.id,
+          reason: 'offensive',
+          drawing: { matchId, round: 0 },
+          ...body,
+        });
+      const sent = await report(one.players[1], {});
+      expect(sent.status).toBe(201);
+      const row = await t.prisma.report.findUniqueOrThrow({
+        where: { id: (sent.body as Json).id },
+      });
+      expect(row.evidence).toMatchObject({
+        kind: 'drawing',
+        matchId,
+        round: 0,
+        word: { ar: expect.any(String), en: expect.any(String) },
+      });
+      expect((row.evidence as Json).svg).toMatch(/^<svg /);
+      expect(row.details).toContain((row.evidence as Json).word.ar);
+      expect((await report(one.players[1], {})).body).toEqual({
+        id: row.id,
+        duplicate: true,
+      });
+      expect(
+        (await report(one.players[1], { targetId: one.players[0].user.id }))
+          .status,
+      ).toBe(404);
+      expect((await report(await signUp(t), {})).status).toBe(404);
+      await clients[0].emit('match:end', { matchId });
+    });
+
+    it('another word once, a turn skipped by its player or the host, and a podium with the scores', async () => {
+      const { r, actors, clients } = await room(2, {
+        nextBoardLength: 'SHORT',
+      });
+      const matchId = await begin(r, 'draw-and-guess');
+      const act = (who: GameClient, round: number, action: string) =>
+        who.emit('match:draw_turn', { matchId, round, action });
+      const one = await turn(actors, clients, matchId, 0);
+      const [g] = one.guessers;
+      expect(await act(g, 0, 'change')).toMatchObject({
+        status: 'not_your_turn',
+      });
+      expect(await act(one.drawer, 0, 'dance')).toMatchObject({ ok: false });
+      expect(await act(one.drawer, 0, 'change')).toMatchObject({
+        status: 'ok',
+      });
+      const second = await one.drawer.waitFor(
+        'match:draw_word',
+        (d) => d.canChange === false,
+      );
+      expect(second.word).not.toBe(one.word);
+      const told = await g.waitFor(
+        'match:board_move',
+        (m) => m.kind === 'changed',
+      );
+      expect(told.letters).toEqual(expect.any(Array));
+      expect(told).not.toHaveProperty('word');
+      expect(await act(one.drawer, 0, 'change')).toMatchObject({
+        status: 'not_allowed',
+      });
+      // The word it was before is only a wrong guess now.
+      expect(await guess(g, matchId, 0, one.word)).toMatchObject({
+        status: expect.stringMatching(/wrong|close/),
+      });
+      // Nobody guesses it: its player gives up, and nobody scores.
+      expect(await act(one.drawer, 0, 'skip')).toMatchObject({ status: 'ok' });
+      const over = await phase(g, matchId, 'BOARD_RESULT', 0);
+      expect(over.board).toMatchObject({ word: second.word, guessed: {} });
+
+      const two = await turn(actors, clients, matchId, 1);
+      await guess(two.guessers[0], matchId, 1, two.word);
+      await phase(clients[0], matchId, 'BOARD_RESULT', 1);
+      const host = clients[0];
+      const three = await turn(actors, clients, matchId, 2);
+      expect(await act(host, 2, 'skip')).toMatchObject({ status: 'ok' });
+      expect(await act(three.drawer, 2, 'skip')).toMatchObject({
+        status: 'late',
+      });
+      const four = await turn(actors, clients, matchId, 3);
+      await guess(four.guessers[0], matchId, 3, four.word);
+      const won = await podium(host, matchId);
+      const scores = (won.standings as Json[]).map((x) => x.score as number);
+      // Two words were guessed: three points for the guess, one for the drawing.
+      expect(scores.reduce((n, x) => n + x, 0)).toBe(8);
+      const met = await t.prisma.boardSeen.count({
+        where: { userId: actors[0].user.id, game: 'draw-and-guess' },
+      });
+      expect(met).toBe(8);
+    });
+
+    it('a text the room should not see is refused, and only its player is told', async () => {
+      const { r, actors, clients } = await room(3);
+      const matchId = await begin(r, 'draw-and-guess');
+      const one = await turn(actors, clients, matchId, 0);
+      const [b] = one.guessers;
+      expect(await guess(b, matchId, 0, 'س'.repeat(41))).toMatchObject({
+        status: 'refused',
+      });
+      expect(await guess(b, matchId, 0, 'رحلة إلى إسرائيل')).toMatchObject({
+        status: 'refused',
+      });
+      expect(await guess(b, matchId, 0, '   ')).toMatchObject({ ok: false });
+      expect(
+        one.drawer.events.filter(
+          (e) => e.event === 'match:board_move' && e.payload?.kind === 'guess',
+        ),
+      ).toEqual([]);
+      await clients[0].emit('match:end', { matchId });
+    });
+
+    it('goes on with another player when the one who draws has left for good', async () => {
+      const { r, actors, clients } = await room(3);
+      const matchId = await begin(r, 'draw-and-guess');
+      const one = await turn(actors, clients, matchId, 0);
+      one.drawer.close();
+      const left = one.guessers[0];
+      await phase(left, matchId, 'BOARD_RESULT', 0);
+      const next = await phase(left, matchId, 'BOARD_PLAY', 1);
+      expect(next.board.drawer).not.toBe(one.artist.user.id);
+      await Promise.all(
+        one.guessers.map((c) => c.emit('match:end', { matchId })),
+      );
+    });
   });
 
   it('stops while everyone is away, and deals the same board again when one is back', async () => {

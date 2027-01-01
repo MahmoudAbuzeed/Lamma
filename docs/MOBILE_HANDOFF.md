@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.45.0
+# Lamma mobile handoff (Flutter) — v0.46.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.45.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.46.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -928,6 +928,15 @@ correct, total, ms, xp, streak, level, … }`. Finishing twice answers the same,
 - `memory-pairs`: the start has `cards` (every `face` null) and `total` pairs. `move { card }` →
   `{ status: 'open', card, face, pair: boolean | null, done }`; two that are not a pair close when
   the next card is turned over. Finish when `done`; before that it is 409 `BOARD_PLAY_OVER`.
+- `draw-and-guess` (0.46.0): the start has `doodles: [{ lines, letters: { ar, en }, keys }]` (`total`
+  of them), `side` (255), `itemMs` (25000 for each), `salt` and `credit`. `lines` are `[x, y, x, y…]` on a
+  square of `side`: draw them one after the other. `keys` are the salted keys of every name that is
+  right, as in a play's document, so the app can take the name while it is typed; then, or for any
+  other text the player sends, `move { item, text, ms }` → `{ status: 'right', word: { ar, en },
+  points, done } | { status: 'close' | 'wrong' | 'late' }`, and `move { item, pass: true }` when the
+  player gives up or the time is over → `{ status: 'passed', word, points: 0, done }`. Items go in
+  order, and one sent twice answers the same. `points` are 100 falling to 40 with `ms`. Finish when
+  `done`. Show `credit` by the doodle: the drawings are from Google's Quick, Draw! set, CC BY 4.0.
 
 `art` is an emoji: draw it with the app's own picture set.
 
@@ -1729,7 +1738,7 @@ images are png, jpeg or webp up to 2 MB, audio up to 1.5 MB. With the `handwriti
   `{ items: [{ id, createdAt, quiz: { id, title, format, lang, itemCount, plays, ratingSum,
   ratingCount, coverMediaId, categoryId, category, author: { id, name, username } } }], nextCursor }` (newest first; the
   card is nested under `quiz`, and `id` is the favorite's id, used as the cursor; `q` filters by
-  quiz title, case-insensitive substring). Reports: `POST /api/reports { targetType: QUIZ|COMMENT|USER|ROOM|MODE, targetId, reason, details? }`
+  quiz title, case-insensitive substring). Reports: `POST /api/reports { targetType: QUIZ|COMMENT|USER|ROOM|MODE, targetId, reason, details?, drawing? }` (`drawing: { matchId, round }`, 0.46.0, is a drawing of that `USER` in «ارسم وخمّن»: the server keeps it in the report's `evidence.svg`, and answers `MATCH_NOT_FOUND` to anyone who was not in the match)
 → `{ id, duplicate }`; `reason` is one of `wrong_answer`, `offensive`, `copyright`, `spam`,
 `cheating`, `harassment`, `other` (free text goes in `details`); 30 per hour.
 - Curation (users with roles): `GET /api/curation/me` (my roles), `GET /api/curation/queue`,

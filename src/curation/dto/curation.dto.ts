@@ -5,14 +5,18 @@ import {
   ReportStatus,
   ReportTarget,
 } from '@prisma/client';
-import { Transform } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   IsEnum,
   IsIn,
+  IsInt,
   IsOptional,
   IsString,
   IsUUID,
+  Max,
   MaxLength,
+  Min,
+  ValidateNested,
 } from 'class-validator';
 import { PageQuery } from '../../common/pagination';
 
@@ -66,6 +70,17 @@ export class ApplyCuratorDto {
   note: string;
 }
 
+export class ReportedDrawingDto {
+  @IsUUID()
+  matchId: string;
+
+  /** The turn it was drawn in (`board.round`). */
+  @IsInt()
+  @Min(0)
+  @Max(999)
+  round: number;
+}
+
 export class CreateReportDto {
   @IsEnum(ReportTarget)
   targetType: ReportTarget;
@@ -89,6 +104,12 @@ export class CreateReportDto {
   @IsString()
   @MaxLength(1000)
   details?: string;
+
+  /** With a USER: the drawing of theirs in «ارسم وخمّن» that the report is about. */
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => ReportedDrawingDto)
+  drawing?: ReportedDrawingDto;
 }
 
 export class ResolveReportDto {

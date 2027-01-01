@@ -1,5 +1,6 @@
 import type Redis from 'ioredis';
 import type { EyeDeal } from '../../boards/quick-eye';
+import type { InkOp } from '../../boards/draw';
 import type { MemoryTable } from '../../boards/memory';
 
 const TTL = 6 * 3600;
@@ -48,7 +49,27 @@ export interface MemoryRound extends RoundBase {
   pair: boolean;
 }
 
-export type BoardRound = EyeRound | DiffRound | MemoryRound;
+export interface DrawRound extends RoundBase {
+  game: 'draw-and-guess';
+  /** For each turn of the match, its word and the one it can be changed for. */
+  words: Array<[string, string]>;
+  /** The word being drawn, by its id, and whether it is the second of the two. */
+  word: string;
+  changed: boolean;
+  drawer: string | null;
+  /** The seats, in the order they draw. */
+  order: string[];
+  /** Who guessed it, and the points it gave them. */
+  guessed: Record<string, number>;
+}
+
+/** What a report needs of a drawing once its turn is over. */
+export interface DrawingInfo {
+  drawer: string;
+  word: string;
+}
+
+export type BoardRound = EyeRound | DiffRound | MemoryRound | DrawRound;
 
 /**
  * What a game with no quiz keeps in Redis beside the match: one record, the
@@ -108,6 +129,61 @@ export class BoardState {
       this.key(id),
     ])
       await this.r.expire(key, TTL);
+  }
+
+  // ─── The drawing of a turn ────────────────────────────────────────
+
+  private inkKey(id: string, idx: number): string {
+    return `match:${id}:ink:${idx}`;
+  }
+
+  /** A clean sheet, and whose it is: a report may come after the turn. */
+  async openInk(id: string, idx: number, info: DrawingInfo) {
+    const key = this.inkKey(id, idx);
+    await this.r
+      .multi()
+      .del(key, `${key}:size`)
+      .set(`${key}:info`, JSON.stringify(info), 'EX', TTL)
+      .exec();
+  }
+
+  async drawing(id: string, idx: number): Promise<DrawingInfo | null> {
+    const raw = await this.r.get(`${this.inkKey(id, idx)}:info`);
+    return raw ? (JSON.parse(raw) as DrawingInfo) : null;
+  }
+
+  /** Adds to the drawing; false when the sheet holds no more. */
+  async addInk(
+    id: string,
+    idx: number,
+    op: InkOp,
+    size: number,
+    max: { ops: number; numbers: number },
+  ): Promise<boolean> {
+    const key = this.inkKey(id, idx);
+    // What a wiped sheet held is free again.
+    if ('clear' in op) {
+      await this.r.del(key, `${key}:size`);
+      return true;
+    }
+    const [ops, used] = await Promise.all([
+      this.r.llen(key),
+      this.r.get(`${key}:size`),
+    ]);
+    if (ops >= max.ops || Number(used ?? 0) + size > max.numbers) return false;
+    await this.r
+      .multi()
+      .rpush(key, JSON.stringify(op))
+      .incrby(`${key}:size`, size)
+      .expire(key, TTL)
+      .expire(`${key}:size`, TTL)
+      .exec();
+    return true;
+  }
+
+  async ink(id: string, idx: number): Promise<InkOp[]> {
+    const raw = await this.r.lrange(this.inkKey(id, idx), 0, -1);
+    return raw.map((op) => JSON.parse(op) as InkOp);
   }
 
   // ─── A wrong tap's wait ───────────────────────────────────────────

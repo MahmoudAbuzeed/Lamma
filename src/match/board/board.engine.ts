@@ -5,7 +5,8 @@ import {
 } from '@nestjs/common';
 import type { Mode, Prisma } from '@prisma/client';
 import type Redis from 'ioredis';
-import { BOARD_FLAGS } from '../../boards/boards';
+import { BOARD_FLAGS, shuffled } from '../../boards/boards';
+import type { AyahIndex } from '../../content-policy/ayah';
 import {
   DIFFERENCES,
   DIFF_FREEZE_MS,
@@ -15,6 +16,23 @@ import {
   hitSpot,
   pickPhotos,
 } from '../../boards/differences';
+import {
+  DRAWER_POINTS_MAX,
+  GUESS_LENGTH,
+  SHEET_NUMBERS,
+  SHEET_OPS,
+  dealWords,
+  drawTurns,
+  drawWord,
+  drawWords,
+  guessPoints,
+  inkSize,
+  judgeDrawGuess,
+  letterCounts,
+  readInk,
+  sheetOf,
+  wordIn,
+} from '../../boards/draw';
 import {
   allTaken,
   canOpen,
@@ -39,6 +57,7 @@ import type { PrismaService } from '../../prisma/prisma.service';
 import type { QuizDocument } from '../../quiz/quiz-document';
 import type { RealtimeService } from '../../realtime/realtime.service';
 import type { RoomService } from '../../room/room.service';
+import { cleanText, guessProblem } from '../aflam/aflam-turns';
 import type { MatchState } from '../match-state';
 import {
   PHASE_MS,
@@ -51,6 +70,7 @@ import {
   BoardState,
   type BoardRound,
   type DiffRound,
+  type DrawRound,
   type MemoryRound,
 } from './board-state';
 
@@ -78,6 +98,14 @@ export interface BoardDeps {
     event: string,
     payload: Record<string, unknown>,
   ) => Promise<void>;
+  /** To some of the players only: the word a player draws is told to nobody else. */
+  emitTo: (
+    ctx: MatchContext,
+    userIds: string[],
+    event: string,
+    payload: Record<string, unknown>,
+  ) => Promise<void>;
+  ayahIndex: () => AyahIndex;
   abort: (ctx: MatchContext) => Promise<void>;
   finished: (
     matchId: string,
@@ -90,7 +118,7 @@ export interface BoardStartOptions {
   startingMs?: number;
 }
 
-/** A move: the picture tapped, the place tapped on a photo, or the card turned over. */
+/** A move: the picture tapped, the place tapped on a photo, the card turned over, or a guess. */
 export interface BoardMove {
   /** The board it is meant for: a tap that arrives after its board is late. */
   round: number;
@@ -98,6 +126,7 @@ export interface BoardMove {
   x?: number;
   y?: number;
   card?: number;
+  text?: string;
 }
 
 export type BoardMoveResult =
@@ -110,7 +139,19 @@ export type BoardMoveResult =
   | { status: 'taken' }
   /** Memory: the card is open. */
   | { status: 'open'; pair: boolean | null }
+  /** Draw and guess: a letter or two off, or a text the room is not shown. */
+  | { status: 'close' | 'refused' }
   | { status: 'late' | 'not_player' | 'not_your_turn' | 'not_allowed' };
+
+/** What the player who draws sends: lines, the last one back, or a clean sheet. */
+export interface BoardInk {
+  round: number;
+  lines?: unknown;
+  undo?: unknown;
+  clear?: unknown;
+}
+
+export type DrawTurnAction = 'change' | 'skip';
 
 /** The boards in a row nobody touches before the game is given up. */
 const IDLE_LIMIT = 4;
@@ -273,8 +314,13 @@ export class BoardEngine {
         difficulty: 'MEDIUM',
         hostVoice: settings.hostVoice,
         hostUserId,
-        // Only the photos are counted; the other games take as long as they take.
-        itemCount: first.game === 'spot-the-difference' ? board.target : 0,
+        // Only the photos and the drawings are counted; the other games take as long as they take.
+        itemCount:
+          first.game === 'spot-the-difference'
+            ? board.target
+            : first.game === 'draw-and-guess'
+              ? first.words.length
+              : 0,
         phase: 'LOBBY',
         phaseSeq: 0,
         phaseStartedAt: now,
@@ -378,6 +424,26 @@ export class BoardEngine {
           order: userIds,
           pair: false,
         };
+      case 'draw-and-guess': {
+        if (!drawWords().length)
+          throw new ForbiddenException(coded('BOARD_OFF'));
+        const words = dealWords(
+          drawTurns(board.target, userIds.length),
+          userIds.length,
+          await this.seenBy(board.game, userIds),
+          this.d.rng,
+        );
+        return {
+          ...base,
+          game: board.game,
+          words,
+          word: words[0][0],
+          changed: false,
+          drawer: null,
+          order: shuffled(userIds, this.d.rng),
+          guessed: {},
+        };
+      }
     }
   }
 
@@ -439,6 +505,8 @@ export class BoardEngine {
         return r.idx + 1 >= r.photos.length;
       case 'memory-pairs':
         return allTaken(r.table);
+      case 'draw-and-guess':
+        return r.idx + 1 >= r.words.length;
     }
   }
 
@@ -459,6 +527,15 @@ export class BoardEngine {
     const now = opened ?? (await this.store.round(id));
     if (!now || now.epoch !== expectedSeq) return;
     if (now.game === 'memory-pairs' && !now.turn) return this.d.abort(ctx);
+    if (now.game === 'draw-and-guess') {
+      if (!now.drawer) return this.d.abort(ctx);
+      // A drawing that a pause cut short is still on the sheet.
+      if (opened && (round.done || now.drawer !== (round as DrawRound).drawer))
+        await this.store.openInk(id, now.idx, {
+          drawer: now.drawer,
+          word: now.word,
+        });
+    }
     const readyMs = now.game === 'spot-the-difference' ? DIFF_READY_MS : 0;
     const seq = await this.d.enter(
       ctx,
@@ -467,9 +544,10 @@ export class BoardEngine {
       readyMs + ctx.rules.board!.playSeconds * 1000,
       now.idx,
       0,
-      { board: { ...(await this.view(now)), readyMs } },
+      { board: { ...(await this.view(ctx, now)), readyMs } },
     );
     if (!seq) return;
+    if (now.game === 'draw-and-guess') await this.tellDrawer(ctx, now);
     await this.store.touch(id);
     await this.d.rooms.setCurrentMatch(ctx.meta.roomId, id);
   }
@@ -496,13 +574,26 @@ export class BoardEngine {
         };
       case 'spot-the-difference':
         return { ...r, ...base, found: r.done ? {} : r.found };
+      case 'draw-and-guess': {
+        const order = this.seats(r.order, players);
+        const stays =
+          !r.done &&
+          r.drawer !== null &&
+          players.some((p) => p.userId === r.drawer && p.connected);
+        if (stays) return { ...r, ...base, order };
+        return {
+          ...r,
+          ...base,
+          order,
+          drawer: nextInTurn(order, players, r.drawer),
+          // Somebody may have seen the word of a turn that was cut short.
+          word: r.words[base.idx][r.done ? 0 : 1],
+          changed: !r.done,
+          guessed: {},
+        };
+      }
       case 'memory-pairs': {
-        const order = [
-          ...r.order,
-          ...players
-            .filter((p) => p.role === 'PLAYER' && !r.order.includes(p.userId))
-            .map((p) => p.userId),
-        ];
+        const order = this.seats(r.order, players);
         // A pair plays again, as does a turn that a pause cut short.
         const stays =
           r.turn !== null &&
@@ -520,8 +611,32 @@ export class BoardEngine {
     }
   }
 
+  /** The seats in their order, with those who came since at the end. */
+  private seats(order: string[], players: PlayerState[]): string[] {
+    return [
+      ...order,
+      ...players
+        .filter((p) => p.role === 'PLAYER' && !order.includes(p.userId))
+        .map((p) => p.userId),
+    ];
+  }
+
+  private wordOf(ctx: MatchContext, r: DrawRound): string {
+    const word = drawWord(r.word);
+    return word ? wordIn(word, toLocale(ctx.meta.lang)) : '';
+  }
+
+  private async tellDrawer(ctx: MatchContext, r: DrawRound) {
+    if (!r.drawer) return;
+    await this.d.emitTo(ctx, [r.drawer], 'match:draw_word', {
+      round: r.idx,
+      word: this.wordOf(ctx, r),
+      canChange: !r.changed,
+    });
+  }
+
   /** The board as everyone may see it: nothing here gives an answer away. */
-  private async view(r: BoardRound) {
+  private async view(ctx: MatchContext, r: BoardRound) {
     const base = { game: r.game, round: r.idx, scores: r.scores };
     switch (r.game) {
       case 'quick-eye':
@@ -530,6 +645,14 @@ export class BoardEngine {
         return { ...base, ...(await this.photoView(r)) };
       case 'memory-pairs':
         return { ...base, turn: r.turn, ...tableView(r.table) };
+      case 'draw-and-guess':
+        return {
+          ...base,
+          drawer: r.drawer,
+          turns: r.words.length,
+          letters: letterCounts(this.wordOf(ctx, r)),
+          guessed: r.guessed,
+        };
     }
   }
 
@@ -557,7 +680,7 @@ export class BoardEngine {
   }
 
   /** What a finished board adds to its view: the answer, and who had it. */
-  private outcome(r: BoardRound) {
+  private outcome(ctx: MatchContext, r: BoardRound) {
     switch (r.game) {
       case 'quick-eye':
         return { shared: r.deal.shared, winner: r.winner };
@@ -565,6 +688,8 @@ export class BoardEngine {
         return { spots: diffPhoto(r.photos[Math.max(0, r.idx)])?.spots ?? [] };
       case 'memory-pairs':
         return { pair: r.pair };
+      case 'draw-and-guess':
+        return { word: this.wordOf(ctx, r) };
     }
   }
 
@@ -582,7 +707,12 @@ export class BoardEngine {
       ctx.rules.board!.resultSeconds * 1000,
       round.idx,
       0,
-      { board: { ...(await this.view(round)), ...this.outcome(round) } },
+      {
+        board: {
+          ...(await this.view(ctx, round)),
+          ...this.outcome(ctx, round),
+        },
+      },
     );
     if (!seq) return;
     await this.store.change(id, (r) => ({
@@ -651,10 +781,16 @@ export class BoardEngine {
         data: { status: 'FINISHED', endedAt: new Date() },
       }),
     ]);
-    if (round.game === 'spot-the-difference')
+    const met =
+      round.game === 'spot-the-difference'
+        ? round.photos
+        : round.game === 'draw-and-guess'
+          ? [...new Set(round.words.slice(0, round.idx + 1).flat())]
+          : [];
+    if (met.length)
       await prisma.boardSeen.createMany({
         data: standings.flatMap((s) =>
-          round.photos.map((itemId) => ({
+          met.map((itemId) => ({
             userId: s.userId,
             game: round.game,
             itemId,
@@ -708,6 +844,8 @@ export class BoardEngine {
         return this.tapPhoto(ctx, userId, move);
       case 'memory-pairs':
         return this.turnCard(ctx, userId, move);
+      case 'draw-and-guess':
+        return this.guess(ctx, userId, move);
     }
   }
 
@@ -860,6 +998,206 @@ export class BoardEngine {
     return { status: 'open', pair };
   }
 
+  // ─── Draw and guess ───────────────────────────────────────────────
+
+  /** Everyone who is here and still guessing. */
+  private guessers(r: DrawRound, players: PlayerState[]): PlayerState[] {
+    return players.filter(
+      (p) =>
+        p.role === 'PLAYER' &&
+        p.connected &&
+        p.userId !== r.drawer &&
+        !(p.userId in r.guessed),
+    );
+  }
+
+  /** A guess: the word takes points, a near miss is told to its player alone. */
+  private async guess(
+    ctx: MatchContext,
+    userId: string,
+    move: BoardMove,
+  ): Promise<BoardMoveResult> {
+    const id = ctx.meta.id;
+    const text = cleanText(move.text);
+    if (!text) throw this.bad('text required');
+    if (text.length > GUESS_LENGTH) return { status: 'refused' };
+    const before = await this.store.round(id);
+    if (
+      before?.game !== 'draw-and-guess' ||
+      before.idx !== move.round ||
+      before.done
+    )
+      return { status: 'late' };
+    const word = drawWord(before.word);
+    if (!word) return { status: 'late' };
+    if (before.drawer === userId || userId in before.guessed)
+      return { status: 'not_allowed' };
+    const verdict = judgeDrawGuess(text, word);
+    if (verdict === 'close') return { status: 'close' };
+    if (verdict === 'wrong') {
+      if (guessProblem(text, this.d.ayahIndex())) return { status: 'refused' };
+      await this.d.emit(ctx, 'match:board_move', {
+        round: before.idx,
+        userId,
+        kind: 'guess',
+        text,
+      });
+      return { status: 'wrong', freezeMs: 0 };
+    }
+    const players = await this.d.state.players(id);
+    const after = await this.store.change(id, (r) => {
+      if (
+        r.game !== 'draw-and-guess' ||
+        r.idx !== move.round ||
+        r.word !== before.word ||
+        r.done ||
+        userId in r.guessed
+      )
+        return null;
+      const had = Object.keys(r.guessed).length;
+      const scores = { ...r.scores };
+      scores[userId] = (scores[userId] ?? 0) + guessPoints(had);
+      if (r.drawer && had < DRAWER_POINTS_MAX)
+        scores[r.drawer] = (scores[r.drawer] ?? 0) + 1;
+      const next: DrawRound = {
+        ...r,
+        scores,
+        touched: true,
+        guessed: { ...r.guessed, [userId]: guessPoints(had) },
+      };
+      return { ...next, done: !this.guessers(next, players).length };
+    });
+    if (after?.game !== 'draw-and-guess') return { status: 'late' };
+    await this.d.emit(ctx, 'match:board_move', {
+      round: after.idx,
+      userId,
+      kind: 'guessed',
+      points: after.guessed[userId],
+      scores: after.scores,
+    });
+    if (after.done) await this.showResult(ctx, ctx.meta.phaseSeq, after);
+    else
+      await this.d.emitTo(ctx, [userId], 'match:draw_word', {
+        round: after.idx,
+        word: this.wordOf(ctx, after),
+        canChange: false,
+      });
+    return { status: 'right' };
+  }
+
+  /** The drawing in play, or why this player cannot touch it. */
+  private async drawingNow(matchId: string, round: number) {
+    const ctx = await this.d.state.context(matchId);
+    if (ctx?.rules.board?.game !== 'draw-and-guess')
+      throw new NotFoundException(coded('MATCH_NOT_FOUND'));
+    const r = await this.store.round(matchId);
+    const open =
+      ctx.meta.phase === 'BOARD_PLAY' &&
+      r?.game === 'draw-and-guess' &&
+      r.idx === round &&
+      !r.done;
+    return { ctx, r: open ? r : null };
+  }
+
+  /** More of the drawing, from the player whose turn it is. */
+  async draw(
+    matchId: string,
+    userId: string,
+    ink: BoardInk,
+  ): Promise<{ status: 'ok' | 'late' | 'not_your_turn' | 'full' }> {
+    const op = readInk(ink);
+    if (!op) throw this.bad('lines, undo or clear required');
+    const { ctx, r } = await this.drawingNow(matchId, ink.round);
+    if (!r) return { status: 'late' };
+    if (r.drawer !== userId) return { status: 'not_your_turn' };
+    const added = await this.store.addInk(matchId, r.idx, op, inkSize(op), {
+      ops: SHEET_OPS,
+      numbers: SHEET_NUMBERS,
+    });
+    if (!added) return { status: 'full' };
+    if (!r.touched)
+      await this.store.change(matchId, (x) =>
+        x.touched || x.idx !== r.idx ? null : { ...x, touched: true },
+      );
+    await this.d.emit(ctx, 'match:drawn', { round: r.idx, ...op });
+    return { status: 'ok' };
+  }
+
+  /**
+   * `change`: another word, once, for a player who has drawn nothing yet.
+   * `skip`: that player or the host ends the turn.
+   */
+  async drawTurn(
+    matchId: string,
+    userId: string,
+    dto: { round: number; action: DrawTurnAction },
+  ): Promise<{ status: 'ok' | 'late' | 'not_your_turn' | 'not_allowed' }> {
+    const { ctx, r } = await this.drawingNow(matchId, dto.round);
+    if (!r) return { status: 'late' };
+    const draws = r.drawer === userId;
+    if (!draws && (dto.action !== 'skip' || ctx.meta.hostUserId !== userId))
+      return { status: 'not_your_turn' };
+    if (dto.action === 'skip') {
+      const ended = await this.store.change(matchId, (x) =>
+        x.idx === r.idx && !x.done ? { ...x, done: true, touched: true } : null,
+      );
+      if (!ended) return { status: 'late' };
+      await this.showResult(ctx, ctx.meta.phaseSeq, ended);
+      return { status: 'ok' };
+    }
+    if ((await this.store.ink(matchId, r.idx)).length)
+      return { status: 'not_allowed' };
+    const changed = await this.store.change(matchId, (x) =>
+      x.game === 'draw-and-guess' &&
+      x.idx === r.idx &&
+      !x.done &&
+      !x.changed &&
+      !Object.keys(x.guessed).length
+        ? { ...x, changed: true, word: x.words[x.idx][1] }
+        : null,
+    );
+    if (changed?.game !== 'draw-and-guess') return { status: 'not_allowed' };
+    await this.store.openInk(matchId, r.idx, {
+      drawer: userId,
+      word: changed.word,
+    });
+    await this.d.emit(ctx, 'match:board_move', {
+      round: r.idx,
+      userId,
+      kind: 'changed',
+      letters: letterCounts(this.wordOf(ctx, changed)),
+    });
+    await this.tellDrawer(ctx, changed);
+    return { status: 'ok' };
+  }
+
+  /** A player who left may have been the last one still guessing. */
+  async onDisconnect(ctx: MatchContext): Promise<void> {
+    const { r } = await this.drawingNow(ctx.meta.id, ctx.meta.itemIdx);
+    if (!r || !Object.keys(r.guessed).length) return;
+    if (this.guessers(r, await this.d.state.players(ctx.meta.id)).length)
+      return;
+    const ended = await this.store.change(ctx.meta.id, (x) =>
+      x.idx === r.idx && !x.done ? { ...x, done: true } : null,
+    );
+    if (ended) await this.showResult(ctx, ctx.meta.phaseSeq, ended);
+  }
+
+  /** What only some may know of a drawing, for a player who joins again. */
+  private async sheetFor(ctx: MatchContext, r: DrawRound, userId?: string) {
+    const ops = await this.store.ink(ctx.meta.id, r.idx);
+    const draws = userId !== undefined && r.drawer === userId;
+    return {
+      lines: sheetOf(ops),
+      ...((draws || (userId && userId in r.guessed)) && {
+        word: this.wordOf(ctx, r),
+      }),
+      ...(draws && {
+        canChange: !r.changed && !ops.length && !Object.keys(r.guessed).length,
+      }),
+    };
+  }
+
   // ─── Snapshot ─────────────────────────────────────────────────────
 
   /** The match as a player who joins again finds it. */
@@ -875,8 +1213,10 @@ export class BoardEngine {
     const shown =
       round && round.idx >= 0
         ? {
-            ...(await this.view(round)),
-            ...(m.phase === 'BOARD_RESULT' && this.outcome(round)),
+            ...(await this.view(ctx, round)),
+            ...(round.game === 'draw-and-guess' &&
+              (await this.sheetFor(ctx, round, userId))),
+            ...(m.phase === 'BOARD_RESULT' && this.outcome(ctx, round)),
             readyMs: round.game === 'spot-the-difference' ? DIFF_READY_MS : 0,
           }
         : null;

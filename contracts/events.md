@@ -41,7 +41,9 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 | `room:react` | `{ roomId?, kind: 'tomato' \| 'heart' \| 'laugh' \| 'zaghrouta', toUserId?: userId \| null }` (0.43.0; any member, spectators too, in the lobby and in every phase of a match; `toUserId` is one other member, `null` or absent the whole room). Six at once, then two a second per connection | `sent`: false when the other player has left or cannot be reached; `REACTIONS_OFF` (the host's `settings.reactions` or the `reactions` flag is off), `RATE_LIMITED`, `BAD_REQUEST`, `ROOM_UNAVAILABLE`, `ROOM_NOT_FOUND` |
 | `match:answer` | `{ matchId, itemIdx, seq, answerId: uuid, payload, wager? }` — `seq` is the `phaseSeq` of the QUESTION phase. Party: `wager` is the confidence value for this item (integer 1..itemCount, not yet spent), sent with the answer instead of a `match:wager` before it; ignored on the finale item | `status: 'accepted' \| 'dup' \| 'late' \| 'wrong_phase' \| 'locked' \| 'not_player' \| 'beaten' \| 'bad_wager' \| 'not_captain'`, `serverMs`. Teams: this is the captain locking the team's one answer; anyone else gets `not_captain` and nothing is stored, and a second lock for the same question is a `dup` (see "Teams" below). `bad_wager` (the value is out of range or spent; nothing was stored, send again) comes with `remaining: number[]`. A party answer that carried `wager`, and every answer in the table flow, also returns `wager` (the stake it was scored against) and, on a main item, `remaining` (the values still unspent). Table flow: `peers: [{ userId, payload, wager }]`, the answers already in (absent in a room of more than 12 players). A `dup` returns the same extras for the answer that was stored first |
 | `match:suggest` | `{ matchId, itemIdx, seq, payload }` (Teams, during QUESTION; `seq` and `payload` as in `match:answer`; `payload: null` takes the caller's proposal back). A member proposes an answer to their own side; a later proposal replaces the earlier one. Counts in the answer rate limit; a payload over 2048 characters of JSON is `BAD_REQUEST` | `status: 'accepted' \| 'wrong_phase' \| 'not_player' \| 'locked' \| 'team_locked'`. `team_locked`: the side has already answered this question. `locked`: the caller left the app on this question. `wrong_phase` also in a match that is not a Teams match |
-| `match:board_move` | `{ matchId, round, symbol }` (Quick Eye), `{ matchId, round, x, y }` (Spot the difference, both 0 to 1 of the photo) or `{ matchId, round, card }` (Memory), during BOARD_PLAY; `round` is the board the move is meant for. See "Games with no quiz" below | `status: 'right' \| 'wrong' \| 'frozen' \| 'taken' \| 'open' \| 'late' \| 'not_player' \| 'not_your_turn' \| 'not_allowed'`, with `freezeMs` on `wrong` and `frozen`, `spot` on a change found, `pair: boolean \| null` on `open` |
+| `match:board_move` | `{ matchId, round, symbol }` (Quick Eye), `{ matchId, round, x, y }` (Spot the difference, both 0 to 1 of the photo) `{ matchId, round, card }` (Memory) or `{ matchId, round, text }` (Draw and guess, 0.46.0: a guess, at most 40 characters), during BOARD_PLAY; `round` is the board the move is meant for. See "Games with no quiz" below | `status: 'right' \| 'wrong' \| 'frozen' \| 'taken' \| 'open' \| 'late' \| 'not_player' \| 'not_your_turn' \| 'not_allowed' \| 'close' \| 'refused'`, with `freezeMs` on `wrong` and `frozen`, `spot` on a change found, `pair: boolean \| null` on `open` |
+| `match:draw` | `{ matchId, round, lines: InkLine[] }`, `{ matchId, round, undo: true }` or `{ matchId, round, clear: true }` (Draw and guess, 0.46.0; the player who draws, during BOARD_PLAY). Send one at a time, about nine a second, and wait for the ack before the next. See "Draw and guess" below | `status: 'ok' \| 'late' \| 'not_your_turn' \| 'full'` (`full`: the sheet holds no more until a `clear`); `BAD_REQUEST`, `RATE_LIMITED` |
+| `match:draw_turn` | `{ matchId, round, action: 'change' \| 'skip' }` (Draw and guess, 0.46.0). `change`: another word, once, for the player who draws and only before the first line. `skip`: that player or the host ends the turn | `status: 'ok' \| 'late' \| 'not_your_turn' \| 'not_allowed'` |
 | `match:focus` | `{ matchId, focused: boolean, awayMs? }`: the app went to the background (`focused: false`; send it on the move to hidden, not on inactive, which a call banner or Control Center also causes) or came back (`focused: true`, `awayMs` = how long it was away). See "Leaving the app" below | `leftApp, forfeited`: what the server holds for the caller on the current item (`forfeited` is never true in a party) |
 | `match:buzz` | `{ matchId, itemIdx }` (buzzer modes) | `status: 'won' \| 'lost' \| 'wrong_phase' \| 'locked'` |
 | `match:wager` | `{ matchId, itemIdx, points }` during ROUND_INTRO/QUESTION before answering (party table flow: also after answering, while QUESTION is open) | `accepted, wager` (the bet as clamped to `min ≤ wager ≤ min(max, max(score, min))`). Party: during QUESTION the confidence pick, an integer 1..itemCount not yet spent (ack adds `remaining: number[]`); during FINALE_WAGER the finale bet, one of `rules.party.finale.bets` (`[0, 10, 20]`; anything else is `accepted: false`). Table flow: after answering, while QUESTION is open, a new unspent value replaces the one sent with the answer; the answer keeps its verdict and is rescored, `remaining` counts the new value as spent, and `match:peer_answer` is sent again with the new `wager`. The value the answer already carries is accepted and changes nothing. From LOCKED on, on the finale item, and for a spent or out-of-range value it is `accepted: false` and the answer keeps its value |
@@ -94,7 +96,9 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `match:phase` | `{ phase, phaseSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount, endedBy? }` (`endedBy` only on ABORTED, and only when the host stopped the match with `match:end`: that host's userId. Go back to the room's lobby then; an ABORTED without it is the pause timer's. Aflam phases carry `aflam`; see "Aflam" below) |
 | `match:aflam_suggestions` | `{ turnIdx, titles: [{ id, title, kind, origin }], reshufflesLeft }` (to the players of the side that names the title only: when AFLAM_PICK opens and after each `match:aflam_suggest`) |
 | `match:aflam_secret` | `{ turnIdx, title, kind, origin, pickedBy: userId \| null, source: 'list' \| 'typed' \| 'auto' }` (to the side that named the title and to the actor only, when AFLAM_ACT opens. `auto`: nobody picked in time and the server chose. Nobody else gets the title before AFLAM_RESULT) |
-| `match:board_move` | A move in a game with no quiz, to the room. `{ round, userId, kind: 'miss', freezeMs }`; `{ round, userId, kind: 'found', spot: { spot, userId, x, y, r }, left, scores }`; `{ round, userId, kind: 'open', card, face }` |
+| `match:board_move` | A move in a game with no quiz, to the room. `{ round, userId, kind: 'miss', freezeMs }`; `{ round, userId, kind: 'found', spot: { spot, userId, x, y, r }, left, scores }`; `{ round, userId, kind: 'open', card, face }`. Draw and guess (0.46.0): `{ round, userId, kind: 'guess', text }`, a guess that was wrong; `{ round, userId, kind: 'guessed', points, scores }`, never with the word; `{ round, userId, kind: 'changed', letters }`, another word on a clean sheet |
+| `match:drawn` | `{ round, lines }`, `{ round, undo: true }` or `{ round, clear: true }` (Draw and guess, 0.46.0): what `match:draw` added, to the whole room, its sender too |
+| `match:draw_word` | `{ round, word, canChange }` (Draw and guess, 0.46.0): to the player who draws when the turn opens and after a `change`, and to a player whose guess was right. Nobody else gets the word before BOARD_RESULT |
 | `match:aflam_guessed` | `{ turnIdx, userId, text }` (to the room: a typed guess that was wrong) |
 | `match:item` | `{ itemIdx, item: SanitizedItem, timeLimitMs, preload: PreloadEntry[], pool?, buckets?, regions?, image?, mapAssetId?, finale?, difficulty? }` (sent in ROUND_INTRO; the party finale item is sent with its QUESTION phase instead, with `itemIdx = itemCount`, `finale: true` and the voted `difficulty`). Each `PreloadEntry` is `{ id, assetId, kind, status, url, variants, width, height, durationMs, attribution }`; `attribution` is the credit the picture's licence asks for, or null |
 | `match:answer_count` | `{ itemIdx, answered, total }` (table flow: plus `userId`, the player whose answer just came in. Teams: both numbers count sides, not players) |
@@ -353,7 +357,7 @@ its video calls are configured); otherwise `room:start` answers `AFLAM_OFF`.
 
 ## Games with no quiz
 
-Three games played on a board everyone sees (`rules.board = { game, target, playSeconds,
+Four games played on a board everyone sees (`rules.board = { game, target, playSeconds,
 resultSeconds }`), started while the game's flag is on (else `BOARD_OFF`) with two connected
 players or more (else `BOARD_PLAYERS`). `length` falls back to `settings.nextBoardLength`, then to
 NORMAL, and sets `target`:
@@ -363,6 +367,7 @@ NORMAL, and sets `target`:
 | `quick-eye` | points that win | 5, 10, 15 | 30 a deal |
 | `spot-the-difference` | photos | 2, 3, 5 | 90 a photo |
 | `memory-pairs` | pairs on the table | 6, 8, 10 | 25 a turn |
+| `draw-and-guess` (0.46.0) | the fewest drawings | 4, 8, 12 | 80 a drawing |
 
 - **`match:phase.board`** is on BOARD_PLAY and BOARD_RESULT: `{ game, round, scores: { userId:
   points }, readyMs, … }`, where `round` is also `itemIdx`. BOARD_RESULT adds the answer.
@@ -382,7 +387,23 @@ NORMAL, and sets `target`:
   turn turns two cards over; a pair stays open, scores, and plays again, and anything else passes
   the turn on, as does time. A closed card's `face` is null: what is under it is never sent.
   BOARD_RESULT adds `pair`.
-- **Ends.** At the target, after the last photo, or when the table is clear. Equal points share a
+- **Draw and guess** («ارسم وخمّن», 0.46.0): `drawer: userId`, `turns` (the drawings of the match:
+  `target`, rounded up so that everyone draws as often),
+  `letters: number[]` (how long each part of the word is), `guessed: { userId: points }`. The word
+  goes to `drawer` alone, in `match:draw_word`. Anyone else sends guesses as `text`, in Arabic or
+  English, whatever the spelling (the answer normaliser): `right` takes 3 points, 2 for the second
+  player and 1 for each one after, and a point for the drawer, 3 a drawing at most; `close` is a
+  letter or two away and is told to its sender only; `refused` is a text the room may not see;
+  anything else is shown to the room as `kind: 'guess'`. The turn ends when everyone connected has
+  it, at the time, or on `match:draw_turn` `skip`. BOARD_RESULT adds `word`.
+  A drawing is a list of `InkLine = { id, c, w, p }` on a square of 1000 by 1000: `id` numbers the
+  player's lines from 1, `c` 0 to 7 is a colour (`#1b1b1b #d8345f #e8821e #f2c230 #2c9a4b #2a6fdb
+  #8a5a34` and the rubber, `#ffffff`, on white paper), `w` 0 to 2 a width (8, 18 or 42), `p` is
+  `x, y, x, y…`. A piece with the id of the last line goes on with it. At most 8 lines and 600
+  numbers in one `match:draw`; at most 1500 ops and 24000 numbers on a sheet.
+  The snapshot's `board` adds `lines`, the sheet as it is, and for whoever may know it `word` (and
+  `canChange` for the drawer).
+- **Ends.** At the target, after the last photo or drawing, or when the table is clear. Equal points share a
   `rank`, so more than one player can be first. Four boards in a row nobody touches abort the
   match. XP: 5 for playing, 4 a point, 15 for winning, at most 100. There is no auto-rematch.
 - **Snapshot.** The common keys (`quizId` and `item` are null, `itemTimeMs` is `playSeconds`) plus

@@ -13,13 +13,18 @@ import {
   ValidateNested,
 } from 'class-validator';
 
-/** One move of a player alone: a place on the photo, or a card to turn over. */
+/** One move of a player alone: a place on the photo, a card to turn over, or a doodle's name. */
 export class BoardMoveDto {
   /** Spot the difference: both photos are on screen, so the clock starts. */
   @IsOptional() @IsBoolean() ready?: boolean;
   @IsOptional() @IsNumber() @Min(0) @Max(1) x?: number;
   @IsOptional() @IsNumber() @Min(0) @Max(1) y?: number;
   @IsOptional() @IsInt() @Min(0) @Max(63) card?: number;
+  /** Draw and guess: which doodle, its name (or `pass`), and how long it was on screen. */
+  @IsOptional() @IsInt() @Min(0) @Max(63) item?: number;
+  @IsOptional() @IsString() @MaxLength(60) text?: string;
+  @IsOptional() @IsBoolean() pass?: boolean;
+  @IsOptional() @IsInt() @Min(0) @Max(600_000) ms?: number;
 }
 
 export class EyeTapDto {

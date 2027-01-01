@@ -158,6 +158,12 @@ site/           the landing page's static files and the emails' pictures (site/m
   list of modes, and `GET /games` names them under `boards`, never under `games`, whose readers
   need a `quizId`. A photo pair is in git twice (`content/media`), its second copy the same as the
   first but for exactly five places (`content/boards/spot-the-difference.json`).
+- **Draw and guess** (`src/boards/draw.ts`, `content/boards/draw-words.json` and `doodles.json`). The word
+  being drawn goes to its player and to whoever has guessed it, by `emitTo`, and to the room only with
+  BOARD_RESULT; a near miss is told to its sender alone. The sheet is a list of ops per turn in Redis
+  (`match:{id}:ink:{round}`), kept a few hours so a drawing can still be reported; the report keeps its own
+  copy (`Report.evidence`). A word or a doodle is added only after it has been looked at: nothing religious
+  but Islam's own, no weapons, nothing that reads as something else.
 - **Nightly riddles.** `src/riddles`: a season is a file (`content/riddles/<slug>.json`) in the image,
   played by everyone on the same night, which opens at 19:00 in Cairo (`cairoInstant`, never a fixed
   offset). `RiddleSeason` holds only the real first night, set by an admin before anyone has

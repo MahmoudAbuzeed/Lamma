@@ -4,6 +4,12 @@ import { expectCode } from '../kit/content';
 import { quiesce } from '../kit/live';
 import { BOARD_FLAGS } from '../../src/boards/boards';
 import { diffPhoto, diffPhotos } from '../../src/boards/differences';
+import {
+  DOODLES_A_GAME,
+  doodles,
+  drawWord,
+  type Doodle,
+} from '../../src/boards/draw';
 import { memoryPairs } from '../../src/boards/memory';
 import { BOARD_GAMES } from '../../src/mode/mode-rules';
 import { RedisService } from '../../src/redis/redis.service';
@@ -326,6 +332,102 @@ describe('games with no quiz, alone (e2e)', () => {
       expect(done.body).toMatchObject({ correct: 8, total: 8, record: true });
       expect(done.body.turns).toBeGreaterThanOrEqual(8);
       expect(done.body.xp).toBeGreaterThan(5);
+    });
+  });
+
+  describe('Draw and guess', () => {
+    /** The doodle on screen, from its lines: nothing else on the wire names it. */
+    const shownAs = (view: Json): Doodle =>
+      doodles().find(
+        (d) => JSON.stringify(d.lines) === JSON.stringify(view.lines),
+      )!;
+
+    it('sends ten doodles with no name on them, and judges each name', async () => {
+      const play = await start(player, 'draw-and-guess');
+      expect(play).toMatchObject({
+        itemMs: 25000,
+        total: DOODLES_A_GAME,
+        side: 255,
+        credit: expect.stringContaining('CC BY 4.0'),
+      });
+      const dealt = (play.doodles as Json[]).map(shownAs);
+      expect(new Set(dealt.map((d) => d.word)).size).toBe(DOODLES_A_GAME);
+      const first = drawWord(dealt[0].word)!;
+      expect(JSON.stringify(play)).not.toContain(first.ar);
+
+      const go = (body: object) => move(player, play.playId, body);
+      const rush = (ms: number) => edit(play.playId, (p) => (p.since -= ms));
+      expect(await go({ item: 1, text: first.ar })).toEqual({ status: 'late' });
+      expect(await go({ item: 0, text: 'كلام ملوش علاقة' })).toEqual({
+        status: 'wrong',
+      });
+      await rush(3000);
+      const right = await go({ item: 0, text: first.en, ms: 2500 });
+      expect(right).toMatchObject({
+        status: 'right',
+        word: { ar: first.ar, en: first.en },
+        done: false,
+      });
+      expect(right.points).toBeGreaterThan(80);
+      // Sent twice, it is answered the same and paid once.
+      expect(await go({ item: 0, text: first.en, ms: 2500 })).toEqual(right);
+      // A time that could not be is not believed.
+      await rush(20_000);
+      const slow = await go({
+        item: 1,
+        text: drawWord(dealt[1].word)!.ar,
+        ms: 20_000,
+      });
+      expect(slow.points).toBeLessThan(right.points);
+      const passed = await go({ item: 2, pass: true });
+      expect(passed).toMatchObject({
+        status: 'passed',
+        points: 0,
+        word: { ar: drawWord(dealt[2].word)!.ar },
+      });
+      // Its time ran out long ago: the name is right, and too late.
+      await rush(60_000);
+      expect(
+        await go({ item: 3, text: drawWord(dealt[3].word)!.ar, ms: 60_000 }),
+      ).toMatchObject({ status: 'passed', points: 0 });
+      for (let i = 4; i < DOODLES_A_GAME; i++) {
+        await rush(2000);
+        expect(
+          await go({ item: i, text: drawWord(dealt[i].word)!.ar, ms: 1500 }),
+        ).toMatchObject({ status: 'right', done: i === DOODLES_A_GAME - 1 });
+      }
+      const end = await finish(player, play.playId);
+      expect(end.status).toBe(200);
+      expect(end.body).toMatchObject({
+        correct: DOODLES_A_GAME - 2,
+        total: DOODLES_A_GAME,
+      });
+      expect((end.body as Json).score).toBeGreaterThan(400);
+      expect(await best(player)).toHaveProperty(['draw-and-guess']);
+    });
+
+    it('deals doodles this player has not met', async () => {
+      const again = await start(player, 'draw-and-guess');
+      const seen = await t.prisma.boardSeen.findMany({
+        where: { userId: player.user.id, game: 'draw-and-guess' },
+        select: { itemId: true },
+      });
+      expect(seen).toHaveLength(DOODLES_A_GAME * 2);
+      expect(new Set(seen.map((s) => s.itemId)).size).toBe(DOODLES_A_GAME * 2);
+      expect(again.doodles).toHaveLength(DOODLES_A_GAME);
+    });
+
+    it('a move with nothing in it is refused', async () => {
+      const play = await start(player, 'draw-and-guess');
+      for (const body of [{ text: 'قطة' }, { item: 0 }, { item: 0, text: ' ' }])
+        expect(
+          (
+            await client(t, player).post(
+              `/boards/plays/${play.playId}/move`,
+              body,
+            )
+          ).status,
+        ).toBe(400);
     });
   });
 

@@ -164,9 +164,9 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["game", "target", "playSeconds", "resultSeconds"],
-      "description": "A game with no quiz (0.45.0), official modes only: the server deals a board and judges every move on it. Missing in every mode that asks questions. target: quick-eye the points that win, spot-the-difference the photos played, memory-pairs the pairs on the table, set per match by room:start length / settings.nextBoardLength. playSeconds: the time on one board (a pair of cards, a photo, a player's turn). resultSeconds: how long its outcome shows. See events.md, \"Games with no quiz\".",
+      "description": "A game with no quiz (0.45.0), official modes only: the server deals a board and judges every move on it. Missing in every mode that asks questions. target: quick-eye the points that win, spot-the-difference the photos played, memory-pairs the pairs on the table, draw-and-guess (0.46.0) the fewest drawings of the match, set per match by room:start length / settings.nextBoardLength. playSeconds: the time on one board (a pair of cards, a photo, a player's turn). resultSeconds: how long its outcome shows. See events.md, \"Games with no quiz\".",
       "properties": {
-        "game": { "enum": ["quick-eye", "spot-the-difference", "memory-pairs"] },
+        "game": { "enum": ["quick-eye", "spot-the-difference", "memory-pairs", "draw-and-guess"] },
         "target": { "type": "integer", "minimum": 1, "maximum": 30 },
         "playSeconds": { "type": "integer", "minimum": 5, "maximum": 300 },
         "resultSeconds": { "type": "integer", "minimum": 1, "maximum": 30 }

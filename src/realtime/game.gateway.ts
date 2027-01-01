@@ -16,7 +16,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { RealtimeService } from './realtime.service';
 import { RoomService } from '../room/room.service';
 import { MatchEngine } from '../match/match.engine';
-import type { BoardMove } from '../match/board/board.engine';
+import type { BoardInk, BoardMove } from '../match/board/board.engine';
 import { ShowdownService } from '../showdown/showdown.service';
 import { RedisService } from '../redis/redis.service';
 import { PushService } from '../push/push.service';
@@ -1117,7 +1117,65 @@ export class GameGateway
           x: body.x,
           y: body.y,
           card: body.card,
+          text: body.text,
         })),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  /** Draw and guess: a piece of the drawing, from the player whose turn it is. */
+  @SubscribeMessage('match:draw')
+  async draw(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string } & BoardInk,
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    if (typeof body?.matchId !== 'string' || !Number.isInteger(body.round))
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['matchId, round required'],
+      });
+    try {
+      return {
+        ok: true,
+        ...(await this.engine.boards.draw(body.matchId, client.data.userId, {
+          round: body.round,
+          lines: body.lines,
+          undo: body.undo,
+          clear: body.clear,
+        })),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  /** Draw and guess: another word, or the end of this turn. */
+  @SubscribeMessage('match:draw_turn')
+  async drawTurn(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string; round: number; action: string },
+  ): Promise<Ack> {
+    const g = this.guard(client);
+    if (g) return g;
+    if (
+      typeof body?.matchId !== 'string' ||
+      !Number.isInteger(body.round) ||
+      (body.action !== 'change' && body.action !== 'skip')
+    )
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['matchId, round and action (change | skip) required'],
+      });
+    try {
+      return {
+        ok: true,
+        ...(await this.engine.boards.drawTurn(
+          body.matchId,
+          client.data.userId,
+          { round: body.round, action: body.action },
+        )),
       };
     } catch (err) {
       return fromError(err, client.data.locale);

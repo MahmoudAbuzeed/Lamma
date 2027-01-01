@@ -163,6 +163,17 @@ export const modes = defineMessages({
     ar: 'اقلب بطاقتين: الصورة ولغزها زوج، والزوج يمنحك دورًا آخر.',
     en: 'Turn two cards over: a picture and the riddle it answers are a pair, and a pair plays again.',
   },
+  'draw-and-guess.name': {
+    'ar-EG': 'ارسم وخمّن',
+    ar: 'ارسم وخمّن',
+    en: 'Draw and guess',
+  },
+  'draw-and-guess.description': {
+    'ar-EG':
+      'واحد يرسم كلمة سر والباقي يكتبوا هي إيه: اللي يعرفها الأول ياخد نقط أكتر.',
+    ar: 'لاعب يرسم كلمة سرية والبقية يكتبون ما هي: من يعرفها أولًا يأخذ نقاطًا أكثر.',
+    en: 'One player draws a secret word and the others type what it is: the sooner, the more points.',
+  },
   'aflam.name': { 'ar-EG': 'أفلام', ar: 'أفلام', en: 'Aflam' },
   'aflam.description': {
     'ar-EG': 'فريقين: مثّل الفيلم قدام الكاميرا من غير ولا كلمة وفريقك يخمّن.',

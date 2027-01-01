@@ -65,6 +65,7 @@ describe('ModeService', () => {
             'quick-eye',
             'spot-the-difference',
             'memory-pairs',
+            'draw-and-guess',
           ],
         },
       },

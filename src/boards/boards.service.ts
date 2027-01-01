@@ -14,6 +14,7 @@ import { MediaService } from '../media/media.service';
 import { BOARD_GAMES, type BoardGame } from '../mode/mode-rules';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
+import { hashKey, keysFor } from '../answer-match/normalize';
 import { BOARD_FLAGS } from './boards';
 import {
   DIFFERENCES,
@@ -26,6 +27,18 @@ import {
   hitSpot,
   type DiffPhoto,
 } from './differences';
+import {
+  DOODLE_CREDIT,
+  DOODLE_MS,
+  DOODLE_SIDE,
+  dealDoodles,
+  doodlePoints,
+  doodles,
+  drawWord,
+  judgeDrawGuess,
+  letterCounts,
+  type DrawWord,
+} from './draw';
 import {
   MEMORY_SOLO_PAIRS,
   allTaken,
@@ -52,6 +65,8 @@ const TTL_S = 3600;
 const LOADING_MS = 20_000;
 /** What a tap may be ahead of the server's clock, by a slow answer on the way. */
 const LATE_MS = 3000;
+/** Nobody sees a doodle and names it faster than this. */
+const FASTEST_NAME_MS = 600;
 /** Games a day that give XP; after them the score still counts. */
 const XP_GAMES_A_DAY = 12;
 const DAY_MS = 86_400_000;
@@ -81,7 +96,21 @@ type Play = PlayBase &
         turns: number;
         endedAt: number | null;
       }
+    | {
+        game: 'draw-and-guess';
+        /** The doodles, in order; the next one to name is at `answers.length`. */
+        doodles: string[];
+        answers: DoodleAnswer[];
+        /** When the last one was answered: nobody names the next one before that. */
+        since: number;
+      }
   );
+
+interface DoodleAnswer {
+  right: boolean;
+  ms: number;
+  points: number;
+}
 
 export interface BoardResult {
   score: number;
@@ -273,6 +302,62 @@ export class BoardsService {
           },
         };
       }
+      case 'draw-and-guess': {
+        const seen = await this.prisma.boardSeen.findMany({
+          where: { userId: base.userId, game },
+          select: { itemId: true, at: true },
+        });
+        // The ones not met come first, then those met longest ago.
+        const dealt = dealDoodles(
+          new Map(seen.map((s) => [s.itemId, s.at.getTime()])),
+          Math.random,
+        );
+        if (!dealt.length) throw new NotFoundException(coded('BOARD_OFF'));
+        const ids = dealt.map((d) => d.id);
+        const row = { userId: base.userId, game };
+        await this.prisma.$transaction([
+          this.prisma.boardSeen.deleteMany({
+            where: { ...row, itemId: { in: ids } },
+          }),
+          this.prisma.boardSeen.createMany({
+            data: ids.map((itemId) => ({ ...row, itemId })),
+            skipDuplicates: true,
+          }),
+        ]);
+        const salt = randomUUID();
+        return {
+          play: {
+            ...base,
+            game,
+            doodles: ids,
+            answers: [],
+            since: base.createdAt,
+          },
+          view: {
+            limitMs: null,
+            itemMs: DOODLE_MS,
+            total: dealt.length,
+            side: DOODLE_SIDE,
+            credit: DOODLE_CREDIT,
+            salt,
+            doodles: dealt.map((d) => {
+              const word = drawWord(d.word)!;
+              return {
+                lines: d.lines,
+                letters: {
+                  ar: letterCounts(word.ar),
+                  en: letterCounts(word.en),
+                },
+                // So the app takes the name as it is typed, and cannot read it.
+                keys: keysFor({
+                  canonical: word.ar,
+                  aliases: [word.en, ...word.aliases],
+                }).map((k) => hashKey(k, salt)),
+              };
+            }),
+          },
+        };
+      }
     }
   }
 
@@ -289,7 +374,60 @@ export class BoardsService {
         return this.tapPhoto(id, raw, play, dto);
       case 'memory-pairs':
         return this.turnCard(id, raw, play, dto);
+      case 'draw-and-guess':
+        return this.nameDoodle(id, raw, play, dto);
     }
+  }
+
+  /** A name for the doodle on screen, or none: `pass`, which its time running out is too. */
+  private async nameDoodle(
+    id: string,
+    raw: string,
+    play: Extract<Play, { game: 'draw-and-guess' }>,
+    dto: BoardMoveDto,
+  ) {
+    const item = play.answers.length;
+    if (dto.item === undefined) throw this.bad('item required');
+    if (!dto.pass && !dto.text?.trim()) throw this.bad('text or pass required');
+    const now = Date.now();
+    const named = (word: DrawWord) => ({ ar: word.ar, en: word.en });
+    // The answer to this one is known: a call sent twice is told the same.
+    const before = play.answers[dto.item];
+    if (before)
+      return {
+        status: before.right ? 'right' : 'passed',
+        word: named(this.wordOfDoodle(play.doodles[dto.item])),
+        points: before.points,
+        done: item >= play.doodles.length,
+      };
+    if (dto.item !== item || item >= play.doodles.length)
+      return { status: 'late' };
+    const word = this.wordOfDoodle(play.doodles[item]);
+    const elapsed = now - play.since;
+    const ms = Math.max(FASTEST_NAME_MS, Math.min(dto.ms ?? elapsed, elapsed));
+    const verdict =
+      dto.pass || ms > DOODLE_MS + LATE_MS
+        ? 'passed'
+        : judgeDrawGuess(dto.text!, word);
+    if (verdict === 'wrong' || verdict === 'close') return { status: verdict };
+    const right = verdict === 'right';
+    const answer: DoodleAnswer = {
+      right,
+      ms: Math.min(ms, DOODLE_MS),
+      points: right ? doodlePoints(ms) : 0,
+    };
+    const answers = [...play.answers, answer];
+    await this.store(id, raw, { ...play, answers, since: now });
+    return {
+      status: verdict,
+      word: named(word),
+      points: answer.points,
+      done: answers.length >= play.doodles.length,
+    };
+  }
+
+  private wordOfDoodle(id: string): DrawWord {
+    return drawWord(doodles().find((d) => d.id === id)!.word)!;
   }
 
   /** When the clock of a photo started: once both are shown, or when loading took too long. */
@@ -423,6 +561,18 @@ export class BoardsService {
           xp: 5 + Math.round(score / 50),
           perfect: play.turns === pairs,
           shown: { turns: play.turns },
+        };
+      }
+      case 'draw-and-guess': {
+        const correct = play.answers.filter((a) => a.right).length;
+        return {
+          score: play.answers.reduce((n, a) => n + a.points, 0),
+          correct,
+          total: play.doodles.length,
+          ms: play.answers.reduce((n, a) => n + a.ms, 0),
+          xp: correct ? 5 + correct * 3 : 0,
+          perfect: correct === play.doodles.length,
+          shown: {},
         };
       }
     }

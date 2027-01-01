@@ -268,6 +268,9 @@ export class MatchEngine {
       enter: (ctx, expectedSeq, phase, ms, itemIdx, roundIdx, extra) =>
         this.enter(ctx, expectedSeq, phase, ms, itemIdx, roundIdx, extra),
       emit: (ctx, event, payload) => this.emit(ctx, event, payload),
+      emitTo: (ctx, userIds, event, payload) =>
+        this.emitTo(ctx, userIds, event, payload),
+      ayahIndex: quranIndex,
       abort: (ctx) => this.abort(ctx),
       finished: (matchId, results) => this.runFinishHooks(matchId, results),
     });
@@ -2956,6 +2959,8 @@ export class MatchEngine {
       if (seq) await this.state.setPaused(matchId, Date.now(), before);
     }
     if (ctx.rules.aflam.enabled) await this.aflam.onDisconnect(ctx, userId);
+    if (stillHere && ctx.rules.board?.game === 'draw-and-guess')
+      await this.boards.onDisconnect(ctx);
     if (isTeamPlay(ctx.rules)) {
       await this.teamPlay.handover(ctx, userId);
       // Their side may have nobody left to wait for.

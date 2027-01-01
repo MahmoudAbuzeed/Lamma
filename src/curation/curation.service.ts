@@ -26,6 +26,8 @@ import { ModerationService } from '../moderation/moderation.service';
 import { RoomWatchService } from '../moderation/room-watch.service';
 import { MailService } from '../mail/mail.service';
 import { RedisService } from '../redis/redis.service';
+import { BoardState } from '../match/board/board-state';
+import { drawWord, sheetOf, sheetSvg } from '../boards/draw';
 
 /** Report mails sent in an hour, whoever reports. */
 export const REPORT_MAILS_PER_HOUR = 30;
@@ -481,6 +483,13 @@ export class CurationService {
       });
       if (!room) throw new NotFoundException(coded('ROOM_NOT_FOUND'));
     }
+    const evidence = dto.drawing ? await this.drawingOf(userId, dto) : null;
+    // Whoever reads the report sees what it is of, whatever page it is read on.
+    const details = evidence
+      ? [`«${evidence.word.ar}» (drawing)`, dto.details]
+          .filter(Boolean)
+          .join('\n')
+      : dto.details;
     const existing = await this.prisma.report.findFirst({
       where: {
         // A room is reported again once its last report no longer opens it.
@@ -489,6 +498,10 @@ export class CurationService {
         targetType: dto.targetType,
         targetId: dto.targetId,
         status: 'OPEN',
+        // Another drawing of the same player is another report.
+        ...(evidence && {
+          evidence: { path: ['key'], equals: evidence.key },
+        }),
       },
       select: { id: true },
     });
@@ -499,14 +512,51 @@ export class CurationService {
         targetType: dto.targetType,
         targetId: dto.targetId,
         reason: dto.reason,
-        details: dto.details,
+        details,
+        ...(evidence && { evidence }),
       },
     });
     if (dto.targetType === 'QUIZ' && this.ai.isAvailable()) {
       runInBackground(this.triageReport(report.id), 'report.triage');
     }
-    runInBackground(this.mailReport(userId, dto), 'report.mail');
+    runInBackground(
+      this.mailReport(userId, { ...dto, details }),
+      'report.mail',
+    );
     return { id: report.id, duplicate: false };
+  }
+
+  /**
+   * A drawing of «ارسم وخمّن», kept with the report: it is gone from the match
+   * a few hours later. Only somebody who was in the match may send it, and only
+   * against the player who drew it.
+   */
+  private async drawingOf(userId: string, dto: CreateReportDto) {
+    const { matchId, round } = dto.drawing!;
+    const boards = new BoardState(this.redis.client);
+    const [info, mine] = await Promise.all([
+      boards.drawing(matchId, round),
+      this.prisma.matchPlayer.findFirst({
+        where: { matchId, userId },
+        select: { id: true },
+      }),
+    ]);
+    if (
+      !info ||
+      !mine ||
+      dto.targetType !== 'USER' ||
+      info.drawer !== dto.targetId
+    )
+      throw new NotFoundException(coded('MATCH_NOT_FOUND'));
+    const word = drawWord(info.word);
+    return {
+      kind: 'drawing',
+      key: `${matchId}:${round}`,
+      matchId,
+      round,
+      word: { ar: word?.ar ?? info.word, en: word?.en ?? info.word },
+      svg: sheetSvg(sheetOf(await boards.ink(matchId, round))),
+    };
   }
 
   /** Tells the team by mail, up to a number an hour that a flood of reports cannot pass. */

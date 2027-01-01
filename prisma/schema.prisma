@@ -1012,6 +1012,8 @@ model Report {
   reporter     User         @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
   reason       String
   details      String?
+  // What was reported, when it would be gone by the time a moderator looks: a drawing.
+  evidence     Json?
   status       ReportStatus @default(OPEN)
   aiVerdict    Json?
   resolvedById String?

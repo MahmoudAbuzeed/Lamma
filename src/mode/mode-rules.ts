@@ -76,6 +76,7 @@ export const BOARD_GAMES = [
   'quick-eye',
   'spot-the-difference',
   'memory-pairs',
+  'draw-and-guess',
 ] as const;
 export type BoardGame = (typeof BOARD_GAMES)[number];
 
@@ -83,7 +84,8 @@ export interface BoardRules {
   game: BoardGame;
   /**
    * How long the game is: `quick-eye` the points that win it,
-   * `spot-the-difference` the photos played, `memory-pairs` the pairs on the table.
+   * `spot-the-difference` the photos played, `memory-pairs` the pairs on the
+   * table, `draw-and-guess` the fewest drawings (everyone draws as often).
    */
   target: number;
   /** Seconds on one board: a pair of cards, a photo, a player's turn. */
@@ -103,6 +105,7 @@ export const BOARD_TARGETS: Record<BoardGame, Record<BoardLength, number>> = {
   'quick-eye': { SHORT: 5, NORMAL: 10, LONG: 15 },
   'spot-the-difference': { SHORT: 2, NORMAL: 3, LONG: 5 },
   'memory-pairs': { SHORT: 6, NORMAL: 8, LONG: 10 },
+  'draw-and-guess': { SHORT: 4, NORMAL: 8, LONG: 12 },
 };
 
 /** The rules of one board game at the length its host chose. */
@@ -683,6 +686,23 @@ export const OFFICIAL_MODES: OfficialMode[] = [
         target: BOARD_TARGETS['memory-pairs'].NORMAL,
         playSeconds: 25,
         resultSeconds: 3,
+      },
+    },
+    applicableFormats: [],
+  },
+  {
+    slug: 'draw-and-guess',
+    name: 'Draw and guess',
+    description:
+      'One player draws a secret word and the others type what it is: the sooner, the more points.',
+    rules: {
+      timer: { kind: 'none', seconds: 300 },
+      hints: 'never',
+      board: {
+        game: 'draw-and-guess',
+        target: BOARD_TARGETS['draw-and-guess'].NORMAL,
+        playSeconds: 80,
+        resultSeconds: 6,
       },
     },
     applicableFormats: [],
