@@ -14,6 +14,7 @@ import { seedSystemUsers } from '../../prisma/seed-system-users';
 import { seedBadges } from '../../prisma/seed-badges';
 import { seedDevUsers } from '../../prisma/seed-dev-users';
 import { seedFixtures } from '../../prisma/seed-fixtures';
+import { seedBoards } from '../../prisma/seed-boards';
 
 async function ensureDatabase(): Promise<void> {
   const admin = new PrismaClient({
@@ -53,6 +54,7 @@ async function seed(prisma: PrismaClient): Promise<void> {
     });
     await seedFixtureMedia(prisma, admin.id);
     await seedFixtures(prisma, admin.id);
+    await seedBoards(prisma);
   } finally {
     console.log = log;
   }

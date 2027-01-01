@@ -10071,6 +10071,190 @@
         ]
       }
     },
+    "/api/boards/best": {
+      "get": {
+        "operationId": "BoardsController_best",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "My best score in each game with no quiz",
+        "tags": [
+          "boards"
+        ]
+      }
+    },
+    "/api/boards/plays/{id}/move": {
+      "post": {
+        "operationId": "BoardsController_move",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BoardMoveDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "A move in a game I play alone",
+        "tags": [
+          "boards"
+        ]
+      }
+    },
+    "/api/boards/plays/{id}/finish": {
+      "post": {
+        "operationId": "BoardsController_finish",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FinishBoardDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The end of a game I play alone, and its score",
+        "tags": [
+          "boards"
+        ]
+      }
+    },
+    "/api/boards/{game}/plays": {
+      "post": {
+        "operationId": "BoardsController_start",
+        "parameters": [
+          {
+            "name": "game",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Start a game with no quiz, alone",
+        "tags": [
+          "boards"
+        ]
+      }
+    },
     "/api/playlists": {
       "get": {
         "operationId": "PlaylistController_list",
@@ -11510,6 +11694,14 @@
         "properties": {}
       },
       "FirstNightDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "BoardMoveDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "FinishBoardDto": {
         "type": "object",
         "properties": {}
       },

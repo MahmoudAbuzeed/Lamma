@@ -125,6 +125,24 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     category: 'games',
     enabled: true,
   },
+  {
+    key: 'game_quick_eye',
+    label: 'Game: Quick Eye (one picture on both cards)',
+    category: 'games',
+    enabled: true,
+  },
+  {
+    key: 'game_spot_difference',
+    label: 'Game: Spot the difference (two real photos)',
+    category: 'games',
+    enabled: true,
+  },
+  {
+    key: 'game_memory_pairs',
+    label: 'Game: Memory (a picture and its riddle)',
+    category: 'games',
+    enabled: true,
+  },
   // AI
   {
     key: 'ai_enabled',

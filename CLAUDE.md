@@ -150,6 +150,14 @@ site/           the landing page's static files and the emails' pictures (site/m
   other (`MODE_NOT_APPLICABLE` otherwise), and the pool never finishes. Anything new that lists or
   picks modes or quizzes must leave them out. Its pictures are kept in git (`inRepo: true`,
   `content/media/<assetId>`), and the seed puts them in the bucket.
+- **Games with no quiz.** `BOARD_GAMES` in `mode-rules.ts` names them, `src/boards` holds each game's
+  rules and its solo plays, `src/match/board` the room's (`rules.board`, flags in `BOARD_FLAGS`,
+  fail-closed). One board is one record (`match:{id}:board`, or `board-play:{id}` alone) and changes
+  only through its compare-and-set, so of two taps one is first. What is not found yet never
+  leaves the server: the places of a photo's changes, the face of a closed card. They are on no
+  list of modes, and `GET /games` names them under `boards`, never under `games`, whose readers
+  need a `quizId`. A photo pair is in git twice (`content/media`), its second copy the same as the
+  first but for exactly five places (`content/boards/spot-the-difference.json`).
 - **Nightly riddles.** `src/riddles`: a season is a file (`content/riddles/<slug>.json`) in the image,
   played by everyone on the same night, which opens at 19:00 in Cairo (`cairoInstant`, never a fixed
   offset). `RiddleSeason` holds only the real first night, set by an admin before anyone has

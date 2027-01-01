@@ -133,6 +133,36 @@ export const modes = defineMessages({
     ar: 'تُرفع المربعات عن الصورة واحدًا تلو الآخر: كلما أجبت أبكر زادت نقاطك.',
     en: 'Tiles lift off a photo one by one: the earlier the right answer, the more points.',
   },
+  'quick-eye.name': {
+    'ar-EG': 'العين السريعة',
+    ar: 'العين السريعة',
+    en: 'Quick Eye',
+  },
+  'quick-eye.description': {
+    'ar-EG': 'كارتين فيهم صورة واحدة مشتركة: أول واحد يدوس عليها ياخد النقطة.',
+    ar: 'بطاقتان بينهما صورة واحدة مشتركة: أول من يضغط عليها يأخذ النقطة.',
+    en: 'Two cards share exactly one picture: the first to tap it takes the point.',
+  },
+  'spot-the-difference.name': {
+    'ar-EG': 'الفرق فين؟',
+    ar: 'أين الفرق؟',
+    en: 'Spot the difference',
+  },
+  'spot-the-difference.description': {
+    'ar-EG': 'صورتين شبه بعض إلا في 5 حاجات: كل فرق لأول واحد يدوس عليه.',
+    ar: 'صورتان متشابهتان إلا في 5 أشياء: كل فرق لأول من يضغط عليه.',
+    en: 'Two photos that look the same but for five things: each one belongs to whoever taps it first.',
+  },
+  'memory-pairs.name': {
+    'ar-EG': 'كروت الذاكرة',
+    ar: 'بطاقات الذاكرة',
+    en: 'Memory',
+  },
+  'memory-pairs.description': {
+    'ar-EG': 'اقلب كارتين: الصورة وفزورتها جوز، والجوز بيديك دور كمان.',
+    ar: 'اقلب بطاقتين: الصورة ولغزها زوج، والزوج يمنحك دورًا آخر.',
+    en: 'Turn two cards over: a picture and the riddle it answers are a pair, and a pair plays again.',
+  },
   'aflam.name': { 'ar-EG': 'أفلام', ar: 'أفلام', en: 'Aflam' },
   'aflam.description': {
     'ar-EG': 'فريقين: مثّل الفيلم قدام الكاميرا من غير ولا كلمة وفريقك يخمّن.',

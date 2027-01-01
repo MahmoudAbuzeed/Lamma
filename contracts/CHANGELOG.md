@@ -3,6 +3,24 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.45.0 (2027-01-01)
+Three games with no quiz, alone and in a room. An app on 0.44 keeps working: the shelf names
+them in a list it does not read, and a room plays one only when a host's app starts it.
+
+- **Shelf.** `GET /games` adds `boards: [{ key, mode: { id, slug }, solo, room }]`, the games
+  that are on and have no pack, in the order to show them: `quick-eye`, `spot-the-difference`,
+  `memory-pairs`. Each has a flag of its own (`game_quick_eye`, `game_spot_difference`,
+  `game_memory_pairs`), off unless explicitly `true`. Their modes are on no list of modes.
+- **Alone.** `POST /boards/{game}/plays` deals a game, `POST /boards/plays/{id}/move` is a tap on
+  a photo or a card turned over, `POST /boards/plays/{id}/finish` scores it, `GET /boards/best` is
+  the player's best in each.
+- **In a room.** `room:start { roomId, modeId, length? }` with no `quizId`; the phases
+  `BOARD_PLAY` and `BOARD_RESULT`, each with a `board`; `match:board_move` both ways; the
+  snapshot's `board` and `myFreezeMs`. Rules: `rules.board = { game, target, playSeconds,
+  resultSeconds }`, for official modes only. New room setting `nextBoardLength`.
+- Players with the same points share a `rank` in these games.
+- New error codes `BOARD_OFF`, `BOARD_PLAYERS`, `BOARD_PLAY_OVER`.
+
 ## 0.44.0 (2027-01-01)
 A month of nightly riddles. An app on 0.43 keeps working: it never asks for them.
 

@@ -107,6 +107,21 @@ export const liveErrors = defineMessages({
     ar: 'لا يوجد لاعبون متصلون.',
     en: 'No connected players.',
   },
+  BOARD_OFF: {
+    'ar-EG': 'اللعبة دي مش متاحة دلوقتي.',
+    ar: 'هذه اللعبة غير متاحة حاليًا.',
+    en: 'This game is unavailable.',
+  },
+  BOARD_PLAYERS: {
+    'ar-EG': 'اللعبة دي محتاجة لاعبين على الأقل.',
+    ar: 'تحتاج هذه اللعبة إلى لاعبَين على الأقل.',
+    en: 'This game needs at least two players.',
+  },
+  BOARD_PLAY_OVER: {
+    'ar-EG': 'اللعبة دي خلصت، ابدأ واحدة جديدة.',
+    ar: 'انتهت هذه اللعبة، ابدأ لعبة جديدة.',
+    en: 'This game is over, start a new one.',
+  },
   AFLAM_OFF: {
     'ar-EG': 'لعبة أفلام مش متاحة دلوقتي.',
     ar: 'لعبة أفلام غير متاحة حاليًا.',

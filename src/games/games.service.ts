@@ -1,6 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { FeatureFlagService } from '../feature-flag/feature-flag.service';
+import { BOARD_FLAGS } from '../boards/boards';
+import { diffPhotos } from '../boards/differences';
+import { BOARD_GAMES, type BoardGame } from '../mode/mode-rules';
 import { GAMES, gameOf, gameTag, type GameKey } from './games';
 
 /** One card of the games shelf. */
@@ -15,6 +18,14 @@ export interface GameCard {
   room: boolean;
 }
 
+/** A game of the shelf that plays no quiz: the server deals its boards. */
+export interface BoardCard {
+  key: BoardGame;
+  mode: { id: string; slug: string };
+  solo: boolean;
+  room: boolean;
+}
+
 @Injectable()
 export class GamesService {
   constructor(
@@ -22,8 +33,39 @@ export class GamesService {
     private readonly flags: FeatureFlagService,
   ) {}
 
+  /**
+   * The shelf. The games with no pack are a list of their own, because an app
+   * that came before them expects a `quizId` on every card of `games`.
+   */
+  async list(): Promise<{ games: GameCard[]; boards: BoardCard[] }> {
+    const [{ games }, boards] = await Promise.all([
+      this.packs(),
+      this.boardGames(),
+    ]);
+    return { games, boards };
+  }
+
+  private async boardGames(): Promise<BoardCard[]> {
+    const on = BOARD_GAMES.filter(
+      (g) =>
+        this.flags.isExplicitlyEnabled(BOARD_FLAGS[g]) &&
+        (g !== 'spot-the-difference' || diffPhotos().length > 0),
+    );
+    if (!on.length) return [];
+    const modes = await this.prisma.mode.findMany({
+      where: { slug: { in: on }, status: 'PUBLISHED' },
+      select: { id: true, slug: true },
+    });
+    return on.flatMap((key) => {
+      const mode = modes.find((m) => m.slug === key);
+      return mode
+        ? [{ key, mode: { id: mode.id, slug: key }, solo: true, room: true }]
+        : [];
+    });
+  }
+
   /** The games that are on and can be played now, in shelf order. */
-  async list(): Promise<{ games: GameCard[] }> {
+  private async packs(): Promise<{ games: GameCard[] }> {
     const on = GAMES.filter((g) => this.flags.isExplicitlyEnabled(g.flag));
     if (!on.length) return { games: [] };
     const [quizzes, modes] = await Promise.all([

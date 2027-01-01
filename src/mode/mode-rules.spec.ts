@@ -2,6 +2,7 @@ import type { QuizFormat } from '@prisma/client';
 import {
   AFLAM_MODE_SLUG,
   ALL_FORMATS,
+  BOARD_GAMES,
   DEFAULT_AFLAM,
   DEFAULT_RULES,
   DEFAULT_SCORING,
@@ -394,9 +395,11 @@ describe('OFFICIAL_MODES', () => {
   it.each(OFFICIAL_MODES.map((m) => [m.slug, m] as const))(
     '%s is a valid combination for its formats',
     (_slug, mode) => {
-      // Aflam plays no quiz, so it fits no format.
-      if (mode.slug !== AFLAM_MODE_SLUG)
-        expect(mode.applicableFormats.length).toBeGreaterThan(0);
+      // Aflam and the board games play no quiz, so they fit no format.
+      const noQuiz: string[] = [AFLAM_MODE_SLUG, ...BOARD_GAMES];
+      expect(mode.applicableFormats.length > 0).toBe(
+        !noQuiz.includes(mode.slug),
+      );
       for (const f of mode.applicableFormats) {
         expect(ALL_FORMATS).toContain(f);
       }

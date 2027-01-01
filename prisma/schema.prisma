@@ -85,6 +85,8 @@ model User {
   aiPacks              AiPack[]
   missionProgress      MissionProgress[]
   riddleAnswers        RiddleAnswer[]
+  boardPlays           BoardPlay[]
+  boardSeen            BoardSeen[]
   friendshipsRequested Friendship[]        @relation("FriendRequester")
   friendshipsReceived  Friendship[]        @relation("FriendAddressee")
   headToHeadLow        HeadToHead[]        @relation("HeadToHeadLow")
@@ -531,6 +533,35 @@ model RiddleAnswer {
   createdAt DateTime @default(now())
 
   @@unique([userId, season, night])
+}
+
+// A game with no quiz (Quick Eye, Spot the difference, Memory) finished by a player alone.
+// The game being played is in Redis; this is what stays of it.
+model BoardPlay {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      String
+  score     Int
+  correct   Int
+  total     Int
+  ms        Int
+  xpAwarded Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([userId, game, score])
+  @@index([userId, createdAt])
+}
+
+// The photos a player has met, alone or in a room, so the next one is new.
+model BoardSeen {
+  userId String
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game   String
+  itemId String
+  at     DateTime @default(now())
+
+  @@id([userId, game, itemId])
 }
 
 model Mission {

@@ -63,6 +63,61 @@ export interface ModeRules {
    * speed score, so the server needs to know nothing of it. Missing is shown.
    */
   pictureCover?: 'tiles';
+  /**
+   * A game with no quiz: the server deals a board (two cards, two photos, a
+   * table of closed cards) and judges every move on it. Official modes only,
+   * and missing in every mode that asks questions.
+   */
+  board?: BoardRules;
+}
+
+/** The games the board engine plays; each is the slug of its mode. */
+export const BOARD_GAMES = [
+  'quick-eye',
+  'spot-the-difference',
+  'memory-pairs',
+] as const;
+export type BoardGame = (typeof BOARD_GAMES)[number];
+
+export interface BoardRules {
+  game: BoardGame;
+  /**
+   * How long the game is: `quick-eye` the points that win it,
+   * `spot-the-difference` the photos played, `memory-pairs` the pairs on the table.
+   */
+  target: number;
+  /** Seconds on one board: a pair of cards, a photo, a player's turn. */
+  playSeconds: number;
+  /** Seconds the outcome of a board stays on screen. */
+  resultSeconds: number;
+}
+
+/** How long a game with no quiz is, chosen by the host in words. */
+export const BOARD_LENGTHS = ['SHORT', 'NORMAL', 'LONG'] as const;
+export type BoardLength = (typeof BOARD_LENGTHS)[number];
+
+export const isBoardLength = (v: unknown): v is BoardLength =>
+  BOARD_LENGTHS.includes(v as BoardLength);
+
+export const BOARD_TARGETS: Record<BoardGame, Record<BoardLength, number>> = {
+  'quick-eye': { SHORT: 5, NORMAL: 10, LONG: 15 },
+  'spot-the-difference': { SHORT: 2, NORMAL: 3, LONG: 5 },
+  'memory-pairs': { SHORT: 6, NORMAL: 8, LONG: 10 },
+};
+
+/** The rules of one board game at the length its host chose. */
+export function withBoardLength(
+  rules: ModeRules,
+  length: BoardLength | null | undefined,
+): ModeRules {
+  if (!rules.board || !length) return rules;
+  return {
+    ...rules,
+    board: {
+      ...rules.board,
+      target: BOARD_TARGETS[rules.board.game][length],
+    },
+  };
 }
 
 /**
@@ -206,9 +261,10 @@ type DeepPartial<T> = {
 
 export function mergeRules(partial: DeepPartial<ModeRules> = {}): ModeRules {
   const base = DEFAULT_RULES;
+  const { board, ...rest } = partial;
   return {
     ...base,
-    ...partial,
+    ...rest,
     version: 1,
     timer: { ...base.timer, ...partial.timer },
     minefield: { ...base.minefield, ...partial.minefield },
@@ -239,6 +295,8 @@ export function mergeRules(partial: DeepPartial<ModeRules> = {}): ModeRules {
       },
     },
     aflam: { ...base.aflam, ...partial.aflam },
+    // Written whole by an official mode: a board has no defaults to fall back to.
+    ...(board && { board: board }),
   };
 }
 
@@ -326,6 +384,20 @@ export function validateRuleCombination(
     for (const [name, on] of clashes)
       if (on) errors.push(`aflam is incompatible with ${name}`);
   }
+  if (rules.board) {
+    const clashes: Array<[string, boolean]> = [
+      ['aflam', rules.aflam.enabled],
+      ['party', rules.party.enabled],
+      ['wager', rules.wager.enabled],
+      ['buzzer', rules.buzzer.enabled],
+      ['bingo', rules.bingo.enabled],
+      ['team', rules.team.enabled],
+      ['suddenDeath', rules.suddenDeath],
+      ['minefield', rules.minefield.enabled],
+    ];
+    for (const [name, on] of clashes)
+      if (on) errors.push(`board is incompatible with ${name}`);
+  }
   return errors;
 }
 
@@ -346,6 +418,7 @@ export const UNLISTED_MODE_SLUGS: readonly string[] = [
   // Games: each is opened from its own card (`src/games/games.ts`).
   'where-is-it',
   'hidden-picture',
+  ...BOARD_GAMES,
 ];
 
 export interface OfficialMode {
@@ -562,5 +635,56 @@ export const OFFICIAL_MODES: OfficialMode[] = [
       },
     },
     applicableFormats: ['MULTIPLE_CHOICE'],
+  },
+  {
+    slug: 'quick-eye',
+    name: 'Quick Eye',
+    description:
+      'Two cards share exactly one picture: the first to tap it takes the point.',
+    rules: {
+      timer: { kind: 'none', seconds: 300 },
+      hints: 'never',
+      board: {
+        game: 'quick-eye',
+        target: BOARD_TARGETS['quick-eye'].NORMAL,
+        playSeconds: 30,
+        resultSeconds: 2,
+      },
+    },
+    applicableFormats: [],
+  },
+  {
+    slug: 'spot-the-difference',
+    name: 'Spot the difference',
+    description:
+      'Two photos that look the same but for five things: each one belongs to whoever taps it first.',
+    rules: {
+      timer: { kind: 'none', seconds: 300 },
+      hints: 'never',
+      board: {
+        game: 'spot-the-difference',
+        target: BOARD_TARGETS['spot-the-difference'].NORMAL,
+        playSeconds: 90,
+        resultSeconds: 6,
+      },
+    },
+    applicableFormats: [],
+  },
+  {
+    slug: 'memory-pairs',
+    name: 'Memory',
+    description:
+      'Turn two cards over: a picture and the riddle it answers are a pair, and a pair plays again.',
+    rules: {
+      timer: { kind: 'none', seconds: 300 },
+      hints: 'never',
+      board: {
+        game: 'memory-pairs',
+        target: BOARD_TARGETS['memory-pairs'].NORMAL,
+        playSeconds: 25,
+        resultSeconds: 3,
+      },
+    },
+    applicableFormats: [],
   },
 ];

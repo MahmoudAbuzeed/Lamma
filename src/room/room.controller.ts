@@ -205,6 +205,7 @@ export class RoomController {
       answerWay: dto.answerWay,
       targetScore: dto.targetScore,
       actSeconds: dto.actSeconds,
+      length: dto.length,
     });
     runInBackground(
       this.push.notifyMatchStarting(id, res.matchId),

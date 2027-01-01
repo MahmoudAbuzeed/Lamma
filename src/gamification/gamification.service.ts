@@ -115,6 +115,26 @@ export class GamificationService {
     });
   }
 
+  /** A game with no quiz played alone: it counts as a play does. */
+  async onBoardPlay(
+    userId: string,
+    isGuest: boolean,
+    ev: { xp: number; perfect: boolean },
+  ) {
+    const streak = await this.streaks.tick(userId);
+    if (!isGuest && ev.xp) await this.leagues.incrementWeeklyXp(userId, ev.xp);
+    const missions = await this.daily.record(userId, {
+      kind: 'play',
+      perfect: ev.perfect,
+      categorySlug: null,
+    });
+    const level = await this.levelAfter(
+      userId,
+      ev.xp + missions.reduce((sum, m) => sum + m.rewardXp, 0),
+    );
+    return { streak, missions, level };
+  }
+
   async onPublish(userId: string) {
     await this.badges.enqueue(userId, 'publish');
   }

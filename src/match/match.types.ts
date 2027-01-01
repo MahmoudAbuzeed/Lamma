@@ -16,6 +16,8 @@ export type Phase =
   | 'AFLAM_PICK'
   | 'AFLAM_ACT'
   | 'AFLAM_RESULT'
+  | 'BOARD_PLAY'
+  | 'BOARD_RESULT'
   | 'PODIUM'
   | 'ENDED'
   | 'PAUSED'
@@ -69,7 +71,7 @@ export const BOT_MIN_DELAY_MS = 1500;
 export interface MatchMeta {
   id: string;
   roomId: string;
-  /** Empty for a match that plays no quiz (Aflam). */
+  /** Empty for a match that plays no quiz (Aflam, a board game). */
   quizId: string;
   quizVersion: number;
   modeId: string;

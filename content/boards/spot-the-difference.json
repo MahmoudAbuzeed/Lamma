@@ -1,0 +1,1534 @@
+{
+  "photos": [
+    {
+      "id": "cupcakes-two",
+      "level": 1,
+      "alt": "اتنين كب كيك على ترابيزة خشب",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-cupcakes-two-a",
+        "b": "diff-cupcakes-two-b"
+      },
+      "bytes": {
+        "diff-cupcakes-two-a": {
+          "800": 59448,
+          "thumb": 5586
+        },
+        "diff-cupcakes-two-b": {
+          "800": 58044,
+          "thumb": 5316
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Cupcakes_110423.jpg",
+      "license": "CC0",
+      "author": "Petey21",
+      "spots": [
+        {
+          "x": 0.2917,
+          "y": 0.7414,
+          "r": 0.1583
+        },
+        {
+          "x": 0.0365,
+          "y": 0.8391,
+          "r": 0.0344
+        },
+        {
+          "x": 0.3161,
+          "y": 0.1461,
+          "r": 0.0276
+        },
+        {
+          "x": 0.7047,
+          "y": 0.3117,
+          "r": 0.1714
+        },
+        {
+          "x": 0.6979,
+          "y": 0.6086,
+          "r": 0.1271
+        }
+      ]
+    },
+    {
+      "id": "eggs-nest",
+      "level": 1,
+      "alt": "بيض ملوّن في عِش وجنبه كوز صنوبر",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-eggs-nest-a",
+        "b": "diff-eggs-nest-b"
+      },
+      "bytes": {
+        "diff-eggs-nest-a": {
+          "800": 166318,
+          "thumb": 8910
+        },
+        "diff-eggs-nest-b": {
+          "800": 166500,
+          "thumb": 8884
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Nest_eggs.jpg",
+      "license": "CC BY 2.0",
+      "author": "Alexandra E Rust",
+      "spots": [
+        {
+          "x": 0.7682,
+          "y": 0.075,
+          "r": 0.0922
+        },
+        {
+          "x": 0.4594,
+          "y": 0.4773,
+          "r": 0.1062
+        },
+        {
+          "x": 0.3214,
+          "y": 0.9102,
+          "r": 0.1234
+        },
+        {
+          "x": 0.8104,
+          "y": 0.4641,
+          "r": 0.0448
+        },
+        {
+          "x": 0.5344,
+          "y": 0.7758,
+          "r": 0.1156
+        }
+      ]
+    },
+    {
+      "id": "eggs-plate",
+      "level": 1,
+      "alt": "بيض ملوّن منقوش بورق الشجر في طبق أبيض",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-eggs-plate-a",
+        "b": "diff-eggs-plate-b"
+      },
+      "bytes": {
+        "diff-eggs-plate-a": {
+          "800": 66398,
+          "thumb": 5592
+        },
+        "diff-eggs-plate-b": {
+          "800": 66828,
+          "thumb": 5756
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Uskr%C5%A1nja_jaja_(13719848765).jpg",
+      "license": "CC BY 2.0",
+      "author": "Ivana Sokolović",
+      "spots": [
+        {
+          "x": 0.701,
+          "y": 0.4922,
+          "r": 0.101
+        },
+        {
+          "x": 0.8219,
+          "y": 0.7758,
+          "r": 0.0458
+        },
+        {
+          "x": 0.4313,
+          "y": 0.3031,
+          "r": 0.0854
+        },
+        {
+          "x": 0.6229,
+          "y": 0.6297,
+          "r": 0.1156
+        },
+        {
+          "x": 0.3484,
+          "y": 0.6359,
+          "r": 0.1141
+        }
+      ]
+    },
+    {
+      "id": "eggs-ribbons",
+      "level": 1,
+      "alt": "بيض ملفوف بشرايط ملوّنة على أرضية بيضا",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-eggs-ribbons-a",
+        "b": "diff-eggs-ribbons-b"
+      },
+      "bytes": {
+        "diff-eggs-ribbons-a": {
+          "800": 14058,
+          "thumb": 2036
+        },
+        "diff-eggs-ribbons-b": {
+          "800": 15576,
+          "thumb": 2344
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Celebration-15999.jpg",
+      "license": "CC0",
+      "author": "PublicDomainPictures",
+      "spots": [
+        {
+          "x": 0.1849,
+          "y": 0.2977,
+          "r": 0.0724
+        },
+        {
+          "x": 0.3896,
+          "y": 0.3773,
+          "r": 0.1156
+        },
+        {
+          "x": 0.8026,
+          "y": 0.6852,
+          "r": 0.1286
+        },
+        {
+          "x": 0.1667,
+          "y": 0.6156,
+          "r": 0.1125
+        },
+        {
+          "x": 0.6656,
+          "y": 0.4586,
+          "r": 0.088
+        }
+      ]
+    },
+    {
+      "id": "fruit-pistachios",
+      "level": 1,
+      "alt": "طبق فواكه ملوّنة وحواليه فستق",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-fruit-pistachios-a",
+        "b": "diff-fruit-pistachios-b"
+      },
+      "bytes": {
+        "diff-fruit-pistachios-a": {
+          "800": 77148,
+          "thumb": 6236
+        },
+        "diff-fruit-pistachios-b": {
+          "800": 77394,
+          "thumb": 6224
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Fruit_on_a_plate_2019_G1.jpg",
+      "license": "Public domain",
+      "author": "George Chernilevsky",
+      "spots": [
+        {
+          "x": 0.1042,
+          "y": 0.5633,
+          "r": 0.0365
+        },
+        {
+          "x": 0.3693,
+          "y": 0.7328,
+          "r": 0.0953
+        },
+        {
+          "x": 0.7438,
+          "y": 0.4562,
+          "r": 0.0708
+        },
+        {
+          "x": 0.075,
+          "y": 0.832,
+          "r": 0.0385
+        },
+        {
+          "x": 0.8729,
+          "y": 0.3891,
+          "r": 0.0823
+        }
+      ]
+    },
+    {
+      "id": "macarons-rows",
+      "level": 1,
+      "alt": "صفوف ماكرون بألوان مختلفة",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-macarons-rows-a",
+        "b": "diff-macarons-rows-b"
+      },
+      "bytes": {
+        "diff-macarons-rows-a": {
+          "800": 62148,
+          "thumb": 4982
+        },
+        "diff-macarons-rows-b": {
+          "800": 63196,
+          "thumb": 5304
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Cakes_(5836274927).jpg",
+      "license": "CC BY 2.0",
+      "author": "Tony Hisgett",
+      "spots": [
+        {
+          "x": 0.0927,
+          "y": 0.3328,
+          "r": 0.0708
+        },
+        {
+          "x": 0.6182,
+          "y": 0.4859,
+          "r": 0.0734
+        },
+        {
+          "x": 0.7766,
+          "y": 0.643,
+          "r": 0.0755
+        },
+        {
+          "x": 0.3589,
+          "y": 0.5,
+          "r": 0.0766
+        },
+        {
+          "x": 0.2115,
+          "y": 0.6734,
+          "r": 0.0729
+        }
+      ]
+    },
+    {
+      "id": "macarons-seven",
+      "level": 1,
+      "alt": "ماكرون بألوان مختلفة في طبق منقوش بورد",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-macarons-seven-a",
+        "b": "diff-macarons-seven-b"
+      },
+      "bytes": {
+        "diff-macarons-seven-a": {
+          "800": 63274,
+          "thumb": 6072
+        },
+        "diff-macarons-seven-b": {
+          "800": 63562,
+          "thumb": 6028
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Macarons_(16728064076).jpg",
+      "license": "CC BY 2.0",
+      "author": "Judith Jackson",
+      "spots": [
+        {
+          "x": 0.5687,
+          "y": 0.1203,
+          "r": 0.1156
+        },
+        {
+          "x": 0.4609,
+          "y": 0.7836,
+          "r": 0.0328
+        },
+        {
+          "x": 0.6719,
+          "y": 0.332,
+          "r": 0.1146
+        },
+        {
+          "x": 0.3167,
+          "y": 0.5281,
+          "r": 0.1292
+        },
+        {
+          "x": 0.3042,
+          "y": 0.8109,
+          "r": 0.0531
+        }
+      ]
+    },
+    {
+      "id": "macarons-tower",
+      "level": 1,
+      "alt": "كومة ماكرون ملوّن في طبق أسود",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-macarons-tower-a",
+        "b": "diff-macarons-tower-b"
+      },
+      "bytes": {
+        "diff-macarons-tower-a": {
+          "800": 63870,
+          "thumb": 7362
+        },
+        "diff-macarons-tower-b": {
+          "800": 64764,
+          "thumb": 7340
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Lightbox_Fun_(51102281525).jpg",
+      "license": "CC BY 2.0",
+      "author": "Judith Jackson",
+      "spots": [
+        {
+          "x": 0.4167,
+          "y": 0.2984,
+          "r": 0.1292
+        },
+        {
+          "x": 0.2984,
+          "y": 0.5062,
+          "r": 0.1172
+        },
+        {
+          "x": 0.8214,
+          "y": 0.5242,
+          "r": 0.1255
+        },
+        {
+          "x": 0.7365,
+          "y": 0.8086,
+          "r": 0.1115
+        },
+        {
+          "x": 0.2094,
+          "y": 0.268,
+          "r": 0.1057
+        }
+      ]
+    },
+    {
+      "id": "pencils",
+      "level": 1,
+      "alt": "أربع أقلام ألوان جنب بعض",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-pencils-a",
+        "b": "diff-pencils-b"
+      },
+      "bytes": {
+        "diff-pencils-a": {
+          "800": 26036,
+          "thumb": 3608
+        },
+        "diff-pencils-b": {
+          "800": 26274,
+          "thumb": 3622
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Colouring_Pencils_(16599843371).jpg",
+      "license": "CC BY 2.0",
+      "author": "William Warby",
+      "spots": [
+        {
+          "x": 0.3807,
+          "y": 0.7109,
+          "r": 0.0396
+        },
+        {
+          "x": 0.7505,
+          "y": 0.7094,
+          "r": 0.0339
+        },
+        {
+          "x": 0.5682,
+          "y": 0.2477,
+          "r": 0.1661
+        },
+        {
+          "x": 0.1989,
+          "y": 0.7164,
+          "r": 0.038
+        },
+        {
+          "x": 0.5661,
+          "y": 0.6875,
+          "r": 0.0406
+        }
+      ]
+    },
+    {
+      "id": "breakfast",
+      "level": 2,
+      "alt": "فطار فيه فاكهة وعصير وكريز على ترابيزة خشب",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-breakfast-a",
+        "b": "diff-breakfast-b"
+      },
+      "bytes": {
+        "diff-breakfast-a": {
+          "800": 43360,
+          "thumb": 5456
+        },
+        "diff-breakfast-b": {
+          "800": 42994,
+          "thumb": 5388
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Brooke_Lark_2016_(Unsplash).jpg",
+      "license": "CC0",
+      "author": "Brooke Lark",
+      "spots": [
+        {
+          "x": 0.8099,
+          "y": 0.7224,
+          "r": 0.0349
+        },
+        {
+          "x": 0.7242,
+          "y": 0.7969,
+          "r": 0.0698
+        },
+        {
+          "x": 0.5218,
+          "y": 0.3883,
+          "r": 0.0635
+        },
+        {
+          "x": 0.2437,
+          "y": 0.5312,
+          "r": 0.075
+        },
+        {
+          "x": 0.4831,
+          "y": 0.5906,
+          "r": 0.03
+        }
+      ]
+    },
+    {
+      "id": "carrots",
+      "level": 2,
+      "alt": "جزر متقطّع وسكينة وطبق على ترابيزة خشب",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-carrots-a",
+        "b": "diff-carrots-b"
+      },
+      "bytes": {
+        "diff-carrots-a": {
+          "800": 82944,
+          "thumb": 7402
+        },
+        "diff-carrots-b": {
+          "800": 81764,
+          "thumb": 7220
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Preparing_and_slicing_carrots.jpg",
+      "license": "CC0",
+      "author": "W.carter",
+      "spots": [
+        {
+          "x": 0.2974,
+          "y": 0.4984,
+          "r": 0.049
+        },
+        {
+          "x": 0.6281,
+          "y": 0.8063,
+          "r": 0.0448
+        },
+        {
+          "x": 0.7568,
+          "y": 0.432,
+          "r": 0.0714
+        },
+        {
+          "x": 0.7677,
+          "y": 0.7844,
+          "r": 0.0333
+        },
+        {
+          "x": 0.3438,
+          "y": 0.2062,
+          "r": 0.1844
+        }
+      ]
+    },
+    {
+      "id": "cupcakes-pastel",
+      "level": 2,
+      "alt": "كب كيك بألوان هادية وعليه رشّة سكّر",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-cupcakes-pastel-a",
+        "b": "diff-cupcakes-pastel-b"
+      },
+      "bytes": {
+        "diff-cupcakes-pastel-a": {
+          "800": 34700,
+          "thumb": 4502
+        },
+        "diff-cupcakes-pastel-b": {
+          "800": 34192,
+          "thumb": 4388
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Cupcakes_(6772905183).jpg",
+      "license": "CC BY 2.0",
+      "author": "Ralph Daily",
+      "spots": [
+        {
+          "x": 0.1526,
+          "y": 0.1555,
+          "r": 0.062
+        },
+        {
+          "x": 0.9354,
+          "y": 0.8242,
+          "r": 0.0755
+        },
+        {
+          "x": 0.788,
+          "y": 0.2102,
+          "r": 0.1651
+        },
+        {
+          "x": 0.3839,
+          "y": 0.432,
+          "r": 0.062
+        },
+        {
+          "x": 0.1432,
+          "y": 0.6891,
+          "r": 0.1667
+        }
+      ]
+    },
+    {
+      "id": "eggs-craft",
+      "level": 2,
+      "alt": "بيض وورد ومقصّ وشبكة على مفرش أخضر",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-eggs-craft-a",
+        "b": "diff-eggs-craft-b"
+      },
+      "bytes": {
+        "diff-eggs-craft-a": {
+          "800": 81458,
+          "thumb": 6796
+        },
+        "diff-eggs-craft-b": {
+          "800": 81734,
+          "thumb": 6828
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Pribor_za_ukra%C5%A1avanje_jaja_(13719824123).jpg",
+      "license": "CC BY 2.0",
+      "author": "Ivana Sokolović",
+      "spots": [
+        {
+          "x": 0.3823,
+          "y": 0.7188,
+          "r": 0.0729
+        },
+        {
+          "x": 0.4182,
+          "y": 0.3953,
+          "r": 0.0661
+        },
+        {
+          "x": 0.1406,
+          "y": 0.5617,
+          "r": 0.1693
+        },
+        {
+          "x": 0.538,
+          "y": 0.6703,
+          "r": 0.0661
+        },
+        {
+          "x": 0.9365,
+          "y": 0.2523,
+          "r": 0.0682
+        }
+      ]
+    },
+    {
+      "id": "eggs-grass",
+      "level": 2,
+      "alt": "بيض ملفوف بشرايط ملوّنة على الزرع",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-eggs-grass-a",
+        "b": "diff-eggs-grass-b"
+      },
+      "bytes": {
+        "diff-eggs-grass-a": {
+          "800": 107490,
+          "thumb": 9184
+        },
+        "diff-eggs-grass-b": {
+          "800": 108854,
+          "thumb": 9258
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Celebration-2487.jpg",
+      "license": "CC0",
+      "author": "PublicDomainPictures",
+      "spots": [
+        {
+          "x": 0.2745,
+          "y": 0.2664,
+          "r": 0.0964
+        },
+        {
+          "x": 0.4437,
+          "y": 0.7883,
+          "r": 0.1042
+        },
+        {
+          "x": 0.651,
+          "y": 0.6195,
+          "r": 0.1068
+        },
+        {
+          "x": 0.2206,
+          "y": 0.5734,
+          "r": 0.1115
+        },
+        {
+          "x": 0.4865,
+          "y": 0.1219,
+          "r": 0.1
+        }
+      ]
+    },
+    {
+      "id": "fruit-cheese",
+      "level": 2,
+      "alt": "طبق عنب وتفاح وموز وتين وجبنة",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-fruit-cheese-a",
+        "b": "diff-fruit-cheese-b"
+      },
+      "bytes": {
+        "diff-fruit-cheese-a": {
+          "800": 81014,
+          "thumb": 6940
+        },
+        "diff-fruit-cheese-b": {
+          "800": 81228,
+          "thumb": 6896
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Fruit_upon_plate_(22682770775).jpg",
+      "license": "CC BY 2.0",
+      "author": "Karen and Brad Emerson",
+      "spots": [
+        {
+          "x": 0.5505,
+          "y": 0.2453,
+          "r": 0.0396
+        },
+        {
+          "x": 0.3573,
+          "y": 0.7023,
+          "r": 0.0896
+        },
+        {
+          "x": 0.4292,
+          "y": 0.8953,
+          "r": 0.0719
+        },
+        {
+          "x": 0.85,
+          "y": 0.2797,
+          "r": 0.0688
+        },
+        {
+          "x": 0.5943,
+          "y": 0.7492,
+          "r": 0.1141
+        }
+      ]
+    },
+    {
+      "id": "fruit-plate",
+      "level": 2,
+      "alt": "طبق فواكه وموز وشوكولاتة وورد على ترابيزة زرقا",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-fruit-plate-a",
+        "b": "diff-fruit-plate-b"
+      },
+      "bytes": {
+        "diff-fruit-plate-a": {
+          "800": 132644,
+          "thumb": 10374
+        },
+        "diff-fruit-plate-b": {
+          "800": 132884,
+          "thumb": 10672
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Fruit_Platter_1_(Unsplash).jpg",
+      "license": "CC0",
+      "author": "Brenda Godinez",
+      "spots": [
+        {
+          "x": 0.85,
+          "y": 0.6102,
+          "r": 0.0443
+        },
+        {
+          "x": 0.6677,
+          "y": 0.1555,
+          "r": 0.038
+        },
+        {
+          "x": 0.2792,
+          "y": 0.1641,
+          "r": 0.0698
+        },
+        {
+          "x": 0.5359,
+          "y": 0.2789,
+          "r": 0.1099
+        },
+        {
+          "x": 0.8021,
+          "y": 0.8938,
+          "r": 0.05
+        }
+      ]
+    },
+    {
+      "id": "macarons-coffee",
+      "level": 2,
+      "alt": "ماكرون وفنجان قهوة وورد على مفرش بنفسجي",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-macarons-coffee-a",
+        "b": "diff-macarons-coffee-b"
+      },
+      "bytes": {
+        "diff-macarons-coffee-a": {
+          "800": 75778,
+          "thumb": 6278
+        },
+        "diff-macarons-coffee-b": {
+          "800": 75726,
+          "thumb": 6274
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Macarons-2897881.jpg",
+      "license": "CC0",
+      "author": "mandarinmd",
+      "spots": [
+        {
+          "x": 0.1297,
+          "y": 0.3992,
+          "r": 0.0432
+        },
+        {
+          "x": 0.9005,
+          "y": 0.8766,
+          "r": 0.0526
+        },
+        {
+          "x": 0.6286,
+          "y": 0.618,
+          "r": 0.0776
+        },
+        {
+          "x": 0.3146,
+          "y": 0.5695,
+          "r": 0.0771
+        },
+        {
+          "x": 0.0359,
+          "y": 0.5595,
+          "r": 0.0282
+        }
+      ]
+    },
+    {
+      "id": "macarons-four",
+      "level": 2,
+      "alt": "أربع حبّات ماكرون ولافندر في طبق أبيض",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-macarons-four-a",
+        "b": "diff-macarons-four-b"
+      },
+      "bytes": {
+        "diff-macarons-four-a": {
+          "800": 107896,
+          "thumb": 6612
+        },
+        "diff-macarons-four-b": {
+          "800": 105628,
+          "thumb": 6406
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Macarons_1.jpg",
+      "license": "CC BY 2.0",
+      "author": "MsSaraKelly",
+      "spots": [
+        {
+          "x": 0.8802,
+          "y": 0.4094,
+          "r": 0.0271
+        },
+        {
+          "x": 0.1187,
+          "y": 0.5875,
+          "r": 0.0271
+        },
+        {
+          "x": 0.5448,
+          "y": 0.3812,
+          "r": 0.0646
+        },
+        {
+          "x": 0.4036,
+          "y": 0.3523,
+          "r": 0.0474
+        },
+        {
+          "x": 0.6443,
+          "y": 0.6312,
+          "r": 0.1125
+        }
+      ]
+    },
+    {
+      "id": "marbles-bag",
+      "level": 2,
+      "alt": "كيس قماش واقع منه بلي ملوّن",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-marbles-bag-a",
+        "b": "diff-marbles-bag-b"
+      },
+      "bytes": {
+        "diff-marbles-bag-a": {
+          "800": 38538,
+          "thumb": 4104
+        },
+        "diff-marbles-bag-b": {
+          "800": 35524,
+          "thumb": 3980
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Toys_1979-239-285-001_(14971437094).jpg",
+      "license": "CC0",
+      "author": "Studio Alijn",
+      "spots": [
+        {
+          "x": 0.0484,
+          "y": 0.7375,
+          "r": 0.05
+        },
+        {
+          "x": 0.1495,
+          "y": 0.8109,
+          "r": 0.0292
+        },
+        {
+          "x": 0.299,
+          "y": 0.4031,
+          "r": 0.0469
+        },
+        {
+          "x": 0.6229,
+          "y": 0.3727,
+          "r": 0.0948
+        },
+        {
+          "x": 0.2686,
+          "y": 0.8867,
+          "r": 0.027
+        }
+      ]
+    },
+    {
+      "id": "marbles-box",
+      "level": 2,
+      "alt": "صندوق خشب مليان بلي",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-marbles-box-a",
+        "b": "diff-marbles-box-b"
+      },
+      "bytes": {
+        "diff-marbles-box-a": {
+          "800": 77738,
+          "thumb": 7482
+        },
+        "diff-marbles-box-b": {
+          "800": 77356,
+          "thumb": 7448
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Box_of_Marbles.jpg",
+      "license": "CC0",
+      "author": "Saral Shots",
+      "spots": [
+        {
+          "x": 0.6079,
+          "y": 0.7648,
+          "r": 0.038
+        },
+        {
+          "x": 0.3927,
+          "y": 0.468,
+          "r": 0.0302
+        },
+        {
+          "x": 0.5188,
+          "y": 0.9328,
+          "r": 0.0844
+        },
+        {
+          "x": 0.676,
+          "y": 0.5508,
+          "r": 0.0437
+        },
+        {
+          "x": 0.7125,
+          "y": 0.2508,
+          "r": 0.051
+        }
+      ]
+    },
+    {
+      "id": "marbles-light",
+      "level": 2,
+      "alt": "بلي زجاج ملوّن تحت النور",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-marbles-light-a",
+        "b": "diff-marbles-light-b"
+      },
+      "bytes": {
+        "diff-marbles-light-a": {
+          "800": 35926,
+          "thumb": 4332
+        },
+        "diff-marbles-light-b": {
+          "800": 34274,
+          "thumb": 4092
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Canicas.jpg",
+      "license": "Public domain",
+      "author": "Jorge Barrios",
+      "spots": [
+        {
+          "x": 0.2792,
+          "y": 0.3898,
+          "r": 0.0203
+        },
+        {
+          "x": 0.4443,
+          "y": 0.118,
+          "r": 0.0755
+        },
+        {
+          "x": 0.6417,
+          "y": 0.1453,
+          "r": 0.051
+        },
+        {
+          "x": 0.6182,
+          "y": 0.693,
+          "r": 0.0901
+        },
+        {
+          "x": 0.7521,
+          "y": 0.3492,
+          "r": 0.0536
+        }
+      ]
+    },
+    {
+      "id": "sushi",
+      "level": 2,
+      "alt": "سوشي وعيدان وطبقين صوص على ترابيزة سودا",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-sushi-a",
+        "b": "diff-sushi-b"
+      },
+      "bytes": {
+        "diff-sushi-a": {
+          "800": 36124,
+          "thumb": 3462
+        },
+        "diff-sushi-b": {
+          "800": 34770,
+          "thumb": 3334
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Sushi_(26298212400).jpg",
+      "license": "CC BY 2.0",
+      "author": "Tim Reckmann",
+      "spots": [
+        {
+          "x": 0.2719,
+          "y": 0.1742,
+          "r": 0.1115
+        },
+        {
+          "x": 0.7484,
+          "y": 0.4844,
+          "r": 0.0906
+        },
+        {
+          "x": 0.4156,
+          "y": 0.3711,
+          "r": 0.0323
+        },
+        {
+          "x": 0.5531,
+          "y": 0.1805,
+          "r": 0.0896
+        },
+        {
+          "x": 0.8854,
+          "y": 0.4086,
+          "r": 0.0427
+        }
+      ]
+    },
+    {
+      "id": "toy-car",
+      "level": 2,
+      "alt": "عربية لعبة حمرا بأربع عجلات",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-toy-car-a",
+        "b": "diff-toy-car-b"
+      },
+      "bytes": {
+        "diff-toy-car-a": {
+          "800": 145728,
+          "thumb": 9626
+        },
+        "diff-toy-car-b": {
+          "800": 144564,
+          "thumb": 9346
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Red_car_toy.jpg",
+      "license": "CC0",
+      "author": "Jebulon",
+      "spots": [
+        {
+          "x": 0.5156,
+          "y": 0.3008,
+          "r": 0.0813
+        },
+        {
+          "x": 0.6562,
+          "y": 0.2797,
+          "r": 0.0229
+        },
+        {
+          "x": 0.5385,
+          "y": 0.4625,
+          "r": 0.0427
+        },
+        {
+          "x": 0.3635,
+          "y": 0.4906,
+          "r": 0.0813
+        },
+        {
+          "x": 0.7349,
+          "y": 0.5687,
+          "r": 0.0776
+        }
+      ]
+    },
+    {
+      "id": "big-gate",
+      "level": 3,
+      "alt": "بوّابة خشب كبيرة في بيت حجر",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-big-gate-a",
+        "b": "diff-big-gate-b"
+      },
+      "bytes": {
+        "diff-big-gate-a": {
+          "800": 157374,
+          "thumb": 9994
+        },
+        "diff-big-gate-b": {
+          "800": 156862,
+          "thumb": 9954
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Door_in_Lahic_03.jpg",
+      "license": "CC BY 4.0",
+      "author": "Bernard Gagnon",
+      "spots": [
+        {
+          "x": 0.4896,
+          "y": 0.125,
+          "r": 0.049
+        },
+        {
+          "x": 0.3396,
+          "y": 0.5752,
+          "r": 0.0176
+        },
+        {
+          "x": 0.788,
+          "y": 0.2102,
+          "r": 0.1172
+        },
+        {
+          "x": 0.9302,
+          "y": 0.9328,
+          "r": 0.0333
+        },
+        {
+          "x": 0.3953,
+          "y": 0.0563,
+          "r": 0.0589
+        }
+      ]
+    },
+    {
+      "id": "boats-cliff",
+      "level": 3,
+      "alt": "مراكب صيد ملوّنة على الشط تحت الجبل",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-boats-cliff-a",
+        "b": "diff-boats-cliff-b"
+      },
+      "bytes": {
+        "diff-boats-cliff-a": {
+          "800": 116848,
+          "thumb": 6910
+        },
+        "diff-boats-cliff-b": {
+          "800": 116182,
+          "thumb": 6842
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Agropoli_03.jpg",
+      "license": "CC BY 4.0",
+      "author": "Bernard Gagnon",
+      "spots": [
+        {
+          "x": 0.2401,
+          "y": 0.5672,
+          "r": 0.0531
+        },
+        {
+          "x": 0.5329,
+          "y": 0.7703,
+          "r": 0.0744
+        },
+        {
+          "x": 0.1984,
+          "y": 0.7289,
+          "r": 0.0922
+        },
+        {
+          "x": 0.4656,
+          "y": 0.2422,
+          "r": 0.0375
+        },
+        {
+          "x": 0.6,
+          "y": 0.1891,
+          "r": 0.0563
+        }
+      ]
+    },
+    {
+      "id": "boats-two",
+      "level": 3,
+      "alt": "مركبين ملوّنين جنب بعض على البر",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-boats-two-a",
+        "b": "diff-boats-two-b"
+      },
+      "bytes": {
+        "diff-boats-two-a": {
+          "800": 138580,
+          "thumb": 8834
+        },
+        "diff-boats-two-b": {
+          "800": 138482,
+          "thumb": 8760
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Boats_in_Agropoli.jpg",
+      "license": "CC BY 4.0",
+      "author": "Bernard Gagnon",
+      "spots": [
+        {
+          "x": 0.6542,
+          "y": 0.5594,
+          "r": 0.0437
+        },
+        {
+          "x": 0.5932,
+          "y": 0.4805,
+          "r": 0.0932
+        },
+        {
+          "x": 0.7771,
+          "y": 0.6172,
+          "r": 0.0406
+        },
+        {
+          "x": 0.2964,
+          "y": 0.7039,
+          "r": 0.1349
+        },
+        {
+          "x": 0.1095,
+          "y": 0.4868,
+          "r": 0.0234
+        }
+      ]
+    },
+    {
+      "id": "macarons-stars",
+      "level": 3,
+      "alt": "طبق ماكرون كبير على مفرش أزرق بنجوم",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-macarons-stars-a",
+        "b": "diff-macarons-stars-b"
+      },
+      "bytes": {
+        "diff-macarons-stars-a": {
+          "800": 115126,
+          "thumb": 8814
+        },
+        "diff-macarons-stars-b": {
+          "800": 116852,
+          "thumb": 8838
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Macarons_0.jpg",
+      "license": "CC BY 2.0",
+      "author": "MsSaraKelly",
+      "spots": [
+        {
+          "x": 0.3688,
+          "y": 0.543,
+          "r": 0.0677
+        },
+        {
+          "x": 0.1302,
+          "y": 0.2727,
+          "r": 0.0241
+        },
+        {
+          "x": 0.9635,
+          "y": 0.1906,
+          "r": 0.024
+        },
+        {
+          "x": 0.5938,
+          "y": 0.5719,
+          "r": 0.0604
+        },
+        {
+          "x": 0.7141,
+          "y": 0.3961,
+          "r": 0.0464
+        }
+      ]
+    },
+    {
+      "id": "white-chocolate",
+      "level": 3,
+      "alt": "شوكولاتة بيضا عليها حبّات ملوّنة في طبق",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-white-chocolate-a",
+        "b": "diff-white-chocolate-b"
+      },
+      "bytes": {
+        "diff-white-chocolate-a": {
+          "800": 47144,
+          "thumb": 3360
+        },
+        "diff-white-chocolate-b": {
+          "800": 46946,
+          "thumb": 3320
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Huevo_de_Pascua_de_chocolate_blanco_con_dulce_de_leche.jpg",
+      "license": "CC BY 4.0",
+      "author": "Horacio Cambeiro",
+      "spots": [
+        {
+          "x": 0.4391,
+          "y": 0.3203,
+          "r": 0.0234
+        },
+        {
+          "x": 0.3667,
+          "y": 0.3906,
+          "r": 0.025
+        },
+        {
+          "x": 0.3979,
+          "y": 0.5367,
+          "r": 0.026
+        },
+        {
+          "x": 0.6854,
+          "y": 0.4383,
+          "r": 0.026
+        },
+        {
+          "x": 0.5786,
+          "y": 0.7018,
+          "r": 0.0467
+        }
+      ]
+    },
+    {
+      "id": "windows",
+      "level": 3,
+      "alt": "واجهة عمارة قديمة بعشر شبابيك",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-windows-a",
+        "b": "diff-windows-b"
+      },
+      "bytes": {
+        "diff-windows-a": {
+          "800": 81096,
+          "thumb": 6332
+        },
+        "diff-windows-b": {
+          "800": 79850,
+          "thumb": 6378
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Rath_Matyas_ter_6_in_Gyor_(3).jpg",
+      "license": "CC BY 4.0",
+      "author": "Tournasol7",
+      "spots": [
+        {
+          "x": 0.2276,
+          "y": 0.8703,
+          "r": 0.0271
+        },
+        {
+          "x": 0.5021,
+          "y": 0.6867,
+          "r": 0.0807
+        },
+        {
+          "x": 0.501,
+          "y": 0.1898,
+          "r": 0.0385
+        },
+        {
+          "x": 0.1385,
+          "y": 0.6109,
+          "r": 0.0428
+        },
+        {
+          "x": 0.863,
+          "y": 0.2491,
+          "r": 0.0744
+        }
+      ]
+    },
+    {
+      "id": "wooden-door",
+      "level": 3,
+      "alt": "باب خشب في حيطة حجر وسور",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-wooden-door-a",
+        "b": "diff-wooden-door-b"
+      },
+      "bytes": {
+        "diff-wooden-door-a": {
+          "800": 175462,
+          "thumb": 11064
+        },
+        "diff-wooden-door-b": {
+          "800": 175448,
+          "thumb": 11072
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Door_in_Lahic_01.jpg",
+      "license": "CC BY 4.0",
+      "author": "Bernard Gagnon",
+      "spots": [
+        {
+          "x": 0.624,
+          "y": 0.3039,
+          "r": 0.0214
+        },
+        {
+          "x": 0.4531,
+          "y": 0.3906,
+          "r": 0.0208
+        },
+        {
+          "x": 0.5083,
+          "y": 0.5016,
+          "r": 0.0341
+        },
+        {
+          "x": 0.3109,
+          "y": 0.075,
+          "r": 0.0469
+        },
+        {
+          "x": 0.9042,
+          "y": 0.4547,
+          "r": 0.0448
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,6 @@ import {
 } from '../src/catalog/bank-ownership';
 import {
   attributionOf,
-  BUCKET_RENDITIONS,
   CATALOG_RENDITIONS,
   CATALOG_TAG_PREFIX,
   CatalogEntry,
@@ -30,6 +29,7 @@ import { StorageDriver, storageFromSettings } from '../src/media/storage';
 import { computeAnswerKeys } from '../src/quiz/quiz-document';
 import { catalogCheck } from './catalog-check';
 import { repoRoot } from './paths';
+import { putRepoMedia } from './repo-media';
 import { CATALOG_AUTHOR_EMAIL } from './seed-system-users';
 
 type Db = Prisma.TransactionClient;
@@ -198,7 +198,17 @@ async function seedBucketMedia(
   ownerId: string,
   files: { storage: StorageDriver | null; root: string },
 ): Promise<void> {
-  if (files.storage) await putRepoMedia(files.storage, files.root, entry);
+  if (files.storage)
+    await putRepoMedia(
+      files.storage,
+      files.root,
+      entry.media
+        .filter((m) => m.inRepo)
+        .map((m) => ({
+          id: mediaAssetId(entry.slug, entry.file, m),
+          bytes: m.bytes,
+        })),
+    );
   for (const m of entry.media) {
     const id = mediaAssetId(entry.slug, entry.file, m);
     const data = {
@@ -222,39 +232,6 @@ async function seedBucketMedia(
       create: { id, ...data },
     });
   }
-}
-
-/** Uploads at once: a game's pictures go up inside the pack's transaction, which has a limit. */
-const UPLOADS_AT_ONCE = 8;
-
-/** Puts a bank's pictures that are kept in git in the bucket, but for the ones already there. */
-async function putRepoMedia(
-  storage: StorageDriver,
-  root: string,
-  entry: CatalogEntry,
-): Promise<void> {
-  const files = entry.media
-    .filter((m) => m.inRepo)
-    .flatMap((m) =>
-      BUCKET_RENDITIONS.map((r) => ({
-        id: mediaAssetId(entry.slug, entry.file, m),
-        size: m.bytes?.[r],
-        r,
-      })),
-    );
-  for (let i = 0; i < files.length; i += UPLOADS_AT_ONCE)
-    await Promise.all(
-      files.slice(i, i + UPLOADS_AT_ONCE).map(async ({ id, size, r }) => {
-        const key = renditionKey(id, r);
-        const stored = await storage.head(key);
-        if (stored?.size !== size)
-          await storage.put(
-            key,
-            readFileSync(renditionPath(root, id, r)),
-            'image/webp',
-          );
-      }),
-    );
 }
 
 interface QuizRefs {

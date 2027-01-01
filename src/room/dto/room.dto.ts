@@ -14,7 +14,12 @@ import {
   DIFFICULTY_CHOICES,
   type DifficultyChoice,
 } from '../../mode/difficulty';
-import type { AnswerWay, PartyFlow } from '../../mode/mode-rules';
+import {
+  BOARD_LENGTHS,
+  type AnswerWay,
+  type BoardLength,
+  type PartyFlow,
+} from '../../mode/mode-rules';
 import {
   ANSWER_WAYS,
   ITEM_COUNT_RANGE,
@@ -66,6 +71,7 @@ export class RoomSettingsDto {
   @Min(ACT_SECONDS_RANGE.min)
   @Max(ACT_SECONDS_RANGE.max)
   nextActSeconds?: number | null;
+  @IsOptional() @IsIn(BOARD_LENGTHS) nextBoardLength?: BoardLength | null;
 }
 
 export class CreateRoomDto {
@@ -86,7 +92,7 @@ export class RenameRoomDto {
 }
 
 export class StartMatchDto {
-  /** Every mode but Aflam plays a quiz. */
+  /** Every mode but Aflam and the board games plays a quiz. */
   @IsOptional() @IsString() quizId?: string;
   @IsString() modeId: string;
   @IsOptional() @IsIn(['ROOM', 'LIVE5']) kind?: 'ROOM' | 'LIVE5';
@@ -118,6 +124,8 @@ export class StartMatchDto {
   @Min(ACT_SECONDS_RANGE.min)
   @Max(ACT_SECONDS_RANGE.max)
   actSeconds?: number;
+  /** Games with no quiz only; falls back to `nextBoardLength`, then to NORMAL. */
+  @IsOptional() @IsIn(BOARD_LENGTHS) length?: BoardLength;
 }
 
 export class CreateInviteDto {

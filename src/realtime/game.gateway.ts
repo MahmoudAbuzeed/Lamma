@@ -16,6 +16,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { RealtimeService } from './realtime.service';
 import { RoomService } from '../room/room.service';
 import { MatchEngine } from '../match/match.engine';
+import type { BoardMove } from '../match/board/board.engine';
 import { ShowdownService } from '../showdown/showdown.service';
 import { RedisService } from '../redis/redis.service';
 import { PushService } from '../push/push.service';
@@ -25,7 +26,7 @@ import { sessionsRevokedKey } from '../auth/auth.service';
 import type { AnswerPayload } from '../quiz/quiz-document';
 import type { FinaleDifficulty } from '../match/match.types';
 import type { DifficultyChoice } from '../mode/difficulty';
-import type { AnswerWay, PartyFlow } from '../mode/mode-rules';
+import type { AnswerWay, BoardLength, PartyFlow } from '../mode/mode-rules';
 import { Locale, resolveLocale, t } from '../i18n';
 import {
   isReactionKind,
@@ -584,7 +585,7 @@ export class GameGateway
     @MessageBody()
     body: {
       roomId: string;
-      /** Every mode but Aflam plays a quiz. */
+      /** Every mode but Aflam and the board games plays a quiz. */
       quizId?: string;
       modeId: string;
       kind?: 'ROOM' | 'LIVE5';
@@ -596,6 +597,7 @@ export class GameGateway
       answerWay?: AnswerWay;
       targetScore?: number;
       actSeconds?: number;
+      length?: BoardLength;
     },
   ): Promise<Ack> {
     const g = this.guard(client);
@@ -613,6 +615,7 @@ export class GameGateway
         answerWay: body.answerWay,
         targetScore: body.targetScore,
         actSeconds: body.actSeconds,
+        length: body.length,
       });
       runInBackground(
         this.push.notifyMatchStarting(body.roomId, res.matchId),
@@ -1084,6 +1087,36 @@ export class GameGateway
         ...(await this.engine.aflam.override(body.matchId, client.data.userId, {
           turnIdx: body.turnIdx,
           guessed: body.guessed,
+        })),
+      };
+    } catch (err) {
+      return fromError(err, client.data.locale);
+    }
+  }
+
+  // ─── Games with no quiz ───────────────────────────────────────────
+
+  /** A move on the board in play: a picture, a place on a photo, or a card. */
+  @SubscribeMessage('match:board_move')
+  async boardMove(
+    @ConnectedSocket() client: GameSocket,
+    @MessageBody() body: { matchId: string } & BoardMove,
+  ): Promise<Ack> {
+    const g = this.guard(client, true);
+    if (g) return g;
+    if (typeof body?.matchId !== 'string' || !Number.isInteger(body.round))
+      return fail(client.data.locale, 'BAD_REQUEST', undefined, {
+        details: ['matchId, round required'],
+      });
+    try {
+      return {
+        ok: true,
+        ...(await this.engine.boards.move(body.matchId, client.data.userId, {
+          round: body.round,
+          symbol: body.symbol,
+          x: body.x,
+          y: body.y,
+          card: body.card,
         })),
       };
     } catch (err) {

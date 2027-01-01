@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.44.0
+# Lamma mobile handoff (Flutter) — v0.45.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.44.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.45.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -901,6 +901,36 @@ is `tiles`, cover the photo and lift the tiles evenly from the moment the questi
 end of its time, in an order every client works out from the item id, so a room sees one
 picture. Uncover it all at the reveal. An early answer is worth more through the speed score.
 
+#### Games with no quiz
+
+`GET /api/games` also returns `boards: [{ key, mode: { id, slug }, solo, room }]` (0.45.0): the games
+that have no pack, so no `quizId`. Show them on the same shelf, before `games`.
+
+**In a room**: `nextModeId` (and `nextBoardLength`: `SHORT | NORMAL | LONG`) in the room settings, then
+`room:start { roomId, modeId, length? }` with no `quizId`. The match, its phases and every payload
+are in `contracts/events.md` ("Games with no quiz").
+
+**Alone** (a session is needed, a guest's is enough): `POST /api/boards/{key}/plays` → `{ playId, game,
+best, limitMs, … }`, then `POST /api/boards/plays/{playId}/finish` → `{ score, previousBest, record,
+correct, total, ms, xp, streak, level, … }`. Finishing twice answers the same, so a retry is safe.
+`GET /api/boards/best` → `{ best: { [key]: score } }`. A game switched off is 404 `BOARD_OFF`.
+
+- `quick-eye`: the start has `deals: [cardA, cardB][]`, more than a minute can use, and `freezeMs`.
+  Judge the taps on the phone (the shared picture is the one on both cards; a wrong tap freezes
+  the player), and send them all at the end: `finish { taps: [{ symbol, at }] }`, `at` in ms from
+  the start of the minute. Send wrong taps too. The server scores the list again.
+- `spot-the-difference`: the start has `photo` (as in the room, plus `level` 1 to 3) and `total`.
+  Load both pictures, then `POST /api/boards/plays/{playId}/move { ready: true }` starts the clock.
+  Each tap is `move { x, y }` → `{ status: 'right', spot, left, done } | { status: 'wrong',
+  freezeMs } | { status: 'frozen' | 'taken' | 'late' }`. Finish at the last change, at `limitMs`,
+  or when the player gives up: the result adds `spots`, `found` and `misses`. Show the picture's
+  credit (`attribution`), which says it was edited.
+- `memory-pairs`: the start has `cards` (every `face` null) and `total` pairs. `move { card }` →
+  `{ status: 'open', card, face, pair: boolean | null, done }`; two that are not a pair close when
+  the next card is turned over. Finish when `done`; before that it is 409 `BOARD_PLAY_OVER`.
+
+`art` is an emoji: draw it with the app's own picture set.
+
 ### Difficulty levels
 
 Every game is set up at a level: `EASY`, `MEDIUM`, `HARD` or `RANDOM` (one level drawn per play or
@@ -960,7 +990,7 @@ Rooms:
   `nextDifficulty` is `EASY | MEDIUM | HARD | RANDOM`), and the start options of the next match
   `nextItemCount` / `nextItemSeconds` / `nextPartyFlow` / `nextHostPlays` / `nextAnswerWay` (nullable; described with
   `room:start` below), and for Aflam `nextTargetScore` (3–30) / `nextActSeconds` (30–300)
-  (nullable; section 8.1)
+  (nullable; section 8.1), and for a game with no quiz `nextBoardLength` (nullable; section 7.1)
   (`contracts/schemas/room-settings.schema.json`).
 - Join with `room:join { roomId }` or `{ code, inviteCode? }` → `{ snapshot: RoomState, match }`.
   `RoomState` = `{ room, players[], spectators[], scheduledRematch, teams, teamInfo, me: { role } }` (`teams` is `{ userId: 0 | 1 }`, the sides players took for Aflam or Teams, sections 8.1 and 8.2, `{}` in a room that never played them; `teamInfo` is `[{ team, name, color, captainId }]`, both sides, section 8.2); members beyond `maxPlayers` or
@@ -2214,6 +2244,9 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `ROOMS_OFF`, `SHOWDOWN_OFF`, `LIVEKIT_OFF`, `MODE_BUILDER_OFF`, `FEATURE_UNAVAILABLE` | flags / config | feature disabled; hide the entry point |
 | `AFLAM_OFF`, `AFLAM_NEEDS_VIDEO`, `AFLAM_TEAMS` | Aflam (section 8.1) | the flag is off (hide the mode; re-read `feature-flags`); the room has no video; a side has fewer than two connected players |
 | `TEAMS_OFF`, `TEAM_EMPTY`, `NOT_CAPTAIN` | Teams (section 8.2) | the flag is off (hide the mode; re-read `feature-flags`); a side has no connected player; only that side's captain or the host may name the side or hand its armband over |
+| `BOARD_OFF` | games with no quiz (section 7.1) | the game is switched off or this app names one the server does not have; read `GET /games` again |
+| `BOARD_PLAYERS` | `room:start` | a game in a room needs two connected players |
+| `BOARD_PLAY_OVER` | `boards/plays` | the game was finished, left too long, or is not finished yet; start a new one |
 | `RIDDLES_OFF`, `RIDDLE_LOCKED` | riddles (section 13.1) | no season now, or that night has not opened; read `GET /riddles` again |
 | `RIDDLE_ANSWER_INVALID` | riddles | the payload does not fit the night; the one answer is not used up |
 | `REACTIONS_OFF` | rooms (section 8.4) | the host or the `reactions` flag turned throwing things off; hide the button |

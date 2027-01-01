@@ -1,4 +1,6 @@
 import { makeFlags, makePrisma } from '../../test/kit/mocks';
+import { BOARD_FLAGS } from '../boards/boards';
+import { BOARD_GAMES, type BoardGame } from '../mode/mode-rules';
 import { GAMES, gameTag } from './games';
 import { GamesService } from './games.service';
 
@@ -44,7 +46,7 @@ describe('GamesService', () => {
       'where-is-it',
     );
     const bare = harness({});
-    expect(await bare.service.list()).toEqual({ games: [] });
+    expect(await bare.service.list()).toEqual({ games: [], boards: [] });
     expect(bare.prisma.quiz.findMany).not.toHaveBeenCalled();
   });
 
@@ -52,6 +54,42 @@ describe('GamesService', () => {
     const { service } = harness(ALL_ON, {
       quiz: { findMany: jest.fn().mockResolvedValue([]) },
     });
-    expect(await service.list()).toEqual({ games: [] });
+    expect(await service.list()).toEqual({ games: [], boards: [] });
+  });
+
+  describe('the games with no quiz', () => {
+    const flagsOf = (...on: BoardGame[]) =>
+      Object.fromEntries(on.map((g) => [BOARD_FLAGS[g], true]));
+    const modes = {
+      findMany: jest.fn(({ where }: { where: { slug: { in: string[] } } }) =>
+        Promise.resolve(
+          where.slug.in.map((slug) => ({ id: `mode-${slug}`, slug })),
+        ),
+      ),
+    };
+
+    it('come in a list of their own, with no quizId, each behind its flag', async () => {
+      const all = harness(flagsOf(...BOARD_GAMES), { mode: modes });
+      const { games, boards } = await all.service.list();
+      expect(games).toEqual([]);
+      expect(boards.map((b) => b.key)).toEqual([...BOARD_GAMES]);
+      expect(boards[0]).toEqual({
+        key: 'quick-eye',
+        mode: { id: 'mode-quick-eye', slug: 'quick-eye' },
+        solo: true,
+        room: true,
+      });
+      const one = harness(flagsOf('memory-pairs'), { mode: modes });
+      expect((await one.service.list()).boards.map((b) => b.key)).toEqual([
+        'memory-pairs',
+      ]);
+    });
+
+    it('leave out one whose mode is not seeded', async () => {
+      const { service } = harness(flagsOf('quick-eye'), {
+        mode: { findMany: jest.fn().mockResolvedValue([]) },
+      });
+      expect((await service.list()).boards).toEqual([]);
+    });
   });
 });

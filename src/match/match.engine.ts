@@ -31,6 +31,7 @@ import {
   isTable,
   isTeamPlay,
   type AnswerWay,
+  type BoardLength,
   type PartyFlow,
 } from '../mode/mode-rules';
 import {
@@ -65,6 +66,7 @@ import { countLiveRound, playersSeen } from '../quiz/quiz-bank.service';
 import { MatchState, tallyVotes } from './match-state';
 import { AflamEngine, type AflamActorJob } from './aflam/aflam.engine';
 import { aflamTitles } from './aflam/aflam-titles';
+import { BoardEngine } from './board/board.engine';
 import { TeamPlayEngine } from './team-play/team-play.engine';
 import type { TeamRow } from './team-play/team-play.types';
 import {
@@ -210,6 +212,8 @@ export class MatchEngine {
   private botUserId: string | null = null;
   /** The phases of a match that plays no quiz (the `aflam` mode). */
   readonly aflam: AflamEngine;
+  /** The phases of the games the server deals a board for. */
+  readonly boards: BoardEngine;
   /** What a team does instead of a player in a match two teams answer together. */
   readonly teamPlay: TeamPlayEngine;
 
@@ -249,6 +253,21 @@ export class MatchEngine {
           delayMs,
           `${job.matchId}-aflamcheck-${job.expectedSeq}`,
         ),
+      abort: (ctx) => this.abort(ctx),
+      finished: (matchId, results) => this.runFinishHooks(matchId, results),
+    });
+    this.boards = new BoardEngine({
+      prisma: this.prisma,
+      redis: this.redis.client,
+      flags: this.flags,
+      state: this.state,
+      realtime: this.realtime,
+      rooms: this.rooms,
+      media: this.media,
+      rng: () => this.rng(),
+      enter: (ctx, expectedSeq, phase, ms, itemIdx, roundIdx, extra) =>
+        this.enter(ctx, expectedSeq, phase, ms, itemIdx, roundIdx, extra),
+      emit: (ctx, event, payload) => this.emit(ctx, event, payload),
       abort: (ctx) => this.abort(ctx),
       finished: (matchId, results) => this.runFinishHooks(matchId, results),
     });
@@ -791,7 +810,7 @@ export class MatchEngine {
     hostUserId: string,
     roomId: string,
     opts: {
-      /** Every mode but Aflam plays a quiz. */
+      /** Every mode but Aflam and the board games plays a quiz. */
       quizId?: string;
       modeId: string;
       kind?: MatchKind;
@@ -806,6 +825,8 @@ export class MatchEngine {
       /** Aflam only. */
       targetScore?: number;
       actSeconds?: number;
+      /** Board games only. */
+      length?: BoardLength;
     },
   ): Promise<{ matchId: string }> {
     if (!this.flags.isEnabled('rooms'))
@@ -823,6 +844,11 @@ export class MatchEngine {
       if (kind !== 'ROOM')
         throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
       return this.aflam.start(hostUserId, roomId, room, mode, modeRules, opts);
+    }
+    if (modeRules.board) {
+      if (kind !== 'ROOM')
+        throw new BadRequestException(coded('MODE_NOT_APPLICABLE'));
+      return this.boards.start(hostUserId, roomId, room, mode, modeRules, opts);
     }
     const teamPlay = isTeamPlay(modeRules);
     if (teamPlay) {
@@ -1212,6 +1238,8 @@ export class MatchEngine {
     const m = ctx.meta;
     if (ctx.rules.aflam.enabled && m.phase !== 'PODIUM' && m.phase !== 'PAUSED')
       return this.aflam.advance(ctx, expectedSeq);
+    if (ctx.rules.board && m.phase !== 'PODIUM' && m.phase !== 'PAUSED')
+      return this.boards.advance(ctx, expectedSeq);
     switch (m.phase) {
       case 'STARTING':
         return this.enterRoundIntro(ctx, expectedSeq, 0);
@@ -2698,6 +2726,7 @@ export class MatchEngine {
     const ctx = await this.state.context(matchId);
     if (!ctx) throw new NotFoundException(coded('MATCH_NOT_FOUND'));
     if (ctx.rules.aflam.enabled) return this.aflam.snapshot(ctx, userId);
+    if (ctx.rules.board) return this.boards.snapshot(ctx, userId);
     const m = ctx.meta;
     const players = await this.state.players(matchId);
     const teamPlay = isTeamPlay(ctx.rules);
@@ -2949,6 +2978,7 @@ export class MatchEngine {
     await this.state.updatePlayer(matchId, userId, { connected: true });
     if (ctx.meta.phase !== 'PAUSED') return;
     if (ctx.rules.aflam.enabled) return this.aflam.resume(ctx);
+    if (ctx.rules.board) return this.boards.resume(ctx);
     switch (
       resumeTarget(
         ctx.meta.pausedPhase,

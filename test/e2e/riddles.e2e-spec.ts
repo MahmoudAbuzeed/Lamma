@@ -2,7 +2,7 @@ import { createTestApp, resetThrottles, TestApp } from '../kit/app';
 import { Actor, asAdmin, client, guest, setFlags, signUp } from '../kit/actors';
 import { expectCode, seedGamePacks } from '../kit/content';
 import { closeAll, fastPhases, openRoom, quiesce } from '../kit/live';
-import type { GameClient } from '../kit/live';
+import type { GameClient } from '../kit/socket';
 import { riddleSeasons } from '../../src/riddles/riddles';
 
 export const COVERS = [

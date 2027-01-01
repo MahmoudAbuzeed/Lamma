@@ -6,6 +6,7 @@ import { seedDevUsers } from './seed-dev-users';
 import { seedMapAssets } from './seed-media';
 import { seedFixtureContent } from './seed-fixtures';
 import { seedCatalog } from './seed-catalog';
+import { seedBoards } from './seed-boards';
 import { seedSystemUsers } from './seed-system-users';
 import { seedBadges } from './seed-badges';
 import { seedLaunchPerks } from './seed-launch-perks';
@@ -22,6 +23,7 @@ async function main() {
   await seedBadges(prisma);
   await seedDevUsers(prisma);
   await seedCatalog(prisma);
+  await seedBoards(prisma);
 
   // Golden fixtures are contract test data with placeholder pictures: CI and
   // the app's live tests ask for them; a dev database mirrors launch without.

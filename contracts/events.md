@@ -35,12 +35,13 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 | `room:team` | `{ roomId, team: 0 \| 1 \| null, userId? }` in the lobby: a player takes a side for the next match played in two teams (Aflam, Teams), or leaves it with `null`. `userId` names another player and is the host's only. The room hears `room:teams_changed` | `teams: { userId: 0 \| 1 }` (the room's players who have a side); `BAD_REQUEST` (a side that is not 0, 1 or null; a spectator), `NOT_HOST`, `MATCH_RUNNING`, `JOIN_ROOM_FIRST`, `ROOM_NOT_FOUND` |
 | `room:teams` | `{ roomId, action: 'shuffle' \| 'clear' }` (host, in the lobby). `shuffle` deals every player a side at random, the sides level or one apart; `clear` takes everyone off their side. The room hears `room:teams_changed` | `teams`, `teamInfo` (as in `room:teams_changed`); `BAD_REQUEST`, `NOT_HOST`, `MATCH_RUNNING`, `ROOM_NOT_FOUND` |
 | `room:team_edit` | `{ roomId, team: 0 \| 1, name?: string \| null, captainId?: userId }` in the lobby, from that side's captain or the host; at least one of `name` and `captainId`. `name` (at most 24 characters after trimming; `null` or empty goes back to the default) names the side; `captainId` (a player of that side) hands the armband over. The room hears `room:teams_changed` | `teams`, `teamInfo`; `NOT_CAPTAIN` (neither that side's captain nor the host), `CONTENT_POLICY` (the name breaks `contracts/content-rules.json`; `errors: [{ rule, code, path: 'name', term?, message }]`), `BAD_REQUEST` (`details`: a name too long, a `captainId` who is not a player of that side, a `team` that is not 0 or 1), `MATCH_RUNNING`, `ROOM_NOT_FOUND` |
-| `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM', itemCount?, itemSeconds?, partyFlow?: 'referee' \| 'table', hostPlays?, answerWay?: 'choices' \| 'typing' }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`. On a question bank a named level also chooses the round's questions ("Topic rounds in a match" there); with none the round is mixed. The five start options each fall back to their `settings.next…` key, then to the quiz and the mode as written; see "Start options" below. A malformed one answers `BAD_REQUEST` with `details`. **Aflam**: `{ roomId, modeId: 'aflam', targetScore?: 3..30, actSeconds?: 30..300, difficulty? }` with no `quizId`; see "Aflam" below. Every other mode answers `BAD_REQUEST` (`details: ['quizId is required']`) without one) | `matchId` |
+| `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM', itemCount?, itemSeconds?, partyFlow?: 'referee' \| 'table', hostPlays?, answerWay?: 'choices' \| 'typing' }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`. On a question bank a named level also chooses the round's questions ("Topic rounds in a match" there); with none the round is mixed. The five start options each fall back to their `settings.next…` key, then to the quiz and the mode as written; see "Start options" below. A malformed one answers `BAD_REQUEST` with `details`. **Aflam**: `{ roomId, modeId: 'aflam', targetScore?: 3..30, actSeconds?: 30..300, difficulty? }` with no `quizId`; see "Aflam" below. **Games with no quiz**: `{ roomId, modeId, length?: 'SHORT' \| 'NORMAL' \| 'LONG' }` with no `quizId`; see "Games with no quiz" below. Every other mode answers `BAD_REQUEST` (`details: ['quizId is required']`) without one) | `matchId` |
 | `room:ping` | `{ t?, rtt? }` — send your measured RTT so the server credits up to 150 ms on answers (`match:ping` is the same event) | `t, serverNow` |
 | `media:state` | `{ roomId, mic, cam }` (UI mirror only) | — |
 | `room:react` | `{ roomId?, kind: 'tomato' \| 'heart' \| 'laugh' \| 'zaghrouta', toUserId?: userId \| null }` (0.43.0; any member, spectators too, in the lobby and in every phase of a match; `toUserId` is one other member, `null` or absent the whole room). Six at once, then two a second per connection | `sent`: false when the other player has left or cannot be reached; `REACTIONS_OFF` (the host's `settings.reactions` or the `reactions` flag is off), `RATE_LIMITED`, `BAD_REQUEST`, `ROOM_UNAVAILABLE`, `ROOM_NOT_FOUND` |
 | `match:answer` | `{ matchId, itemIdx, seq, answerId: uuid, payload, wager? }` — `seq` is the `phaseSeq` of the QUESTION phase. Party: `wager` is the confidence value for this item (integer 1..itemCount, not yet spent), sent with the answer instead of a `match:wager` before it; ignored on the finale item | `status: 'accepted' \| 'dup' \| 'late' \| 'wrong_phase' \| 'locked' \| 'not_player' \| 'beaten' \| 'bad_wager' \| 'not_captain'`, `serverMs`. Teams: this is the captain locking the team's one answer; anyone else gets `not_captain` and nothing is stored, and a second lock for the same question is a `dup` (see "Teams" below). `bad_wager` (the value is out of range or spent; nothing was stored, send again) comes with `remaining: number[]`. A party answer that carried `wager`, and every answer in the table flow, also returns `wager` (the stake it was scored against) and, on a main item, `remaining` (the values still unspent). Table flow: `peers: [{ userId, payload, wager }]`, the answers already in (absent in a room of more than 12 players). A `dup` returns the same extras for the answer that was stored first |
 | `match:suggest` | `{ matchId, itemIdx, seq, payload }` (Teams, during QUESTION; `seq` and `payload` as in `match:answer`; `payload: null` takes the caller's proposal back). A member proposes an answer to their own side; a later proposal replaces the earlier one. Counts in the answer rate limit; a payload over 2048 characters of JSON is `BAD_REQUEST` | `status: 'accepted' \| 'wrong_phase' \| 'not_player' \| 'locked' \| 'team_locked'`. `team_locked`: the side has already answered this question. `locked`: the caller left the app on this question. `wrong_phase` also in a match that is not a Teams match |
+| `match:board_move` | `{ matchId, round, symbol }` (Quick Eye), `{ matchId, round, x, y }` (Spot the difference, both 0 to 1 of the photo) or `{ matchId, round, card }` (Memory), during BOARD_PLAY; `round` is the board the move is meant for. See "Games with no quiz" below | `status: 'right' \| 'wrong' \| 'frozen' \| 'taken' \| 'open' \| 'late' \| 'not_player' \| 'not_your_turn' \| 'not_allowed'`, with `freezeMs` on `wrong` and `frozen`, `spot` on a change found, `pair: boolean \| null` on `open` |
 | `match:focus` | `{ matchId, focused: boolean, awayMs? }`: the app went to the background (`focused: false`; send it on the move to hidden, not on inactive, which a call banner or Control Center also causes) or came back (`focused: true`, `awayMs` = how long it was away). See "Leaving the app" below | `leftApp, forfeited`: what the server holds for the caller on the current item (`forfeited` is never true in a party) |
 | `match:buzz` | `{ matchId, itemIdx }` (buzzer modes) | `status: 'won' \| 'lost' \| 'wrong_phase' \| 'locked'` |
 | `match:wager` | `{ matchId, itemIdx, points }` during ROUND_INTRO/QUESTION before answering (party table flow: also after answering, while QUESTION is open) | `accepted, wager` (the bet as clamped to `min ≤ wager ≤ min(max, max(score, min))`). Party: during QUESTION the confidence pick, an integer 1..itemCount not yet spent (ack adds `remaining: number[]`); during FINALE_WAGER the finale bet, one of `rules.party.finale.bets` (`[0, 10, 20]`; anything else is `accepted: false`). Table flow: after answering, while QUESTION is open, a new unspent value replaces the one sent with the answer; the answer keeps its verdict and is rescored, `remaining` counts the new value as spent, and `match:peer_answer` is sent again with the new `wager`. The value the answer already carries is accepted and changes nothing. From LOCKED on, on the finale item, and for a spent or out-of-range value it is `accepted: false` and the answer keeps its value |
@@ -93,6 +94,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `match:phase` | `{ phase, phaseSeq, startedAt, endsAt, itemIdx, roundIdx, itemCount, endedBy? }` (`endedBy` only on ABORTED, and only when the host stopped the match with `match:end`: that host's userId. Go back to the room's lobby then; an ABORTED without it is the pause timer's. Aflam phases carry `aflam`; see "Aflam" below) |
 | `match:aflam_suggestions` | `{ turnIdx, titles: [{ id, title, kind, origin }], reshufflesLeft }` (to the players of the side that names the title only: when AFLAM_PICK opens and after each `match:aflam_suggest`) |
 | `match:aflam_secret` | `{ turnIdx, title, kind, origin, pickedBy: userId \| null, source: 'list' \| 'typed' \| 'auto' }` (to the side that named the title and to the actor only, when AFLAM_ACT opens. `auto`: nobody picked in time and the server chose. Nobody else gets the title before AFLAM_RESULT) |
+| `match:board_move` | A move in a game with no quiz, to the room. `{ round, userId, kind: 'miss', freezeMs }`; `{ round, userId, kind: 'found', spot: { spot, userId, x, y, r }, left, scores }`; `{ round, userId, kind: 'open', card, face }` |
 | `match:aflam_guessed` | `{ turnIdx, userId, text }` (to the room: a typed guess that was wrong) |
 | `match:item` | `{ itemIdx, item: SanitizedItem, timeLimitMs, preload: PreloadEntry[], pool?, buckets?, regions?, image?, mapAssetId?, finale?, difficulty? }` (sent in ROUND_INTRO; the party finale item is sent with its QUESTION phase instead, with `itemIdx = itemCount`, `finale: true` and the voted `difficulty`). Each `PreloadEntry` is `{ id, assetId, kind, status, url, variants, width, height, durationMs, attribution }`; `attribution` is the credit the picture's licence asks for, or null |
 | `match:answer_count` | `{ itemIdx, answered, total }` (table flow: plus `userId`, the player whose answer just came in. Teams: both numbers count sides, not players) |
@@ -202,6 +204,11 @@ STARTING(3s) → per turn: AFLAM_PICK(pickSeconds, 45; ends at the first pick)
   → AFLAM_RESULT(resultSeconds, 8; again from the start after a host's match:aflam_override)
   → the next turn, the sides alternating … → PODIUM(15s) → ENDED
 After a pause: STARTING(5s, aflam.resumed) → the interrupted turn again from AFLAM_PICK.
+
+Games with no quiz (rules.board): none of the phases above between STARTING and PODIUM.
+STARTING(3s) → per board: BOARD_PLAY(playSeconds, plus readyMs for a photo; ends as soon as the
+  board is settled) → BOARD_RESULT(resultSeconds) → the next board … → PODIUM(15s) → ENDED
+After a pause: STARTING(5s) → the interrupted board again.
 ```
 
 - `itemTimeMs` = `rules.timer.seconds × 1000` for per-item modes, otherwise the quiz timer
@@ -343,6 +350,44 @@ its video calls are configured); otherwise `room:start` answers `AFLAM_OFF`.
   during AFLAM_PICK; `result` (the AFLAM_RESULT fields) during AFLAM_RESULT; `turns` lists the
   finished turns. A spectator is a `watcher`; a player who joins late is seated on the side
   with fewer players and has that side's part at once.
+
+## Games with no quiz
+
+Three games played on a board everyone sees (`rules.board = { game, target, playSeconds,
+resultSeconds }`), started while the game's flag is on (else `BOARD_OFF`) with two connected
+players or more (else `BOARD_PLAYERS`). `length` falls back to `settings.nextBoardLength`, then to
+NORMAL, and sets `target`:
+
+| `game` | `target` | SHORT, NORMAL, LONG | `playSeconds` |
+|---|---|---|---|
+| `quick-eye` | points that win | 5, 10, 15 | 30 a deal |
+| `spot-the-difference` | photos | 2, 3, 5 | 90 a photo |
+| `memory-pairs` | pairs on the table | 6, 8, 10 | 25 a turn |
+
+- **`match:phase.board`** is on BOARD_PLAY and BOARD_RESULT: `{ game, round, scores: { userId:
+  points }, readyMs, … }`, where `round` is also `itemIdx`. BOARD_RESULT adds the answer.
+- **Quick Eye** («العين السريعة»): `cards: [string[8], string[8]]`, two cards of emoji with exactly
+  one in common. The first `match:board_move` with it takes the point and ends the deal; a wrong
+  one makes that player wait 2 seconds (`freezeMs`; taps meanwhile answer `frozen`). BOARD_RESULT
+  adds `shared` and `winner: userId | null`. The first to `target` wins.
+- **Spot the difference** («الفرق فين؟»): `photo: { id, width, height, alt, media: [PreloadEntry,
+  PreloadEntry] }` (the photo and its edited copy, the same but for five places), `total: 5`,
+  `photos`, `found: [{ spot, userId, x, y, r }]`. Load both in the first `readyMs` (4000); a tap
+  before that is `not_allowed`. A change belongs to the first who taps it on either picture;
+  `taken` is a change somebody has already found; a wrong tap waits 3 seconds. `x` and `r` are
+  fractions of the width, `y` of the height. The places not found are never sent before
+  BOARD_RESULT, which adds `spots`.
+- **Memory** («كروت الذاكرة»): `cards: [{ face: { kind: 'picture', art, name } | { kind: 'clue', text } |
+  null, takenBy: userId | null }]`, `turn: userId`. A picture goes with its riddle. The player in
+  turn turns two cards over; a pair stays open, scores, and plays again, and anything else passes
+  the turn on, as does time. A closed card's `face` is null: what is under it is never sent.
+  BOARD_RESULT adds `pair`.
+- **Ends.** At the target, after the last photo, or when the table is clear. Equal points share a
+  `rank`, so more than one player can be first. Four boards in a row nobody touches abort the
+  match. XP: 5 for playing, 4 a point, 15 for winning, at most 100. There is no auto-rematch.
+- **Snapshot.** The common keys (`quizId` and `item` are null, `itemTimeMs` is `playSeconds`) plus
+  `board` as in the phase (with the answer during BOARD_RESULT) and `myFreezeMs`, what is left of
+  the caller's wait.
 
 ## Teams
 

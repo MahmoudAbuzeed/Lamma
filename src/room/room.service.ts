@@ -28,7 +28,7 @@ import { coded, DEFAULT_LOCALE, toLocale } from '../i18n';
 import { recordServerEvent } from '../analytics/server-events';
 import { voiceById } from '../tts/voices';
 import type { DifficultyChoice } from '../mode/difficulty';
-import type { AnswerWay, PartyFlow } from '../mode/mode-rules';
+import type { AnswerWay, BoardLength, PartyFlow } from '../mode/mode-rules';
 import type { AflamTeam } from '../match/aflam/aflam.types';
 import { isAflamTeam } from '../match/aflam/aflam-turns';
 import {
@@ -71,6 +71,8 @@ export interface RoomSettings {
   /** Start options of the next Aflam match. */
   nextTargetScore?: number | null;
   nextActSeconds?: number | null;
+  /** How long the next game with no quiz is. */
+  nextBoardLength?: BoardLength | null;
 }
 
 export const DEFAULT_ROOM_SETTINGS: RoomSettings = {

@@ -113,6 +113,7 @@ export class ModeService {
     // Both belong to a game of the shelf, which explains itself to its players.
     if (rules.pictureCover || rules.tolerance.mapReachKm)
       errors.push('pictureCover and mapReachKm are for official modes only');
+    if (rules.board) errors.push('board games are official modes only');
     // A mode nobody could start is not worth saving.
     if (isTeamPlay(rules) && !this.flags.isExplicitlyEnabled(TEAM_PLAY_FLAG))
       errors.push('captain-answer team modes are not available');
