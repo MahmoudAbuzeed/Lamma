@@ -58,7 +58,7 @@ The two apps do not share an identifier, and each service is bound to one of the
 | Here | `APPLE_BUNDLE_ID`, `APPLE_TEAM_ID`: the audience of Sign in with Apple and the app in `apple-app-site-association` | `ANDROID_PACKAGE_NAME`, `ANDROID_CERT_SHA256`: the app in `assetlinks.json`. Nothing else in this server reads the package |
 | Google sign-in | The token names the iOS client (`GOOGLE_IOS_CLIENT_ID`) | The token names the web client (`GOOGLE_CLIENT_ID`, the app's `GOOGLE_SERVER_CLIENT_ID`), whatever the package. Google gives the app a token only when an **Android** OAuth client exists in the same Google Cloud project (`lamma-516811`, number `847261472007`) for the package and the SHA-1 of the certificate the installed build is signed with: one client per distinct store certificate. Without it the sign-in fails on the device as a configuration error (the SDK the app uses, Credential Manager, words it as "Developer console is not set up correctly"; the older one as `DEVELOPER_ERROR`, code 10) and this server sees no request |
 | Push | APNs through FCM | FCM. A device without Google Play services (Huawei) registers no token and is told over the socket only |
-| Store purchases | RevenueCat | none (hosted checkout only) |
+| Store purchases | RevenueCat, App Store products | RevenueCat, Google Play products (`RC_ANDROID_…`). Huawei AppGallery has no store here: nothing is sold in that build |
 
 Both apps are registered in the Firebase project `lamma-1af5c`; `FIREBASE_SERVICE_ACCOUNT_B64`
 must be a service account of that project, and the service says which at start
@@ -298,6 +298,24 @@ them "free for now":
   `REVENUECAT_WEBHOOK_SECRET` as its Authorization header; `REVENUECAT_SECRET_API_KEY` so
   `subscription/sync` can read a customer (restore, late webhooks). Turn on the App Store billing
   grace period: a failed renewal then keeps Pro while the store retries the card.
+- The gathering pass is the day passes, worded for what they are: 3 days, a week, two weeks. Each is
+  a **consumable** in both stores, so it can be bought again.
+- The occasion kit is one more consumable: its ids go in `RC_OCCASION_KIT_PRODUCT_ID` and
+  `RC_ANDROID_OCCASION_KIT_PRODUCT_ID`. It is listed for apps once the `occasion_kit` flag is on.
+  `POST /api/admin/billing/users/:id/grant-kit` gives one by hand, to try it or to make good.
+- Google Play, once: the same products there (Pro as one subscription with a monthly and a yearly base
+  plan, each pass and the kit as an in-app product), a second app in the RevenueCat project with a
+  Play service account, and the ids in `RC_ANDROID_PRO_MONTHLY_PRODUCT_ID` and
+  `RC_ANDROID_PRO_ANNUAL_PRODUCT_ID` (written `<subscription>:<base plan>`),
+  `RC_ANDROID_PASS_3D_PRODUCT_ID`, `RC_ANDROID_PASS_7D_PRODUCT_ID` and `RC_ANDROID_PASS_14D_PRODUCT_ID`.
+- The extra sets of the games (`game_sets`) are premium content: turn the flag on with `premiumPacks`
+  sold, not before, or everyone meets a lock with no way past it. While `premiumPacks` is a launch perk
+  they are open to everyone.
+- The decorations (`coins_store`) cost nothing but coins players earn, so they can be turned on
+  without anything being sold. Coins are not sold: add that and the prices, the store's rules and the
+  review answers all change.
+- Apple's review answers say there is no paid content (the app's `docs/APP_REVIEW.md`). Change them
+  before the first of these is turned on.
 - Try it before anyone else can: `PUT /api/admin/billing/users/:id/preview { enabled: true }`
   offers the store to that account while the flags are off. Use it for testers and for the App
   Review account (name it in the review notes). Sandbox and TestFlight purchases grant real Pro on

@@ -36,6 +36,8 @@ export type NormalizedEventType =
   | 'subscription_transferred'
   | 'daypass_paid'
   | 'daypass_refunded'
+  | 'kit_paid'
+  | 'kit_refunded'
   // Not a provider event: the server read the store's record itself.
   | 'store_sync'
   | 'unhandled';
@@ -50,6 +52,7 @@ export interface NormalizedSubscriptionEvent {
   planSlug?: string;
   billing?: 'monthly' | 'annual';
   passSlug?: string;
+  kitSlug?: string;
   status?: string;
   currentPeriodEnd?: Date | null;
   isInitialPayment?: boolean;

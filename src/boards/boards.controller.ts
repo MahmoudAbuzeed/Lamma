@@ -11,7 +11,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { BoardsService } from './boards.service';
-import { BoardMoveDto, FinishBoardDto } from './dto/boards.dto';
+import { BoardMoveDto, FinishBoardDto, StartBoardDto } from './dto/boards.dto';
 
 @ApiTags('boards')
 @ApiBearerAuth('bearer')
@@ -50,7 +50,11 @@ export class BoardsController {
 
   @Post(':game/plays')
   @ApiOperation({ summary: 'Start a game with no quiz, alone' })
-  start(@CurrentUser('id') userId: string, @Param('game') game: string) {
-    return this.boards.start(userId, game);
+  start(
+    @CurrentUser('id') userId: string,
+    @Param('game') game: string,
+    @Body() dto: StartBoardDto,
+  ) {
+    return this.boards.start(userId, game, dto?.set);
   }
 }

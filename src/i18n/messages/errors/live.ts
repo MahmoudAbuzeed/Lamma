@@ -132,6 +132,31 @@ export const liveErrors = defineMessages({
     ar: 'انتهت هذه السهرة.',
     en: 'This game night is over.',
   },
+  OCCASION_KIT_NEEDED: {
+    'ar-EG': 'محتاج «طقم المناسبة» عشان تجهّز الباكدج ده.',
+    ar: 'تحتاج إلى «طقم المناسبة» لتجهيز هذه الباقة.',
+    en: 'Dressing this pack takes an occasion kit.',
+  },
+  OCCASION_PRIVATE_ONLY: {
+    'ar-EG': 'باكدج المناسبة بيفضل خاص، عشان فيه صور ناس.',
+    ar: 'تبقى باقة المناسبة خاصة، لأن فيها صور أشخاص.',
+    en: 'An occasion pack stays private: it holds pictures of people.',
+  },
+  DECOR_NOT_FOUND: {
+    'ar-EG': 'الحاجة دي مش موجودة في المحل.',
+    ar: 'هذا الشيء غير موجود في المتجر.',
+    en: 'This is not in the shop.',
+  },
+  DECOR_NOT_OWNED: {
+    'ar-EG': 'لازم تاخدها من المحل الأول.',
+    ar: 'عليك أن تحصل عليها من المتجر أولًا.',
+    en: 'Get it from the shop first.',
+  },
+  NOT_ENOUGH_COINS: {
+    'ar-EG': 'الكوينز مش كفاية. محتاج {price}.',
+    ar: 'العملات لا تكفي. تحتاج إلى {price}.',
+    en: 'Not enough coins. It costs {price}.',
+  },
   DARE_NOT_FOUND: {
     'ar-EG': 'التحدّي ده مش موجود.',
     ar: 'هذا التحدي غير موجود.',

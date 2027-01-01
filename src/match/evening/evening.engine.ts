@@ -9,6 +9,7 @@ import type Redis from 'ioredis';
 import { BOARD_FLAGS } from '../../boards/boards';
 import type { FeatureFlagService } from '../../feature-flag/feature-flag.service';
 import { GAMES, gameByKey, gameTag } from '../../games/games';
+import { SET_TAGS } from '../../games/sets';
 import { coded } from '../../i18n';
 import { BOARD_GAMES, type BoardLength } from '../../mode/mode-rules';
 import type { PrismaService } from '../../prisma/prisma.service';
@@ -44,6 +45,8 @@ export interface EveningStart {
   modeId: string;
   quizId?: string;
   length?: BoardLength;
+  /** Always null: a night plays the games' own content. */
+  set?: string | null;
   itemCount?: number;
 }
 
@@ -211,10 +214,12 @@ export class EveningEngine {
   /** What `room:start` is asked for this game: always its short version. */
   private async startOf(key: EveningKey): Promise<EveningStart> {
     const pack = gameByKey(key);
-    if (!pack) return { modeId: key, length: 'SHORT' };
+    if (!pack) return { modeId: key, length: 'SHORT', set: null };
     const quiz = await this.d.prisma.quiz.findFirst({
       where: {
         tags: { has: gameTag(pack.key) },
+        // The game's own pack: an extra set is played only when it is picked.
+        NOT: { tags: { hasSome: SET_TAGS } },
         status: 'UNLISTED',
         drawCount: { not: null },
         publishedVersion: { gt: 0 },

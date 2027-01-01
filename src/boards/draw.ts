@@ -28,13 +28,19 @@ export interface DrawWord {
   en: string;
   /** Other names of it, in both languages. */
   aliases: string[];
+  /** The extra set it belongs to (`src/games/sets.ts`); the game's own words have none. */
+  set?: string;
 }
 
-export const drawWords = (): DrawWord[] =>
+const allWords = (): DrawWord[] =>
   boardContent<{ words: DrawWord[] }>('draw-words.json', { words: [] }).words;
 
+/** The game's own words, or an extra set's. */
+export const drawWords = (set?: string): DrawWord[] =>
+  allWords().filter((w) => w.set === set);
+
 export const drawWord = (id: string): DrawWord | undefined =>
-  drawWords().find((w) => w.id === id);
+  allWords().find((w) => w.id === id);
 
 export const wordIn = (w: Pick<DrawWord, 'ar' | 'en'>, lang: Locale): string =>
   lang === 'en' ? w.en : w.ar;

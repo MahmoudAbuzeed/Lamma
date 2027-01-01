@@ -226,7 +226,7 @@ describe('Spot the difference', () => {
   });
 
   describe('the photos that ship', () => {
-    const photos = diffPhotos();
+    const photos = [...diffPhotos(), ...diffPhotos('market')];
     const root = repoRoot(__dirname);
 
     it('are enough for the longest game', () => {

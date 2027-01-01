@@ -1,0 +1,1425 @@
+{
+  "title": "أكل وشرب",
+  "description": "أكلة متغطية بتبان حتة حتة. قول هي إيه قبل ما تبان كلها.",
+  "lang": "ar-EG",
+  "format": "MULTIPLE_CHOICE",
+  "category": "food",
+  "subcategory": "world-cuisine",
+  "tags": [
+    "صور",
+    "أكل"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "UNLISTED",
+  "game": "hidden-picture",
+  "set": "food",
+  "premium": true,
+  "drawCount": 10,
+  "doc": {
+    "version": 1,
+    "format": "MULTIPLE_CHOICE",
+    "settings": {
+      "defaultInput": "mcq",
+      "allowedInputs": [
+        "mcq"
+      ]
+    },
+    "items": [
+      {
+        "id": "f0ee1900e83e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f0ee1900e83e",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f0ee1900e83ea",
+              "text": "مكرونة بالصلصة"
+            },
+            {
+              "id": "f0ee1900e83eb",
+              "text": "كبسة"
+            },
+            {
+              "id": "f0ee1900e83ec",
+              "text": "بليلة"
+            },
+            {
+              "id": "f0ee1900e83ed",
+              "text": "كشري"
+            }
+          ],
+          "correctOptionId": "f0ee1900e83ed"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f58dac0be9b3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f58dac0be9b3",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f58dac0be9b3a",
+              "text": "لوبيا"
+            },
+            {
+              "id": "f58dac0be9b3b",
+              "text": "حمص"
+            },
+            {
+              "id": "f58dac0be9b3c",
+              "text": "ترمس"
+            },
+            {
+              "id": "f58dac0be9b3d",
+              "text": "فول"
+            }
+          ],
+          "correctOptionId": "f58dac0be9b3d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "faa24ae2936e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "faa24ae2936e",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "faa24ae2936ea",
+              "text": "لقمة القاضي"
+            },
+            {
+              "id": "faa24ae2936eb",
+              "text": "كفتة"
+            },
+            {
+              "id": "faa24ae2936ec",
+              "text": "كبة"
+            },
+            {
+              "id": "faa24ae2936ed",
+              "text": "طعمية"
+            }
+          ],
+          "correctOptionId": "faa24ae2936ed"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f0f981480d9d",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f0f981480d9d",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f0f981480d9da",
+              "text": "بصارة"
+            },
+            {
+              "id": "f0f981480d9db",
+              "text": "بامية"
+            },
+            {
+              "id": "f0f981480d9dc",
+              "text": "ملوخية"
+            },
+            {
+              "id": "f0f981480d9dd",
+              "text": "شوربة عدس"
+            }
+          ],
+          "correctOptionId": "f0f981480d9dc"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f8006be135d5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f8006be135d5",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f8006be135d5a",
+              "text": "محشي"
+            },
+            {
+              "id": "f8006be135d5b",
+              "text": "مسقعة"
+            },
+            {
+              "id": "f8006be135d5c",
+              "text": "كفتة"
+            },
+            {
+              "id": "f8006be135d5d",
+              "text": "بامية"
+            }
+          ],
+          "correctOptionId": "f8006be135d5a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f531bd2231df",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f531bd2231df",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f531bd2231dfa",
+              "text": "قطايف"
+            },
+            {
+              "id": "f531bd2231dfb",
+              "text": "سمبوسك"
+            },
+            {
+              "id": "f531bd2231dfc",
+              "text": "حواوشي"
+            },
+            {
+              "id": "f531bd2231dfd",
+              "text": "فطير مشلتت"
+            }
+          ],
+          "correctOptionId": "f531bd2231dfc"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "fbd8e17def15",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fbd8e17def15",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fbd8e17def15a",
+              "text": "كنافة"
+            },
+            {
+              "id": "fbd8e17def15b",
+              "text": "جبنة رومي"
+            },
+            {
+              "id": "fbd8e17def15c",
+              "text": "بقلاوة"
+            },
+            {
+              "id": "fbd8e17def15d",
+              "text": "بسبوسة"
+            }
+          ],
+          "correctOptionId": "fbd8e17def15d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f1e2543822a4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f1e2543822a4",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f1e2543822a4a",
+              "text": "بان كيك"
+            },
+            {
+              "id": "f1e2543822a4b",
+              "text": "بقلاوة"
+            },
+            {
+              "id": "f1e2543822a4c",
+              "text": "قطايف"
+            },
+            {
+              "id": "f1e2543822a4d",
+              "text": "سمبوسك"
+            }
+          ],
+          "correctOptionId": "f1e2543822a4c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f2c0f8acce9c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f2c0f8acce9c",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f2c0f8acce9ca",
+              "text": "أم علي"
+            },
+            {
+              "id": "f2c0f8acce9cb",
+              "text": "بسبوسة"
+            },
+            {
+              "id": "f2c0f8acce9cc",
+              "text": "رز بلبن"
+            },
+            {
+              "id": "f2c0f8acce9cd",
+              "text": "كنافة"
+            }
+          ],
+          "correctOptionId": "f2c0f8acce9ca"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "fabf0f00e165",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fabf0f00e165",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fabf0f00e165a",
+              "text": "كنافة"
+            },
+            {
+              "id": "fabf0f00e165b",
+              "text": "بسبوسة"
+            },
+            {
+              "id": "fabf0f00e165c",
+              "text": "بيتزا"
+            },
+            {
+              "id": "fabf0f00e165d",
+              "text": "بقلاوة"
+            }
+          ],
+          "correctOptionId": "fabf0f00e165d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "fe5e717058b2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fe5e717058b2",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fe5e717058b2a",
+              "text": "شاورما"
+            },
+            {
+              "id": "fe5e717058b2b",
+              "text": "بسطرمة"
+            },
+            {
+              "id": "fe5e717058b2c",
+              "text": "كباب"
+            },
+            {
+              "id": "fe5e717058b2d",
+              "text": "كفتة"
+            }
+          ],
+          "correctOptionId": "fe5e717058b2a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "fcdc0b6a2670",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fcdc0b6a2670",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fcdc0b6a2670a",
+              "text": "فطير مشلتت"
+            },
+            {
+              "id": "fcdc0b6a2670b",
+              "text": "لازانيا"
+            },
+            {
+              "id": "fcdc0b6a2670c",
+              "text": "كرواسون"
+            },
+            {
+              "id": "fcdc0b6a2670d",
+              "text": "قطايف"
+            }
+          ],
+          "correctOptionId": "fcdc0b6a2670a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f39a53196e97",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f39a53196e97",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f39a53196e97a",
+              "text": "رز بلبن"
+            },
+            {
+              "id": "f39a53196e97b",
+              "text": "شوربة عدس"
+            },
+            {
+              "id": "f39a53196e97c",
+              "text": "بليلة"
+            },
+            {
+              "id": "f39a53196e97d",
+              "text": "بابا غنوج"
+            }
+          ],
+          "correctOptionId": "f39a53196e97d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "ff724726ce84",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ff724726ce84",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ff724726ce84a",
+              "text": "بابا غنوج"
+            },
+            {
+              "id": "ff724726ce84b",
+              "text": "شوربة كريمة"
+            },
+            {
+              "id": "ff724726ce84c",
+              "text": "حمص بالطحينة"
+            },
+            {
+              "id": "ff724726ce84d",
+              "text": "مهلبية"
+            }
+          ],
+          "correctOptionId": "ff724726ce84c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "fe69238c803a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fe69238c803a",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fe69238c803aa",
+              "text": "ملوخية"
+            },
+            {
+              "id": "fe69238c803ab",
+              "text": "تبولة"
+            },
+            {
+              "id": "fe69238c803ac",
+              "text": "فتوش"
+            },
+            {
+              "id": "fe69238c803ad",
+              "text": "كشري"
+            }
+          ],
+          "correctOptionId": "fe69238c803ab"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f0b4cbe4bd8c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f0b4cbe4bd8c",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f0b4cbe4bd8ca",
+              "text": "كبسة"
+            },
+            {
+              "id": "f0b4cbe4bd8cb",
+              "text": "منسف"
+            },
+            {
+              "id": "f0b4cbe4bd8cc",
+              "text": "كشري"
+            },
+            {
+              "id": "f0b4cbe4bd8cd",
+              "text": "رز بلبن"
+            }
+          ],
+          "correctOptionId": "f0b4cbe4bd8cb"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "fb8885da6db1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fb8885da6db1",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fb8885da6db1a",
+              "text": "شكشوكة"
+            },
+            {
+              "id": "fb8885da6db1b",
+              "text": "كسكسي"
+            },
+            {
+              "id": "fb8885da6db1c",
+              "text": "كبسة"
+            },
+            {
+              "id": "fb8885da6db1d",
+              "text": "كشري"
+            }
+          ],
+          "correctOptionId": "fb8885da6db1c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f5cd255fec59",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f5cd255fec59",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f5cd255fec59a",
+              "text": "كسكسي"
+            },
+            {
+              "id": "f5cd255fec59b",
+              "text": "بليلة"
+            },
+            {
+              "id": "f5cd255fec59c",
+              "text": "كبسة"
+            },
+            {
+              "id": "f5cd255fec59d",
+              "text": "كشري"
+            }
+          ],
+          "correctOptionId": "f5cd255fec59a"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "f2afc4285dd1",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f2afc4285dd1",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f2afc4285dd1a",
+              "text": "حواوشي"
+            },
+            {
+              "id": "f2afc4285dd1b",
+              "text": "برجر"
+            },
+            {
+              "id": "f2afc4285dd1c",
+              "text": "شاورما"
+            },
+            {
+              "id": "f2afc4285dd1d",
+              "text": "طعمية"
+            }
+          ],
+          "correctOptionId": "f2afc4285dd1b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f759933cd267",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f759933cd267",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f759933cd267a",
+              "text": "شعرية"
+            },
+            {
+              "id": "f759933cd267b",
+              "text": "أعواد بخور"
+            },
+            {
+              "id": "f759933cd267c",
+              "text": "مكرونة إسباجتي"
+            },
+            {
+              "id": "f759933cd267d",
+              "text": "عيدان خشب"
+            }
+          ],
+          "correctOptionId": "f759933cd267c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f384601a2f5f",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f384601a2f5f",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f384601a2f5fa",
+              "text": "مسقعة"
+            },
+            {
+              "id": "f384601a2f5fb",
+              "text": "لازانيا"
+            },
+            {
+              "id": "f384601a2f5fc",
+              "text": "فطير مشلتت"
+            },
+            {
+              "id": "f384601a2f5fd",
+              "text": "تيراميسو"
+            }
+          ],
+          "correctOptionId": "f384601a2f5fb"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "ffcd0ba18994",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ffcd0ba18994",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ffcd0ba18994a",
+              "text": "باييلا"
+            },
+            {
+              "id": "ffcd0ba18994b",
+              "text": "كسكسي"
+            },
+            {
+              "id": "ffcd0ba18994c",
+              "text": "كبسة"
+            },
+            {
+              "id": "ffcd0ba18994d",
+              "text": "كشري"
+            }
+          ],
+          "correctOptionId": "ffcd0ba18994a"
+        },
+        "difficulty": "HARD"
+      },
+      {
+        "id": "fc588494b2e2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fc588494b2e2",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fc588494b2e2a",
+              "text": "بسكوت"
+            },
+            {
+              "id": "fc588494b2e2b",
+              "text": "وافل"
+            },
+            {
+              "id": "fc588494b2e2c",
+              "text": "بسبوسة"
+            },
+            {
+              "id": "fc588494b2e2d",
+              "text": "بان كيك"
+            }
+          ],
+          "correctOptionId": "fc588494b2e2b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f6edb8ac0a3f",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f6edb8ac0a3f",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f6edb8ac0a3fa",
+              "text": "قطايف"
+            },
+            {
+              "id": "f6edb8ac0a3fb",
+              "text": "بان كيك"
+            },
+            {
+              "id": "f6edb8ac0a3fc",
+              "text": "وافل"
+            },
+            {
+              "id": "f6edb8ac0a3fd",
+              "text": "تورتة"
+            }
+          ],
+          "correctOptionId": "f6edb8ac0a3fb"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "fa6454a1ff7e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fa6454a1ff7e",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fa6454a1ff7ea",
+              "text": "كحك"
+            },
+            {
+              "id": "fa6454a1ff7eb",
+              "text": "دونتس"
+            },
+            {
+              "id": "fa6454a1ff7ec",
+              "text": "لقمة القاضي"
+            },
+            {
+              "id": "fa6454a1ff7ed",
+              "text": "سميط"
+            }
+          ],
+          "correctOptionId": "fa6454a1ff7eb"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f49208780034",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f49208780034",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f49208780034a",
+              "text": "تشيز كيك"
+            },
+            {
+              "id": "f49208780034b",
+              "text": "تيراميسو"
+            },
+            {
+              "id": "f49208780034c",
+              "text": "لازانيا"
+            },
+            {
+              "id": "f49208780034d",
+              "text": "براوني"
+            }
+          ],
+          "correctOptionId": "f49208780034b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f8c23a655e08",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f8c23a655e08",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f8c23a655e08a",
+              "text": "تيراميسو"
+            },
+            {
+              "id": "f8c23a655e08b",
+              "text": "تشيز كيك"
+            },
+            {
+              "id": "f8c23a655e08c",
+              "text": "مهلبية"
+            },
+            {
+              "id": "f8c23a655e08d",
+              "text": "بسبوسة"
+            }
+          ],
+          "correctOptionId": "f8c23a655e08b"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f4cc2bb9129f",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f4cc2bb9129f",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f4cc2bb9129fa",
+              "text": "شاي"
+            },
+            {
+              "id": "f4cc2bb9129fb",
+              "text": "قهوة تركي"
+            },
+            {
+              "id": "f4cc2bb9129fc",
+              "text": "كركديه"
+            },
+            {
+              "id": "f4cc2bb9129fd",
+              "text": "كاكاو"
+            }
+          ],
+          "correctOptionId": "f4cc2bb9129fb"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f25f0f270464",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f25f0f270464",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f25f0f270464a",
+              "text": "رز بلبن"
+            },
+            {
+              "id": "f25f0f270464b",
+              "text": "قهوة تركي"
+            },
+            {
+              "id": "f25f0f270464c",
+              "text": "شاي"
+            },
+            {
+              "id": "f25f0f270464d",
+              "text": "سحلب"
+            }
+          ],
+          "correctOptionId": "f25f0f270464d"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "fa4d24f59512",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fa4d24f59512",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fa4d24f59512a",
+              "text": "شاي بالنعناع"
+            },
+            {
+              "id": "fa4d24f59512b",
+              "text": "كركديه"
+            },
+            {
+              "id": "fa4d24f59512c",
+              "text": "عصير قصب"
+            },
+            {
+              "id": "fa4d24f59512d",
+              "text": "سحلب"
+            }
+          ],
+          "correctOptionId": "fa4d24f59512b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f365c6e70291",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f365c6e70291",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f365c6e70291a",
+              "text": "خوخ"
+            },
+            {
+              "id": "f365c6e70291b",
+              "text": "كمّترى"
+            },
+            {
+              "id": "f365c6e70291c",
+              "text": "مانجا"
+            },
+            {
+              "id": "f365c6e70291d",
+              "text": "جوافة"
+            }
+          ],
+          "correctOptionId": "f365c6e70291d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f3bff1937940",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f3bff1937940",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f3bff1937940a",
+              "text": "كبدة"
+            },
+            {
+              "id": "f3bff1937940b",
+              "text": "سجق"
+            },
+            {
+              "id": "f3bff1937940c",
+              "text": "كفتة"
+            },
+            {
+              "id": "f3bff1937940d",
+              "text": "شيش طاووق"
+            }
+          ],
+          "correctOptionId": "f3bff1937940c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f4b17b02e98c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f4b17b02e98c",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f4b17b02e98ca",
+              "text": "كبدة"
+            },
+            {
+              "id": "f4b17b02e98cb",
+              "text": "شاورما"
+            },
+            {
+              "id": "f4b17b02e98cc",
+              "text": "كباب"
+            },
+            {
+              "id": "f4b17b02e98cd",
+              "text": "كفتة"
+            }
+          ],
+          "correctOptionId": "f4b17b02e98cc"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "fb4b584b10a5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fb4b584b10a5",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fb4b584b10a5a",
+              "text": "سحلب"
+            },
+            {
+              "id": "fb4b584b10a5b",
+              "text": "بليلة"
+            },
+            {
+              "id": "fb4b584b10a5c",
+              "text": "مهلبية"
+            },
+            {
+              "id": "fb4b584b10a5d",
+              "text": "رز بلبن"
+            }
+          ],
+          "correctOptionId": "fb4b584b10a5d"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f6da3bead1c8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f6da3bead1c8",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f6da3bead1c8a",
+              "text": "درة"
+            },
+            {
+              "id": "f6da3bead1c8b",
+              "text": "فول"
+            },
+            {
+              "id": "f6da3bead1c8c",
+              "text": "ترمس"
+            },
+            {
+              "id": "f6da3bead1c8d",
+              "text": "حمص"
+            }
+          ],
+          "correctOptionId": "f6da3bead1c8c"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f79a7e62da68",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f79a7e62da68",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f79a7e62da68a",
+              "text": "قطايف"
+            },
+            {
+              "id": "f79a7e62da68b",
+              "text": "سمبوسك"
+            },
+            {
+              "id": "f79a7e62da68c",
+              "text": "حواوشي"
+            },
+            {
+              "id": "f79a7e62da68d",
+              "text": "طعمية"
+            }
+          ],
+          "correctOptionId": "f79a7e62da68b"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "fd74dda29f01",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fd74dda29f01",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fd74dda29f01a",
+              "text": "شكشوكة"
+            },
+            {
+              "id": "fd74dda29f01b",
+              "text": "فتة"
+            },
+            {
+              "id": "fd74dda29f01c",
+              "text": "بيتزا"
+            },
+            {
+              "id": "fd74dda29f01d",
+              "text": "مسقعة"
+            }
+          ],
+          "correctOptionId": "fd74dda29f01a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f64b9952ff84",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f64b9952ff84",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f64b9952ff84a",
+              "text": "بريتزل"
+            },
+            {
+              "id": "f64b9952ff84b",
+              "text": "دونتس"
+            },
+            {
+              "id": "f64b9952ff84c",
+              "text": "سميط"
+            },
+            {
+              "id": "f64b9952ff84d",
+              "text": "كرواسون"
+            }
+          ],
+          "correctOptionId": "f64b9952ff84a"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f5ccba489a28",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f5ccba489a28",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f5ccba489a28a",
+              "text": "بطاطس محمّرة"
+            },
+            {
+              "id": "f5ccba489a28b",
+              "text": "بطاطا مشوية"
+            },
+            {
+              "id": "f5ccba489a28c",
+              "text": "جزر"
+            },
+            {
+              "id": "f5ccba489a28d",
+              "text": "مكرونة"
+            }
+          ],
+          "correctOptionId": "f5ccba489a28a"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "fba1fa32b5ac",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fba1fa32b5ac",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fba1fa32b5aca",
+              "text": "أومليت"
+            },
+            {
+              "id": "fba1fa32b5acb",
+              "text": "قطايف"
+            },
+            {
+              "id": "fba1fa32b5acc",
+              "text": "بان كيك"
+            },
+            {
+              "id": "fba1fa32b5acd",
+              "text": "جبنة رومي"
+            }
+          ],
+          "correctOptionId": "fba1fa32b5aca"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "ff734ec7113b",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ff734ec7113b",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ff734ec7113ba",
+              "text": "مارشميلو"
+            },
+            {
+              "id": "ff734ec7113bb",
+              "text": "حلاوة طحينية"
+            },
+            {
+              "id": "ff734ec7113bc",
+              "text": "جبنة بيضا"
+            },
+            {
+              "id": "ff734ec7113bd",
+              "text": "ملبن"
+            }
+          ],
+          "correctOptionId": "ff734ec7113bd"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "f66e9e6b8684",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f66e9e6b8684",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f66e9e6b8684a",
+              "text": "مشمش"
+            },
+            {
+              "id": "f66e9e6b8684b",
+              "text": "طعمية"
+            },
+            {
+              "id": "f66e9e6b8684c",
+              "text": "لقمة القاضي"
+            },
+            {
+              "id": "f66e9e6b8684d",
+              "text": "بلح"
+            }
+          ],
+          "correctOptionId": "f66e9e6b8684c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "ff7561e30613",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ff7561e30613",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "ff7561e30613a",
+              "text": "بيتي فور"
+            },
+            {
+              "id": "ff7561e30613b",
+              "text": "بونبون"
+            },
+            {
+              "id": "ff7561e30613c",
+              "text": "ماكرون"
+            },
+            {
+              "id": "ff7561e30613d",
+              "text": "كب كيك"
+            }
+          ],
+          "correctOptionId": "ff7561e30613c"
+        },
+        "difficulty": "MEDIUM"
+      },
+      {
+        "id": "fb0fe0d6845b",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "fb0fe0d6845b",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "fb0fe0d6845ba",
+              "text": "سحلب"
+            },
+            {
+              "id": "fb0fe0d6845bb",
+              "text": "كركديه"
+            },
+            {
+              "id": "fb0fe0d6845bc",
+              "text": "ميلك شيك"
+            },
+            {
+              "id": "fb0fe0d6845bd",
+              "text": "عصير قصب"
+            }
+          ],
+          "correctOptionId": "fb0fe0d6845bc"
+        },
+        "difficulty": "EASY"
+      },
+      {
+        "id": "f4a839fd58fe",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "f4a839fd58fe",
+          "text": "إيه اللي في الصورة؟"
+        },
+        "input": {
+          "kind": "mcq",
+          "options": [
+            {
+              "id": "f4a839fd58fea",
+              "text": "قهوة تركي"
+            },
+            {
+              "id": "f4a839fd58feb",
+              "text": "كركديه"
+            },
+            {
+              "id": "f4a839fd58fec",
+              "text": "عصير مانجا"
+            },
+            {
+              "id": "f4a839fd58fed",
+              "text": "ليمونادة"
+            }
+          ],
+          "correctOptionId": "f4a839fd58fed"
+        },
+        "difficulty": "MEDIUM"
+      }
+    ]
+  }
+}

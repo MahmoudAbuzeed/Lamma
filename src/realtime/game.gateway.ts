@@ -598,6 +598,8 @@ export class GameGateway
       targetScore?: number;
       actSeconds?: number;
       length?: BoardLength;
+      /** An extra set of a game with no quiz; absent falls back to the room's pick. */
+      set?: string | null;
     },
   ): Promise<Ack> {
     const g = this.guard(client);
@@ -616,6 +618,7 @@ export class GameGateway
         targetScore: body.targetScore,
         actSeconds: body.actSeconds,
         length: body.length,
+        set: body.set,
       });
       runInBackground(
         this.push.notifyMatchStarting(body.roomId, res.matchId),

@@ -435,6 +435,13 @@ function haversineKm(
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
+/**
+ * How far from its place a pin still scores. A question about one country asks
+ * for less than the mode allows (`tolerance.km`), never for more.
+ */
+const pinReachKm = (inp: ItemInput, modeKm: number) =>
+  Math.min(inp.tolerance?.km || modeKm, modeKm);
+
 /** Server-authoritative check of one submitted payload against the full document. */
 export function checkAnswer(
   doc: QuizDocument,
@@ -512,7 +519,7 @@ export function checkAnswer(
         return { isCorrect: false, closeness: 0 };
       const km = haversineKm({ lat: p.lat, lng: p.lng }, inp.correctPoint);
       const closeness = tolerance.mapReachKm
-        ? closenessFromPin(km, tolerance.mapReachKm)
+        ? closenessFromPin(km, pinReachKm(inp, tolerance.mapReachKm))
         : closenessFromDistance(km, inp.tolerance?.km ?? tolerance.mapKm);
       return { isCorrect: closeness > 0, closeness };
     }

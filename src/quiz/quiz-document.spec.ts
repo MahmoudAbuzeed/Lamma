@@ -1053,15 +1053,15 @@ describe('revealFor', () => {
 });
 
 describe('a pin scored by how near it is', () => {
-  const q = item('point_map', {
-    input: {
-      kind: 'point_map',
-      correctPoint: { lat: 30, lng: 31 },
-      tolerance: { km: 1 },
-    },
-  });
-  const d = doc('MAP', [q]);
-  const pin = (lat: number, lng: number) =>
+  const place = (km?: number) =>
+    item('point_map', {
+      input: {
+        kind: 'point_map',
+        correctPoint: { lat: 30, lng: 31 },
+        ...(km ? { tolerance: { km } } : {}),
+      },
+    });
+  const pin = (lat: number, lng: number, q = place(), d = doc('MAP', [q])) =>
     checkAnswer(
       d,
       q,
@@ -1069,13 +1069,27 @@ describe('a pin scored by how near it is', () => {
       { sliderPct: 5, mapKm: 1, mapReachKm: 3000 },
     );
 
-  it('takes the reach of the mode over any tolerance', () => {
+  it('takes the reach of the mode', () => {
     expect(pin(30, 31)).toMatchObject({ isCorrect: true, closeness: 1 });
     const near = pin(33, 35);
     const far = pin(45, 20);
     expect(near.isCorrect && far.isCorrect).toBe(true);
     expect(near.closeness).toBeGreaterThan(far.closeness);
     expect(pin(-33, 151)).toMatchObject({ isCorrect: false, closeness: 0 });
+  });
+
+  it('asks for less when the question is about one country, never for more', () => {
+    const luxor: [number, number] = [25.7, 32.6];
+    expect(pin(...luxor).isCorrect).toBe(true);
+    expect(pin(...luxor, place(400))).toMatchObject({
+      isCorrect: false,
+      closeness: 0,
+    });
+    expect(pin(31.2, 29.9, place(400)).isCorrect).toBe(true);
+    expect(pin(31.2, 29.9, place(400)).closeness).toBeLessThan(
+      pin(31.2, 29.9).closeness,
+    );
+    expect(pin(45, 20, place(20_000))).toEqual(pin(45, 20));
   });
 });
 

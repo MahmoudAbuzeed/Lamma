@@ -27,6 +27,18 @@ describe('RevenueCatClient', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  it('names a Google Play subscription with its base plan, as its webhooks do', async () => {
+    fetchSpy.mockResolvedValue(
+      reply(200, {
+        subscriber: {
+          subscriptions: { pro: { product_plan_identifier: 'monthly' } },
+        },
+      }),
+    );
+    const held = await client().subscriptions('u1');
+    expect(held?.map((s) => s.productId)).toEqual(['pro:monthly']);
+  });
+
   it("asks for the customer by our user id, with the key, and reads each subscription's dates", async () => {
     fetchSpy.mockResolvedValue(
       reply(200, {

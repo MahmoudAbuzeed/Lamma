@@ -108,6 +108,8 @@ describe('the night, run', () => {
     expect(k.start).toHaveBeenCalledWith(HOST, ROOM, {
       modeId: k.night().games[0].key,
       length: 'SHORT',
+      // Whatever set the room last played stays out of the night.
+      set: null,
     });
     expect(k.realtime.toRoom).toHaveBeenCalledWith(
       ROOM,

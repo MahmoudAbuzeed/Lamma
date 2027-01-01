@@ -1529,6 +1529,422 @@
           "r": 0.0448
         }
       ]
+    },
+    {
+      "id": "market-apples",
+      "set": "market",
+      "level": 1,
+      "alt": "تفاح أحمر وأصفر وجوزة هند وأفوكادو فوق بعض",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-market-apples-a",
+        "b": "diff-market-apples-b"
+      },
+      "bytes": {
+        "diff-market-apples-a": {
+          "800": 84952,
+          "thumb": 6794
+        },
+        "diff-market-apples-b": {
+          "800": 84610,
+          "thumb": 6626
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Mercado_do_Bolhao_(17046908137).jpg",
+      "license": "CC BY 2.0",
+      "author": "Alessandro Bonvini",
+      "spots": [
+        {
+          "x": 0.1161,
+          "y": 0.625,
+          "r": 0.0906
+        },
+        {
+          "x": 0.6979,
+          "y": 0.2602,
+          "r": 0.0901
+        },
+        {
+          "x": 0.538,
+          "y": 0.5437,
+          "r": 0.1021
+        },
+        {
+          "x": 0.7823,
+          "y": 0.7562,
+          "r": 0.0802
+        },
+        {
+          "x": 0.475,
+          "y": 0.8883,
+          "r": 0.0802
+        }
+      ]
+    },
+    {
+      "id": "market-coconuts",
+      "set": "market",
+      "level": 1,
+      "alt": "جوز هند وتفاح أحمر وأصفر جنب بعض",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-market-coconuts-a",
+        "b": "diff-market-coconuts-b"
+      },
+      "bytes": {
+        "diff-market-coconuts-a": {
+          "800": 47460,
+          "thumb": 5810
+        },
+        "diff-market-coconuts-b": {
+          "800": 47856,
+          "thumb": 5988
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Fruit_at_the_West_Side_Market_(8503278463).jpg",
+      "license": "CC BY 2.0",
+      "author": "Erik Drost",
+      "spots": [
+        {
+          "x": 0.4208,
+          "y": 0.0977,
+          "r": 0.1062
+        },
+        {
+          "x": 0.8031,
+          "y": 0.5266,
+          "r": 0.0823
+        },
+        {
+          "x": 0.3406,
+          "y": 0.2414,
+          "r": 0.1
+        },
+        {
+          "x": 0.401,
+          "y": 0.5,
+          "r": 0.1135
+        },
+        {
+          "x": 0.8099,
+          "y": 0.7008,
+          "r": 0.0286
+        }
+      ]
+    },
+    {
+      "id": "market-boxes",
+      "set": "market",
+      "level": 2,
+      "alt": "صناديق تفاح وكمّترى وبرقوق على الرفوف",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-market-boxes-a",
+        "b": "diff-market-boxes-b"
+      },
+      "bytes": {
+        "diff-market-boxes-a": {
+          "800": 116040,
+          "thumb": 10772
+        },
+        "diff-market-boxes-b": {
+          "800": 119994,
+          "thumb": 10994
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Manzanas_y_peras_en_el_Mercado_Municipal_de_Sao_Paulo.jpg",
+      "license": "CC0",
+      "author": "Wilfredo Rodríguez",
+      "spots": [
+        {
+          "x": 0.8167,
+          "y": 0.507,
+          "r": 0.0385
+        },
+        {
+          "x": 0.1484,
+          "y": 0.2617,
+          "r": 0.087
+        },
+        {
+          "x": 0.3793,
+          "y": 0.6056,
+          "r": 0.028
+        },
+        {
+          "x": 0.4594,
+          "y": 0.8477,
+          "r": 0.0365
+        },
+        {
+          "x": 0.2938,
+          "y": 0.5086,
+          "r": 0.0448
+        }
+      ]
+    },
+    {
+      "id": "market-oranges",
+      "set": "market",
+      "level": 2,
+      "alt": "كومة برتقان وتفاح أخضر وأحمر في السوق",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-market-oranges-a",
+        "b": "diff-market-oranges-b"
+      },
+      "bytes": {
+        "diff-market-oranges-a": {
+          "800": 79246,
+          "thumb": 7146
+        },
+        "diff-market-oranges-b": {
+          "800": 80874,
+          "thumb": 7146
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Etal_de_fruits_sur_le_Mercado_Central_(8277291706).jpg",
+      "license": "CC BY 2.0",
+      "author": "Nicolas Vollmer",
+      "spots": [
+        {
+          "x": 0.3927,
+          "y": 0.6462,
+          "r": 0.0698
+        },
+        {
+          "x": 0.6547,
+          "y": 0.4047,
+          "r": 0.0536
+        },
+        {
+          "x": 0.187,
+          "y": 0.4234,
+          "r": 0.0214
+        },
+        {
+          "x": 0.1464,
+          "y": 0.5922,
+          "r": 0.0547
+        },
+        {
+          "x": 0.876,
+          "y": 0.5245,
+          "r": 0.0698
+        }
+      ]
+    },
+    {
+      "id": "market-peaches",
+      "set": "market",
+      "level": 2,
+      "alt": "رفّ خوخ ومشمش وعنب وكمّترى ومكتوب الأسعار",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-market-peaches-a",
+        "b": "diff-market-peaches-b"
+      },
+      "bytes": {
+        "diff-market-peaches-a": {
+          "800": 120424,
+          "thumb": 10994
+        },
+        "diff-market-peaches-b": {
+          "800": 119048,
+          "thumb": 10770
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:A_few_fruits_in_an_amish_store..jpg",
+      "license": "CC0",
+      "author": "Tomkozak61",
+      "spots": [
+        {
+          "x": 0.2474,
+          "y": 0.1484,
+          "r": 0.0609
+        },
+        {
+          "x": 0.4843,
+          "y": 0.407,
+          "r": 0.0563
+        },
+        {
+          "x": 0.6734,
+          "y": 0.5445,
+          "r": 0.0401
+        },
+        {
+          "x": 0.2802,
+          "y": 0.6719,
+          "r": 0.1583
+        },
+        {
+          "x": 0.8719,
+          "y": 0.6703,
+          "r": 0.0437
+        }
+      ]
+    },
+    {
+      "id": "market-romanesco",
+      "set": "market",
+      "level": 2,
+      "alt": "اتنين قرنبيط رومانسكو جنب بعض",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-market-romanesco-a",
+        "b": "diff-market-romanesco-b"
+      },
+      "bytes": {
+        "diff-market-romanesco-a": {
+          "800": 66178,
+          "thumb": 5848
+        },
+        "diff-market-romanesco-b": {
+          "800": 67756,
+          "thumb": 6112
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Romanesco_broccoli_2025_G2.jpg",
+      "license": "CC BY 4.0",
+      "author": "George Chernilevsky",
+      "spots": [
+        {
+          "x": 0.5224,
+          "y": 0.8844,
+          "r": 0.0443
+        },
+        {
+          "x": 0.2224,
+          "y": 0.1977,
+          "r": 0.0703
+        },
+        {
+          "x": 0.2266,
+          "y": 0.6945,
+          "r": 0.0922
+        },
+        {
+          "x": 0.9229,
+          "y": 0.5414,
+          "r": 0.037
+        },
+        {
+          "x": 0.7458,
+          "y": 0.625,
+          "r": 0.0615
+        }
+      ]
+    },
+    {
+      "id": "market-lychees",
+      "set": "market",
+      "level": 3,
+      "alt": "ليتشي وعنب وفواكه غريبة في السوق",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-market-lychees-a",
+        "b": "diff-market-lychees-b"
+      },
+      "bytes": {
+        "diff-market-lychees-a": {
+          "800": 151790,
+          "thumb": 14290
+        },
+        "diff-market-lychees-b": {
+          "800": 151104,
+          "thumb": 14320
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Lichis_y_uvas_en_el_Mercado_Municipal_de_Sao_Paulo.jpg",
+      "license": "CC0",
+      "author": "Wilfredo Rodríguez",
+      "spots": [
+        {
+          "x": 0.6844,
+          "y": 0.3306,
+          "r": 0.0427
+        },
+        {
+          "x": 0.8443,
+          "y": 0.4139,
+          "r": 0.0401
+        },
+        {
+          "x": 0.3646,
+          "y": 0.1,
+          "r": 0.1125
+        },
+        {
+          "x": 0.8187,
+          "y": 0.789,
+          "r": 0.0573
+        },
+        {
+          "x": 0.1547,
+          "y": 0.7039,
+          "r": 0.0484
+        }
+      ]
+    },
+    {
+      "id": "market-mushrooms",
+      "set": "market",
+      "level": 3,
+      "alt": "سبت مليان مشروم على الزرع",
+      "width": 800,
+      "height": 533,
+      "media": {
+        "a": "diff-market-mushrooms-a",
+        "b": "diff-market-mushrooms-b"
+      },
+      "bytes": {
+        "diff-market-mushrooms-a": {
+          "800": 160938,
+          "thumb": 10218
+        },
+        "diff-market-mushrooms-b": {
+          "800": 159888,
+          "thumb": 10310
+        }
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Edible_fungi_in_basket_2012_G1.jpg",
+      "license": "Public domain",
+      "author": "George Chernilevsky",
+      "spots": [
+        {
+          "x": 0.8865,
+          "y": 0.7391,
+          "r": 0.0427
+        },
+        {
+          "x": 0.2911,
+          "y": 0.4359,
+          "r": 0.0625
+        },
+        {
+          "x": 0.625,
+          "y": 0.4422,
+          "r": 0.0396
+        },
+        {
+          "x": 0.5365,
+          "y": 0.1922,
+          "r": 0.0781
+        },
+        {
+          "x": 0.2495,
+          "y": 0.5805,
+          "r": 0.0359
+        }
+      ]
     }
   ]
 }

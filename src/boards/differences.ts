@@ -36,16 +36,22 @@ export interface DiffPhoto {
   source: string;
   license: string;
   author?: string;
+  /** The extra set it belongs to (`src/games/sets.ts`); the game's own photos have none. */
+  set?: string;
   spots: Spot[];
 }
 
-export const diffPhotos = (): DiffPhoto[] =>
+const allPhotos = (): DiffPhoto[] =>
   boardContent<{ photos: DiffPhoto[] }>('spot-the-difference.json', {
     photos: [],
   }).photos;
 
+/** The game's own photos, or an extra set's. */
+export const diffPhotos = (set?: string): DiffPhoto[] =>
+  allPhotos().filter((p) => p.set === set);
+
 export const diffPhoto = (id: string): DiffPhoto | undefined =>
-  diffPhotos().find((p) => p.id === id);
+  allPhotos().find((p) => p.id === id);
 
 /** The credit under the photo says it was edited, which the licences that ask for a name ask for too. */
 export const diffAttribution = (p: DiffPhoto): string =>

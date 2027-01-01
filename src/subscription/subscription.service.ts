@@ -18,6 +18,8 @@ import { PrismaService, CRON_LOCK } from '../prisma/prisma.service';
 import { pageWindow } from '../common/pagination';
 import type { PaymentEventsQuery } from './dto/subscription.dto';
 import { AuditService } from '../audit/audit.service';
+import { FeatureFlagService } from '../feature-flag/feature-flag.service';
+import { OCCASION_FLAG } from '../occasion/occasion';
 import { RealtimeService } from '../realtime/realtime.service';
 import { PaymentProviderRegistry } from './providers/payment-provider.registry';
 import { NormalizedSubscriptionEvent } from './providers/payment-provider.interface';
@@ -32,8 +34,10 @@ import {
   PaymentProviderId,
   getByProviderProductId,
   getDayPassBySlug,
+  KITS,
+  getKitBySlug,
   getPlanBySlug,
-  storeProductIds,
+  storesOf,
 } from './plans.config';
 import { coded, toLocale } from '../i18n';
 
@@ -66,6 +70,7 @@ export class SubscriptionService {
     private readonly realtime: RealtimeService,
     private readonly config: ConfigService,
     private readonly revenueCat: RevenueCatClient,
+    private readonly flags: FeatureFlagService,
   ) {
     this.linkBase = (
       config.get<string>('APP_LINK_BASE') || 'https://app.example.com'
@@ -122,14 +127,25 @@ export class SubscriptionService {
         nameEn: p.name,
         description: en ? p.description : p.descriptionAr,
         features: en ? p.features : p.featuresAr,
-        store: { ios: storeProductIds(p, this.env) },
+        store: storesOf(p, this.env),
       })),
       dayPasses: DAY_PASSES.map((d) => ({
         ...d,
         name: en ? d.name : d.nameAr,
         nameEn: d.name,
-        store: { ios: storeProductIds(d, this.env) },
+        store: storesOf(d, this.env),
       })),
+      // Listed once its switch is on, so no app asks a store for it before.
+      kits: (this.flags.isExplicitlyEnabled(OCCASION_FLAG) ? KITS : []).map(
+        (k) => ({
+          slug: k.slug,
+          name: en ? k.name : k.nameAr,
+          nameEn: k.name,
+          nameAr: k.nameAr,
+          price: k.price,
+          store: storesOf(k, this.env),
+        }),
+      ),
     };
   }
 
@@ -255,13 +271,17 @@ export class SubscriptionService {
     // time counted from now, so the purchase itself is claimed too: it must
     // not be granted again when it arrives as another event.
     const purchase =
-      event.type === 'daypass_paid' || event.type === 'subscription_activated';
+      event.type === 'daypass_paid' ||
+      event.type === 'kit_paid' ||
+      event.type === 'subscription_activated';
     const keys = [
       ...(event.eventId ? [`evt-${event.eventId}`] : []),
       ...(purchase && event.providerOrderId
         ? [`order-${event.providerOrderId}`]
         : []),
-      ...(event.type === 'daypass_refunded' && event.providerOrderId
+      ...((event.type === 'daypass_refunded' ||
+        event.type === 'kit_refunded') &&
+      event.providerOrderId
         ? [`refund-${event.providerOrderId}`]
         : []),
     ];
@@ -363,6 +383,10 @@ export class SubscriptionService {
         return this.onDayPass(event);
       case 'daypass_refunded':
         return this.onDayPassRefunded(event);
+      case 'kit_paid':
+        return this.onKit(event);
+      case 'kit_refunded':
+        return this.onKitRefunded(event);
       default:
         return Promise.resolve('ignored');
     }
@@ -660,6 +684,62 @@ export class SubscriptionService {
     });
     this.changed(event.userId, sub);
     return 'applied';
+  }
+
+  /** One purchase is one kit, which waits until a pack is dressed with it. */
+  private async onKit(event: NormalizedSubscriptionEvent) {
+    if (
+      !event.kitSlug ||
+      !getKitBySlug(event.kitSlug) ||
+      !event.providerOrderId
+    )
+      return 'skipped:unknown_product';
+    if (!event.userId || !(await this.userExists(event.userId))) {
+      this.logger.error(`occasion kit: unknown user ${event.userId}`);
+      return 'skipped:unknown_user';
+    }
+    await this.addKit(event.userId, event.provider, event.providerOrderId);
+    return 'applied';
+  }
+
+  /** A refunded kit dresses nothing any more; the pack stays its player's. */
+  private async onKitRefunded(event: NormalizedSubscriptionEvent) {
+    if (!event.providerOrderId) return 'skipped:unknown_product';
+    const { count } = await this.prisma.occasionKit.updateMany({
+      where: {
+        provider: event.provider,
+        orderRef: event.providerOrderId,
+        refundedAt: null,
+      },
+      data: { refundedAt: new Date() },
+    });
+    return count ? 'applied' : 'skipped:no_kit';
+  }
+
+  private async addKit(
+    userId: string,
+    provider: PaymentProviderEnum,
+    orderRef: string,
+  ) {
+    const kit = await this.prisma.occasionKit.create({
+      data: { userId, provider, orderRef },
+      select: { id: true },
+    });
+    await this.audit.log({
+      userId,
+      action: 'occasion_kit.added',
+      resource: 'occasion_kit',
+      resourceId: kit.id,
+      metadata: { provider, order: orderRef },
+    });
+    return kit;
+  }
+
+  /** A kit given by hand: support, or trying it out before the store sells it. */
+  async adminGrantKit(adminId: string, userId: string) {
+    if (!(await this.userExists(userId)))
+      throw new NotFoundException(coded('USER_NOT_FOUND'));
+    return this.addKit(userId, 'MANUAL', `admin-${adminId}-${Date.now()}`);
   }
 
   async adminGrantDays(

@@ -93,9 +93,15 @@ export const LIMIT_CAPABILITY = {
   maxVideoHeight: 'videoHd',
 } as const satisfies Record<string, CapabilityKey>;
 
+/** The stores behind RevenueCat. Each names its products its own way. */
+export type StoreName = 'ios' | 'android';
+
 export interface ProviderPriceKeys {
   monthlyEnvKey?: string;
   annualEnvKey?: string;
+  /** Google Play's own ids, as `subscription:base-plan`. */
+  androidMonthlyEnvKey?: string;
+  androidAnnualEnvKey?: string;
   currency?: string;
   monthlyAmount?: number;
   annualAmount?: number;
@@ -120,19 +126,35 @@ export interface PlanConfig {
   providerKeys?: Partial<Record<PaymentProviderId, ProviderPriceKeys>>;
 }
 
-export interface DayPassConfig {
+/** Something paid for once: a pass, or an occasion kit. */
+export interface OneTimeConfig {
   slug: string;
   name: string;
   nameAr: string;
   price: number;
-  days: number;
   providerKeys?: Partial<
     Record<
       PaymentProviderId,
-      { oneTimeEnvKey?: string; currency?: string; amount?: number }
+      {
+        oneTimeEnvKey?: string;
+        androidOneTimeEnvKey?: string;
+        currency?: string;
+        amount?: number;
+      }
     >
   >;
 }
+
+/**
+ * «تذكرة القعدة»: the whole paid plan for a few days, and no renewal. The
+ * host's pass opens the premium packs and sets to everyone in the room.
+ */
+export interface DayPassConfig extends OneTimeConfig {
+  days: number;
+}
+
+/** «طقم المناسبة»: one private pack dressed for one person's day (`src/occasion`). */
+export type KitConfig = OneTimeConfig;
 
 export const PLANS: PlanConfig[] = [
   {
@@ -216,6 +238,8 @@ export const PLANS: PlanConfig[] = [
       REVENUECAT: {
         monthlyEnvKey: 'RC_PRO_MONTHLY_PRODUCT_ID',
         annualEnvKey: 'RC_PRO_ANNUAL_PRODUCT_ID',
+        androidMonthlyEnvKey: 'RC_ANDROID_PRO_MONTHLY_PRODUCT_ID',
+        androidAnnualEnvKey: 'RC_ANDROID_PRO_ANNUAL_PRODUCT_ID',
       },
     },
   },
@@ -224,8 +248,8 @@ export const PLANS: PlanConfig[] = [
 export const DAY_PASSES: DayPassConfig[] = [
   {
     slug: 'pass-3d',
-    name: '3-day pass',
-    nameAr: 'تذكرة 3 أيام',
+    name: 'Gathering pass, 3 days',
+    nameAr: 'تذكرة القعدة، 3 أيام',
     price: 25,
     days: 3,
     providerKeys: {
@@ -234,13 +258,16 @@ export const DAY_PASSES: DayPassConfig[] = [
         currency: 'EGP',
         amount: 2500,
       },
-      REVENUECAT: { oneTimeEnvKey: 'RC_PASS_3D_PRODUCT_ID' },
+      REVENUECAT: {
+        oneTimeEnvKey: 'RC_PASS_3D_PRODUCT_ID',
+        androidOneTimeEnvKey: 'RC_ANDROID_PASS_3D_PRODUCT_ID',
+      },
     },
   },
   {
     slug: 'pass-7d',
-    name: '7-day pass',
-    nameAr: 'تذكرة أسبوع',
+    name: 'Gathering pass, a week',
+    nameAr: 'تذكرة القعدة، أسبوع',
     price: 45,
     days: 7,
     providerKeys: {
@@ -249,13 +276,16 @@ export const DAY_PASSES: DayPassConfig[] = [
         currency: 'EGP',
         amount: 4500,
       },
-      REVENUECAT: { oneTimeEnvKey: 'RC_PASS_7D_PRODUCT_ID' },
+      REVENUECAT: {
+        oneTimeEnvKey: 'RC_PASS_7D_PRODUCT_ID',
+        androidOneTimeEnvKey: 'RC_ANDROID_PASS_7D_PRODUCT_ID',
+      },
     },
   },
   {
     slug: 'pass-14d',
-    name: '14-day pass',
-    nameAr: 'تذكرة أسبوعين',
+    name: 'Gathering pass, two weeks',
+    nameAr: 'تذكرة القعدة، أسبوعين',
     price: 79,
     days: 14,
     providerKeys: {
@@ -264,10 +294,33 @@ export const DAY_PASSES: DayPassConfig[] = [
         currency: 'EGP',
         amount: 7900,
       },
-      REVENUECAT: { oneTimeEnvKey: 'RC_PASS_14D_PRODUCT_ID' },
+      REVENUECAT: {
+        oneTimeEnvKey: 'RC_PASS_14D_PRODUCT_ID',
+        androidOneTimeEnvKey: 'RC_ANDROID_PASS_14D_PRODUCT_ID',
+      },
     },
   },
 ];
+
+export const KITS: KitConfig[] = [
+  {
+    slug: 'occasion-kit',
+    name: 'Occasion kit',
+    nameAr: 'طقم المناسبة',
+    price: 99,
+    // Sold by the stores only: there is no web checkout for it.
+    providerKeys: {
+      REVENUECAT: {
+        oneTimeEnvKey: 'RC_OCCASION_KIT_PRODUCT_ID',
+        androidOneTimeEnvKey: 'RC_ANDROID_OCCASION_KIT_PRODUCT_ID',
+      },
+    },
+  },
+];
+
+export function getKitBySlug(slug: string): KitConfig | undefined {
+  return KITS.find((k) => k.slug === slug);
+}
 
 export function getPlanBySlug(slug: string): PlanConfig | undefined {
   return PLANS.find((p) => p.slug === slug);
@@ -281,48 +334,71 @@ export function getDayPassBySlug(slug: string): DayPassConfig | undefined {
 export const PRICE_CURRENCY = 'EGP';
 
 /**
- * The App Store product ids of a plan or pass, for the app to ask the store
- * about; a product that is not configured is left out.
+ * A store's product ids of a plan, a pass or a kit, for the app to ask that
+ * store about; a product that is not configured is left out.
  */
 export function storeProductIds(
-  item: PlanConfig | DayPassConfig,
+  item: PlanConfig | OneTimeConfig,
   env: (k: string) => string | undefined,
+  store: StoreName = 'ios',
 ): { monthly?: string; annual?: string; oneTime?: string } {
   const keys: {
     monthlyEnvKey?: string;
     annualEnvKey?: string;
     oneTimeEnvKey?: string;
+    androidMonthlyEnvKey?: string;
+    androidAnnualEnvKey?: string;
+    androidOneTimeEnvKey?: string;
   } = item.providerKeys?.REVENUECAT ?? {};
   const read = (k?: string) => (k ? env(k) || undefined : undefined);
+  const android = store === 'android';
   const ids = {
-    monthly: read(keys.monthlyEnvKey),
-    annual: read(keys.annualEnvKey),
-    oneTime: read(keys.oneTimeEnvKey),
+    monthly: read(android ? keys.androidMonthlyEnvKey : keys.monthlyEnvKey),
+    annual: read(android ? keys.androidAnnualEnvKey : keys.annualEnvKey),
+    oneTime: read(android ? keys.androidOneTimeEnvKey : keys.oneTimeEnvKey),
   };
   return Object.fromEntries(
     Object.entries(ids).filter(([, v]) => v !== undefined),
   );
 }
 
-/** Resolve a provider product id (from env) back to a plan or pass. */
+/** What both stores sell an item as. */
+export const storesOf = (
+  item: PlanConfig | OneTimeConfig,
+  env: (k: string) => string | undefined,
+) => ({
+  ios: storeProductIds(item, env, 'ios'),
+  android: storeProductIds(item, env, 'android'),
+});
+
+/** Resolve a provider product id (from env) back to a plan, a pass or a kit. */
 export function getByProviderProductId(
   provider: PaymentProviderId,
   productId: string,
   env: (k: string) => string | undefined,
 ):
-  | { plan?: PlanConfig; pass?: DayPassConfig; billing?: 'monthly' | 'annual' }
+  | {
+      plan?: PlanConfig;
+      pass?: DayPassConfig;
+      kit?: KitConfig;
+      billing?: 'monthly' | 'annual';
+    }
   | undefined {
+  const is = (...keys: (string | undefined)[]) =>
+    !!productId && keys.some((k) => k && env(k) === productId);
   for (const plan of PLANS) {
     const keys = plan.providerKeys?.[provider];
-    if (keys?.monthlyEnvKey && env(keys.monthlyEnvKey) === productId)
+    if (is(keys?.monthlyEnvKey, keys?.androidMonthlyEnvKey))
       return { plan, billing: 'monthly' };
-    if (keys?.annualEnvKey && env(keys.annualEnvKey) === productId)
+    if (is(keys?.annualEnvKey, keys?.androidAnnualEnvKey))
       return { plan, billing: 'annual' };
   }
-  for (const pass of DAY_PASSES) {
-    const keys = pass.providerKeys?.[provider];
-    if (keys?.oneTimeEnvKey && env(keys.oneTimeEnvKey) === productId)
-      return { pass };
-  }
-  return undefined;
+  const once = (item: OneTimeConfig) => {
+    const keys = item.providerKeys?.[provider];
+    return is(keys?.oneTimeEnvKey, keys?.androidOneTimeEnvKey);
+  };
+  const pass = DAY_PASSES.find(once);
+  if (pass) return { pass };
+  const kit = KITS.find(once);
+  return kit ? { kit } : undefined;
 }

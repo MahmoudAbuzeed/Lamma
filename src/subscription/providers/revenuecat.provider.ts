@@ -98,16 +98,21 @@ export class RevenueCatProvider implements PaymentProvider {
     const reason = type === 'CANCELLATION' ? str(e.cancel_reason) : '';
     const refunded = reason === 'CUSTOMER_SUPPORT';
 
-    if (match?.pass) {
-      // Every purchase of a pass is a store transaction of its own.
+    if (match?.pass || match?.kit) {
+      // Every purchase of a pass or a kit is a store transaction of its own.
       const order = {
         ...common,
-        passSlug: match.pass.slug,
+        passSlug: match.pass?.slug,
+        kitSlug: match.kit?.slug,
         providerOrderId: txId || originalTxId,
       };
       if (type === 'NON_RENEWING_PURCHASE' || type === 'INITIAL_PURCHASE')
-        return { ...order, type: 'daypass_paid' };
-      if (refunded) return { ...order, type: 'daypass_refunded' };
+        return { ...order, type: match.kit ? 'kit_paid' : 'daypass_paid' };
+      if (refunded)
+        return {
+          ...order,
+          type: match.kit ? 'kit_refunded' : 'daypass_refunded',
+        };
       return { ...ignored, type: 'unhandled' };
     }
     const withPlan = {

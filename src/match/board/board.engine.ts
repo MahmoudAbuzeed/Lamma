@@ -13,6 +13,7 @@ import {
   DIFF_READY_MS,
   diffMedia,
   diffPhoto,
+  diffPhotos,
   hitSpot,
   pickPhotos,
 } from '../../boards/differences';
@@ -43,6 +44,7 @@ import {
 } from '../../boards/memory';
 import { EYE_FREEZE_MS, dealEye } from '../../boards/quick-eye';
 import type { FeatureFlagService } from '../../feature-flag/feature-flag.service';
+import { GAME_SETS_FLAG, gameSet } from '../../games/sets';
 import { coded, toLocale } from '../../i18n';
 import type { MediaService } from '../../media/media.service';
 import { localizeMode } from '../../mode/mode-i18n';
@@ -117,6 +119,8 @@ export interface BoardDeps {
 
 export interface BoardStartOptions {
   length?: BoardLength;
+  /** An extra set of the game; `null` is the game's own content whatever the room has picked. */
+  set?: string | null;
   startingMs?: number;
 }
 
@@ -254,6 +258,17 @@ export class BoardEngine {
       opts.length ?? settings.nextBoardLength,
     );
     const board = rules.board!;
+    const sets = flags.isExplicitlyEnabled(GAME_SETS_FLAG);
+    const set = sets
+      ? gameSet(
+          board.game,
+          opts.set === undefined ? settings.nextGameSet : opts.set,
+        )
+      : undefined;
+    if (opts.set && !set) throw new ForbiddenException(coded('BOARD_OFF'));
+    // The host's plan opens a set to the whole room, as it does a premium pack.
+    if (set && !(await rooms.hostHasPremiumPacks(hostUserId)))
+      throw new ForbiddenException(coded('PREMIUM_REQUIRED'));
 
     const members = await prisma.roomMember.findMany({
       where: { roomId, leftAt: null, role: { not: 'SPECTATOR' } },
@@ -285,6 +300,7 @@ export class BoardEngine {
     const first = await this.firstRound(
       board,
       players.map((p) => p.userId),
+      set?.key,
     );
     const lang = toLocale(settings.lang);
 
@@ -384,6 +400,7 @@ export class BoardEngine {
   private async firstRound(
     board: BoardRules,
     userIds: string[],
+    set?: string,
   ): Promise<BoardRound> {
     const base = {
       idx: -1,
@@ -406,6 +423,7 @@ export class BoardEngine {
           board.target,
           await this.seenBy(board.game, userIds),
           this.d.rng,
+          diffPhotos(set),
         );
         // A server with no photos has no such game to play.
         if (photos.length < board.target)
@@ -427,13 +445,14 @@ export class BoardEngine {
           pair: false,
         };
       case 'draw-and-guess': {
-        if (!drawWords().length)
-          throw new ForbiddenException(coded('BOARD_OFF'));
+        const pool = drawWords(set);
+        if (!pool.length) throw new ForbiddenException(coded('BOARD_OFF'));
         const words = dealWords(
           drawTurns(board.target, userIds.length),
           userIds.length,
           await this.seenBy(board.game, userIds),
           this.d.rng,
+          pool,
         );
         return {
           ...base,

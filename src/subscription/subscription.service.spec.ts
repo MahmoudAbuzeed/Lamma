@@ -70,6 +70,7 @@ describe('SubscriptionService', () => {
   let realtime: ReturnType<typeof makeRealtime>;
   let store: { subscriptions: jest.Mock };
   let svc: SubscriptionService;
+  let kits = false;
 
   const build = (enabled: Record<string, boolean> = {}, linkBase?: string) => {
     prisma = makePrisma();
@@ -111,8 +112,12 @@ describe('SubscriptionService', () => {
         RC_PRO_MONTHLY_PRODUCT_ID: 'pro_monthly',
         RC_PRO_ANNUAL_PRODUCT_ID: 'pro_annual',
         RC_PASS_3D_PRODUCT_ID: 'pass_3d',
+        RC_ANDROID_PASS_3D_PRODUCT_ID: 'g_pass_3d',
+        RC_ANDROID_PRO_MONTHLY_PRODUCT_ID: 'pro:monthly',
+        RC_OCCASION_KIT_PRODUCT_ID: 'kit',
       }) as any,
       store as any,
+      { isExplicitlyEnabled: () => kits } as any,
     );
   };
 
@@ -122,7 +127,10 @@ describe('SubscriptionService', () => {
       (c: [{ data: Record<string, unknown> }]) => c[0].data,
     );
 
-  beforeEach(() => build());
+  beforeEach(() => {
+    kits = false;
+    build();
+  });
 
   describe('me', () => {
     it('reports the plan, limits, subscription and enabled providers', async () => {
@@ -202,14 +210,33 @@ describe('SubscriptionService', () => {
         features: ['ف'],
       });
       expect(ar.dayPasses).toHaveLength(3);
-      expect(ar.dayPasses[0].name).toBe('تذكرة 3 أيام');
+      expect(ar.dayPasses[0].name).toBe('تذكرة القعدة، 3 أيام');
       const en = svc.plans('en');
       expect(en.plans[0]).toMatchObject({ name: 'Free', features: ['f'] });
       expect(en.dayPasses[0]).toMatchObject({
-        name: '3-day pass',
-        nameEn: '3-day pass',
+        name: 'Gathering pass, 3 days',
+        nameEn: 'Gathering pass, 3 days',
         days: 3,
       });
+    });
+
+    it('names the products of both stores, and the kit only once its switch is on', () => {
+      expect(svc.plans('en').dayPasses[0].store).toEqual({
+        ios: { oneTime: 'pass_3d' },
+        android: { oneTime: 'g_pass_3d' },
+      });
+      expect(svc.plans('en').kits).toEqual([]);
+      kits = true;
+      expect(svc.plans('ar').kits).toEqual([
+        {
+          slug: 'occasion-kit',
+          name: 'طقم المناسبة',
+          nameAr: 'طقم المناسبة',
+          nameEn: 'Occasion kit',
+          price: 99,
+          store: { ios: { oneTime: 'kit' }, android: {} },
+        },
+      ]);
     });
   });
 

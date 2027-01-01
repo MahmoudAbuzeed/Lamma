@@ -67,6 +67,7 @@ import { CATEGORY_REF_SELECT } from './quiz-card';
 import { estimateSeconds } from './estimate';
 import { QuizBankService, type BankQuiz } from './quiz-bank.service';
 import { type GameDef, gameOf, playsGame } from '../games/games';
+import { OccasionStore } from '../occasion/occasion.store';
 import {
   TOPIC_TAG,
   roundDocument,
@@ -220,6 +221,7 @@ export class QuizService {
     private readonly entitlements: EntitlementService,
     private readonly bank: QuizBankService,
     private readonly dares: DareStore,
+    private readonly occasions: OccasionStore,
   ) {}
 
   /** JSON Schema check only (used by the AI drafter before semantic validation). */
@@ -559,6 +561,7 @@ export class QuizService {
     const goPrivate =
       quiz.status === 'PRIVATE' ||
       (visibility === 'private' && quiz.status === 'DRAFT');
+    if (!goPrivate) await this.assertUndressed(quizId);
     if (goPrivate && quiz.status === 'DRAFT')
       await this.assertPrivateRoom(userId);
     else if (!goPrivate && !quiz.publishedAt)
@@ -578,6 +581,8 @@ export class QuizService {
 
     this.assertPolicy(report, status === 'REVIEW');
     await this.commitPublish(quiz, version.id, doc, status, !goPrivate, report);
+    // A dressed pack may have new pictures in this version.
+    if (goPrivate) await this.occasions.seal(quizId);
     if (!goPrivate)
       void this.gamification.onPublish(userId).catch(() => undefined);
     if (status === 'REVIEW')
@@ -607,6 +612,7 @@ export class QuizService {
     });
     if (!quiz || quiz.status === 'REMOVED')
       throw new NotFoundException(coded('QUIZ_NOT_FOUND'));
+    if (status !== 'PRIVATE') await this.assertUndressed(quizId);
     const { version, doc, report } = await this.publishableDraft(quiz);
     // Nobody reads a quiz after the admin who publishes it.
     this.assertPolicy(report, false);
@@ -679,6 +685,7 @@ export class QuizService {
       return this.getPublic(quizId, userId);
     }
     if (quiz.status !== 'PRIVATE') return this.getPublic(quizId, userId);
+    await this.assertUndressed(quizId);
     if (!quiz.publishedAt) await this.assertPublishQuota(userId);
     const status: QuizStatus = (await this.listsWithoutReview(userId))
       ? 'LAB'
@@ -707,6 +714,12 @@ export class QuizService {
     if (status === 'REVIEW')
       await this.queuePreReview(quizId, quiz.publishedVersion);
     return this.getPublic(quizId, userId);
+  }
+
+  /** A pack dressed for somebody's day shows their pictures: it never goes public. */
+  private async assertUndressed(quizId: string) {
+    if (await this.occasions.kitOf(quizId))
+      throw new ForbiddenException(coded('OCCASION_PRIVATE_ONLY'));
   }
 
   private async assertPrivateRoom(userId: string) {
@@ -766,6 +779,7 @@ export class QuizService {
       where: { id: quizId },
       data: { status: 'REMOVED', removedAt: new Date() },
     });
+    await this.occasions.removePictures(quizId);
     return { removed: true };
   }
 

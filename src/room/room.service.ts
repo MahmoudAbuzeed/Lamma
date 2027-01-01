@@ -22,6 +22,14 @@ import { RealtimeService } from '../realtime/realtime.service';
 import { EntitlementService } from '../subscription/entitlement.service';
 import { PushService } from '../push/push.service';
 import { CallRoomsService } from '../livekit/call-rooms.service';
+import { OccasionStore } from '../occasion/occasion.store';
+import type { OccasionView } from '../occasion/occasion';
+import {
+  DECOR_FLAG,
+  DECOR_SELECT,
+  NOTHING_WORN,
+  wearingOf,
+} from '../decor/decor';
 import { CreateRoomDto, RoomSettingsDto } from './dto/room.dto';
 import { REACTIONS_FLAG, type ReactionKind } from './reactions';
 import { coded, DEFAULT_LOCALE, toLocale } from '../i18n';
@@ -65,6 +73,8 @@ export interface RoomSettings {
   nextDifficulty?: DifficultyChoice | null;
   /** Start options of the next match; a rematch reads them again. */
   nextItemCount?: number | null;
+  /** The extra set of the game with no quiz the host picked (`src/games/sets.ts`). */
+  nextGameSet?: string | null;
   nextItemSeconds?: number | null;
   nextPartyFlow?: PartyFlow | null;
   nextHostPlays?: boolean | null;
@@ -147,6 +157,7 @@ const PLAYER_SELECT = {
   avatarUrl: true,
   country: true,
   xp: true,
+  ...DECOR_SELECT,
 } satisfies Prisma.UserSelect;
 
 export interface RoomPlayer {
@@ -157,6 +168,9 @@ export interface RoomPlayer {
   role: MemberRole;
   connected: boolean;
   joinedAt: Date;
+  /** The frame around their picture, and what everyone sees when they win. */
+  frame: string | null;
+  celebration: string | null;
 }
 
 export interface RoomState {
@@ -188,6 +202,10 @@ export interface RoomState {
   joinRequests: JoinRequestView[];
   /** The night of four games this room is in the middle of, or has just finished. */
   evening: Evening | null;
+  /** What the room is laid on: the table its host bought with coins. */
+  table: string | null;
+  /** What the pack picked next dresses the room for; only for whoever is in it. */
+  occasion: OccasionView | null;
   /** `OBSERVER`: a moderator watching unseen (`mod:watch`). */
   me?: { role: MemberRole | 'OBSERVER' };
 }
@@ -256,6 +274,7 @@ export class RoomService {
     private readonly entitlements: EntitlementService,
     private readonly push: PushService,
     private readonly calls: CallRoomsService,
+    private readonly occasions: OccasionStore,
     config: ConfigService,
   ) {
     this.linkBase = (
@@ -790,6 +809,10 @@ export class RoomService {
     });
     if (!room) throw new NotFoundException(coded('ROOM_NOT_FOUND'));
     const connected = await this.connectedSet(roomId);
+    const dressed = this.flags.isExplicitlyEnabled(DECOR_FLAG);
+    const worn = (u: Parameters<typeof wearingOf>[0]) =>
+      dressed ? wearingOf(u) : NOTHING_WORN;
+    const host = room.members.find((m) => m.userId === room.hostUserId);
     const toPlayer = (m: (typeof room.members)[number]): RoomPlayer => ({
       userId: m.userId,
       name: m.user.name,
@@ -798,6 +821,8 @@ export class RoomService {
       role: m.role,
       connected: connected.has(m.userId),
       joinedAt: m.joinedAt,
+      frame: worn(m.user).frame,
+      celebration: worn(m.user).celebration,
     });
     const players = room.members
       .filter((m) => m.role !== 'SPECTATOR')
@@ -847,6 +872,10 @@ export class RoomService {
       scheduledRematch: await this.pendingRematch(roomId),
       joinRequests,
       evening: await this.eveningOf(roomId),
+      table: host ? worn(host.user).table : null,
+      occasion: me
+        ? await this.occasions.dressOf(this.settingsOf(room).nextQuizId)
+        : null,
       ...(me && { me: { role: me.role } }),
     };
   }
@@ -1507,6 +1536,7 @@ export class RoomService {
     });
     this.realtime.toRoom(roomId, 'room:settings_changed', {
       settings,
+      occasion: await this.occasions.dressOf(settings.nextQuizId),
       serverNow: Date.now(),
     });
     if (before.autoRematch && !settings.autoRematch)

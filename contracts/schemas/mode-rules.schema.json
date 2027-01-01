@@ -117,7 +117,7 @@
       "properties": {
         "sliderPct": { "type": "number", "minimum": 0, "maximum": 100 },
         "mapKm": { "type": "number", "minimum": 0, "maximum": 20000 },
-        "mapReachKm": { "type": "number", "minimum": 100, "maximum": 20000, "description": "A dropped pin scores by how near it is (0.43.0): closeness is 1 within 25 km, then ((mapReachKm - km) / (mapReachKm - 25))^2, and 0 from mapReachKm on. An item's own tolerance.km and mapKm are not read. Official modes only." }
+        "mapReachKm": { "type": "number", "minimum": 100, "maximum": 20000, "description": "A dropped pin scores by how near it is (0.43.0): closeness is 1 within 25 km, then ((mapReachKm - km) / (mapReachKm - 25))^2, and 0 from mapReachKm on. An item's own tolerance.km shortens the reach and never lengthens it (0.48.0); mapKm is not read. Official modes only." }
       }
     },
     "party": {

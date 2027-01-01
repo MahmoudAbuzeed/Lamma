@@ -75,6 +75,7 @@ describe('games with no quiz, alone (e2e)', () => {
         mode: { id: expect.any(String), slug: b.key },
         solo: true,
         room: true,
+        sets: [],
       });
     expect((res.body.games as Json[]).every((g) => g.quizId)).toBe(true);
     const modes = await client(t, {}).get('/modes');

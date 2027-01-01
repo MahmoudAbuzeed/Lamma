@@ -13,6 +13,7 @@ import {
 } from '../content-policy/content-policy';
 import { quranIndex } from '../content-policy/quran-corpus';
 import { GAME_TAG_PREFIX, gameByKey } from '../games/games';
+import { gameSet, setTag } from '../games/sets';
 import { levelOfContent, type DifficultyLevel } from '../mode/difficulty';
 import { roundDocument, TOPIC_TAG } from '../quiz/bank-draw';
 import { QuizDocument, validateDocumentSemantics } from '../quiz/quiz-document';
@@ -92,6 +93,8 @@ export interface CatalogQuizFile {
    * and status UNLISTED, and plays by its game's mode only.
    */
   game?: string;
+  /** With `game`: this pack is one of its extra sets (`src/games/sets.ts`), not its own. */
+  set?: string;
   /** Initial premium flag. Later changes belong to the admin. */
   premium?: boolean;
   /** The media `id` used as the quiz cover. */
@@ -258,7 +261,10 @@ function loadEntry(dir: string, slug: string): CatalogEntry {
     ...new Set([
       ...(file.tags ?? []),
       ...(file.game
-        ? [`${GAME_TAG_PREFIX}${file.game}`]
+        ? [
+            `${GAME_TAG_PREFIX}${file.game}`,
+            ...(file.set ? [setTag(file.set)] : []),
+          ]
         : file.drawCount != null
           ? [TOPIC_TAG, PARTY_TAG]
           : []),
@@ -669,6 +675,9 @@ export function gamePackProblems(entry: CatalogEntry): string[] {
   const game = gameByKey(file.game ?? '');
   if (!game) return [`unknown game ${file.game}`];
   const out: string[] = [];
+  if (file.set && !gameSet(game.key, file.set))
+    out.push(`${game.key} has no set ${file.set}`);
+  if (file.set && file.premium !== true) out.push('a set of a game is premium');
   const items = doc.items ?? [];
   const n = file.drawCount;
   if (

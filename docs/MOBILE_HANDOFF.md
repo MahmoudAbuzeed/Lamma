@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.47.0
+# Lamma mobile handoff (Flutter) — v0.48.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.47.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.48.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -21,7 +21,7 @@ What you receive:
 Table of contents: 1 Product and glossary · 2 Local setup · 3 Auth (3.1 phone sign-in, 3.2 Sign in with Apple, 3.3 warnings and a banned account) · 4 REST conventions and
 route index · 5 Quiz document and rendering · 6 Answer matching · 7 Modes (7.1 games shelf) · 8 Realtime (8.1 Aflam, 8.2 Teams, 8.3 rooms on home and join requests, 8.4 reactions) · 9
 Audio/video · 10 Media · 11 Studio (11.6 content rules) · 12 Social, push, presence (12.1 moderator tools, 12.2 the record between two players) · 13 Gamification · 14
-Monetization plumbing · 15 Observability · 16 Recommended Flutter architecture · 17 Acceptance
+Monetization plumbing (14.1 occasion kit, 14.2 decorations for coins) · 15 Observability · 16 Recommended Flutter architecture · 17 Acceptance
 checklist · Appendix A error codes · Appendix B a room match, event by event.
 
 ## 1. Product summary and glossary
@@ -892,7 +892,8 @@ A game that is switched off, or whose pack is not on this server, is not in the 
 `where-is-it` («فين ده؟»): items are `{ prompt: { kind: 'image', mediaId }, input: { kind:
 'point_map' } }` with no text, and the answer is `{ lat, lng }`. Closeness is 1 within 25 km of
 the place, then `((reach - km) / (reach - 25))^2` with `reach = rules.tolerance.mapReachKm`
-(3000), and 0 from there on; the points are the item's points times that. The reveal has
+(3000, or the item's own `input.tolerance.km` when that is less: a pack about one country, whose
+`mapAssetId` and `regions` are that country's), and 0 from there on; the points are the item's points times that. The reveal has
 `point`, and the place's name is the `explanation`. `match:reveal.perPlayer[].payload` carries
 everyone's pin: draw them all.
 
@@ -939,6 +940,22 @@ correct, total, ms, xp, streak, level, … }`. Finishing twice answers the same,
   `done`. Show `credit` by the doodle: the drawings are from Google's Quick, Draw! set, CC BY 4.0.
 
 `art` is an emoji: draw it with the app's own picture set.
+
+#### Extra sets
+
+Every card of both lists carries `sets: [{ key, name, quizId?, itemCount, isPremium, solo, room }]`
+(0.48.0, flag `game_sets`; `[]` while it is off): the same game with other pictures or words. Offer them
+on the game's own page, beside the free ones, never as another card on the shelf. `name` is in the
+caller's locale. They are premium, opened by the same plan or pass as the premium packs; whether this
+player may use one is the server's word.
+
+- A set with a `quizId` is a pack. Alone and in a room it is played as the game's own pack is, with
+  this `quizId` (section 5.1, "Premium packs": `locked`, `PREMIUM_REQUIRED`).
+- One without is asked for by `key`: alone `POST /api/boards/{game}/plays { set }`, in a room
+  `nextGameSet` in the settings (`null`: the game's own) and `room:start { roomId, modeId, length?, set? }`.
+  Without the plan (in a room: the host's) both are 403 `PREMIUM_REQUIRED`.
+- `solo: false` or `room: false`: that set is not played that way; leave it out there.
+- A round of a set cannot be sent as a dare (`canDare: false`), and a night of four games never uses one.
 
 #### A night of four games
 
@@ -1035,10 +1052,10 @@ Rooms:
   `nextDifficulty` is `EASY | MEDIUM | HARD | RANDOM`), and the start options of the next match
   `nextItemCount` / `nextItemSeconds` / `nextPartyFlow` / `nextHostPlays` / `nextAnswerWay` (nullable; described with
   `room:start` below), and for Aflam `nextTargetScore` (3–30) / `nextActSeconds` (30–300)
-  (nullable; section 8.1), and for a game with no quiz `nextBoardLength` (nullable; section 7.1)
+  (nullable; section 8.1), and for a game with no quiz `nextBoardLength` and `nextGameSet` (nullable; section 7.1)
   (`contracts/schemas/room-settings.schema.json`).
 - Join with `room:join { roomId }` or `{ code, inviteCode? }` → `{ snapshot: RoomState, match }`.
-  `RoomState` = `{ room, players[], spectators[], scheduledRematch, teams, teamInfo, me: { role } }` (`teams` is `{ userId: 0 | 1 }`, the sides players took for Aflam or Teams, sections 8.1 and 8.2, `{}` in a room that never played them; `teamInfo` is `[{ team, name, color, captainId }]`, both sides, section 8.2); members beyond `maxPlayers` or
+  `RoomState` = `{ room, players[], spectators[], scheduledRematch, teams, teamInfo, table, occasion, me: { role } }` (`table`, `occasion` and each player's `frame` and `celebration` are how the room is dressed, sections 14.1 and 14.2; `teams` is `{ userId: 0 | 1 }`, the sides players took for Aflam or Teams, sections 8.1 and 8.2, `{}` in a room that never played them; `teamInfo` is `[{ team, name, color, captainId }]`, both sides, section 8.2); members beyond `maxPlayers` or
   arriving during a match with `allowLateJoin` off become spectators. A room with no limit
   (`maxPlayers: null`) still stops seating players at a server ceiling the app is not told
   (100 by default); show such a room as having no limit and expect late arrivals as spectators.
@@ -2183,7 +2200,7 @@ later without a migration. Read entitlements from the server, never from a hard-
 | Call | Returns |
 |---|---|
 | `GET /api/subscription/me` | `{ planSlug, capabilities, maxPlayers, aiDraftsPerDay, maxVideoHeight, launchPerks, subscription, providers }`; `launchPerks` lists the capability keys a free user holds only because they are open to everyone for now (already counted in `capabilities` and the numbers; use it for a "free for now" line, never to decide access; empty for a subscriber); `providers` lists the payment providers that are on (`REVENUECAT`, `PAYMOB`), empty until something is sold; `subscription` is `null` or `{ planSlug, status, provider, billingCycle, currentPeriodEnd, cancelledAt, passUntil, paidAccess, accessUntil }` (`passUntil`: pass or granted days held beside a store subscription; `accessUntil`: when paid access ends as far as the server knows). Use `maxPlayers` to cap the room-size picker: a number is the largest room the plan allows, `null` means the plan has no limit, so offer 2–12 and "no limit" (sent as `maxPlayers: null`); `capabilities` says which of `videoHd`, `biggerRooms`, `unlimitedAiDrafts`, `creatorAnalytics`, `customHostVoice`, `earlyEvents`, `premiumPacks` the user holds (`premiumPacks`: the packs marked premium, section 5.1). |
-| `GET /api/subscription/plans` | Catalogue for the future paywall (public, bearer optional): `{ currency, plans: [{ slug, name, nameEn, nameAr, description, descriptionAr, price, annualPrice?, features, featuresAr, limits, store }], dayPasses: [{ slug, name, nameEn, nameAr, price, days, store }] }`. `store.ios` holds the App Store product ids the item is sold as (`monthly`, `annual` for a plan, `oneTime` for a pass; a product that is not configured is left out): ask the store for these products and show the store's own price. `name`, `description` and `features` are already in your locale; `limits` holds `maxPlayers` (`null` = no limit), `aiDraftsPerDay`, `maxVideoHeight` and one boolean per capability key. `price` is in `currency` (EGP) and is what the web checkout charges; it is never the price a store shows. |
+| `GET /api/subscription/plans` | Catalogue for the future paywall (public, bearer optional): `{ currency, plans: [{ slug, name, nameEn, nameAr, description, descriptionAr, price, annualPrice?, features, featuresAr, limits, store }], dayPasses: [{ slug, name, nameEn, nameAr, price, days, store }], kits: [{ slug, name, nameEn, nameAr, price, store }] }` (`kits` since 0.48.0, `[]` while `occasion_kit` is off; section 14.1). `store.ios` and `store.android` (0.48.0) hold the product ids the item is sold as in the App Store and on Google Play (`monthly`, `annual` for a plan, `oneTime` for a pass or a kit; a product that is not configured is left out): ask the phone's own store for these products and show the store's own price. On Google Play a subscription's id names its base plan too, `<product>:<base plan>`. A pass is a **gathering pass**: whoever holds it hosts, and everyone in the room plays with what it opens. `name`, `description` and `features` are already in your locale; `limits` holds `maxPlayers` (`null` = no limit), `aiDraftsPerDay`, `maxVideoHeight` and one boolean per capability key. `price` is in `currency` (EGP) and is what the web checkout charges; it is never the price a store shows. |
 | `POST /api/subscription/checkout { provider: 'REVENUECAT'\|'PAYMOB', planSlug?, billing?: 'monthly'\|'annual', passSlug? }` | `{ checkoutUrl, checkoutId }`. Send `planSlug` (with `billing`, default `monthly`) for a subscription or `passSlug` for a day pass; neither is 400 `CHECKOUT_TARGET_REQUIRED`, an unknown or free plan 400 `PLAN_NOT_FOUND`, an unknown pass 400 `PASS_NOT_FOUND`. 403 `PAYMENTS_OFF` unless both `subscription` and the provider's flag (`payment_revenuecat`, `payment_paymob`) are explicitly on. Paymob: open `checkoutUrl` in the browser (`LaunchMode.externalApplication`), never an embedded web view: when the payment ends the checkout lands on `<APP_LINK_BASE>/billing/return`, a page that says what happened and holds one button, `lamma://plans`, which brings the player back to the plans screen. The page grants nothing and the app does not read its address: on returning, wait for `subscription:changed` or read `subscription/me` again. RevenueCat: the app runs the store purchase and the backend learns about it from the RevenueCat webhook. |
 | `POST /api/subscription/sync` | The `subscription/me` body, after the server read the caller's subscription from the store (6 a minute). Call it when the store says a purchase went through, so access does not wait for the webhook, and for "Restore purchases". It changes nothing when the store cannot be read; a pass is applied by its webhook alone, so after buying a pass wait for `subscription:changed` or read `subscription/me` again. |
 | `POST /api/subscription/cancel` | `{ status: 'CANCELLED', accessUntil }`; Paymob subscriptions cancel at period end. Store subscriptions answer 400 `MANAGE_IN_STORE` (open the OS subscription screen); nothing to cancel is 404 `NO_ACTIVE_SUBSCRIPTION`. |
@@ -2192,19 +2209,51 @@ Errors that mean "upgrade": `ROOM_SIZE_PLAN` (room bigger than the plan allows, 
 `AI_DRAFT_QUOTA` (daily AI drafts used). `PAYMENTS_OFF` means checkout is not open yet. Paid access holds while `subscription.status` is
 `ACTIVE`, or `CANCELLED` / `PAST_DUE` with `currentPeriodEnd` in the future.
 
-Buying in the app (iOS): only through the App Store. Tell the store SDK the Lamma user id as
+Buying in the app: on iOS only through the App Store, and on a build from Google Play only through
+Google Play. Tell the store SDK the Lamma user id as
 its customer id before any purchase (`Purchases.logIn(user.id)` with RevenueCat; a guest has a
 real id and keeps it when they sign up), and reset it on sign-out: the webhook finds the user by
 that id. Never unlock from what the SDK reports: after a purchase call `subscription/sync`, then
 wait for `subscription/me` to show the plan (or for `subscription:changed` on the socket). Offer
 the store only when `subscription/me` lists `REVENUECAT` in `providers`; the hosted checkout
-(`PAYMOB`) must never be opened from an iOS build. A store subscription moves with the Apple ID:
+(`PAYMOB`) must never be opened from either build. A store subscription moves with the Apple or Google account:
 restoring under a second Lamma account transfers it there and ends it for the first.
 
 The numbers follow the capabilities: a plan that holds `biggerRooms` answers `maxPlayers: null`,
 one that holds `videoHd` answers `maxVideoHeight: 720`. During launch an admin opens some paid
 capabilities to the free plan (`launchPerks`); when selling starts they are closed again, so read
 `subscription/me` when the app comes to the front, not once per sign-in.
+
+### 14.1 The occasion kit («طقم المناسبة»)
+
+Bought once, used once (0.48.0, flag `occasion_kit`, off unless explicitly `true`): one private pack
+about one person, and every room that plays it dressed for their day. Hide it all while the flag is off.
+
+| Call | Returns |
+|---|---|
+| `GET /api/occasions/mine` | `{ available, packs: [{ quizId, occasion, name, photoUrl }] }`: how many kits wait to be used, and the packs dressed already. After buying a kit, read this until `available` grows: the store's word is not enough. |
+| `PUT /api/occasions/:quizId { occasion, name, photoId? }` | The dressed pack. `occasion` is `birthday`, `wedding`, `graduation`, `farewell` or `gathering`; `name` at most 40 characters, held to the content rules; `photoId` a `READY` image the caller uploaded (`null` takes it off, left out keeps it). The first time uses a kit (403 `OCCASION_KIT_NEEDED` with none waiting); changing a dressed pack is free. |
+
+- Only a private pack or a draft of the caller's own can be dressed, and a dressed pack never goes
+  public: 400 `OCCASION_PRIVATE_ONLY` for both.
+- The pictures of a dressed pack, in it and on it, are seen by its author and by the rooms that play it,
+  and are deleted with it.
+- In a room `RoomState.occasion` is the day and the name to dress the lobby, the podium and the result
+  picture with. `photoUrl` is for the room's screens only: never in a picture that can be shared.
+
+### 14.2 Decorations for coins
+
+Looks bought with the coins missions give (0.48.0, flag `coins_store`, off unless explicitly `true`).
+Coins are not sold, prices are shown, and nothing is drawn by lot.
+
+| Call | Returns |
+|---|---|
+| `GET /api/decor` | `{ coins, items: [{ key, kind: 'frame' \| 'table' \| 'celebration', name, price, owned }], wearing: { frame, table, celebration } }`. Draw the keys you know and leave the rest out. 404 `DECOR_NOT_FOUND` while the flag is off. |
+| `POST /api/decor/:key/buy` | The same body: the coins are taken once and the item is put on. 400 `NOT_ENOUGH_COINS` (`params.price`). An account is needed, a guest's will do. |
+| `PUT /api/decor/wearing { frame?, table?, celebration? }` | The same body. A key puts it on (400 `DECOR_NOT_OWNED`), `null` takes it off, a kind left out stays as it is. |
+
+A room shows `players[].frame` around each picture, the host's `table` under it, and the winner's
+`celebration` to everyone at the end.
 
 ## 15. Observability
 
@@ -2303,6 +2352,8 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `REACTIONS_OFF` | rooms (section 8.4) | the host or the `reactions` flag turned throwing things off; hide the button |
 | `ROOM_SIZE_PLAN`, `AI_DRAFT_QUOTA`, `PAYMENTS_OFF` | plan | needs Pro, or checkout is not open yet |
 | `PREMIUM_REQUIRED` | premium packs (section 5.1) | the pack is premium and the caller's plan (starting a room game: the host's) does not hold `premiumPacks`; show the paywall |
+| `OCCASION_KIT_NEEDED`, `OCCASION_PRIVATE_ONLY` | occasion kit (section 14.1) | no kit waits to be used (offer one); the pack is public, or is dressed and must stay private |
+| `DECOR_NOT_FOUND`, `DECOR_NOT_OWNED`, `NOT_ENOUGH_COINS` | decorations (section 14.2) | no such item or the flag is off; buy it first; `params.price` is more than the coins they have |
 | `CHECKOUT_TARGET_REQUIRED`, `PLAN_NOT_FOUND`, `PASS_NOT_FOUND`, `NO_ACTIVE_SUBSCRIPTION`, `MANAGE_IN_STORE` | subscription | send `planSlug` or `passSlug`; unknown plan; unknown day pass; nothing to cancel; cancel in the store |
 | `GUEST_RESTRICTED`, `PUBLISH_QUOTA`, `INVALID_DOCUMENT`, `INVALID_MODE`, `COLLABORATOR_LIMIT` | studio | sign in to publish; monthly limit; validation `errors[]`; max 10 collaborators |
 | `PRIVATE_QUIZ_CAP`, `QUIZ_CURATED`, `QUIZ_MODERATED` | private packs | 50 private packs kept; a picked quiz cannot go private; a moderated quiz keeps its status |

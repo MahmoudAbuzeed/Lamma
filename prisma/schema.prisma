@@ -53,6 +53,11 @@ model User {
   trustLevel              Int       @default(0)
   xp                      Int       @default(0)
   coins                   Int       @default(0)
+  // What the player has on, by key (`src/decor/decor.ts`): the frame of their
+  // picture, the table of a room they host, what a win of theirs looks like.
+  decorFrame              String?
+  decorTable              String?
+  decorCelebration        String?
   // Sees and may use the store purchase while the payment flags are off for
   // everyone else: testers and the store's review account.
   paymentsPreview         Boolean   @default(false)
@@ -71,7 +76,7 @@ model User {
   userStreak           UserStreak?
   leagueMemberships    LeagueMembership[]
   badges               BadgeProgress[]
-  quizzes              Quiz[]              @relation("QuizAuthor")
+  quizzes              Quiz[]                @relation("QuizAuthor")
   collaborations       QuizCollaborator[]
   modes                Mode[]
   plays                QuizPlay[]
@@ -79,7 +84,7 @@ model User {
   comments             Comment[]
   ratings              Rating[]
   favorites            Favorite[]
-  reports              Report[]            @relation("Reporter")
+  reports              Report[]              @relation("Reporter")
   mediaAssets          MediaAsset[]
   playlists            Playlist[]
   aiPacks              AiPack[]
@@ -89,20 +94,22 @@ model User {
   boardSeen            BoardSeen[]
   daresSent            ScoreDare[]
   dareAnswers          DareAnswer[]
-  friendshipsRequested Friendship[]        @relation("FriendRequester")
-  friendshipsReceived  Friendship[]        @relation("FriendAddressee")
-  headToHeadLow        HeadToHead[]        @relation("HeadToHeadLow")
-  headToHeadHigh       HeadToHead[]        @relation("HeadToHeadHigh")
+  ownedDecor           UserDecor[]
+  occasionKits         OccasionKit[]
+  friendshipsRequested Friendship[]          @relation("FriendRequester")
+  friendshipsReceived  Friendship[]          @relation("FriendAddressee")
+  headToHeadLow        HeadToHead[]          @relation("HeadToHeadLow")
+  headToHeadHigh       HeadToHead[]          @relation("HeadToHeadHigh")
   invitesSent          Invite[]
   deviceTokens         DeviceToken[]
-  hostedRooms          Room[]              @relation("RoomHost")
-  pinnedRooms          Room[]              @relation("RoomPinnedBy")
+  hostedRooms          Room[]                @relation("RoomHost")
+  pinnedRooms          Room[]                @relation("RoomPinnedBy")
   roomMemberships      RoomMember[]
   matchPlayers         MatchPlayer[]
   answers              Answer[]
-  aflamActed           AflamTurn[]         @relation("AflamActor")
-  aflamPicked          AflamTurn[]         @relation("AflamPicker")
-  aflamGuessed         AflamTurn[]         @relation("AflamGuesser")
+  aflamActed           AflamTurn[]           @relation("AflamActor")
+  aflamPicked          AflamTurn[]           @relation("AflamPicker")
+  aflamGuessed         AflamTurn[]           @relation("AflamGuesser")
   staffIdentity        StaffIdentity?
   bankProgress         QuizBankProgress[]
   picks                Pick[]
@@ -189,6 +196,41 @@ model ProcessedPaymentEvent {
   createdAt DateTime        @default(now())
 
   @@id([provider, eventKey])
+}
+
+/// «طقم المناسبة»: bought once, it dresses one private pack and the rooms that
+/// play it for one person's day. A kit waits until a pack is dressed with it.
+model OccasionKit {
+  id         String          @id @default(uuid())
+  userId     String
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider   PaymentProvider
+  // The store's transaction: one purchase is one kit.
+  orderRef   String
+  // The pack it dresses, once it is used; a kit is never moved to another.
+  quizId     String?         @unique
+  quiz       Quiz?           @relation(fields: [quizId], references: [id], onDelete: SetNull)
+  usedAt     DateTime?
+  refundedAt DateTime?
+  // birthday | wedding | graduation | farewell | gathering
+  occasion   String?
+  name       String?
+  photoId    String?
+  createdAt  DateTime        @default(now())
+
+  @@unique([provider, orderRef])
+  @@index([userId, createdAt])
+}
+
+/// A decoration a player bought with coins, and what it cost them then.
+model UserDecor {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  key       String
+  price     Int
+  createdAt DateTime @default(now())
+
+  @@id([userId, key])
 }
 
 enum PaymentProvider {
@@ -451,32 +493,32 @@ enum AiPackItemSource {
 
 /// A themed bundle the AI (or the rules fallback) assembled for one player.
 model AiPack {
-  id               String           @id @default(uuid())
-  userId           String
-  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  lang             String           @default("ar-EG")
-  status           AiPackStatus     @default(PENDING)
-  generator        AiPackGenerator  @default(RULES)
-  title            String
-  description      String?
-  categoryId       String?
-  category         Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
-  subcategoryId    String?
-  subcategory      Subcategory?     @relation(fields: [subcategoryId], references: [id], onDelete: SetNull)
+  id              String          @id @default(uuid())
+  userId          String
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lang            String          @default("ar-EG")
+  status          AiPackStatus    @default(PENDING)
+  generator       AiPackGenerator @default(RULES)
+  title           String
+  description     String?
+  categoryId      String?
+  category        Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  subcategoryId   String?
+  subcategory     Subcategory?    @relation(fields: [subcategoryId], references: [id], onDelete: SetNull)
   // The level the player asked for; NULL lets the generator pick from their accuracy.
-  difficulty       Difficulty?
-  seed             String
-  promptVersion    Int              @default(1)
+  difficulty      Difficulty?
+  seed            String
+  promptVersion   Int             @default(1)
   // Set before the generated quiz is persisted so a retried job never generates twice.
-  generatedQuizId  String?
-  degradedReason   String?
-  failReason       String?
-  usage            Json?
-  reaction         String?
-  expiresAt        DateTime
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
-  items            AiPackItem[]
+  generatedQuizId String?
+  degradedReason  String?
+  failReason      String?
+  usage           Json?
+  reaction        String?
+  expiresAt       DateTime
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  items           AiPackItem[]
 
   @@index([userId, createdAt(sort: Desc)])
   @@index([status, expiresAt])
@@ -649,17 +691,17 @@ model MissionProgress {
 // ─── Content: taxonomy, quizzes, modes ──────────────────────────────
 
 model Category {
-  id            String        @id @default(uuid())
-  slug          String        @unique
+  id            String             @id @default(uuid())
+  slug          String             @unique
   nameAr        String
   nameEn        String
   icon          String?
-  order         Int           @default(0)
+  order         Int                @default(0)
   subcategories Subcategory[]
   quizzes       Quiz[]
   aiPacks       AiPack[]
   editors       EditorAssignment[]
-  createdAt     DateTime      @default(now())
+  createdAt     DateTime           @default(now())
 }
 
 model Subcategory {
@@ -712,49 +754,49 @@ enum QuizStatus {
 }
 
 model Quiz {
-  id               String             @id @default(uuid())
+  id               String       @id @default(uuid())
   authorId         String
-  author           User               @relation("QuizAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  author           User         @relation("QuizAuthor", fields: [authorId], references: [id], onDelete: Cascade)
   title            String
   description      String?
-  lang             String             @default("ar-EG")
+  lang             String       @default("ar-EG")
   format           QuizFormat
   categoryId       String?
-  category         Category?          @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  category         Category?    @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   subcategoryId    String?
-  subcategory      Subcategory?       @relation(fields: [subcategoryId], references: [id], onDelete: SetNull)
-  tags             String[]           @default([])
-  difficulty       Difficulty         @default(MEDIUM)
-  status           QuizStatus         @default(DRAFT)
+  subcategory      Subcategory? @relation(fields: [subcategoryId], references: [id], onDelete: SetNull)
+  tags             String[]     @default([])
+  difficulty       Difficulty   @default(MEDIUM)
+  status           QuizStatus   @default(DRAFT)
   defaultModeId    String?
-  defaultMode      Mode?              @relation("QuizDefaultMode", fields: [defaultModeId], references: [id], onDelete: SetNull)
+  defaultMode      Mode?        @relation("QuizDefaultMode", fields: [defaultModeId], references: [id], onDelete: SetNull)
   // Latest published version number; 0 while only drafts exist.
-  publishedVersion Int                @default(0)
-  draftVersion     Int                @default(1)
-  itemCount        Int                @default(0)
+  publishedVersion Int          @default(0)
+  draftVersion     Int          @default(1)
+  itemCount        Int          @default(0)
   // Questions dealt per round. Set on a question bank ("topic"): itemCount is then
   // the size of its pool, and a play is one round drawn from it.
   drawCount        Int?
   estimatedSeconds Int?
   coverMediaId     String?
-  isAiGenerated    Boolean            @default(false)
+  isAiGenerated    Boolean      @default(false)
   // A pack for paying players (the `premiumPacks` capability); only admins set it.
-  isPremium        Boolean            @default(false)
-  plays            Int                @default(0)
-  finishes         Int                @default(0)
+  isPremium        Boolean      @default(false)
+  plays            Int          @default(0)
+  finishes         Int          @default(0)
   avgScorePct      Float?
-  ratingSum        Int                @default(0)
-  ratingCount      Int                @default(0)
-  favoritesCount   Int                @default(0)
-  commentsCount    Int                @default(0)
+  ratingSum        Int          @default(0)
+  ratingCount      Int          @default(0)
+  favoritesCount   Int          @default(0)
+  commentsCount    Int          @default(0)
   reviewNotes      Json?
   // Fingerprint of the published content for duplicate detection (studio pre-review).
   contentHash      String?
   publishedAt      DateTime?
   featuredAt       DateTime?
   removedAt        DateTime?
-  createdAt        DateTime           @default(now())
-  updatedAt        DateTime           @updatedAt
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
 
   versions      QuizVersion[]
   collaborators QuizCollaborator[]
@@ -770,6 +812,7 @@ model Quiz {
   matches       Match[]
   bankProgress  QuizBankProgress[]
   dares         ScoreDare[]
+  occasionKit   OccasionKit?
 
   @@index([status, lang, categoryId])
   @@index([authorId, status])
@@ -787,28 +830,28 @@ model Quiz {
 // found by its slug, as the seed finds it; deleting the row gives the question
 // back as the files have it.
 model CatalogQuestionEdit {
-  id         String   @id @default(uuid())
-  slug       String
-  itemId     String
-  removed    Boolean  @default(false)
+  id           String   @id @default(uuid())
+  slug         String
+  itemId       String
+  removed      Boolean  @default(false)
   // A question the files do not have: an admin put it in this quiz from another one.
-  added      Boolean  @default(false)
+  added        Boolean  @default(false)
   // The question as the admin wrote it, its pictures named by asset id; null when removed.
-  item       Json?
+  item         Json?
   // The question as the files had it at the last change: shown for a removed question.
   // For an added question, as it was when it was put here.
-  original   Json
+  original     Json
   // Where an added question came from; that quiz may be gone since.
   sourceQuizId String?
   sourceItemId String?
   // Content-rule signs on this question the admin read and let stand (`code:term`).
-  policyKept String[] @default([])
-  reason     String?
+  policyKept   String[] @default([])
+  reason       String?
   // The row outlives its admin's account.
-  editedById String?
-  editedBy   User?    @relation(fields: [editedById], references: [id], onDelete: SetNull)
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  editedById   String?
+  editedBy     User?    @relation(fields: [editedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   @@unique([slug, itemId])
 }
@@ -816,26 +859,26 @@ model CatalogQuestionEdit {
 // One player's way through one question bank: what they were dealt, how often,
 // and the round they hold now.
 model QuizBankProgress {
-  id          String    @id @default(uuid())
+  id          String      @id @default(uuid())
   userId      String
-  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   quizId      String
-  quiz        Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  quiz        Quiz        @relation(fields: [quizId], references: [id], onDelete: Cascade)
   // Item id → rounds it was dealt in and submitted (1..3). An item at 3 is never dealt again.
-  seen        Json      @default("{}")
-  rounds      Int       @default(0)
+  seen        Json        @default("{}")
+  rounds      Int         @default(0)
   // The round dealt and not yet submitted: every read of the quiz returns it again.
   drawId      String?
   drawVersion Int?
-  drawItemIds String[]  @default([])
+  drawItemIds String[]    @default([])
   drawnAt     DateTime?
   // The level that round was dealt for; null for one of mixed levels.
   drawLevel   Difficulty?
   // The round before it, so a play sent twice is scored against what it was dealt.
   prevVersion Int?
-  prevItemIds String[]  @default([])
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  prevItemIds String[]    @default([])
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
 
   @@unique([userId, quizId])
   @@index([quizId])
@@ -1060,22 +1103,22 @@ enum ReportStatus {
 }
 
 model Report {
-  id           String       @id @default(uuid())
-  targetType   ReportTarget
-  targetId     String
-  reporterId   String
-  reporter     User         @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
-  reason       String
-  details      String?
+  id            String       @id @default(uuid())
+  targetType    ReportTarget
+  targetId      String
+  reporterId    String
+  reporter      User         @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  reason        String
+  details       String?
   // What was reported, when it would be gone by the time a moderator looks: a drawing.
-  evidence     Json?
-  status       ReportStatus @default(OPEN)
-  aiVerdict    Json?
-  resolvedById String?
-  resolvedAt   DateTime?
+  evidence      Json?
+  status        ReportStatus @default(OPEN)
+  aiVerdict     Json?
+  resolvedById  String?
+  resolvedAt    DateTime?
   // When a moderator first opened the reported room's call; the watch window runs from it.
   watchOpenedAt DateTime?
-  createdAt    DateTime     @default(now())
+  createdAt     DateTime     @default(now())
 
   @@index([status, createdAt])
   @@index([targetType, targetId])
@@ -1140,6 +1183,9 @@ model MediaAsset {
   phash       String?
   transcript  String?
   attribution String?
+  // A picture of an occasion pack: no open route shows it, only the room that
+  // plays the pack is handed a link (`OccasionStore.seal`).
+  isPrivate   Boolean     @default(false)
   // Processed renditions keyed by name (e.g. {"800": "...", "thumb": "..."}).
   variants    Json?
   error       String?
@@ -1264,31 +1310,31 @@ enum RoomStatus {
 }
 
 model Room {
-  id             String         @id @default(uuid())
-  code           String         @unique
+  id             String            @id @default(uuid())
+  code           String            @unique
   hostUserId     String
-  host           User           @relation("RoomHost", fields: [hostUserId], references: [id], onDelete: Cascade)
+  host           User              @relation("RoomHost", fields: [hostUserId], references: [id], onDelete: Cascade)
   title          String?
-  lang           String         @default("ar-EG")
-  visibility     RoomVisibility @default(PRIVATE)
+  lang           String            @default("ar-EG")
+  visibility     RoomVisibility    @default(PRIVATE)
   // contracts/schemas/room-settings.schema.json
   settings       Json
-  status         RoomStatus     @default(OPEN)
+  status         RoomStatus        @default(OPEN)
   livekitRoom    String?
   // A private room shown on the home list, where players ask to join it.
   // Mirrors `settings.listed`; a public room is always listed.
-  listed         Boolean        @default(true)
+  listed         Boolean           @default(true)
   // The owner of a pinned room. It outlives the last player's leaving; without
   // an owner the room is an ordinary one.
   pinnedById     String?
-  pinnedBy       User?          @relation("RoomPinnedBy", fields: [pinnedById], references: [id], onDelete: SetNull)
+  pinnedBy       User?             @relation("RoomPinnedBy", fields: [pinnedById], references: [id], onDelete: SetNull)
   pinnedAt       DateTime?
   members        RoomMember[]
   matches        Match[]
   invites        Invite[]
   joinRequests   RoomJoinRequest[]
-  createdAt      DateTime       @default(now())
-  lastActivityAt DateTime       @default(now())
+  createdAt      DateTime          @default(now())
+  lastActivityAt DateTime          @default(now())
   closedAt       DateTime?
 
   @@index([visibility, status, lastActivityAt(sort: Desc)])

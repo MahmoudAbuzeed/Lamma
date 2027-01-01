@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -9,12 +10,14 @@ import { randomUUID } from 'crypto';
 import type Redis from 'ioredis';
 import { DareStore } from '../dares/dare.store';
 import { FeatureFlagService } from '../feature-flag/feature-flag.service';
+import { GAME_SETS_FLAG, gameSet } from '../games/sets';
 import { GamificationService } from '../gamification/gamification.service';
 import { coded } from '../i18n';
 import { MediaService } from '../media/media.service';
 import { BOARD_GAMES, type BoardGame } from '../mode/mode-rules';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
+import { EntitlementService } from '../subscription/entitlement.service';
 import { hashKey, keysFor } from '../answer-match/normalize';
 import { BOARD_FLAGS } from './boards';
 import {
@@ -77,6 +80,8 @@ interface PlayBase {
   createdAt: number;
   /** Set once the game is scored: finishing twice answers the same. */
   result?: BoardResult;
+  /** The extra set it is dealt from. */
+  set?: string;
   /** The dare whose round this is. */
   dare?: Pick<ScoreDare, 'id' | 'code' | 'userId' | 'score' | 'expiresAt'>;
 }
@@ -150,6 +155,7 @@ export class BoardsService {
     private readonly media: MediaService,
     private readonly gamification: GamificationService,
     private readonly dares: DareStore,
+    private readonly entitlements: EntitlementService,
   ) {
     this.redis = redis.client;
     this.redis.defineCommand('boardPlayCas', {
@@ -214,13 +220,13 @@ export class BoardsService {
   }
 
   /** A photo this player has not met, the easy ones first; else the one met longest ago. */
-  private async nextPhoto(userId: string): Promise<DiffPhoto> {
+  private async nextPhoto(userId: string, set?: string): Promise<DiffPhoto> {
     const seen = await this.prisma.boardSeen.findMany({
       where: { userId, game: 'spot-the-difference' },
       select: { itemId: true, at: true },
     });
     const at = new Map(seen.map((s) => [s.itemId, s.at.getTime()]));
-    const photo = diffPhotos()
+    const photo = diffPhotos(set)
       .map((p) => ({ p, at: at.get(p.id) ?? 0, mix: Math.random() }))
       .sort(
         (a, b) => a.at - b.at || a.p.level - b.p.level || a.mix - b.mix,
@@ -229,8 +235,14 @@ export class BoardsService {
     return photo;
   }
 
-  async start(userId: string, name: string) {
-    return this.open(userId, name);
+  async start(userId: string, name: string, setKey?: string) {
+    if (!setKey) return this.open(userId, name);
+    const set = gameSet(name, setKey);
+    if (!set?.solo || !this.flags.isExplicitlyEnabled(GAME_SETS_FLAG))
+      throw new NotFoundException(coded('BOARD_OFF'));
+    if (!(await this.entitlements.has(userId, 'premiumPacks')))
+      throw new ForbiddenException(coded('PREMIUM_REQUIRED'));
+    return this.open(userId, name, { set: set.key });
   }
 
   /** The round of a dare, dealt as it was for whoever sent it. */
@@ -246,7 +258,13 @@ export class BoardsService {
   async dealOf(userId: string, id: string) {
     const raw = await this.redis.get(this.key(id));
     const play = raw ? (JSON.parse(raw) as Play) : null;
-    if (play?.userId !== userId || !play.result || play.result.score <= 0)
+    // A friend without the plan could not play a round of a premium set.
+    if (
+      play?.userId !== userId ||
+      !play.result ||
+      play.result.score <= 0 ||
+      play.set
+    )
       throw new BadRequestException(coded('DARE_NOT_POSSIBLE'));
     const deal: BoardDeal =
       play.game === 'quick-eye'
@@ -262,7 +280,7 @@ export class BoardsService {
   private async open(
     userId: string,
     name: string,
-    from?: { deal: BoardDeal; dare: PlayBase['dare'] },
+    from?: { deal?: BoardDeal; dare?: PlayBase['dare']; set?: string },
   ) {
     const game = BOARD_GAMES.find((g) => g === name);
     if (!game || !this.flags.isExplicitlyEnabled(BOARD_FLAGS[game]))
@@ -271,7 +289,8 @@ export class BoardsService {
     const base: PlayBase = {
       userId,
       createdAt: Date.now(),
-      ...(from && { dare: from.dare }),
+      ...(from?.dare && { dare: from.dare }),
+      ...(from?.set && { set: from.set }),
     };
     const { play, view } = await this.deal(game, base, from?.deal);
     await this.redis.set(this.key(id), JSON.stringify(play), 'EX', TTL_S);
@@ -306,7 +325,7 @@ export class BoardsService {
         const photo =
           from && 'photo' in from
             ? diffPhoto(from.photo)
-            : await this.nextPhoto(base.userId);
+            : await this.nextPhoto(base.userId, base.set);
         if (!photo) throw new NotFoundException(coded('BOARD_OFF'));
         const at = new Date();
         await this.prisma.boardSeen.upsert({
@@ -654,7 +673,7 @@ export class BoardsService {
   ) {
     const { raw, play } = await this.load(user.id, id);
     const { perfect, shown, xp: full, ...sum } = this.tally(play, dto);
-    const canDare = this.dares.on && sum.score > 0;
+    const canDare = this.dares.on && sum.score > 0 && !play.set;
     if (play.result) return { ...play.result, ...shown, canDare };
     // A table left half done has no score.
     if (play.game === 'memory-pairs' && !allTaken(play.table))

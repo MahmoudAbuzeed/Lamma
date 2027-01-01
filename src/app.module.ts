@@ -49,6 +49,8 @@ import { GamificationModule } from './gamification/gamification.module';
 import { RiddlesModule } from './riddles/riddles.module';
 import { BoardsModule } from './boards/boards.module';
 import { DareStoreModule, DaresModule } from './dares/dares.module';
+import { DecorModule } from './decor/decor.module';
+import { OccasionModule } from './occasion/occasion.module';
 import { PlaylistModule } from './playlist/playlist.module';
 import { PackModule } from './pack/pack.module';
 import { AnalyticsModule } from './analytics/analytics.module';
@@ -130,6 +132,8 @@ import { AppController } from './app.controller';
     BoardsModule,
     DareStoreModule,
     DaresModule,
+    DecorModule,
+    OccasionModule,
     PlaylistModule,
     PackModule,
     AnalyticsModule,

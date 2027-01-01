@@ -58,8 +58,14 @@ export class RevenueCatClient {
         };
       };
       return Object.entries(body.subscriber?.subscriptions ?? {}).map(
-        ([productId, s]) => ({
-          productId,
+        ([id, s]) => ({
+          // Google Play's subscriptions are listed under the subscription's id
+          // with the base plan beside it; its product id is the two together.
+          productId:
+            typeof s.product_plan_identifier === 'string' &&
+            s.product_plan_identifier
+              ? `${id}:${s.product_plan_identifier}`
+              : id,
           expiresAt: date(s.expires_date),
           graceUntil: date(s.grace_period_expires_date),
           unsubscribedAt: date(s.unsubscribe_detected_at),

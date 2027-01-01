@@ -27,7 +27,7 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 
 | Event | Payload | Ack data |
 |---|---|---|
-| `room:join` | `{ roomId }` or `{ code }`, plus `inviteCode?` for private rooms (a player whose join request the host approved joins a private room with `{ roomId }` alone) | `snapshot: RoomState`, `match: MatchSnapshot \| null` (`RoomState.scheduledRematch` is the auto-rematch countdown in progress, `{ afterMatchId, quizId, modeId, difficulty, startsAt } \| null`: rejoining during it, count down to `startsAt`) |
+| `room:join` | `{ roomId }` or `{ code }`, plus `inviteCode?` for private rooms (a player whose join request the host approved joins a private room with `{ roomId }` alone) | `snapshot: RoomState`, `match: MatchSnapshot \| null` (`RoomState.table`, `RoomState.occasion` and each player's `frame` and `celebration` (0.48.0) are how the room is dressed: see "How a room is dressed" below; `RoomState.scheduledRematch` is the auto-rematch countdown in progress, `{ afterMatchId, quizId, modeId, difficulty, startsAt } \| null`: rejoining during it, count down to `startsAt`) |
 | `room:leave` | `{ roomId }` | — |
 | `room:settings` | `{ roomId, patch: Partial<RoomSettings> }` (host; also accepted: the patch keys flat on the body, `roomId` defaulting to the joined room, and `modeId`/`quizId` for `nextModeId`/`nextQuizId`; turning `autoRematch` off during a countdown cancels it at once with `room:rematch_cancelled` `disabled`; the patch may carry `nextDifficulty: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM' \| null`, the start options of the next match `nextItemCount: 1..100 \| null`, `nextItemSeconds: 5..120 \| null`, `nextPartyFlow: 'referee' \| 'table' \| null`, `nextHostPlays: boolean \| null` and `nextAnswerWay: 'choices' \| 'typing' \| null` (0.41.0), and `maxPlayers: null` for no player limit on a plan that allows it) | `settings` |
 | `room:kick` | `{ roomId, userId }` (host) | — |
@@ -35,7 +35,7 @@ without `seq`: `match:pending`, `match:bingo_card` and `match:recap`; apply them
 | `room:team` | `{ roomId, team: 0 \| 1 \| null, userId? }` in the lobby: a player takes a side for the next match played in two teams (Aflam, Teams), or leaves it with `null`. `userId` names another player and is the host's only. The room hears `room:teams_changed` | `teams: { userId: 0 \| 1 }` (the room's players who have a side); `BAD_REQUEST` (a side that is not 0, 1 or null; a spectator), `NOT_HOST`, `MATCH_RUNNING`, `JOIN_ROOM_FIRST`, `ROOM_NOT_FOUND` |
 | `room:teams` | `{ roomId, action: 'shuffle' \| 'clear' }` (host, in the lobby). `shuffle` deals every player a side at random, the sides level or one apart; `clear` takes everyone off their side. The room hears `room:teams_changed` | `teams`, `teamInfo` (as in `room:teams_changed`); `BAD_REQUEST`, `NOT_HOST`, `MATCH_RUNNING`, `ROOM_NOT_FOUND` |
 | `room:team_edit` | `{ roomId, team: 0 \| 1, name?: string \| null, captainId?: userId }` in the lobby, from that side's captain or the host; at least one of `name` and `captainId`. `name` (at most 24 characters after trimming; `null` or empty goes back to the default) names the side; `captainId` (a player of that side) hands the armband over. The room hears `room:teams_changed` | `teams`, `teamInfo`; `NOT_CAPTAIN` (neither that side's captain nor the host), `CONTENT_POLICY` (the name breaks `contracts/content-rules.json`; `errors: [{ rule, code, path: 'name', term?, message }]`), `BAD_REQUEST` (`details`: a name too long, a `captainId` who is not a player of that side, a `team` that is not 0 or 1), `MATCH_RUNNING`, `ROOM_NOT_FOUND` |
-| `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM', itemCount?, itemSeconds?, partyFlow?: 'referee' \| 'table', hostPlays?, answerWay?: 'choices' \| 'typing' }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`. On a question bank a named level also chooses the round's questions ("Topic rounds in a match" there); with none the round is mixed. The five start options each fall back to their `settings.next…` key, then to the quiz and the mode as written; see "Start options" below. A malformed one answers `BAD_REQUEST` with `details`. **Aflam**: `{ roomId, modeId: 'aflam', targetScore?: 3..30, actSeconds?: 30..300, difficulty? }` with no `quizId`; see "Aflam" below. **Games with no quiz**: `{ roomId, modeId, length?: 'SHORT' \| 'NORMAL' \| 'LONG' }` with no `quizId`; see "Games with no quiz" below. **A night** (0.47.0): `{ roomId, modeId: 'evening' }` and nothing else; see "A night of four games" below. Every other mode answers `BAD_REQUEST` (`details: ['quizId is required']`) without one) | `matchId` |
+| `room:start` | `{ roomId, quizId, modeId, kind?: 'ROOM' \| 'LIVE5', difficulty?: 'EASY' \| 'MEDIUM' \| 'HARD' \| 'RANDOM', itemCount?, itemSeconds?, partyFlow?: 'referee' \| 'table', hostPlays?, answerWay?: 'choices' \| 'typing' }` (host; `difficulty` falls back to `settings.nextDifficulty`, then MEDIUM; see `contracts/difficulty.md`. On a question bank a named level also chooses the round's questions ("Topic rounds in a match" there); with none the round is mixed. The five start options each fall back to their `settings.next…` key, then to the quiz and the mode as written; see "Start options" below. A malformed one answers `BAD_REQUEST` with `details`. **Aflam**: `{ roomId, modeId: 'aflam', targetScore?: 3..30, actSeconds?: 30..300, difficulty? }` with no `quizId`; see "Aflam" below. **Games with no quiz**: `{ roomId, modeId, length?: 'SHORT' \| 'NORMAL' \| 'LONG', set? }` with no `quizId` (`set`, 0.48.0: an extra set of the game, else `settings.nextGameSet`; it needs the host's plan, `PREMIUM_REQUIRED`); see "Games with no quiz" below. **A night** (0.47.0): `{ roomId, modeId: 'evening' }` and nothing else; see "A night of four games" below. Every other mode answers `BAD_REQUEST` (`details: ['quizId is required']`) without one) | `matchId` |
 | `room:evening` | `{ roomId, action: 'next' \| 'stop' }` (0.47.0, host). `next`: the next game of the night now, without waiting for its time; `stop`: the night ends here | `matchId` (for `next`); `EVENING_OVER` (there is no next game to start), `NOT_HOST`, `MATCH_RUNNING` |
 | `room:ping` | `{ t?, rtt? }` — send your measured RTT so the server credits up to 150 ms on answers (`match:ping` is the same event) | `t, serverNow` |
 | `media:state` | `{ roomId, mic, cam }` (UI mirror only) | — |
@@ -80,7 +80,7 @@ point_map `{ lat, lng }`; emoji `{ emoji }`.
 | `room:presence` | `{ userId, connected: false, serverNow }` (socket dropped; the member stays) |
 | `room:host_changed` | `{ hostUserId, serverNow }` |
 | `room:info_changed` | `{ title: string \| null, ownerUserId: userId \| null, serverNow }` (0.41.0: the room was renamed, pinned or unpinned. Replace both in `RoomState.room`; `ownerUserId` is null in a room that is not pinned) |
-| `room:settings_changed` | `{ settings, serverNow }` |
+| `room:settings_changed` | `{ settings, occasion, serverNow }` (`occasion`, 0.48.0: what the pack in `nextQuizId` dresses the room for, or `null`; replace `RoomState.occasion`) |
 | `room:evening` | `{ roomId, evening: Evening \| null, serverNow }` (0.47.0: the room's night changed; `null`: there is none any more). Replace it whole; see "A night of four games" |
 | `room:reaction` | `{ userId, toUserId: userId \| null, kind, serverNow }` (0.43.0: a player threw something at another, or at the whole room. Sent to everyone in the room, the sender included: decoration only, never over the question, and nothing to keep for a reconnect) |
 | `room:role_changed` | `{ userId, role, serverNow }` |
@@ -356,6 +356,20 @@ its video calls are configured); otherwise `room:start` answers `AFLAM_OFF`.
   during AFLAM_PICK; `result` (the AFLAM_RESULT fields) during AFLAM_RESULT; `turns` lists the
   finished turns. A spectator is a `watcher`; a player who joins late is seated on the side
   with fewer players and has that side's part at once.
+
+## How a room is dressed
+
+Looks only (0.48.0): nothing here changes what a player may do or how anyone scores, and each part is
+`null` while its flag is off. A client draws the keys it knows and ignores the rest.
+
+- `RoomState.players[].frame` (around their picture) and `.celebration` (what everyone sees when they
+  win a game), `RoomState.table` (what the room is laid on: the host's): keys from `GET /decor`, flag
+  `coins_store`. They are read when the state is: a player who changes one in the middle of a room is
+  seen with it from the next snapshot on.
+- `RoomState.occasion`: `{ quizId, occasion: 'birthday' \| 'wedding' \| 'graduation' \| 'farewell' \|
+  'gathering', name, photoUrl }`, flag `occasion_kit`: the pack in `nextQuizId` was made for this day
+  and this person. Only for whoever is in the room (`null` in `GET /rooms/:id` for anyone else).
+  `photoUrl` lasts an hour and may be `null`; never put it in a picture that leaves the room.
 
 ## Games with no quiz
 

@@ -10,6 +10,7 @@ import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { JsonSchemaService } from '../common/schema/json-schema.service';
 import { GAMES } from '../games/games';
+import { GAME_SETS, setTag } from '../games/sets';
 import { bankPool, drawFromBank } from '../quiz/bank-draw';
 import {
   attributionOf,
@@ -926,7 +927,7 @@ describe('the launch catalogue in content/catalog', () => {
   });
 
   it('has one pack for every game that plays one, big enough for ten rounds', () => {
-    const packs = entries.filter((e) => e.file.game);
+    const packs = entries.filter((e) => e.file.game && !e.file.set);
     expect(packs.map((e) => e.file.game).sort()).toEqual(
       GAMES.map((g) => g.key).sort(),
     );
@@ -934,6 +935,27 @@ describe('the launch catalogue in content/catalog', () => {
       expect(e.doc.items.length).toBeGreaterThanOrEqual(100);
       expect(e.tags).not.toContain('topic');
       expect(e.tags).not.toContain('party');
+    }
+  });
+
+  it('has one pack for every extra set of such a game, premium and its own', () => {
+    const packs = entries.filter((e) => e.file.set);
+    const wanted = GAME_SETS.filter((s) => GAMES.some((g) => g.key === s.game));
+    expect(packs.map((e) => `${e.file.game}:${e.file.set}`).sort()).toEqual(
+      wanted.map((s) => `${s.game}:${s.key}`).sort(),
+    );
+    for (const e of packs) {
+      expect(e.file.premium).toBe(true);
+      expect(e.tags).toContain(setTag(e.file.set!));
+      // Three rounds of ten before a picture comes back.
+      expect(e.doc.items.length).toBeGreaterThanOrEqual(40);
+    }
+    // One country: a pin on the wrong side of it earns nothing.
+    const egypt = packs.find((e) => e.file.set === 'egypt')!;
+    for (const i of egypt.doc.items) {
+      expect(i.input.tolerance?.km).toBe(400);
+      const { lat, lng } = i.input.correctPoint!;
+      expect(lat > 21.9 && lat < 31.7 && lng > 24.6 && lng < 36.9).toBe(true);
     }
   });
 
@@ -953,7 +975,10 @@ describe('the launch catalogue in content/catalog', () => {
           seen[id] = 1;
         }
       }
-      expect(Object.keys(seen)).toHaveLength(pool.length);
+      // A set of a game may keep a few for the round after: no odd one is lost.
+      expect(Object.keys(seen)).toHaveLength(
+        e.file.set ? pool.length - (pool.length % n) : pool.length,
+      );
     }
   });
 

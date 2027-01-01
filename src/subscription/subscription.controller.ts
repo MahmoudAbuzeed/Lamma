@@ -200,6 +200,12 @@ export class AdminBillingController {
     );
   }
 
+  @Post('users/:id/grant-kit')
+  @ApiOperation({ summary: 'Give one occasion kit (support, trying it out)' })
+  grantKit(@CurrentUser('id') adminId: string, @Param('id') userId: string) {
+    return this.subscriptions.adminGrantKit(adminId, userId);
+  }
+
   @Put('users/:id/preview')
   @ApiOperation({
     summary:

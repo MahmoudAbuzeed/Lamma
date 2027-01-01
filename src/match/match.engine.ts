@@ -225,6 +225,8 @@ interface StartOptions {
   actSeconds?: number;
   /** Board games only. */
   length?: BoardLength;
+  /** An extra set of a game with no quiz; `null` is the game's own content. */
+  set?: string | null;
 }
 
 @Injectable()

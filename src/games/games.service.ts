@@ -5,6 +5,28 @@ import { BOARD_FLAGS } from '../boards/boards';
 import { diffPhotos } from '../boards/differences';
 import { BOARD_GAMES, type BoardGame } from '../mode/mode-rules';
 import { GAMES, gameOf, gameTag, type GameKey } from './games';
+import { drawWords } from '../boards/draw';
+import type { Locale } from '../i18n';
+import {
+  GAME_SETS,
+  GAME_SETS_FLAG,
+  SET_TAG_PREFIX,
+  setTag,
+  type GameSet,
+} from './sets';
+
+/** An extra set of a game: the same game with content of its own. */
+export interface SetCard {
+  key: string;
+  name: string;
+  /** The pack it deals from; absent for a game with no quiz, which is asked for by `key`. */
+  quizId?: string;
+  /** How many pictures or words it has. */
+  itemCount: number;
+  isPremium: boolean;
+  solo: boolean;
+  room: boolean;
+}
 
 /** One card of the games shelf. */
 export interface GameCard {
@@ -16,6 +38,7 @@ export interface GameCard {
   roundSize: number;
   solo: boolean;
   room: boolean;
+  sets: SetCard[];
 }
 
 /** A game of the shelf that plays no quiz: the server deals its boards. */
@@ -24,7 +47,18 @@ export interface BoardCard {
   mode: { id: string; slug: string };
   solo: boolean;
   room: boolean;
+  sets: SetCard[];
 }
+
+const isSetTag = (tag: string) => tag.startsWith(SET_TAG_PREFIX);
+
+const card = (s: GameSet, locale: Locale) => ({
+  key: s.key,
+  name: s.name[locale],
+  isPremium: true,
+  solo: s.solo,
+  room: s.room,
+});
 
 @Injectable()
 export class GamesService {
@@ -37,15 +71,23 @@ export class GamesService {
    * The shelf. The games with no pack are a list of their own, because an app
    * that came before them expects a `quizId` on every card of `games`.
    */
-  async list(): Promise<{ games: GameCard[]; boards: BoardCard[] }> {
+  async list(
+    locale: Locale,
+  ): Promise<{ games: GameCard[]; boards: BoardCard[] }> {
     const [{ games }, boards] = await Promise.all([
-      this.packs(),
-      this.boardGames(),
+      this.packs(locale),
+      this.boardGames(locale),
     ]);
     return { games, boards };
   }
 
-  private async boardGames(): Promise<BoardCard[]> {
+  private setsOf(game: string): readonly GameSet[] {
+    return this.flags.isExplicitlyEnabled(GAME_SETS_FLAG)
+      ? GAME_SETS.filter((s) => s.game === game)
+      : [];
+  }
+
+  private async boardGames(locale: Locale): Promise<BoardCard[]> {
     const on = BOARD_GAMES.filter(
       (g) =>
         this.flags.isExplicitlyEnabled(BOARD_FLAGS[g]) &&
@@ -59,13 +101,27 @@ export class GamesService {
     return on.flatMap((key) => {
       const mode = modes.find((m) => m.slug === key);
       return mode
-        ? [{ key, mode: { id: mode.id, slug: key }, solo: true, room: true }]
+        ? [
+            {
+              key,
+              mode: { id: mode.id, slug: key },
+              solo: true,
+              room: true,
+              sets: this.setsOf(key).flatMap((s) => {
+                const itemCount =
+                  key === 'spot-the-difference'
+                    ? diffPhotos(s.key).length
+                    : drawWords(s.key).length;
+                return itemCount ? [{ ...card(s, locale), itemCount }] : [];
+              }),
+            },
+          ]
         : [];
     });
   }
 
   /** The games that are on and can be played now, in shelf order. */
-  private async packs(): Promise<{ games: GameCard[] }> {
+  private async packs(locale: Locale): Promise<{ games: GameCard[] }> {
     const on = GAMES.filter((g) => this.flags.isExplicitlyEnabled(g.flag));
     if (!on.length) return { games: [] };
     const [quizzes, modes] = await Promise.all([
@@ -77,7 +133,14 @@ export class GamesService {
           publishedVersion: { gt: 0 },
         },
         orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
-        select: { id: true, tags: true, drawCount: true, status: true },
+        select: {
+          id: true,
+          tags: true,
+          drawCount: true,
+          status: true,
+          itemCount: true,
+          isPremium: true,
+        },
       }),
       this.prisma.mode.findMany({
         where: { slug: { in: on.map((g) => g.modeSlug) }, status: 'PUBLISHED' },
@@ -86,7 +149,8 @@ export class GamesService {
     ]);
     return {
       games: on.flatMap((g) => {
-        const quiz = quizzes.find((q) => gameOf(q)?.key === g.key);
+        const mine = quizzes.filter((q) => gameOf(q)?.key === g.key);
+        const quiz = mine.find((q) => !q.tags.some(isSetTag));
         const mode = modes.find((m) => m.slug === g.modeSlug);
         // Its pack is not seeded yet: no card, rather than one that opens nothing.
         if (!quiz?.drawCount || !mode?.slug) return [];
@@ -98,6 +162,19 @@ export class GamesService {
             roundSize: quiz.drawCount,
             solo: g.solo,
             room: g.room,
+            sets: this.setsOf(g.key).flatMap((s) => {
+              const pack = mine.find((q) => q.tags.includes(setTag(s.key)));
+              return pack
+                ? [
+                    {
+                      ...card(s, locale),
+                      quizId: pack.id,
+                      itemCount: pack.itemCount,
+                      isPremium: pack.isPremium,
+                    },
+                  ]
+                : [];
+            }),
           },
         ];
       }),

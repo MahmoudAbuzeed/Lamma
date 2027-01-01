@@ -130,6 +130,7 @@ describe('RoomService', () => {
       entitlements as never,
       push as never,
       calls as never,
+      { dressOf: jest.fn().mockResolvedValue(null) } as never,
       makeConfig({ APP_LINK_BASE: 'https://lamma.test/' }) as never,
     );
   });
@@ -1460,6 +1461,7 @@ describe('RoomService', () => {
         entitlements as never,
         push as never,
         calls as never,
+        { dressOf: jest.fn().mockResolvedValue(null) } as never,
         makeConfig({ ROOM_PLAYER_CEILING: 20 }) as never,
       );
       hostRoom({ settings: { maxPlayers: null } });

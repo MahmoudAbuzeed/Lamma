@@ -514,7 +514,11 @@ export class MediaService implements OnModuleInit {
   async get(userId: string | undefined, id: string, locale?: unknown) {
     const asset = await this.prisma.mediaAsset.findUnique({ where: { id } });
     if (!asset) throw new NotFoundException(coded('MEDIA_NOT_FOUND'));
-    if (asset.status !== 'READY' && asset.ownerId !== userId)
+    // A sealed picture (an occasion pack's) is its owner's alone by this route.
+    if (
+      (asset.status !== 'READY' || asset.isPrivate) &&
+      asset.ownerId !== userId
+    )
       throw new NotFoundException(coded('MEDIA_NOT_FOUND'));
     const view = await this.view(asset);
     const moderation = asset.moderation as {
@@ -560,6 +564,14 @@ export class MediaService implements OnModuleInit {
     return this.imageTarget(id, '800');
   }
 
+  /** The 800 px rendition behind a link that lapses, for whoever is handed it. */
+  async linkFor(id: string): Promise<string | null> {
+    const asset = await this.prisma.mediaAsset.findUnique({ where: { id } });
+    const key = (asset?.variants as Record<string, string> | null)?.['800'];
+    if (asset?.status !== 'READY' || !key || !this.storage) return null;
+    return this.urlFor(key);
+  }
+
   private async imageTarget(id: string, variant: string): Promise<string> {
     const asset = await this.prisma.mediaAsset.findUnique({ where: { id } });
     const key = (asset?.variants as Record<string, string> | null)?.[variant];
@@ -567,6 +579,7 @@ export class MediaService implements OnModuleInit {
       !asset ||
       asset.kind !== 'IMAGE' ||
       asset.status !== 'READY' ||
+      asset.isPrivate ||
       !key ||
       !this.storage
     )

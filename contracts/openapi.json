@@ -10239,6 +10239,16 @@
             "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartBoardDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -10459,6 +10469,217 @@
         "summary": "Start the game with no quiz a dare was made on",
         "tags": [
           "dares"
+        ]
+      }
+    },
+    "/api/decor": {
+      "get": {
+        "operationId": "DecorController_shop",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The decorations coins buy, my coins, what I own and what I have on",
+        "tags": [
+          "decor"
+        ]
+      }
+    },
+    "/api/decor/wearing": {
+      "put": {
+        "operationId": "DecorController_wear",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WearDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Put on decorations I own, or take one off with null",
+        "tags": [
+          "decor"
+        ]
+      }
+    },
+    "/api/decor/{key}/buy": {
+      "post": {
+        "operationId": "DecorController_buy",
+        "parameters": [
+          {
+            "name": "key",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Buy a decoration with coins and put it on",
+        "tags": [
+          "decor"
+        ]
+      }
+    },
+    "/api/occasions/mine": {
+      "get": {
+        "operationId": "OccasionController_mine",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "My occasion kits: how many wait, and my dressed packs",
+        "tags": [
+          "occasions"
+        ]
+      }
+    },
+    "/api/occasions/{quizId}": {
+      "put": {
+        "operationId": "OccasionController_dress",
+        "parameters": [
+          {
+            "name": "quizId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DressPackDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Dress a private pack of mine for an occasion; the first time uses a kit",
+        "tags": [
+          "occasions"
         ]
       }
     },
@@ -11350,6 +11571,49 @@
         ]
       }
     },
+    "/api/admin/billing/users/{id}/grant-kit": {
+      "post": {
+        "operationId": "AdminBillingController_grantKit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Give one occasion kit (support, trying it out)",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/admin/billing/users/{id}/preview": {
       "put": {
         "operationId": "AdminBillingController_preview",
@@ -11912,9 +12176,76 @@
         "type": "object",
         "properties": {}
       },
+      "StartBoardDto": {
+        "type": "object",
+        "properties": {}
+      },
       "CreateDareDto": {
         "type": "object",
         "properties": {}
+      },
+      "WearDto": {
+        "type": "object",
+        "properties": {
+          "frame": {
+            "type": "string",
+            "enum": [
+              "frame-beads",
+              "frame-jasmine",
+              "frame-stars",
+              "frame-lantern",
+              "frame-gold"
+            ],
+            "nullable": true
+          },
+          "table": {
+            "type": "string",
+            "enum": [
+              "table-gingham",
+              "table-copper",
+              "table-rooftop",
+              "table-khayamiya"
+            ],
+            "nullable": true
+          },
+          "celebration": {
+            "type": "string",
+            "enum": [
+              "win-balloons",
+              "win-petals",
+              "win-fireworks",
+              "win-lanterns"
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "DressPackDto": {
+        "type": "object",
+        "properties": {
+          "occasion": {
+            "type": "string",
+            "enum": [
+              "birthday",
+              "wedding",
+              "graduation",
+              "farewell",
+              "gathering"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "photoId": {
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "required": [
+          "occasion",
+          "name"
+        ]
       },
       "CreatePlaylistDto": {
         "type": "object",

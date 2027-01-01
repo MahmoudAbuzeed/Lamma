@@ -260,6 +260,11 @@ function harness(
     answerRow: jest.fn().mockReturnValue({ data: [] }),
     announce: jest.fn(),
   };
+  const occasions = {
+    kitOf: jest.fn().mockResolvedValue(null),
+    seal: jest.fn().mockResolvedValue(undefined),
+    removePictures: jest.fn().mockResolvedValue(undefined),
+  };
   const service = new QuizService(
     prisma as any,
     flags as any,
@@ -274,6 +279,7 @@ function harness(
     entitlements as any,
     bank,
     dares as any,
+    occasions as any,
   );
   return {
     service,
@@ -290,6 +296,7 @@ function harness(
     media,
     entitlements,
     dares,
+    occasions,
     doc,
     meta,
   };

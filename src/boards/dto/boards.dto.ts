@@ -13,6 +13,11 @@ import {
   ValidateNested,
 } from 'class-validator';
 
+export class StartBoardDto {
+  /** An extra set of the game (`GET /games` names them), which takes a plan. */
+  @IsOptional() @IsString() @MaxLength(32) set?: string;
+}
+
 /** One move of a player alone: a place on the photo, a card to turn over, or a doodle's name. */
 export class BoardMoveDto {
   /** Spot the difference: both photos are on screen, so the clock starts. */

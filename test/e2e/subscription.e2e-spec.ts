@@ -125,9 +125,11 @@ describe('subscription and billing', () => {
       expect(res.body.currency).toBe('EGP');
       const [free, pro] = res.body.plans;
       expect([free.price, pro.price, pro.annualPrice]).toEqual([0, 79, 790]);
-      expect(free.store).toEqual({ ios: {} });
+      expect(free.store).toEqual({ ios: {}, android: {} });
+      // Google's ids are not set in this environment: a shop without them sells nothing there.
       expect(pro.store).toEqual({
         ios: { monthly: 'pro_monthly', annual: 'pro_annual' },
+        android: {},
       });
       expect(
         res.body.dayPasses.map((d: any) => [d.slug, d.price, d.store.ios]),
@@ -145,7 +147,7 @@ describe('subscription and billing', () => {
         .set('Accept-Language', 'en');
       expect(res.status).toBe(200);
       expect(res.body.plans[1]).toMatchObject({ name: 'Pro', nameEn: 'Pro' });
-      expect(res.body.dayPasses[0].name).toBe('3-day pass');
+      expect(res.body.dayPasses[0].name).toBe('Gathering pass, 3 days');
     });
 
     it('accepts an optional token', async () => {

@@ -72,6 +72,7 @@ export class RoomSettingsDto {
   @Max(ACT_SECONDS_RANGE.max)
   nextActSeconds?: number | null;
   @IsOptional() @IsIn(BOARD_LENGTHS) nextBoardLength?: BoardLength | null;
+  @IsOptional() @IsString() @MaxLength(32) nextGameSet?: string | null;
 }
 
 export class CreateRoomDto {
@@ -126,6 +127,8 @@ export class StartMatchDto {
   actSeconds?: number;
   /** Games with no quiz only; falls back to `nextBoardLength`, then to NORMAL. */
   @IsOptional() @IsIn(BOARD_LENGTHS) length?: BoardLength;
+  /** An extra set of a game with no quiz; falls back to `nextGameSet`. */
+  @IsOptional() @IsString() @MaxLength(32) set?: string;
 }
 
 export class CreateInviteDto {

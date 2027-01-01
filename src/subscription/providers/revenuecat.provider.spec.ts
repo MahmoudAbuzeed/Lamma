@@ -7,6 +7,9 @@ const ENV = {
   RC_PRO_ANNUAL_PRODUCT_ID: 'pro_annual',
   RC_PASS_3D_PRODUCT_ID: 'pass_3d',
   RC_PASS_7D_PRODUCT_ID: 'pass_7d',
+  RC_ANDROID_PRO_MONTHLY_PRODUCT_ID: 'pro:monthly',
+  RC_ANDROID_PASS_3D_PRODUCT_ID: 'g_pass_3d',
+  RC_OCCASION_KIT_PRODUCT_ID: 'occasion_kit',
 };
 const DAY = 86_400_000;
 
@@ -341,6 +344,44 @@ describe('RevenueCatProvider', () => {
           product_id: 'pass_3d',
         }).type,
       ).toBe('unhandled');
+    });
+
+    it("knows Google Play's products too", () => {
+      expect(
+        parse({ type: 'INITIAL_PURCHASE', product_id: 'pro:monthly' }),
+      ).toMatchObject({
+        type: 'subscription_activated',
+        planSlug: 'pro',
+        billing: 'monthly',
+      });
+      expect(
+        parse({
+          type: 'NON_RENEWING_PURCHASE',
+          product_id: 'g_pass_3d',
+          transaction_id: 'GPA.1',
+        }),
+      ).toMatchObject({
+        type: 'daypass_paid',
+        passSlug: 'pass-3d',
+        providerOrderId: 'GPA.1',
+      });
+    });
+
+    it('a kit is bought once per transaction, and told apart when refunded', () => {
+      const kit = { product_id: 'occasion_kit', transaction_id: 'tx-k' };
+      expect(parse({ type: 'NON_RENEWING_PURCHASE', ...kit })).toMatchObject({
+        type: 'kit_paid',
+        kitSlug: 'occasion-kit',
+        providerOrderId: 'tx-k',
+      });
+      expect(
+        parse({
+          type: 'CANCELLATION',
+          cancel_reason: 'CUSTOMER_SUPPORT',
+          ...kit,
+        }),
+      ).toMatchObject({ type: 'kit_refunded', providerOrderId: 'tx-k' });
+      expect(parse({ type: 'EXPIRATION', ...kit }).type).toBe('unhandled');
     });
 
     it('other events for a pass product are unhandled', () => {

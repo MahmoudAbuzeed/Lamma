@@ -1,0 +1,1133 @@
+{
+  "title": "لفّة في مصر",
+  "description": "صور من مصر، وإنت تحط الدبوس على مكان كل صورة.",
+  "lang": "ar-EG",
+  "format": "MAP",
+  "category": "geography",
+  "subcategory": "egypt",
+  "tags": [
+    "صور",
+    "خرايط",
+    "مصر"
+  ],
+  "difficulty": "MEDIUM",
+  "status": "UNLISTED",
+  "game": "where-is-it",
+  "set": "egypt",
+  "premium": true,
+  "drawCount": 10,
+  "doc": {
+    "version": 1,
+    "format": "MAP",
+    "settings": {
+      "defaultInput": "point_map",
+      "allowedInputs": [
+        "point_map"
+      ]
+    },
+    "mapAssetId": "map-egypt-governorates",
+    "regions": [
+      {
+        "id": "EG-C",
+        "svgId": "EG-C",
+        "label": "القاهرة"
+      },
+      {
+        "id": "EG-ALX",
+        "svgId": "EG-ALX",
+        "label": "الإسكندرية"
+      },
+      {
+        "id": "EG-GZ",
+        "svgId": "EG-GZ",
+        "label": "الجيزة"
+      },
+      {
+        "id": "EG-MT",
+        "svgId": "EG-MT",
+        "label": "مطروح"
+      },
+      {
+        "id": "EG-WAD",
+        "svgId": "EG-WAD",
+        "label": "الوادي الجديد"
+      },
+      {
+        "id": "EG-BA",
+        "svgId": "EG-BA",
+        "label": "البحر الأحمر"
+      },
+      {
+        "id": "EG-SIN",
+        "svgId": "EG-SIN",
+        "label": "شمال سيناء"
+      },
+      {
+        "id": "EG-JS",
+        "svgId": "EG-JS",
+        "label": "جنوب سيناء"
+      },
+      {
+        "id": "EG-ASN",
+        "svgId": "EG-ASN",
+        "label": "أسوان"
+      },
+      {
+        "id": "EG-SUZ",
+        "svgId": "EG-SUZ",
+        "label": "السويس"
+      },
+      {
+        "id": "EG-PTS",
+        "svgId": "EG-PTS",
+        "label": "بورسعيد"
+      },
+      {
+        "id": "EG-IS",
+        "svgId": "EG-IS",
+        "label": "الإسماعيلية"
+      },
+      {
+        "id": "EG-FYM",
+        "svgId": "EG-FYM",
+        "label": "الفيوم"
+      },
+      {
+        "id": "EG-MN",
+        "svgId": "EG-MN",
+        "label": "المنيا"
+      },
+      {
+        "id": "EG-AST",
+        "svgId": "EG-AST",
+        "label": "أسيوط"
+      },
+      {
+        "id": "EG-SHG",
+        "svgId": "EG-SHG",
+        "label": "سوهاج"
+      },
+      {
+        "id": "EG-KN",
+        "svgId": "EG-KN",
+        "label": "قنا"
+      },
+      {
+        "id": "EG-DT",
+        "svgId": "EG-DT",
+        "label": "دمياط"
+      },
+      {
+        "id": "EG-BNS",
+        "svgId": "EG-BNS",
+        "label": "بني سويف"
+      },
+      {
+        "id": "EG-DK",
+        "svgId": "EG-DK",
+        "label": "الدقهلية"
+      },
+      {
+        "id": "EG-SHR",
+        "svgId": "EG-SHR",
+        "label": "الشرقية"
+      },
+      {
+        "id": "EG-GH",
+        "svgId": "EG-GH",
+        "label": "الغربية"
+      },
+      {
+        "id": "EG-MNF",
+        "svgId": "EG-MNF",
+        "label": "المنوفية"
+      },
+      {
+        "id": "EG-KB",
+        "svgId": "EG-KB",
+        "label": "القليوبية"
+      },
+      {
+        "id": "EG-KFS",
+        "svgId": "EG-KFS",
+        "label": "كفر الشيخ"
+      },
+      {
+        "id": "EG-BH",
+        "svgId": "EG-BH",
+        "label": "البحيرة"
+      }
+    ],
+    "items": [
+      {
+        "id": "edac8b870ab3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "edac8b870ab3"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.9761,
+            "lng": 31.1328
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "أهرامات الجيزة"
+      },
+      {
+        "id": "e20bb79f87b4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e20bb79f87b4"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.8711,
+            "lng": 31.2167
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "هرم زوسر المدرّج، سقارة"
+      },
+      {
+        "id": "e73a8867fe83",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e73a8867fe83"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.7903,
+            "lng": 31.2092
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "الهرم المنحني، دهشور"
+      },
+      {
+        "id": "e512aa64f54d",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e512aa64f54d"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.3724,
+            "lng": 31.172
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "هرم ميدوم، بني سويف"
+      },
+      {
+        "id": "e93631ba9942",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e93631ba9942"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.0458,
+            "lng": 31.2244
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "برج القاهرة"
+      },
+      {
+        "id": "e01998afae82",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e01998afae82"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.0286,
+            "lng": 31.2597
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "جامع محمد علي في القلعة، القاهرة"
+      },
+      {
+        "id": "e264c672718f",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e264c672718f"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.0475,
+            "lng": 31.2622
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "خان الخليلي، القاهرة"
+      },
+      {
+        "id": "e7ac0b1e280e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e7ac0b1e280e"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.213,
+            "lng": 29.8852
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "قلعة قايتباي، إسكندرية"
+      },
+      {
+        "id": "e78e9b318eb7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e78e9b318eb7"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.2089,
+            "lng": 29.9092
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "مكتبة إسكندرية"
+      },
+      {
+        "id": "e235234a2b60",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e235234a2b60"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.2886,
+            "lng": 30.0159
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "قصر المنتزه، إسكندرية"
+      },
+      {
+        "id": "e2f08342eed6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e2f08342eed6"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.1825,
+            "lng": 29.8964
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "عمود السواري، إسكندرية"
+      },
+      {
+        "id": "eaefc0587d38",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "eaefc0587d38"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 25.7183,
+            "lng": 32.6583
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "الكرنك، الأقصر"
+      },
+      {
+        "id": "ef7a889a50ea",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ef7a889a50ea"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 25.7,
+            "lng": 32.6392
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "مسلّة الأقصر"
+      },
+      {
+        "id": "e4801ef8dd59",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e4801ef8dd59"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 25.7381,
+            "lng": 32.6069
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "صرح حتشبسوت، البر الغربي، الأقصر"
+      },
+      {
+        "id": "ed8edc3efe8c",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ed8edc3efe8c"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 25.7206,
+            "lng": 32.6106
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "تمثالين ممنون، الأقصر"
+      },
+      {
+        "id": "ecac7a5502a6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ecac7a5502a6"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 22.3369,
+            "lng": 31.6256
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "أبو سمبل"
+      },
+      {
+        "id": "e032408f0c57",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e032408f0c57"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 24.0258,
+            "lng": 32.8842
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "جزيرة فيلة، أسوان"
+      },
+      {
+        "id": "e73ac500ad62",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e73ac500ad62"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 23.9714,
+            "lng": 32.8802
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "السد العالي، أسوان"
+      },
+      {
+        "id": "e87e5744dc66",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e87e5744dc66"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 24.9778,
+            "lng": 32.8733
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "إدفو، أسوان"
+      },
+      {
+        "id": "e3bedaf042d9",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e3bedaf042d9"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 24.4519,
+            "lng": 32.9281
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كوم أمبو، أسوان"
+      },
+      {
+        "id": "e4358f1921a8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e4358f1921a8"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 26.1417,
+            "lng": 32.6703
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "دندرة، قنا"
+      },
+      {
+        "id": "e447f2d22091",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e447f2d22091"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 26.1852,
+            "lng": 31.9189
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "أبيدوس، سوهاج"
+      },
+      {
+        "id": "e9c3aa0c568d",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e9c3aa0c568d"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.2053,
+            "lng": 25.5194
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شالي، واحة سيوة"
+      },
+      {
+        "id": "e8912c0f24ac",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e8912c0f24ac"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 27.2773,
+            "lng": 28.2004
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الصحرا البيضا، الفرافرة"
+      },
+      {
+        "id": "e904f8028baa",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e904f8028baa"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 28.1507,
+            "lng": 28.7286
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "الصحرا السودا، البحرية"
+      },
+      {
+        "id": "e0bbf274dcb3",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e0bbf274dcb3"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.2708,
+            "lng": 30.0439
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "وادي الحيتان، الفيوم"
+      },
+      {
+        "id": "eae48539d2b0",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "eae48539d2b0"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.1794,
+            "lng": 30.4406
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "شلالات وادي الريان، الفيوم"
+      },
+      {
+        "id": "e220ad45ded6",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e220ad45ded6"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 28.5722,
+            "lng": 34.5374
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "البلو هول، دهب"
+      },
+      {
+        "id": "ef784e54716a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ef784e54716a"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 28.5384,
+            "lng": 33.9752
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "جبل موسى، جنوب سينا"
+      },
+      {
+        "id": "e83f03a88fdc",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e83f03a88fdc"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.8281,
+            "lng": 32.3177
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "كوبري السلام فوق قناة السويس، القنطرة"
+      },
+      {
+        "id": "eddfae3230d2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "eddfae3230d2"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.2639,
+            "lng": 32.3117
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "فنار بورسعيد"
+      },
+      {
+        "id": "e8d7979527fc",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e8d7979527fc"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 27.385,
+            "lng": 33.6792
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الجونة، البحر الأحمر"
+      },
+      {
+        "id": "e4a2a90a9baa",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e4a2a90a9baa"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.4628,
+            "lng": 34.8601
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "جزيرة فرعون، طابا"
+      },
+      {
+        "id": "e913978d44e5",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e913978d44e5"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.3333,
+            "lng": 27.2333
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مرسى مطروح"
+      },
+      {
+        "id": "e4e5cefbd39e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e4e5cefbd39e"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.8333,
+            "lng": 28.95
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مارينا، العلمين"
+      },
+      {
+        "id": "e6ff06712152",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e6ff06712152"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.4014,
+            "lng": 30.4194
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "رشيد، البحيرة"
+      },
+      {
+        "id": "e555a7864dac",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e555a7864dac"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.525,
+            "lng": 31.8406
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "راس البر، دمياط"
+      },
+      {
+        "id": "e36253264d70",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e36253264d70"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.9769,
+            "lng": 31.88
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "صان الحجر، الشرقية"
+      },
+      {
+        "id": "e2e7f57ef475",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e2e7f57ef475"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 25.4768,
+            "lng": 30.556
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "هيبس، الواحات الخارجة"
+      },
+      {
+        "id": "ea2c85360687",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ea2c85360687"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 27.9314,
+            "lng": 30.8753
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "مقابر بني حسن، المنيا"
+      },
+      {
+        "id": "ec819fbba97b",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ec819fbba97b"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 27.6617,
+            "lng": 30.9056
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "تل العمارنة، المنيا"
+      },
+      {
+        "id": "ed2964f030f8",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ed2964f030f8"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 24.0889,
+            "lng": 32.8997
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "النيل في أسوان"
+      },
+      {
+        "id": "e6eea12c910e",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e6eea12c910e"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 22.1878,
+            "lng": 36.3706
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "جبل علبة، حلايب"
+      },
+      {
+        "id": "e05f62d1185a",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e05f62d1185a"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 25.0667,
+            "lng": 34.9
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "مرسى علم"
+      },
+      {
+        "id": "e54f03306103",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e54f03306103"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 27.2578,
+            "lng": 33.8117
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "الغردقة"
+      },
+      {
+        "id": "e5e283d5b9f2",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e5e283d5b9f2"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 29.9936,
+            "lng": 31.1197
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "المتحف المصري الكبير، الجيزة"
+      },
+      {
+        "id": "eb75cdc541f7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "eb75cdc541f7"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.0867,
+            "lng": 31.3303
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "قصر البارون، القاهرة"
+      },
+      {
+        "id": "e54654ad8db4",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e54654ad8db4"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 31.1946,
+            "lng": 29.9041
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "MEDIUM",
+        "explanation": "المسرح الروماني كوم الدكة، إسكندرية"
+      },
+      {
+        "id": "e4898d60fd42",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "e4898d60fd42"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 25.72,
+            "lng": 32.6008
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "مدينة هابو، الأقصر"
+      },
+      {
+        "id": "ec066de48391",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "ec066de48391"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 30.5833,
+            "lng": 32.2667
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "HARD",
+        "explanation": "الإسماعيلية، على قناة السويس"
+      },
+      {
+        "id": "eb471ce7b6c7",
+        "prompt": {
+          "kind": "image",
+          "mediaId": "eb471ce7b6c7"
+        },
+        "input": {
+          "kind": "point_map",
+          "correctPoint": {
+            "lat": 27.8519,
+            "lng": 34.305
+          },
+          "tolerance": {
+            "km": 400
+          }
+        },
+        "difficulty": "EASY",
+        "explanation": "شرم الشيخ"
+      }
+    ]
+  }
+}

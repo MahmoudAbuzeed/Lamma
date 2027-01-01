@@ -1,5 +1,6 @@
 import { namespace } from '../translator';
 import { auth } from './auth';
+import { decor } from './decor';
 import { errors } from './errors';
 import { host } from './host';
 import { link } from './link';
@@ -23,6 +24,7 @@ export const MESSAGES = {
   ...namespace('link', link),
   ...namespace('missions', missions),
   ...namespace('sms', sms),
+  ...namespace('decor', decor),
 };
 
 export type MessageKey = keyof typeof MESSAGES;

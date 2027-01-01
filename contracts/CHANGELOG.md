@@ -3,6 +3,29 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.48.0 (2027-01-01)
+Everything paid, switched off: extra sets of the games, a kit for an occasion, decorations for
+coins, and the store on Android. An app on 0.47 keeps working: every change is an optional field
+or a route it never asks for, and nothing is on until its flag is explicitly `true`.
+
+- **Extra sets.** Every card of `GET /games` carries `sets: [{ key, name, quizId?, itemCount,
+  isPremium, solo, room }]` (`[]` while `game_sets` is off). A set with a `quizId` is a pack,
+  played like any premium pack. One without is asked for by its key:
+  `POST /boards/{game}/plays { set }` and `room:start { set }`, or the new room setting
+  `nextGameSet`. Both answer `PREMIUM_REQUIRED` without the plan (in a room: the host's).
+- **Pins.** An item's `input.tolerance.km` shortens how far a pin scores in `where-is-it`
+  (`reach = min(tolerance.km, rules.tolerance.mapReachKm)`); no item had one before.
+- **Occasion kit.** `GET /occasions/mine`, `PUT /occasions/{quizId} { occasion, name, photoId? }`.
+  `RoomState.occasion` and `room:settings_changed.occasion` dress the room, for the people in it
+  only. Behind `occasion_kit`. New codes `OCCASION_KIT_NEEDED`, `OCCASION_PRIVATE_ONLY`.
+- **Decorations.** `GET /decor`, `POST /decor/{key}/buy`, `PUT /decor/wearing`. `RoomState.table`,
+  and `frame` and `celebration` on each of `RoomState.players`. Behind `coins_store`. New codes
+  `DECOR_NOT_FOUND`, `DECOR_NOT_OWNED`, `NOT_ENOUGH_COINS`.
+- **Store.** `store` in `GET /subscription/plans` is `{ ios, android }`, and the answer adds
+  `kits: [{ slug, name, nameEn, nameAr, price, store }]` (`[]` while `occasion_kit` is off). The day
+  passes are worded as gathering passes; their slugs are the same.
+- Admin: `POST /admin/billing/users/{id}/grant-kit`.
+
 ## 0.47.0 (2027-01-01)
 Beat my score, and a night of four games in a room. An app on 0.46 keeps working: it never asks
 for a dare, and a room has a night only when a host's app starts one.

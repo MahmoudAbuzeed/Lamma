@@ -250,6 +250,18 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     enabled: false,
   },
   {
+    key: 'occasion_kit',
+    label: 'Occasion kit: a private pack dressed for one person (bought once)',
+    category: 'payments',
+    enabled: false,
+  },
+  {
+    key: 'game_sets',
+    label: 'Extra premium sets of the games, opened by a pass or Pro',
+    category: 'payments',
+    enabled: false,
+  },
+  {
     key: 'gifting',
     label: 'Room gifting',
     category: 'payments',

@@ -60,6 +60,8 @@ describe('games shelf (e2e)', () => {
         roundSize: 10,
         solo: true,
         room: true,
+        // Extra sets have a switch of their own.
+        sets: [],
       });
     expect(await shelf(await guest(t))).toEqual(games);
   });

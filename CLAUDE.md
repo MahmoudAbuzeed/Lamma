@@ -176,6 +176,18 @@ site/           the landing page's static files and the emails' pictures (site/m
   the night is one Redis record changed only by compare-and-set, so the timer and the host's
   button start one game. A match engine that ends a match must tell `EveningEngine.finished`, and
   one that returned true must not start a rematch.
+- **Extra sets of the games** (`src/games/sets.ts`, flag `game_sets`, fail-closed) are premium content of
+  a game that is already there, never a card of their own. One of a game with a pack is a pack too
+  (`"set"` in its `quiz.json`, tag `set:<key>`); one of a game with no quiz is the items of
+  `content/boards` that name it. Whatever deals a game's own content must leave them out.
+- **Occasion kit** (`src/occasion`, flag `occasion_kit`, fail-closed): one purchase is one
+  `OccasionKit` row, spent on one private pack. Its pictures are of somebody who never asked to be in
+  the app: `MediaAsset.isPrivate` keeps them from every link but the one the room is given
+  (`MediaService.linkFor`), a dressed pack can never be published (`OccasionStore`), and they go with
+  the pack. Anything new that shows, copies or publishes a pack asks the store first.
+- **Decorations** (`src/decor`, flag `coins_store`, fail-closed) are bought with coins that are earned,
+  have a shown price, and change how something is drawn and nothing else. A key needs its drawing in
+  the app before it is added here.
 - **Nightly riddles.** `src/riddles`: a season is a file (`content/riddles/<slug>.json`) in the image,
   played by everyone on the same night, which opens at 19:00 in Cairo (`cairoInstant`, never a fixed
   offset). `RiddleSeason` holds only the real first night, set by an admin before anyone has

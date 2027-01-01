@@ -32,7 +32,18 @@ function seeded(seed: number) {
 }
 
 describe('the words', () => {
-  const words = drawWords();
+  const words = [...drawWords(), ...drawWords('masri')];
+
+  it('of an extra set stay out of the game, and are enough for a long one', () => {
+    const masri = drawWords('masri');
+    expect(drawWords().some((w) => w.set)).toBe(false);
+    for (const level of [1, 2, 3])
+      expect(
+        masri.filter((w) => w.level === level).length,
+      ).toBeGreaterThanOrEqual(18);
+    const deal = dealWords(12, 3, new Map(), seeded(7), masri);
+    for (const id of deal.flat()) expect(drawWord(id)!.set).toBe('masri');
+  });
 
   it('are enough of each level, each once, in both languages', () => {
     expect(new Set(words.map((w) => w.id)).size).toBe(words.length);

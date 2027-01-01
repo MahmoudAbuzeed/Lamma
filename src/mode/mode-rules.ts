@@ -36,7 +36,8 @@ export interface ModeRules {
     mapKm: number;
     /**
      * A dropped pin scores by how near it is, down to 0 at this distance
-     * (`closenessFromPin`), and no item tolerance is read.
+     * (`closenessFromPin`). An item's `tolerance.km` shortens it, for a
+     * question about one country.
      */
     mapReachKm?: number;
   };

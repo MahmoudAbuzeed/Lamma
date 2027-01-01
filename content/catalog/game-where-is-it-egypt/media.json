@@ -1,0 +1,965 @@
+[
+  {
+    "id": "edac8b870ab3",
+    "commons": "File:Pyramids of the Giza Necropolis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "KennyOMG",
+    "credit": "KennyOMG, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Giza pyramid complex",
+    "version": "2015-07-06T23:51:18Z",
+    "sha1": "4d6ad4fb8b811cc07c9b41412207a2da59c7e6cb",
+    "width": 800,
+    "height": 333,
+    "inRepo": true,
+    "bytes": {
+      "800": 47894,
+      "thumb": 6510
+    }
+  },
+  {
+    "id": "e20bb79f87b4",
+    "commons": "File:Step Pyramid of Djoser, ca. 2700 BCE; Saqqara (1).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Step_Pyramid_of_Djoser,_ca._2700_BCE;_Saqqara_(1).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Step_Pyramid_of_Djoser,_ca._2700_BCE;_Saqqara_(1).jpg",
+    "license": "CC BY 2.0",
+    "author": "Richard Mortel",
+    "credit": "Richard Mortel, CC BY 2.0, Wikimedia Commons",
+    "alt": "Pyramid of Djoser",
+    "version": "2022-05-26T17:10:12Z",
+    "sha1": "50574480a4b23152fdee38a9938a17d3fa670dd4",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 138392,
+      "thumb": 6974
+    }
+  },
+  {
+    "id": "e73a8867fe83",
+    "commons": "File:Bent Pyramid 曲折金字塔 - panoramio.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bent_Pyramid_%E6%9B%B2%E6%8A%98%E9%87%91%E5%AD%97%E5%A1%94_-_panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bent_Pyramid_%E6%9B%B2%E6%8A%98%E9%87%91%E5%AD%97%E5%A1%94_-_panoramio.jpg",
+    "license": "CC BY 3.0",
+    "author": "lienyuan lee",
+    "credit": "lienyuan lee, CC BY 3.0, Wikimedia Commons",
+    "alt": "Bent Pyramid",
+    "version": "2016-12-29T07:02:28Z",
+    "sha1": "3373db6c9f4d57a79b2f71b563b7e30aed69c69d",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 116642,
+      "thumb": 4884
+    }
+  },
+  {
+    "id": "e512aa64f54d",
+    "commons": "File:Meidoum03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Meidoum03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Meidoum03.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Kurohito",
+    "credit": "Kurohito, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Meidum",
+    "version": "2012-05-03T21:21:02Z",
+    "sha1": "702f7eeff2710cdbcac2a35a62ced3cf473d793a",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 65556,
+      "thumb": 3638
+    }
+  },
+  {
+    "id": "e93631ba9942",
+    "commons": "File:The Cairo Tower.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Cairo_Tower.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Cairo_Tower.jpg",
+    "license": "CC BY 4.0",
+    "author": "Mohamedusrii",
+    "credit": "Mohamedusrii, CC BY 4.0, Wikimedia Commons",
+    "alt": "Cairo Tower",
+    "version": "2026-01-13T00:55:48Z",
+    "sha1": "89894ce69ca4c98a4bbe73abc12437e59c275a2f",
+    "width": 600,
+    "height": 800,
+    "inRepo": true,
+    "bytes": {
+      "800": 96676,
+      "thumb": 6058
+    }
+  },
+  {
+    "id": "e01998afae82",
+    "commons": "File:جامع محمد علي.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:%D8%AC%D8%A7%D9%85%D8%B9_%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D9%84%D9%8A.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:%D8%AC%D8%A7%D9%85%D8%B9_%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D9%84%D9%8A.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Ahmed Ragheb 97",
+    "credit": "Ahmed Ragheb 97, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Mosque of Muhammad Ali",
+    "version": "2014-09-07T00:28:41Z",
+    "sha1": "a8382c925255aea0558f5f12bd974db778cc935e",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 76144,
+      "thumb": 6090
+    }
+  },
+  {
+    "id": "e264c672718f",
+    "commons": "File:خان الخليلي 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D8%AE%D8%A7%D9%86_%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D9%84%D9%8A_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D8%AE%D8%A7%D9%86_%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D9%84%D9%8A_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Heba otefy",
+    "credit": "Heba otefy, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Khan el-Khalili",
+    "version": "2020-02-03T06:26:54Z",
+    "sha1": "c11dd5f081feb408c81646d12a50c2f3e83da4b9",
+    "width": 800,
+    "height": 482,
+    "inRepo": true,
+    "bytes": {
+      "800": 145304,
+      "thumb": 10432
+    }
+  },
+  {
+    "id": "e7ac0b1e280e",
+    "commons": "File:Alexandria Egypt (235108463).jpeg",
+    "source": "https://commons.wikimedia.org/wiki/File:Alexandria_Egypt_(235108463).jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:Alexandria_Egypt_(235108463).jpeg",
+    "license": "CC BY 3.0",
+    "author": "Ahnaf Saber",
+    "credit": "Ahnaf Saber, CC BY 3.0, Wikimedia Commons",
+    "alt": "Citadel of Qaitbay",
+    "version": "2018-08-04T19:21:55Z",
+    "sha1": "8d336950f979c292fa945ce927fcf3b931720c68",
+    "width": 800,
+    "height": 649,
+    "inRepo": true,
+    "bytes": {
+      "800": 121828,
+      "thumb": 8406
+    }
+  },
+  {
+    "id": "e78e9b318eb7",
+    "commons": "File:Bibliotheca Alexandrina (Alexandrie bibliothèque).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bibliotheca_Alexandrina_(Alexandrie_biblioth%C3%A8que).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bibliotheca_Alexandrina_(Alexandrie_biblioth%C3%A8que).jpg",
+    "license": "CC0",
+    "author": "René Dinkel",
+    "alt": "Bibliotheca Alexandrina",
+    "version": "2026-03-18T11:02:53Z",
+    "sha1": "3456e8167f1b6dd821e776700b5549bb5437a629",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 53272,
+      "thumb": 4744
+    }
+  },
+  {
+    "id": "e235234a2b60",
+    "commons": "File:MONTAZA GARDENS AND PARK, ALEXANDRIA, EGYPT.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:MONTAZA_GARDENS_AND_PARK,_ALEXANDRIA,_EGYPT.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:MONTAZA_GARDENS_AND_PARK,_ALEXANDRIA,_EGYPT.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Jerrye & Roy Klotz, MD",
+    "credit": "Jerrye & Roy Klotz, MD, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Montaza Palace",
+    "version": "2013-10-17T21:40:58Z",
+    "sha1": "e8f5e202247d7c4f3d2435e0799d34ff8a91a2ee",
+    "width": 800,
+    "height": 515,
+    "inRepo": true,
+    "bytes": {
+      "800": 86332,
+      "thumb": 7330
+    }
+  },
+  {
+    "id": "e2f08342eed6",
+    "commons": "File:AlexSarapeionPompeysPillar.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:AlexSarapeionPompeysPillar.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:AlexSarapeionPompeysPillar.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Roland Unger",
+    "credit": "Roland Unger, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Pompey's Pillar",
+    "version": "2025-06-21T12:13:29Z",
+    "sha1": "8ac827a97fdbd31344d23beeafbb66f4739f5156",
+    "width": 800,
+    "height": 533,
+    "inRepo": true,
+    "bytes": {
+      "800": 42808,
+      "thumb": 2974
+    }
+  },
+  {
+    "id": "eaefc0587d38",
+    "commons": "File:Temple de Louxor 68.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_de_Louxor_68.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Temple_de_Louxor_68.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "René Hourdry",
+    "credit": "René Hourdry, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Great Hypostyle Hall, Karnak",
+    "version": "2019-11-01T10:45:39Z",
+    "sha1": "6930f83a3160ab99a796ec43709d3f8cf56198b8",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 89894,
+      "thumb": 7262
+    }
+  },
+  {
+    "id": "ef7a889a50ea",
+    "commons": "File:Pylons and obelisk Luxor temple.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Pylons_and_obelisk_Luxor_temple.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Pylons_and_obelisk_Luxor_temple.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Ad Meskens",
+    "credit": "Ad Meskens, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Luxor Temple",
+    "version": "2016-11-27T11:31:21Z",
+    "sha1": "94db1c5806e71bfb42045e0f84f7c815b655a796",
+    "width": 800,
+    "height": 454,
+    "inRepo": true,
+    "bytes": {
+      "800": 68472,
+      "thumb": 5300
+    }
+  },
+  {
+    "id": "e4801ef8dd59",
+    "commons": "File:Templo funerario de Hatshepsut, Luxor, Egipto, 2022-04-03, DD 13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Templo_funerario_de_Hatshepsut,_Luxor,_Egipto,_2022-04-03,_DD_13.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Templo_funerario_de_Hatshepsut,_Luxor,_Egipto,_2022-04-03,_DD_13.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Diego Delso",
+    "credit": "Diego Delso, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Mortuary Temple of Hatshepsut",
+    "version": "2022-11-27T17:51:50Z",
+    "sha1": "d0b6b8d64c49325d044532718a2eebc469521e03",
+    "width": 800,
+    "height": 501,
+    "inRepo": true,
+    "bytes": {
+      "800": 125076,
+      "thumb": 8664
+    }
+  },
+  {
+    "id": "ed8edc3efe8c",
+    "commons": "File:Colossi of Memnon R02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Colossi_of_Memnon_R02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Colossi_of_Memnon_R02.jpg",
+    "license": "CC BY 3.0",
+    "author": "Marc Ryckaert (MJJR)",
+    "credit": "Marc Ryckaert (MJJR), CC BY 3.0, Wikimedia Commons",
+    "alt": "Colossi of Memnon",
+    "version": "2011-03-23T22:13:02Z",
+    "sha1": "7e29074618f62e164f9d3a6b2712f545cc3d20c2",
+    "width": 800,
+    "height": 657,
+    "inRepo": true,
+    "bytes": {
+      "800": 95224,
+      "thumb": 5682
+    }
+  },
+  {
+    "id": "ecac7a5502a6",
+    "commons": "File:Großer Tempel (Abu Simbel) 31.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gro%C3%9Fer_Tempel_(Abu_Simbel)_31.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gro%C3%9Fer_Tempel_(Abu_Simbel)_31.jpg",
+    "license": "Public domain",
+    "author": "Olaf Tausch",
+    "alt": "Abu Simbel",
+    "version": "2020-06-25T21:40:28Z",
+    "sha1": "f94365f0ce2a931c1819bfe3e681d02625e124a6",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 97262,
+      "thumb": 5616
+    }
+  },
+  {
+    "id": "e032408f0c57",
+    "commons": "File:1977 bis 1980 wurde die Tempel auf der Insel Philae auf die höher gelegene Insel Agilka versetzt. 01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:1977_bis_1980_wurde_die_Tempel_auf_der_Insel_Philae_auf_die_h%C3%B6her_gelegene_Insel_Agilka_versetzt._01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:1977_bis_1980_wurde_die_Tempel_auf_der_Insel_Philae_auf_die_h%C3%B6her_gelegene_Insel_Agilka_versetzt._01.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Holger Uwe Schmitt",
+    "credit": "Holger Uwe Schmitt, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Philae",
+    "version": "2026-01-22T14:26:52Z",
+    "sha1": "40b29288b1eb481499ed8637048bf78c60cdeab7",
+    "width": 800,
+    "height": 365,
+    "inRepo": true,
+    "bytes": {
+      "800": 82050,
+      "thumb": 7988
+    }
+  },
+  {
+    "id": "e73ac500ad62",
+    "commons": "File:Aswan High Dam-1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aswan_High_Dam-1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Aswan_High_Dam-1.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "شرف الدين",
+    "credit": "شرف الدين, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Aswan High Dam",
+    "version": "2010-05-18T02:12:40Z",
+    "sha1": "dd0dec091d8226d57d7a489b2d273af987db3145",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 60078,
+      "thumb": 4832
+    }
+  },
+  {
+    "id": "e87e5744dc66",
+    "commons": "File:Temple Edfou Egypte.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_Edfou_Egypte.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Temple_Edfou_Egypte.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Patrick.reb",
+    "credit": "Patrick.reb, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Temple of Edfu",
+    "version": "2012-09-30T09:48:35Z",
+    "sha1": "bbd90d8a6a67924bf37075221e799839e4bef383",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 66274,
+      "thumb": 3624
+    }
+  },
+  {
+    "id": "e3bedaf042d9",
+    "commons": "File:Temple of Sobek and Haroeris.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Sobek_and_Haroeris.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Temple_of_Sobek_and_Haroeris.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Ahmed Yousry Mahfouz",
+    "credit": "Ahmed Yousry Mahfouz, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Temple of Kom Ombo",
+    "version": "2018-09-29T17:51:40Z",
+    "sha1": "8bb7688d7660ddfa84245756d9d7868c4ad953e2",
+    "width": 800,
+    "height": 533,
+    "inRepo": true,
+    "bytes": {
+      "800": 78682,
+      "thumb": 7050
+    }
+  },
+  {
+    "id": "e4358f1921a8",
+    "commons": "File:Dendera 7 977.PNG",
+    "source": "https://commons.wikimedia.org/wiki/File:Dendera_7_977.PNG",
+    "page": "https://commons.wikimedia.org/wiki/File:Dendera_7_977.PNG",
+    "license": "Public domain",
+    "author": "Ijanderson977",
+    "alt": "Dendera Temple complex",
+    "version": "2026-09-25T10:02:56Z",
+    "sha1": "bdfa0d9400a6935dd6c583083c4bc92d79dd77df",
+    "width": 800,
+    "height": 529,
+    "inRepo": true,
+    "bytes": {
+      "800": 59596,
+      "thumb": 4984
+    }
+  },
+  {
+    "id": "e447f2d22091",
+    "commons": "File:AbydosFacade.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:AbydosFacade.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:AbydosFacade.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Roland Unger",
+    "credit": "Roland Unger, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Abydos, Egypt",
+    "version": "2014-11-19T00:18:44Z",
+    "sha1": "06ddc4b5c8cf126757f67567b15382345fc10710",
+    "width": 800,
+    "height": 530,
+    "inRepo": true,
+    "bytes": {
+      "800": 54674,
+      "thumb": 3512
+    }
+  },
+  {
+    "id": "e9c3aa0c568d",
+    "commons": "File:Siwa Oasis homes (May 2007).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Siwa_Oasis_homes_(May_2007).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Siwa_Oasis_homes_(May_2007).jpg",
+    "license": "CC BY 2.0",
+    "author": "VascoPlanet Egypt",
+    "credit": "VascoPlanet Egypt, CC BY 2.0, Wikimedia Commons",
+    "alt": "Old houses of Shali, Siwa Oasis",
+    "version": "2009-04-15T09:57:31Z",
+    "sha1": "045a6718ad521dbf69458970118385849189c636",
+    "width": 800,
+    "height": 533,
+    "inRepo": true,
+    "bytes": {
+      "800": 127216,
+      "thumb": 8856
+    }
+  },
+  {
+    "id": "e8912c0f24ac",
+    "commons": "File:Al Farafrah, New Valley Governorate, Egypt - panoramio (21).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Al_Farafrah,_New_Valley_Governorate,_Egypt_-_panoramio_(21).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Al_Farafrah,_New_Valley_Governorate,_Egypt_-_panoramio_(21).jpg",
+    "license": "CC BY 3.0",
+    "author": "L-BBE",
+    "credit": "L-BBE, CC BY 3.0, Wikimedia Commons",
+    "alt": "White Desert National Park",
+    "version": "2017-03-10T18:49:19Z",
+    "sha1": "84f7fe6bd0289b95f93ce66d25c3c0d570b78f4a",
+    "width": 800,
+    "height": 533,
+    "inRepo": true,
+    "bytes": {
+      "800": 38742,
+      "thumb": 3780
+    }
+  },
+  {
+    "id": "e904f8028baa",
+    "commons": "File:Black Desert.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_Desert.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Black_Desert.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "A photograph is a secret about a secret",
+    "credit": "A photograph is a secret about a secret, CC BY-SA 2.0, Wikimedia Commons",
+    "alt": "Black Desert",
+    "version": "2017-10-18T08:28:07Z",
+    "sha1": "6f49ac6ca2383afb4ffbf17732b3356ecc1c58e9",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 75402,
+      "thumb": 3546
+    }
+  },
+  {
+    "id": "e0bbf274dcb3",
+    "commons": "File:WadiHitanRock.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:WadiHitanRock.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:WadiHitanRock.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Roland Unger",
+    "credit": "Roland Unger, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Wadi al Hitan",
+    "version": "2012-11-15T00:51:55Z",
+    "sha1": "25e0d0ecd9aa087aa9b9dc88db06df69eea751df",
+    "width": 800,
+    "height": 533,
+    "inRepo": true,
+    "bytes": {
+      "800": 78650,
+      "thumb": 5136
+    }
+  },
+  {
+    "id": "eae48539d2b0",
+    "commons": "File:وادى الريان الفيوم.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D9%88%D8%A7%D8%AF%D9%89_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D9%88%D8%A7%D8%AF%D9%89_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Rowaydaabdelgwad",
+    "credit": "Rowaydaabdelgwad, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Waterfalls of Wadi El Rayan",
+    "version": "2017-05-17T00:20:52Z",
+    "sha1": "3ff81535eb21ae7bb00c182128cc418309efe454",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 101932,
+      "thumb": 6826
+    }
+  },
+  {
+    "id": "e220ad45ded6",
+    "commons": "File:Blue Whole, Dahab.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_Whole,_Dahab.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Blue_Whole,_Dahab.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Petar Milošević",
+    "credit": "Petar Milošević, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Blue Hole",
+    "version": "2023-05-25T12:02:35Z",
+    "sha1": "f88146035e4534adaba45be4df05cad0e6334efd",
+    "width": 800,
+    "height": 533,
+    "inRepo": true,
+    "bytes": {
+      "800": 82028,
+      "thumb": 4802
+    }
+  },
+  {
+    "id": "ef784e54716a",
+    "commons": "File:Sinai-Katharinenberg-162-Abstieg-Oase-2009-gje.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinai-Katharinenberg-162-Abstieg-Oase-2009-gje.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sinai-Katharinenberg-162-Abstieg-Oase-2009-gje.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Gerd Eichmann",
+    "credit": "Gerd Eichmann, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Mount Sinai",
+    "version": "2022-11-10T16:00:49Z",
+    "sha1": "4bfaf903a801fcdb428fc1bdccc4051d0474e3c8",
+    "width": 800,
+    "height": 533,
+    "inRepo": true,
+    "bytes": {
+      "800": 133624,
+      "thumb": 8852
+    }
+  },
+  {
+    "id": "e83f03a88fdc",
+    "commons": "File:Suez Canal Bridge.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Suez_Canal_Bridge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Suez_Canal_Bridge.jpg",
+    "license": "Public domain",
+    "author": "Kristopher Wilson, U.S. Navy",
+    "alt": "Suez Canal Bridge",
+    "version": "2009-07-06T19:37:39Z",
+    "sha1": "e2bf42edbc749b8fa734e925f7a77db4c32cd2c6",
+    "width": 800,
+    "height": 425,
+    "inRepo": true,
+    "bytes": {
+      "800": 37684,
+      "thumb": 2132
+    }
+  },
+  {
+    "id": "eddfae3230d2",
+    "commons": "File:Egypt-IMG 0960.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Egypt-IMG_0960.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Egypt-IMG_0960.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Michael Tyler",
+    "credit": "Michael Tyler, CC BY-SA 2.0, Wikimedia Commons",
+    "alt": "Port Said Lighthouse",
+    "version": "2010-08-25T09:12:07Z",
+    "sha1": "137dba91e240d648fcecb811ec1ec7e05bbd6f04",
+    "width": 800,
+    "height": 533,
+    "inRepo": true,
+    "bytes": {
+      "800": 34000,
+      "thumb": 3160
+    }
+  },
+  {
+    "id": "e8d7979527fc",
+    "commons": "File:El Gouna , Egypt.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:El_Gouna_,_Egypt.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:El_Gouna_,_Egypt.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Ahmed Eissa 424",
+    "credit": "Ahmed Eissa 424, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "El Gouna",
+    "version": "2020-10-10T06:58:47Z",
+    "sha1": "bbb71e6c32f237f0986be0d15bd5c1bbb017b342",
+    "width": 800,
+    "height": 534,
+    "inRepo": true,
+    "bytes": {
+      "800": 159100,
+      "thumb": 9216
+    }
+  },
+  {
+    "id": "e4a2a90a9baa",
+    "commons": "File:Aqaba Castle.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aqaba_Castle.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Aqaba_Castle.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Tamerlan",
+    "credit": "Tamerlan, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Citadel on Pharaoh's Island, Taba",
+    "version": "2007-12-26T14:38:14Z",
+    "sha1": "8a5fba484a2b39d35347be8f5ff65f14af208723",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 55702,
+      "thumb": 4192
+    }
+  },
+  {
+    "id": "e913978d44e5",
+    "commons": "File:Marsa Matrouh Egypt.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Marsa_Matrouh_Egypt.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Marsa_Matrouh_Egypt.JPG",
+    "license": "Public domain",
+    "author": "Kevin Gabbert",
+    "alt": "Mersa Matruh",
+    "version": "2012-12-01T11:53:35Z",
+    "sha1": "c3de061440f7db05fb671ac2eea7587bb08b9e7b",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 52892,
+      "thumb": 3220
+    }
+  },
+  {
+    "id": "e4e5cefbd39e",
+    "commons": "File:Porto marina resort and spa.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Porto_marina_resort_and_spa.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Porto_marina_resort_and_spa.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Noornenay",
+    "credit": "Noornenay, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Marina near El Alamein",
+    "version": "2017-05-26T18:35:45Z",
+    "sha1": "7ab4b34a35433342222354f7b623597cc290c096",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 118430,
+      "thumb": 9490
+    }
+  },
+  {
+    "id": "e6ff06712152",
+    "commons": "File:RashidNorth.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:RashidNorth.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:RashidNorth.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Roland Unger",
+    "credit": "Roland Unger, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Rosetta",
+    "version": "2012-11-14T21:03:32Z",
+    "sha1": "70b40f2ab5d838808d41666d1a91f7b735c5a941",
+    "width": 800,
+    "height": 530,
+    "inRepo": true,
+    "bytes": {
+      "800": 116916,
+      "thumb": 10240
+    }
+  },
+  {
+    "id": "e555a7864dac",
+    "commons": "File:Ras El Bar (cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ras_El_Bar_(cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ras_El_Bar_(cropped).jpg",
+    "license": "CC BY 4.0",
+    "author": "Michael Botros",
+    "credit": "Michael Botros, CC BY 4.0, Wikimedia Commons",
+    "alt": "Ras El Bar",
+    "version": "2026-10-05T23:11:01Z",
+    "sha1": "be134a0787f612f5b995094bf1838b85172a8c9c",
+    "width": 800,
+    "height": 576,
+    "inRepo": true,
+    "bytes": {
+      "800": 77674,
+      "thumb": 10486
+    }
+  },
+  {
+    "id": "e36253264d70",
+    "commons": "File:Ruins of Tanis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ruins_of_Tanis.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruins_of_Tanis.jpg",
+    "license": "Public domain",
+    "author": "Markh",
+    "alt": "Tanis",
+    "version": "2010-05-07T12:44:37Z",
+    "sha1": "b35ae08b16d5f81b8c550850b5529e323d34cba5",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 65140,
+      "thumb": 3850
+    }
+  },
+  {
+    "id": "e2e7f57ef475",
+    "commons": "File:Temple of Hibis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Hibis.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Temple_of_Hibis.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "ASartan",
+    "credit": "ASartan, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Temple of Hibis",
+    "version": "2009-04-30T11:34:33Z",
+    "sha1": "7ccd216245c4e54784d9e9ff57ff002b96d505c0",
+    "width": 800,
+    "height": 536,
+    "inRepo": true,
+    "bytes": {
+      "800": 73776,
+      "thumb": 5714
+    }
+  },
+  {
+    "id": "ea2c85360687",
+    "commons": "File:BeniHasanTombs2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:BeniHasanTombs2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:BeniHasanTombs2.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Roland Unger",
+    "credit": "Roland Unger, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Beni Hasan",
+    "version": "2012-11-27T08:01:05Z",
+    "sha1": "18d11d08207ca1e4acff4bcb6a0aca1a256230f7",
+    "width": 800,
+    "height": 530,
+    "inRepo": true,
+    "bytes": {
+      "800": 146526,
+      "thumb": 10292
+    }
+  },
+  {
+    "id": "ec819fbba97b",
+    "commons": "File:Small aten temple.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_aten_temple.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Small_aten_temple.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Markh",
+    "credit": "Markh, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Amarna",
+    "version": "2007-03-26T20:19:34Z",
+    "sha1": "5bd56eae481505623d441dbc205a702bb5a96f3e",
+    "width": 800,
+    "height": 526,
+    "inRepo": true,
+    "bytes": {
+      "800": 36394,
+      "thumb": 2934
+    }
+  },
+  {
+    "id": "ed2964f030f8",
+    "commons": "File:Panoramic view of Aswan, Egypt.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan,_Egypt.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan,_Egypt.jpg",
+    "license": "CC BY 4.0",
+    "author": "Vyacheslav Argenberg",
+    "credit": "Vyacheslav Argenberg, CC BY 4.0, Wikimedia Commons",
+    "alt": "Aswan",
+    "version": "2021-07-26T11:29:25Z",
+    "sha1": "2643005f631dfa3a51b876c2a35547e1027d5c74",
+    "width": 800,
+    "height": 533,
+    "inRepo": true,
+    "bytes": {
+      "800": 77160,
+      "thumb": 3008
+    }
+  },
+  {
+    "id": "e6eea12c910e",
+    "commons": "File:Mohamed Abdelzaher - Gebel Elba National Park 16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mohamed_Abdelzaher_-_Gebel_Elba_National_Park_16.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Abdelzaher_-_Gebel_Elba_National_Park_16.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Mohamed abdelzaher",
+    "credit": "Mohamed abdelzaher, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Gebel Elba",
+    "version": "2026-06-07T11:37:13Z",
+    "sha1": "21308f4ed6ed64a5acde372b52d8f3b8c7a3251b",
+    "width": 800,
+    "height": 533,
+    "inRepo": true,
+    "bytes": {
+      "800": 89188,
+      "thumb": 5850
+    }
+  },
+  {
+    "id": "e05f62d1185a",
+    "commons": "File:Carnelia Beach, Marsa Alam (2232052889).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Carnelia_Beach,_Marsa_Alam_(2232052889).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Carnelia_Beach,_Marsa_Alam_(2232052889).jpg",
+    "license": "CC BY 2.0",
+    "author": "Andrew A. Shenouda from Riyadh, Saudi Arabia",
+    "credit": "Andrew A. Shenouda from Riyadh, Saudi Arabia, CC BY 2.0, Wikimedia Commons",
+    "alt": "Marsa Alam",
+    "version": "2014-04-14T15:58:10Z",
+    "sha1": "c8793d21785bce9bd6447c679046d12c8baea5a4",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 63170,
+      "thumb": 3594
+    }
+  },
+  {
+    "id": "e54f03306103",
+    "commons": "File:South Hurghada.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:South_Hurghada.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:South_Hurghada.jpg",
+    "license": "CC BY 4.0",
+    "author": "Michael Botros",
+    "credit": "Michael Botros, CC BY 4.0, Wikimedia Commons",
+    "alt": "Hurghada",
+    "version": "2026-10-06T18:33:01Z",
+    "sha1": "de6896af784299980a844e4bf6d9114541d52ad2",
+    "width": 800,
+    "height": 529,
+    "inRepo": true,
+    "bytes": {
+      "800": 186124,
+      "thumb": 13912
+    }
+  },
+  {
+    "id": "e5e283d5b9f2",
+    "commons": "File:Grand Egyptian Museum.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Mohamed abdelzaher",
+    "credit": "Mohamed abdelzaher, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Grand Egyptian Museum",
+    "version": "2026-09-03T20:35:05Z",
+    "sha1": "1c5bb8bebedeecc603beb7fb8750a1ede820c108",
+    "width": 800,
+    "height": 533,
+    "inRepo": true,
+    "bytes": {
+      "800": 76074,
+      "thumb": 5404
+    }
+  },
+  {
+    "id": "eb75cdc541f7",
+    "commons": "File:The exterior of the Baron Empain palace.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_exterior_of_the_Baron_Empain_palace.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_exterior_of_the_Baron_Empain_palace.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Bishoy Samuel",
+    "credit": "Bishoy Samuel, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Baron Empain Palace",
+    "version": "2020-05-29T23:07:18Z",
+    "sha1": "e9bc31db7703adec228d629ef34fc6f2dd54a291",
+    "width": 621,
+    "height": 800,
+    "inRepo": true,
+    "bytes": {
+      "800": 67566,
+      "thumb": 5772
+    }
+  },
+  {
+    "id": "e54654ad8db4",
+    "commons": "File:Alexandrie 112004 02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Alexandrie_112004_02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Alexandrie_112004_02.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Neithsabes",
+    "credit": "Neithsabes, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Roman theatre at Kom El Deka, Alexandria",
+    "version": "2007-12-28T11:57:54Z",
+    "sha1": "2077d312af6d5c479315835608a0f6386fba4c39",
+    "width": 800,
+    "height": 600,
+    "inRepo": true,
+    "bytes": {
+      "800": 84696,
+      "thumb": 6936
+    }
+  },
+  {
+    "id": "e4898d60fd42",
+    "commons": "File:Templo funerario de Ramsés III, Luxor, Egipto, 2022-04-03, DD 22.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Templo_funerario_de_Rams%C3%A9s_III,_Luxor,_Egipto,_2022-04-03,_DD_22.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Templo_funerario_de_Rams%C3%A9s_III,_Luxor,_Egipto,_2022-04-03,_DD_22.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Diego Delso",
+    "credit": "Diego Delso, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Medinet Habu",
+    "version": "2022-09-04T17:21:02Z",
+    "sha1": "0864f13854f93e62bcbdfffa63de8288354af754",
+    "width": 800,
+    "height": 533,
+    "inRepo": true,
+    "bytes": {
+      "800": 111020,
+      "thumb": 7574
+    }
+  },
+  {
+    "id": "ec066de48391",
+    "commons": "File:EG-suez-13-bg-ismailia.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:EG-suez-13-bg-ismailia.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:EG-suez-13-bg-ismailia.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Balou46",
+    "credit": "Balou46, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "Ismailia seen from the Suez Canal",
+    "version": "2016-12-16T14:58:17Z",
+    "sha1": "d5c39d36697d467b3e1322efdfc59824837d0c9f",
+    "width": 800,
+    "height": 530,
+    "inRepo": true,
+    "bytes": {
+      "800": 74540,
+      "thumb": 4794
+    }
+  },
+  {
+    "id": "eb471ce7b6c7",
+    "commons": "File:Sharm El Sheikh aerial.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sharm_El_Sheikh_aerial.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sharm_El_Sheikh_aerial.jpg",
+    "license": "CC BY 4.0",
+    "author": "Michael Botros",
+    "credit": "Michael Botros, CC BY 4.0, Wikimedia Commons",
+    "alt": "Sharm El Sheikh",
+    "version": "2026-10-06T11:20:43Z",
+    "sha1": "5e8d8260abadb0b2113c42298fe22fca3332dee3",
+    "width": 800,
+    "height": 518,
+    "inRepo": true,
+    "bytes": {
+      "800": 119042,
+      "thumb": 10382
+    }
+  }
+]
