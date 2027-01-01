@@ -1,4 +1,6 @@
 import { FEATURE_FLAGS } from '../../prisma/seed-feature-flags';
+import { loadCatalog } from '../catalog/catalog';
+import { repoRoot } from '../common/utils/repo-root';
 import { OFFICIAL_MODES, UNLISTED_MODE_SLUGS } from '../mode/mode-rules';
 import { GAMES, gameByKey, gameOf, gameTag, playsGame } from './games';
 
@@ -20,6 +22,14 @@ describe('GAMES', () => {
       expect(g.solo || g.room).toBe(true);
     },
   );
+
+  // A picture that only the record knows loads nowhere until somebody uploads it by hand.
+  it('ships every game with its pictures', () => {
+    const packs = loadCatalog(repoRoot(__dirname)).filter((e) => e.file.game);
+    expect(packs.length).toBeGreaterThan(0);
+    for (const p of packs)
+      expect([p.slug, p.media.filter((m) => !m.inRepo)]).toEqual([p.slug, []]);
+  });
 
   it('has no two games on one key, flag or ruleset', () => {
     for (const k of ['key', 'flag', 'modeSlug'] as const)
