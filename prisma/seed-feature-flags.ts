@@ -103,6 +103,14 @@ export const FEATURE_FLAGS: FeatureFlagSeed[] = [
     category: 'modules',
     enabled: false,
   },
+  // «فوازير لمّة»: read with isExplicitlyEnabled. Off until the riddles have been
+  // read and the month is near.
+  {
+    key: 'ramadan_nights',
+    label: 'Ramadan nights: one riddle a night',
+    category: 'games',
+    enabled: false,
+  },
   // Games shelf: read with isExplicitlyEnabled (missing → OFF). On from the
   // start, because only an app that has the shelf asks for them (`GET /games`).
   {

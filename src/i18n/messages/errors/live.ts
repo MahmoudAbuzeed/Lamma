@@ -22,6 +22,26 @@ export const liveErrors = defineMessages({
     ar: 'الغرف العامة غير متاحة حاليًا.',
     en: 'Public rooms are unavailable.',
   },
+  RIDDLES_OFF: {
+    'ar-EG': 'الفوازير مش متاحة دلوقتي.',
+    ar: 'الفوازير غير متاحة حاليًا.',
+    en: 'The riddles are unavailable.',
+  },
+  RIDDLE_LOCKED: {
+    'ar-EG': 'الفزورة دي لسه ما نزلتش.',
+    ar: 'لم تُفتح هذه الفزورة بعد.',
+    en: 'This riddle is not open yet.',
+  },
+  RIDDLE_ANSWER_INVALID: {
+    'ar-EG': 'الإجابة ما وصلتش صح، جرّب تاني.',
+    ar: 'لم تصل الإجابة بشكل صحيح، حاول مرة أخرى.',
+    en: 'That answer did not come through. Try again.',
+  },
+  RIDDLES_STARTED: {
+    'ar-EG': 'في ناس جاوبت خلاص، فمعاد أول ليلة ما ينفعش يتغير.',
+    ar: 'أجاب بعض اللاعبين بالفعل، فلا يمكن تغيير موعد الليلة الأولى.',
+    en: 'Players have already answered, so the first night cannot move.',
+  },
   ROOM_LOBBY_OFF: {
     'ar-EG': 'قايمة الرومات مش متاحة دلوقتي.',
     ar: 'قائمة الغرف غير متاحة حاليًا.',

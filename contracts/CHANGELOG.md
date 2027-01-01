@@ -3,6 +3,17 @@
 Every change to `openapi.json`, `schemas/*.json`, `events.md`, `answer-match.md`
 or `fixtures/` must bump `VERSION` (semver) and add an entry here. CI fails otherwise.
 
+## 0.44.0 (2027-01-01)
+A month of nightly riddles. An app on 0.43 keeps working: it never asks for them.
+
+- **Riddles.** `GET /riddles` → `{ season: null }` while there is none, else the season, its
+  nights and where the player stands; `GET /riddles/{night}` is one open night as a document of
+  one question; `POST /riddles/{night}/answer { payload, latencyMs? }` is the player's one
+  answer and returns the result; `GET /riddles/table?roomId=` is the month's table. Behind the
+  flag `ramadan_nights`, off unless explicitly `true`.
+- New codes: `RIDDLES_OFF`, `RIDDLE_LOCKED`, `RIDDLE_ANSWER_INVALID`, `RIDDLES_STARTED`.
+- Admin: `GET /admin/riddles`, `PUT /admin/riddles/{slug} { firstNight }`.
+
 ## 0.43.0 (2027-01-01)
 A shelf of games, the first two games on it, and things to throw in a room. An app on 0.42
 keeps working: it never asks for the shelf, and every other change is an optional field or an

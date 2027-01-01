@@ -107,6 +107,14 @@ export class GamificationService {
     return { ...levelInfo(xp), previousLevel: levelForXp(xp - gained) };
   }
 
+  /** A nightly riddle answered: it keeps the streak, and its XP counts in the league. */
+  async onRiddle(userId: string, isGuest: boolean, xp: number) {
+    await this.safe(async () => {
+      await this.streaks.tick(userId);
+      if (!isGuest && xp) await this.leagues.incrementWeeklyXp(userId, xp);
+    });
+  }
+
   async onPublish(userId: string) {
     await this.badges.enqueue(userId, 'publish');
   }

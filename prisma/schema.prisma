@@ -84,6 +84,7 @@ model User {
   playlists            Playlist[]
   aiPacks              AiPack[]
   missionProgress      MissionProgress[]
+  riddleAnswers        RiddleAnswer[]
   friendshipsRequested Friendship[]        @relation("FriendRequester")
   friendshipsReceived  Friendship[]        @relation("FriendAddressee")
   headToHeadLow        HeadToHead[]        @relation("HeadToHeadLow")
@@ -505,6 +506,31 @@ model DailyDose {
   createdAt DateTime @default(now())
 
   @@unique([date, lang])
+}
+
+// A season of nightly riddles (content/riddles/<slug>.json). The row holds only
+// its real first night, set once it is known; without one the file's date stands.
+model RiddleSeason {
+  slug       String   @id
+  firstNight DateTime @db.Date
+  updatedAt  DateTime @updatedAt
+}
+
+// One player's one answer to one night.
+model RiddleAnswer {
+  id        String   @id @default(uuid())
+  season    String
+  night     Int
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  payload   Json
+  isCorrect Boolean
+  points    Int
+  // Given after the next night had opened: half the points.
+  late      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, season, night])
 }
 
 model Mission {

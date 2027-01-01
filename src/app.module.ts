@@ -45,6 +45,8 @@ import { ModerationModule } from './moderation/moderation.module';
 import { SocialModule } from './social/social.module';
 import { PushModule } from './push/push.module';
 import { GamificationModule } from './gamification/gamification.module';
+// After the match engine and the quiz service, which the riddles' imports lead back to.
+import { RiddlesModule } from './riddles/riddles.module';
 import { PlaylistModule } from './playlist/playlist.module';
 import { PackModule } from './pack/pack.module';
 import { AnalyticsModule } from './analytics/analytics.module';
@@ -122,6 +124,7 @@ import { AppController } from './app.controller';
     GameModule,
     SocialModule,
     GamificationModule,
+    RiddlesModule,
     PlaylistModule,
     PackModule,
     AnalyticsModule,

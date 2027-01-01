@@ -9817,6 +9817,260 @@
         ]
       }
     },
+    "/api/riddles": {
+      "get": {
+        "operationId": "RiddlesController_month",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The season of nightly riddles, and how far I am in it",
+        "tags": [
+          "riddles"
+        ]
+      }
+    },
+    "/api/riddles/table": {
+      "get": {
+        "operationId": "RiddlesController_table",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The month's table: my friends, or a pinned room's players",
+        "tags": [
+          "riddles"
+        ]
+      }
+    },
+    "/api/riddles/{night}": {
+      "get": {
+        "operationId": "RiddlesController_riddle",
+        "parameters": [
+          {
+            "name": "night",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "One open night, with its answer once I have given mine",
+        "tags": [
+          "riddles"
+        ]
+      }
+    },
+    "/api/riddles/{night}/answer": {
+      "post": {
+        "operationId": "RiddlesController_answer",
+        "parameters": [
+          {
+            "name": "night",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerRiddleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "My one answer to a night",
+        "tags": [
+          "riddles"
+        ]
+      }
+    },
+    "/api/admin/riddles": {
+      "get": {
+        "operationId": "AdminRiddlesController_seasons",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The seasons of riddles and when each starts",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/admin/riddles/{slug}": {
+      "put": {
+        "operationId": "AdminRiddlesController_setFirstNight",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar-EG",
+                "ar",
+                "en"
+              ]
+            },
+            "description": "Locale for server-written text before sign-in; the saved user locale wins afterwards."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirstNightDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Set a season's first night",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/playlists": {
       "get": {
         "operationId": "PlaylistController_list",
@@ -11248,6 +11502,14 @@
         "properties": {}
       },
       "LeaguePreferenceDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "AnswerRiddleDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "FirstNightDto": {
         "type": "object",
         "properties": {}
       },

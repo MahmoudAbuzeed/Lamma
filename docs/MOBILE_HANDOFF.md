@@ -1,8 +1,8 @@
-# Lamma mobile handoff (Flutter) — v0.43.0
+# Lamma mobile handoff (Flutter) — v0.44.0
 
 This is the complete guide for building the Flutter app against this backend. You should not
 need to read backend source code: everything the app relies on is either in this document or in
-the versioned `contracts/` folder (`contracts/VERSION` = **0.43.0**). When the backend changes
+the versioned `contracts/` folder (`contracts/VERSION` = **0.44.0**). When the backend changes
 something you depend on, `contracts/VERSION` is bumped and `contracts/CHANGELOG.md` says what
 changed; vendor a tagged copy of `contracts/` in the app repo.
 
@@ -87,7 +87,7 @@ npm run start:dev                                         # http://localhost:310
   event. Build the UI so those states are normal, not errors.
 - Feature flags: `GET /api/feature-flags` (public, no auth). Fetch at startup and after sign-in.
   Treat a missing flag as **on**, except `subscription`, `payment_revenuecat`, `payment_paymob`,
-  `coins_store`, `gifting`, `ai_packs`, `phone_auth`, `aflam`, `reactions` and every `game_…`, which are **off** unless explicitly `true`. Flags you will switch UI
+  `coins_store`, `gifting`, `ai_packs`, `phone_auth`, `aflam`, `reactions`, `ramadan_nights` and every `game_…`, which are **off** unless explicitly `true`. Flags you will switch UI
   on: `rooms`, `video_rooms`, `public_rooms`, `showdown`, `studio`, `mode_builder`, `playlists`,
   `daily_dose`, `leagues`, `badges`, `push`, `guest_play`, `ai_drafts`, `ai_packs`, `ai_host`,
   `ai_referee`, `handwriting_input`, `voice_input`, `audio_prompts`, `video_prompts`,
@@ -2067,6 +2067,37 @@ level. For orientation only, today's curve: leaving level L costs 50 × L XP, so
 50 XP, 3 at 150, 4 at 300, 5 at 500 and 10 at 2,250. The `level` on a badge is that badge's own
 tier and has nothing to do with the player level.
 
+### 13.1 Nightly riddles («فوازير لمّة»)
+
+A season of thirty riddles, one a night and the same for everyone (0.44.0). A night opens at
+19:00 in Cairo and is worth full points until the next one opens; a night missed can still be
+played for half. Show nothing unless the flag `ramadan_nights` is explicitly `true` and
+`GET /api/riddles` has a `season`, which it does from a week before the first night to a week
+after the last.
+
+`GET /api/riddles` (a session is optional) → `{ season: { slug, title, lang, nights, tonight,
+finished, firstOpensAt, nextOpensAt, maxPoints, serverNow }, nights: [{ night, state, kind,
+answer }], me: { points, solved } }`. `tonight` is 0 before the first night and after the last
+one closed. `state` is `locked`, `open` (tonight) or `late`; `kind` is null while locked;
+`answer` is `{ isCorrect, points, late }` once given. Count down to `nextOpensAt` by
+`serverNow`, never by the phone's clock.
+
+`GET /api/riddles/{night}` → `{ night, kind, lang, late, doc, preload, answer }`. `doc` is a quiz
+document of one item, without its answer, drawn like any other (section 5): `verse` is a text
+prompt of four lines with four choices, `hidden` a photo to cover with tiles that lift over 20
+seconds, `where` a photo and a pin (`point_map`, a reach of 3000 km). A night that is not open
+is 404 `RIDDLE_LOCKED`.
+
+`POST /api/riddles/{night}/answer { payload, latencyMs? }` → `{ payload, isCorrect, points, late,
+reveal, answer, emoji, fact }`. `payload` is `{ optionId }` or `{ lat, lng }`; send `latencyMs`
+with a `hidden` night (an early answer is worth more). One answer a night: sent again it returns
+the first result, so a retry is safe. `answer` is the answer in words. `GET` shows the same object
+under `answer` afterwards.
+
+`GET /api/riddles/table` → `{ rows: [{ user, points, solved, rank }] }`, the player and their
+friends; with `?roomId=` everyone who keeps that pinned room (404 `ROOM_NOT_FOUND` for a room
+that is not pinned or not theirs). Players level on points share a `rank`. Guests play too.
+
 ## 14. Monetization plumbing (flag-off)
 
 `user.subscription` is null for everyone until the paid phase. The flags `subscription`,
@@ -2183,6 +2214,8 @@ no specific code: `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `CONF
 | `ROOMS_OFF`, `SHOWDOWN_OFF`, `LIVEKIT_OFF`, `MODE_BUILDER_OFF`, `FEATURE_UNAVAILABLE` | flags / config | feature disabled; hide the entry point |
 | `AFLAM_OFF`, `AFLAM_NEEDS_VIDEO`, `AFLAM_TEAMS` | Aflam (section 8.1) | the flag is off (hide the mode; re-read `feature-flags`); the room has no video; a side has fewer than two connected players |
 | `TEAMS_OFF`, `TEAM_EMPTY`, `NOT_CAPTAIN` | Teams (section 8.2) | the flag is off (hide the mode; re-read `feature-flags`); a side has no connected player; only that side's captain or the host may name the side or hand its armband over |
+| `RIDDLES_OFF`, `RIDDLE_LOCKED` | riddles (section 13.1) | no season now, or that night has not opened; read `GET /riddles` again |
+| `RIDDLE_ANSWER_INVALID` | riddles | the payload does not fit the night; the one answer is not used up |
 | `REACTIONS_OFF` | rooms (section 8.4) | the host or the `reactions` flag turned throwing things off; hide the button |
 | `ROOM_SIZE_PLAN`, `AI_DRAFT_QUOTA`, `PAYMENTS_OFF` | plan | needs Pro, or checkout is not open yet |
 | `PREMIUM_REQUIRED` | premium packs (section 5.1) | the pack is premium and the caller's plan (starting a room game: the host's) does not hold `premiumPacks`; show the paywall |

@@ -150,6 +150,11 @@ site/           the landing page's static files and the emails' pictures (site/m
   other (`MODE_NOT_APPLICABLE` otherwise), and the pool never finishes. Anything new that lists or
   picks modes or quizzes must leave them out. Its pictures are kept in git (`inRepo: true`,
   `content/media/<assetId>`), and the seed puts them in the bucket.
+- **Nightly riddles.** `src/riddles`: a season is a file (`content/riddles/<slug>.json`) in the image,
+  played by everyone on the same night, which opens at 19:00 in Cairo (`cairoInstant`, never a fixed
+  offset). `RiddleSeason` holds only the real first night, set by an admin before anyone has
+  answered; `RiddleAnswer` is one row a night a player. A night is checked as a quiz of one question
+  (`riddleDocument`), and its answer leaves only with the result. Its pictures are the catalogue's.
 - **Reactions.** `room:react` (`src/room/reactions.ts`) reaches everyone in the room through a limit
   of its own and is stored nowhere; the host's `settings.reactions` and the `reactions` flag both
   have to be on.
