@@ -573,7 +573,7 @@ describe('AppLinkService', () => {
         expect(html).toContain(`<h1>${ar}</h1>`);
         expect(html).toContain(`<title>${ar} · لمّة</title>`);
         expect(html).toContain(`href="mailto:${LAMMA_SUPPORT_EMAIL}"`);
-        expect(html).toContain('<time datetime="2027-01-01">');
+        expect(html).toContain('<time datetime="2027-01-02">');
         expect(html).toContain(`href="/${kind}?lang=en" hreflang="en"`);
         expect(html).not.toContain('noindex');
       },
@@ -651,6 +651,14 @@ describe('AppLinkService', () => {
               index,
             ).blocked.filter((hit) => hit.rule === 'palestine'),
           ).toEqual([]);
+    });
+
+    it('the privacy page says what Bluetooth sends and that it is not for location', () => {
+      const ar = make().legalPage('privacy', 'ar-EG', undefined);
+      expect(ar).toContain('اللي بيتبعت هو كود الروم بس');
+      expect(ar).toContain('مش بنستخدم البلوتوث عشان نعرف مكانك');
+      const en = make().legalPage('privacy', 'en', undefined);
+      expect(en).toContain('we do not use Bluetooth to know where you are');
     });
 
     it('leaves no copy mark unreplaced', () => {

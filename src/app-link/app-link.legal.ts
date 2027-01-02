@@ -3,7 +3,7 @@ import { Locale } from '../i18n';
 /** The one address the privacy, terms and support pages give for every request. */
 export const LAMMA_SUPPORT_EMAIL = 'support@lamma.archeticto.com';
 
-export const LEGAL_UPDATED = '2027-01-01';
+export const LEGAL_UPDATED = '2027-01-02';
 
 /** What `DELETE /auth/account` requires in `confirmation` (`DeleteAccountDto`). */
 export const DELETE_ACCOUNT_PHRASE = 'DELETE MY ACCOUNT';
@@ -53,7 +53,7 @@ export interface LegalUi {
 export const LEGAL_UI: Record<LegalLang, LegalUi> = {
   ar: {
     updated: 'آخر تحديث:',
-    date: '1 يناير 2027',
+    date: '2 يناير 2027',
     contents: 'في الصفحة دي',
     contact: 'عندك سؤال أو محتاج مساعدة؟ ابعتلنا:',
     switchLabel: 'English',
@@ -66,7 +66,7 @@ export const LEGAL_UI: Record<LegalLang, LegalUi> = {
   },
   en: {
     updated: 'Last updated:',
-    date: '1 January 2027',
+    date: '2 January 2027',
     contents: 'On this page',
     contact: 'A question, or need a hand? Write to us:',
     switchLabel: 'العربية',
@@ -143,6 +143,7 @@ const privacyAr: LegalDoc = {
           '**إملاء الأسئلة بالصوت في محرر الكويز:** لحد 60 ثانية صوت، بيمشوا نفس الطريق، ومش بنحتفظ بيهم.',
           '**الإجابة بخط إيدك:** موبايلك بيحاول يقراها الأول. لو ما عرفش، صورة الكتابة بتروح لسيرفرنا، ومزوّد الذكاء الاصطناعي بتاعنا بيقراها. مش بنحتفظ بالصورة.',
           '**الصور اللي بترفعها** (للبروفايل أو للكويز): بتتحفظ في التخزين بتاعنا، وكل صورة بتعدّي على فحص أوتوماتيك بالذكاء الاصطناعي عشان نمنع الصور المسيئة.',
+          '**الرومات اللي جنبك (البلوتوث):** موبايل اللي عمل الروم ممكن يبعت كود الروم بالبلوتوث للموبايلات اللي جنبه، وموبايلك يقدر يسمع الأكواد دي عشان تدخل من غير ما تكتب كود. اللي بيتبعت هو كود الروم بس، وتقدر توقفه من الروم، ومش بنستخدم البلوتوث عشان نعرف مكانك.',
           'التطبيق بيطلب إذن الميكروفون أو الكاميرا أو الصور بس لما تستخدم الحاجة اللي محتاجاه، وتقدر تقفل الإذن من إعدادات الموبايل.',
         ],
       ],
@@ -398,6 +399,7 @@ const privacyEn: LegalDoc = {
           "**Dictating questions in the quiz editor:** up to 60 seconds of audio take the same route, and we don't keep them.",
           "**Handwritten answers:** your phone tries to read them first. If it can't, the picture of the writing goes to our server and our AI provider reads it. We don't keep the picture.",
           '**Pictures you upload** (for your profile or a quiz) are kept in our storage, and every uploaded picture is checked automatically by AI to keep out offensive images.',
+          "**Rooms near you (Bluetooth):** the phone of whoever made a room can broadcast the room's code over Bluetooth to phones nearby, and your phone can listen for such codes so you can join without typing one. The broadcast holds only the room's code, you can turn it off in the room, and we do not use Bluetooth to know where you are.",
           'The app asks for the microphone, camera or photos only when you use a feature that needs them, and you can turn that access off in your phone settings.',
         ],
       ],
